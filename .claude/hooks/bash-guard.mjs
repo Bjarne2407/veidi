@@ -1,0 +1,93 @@
+// PreToolUse (Bash): the deny-list entries a prefix rule can't match
+// reliably, because the dangerous part can sit anywhere in the command.
+import path from "node:path";
+
+import { git, readHookInput, repoRoot } from "./lib.mjs";
+
+const input = await readHookInput();
+const command = input.tool_input?.command ?? "";
+const cwd = input.cwd ?? process.cwd();
+const root = repoRoot(cwd);
+
+const deny = (reason) => {
+  console.log(
+    JSON.stringify({
+      hookSpecificOutput: {
+        hookEventName: "PreToolUse",
+        permissionDecision: "deny",
+        permissionDecisionReason: reason,
+      },
+    }),
+  );
+  process.exit(0);
+};
+
+// Each shell segment separately, so `cd x && git push` is still seen.
+const segments = command.split(/&&|\|\||;|\|/).map((s) => s.trim());
+
+for (const segment of segments) {
+  const isGit = /^git\b/.test(segment);
+
+  if (isGit && /\s--no-verify\b/.test(segment))
+    deny("--no-verify is not allowed: fix what the hook reports instead.");
+  if (
+    isGit &&
+    /\bcommit\b/.test(segment) &&
+    /\s-[a-zA-Z]*n[a-zA-Z]*\b/.test(segment.replace(/-m\s+("[^"]*"|'[^']*'|\S+)/g, ""))
+  ) {
+    deny("git commit -n skips the hooks: not allowed.");
+  }
+  if (isGit && /\bpush\b/.test(segment)) {
+    if (/(\s|:|\/)main\b/.test(segment))
+      deny("Never push to main. Open a PR; scripts/merge-when-green.sh merges it.");
+    const branch = git(["branch", "--show-current"], cwd);
+    if (branch === "main" && !/\bpr\/\S+/.test(segment))
+      deny("You are on main: never push from main. Work on a pr/NN-slug branch.");
+    if (/\s(--force|-f)(\s|$)/.test(segment))
+      deny("Use --force-with-lease, and only on your own pr/ branch.");
+  }
+  if (
+    isGit &&
+    /\breset\b.*--hard/.test(segment) &&
+    git(["branch", "--show-current"], cwd) === "main"
+  ) {
+    deny("git reset --hard on main is not allowed.");
+  }
+
+  // rm -rf only inside this worktree, and never the worktree itself.
+  const rm = /^rm\s+(-[a-zA-Z]*[rR][a-zA-Z]*\s+)+(.+)$/.exec(segment);
+  if (rm) {
+    for (const target of rm[2].split(/\s+/).filter((t) => t && !t.startsWith("-"))) {
+      const resolved = path.resolve(cwd, target.replace(/^~(?=\/|$)/, process.env.HOME ?? "~"));
+      if (resolved === root || !resolved.startsWith(root + path.sep)) {
+        deny(`rm -r outside this worktree (${target}) is not allowed.`);
+      }
+    }
+  }
+
+  // Env files hold secrets: tools load them, agents don't read them.
+  if (
+    /^(cat|less|more|head|tail|bat|grep|rg|sed|awk|source|\.|cp|base64|xxd|od|strings)\b/.test(
+      segment,
+    ) &&
+    /(^|[\s/"'])\.env(?!\.example)(\.[\w.-]+)?\b/.test(segment)
+  ) {
+    deny("Reading .env files is not allowed. See .env.example for the keys.");
+  }
+
+  // The lockfile changes only through pnpm install/add/remove.
+  if (
+    /pnpm-lock\.yaml/.test(segment) &&
+    /(^|\s)(sed|tee|perl|awk|mv|cp|rm|truncate)\b|>\s*\S*pnpm-lock\.yaml/.test(segment)
+  ) {
+    deny("pnpm-lock.yaml changes only through pnpm install. Adding dependencies is an escalation.");
+  }
+
+  // docs/design is frozen (mockups are references; the spec changes with Bjarne).
+  if (
+    /docs\/design\//.test(segment) &&
+    /(^|\s)(sed\s+-i|tee|mv|cp|rm|truncate|perl\s+-i)\b|>\s*\S*docs\/design\//.test(segment)
+  ) {
+    deny("docs/design/ is frozen. Design questions go to docs/plans/blocked.md.");
+  }
+}
