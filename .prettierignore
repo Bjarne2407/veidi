@@ -5,3 +5,4 @@ public/audio/
 .claude/settings.local.json
 docs/
 .drizzle-drift/
+results.sarif
