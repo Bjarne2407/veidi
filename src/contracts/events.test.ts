@@ -1,0 +1,54 @@
+import { v4 as uuidv4, v7 as uuidv7 } from "uuid";
+import { describe, expect, it } from "vitest";
+
+import { eventSchema, type ProgressEvent, RATING } from "@/contracts/events";
+
+const at = 1_790_000_000_000;
+
+const samples: ProgressEvent[] = [
+  {
+    id: uuidv7(),
+    at,
+    kind: "answer",
+    ref: "u01-2-03",
+    data: { mode: "produce", result: "almost", rating: RATING.hard, ms: 5400, answer: "Mida se tähendab" },
+  },
+  { id: uuidv7(), at, kind: "answer", ref: "d01-06", data: { mode: "tiles", result: "ok", rating: RATING.good, ms: 3100 } },
+  { id: uuidv7(), at, kind: "sound", ref: "s:length", data: { isCorrect: false } },
+  { id: uuidv7(), at, kind: "dialogue", ref: "u01-dialogue", data: { score: 2, of: 3 } },
+  { id: uuidv7(), at, kind: "lesson", ref: "u01-1", data: {} },
+  { id: uuidv7(), at, kind: "time", ref: "session", data: { ms: 600_000 } },
+];
+
+const roundTrip = (value: unknown) => eventSchema.parse(JSON.parse(JSON.stringify(value)));
+
+describe("event schema", () => {
+  it.each(samples.map((e) => [e.kind, e] as const))("round-trips a %s event through JSON", (_kind, event) => {
+    expect(roundTrip(event)).toEqual(event);
+  });
+
+  it("rejects an id that is not a UUIDv7", () => {
+    expect(() => roundTrip({ ...samples[4], id: uuidv4() })).toThrow();
+  });
+
+  it("rejects an unknown kind", () => {
+    expect(() => roundTrip({ ...samples[4], kind: "streak" })).toThrow();
+  });
+
+  it("rejects a rating outside 1 to 4", () => {
+    const answer = samples[1];
+    expect(() => roundTrip({ ...answer, data: { mode: "tiles", result: "ok", rating: 5, ms: 1 } })).toThrow();
+  });
+
+  it("rejects data that belongs to another kind", () => {
+    expect(() => roundTrip({ ...samples[2], data: { score: 1, of: 2 } })).toThrow();
+  });
+
+  it("rejects a dialogue score above the question count", () => {
+    expect(() => roundTrip({ ...samples[3], data: { score: 4, of: 3 } })).toThrow();
+  });
+
+  it("rejects fractional milliseconds", () => {
+    expect(() => roundTrip({ ...samples[5], at: at + 0.5 })).toThrow();
+  });
+});

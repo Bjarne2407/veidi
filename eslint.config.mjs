@@ -14,4 +14,12 @@ export default defineConfig([
   eslintReact.configs["recommended-typescript"],
   reactHooks.configs.flat["recommended-latest"],
   jsxA11y.configs.recommended,
+  {
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_", ignoreRestSiblings: true },
+      ],
+    },
+  },
 ]);
