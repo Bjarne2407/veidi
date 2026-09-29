@@ -33,3 +33,6 @@ content/_internal/
 *.log
 .vscode/
 .idea/
+
+# keys
+*.pem
