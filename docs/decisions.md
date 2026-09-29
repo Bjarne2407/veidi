@@ -101,7 +101,7 @@ All **2026-09-30**. Detail in [plans](plans/README.md).
 | B2 | Contracts (`src/contracts`) and all dependencies land in the foundation (00) and are frozen after | Parallel plans never fight over shared files |
 | B3 | Models: Opus for the main orchestrator, Opus plan lead per worktree, Sonnet coder subagents per step (Opus coder for 01, 05, 08, 09 and C4–C7), Opus reviewers in fresh `claude -p` sessions | Judgment where it matters, cheap tokens for well-specified code; the domain, data-loss and Estonian-language plans get the stronger coder |
 | B4 | 4 plans in parallel, critical path first | Widest wave; keeps rate limits and the laptop comfortable |
-| B5 | Auto-merge on green (CI and no blocking review findings) | Later waves need earlier ones merged |
+| B5 | Auto-merge on green (CI and no blocking review findings). Until the account has GitHub Pro, the orchestrator does it: `gh pr merge --squash` only after `gh pr checks` is all green; the harness deny list is the only guard on `main`. **2026-09-30** | Later waves need earlier ones merged. Branch protection and GitHub auto-merge need Pro on a private repo; switch to them once Pro is active |
 | B6 | Workers run in auto mode with a deny list and hooks; blocked questions go to `docs/plans/blocked.md` | Nothing stalls on a prompt at night; product questions are never guessed |
 | B7 | Tests use Docker Postgres, one database per worktree | Close to production, isolated per worktree |
 | B8 | The content lane runs beside the app lane, one fresh session per stage | Validation never grades its own work |
