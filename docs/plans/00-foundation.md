@@ -22,8 +22,9 @@ Small PRs straight to `main` in the order below. No worktrees yet.
    = `git@github.com-privat:Bjarne2407/veidi.git` (private, empty on
    GitHub). Add `.gitignore` (incl. `.env*`, `content/_internal/`,
    `.claude/settings.local.json`), commit `docs/` as the first commit,
-   push, protect `main` (CI required, squash only) with `gh` as
-   Bjarne2407.
+   push, squash-only merges with `gh` as Bjarne2407. Branch protection
+   needs GitHub Pro on a private repo; until then the orchestrator
+   enforces green-before-merge (decision B5).
 2. Scaffold Next.js 16 (≥16.3.7), TypeScript, Tailwind, pnpm, Node 24 →
    verify: `pnpm build` passes; `pnpm dev` serves a blank page.
 3. Install every dependency the graph needs in one commit: better-auth,
@@ -66,7 +67,7 @@ Small PRs straight to `main` in the order below. No worktrees yet.
    custom rules → verify: each gate and each custom rule fails on a
    planted violation and passes after removing it.
 8. CI in GitHub Actions → verify: a PR runs every gate with Postgres as a
-   service and blocks merge on red.
+   service; a red PR is refused by the orchestrator's merge step (B5).
 9. Claude Code harness (below) → verify: each hook fires on a planted
    case; each skill runs once by hand.
 10. Dry run: `docs/plans/99-dry-run.md` (a `GET /api/health` route with a test)
