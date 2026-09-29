@@ -11,7 +11,8 @@ if (!url) throw new Error("DATABASE_URL is not set (see .env.example)");
 export default defineConfig({
   dialect: "postgresql",
   schema: "./src/server/db/schema.ts",
-  out: "./drizzle",
+  // DRIZZLE_OUT lets the drift check generate into a scratch copy.
+  out: process.env.DRIZZLE_OUT ?? "./drizzle",
   dbCredentials: { url },
   strict: true,
   verbose: true,

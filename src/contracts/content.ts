@@ -3,13 +3,17 @@
 import { z } from "zod";
 
 // Stable forever: events refer to them (decision A9).
-const idSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase letters, digits and dashes");
+const idSchema = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase letters, digits and dashes");
 export const itemIdSchema = idSchema;
 export const lessonIdSchema = idSchema;
 export const dialogueIdSchema = idSchema;
 
 // g: grammar, t: topic, s: sound. Mode tags (m:produce, …) are derived, never in content.
-export const tagSchema = z.string().regex(/^[gts]:[a-z0-9]+(-[a-z0-9]+)*$/, "g:, t: or s: plus a slug");
+export const tagSchema = z
+  .string()
+  .regex(/^[gts]:[a-z0-9]+(-[a-z0-9]+)*$/, "g:, t: or s: plus a slug");
 export const soundTagSchema = z.string().regex(/^s:[a-z0-9]+(-[a-z0-9]+)*$/, "s: plus a slug");
 export type Tag = z.infer<typeof tagSchema>;
 

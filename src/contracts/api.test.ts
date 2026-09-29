@@ -23,7 +23,13 @@ import {
 } from "@/contracts/api";
 import type { ProgressEvent } from "@/contracts/events";
 
-const event: ProgressEvent = { id: uuidv7(), at: 1_790_000_000_000, kind: "lesson", ref: "u01-1", data: {} };
+const event: ProgressEvent = {
+  id: uuidv7(),
+  at: 1_790_000_000_000,
+  kind: "lesson",
+  ref: "u01-1",
+  data: {},
+};
 const iso = "2026-09-30T08:15:00.000Z";
 
 const samples: [string, z.ZodType, unknown][] = [
@@ -40,7 +46,13 @@ const samples: [string, z.ZodType, unknown][] = [
       itemId: "u01-2-03",
       category: "estonian",
       note: "Sounds unnatural.",
-      context: { itemId: "u01-2-03", mode: "produce", answer: "Mida see on", path: "/session", appVersion: "3a09fd4" },
+      context: {
+        itemId: "u01-2-03",
+        mode: "produce",
+        answer: "Mida see on",
+        path: "/session",
+        appVersion: "3a09fd4",
+      },
     },
   ],
   [
@@ -61,14 +73,22 @@ const samples: [string, z.ZodType, unknown][] = [
   ],
   ["DELETE /api/account response", deleteAccountResponseSchema, { isDeleted: true }],
   ["PUT /api/admin/access request", putAccessRequestSchema, { signupMode: "public" }],
-  ["POST /api/admin/invites request", postInviteRequestSchema, { label: "Erasmus group", maxUses: 1 }],
+  [
+    "POST /api/admin/invites request",
+    postInviteRequestSchema,
+    { label: "Erasmus group", maxUses: 1 },
+  ],
   [
     "invite",
     inviteSchema,
     { code: "k3x9", label: "Erasmus group", maxUses: 1, uses: 0, revokedAt: null, createdAt: iso },
   ],
   ["PATCH /api/admin/reports request", patchReportRequestSchema, { isResolved: true }],
-  ["PATCH /api/admin/reports response", patchReportResponseSchema, { id: uuidv7(), resolvedAt: iso }],
+  [
+    "PATCH /api/admin/reports response",
+    patchReportResponseSchema,
+    { id: uuidv7(), resolvedAt: iso },
+  ],
   ["PATCH /api/admin/users request", patchUserRequestSchema, { isBanned: true, reason: "spam" }],
   ["PATCH /api/admin/users response", patchUserResponseSchema, { id: "usr_1", isBanned: true }],
 ];
@@ -83,7 +103,10 @@ describe("api schemas", () => {
   });
 
   it(`rejects a batch over ${MAX_EVENTS_PER_BATCH} events`, () => {
-    const events = Array.from({ length: MAX_EVENTS_PER_BATCH + 1 }, () => ({ ...event, id: uuidv7() }));
+    const events = Array.from({ length: MAX_EVENTS_PER_BATCH + 1 }, () => ({
+      ...event,
+      id: uuidv7(),
+    }));
     expect(() => postEventsRequestSchema.parse({ events })).toThrow();
   });
 
@@ -92,11 +115,19 @@ describe("api schemas", () => {
   });
 
   it("rejects a report category outside the five", () => {
-    const body = { itemId: null, category: "spam", note: "", context: { path: "/", appVersion: "x" } };
+    const body = {
+      itemId: null,
+      category: "spam",
+      note: "",
+      context: { path: "/", appVersion: "x" },
+    };
     expect(() => postReportRequestSchema.parse(body)).toThrow();
   });
 
   it("defaults a new invite to one use", () => {
-    expect(postInviteRequestSchema.parse({ label: "Kadri" })).toEqual({ label: "Kadri", maxUses: 1 });
+    expect(postInviteRequestSchema.parse({ label: "Kadri" })).toEqual({
+      label: "Kadri",
+      maxUses: 1,
+    });
   });
 });

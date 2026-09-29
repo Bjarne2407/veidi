@@ -110,7 +110,7 @@ export type SignupMode = z.infer<typeof signupModeSchema>;
 // PUT /api/admin/access
 export const putAccessRequestSchema = z.strictObject({ signupMode: signupModeSchema });
 export type PutAccessRequest = z.infer<typeof putAccessRequestSchema>;
-export const putAccessResponseSchema = putAccessRequestSchema;
+export const putAccessResponseSchema = z.strictObject({ signupMode: signupModeSchema });
 
 export const inviteSchema = z.strictObject({
   code: z.string().min(1),

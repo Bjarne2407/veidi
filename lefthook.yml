@@ -1,0 +1,31 @@
+# Pre-commit gates (plan 00, Gates table). CI runs the full set.
+pre-commit:
+  parallel: true
+  jobs:
+    - name: prettier
+      glob: "*.{ts,tsx,mjs,js,json,jsonc,css,md,yml,yaml}"
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    - name: eslint
+      glob: "*.{ts,tsx,mjs,js}"
+      run: pnpm exec eslint --fix --max-warnings=0 {staged_files}
+      stage_fixed: true
+    - name: typecheck
+      glob: "*.{ts,tsx}"
+      run: pnpm typecheck
+    - name: related-tests
+      glob: "*.{ts,tsx,mjs}"
+      run: pnpm exec vitest related --run --project unit --project ui --passWithNoTests {staged_files}
+    - name: gitleaks
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+    - name: content
+      glob: "content/**"
+      run: pnpm run --if-present content:check
+    - name: schema
+      glob: "src/server/db/schema.ts"
+      run: pnpm db:check && pnpm db:drift
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}

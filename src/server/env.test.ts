@@ -28,11 +28,15 @@ describe("parseEnv", () => {
   });
 
   it("treats empty values from a copied .env.example as unset", () => {
-    expect(() => parseEnv({ ...minimal, BETTER_AUTH_URL: "", OPERATOR_EMAIL: "", BREVO_API_KEY: "" })).not.toThrow();
+    expect(() =>
+      parseEnv({ ...minimal, BETTER_AUTH_URL: "", OPERATOR_EMAIL: "", BREVO_API_KEY: "" }),
+    ).not.toThrow();
   });
 
   it("names every missing required key in one readable message", () => {
-    expect(() => parseEnv({})).toThrow(/DATABASE_URL[\s\S]*BETTER_AUTH_SECRET[\s\S]*See \.env\.example/);
+    expect(() => parseEnv({})).toThrow(
+      /DATABASE_URL[\s\S]*BETTER_AUTH_SECRET[\s\S]*See \.env\.example/,
+    );
   });
 
   it("rejects a short auth secret with the fix in the message", () => {
@@ -40,7 +44,9 @@ describe("parseEnv", () => {
   });
 
   it("rejects a database url that is not postgres", () => {
-    expect(() => parseEnv({ ...minimal, DATABASE_URL: "mysql://localhost/veidi" })).toThrow(/DATABASE_URL/);
+    expect(() => parseEnv({ ...minimal, DATABASE_URL: "mysql://localhost/veidi" })).toThrow(
+      /DATABASE_URL/,
+    );
   });
 
   it("requires mail, operator, admin and impressum values in production", () => {

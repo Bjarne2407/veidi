@@ -1,0 +1,29 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/contracts/**/*.ts",
+    "src/domain/srs.ts",
+    "src/client/env.ts",
+    "src/test/**/*.ts",
+    "eslint/**/*.mjs"
+  ],
+  "project": ["src/**/*.{ts,tsx}", "eslint/**/*.{ts,mjs}"],
+  "ignoreDependencies": [
+    "@axe-core/playwright",
+    "@base-ui/react",
+    "@testing-library/dom",
+    "@testing-library/react",
+    "better-auth",
+    "class-variance-authority",
+    "cn",
+    "fake-indexeddb",
+    "idb",
+    "lucide-react",
+    "recharts",
+    "shadcn",
+    "tailwindcss",
+    "ts-fsrs",
+    "tsx",
+    "tw-animate-css"
+  ]
+}

@@ -20,7 +20,15 @@ const samples: Activity[] = [
       title: "Who you are",
       situation: "Meeting people.",
       grammar: "<p>olema</p>",
-      items: [{ id: "d01-03", et: "Ma olen tudeng.", en: "I'm a student.", tags: ["t:social"], words: ["mina"] }],
+      items: [
+        {
+          id: "d01-03",
+          et: "Ma olen tudeng.",
+          en: "I'm a student.",
+          tags: ["t:social"],
+          words: ["mina"],
+        },
+      ],
       shadow: [],
     },
   },
@@ -40,12 +48,17 @@ const samples: Activity[] = [
 const roundTrip = (value: unknown) => activitySchema.parse(JSON.parse(JSON.stringify(value)));
 
 describe("activity schema", () => {
-  it.each(samples.map((a) => [a.kind, a] as const))("round-trips a %s activity through JSON", (_kind, activity) => {
-    expect(roundTrip(activity)).toEqual(activity);
-  });
+  it.each(samples.map((a) => [a.kind, a] as const))(
+    "round-trips a %s activity through JSON",
+    (_kind, activity) => {
+      expect(roundTrip(activity)).toEqual(activity);
+    },
+  );
 
   it("rejects a card in a mode the planner never picks", () => {
-    expect(() => roundTrip({ kind: "card", id: "d01-06", mode: "speak", isExtra: false })).toThrow();
+    expect(() =>
+      roundTrip({ kind: "card", id: "d01-06", mode: "speak", isExtra: false }),
+    ).toThrow();
   });
 
   it("rejects a sound drill without pairs", () => {

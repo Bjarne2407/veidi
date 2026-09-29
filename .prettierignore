@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+drizzle/
+src/generated/
+public/audio/
+.claude/settings.local.json
+docs/
+.drizzle-drift/

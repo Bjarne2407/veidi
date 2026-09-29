@@ -36,3 +36,6 @@ content/_internal/
 
 # keys
 *.pem
+
+# drift check scratch (scripts/check-migration-drift.sh)
+.drizzle-drift/

@@ -1,0 +1,14 @@
+// Minimal Worker config so CI can run the OpenNext build and 14/18 the
+// preview. Plan 19 adds the custom domain, secrets and anything else deploy needs.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "veidi",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-09-30",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "veidi" }],
+}

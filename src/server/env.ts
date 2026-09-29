@@ -44,7 +44,8 @@ const envSchema = z
       "CONTACT_EMAIL",
     ] as const;
     for (const key of required) {
-      if (env[key] === undefined) ctx.addIssue({ code: "custom", path: [key], message: "required in production" });
+      if (env[key] === undefined)
+        ctx.addIssue({ code: "custom", path: [key], message: "required in production" });
     }
     if (env.ADMIN_USER_IDS.length === 0) {
       ctx.addIssue({ code: "custom", path: ["ADMIN_USER_IDS"], message: "required in production" });
@@ -60,7 +61,9 @@ export function parseEnv(source: Record<string, string | undefined>): ServerEnv 
     error: (issue) => (issue.input === undefined ? "missing" : undefined),
   });
   if (result.success) return result.data;
-  const lines = result.error.issues.map((issue) => `  ${issue.path.join(".") || "(env)"}: ${issue.message}`);
+  const lines = result.error.issues.map(
+    (issue) => `  ${issue.path.join(".") || "(env)"}: ${issue.message}`,
+  );
   throw new Error(`Invalid environment variables:\n${lines.join("\n")}\nSee .env.example.`);
 }
 
