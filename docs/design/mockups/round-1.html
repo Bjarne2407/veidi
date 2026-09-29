@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design round 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   TOKENS: one place. Map 1:1 onto Tailwind theme later.
+   ========================================================= */
+:root {
+  /* colour, light */
+  --paper: #F5F6F2;        /* cool off-white, not cream */
+  --paper-2: #ECEEE9;      /* raised surface */
+  --paper-3: #E2E5E1;
+  --ink: #1C2B4A;          /* deep ink blue, body text */
+  --ink-2: #4A5670;        /* secondary text */
+  --ink-3: #7C8599;        /* hints, placeholders */
+  --rule: #D6DAE0;
+  --accent: #4568CF;       /* rukkilill, cornflower */
+  --accent-ink: #FFFFFF;   /* text on accent */
+  --accent-soft: #E1E8FA;
+  --almost: #8F610E;       /* typo: birch-bark ochre */
+  --almost-soft: #F5ECD9;
+  --wrong: #A93847;
+  --wrong-soft: #F6E1E3;
+  --night: #1A2542;        /* summary C background */
+  --night-2: #25335A;
+
+  /* penguin */
+  --pg-body: #1C2B4A;
+  --pg-belly: #FBFBF8;
+  --pg-feet: #111C35;
+  --pg-beak: #E0A43A;
+  --pg-eye: #1C2B4A;
+  --pg-line: #1C2B4A;
+  --pg-fill: #FBFBF8;
+
+  /* system keyboard mock (not ours, just context) */
+  --kbd-bg: #D2D5DB;
+  --kbd-key: #FFFFFF;
+  --kbd-key-2: #ABB0BC;
+  --kbd-ink: #111111;
+
+  /* type scale: 12 14 16 20 24 32 40 48 */
+  --t-xs: 0.75rem;  --t-sm: 0.875rem; --t-md: 1rem;   --t-lg: 1.25rem;
+  --t-xl: 1.5rem;   --t-2xl: 2rem;    --t-3xl: 2.5rem; --t-4xl: 3rem;
+
+  /* spacing: 4-pt grid */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.22,.8,.3,1);
+  --dur-fast: 160ms; --dur: 280ms; --dur-slow: 600ms;
+
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121A2B; --paper-2: #1A2439; --paper-3: #222E47;
+    --ink: #E6E9EF; --ink-2: #A9B2C4; --ink-3: #737E95; --rule: #2A3550;
+    --accent: #8DA6F2; --accent-ink: #0F1626; --accent-soft: #223262;
+    --almost: #E4B660; --almost-soft: #3A2F1A;
+    --wrong: #F0909B; --wrong-soft: #40212A;
+    --night: #0D1422; --night-2: #1A2540;
+    --pg-body: #3A5189; --pg-belly: #E9ECF2; --pg-feet: #2A3C69; --pg-beak: #E8B557;
+    --pg-eye: #121A2B; --pg-line: #E6E9EF; --pg-fill: #1A2439;
+    --kbd-bg: #1E212B; --kbd-key: #454A58; --kbd-key-2: #2F333F; --kbd-ink: #F2F2F2;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121A2B; --paper-2: #1A2439; --paper-3: #222E47;
+  --ink: #E6E9EF; --ink-2: #A9B2C4; --ink-3: #737E95; --rule: #2A3550;
+  --accent: #8DA6F2; --accent-ink: #0F1626; --accent-soft: #223262;
+  --almost: #E4B660; --almost-soft: #3A2F1A;
+  --wrong: #F0909B; --wrong-soft: #40212A;
+  --night: #0D1422; --night-2: #1A2540;
+  --pg-body: #3A5189; --pg-belly: #E9ECF2; --pg-feet: #2A3C69; --pg-beak: #E8B557;
+  --pg-eye: #121A2B; --pg-line: #E6E9EF; --pg-fill: #1A2439;
+  --kbd-bg: #1E212B; --kbd-key: #454A58; --kbd-key-2: #2F333F; --kbd-ink: #F2F2F2;
+  color-scheme: dark;
+}
+
+/* variant tokens: type + shape */
+.v-a { --font-et: 'Literata', Georgia, serif; --font-ui: 'Hanken Grotesk', system-ui, sans-serif;
+       --et-style: normal; --et-weight: 500; --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-btn: 8px; }
+.v-b { --font-et: 'Schibsted Grotesk', system-ui, sans-serif; --font-ui: 'Schibsted Grotesk', system-ui, sans-serif;
+       --et-style: normal; --et-weight: 600; --r-sm: 12px; --r-md: 20px; --r-lg: 28px; --r-btn: 18px; }
+.v-c { --font-et: 'Newsreader', Georgia, serif; --font-ui: 'Figtree', system-ui, sans-serif;
+       --et-style: italic; --et-weight: 400; --r-sm: 999px; --r-md: 16px; --r-lg: 24px; --r-btn: 999px; }
+
+/* =========================================================
+   PRESENTATION PAGE
+   ========================================================= */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 var(--t-md)/1.5 'Hanken Grotesk', system-ui, sans-serif;
+  transition: background var(--dur), color var(--dur);
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.page-head { max-width: 1240px; margin: 0 auto; padding: var(--s-7) var(--s-4) var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-5); align-items: end; justify-content: space-between; }
+.page-head h1 { font: 500 var(--t-2xl)/1.15 'Literata', serif; margin: 0 0 var(--s-2); }
+.page-head p { margin: 0; max-width: 60ch; color: var(--ink-2); }
+.theme-toggle { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; gap: 2px; }
+.theme-toggle button { border: 0; background: none; padding: 6px 14px; border-radius: 999px; font-size: var(--t-sm); color: var(--ink-2); }
+.theme-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+.variant { max-width: 1240px; margin: 0 auto; padding: var(--s-6) var(--s-4) var(--s-7); border-top: 1px solid var(--rule); }
+.variant-head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); max-width: 72ch; }
+.variant-head h2 { margin: 0; font: 600 var(--t-xl)/1.2 var(--font-ui); }
+.variant-head h2 span { color: var(--ink-3); font-weight: 400; }
+.variant-head p { margin: 0; color: var(--ink-2); }
+.specimen { font-family: var(--font-et); font-style: var(--et-style); font-weight: var(--et-weight); font-size: var(--t-2xl); line-height: 1.2; margin-top: var(--s-2); }
+
+.phones { display: flex; gap: var(--s-6); overflow-x: auto; padding: var(--s-2) var(--s-1) var(--s-4); scroll-snap-type: x mandatory; }
+.phone-col { flex: none; display: grid; gap: var(--s-3); justify-items: center; scroll-snap-align: start; }
+.phone-col > .cap { font-size: var(--t-sm); color: var(--ink-2); }
+.states { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.states button { border: 1px solid var(--rule); background: none; border-radius: 999px; padding: 4px 12px; font-size: var(--t-xs); color: var(--ink-2); }
+.states button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+
+.peng-row { display: flex; flex-wrap: wrap; gap: var(--s-6); align-items: end; margin-top: var(--s-5); padding-top: var(--s-5); }
+.peng-row figure { margin: 0; display: grid; gap: var(--s-2); justify-items: center; }
+.peng-row figcaption { font-size: var(--t-xs); color: var(--ink-3); }
+.peng-row .big svg { width: 112px; height: 112px; }
+.small-set { display: flex; gap: var(--s-4); align-items: end; }
+.app-icon { box-shadow: inset 0 0 0 1px var(--rule); width: 64px; height: 64px; border-radius: 15px; display: grid; place-items: center; overflow: hidden; }
+.app-icon svg { width: 52px; height: 52px; }
+.tiny svg { width: 24px; height: 24px; }
+
+/* =========================================================
+   PHONE FRAME + SHARED COMPONENTS
+   ========================================================= */
+.phone {
+  width: 360px; height: 740px; border-radius: 46px; padding: 10px;
+  background: #0E1320; box-shadow: 0 0 0 1px var(--rule), 0 24px 48px -24px rgba(20,30,60,.35);
+}
+.screen {
+  position: relative; height: 100%; border-radius: 36px; overflow: hidden;
+  background: var(--paper); color: var(--ink); font-family: var(--font-ui);
+  display: flex; flex-direction: column; transition: background var(--dur-slow) var(--ease-out);
+}
+.statusbar { flex: none; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 6px 26px 0; font: 600 14px/1 system-ui, sans-serif; }
+.statusbar i { display: inline-block; width: 24px; height: 11px; border: 1.5px solid currentColor; border-radius: 3px; opacity: .8; }
+.scroll { flex: 1; overflow-y: auto; min-height: 0; }
+.et { font-family: var(--font-et); font-style: var(--et-style); font-weight: var(--et-weight); }
+
+.topbar { flex: none; display: flex; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-4); }
+.icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border: 0; background: none; border-radius: 999px; color: var(--ink-2); padding: 0; }
+.icon-btn svg { width: 20px; height: 20px; }
+.meter { flex: 1; height: 4px; background: var(--rule); border-radius: 99px; overflow: hidden; }
+.meter span { display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--accent); border-radius: inherit; }
+
+.btn { border: 0; border-radius: var(--r-btn); padding: 14px 20px; font-weight: 600; font-size: var(--t-md); line-height: 1.2; transition: transform var(--dur-fast), background var(--dur), opacity var(--dur); }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-accent { background: var(--accent); color: var(--accent-ink); }
+.btn-quiet { background: none; color: var(--ink-2); font-weight: 500; }
+.btn[disabled] { opacity: .35; cursor: default; }
+.btn-block { width: 100%; }
+
+/* keyboard mock */
+.kbd { background: var(--kbd-bg); padding: 8px 3px 26px; display: grid; gap: 10px; }
+.kbd .row { display: flex; justify-content: center; gap: 4px; }
+.kbd .k { flex: 0 0 29px; height: 40px; border: 0; border-radius: 5px; background: var(--kbd-key); color: var(--kbd-ink); font: 400 19px/1 system-ui, sans-serif; box-shadow: 0 1px 0 rgba(0,0,0,.25); padding: 0; }
+.kbd .k.wide { flex-basis: 42px; background: var(--kbd-key-2); font-size: 15px; }
+.kbd .k.space { flex: 0 0 180px; font-size: 14px; }
+.kbd .k:active { background: var(--kbd-key-2); }
+
+.answer { width: 100%; border: 0; background: none; color: var(--ink); outline: none; padding: 0; caret-color: var(--accent); }
+.answer::placeholder { color: var(--ink-3); opacity: 1; }
+.answer:read-only { caret-color: transparent; }
+
+.letter { border: 0; font-family: var(--font-et); font-style: normal; }
+
+/* feedback motion (shared) */
+@keyframes nudge { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-6px) } 60% { transform: translateX(4px) } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.08); opacity: 1 } 100% { transform: scale(1) } }
+@keyframes draw { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+@keyframes breathe { 0%,100% { transform: scale(1) } 50% { transform: scale(1.025, .985) } }
+@keyframes zz { 0% { opacity: 0; transform: translate(0,4px) } 30% { opacity: 1 } 100% { opacity: 0; transform: translate(6px,-10px) } }
+@keyframes wave { 0%,100% { transform: rotate(0) } 50% { transform: rotate(-14deg) } }
+.pg-zz { animation: zz 3s ease-in-out infinite; }
+.pg-zz.two { animation-delay: 1.5s; }
+.pg-asleep .pg-body-g { transform-origin: 50% 94%; animation: breathe 4s ease-in-out infinite; }
+.pg-encourage .pg-wave { transform-box: fill-box; transform-origin: 90% 90%; animation: wave 1.6s ease-in-out infinite; }
+
+.audio-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--accent); font-weight: 600; font-size: var(--t-sm); padding: 6px 0; }
+.audio-btn svg { width: 20px; height: 20px; }
+.audio-btn.playing svg .w { animation: pulseW .7s ease-in-out infinite alternate; }
+@keyframes pulseW { from { opacity: .25 } to { opacity: 1 } }
+
+/* =========================================================
+   VARIANT A: PABER
+   ========================================================= */
+.v-a .card-body { flex: 1; padding: var(--s-5) var(--s-5) var(--s-3); display: flex; flex-direction: column; gap: var(--s-2); min-height: 0; }
+.v-a .prompt-label { margin: 0; font-size: var(--t-sm); color: var(--ink-3); }
+.v-a .prompt { margin: 0 0 var(--s-5); font-size: var(--t-xl); line-height: 1.3; font-weight: 500; }
+.v-a .answer-line { position: relative; padding-bottom: 10px; }
+.v-a .answer-line::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--rule); }
+.v-a .answer-line::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; z-index: 1; }
+.v-a .answer { font-family: var(--font-et); font-size: var(--t-2xl); font-weight: 500; line-height: 1.25; resize: none; height: 2.5em; overflow: hidden; display: block; }
+.v-a .is-correct .answer-line::before { animation: draw var(--dur-slow) var(--ease-out) forwards; }
+.v-a .is-correct .answer { color: var(--accent); transition: color var(--dur-slow); }
+.v-a .is-almost .answer-line::after { background: var(--almost); }
+.v-a .is-wrong .answer-line { animation: nudge 320ms var(--ease-out); }
+.v-a .is-wrong .answer { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.v-a .fb { margin-top: var(--s-4); display: grid; gap: 4px; }
+.v-a .fb > * { animation: rise var(--dur) var(--ease-out) both; }
+.v-a .fb-title { font-weight: 600; }
+.v-a .is-correct .fb-title { color: var(--accent); }
+.v-a .is-almost .fb-title { color: var(--almost); }
+.v-a .is-wrong .fb-title { color: var(--wrong); }
+.v-a .fb-answer { font-family: var(--font-et); font-size: var(--t-xl); line-height: 1.3; font-weight: 500; }
+.v-a .fb-sub { font-size: var(--t-sm); color: var(--ink-2); }
+.v-a mark { background: none; color: var(--almost); box-shadow: inset 0 -2px 0 var(--almost); }
+.v-a .bar { display: flex; align-items: center; gap: 2px; padding: 6px 8px 6px 12px; border-top: 1px solid var(--rule); background: var(--paper); }
+.v-a .letter { width: 44px; height: 40px; background: none; color: var(--ink); font-size: var(--t-xl); border-radius: var(--r-sm); }
+.v-a .letter:active { background: var(--paper-2); }
+.v-a .bar .check { margin-left: auto; padding: 10px 18px; }
+
+.v-a .lesson { padding: var(--s-4) var(--s-5) var(--s-6); }
+.v-a .lesson .kicker { margin: 0; font-size: var(--t-sm); color: var(--ink-3); }
+.v-a .lesson h1 { font: 500 var(--t-2xl)/1.15 var(--font-et); margin: 4px 0 var(--s-4); letter-spacing: -.01em; }
+.v-a .lesson .note { font: 400 var(--t-md)/1.6 var(--font-et); color: var(--ink-2); margin: 0 0 var(--s-4); }
+.v-a .lesson .note b { color: var(--ink); font-weight: 600; }
+.v-a .example { border-left: 2px solid var(--accent); padding: 2px 0 2px var(--s-4); margin: 0 0 var(--s-6); display: grid; gap: 6px; }
+.v-a .example .et { font-size: var(--t-lg); line-height: 1.35; }
+.v-a .example .from { color: var(--ink-3); }
+.v-a .example .kas { color: var(--accent); }
+.v-a .lesson h2 { font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); margin: 0 0 var(--s-2); }
+.v-a .phrases { list-style: none; margin: 0; padding: 0; }
+.v-a .phrases li { padding: var(--s-4) 0; border-top: 1px solid var(--rule); display: grid; gap: 2px; }
+.v-a .phrases .et { font-size: var(--t-xl); line-height: 1.3; }
+.v-a .phrases .en { color: var(--ink-2); font-size: var(--t-sm); }
+.v-a .phrases .audio { display: flex; gap: var(--s-4); margin-top: 4px; }
+.v-a .lesson-foot { flex: none; padding: var(--s-3) var(--s-5) var(--s-5); border-top: 1px solid var(--rule); }
+
+.v-a .summary { flex: 1; padding: var(--s-5) var(--s-5) var(--s-4); display: flex; flex-direction: column; }
+.v-a .summary .peng svg { width: 104px; height: 104px; margin-left: -8px; }
+.v-a .summary h1 { font: 500 var(--t-4xl)/1.05 var(--font-et); margin: var(--s-3) 0 4px; letter-spacing: -.015em; }
+.v-a .summary .sub { margin: 0 0 var(--s-6); color: var(--ink-2); font-size: var(--t-lg); }
+.v-a .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: var(--s-2); }
+.v-a .week div { display: grid; gap: 6px; justify-items: center; font-size: var(--t-xs); color: var(--ink-3); }
+.v-a .week i { width: 12px; height: 12px; border-radius: 99px; border: 1.5px solid var(--rule); }
+.v-a .week .done i { background: var(--accent); border-color: var(--accent); }
+.v-a .week .today i { box-shadow: 0 0 0 3px var(--accent-soft); }
+.v-a .streak-line { font-weight: 600; margin: 0 0 var(--s-5); }
+.v-a .did { margin: 0; display: grid; grid-template-columns: 1fr auto; }
+.v-a .did dt, .v-a .did dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--rule); }
+.v-a .did dt { color: var(--ink-2); }
+.v-a .did dd { font-weight: 600; text-align: right; }
+.v-a .summary .actions { margin-top: auto; display: grid; gap: 4px; }
+
+/* =========================================================
+   VARIANT B: JÄÄ
+   ========================================================= */
+.v-b .screen { text-align: center; }
+.v-b .meter { height: 8px; background: var(--paper-3); }
+.v-b .card-body { flex: 1; padding: var(--s-3) var(--s-4); display: flex; flex-direction: column; gap: var(--s-4); min-height: 0; }
+.v-b .prompt-panel { background: var(--paper-2); border-radius: var(--r-lg); padding: var(--s-4) var(--s-4) var(--s-5); position: relative; }
+.v-b .prompt-panel .peng { position: absolute; left: 50%; top: -6px; transform: translate(-50%, -60%); }
+.v-b .prompt-panel .peng svg { width: 52px; height: 52px; }
+.v-b .prompt-label { margin: var(--s-3) 0 4px; font-size: var(--t-sm); color: var(--ink-3); }
+.v-b .prompt { margin: 0; font-size: var(--t-xl); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.v-b .answer-line { border: 2px solid var(--rule); border-radius: var(--r-md); padding: 14px 16px; transition: border-color var(--dur); }
+.v-b .answer-line:focus-within { border-color: var(--accent); }
+.v-b .answer { font-family: var(--font-et); font-weight: 600; font-size: var(--t-xl); text-align: center; letter-spacing: -.01em; }
+.v-b .is-wrong .answer-line { animation: nudge 320ms var(--ease-out); border-color: var(--wrong); }
+.v-b .is-correct .answer-line { border-color: var(--accent); }
+.v-b .is-almost .answer-line { border-color: var(--almost); }
+.v-b .bar { padding: 8px 12px; display: grid; gap: 8px; }
+.v-b .letters { display: flex; justify-content: center; gap: 8px; }
+.v-b .letter { width: 52px; height: 44px; border-radius: 14px; background: var(--paper-2); color: var(--ink); font-size: var(--t-xl); font-weight: 600; }
+.v-b .letter:active { background: var(--accent-soft); }
+.v-b .check { width: 100%; }
+.v-b .kbd-area { position: relative; }
+.v-b .sheet { position: absolute; left: 0; right: 0; bottom: 0; top: 0; padding: var(--s-5) var(--s-5) 34px; border-radius: 28px 28px 0 0; display: none; flex-direction: column; gap: 6px; text-align: left; }
+.v-b [data-state] .sheet { display: flex; animation: sheetUp var(--dur) var(--ease-out); }
+@keyframes sheetUp { from { transform: translateY(40%); opacity: .4 } to { transform: none; opacity: 1 } }
+.v-b .is-correct .sheet { background: var(--accent-soft); }
+.v-b .is-almost .sheet { background: var(--almost-soft); }
+.v-b .is-wrong .sheet { background: var(--wrong-soft); }
+.v-b .fb { display: grid; gap: 4px; }
+.v-b .fb-head { display: flex; align-items: center; gap: 10px; }
+.v-b .fb-badge { width: 32px; height: 32px; border-radius: 99px; display: grid; place-items: center; color: var(--paper); animation: pop 420ms var(--ease-out) both; }
+.v-b .fb-badge svg { width: 18px; height: 18px; }
+.v-b .is-correct .fb-badge { background: var(--accent); }
+.v-b .is-almost .fb-badge { background: var(--almost); }
+.v-b .is-wrong .fb-badge { background: var(--wrong); }
+.v-b .fb-title { font-size: var(--t-lg); font-weight: 700; }
+.v-b .is-correct .fb-title { color: var(--accent); }
+.v-b .is-almost .fb-title { color: var(--almost); }
+.v-b .is-wrong .fb-title { color: var(--wrong); }
+.v-b .fb-answer { font-family: var(--font-et); font-weight: 600; font-size: var(--t-xl); margin-top: 6px; }
+.v-b .fb-sub { color: var(--ink-2); font-size: var(--t-sm); }
+.v-b mark { background: var(--almost); color: var(--paper); border-radius: 4px; padding: 0 2px; }
+.v-b .sheet .btn { margin-top: auto; }
+.v-b .is-correct .sheet .btn { background: var(--accent); color: var(--accent-ink); }
+
+.v-b .lesson { padding: var(--s-2) var(--s-4) var(--s-6); display: grid; gap: var(--s-4); }
+.v-b .lesson .kicker { margin: 0; font-size: var(--t-sm); color: var(--ink-3); }
+.v-b .lesson h1 { font-size: var(--t-2xl); line-height: 1.1; margin: 0; letter-spacing: -.02em; font-weight: 700; }
+.v-b .note-panel { background: var(--accent-soft); border-radius: var(--r-lg); padding: var(--s-5) var(--s-4); display: grid; gap: var(--s-3); }
+.v-b .note-panel p { margin: 0; color: var(--ink-2); }
+.v-b .note-panel .et { font-size: var(--t-lg); color: var(--ink); line-height: 1.3; }
+.v-b .note-panel .arrow { color: var(--accent); font-size: var(--t-lg); line-height: 1; }
+.v-b .chip { display: inline-block; background: var(--accent); color: var(--accent-ink); border-radius: 8px; padding: 0 6px; }
+.v-b .phrases { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.v-b .phrases li { background: var(--paper-2); border-radius: var(--r-md); padding: var(--s-4); display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s-3); align-items: center; text-align: left; }
+.v-b .phrases .et { font-size: var(--t-lg); line-height: 1.25; }
+.v-b .phrases .en { color: var(--ink-2); font-size: var(--t-sm); grid-column: 1; }
+.v-b .phrases .audio { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; }
+.v-b .round { width: 44px; height: 44px; border-radius: 99px; border: 0; background: var(--paper); color: var(--accent); display: grid; place-items: center; padding: 0; font-size: 11px; font-weight: 700; }
+.v-b .round svg { width: 20px; height: 20px; }
+.v-b .round.playing { background: var(--accent); color: var(--accent-ink); }
+.v-b .round.playing svg .w { animation: pulseW .7s ease-in-out infinite alternate; }
+.v-b .lesson-foot { flex: none; padding: var(--s-3) var(--s-4) var(--s-5); }
+
+.v-b .summary { flex: 1; padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-4); }
+.v-b .night-panel { background: var(--paper-2); border-radius: var(--r-lg); padding: var(--s-5) var(--s-4) var(--s-4); display: grid; justify-items: center; }
+.v-b .night-panel .peng svg { width: 120px; height: 120px; }
+.v-b .floe { width: 150px; height: 14px; border-radius: 50%; background: var(--paper-3); margin-top: -10px; }
+.v-b .summary h1 { font-size: var(--t-3xl); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin: var(--s-4) 0 2px; }
+.v-b .summary .sub { margin: 0; color: var(--ink-2); }
+.v-b .streak { display: flex; align-items: center; justify-content: center; gap: var(--s-3); }
+.v-b .streak svg { width: 56px; height: 56px; }
+.v-b .streak p { margin: 0; text-align: left; }
+.v-b .streak b { display: block; font-size: var(--t-lg); }
+.v-b .streak span { font-size: var(--t-sm); color: var(--ink-2); }
+.v-b .stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--paper-2); border-radius: var(--r-md); }
+.v-b .stats div { padding: var(--s-3) 4px; display: grid; }
+.v-b .stats div + div { border-left: 2px solid var(--paper-2); }
+.v-b .stats b { font-size: var(--t-xl); font-weight: 700; }
+.v-b .stats span { font-size: var(--t-xs); color: var(--ink-2); }
+.v-b .summary .actions { margin-top: auto; display: grid; gap: 4px; }
+
+/* =========================================================
+   VARIANT C: TINT
+   ========================================================= */
+.v-c .topbar { padding-right: var(--s-2); }
+.v-c .ticks { flex: 1; display: flex; gap: 4px; }
+.v-c .ticks i { flex: 1; height: 3px; border-radius: 9px; background: var(--rule); }
+.v-c .ticks i.done { background: var(--ink); }
+.v-c .ticks i.now { background: var(--accent); }
+.v-c .card-screen .peng-live svg { width: 40px; height: 40px; }
+.v-c .card-body { flex: 1; padding: var(--s-4) var(--s-5) var(--s-4); display: flex; flex-direction: column; min-height: 0; position: relative; }
+.v-c .prompt-label { margin: 0; font-size: var(--t-sm); color: var(--ink-3); }
+.v-c .prompt { margin: 2px 0 0; font-size: var(--t-lg); font-weight: 500; line-height: 1.35; max-width: 22ch; }
+.v-c .answer-line { margin-top: auto; }
+.v-c .answer { font-family: var(--font-et); font-style: italic; font-size: var(--t-3xl); line-height: 1.1; letter-spacing: -.01em; }
+.v-c textarea.answer { resize: none; height: 2.3em; overflow: hidden; display: block; }
+.v-c .fb { display: grid; gap: 2px; min-height: 0; }
+.v-c .fb > * { animation: rise var(--dur) var(--ease-out) both; }
+.v-c .fb-title { font-weight: 700; font-size: var(--t-md); }
+.v-c .fb-answer { font-family: var(--font-et); font-style: italic; font-size: var(--t-2xl); line-height: 1.15; }
+.v-c .fb-sub { font-size: var(--t-sm); color: var(--ink-2); }
+.v-c mark { background: none; color: inherit; text-decoration: underline wavy var(--almost) 1.5px; text-underline-offset: 5px; }
+.v-c .card-screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(140% 90% at 50% 100%, var(--tint, transparent) 0%, transparent 70%); transition: opacity var(--dur-slow) var(--ease-out); }
+.v-c .is-correct.card-screen { --tint: var(--accent-soft); }
+.v-c .is-almost.card-screen { --tint: var(--almost-soft); }
+.v-c .is-wrong.card-screen { --tint: var(--wrong-soft); }
+.v-c [data-state].card-screen::after { opacity: 1; }
+.v-c .is-correct .fb-title { color: var(--accent); }
+.v-c .is-almost .fb-title { color: var(--almost); }
+.v-c .is-wrong .fb-title { color: var(--wrong); }
+.v-c .is-wrong .answer-line { animation: nudge 320ms var(--ease-out); }
+.v-c .is-wrong .answer { color: var(--ink-3); font-size: var(--t-xl); text-decoration: line-through 1.5px; }
+.v-c .is-correct .answer { color: var(--accent); }
+.v-c .is-correct .peng-live, .v-c .is-almost .peng-live { animation: bob 700ms var(--ease-out) 2; }
+.v-c .bar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; position: relative; z-index: 1; }
+.v-c .letter { width: 46px; height: 40px; border-radius: 999px; background: none; border: 1.5px solid var(--rule); color: var(--ink); font-family: var(--font-et); font-style: italic; font-size: var(--t-xl); }
+.v-c .letter:active { border-color: var(--accent); }
+.v-c .bar .check { margin-left: auto; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; }
+.v-c .bar .check svg { width: 22px; height: 22px; }
+.v-c .bar .check .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.v-c .kbd-area { position: relative; z-index: 1; }
+
+.v-c .lesson { padding: var(--s-2) var(--s-5) var(--s-6); }
+.v-c .lesson .kicker { margin: 0; font-size: var(--t-sm); color: var(--ink-3); }
+.v-c .lesson h1 { font-size: var(--t-xl); font-weight: 600; margin: 2px 0 var(--s-5); line-height: 1.2; }
+.v-c .demo { margin: 0 0 var(--s-4); }
+.v-c .demo .et { font-size: var(--t-3xl); line-height: 1.08; display: block; }
+.v-c .demo .kas { display: inline-block; color: var(--accent); }
+.v-c .demo.in .kas { animation: kasIn 900ms var(--ease-out) 300ms backwards; }
+@keyframes kasIn { from { opacity: 0; transform: translateX(-24px) } to { opacity: 1; transform: none } }
+.v-c .demo .en { display: block; color: var(--ink-3); margin-top: 6px; }
+.v-c .lesson .note { color: var(--ink-2); margin: 0 0 var(--s-6); line-height: 1.55; }
+.v-c .phrases { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+.v-c .phrases li { display: grid; grid-template-columns: auto 1fr; gap: 0 var(--s-3); align-items: start; }
+.v-c .phrases .et { font-size: var(--t-2xl); line-height: 1.1; grid-column: 2; }
+.v-c .phrases .en { color: var(--ink-2); font-size: var(--t-sm); grid-column: 2; }
+.v-c .phrases .audio { grid-column: 1; grid-row: 1 / span 2; display: grid; gap: 4px; }
+.v-c .ring { width: 40px; height: 40px; border-radius: 99px; border: 1.5px solid var(--rule); background: none; color: var(--ink); display: grid; place-items: center; padding: 0; }
+.v-c .ring svg { width: 18px; height: 18px; }
+.v-c .ring.slow { width: 40px; height: 22px; border: 0; font-size: 11px; color: var(--ink-3); font-weight: 600; }
+.v-c .ring.playing { border-color: var(--accent); color: var(--accent); }
+.v-c .ring.playing svg .w { animation: pulseW .7s ease-in-out infinite alternate; }
+.v-c .ring.slow.playing { color: var(--accent); }
+.v-c .lesson-foot { flex: none; padding: var(--s-3) var(--s-5) var(--s-5); }
+
+.v-c .night { background: var(--night); color: #E9ECF3;
+  --pg-line: #E9ECF3; --pg-fill: var(--night-2); --ink-2: #AEB7CB; --ink-3: #7F8AA3; --rule: #34426A; }
+.v-c .night .sky { position: relative; height: 250px; flex: none; }
+.v-c .night .star { position: absolute; width: 3px; height: 3px; border-radius: 9px; background: #E9ECF3; opacity: .55; }
+.v-c .night .moon { position: absolute; right: 44px; top: 36px; width: 34px; height: 34px; border-radius: 99px; box-shadow: -8px 6px 0 0 #F1E3B8; transform: rotate(-20deg); }
+.v-c .night .sky .peng { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
+.v-c .night .sky .peng svg { width: 150px; height: 150px; }
+.v-c .summary { flex: 1; padding: var(--s-4) var(--s-5) var(--s-4); display: flex; flex-direction: column; }
+.v-c .summary h1 { font: italic 400 var(--t-4xl)/1 var(--font-et); margin: 0 0 4px; }
+.v-c .summary .sub { margin: 0 0 var(--s-5); color: var(--ink-2); }
+.v-c .tally { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); }
+.v-c .tally svg { height: 30px; width: auto; }
+.v-c .tally span { font-size: var(--t-sm); color: var(--ink-2); }
+.v-c .summary .recap { margin: 0; line-height: 1.55; }
+.v-c .summary .actions { margin-top: auto; display: grid; gap: 4px; }
+.v-c .night .btn-primary { background: #E9ECF3; color: var(--night); }
+.v-c .night .btn-quiet { color: #AEB7CB; }
+
+@media (max-width: 420px) {
+  .phone { zoom: .86; }
+  .page-head { padding-top: var(--s-6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div>
+    <h1>Design round 1</h1>
+    <p>Three directions for the typing card, a new lesson and the session summary, plus the penguin. The palette is the same in all three. Type, layout and the penguin change. Every card works: type into it, tap the õ ä ö ü keys, or use the state buttons underneath.</p>
+  </div>
+  <div class="theme-toggle" role="group" aria-label="Colour theme">
+    <button data-theme-set="system" aria-pressed="true">System</button>
+    <button data-theme-set="light" aria-pressed="false">Light</button>
+    <button data-theme-set="dark" aria-pressed="false">Dark</button>
+  </div>
+</header>
+
+<!-- ======================= A ======================= -->
+<section class="variant v-a" id="a">
+  <div class="variant-head">
+    <h2>A <span>Paber</span></h2>
+    <p>A page, not an app. Literata for Estonian, Hanken Grotesk for the interface, left-aligned, no cards, hairlines only. The penguin is a pebble in a cornflower scarf. Quietest of the three.</p>
+    <div class="specimen et">Õhtu, äär, öö, üks, šokolaad, žürii</div>
+  </div>
+
+  <div class="phones">
+    <div class="phone-col">
+      <div class="phone"><div class="screen card-screen" data-card>
+        <div class="statusbar"><span>9:41</span><i></i></div>
+        <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.42"><span></span></div></div>
+        <div class="card-body">
+          <p class="prompt-label">Write in Estonian</p>
+          <p class="prompt">Do you speak English?</p>
+          <div class="answer-line"><textarea class="answer" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the Estonian" aria-label="Your answer"></textarea></div>
+          <div class="fb" aria-live="polite"></div>
+        </div>
+        <div class="kbd-area">
+          <div class="bar"><span data-letters></span><button class="btn btn-primary check" disabled>Check</button></div>
+          <div class="kbd"></div>
+        </div>
+      </div></div>
+      <div class="states" data-states></div>
+      <div class="cap">Typing card</div>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><i></i></div>
+        <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.2"><span></span></div></div>
+        <div class="scroll"><div class="lesson">
+          <p class="kicker">New lesson</p>
+          <h1>Asking yes-or-no questions</h1>
+          <p class="note">Put <b>kas</b> in front of a sentence and it becomes a yes-or-no question. Nothing else moves.</p>
+          <div class="example">
+            <span class="et from">Sa räägid eesti keelt.</span>
+            <span class="et"><span class="kas">Kas</span> sa räägid eesti keelt?</span>
+          </div>
+          <h2>Phrases</h2>
+          <ul class="phrases">
+            <li><span class="et">Kas sa räägid inglise keelt?</span><span class="en">Do you speak English?</span><span class="audio"><button class="audio-btn" data-say="Kas sa räägid inglise keelt?"><span data-icon="speaker"></span>Play</button><button class="audio-btn" data-say="Kas sa räägid inglise keelt?" data-slow><span data-icon="speaker"></span>Slow</button></span></li>
+            <li><span class="et">Jah, natuke.</span><span class="en">Yes, a little.</span><span class="audio"><button class="audio-btn" data-say="Jah, natuke."><span data-icon="speaker"></span>Play</button><button class="audio-btn" data-say="Jah, natuke." data-slow><span data-icon="speaker"></span>Slow</button></span></li>
+            <li><span class="et">Ma ei saa aru.</span><span class="en">I don't understand.</span><span class="audio"><button class="audio-btn" data-say="Ma ei saa aru."><span data-icon="speaker"></span>Play</button><button class="audio-btn" data-say="Ma ei saa aru." data-slow><span data-icon="speaker"></span>Slow</button></span></li>
+            <li><span class="et">Palun korda.</span><span class="en">Please say that again.</span><span class="audio"><button class="audio-btn" data-say="Palun korda."><span data-icon="speaker"></span>Play</button><button class="audio-btn" data-say="Palun korda." data-slow><span data-icon="speaker"></span>Slow</button></span></li>
+          </ul>
+        </div></div>
+        <div class="lesson-foot"><button class="btn btn-primary btn-block">Practise these</button></div>
+      </div></div>
+      <div class="cap">New lesson</div>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><i></i></div>
+        <div class="summary">
+          <div class="peng" data-peng="a:asleep"></div>
+          <h1 class="et">Homseni!</h1>
+          <p class="sub">Until tomorrow. That's today done.</p>
+          <div class="week" aria-hidden="true">
+            <div class="done"><i></i>E</div><div class="done"><i></i>T</div><div class="done"><i></i>K</div><div class="done today"><i></i>N</div><div><i></i>R</div><div><i></i>L</div><div><i></i>P</div>
+          </div>
+          <p class="streak-line">4 days in a row</p>
+          <dl class="did">
+            <dt>Time</dt><dd>10 min</dd>
+            <dt>Reviews</dt><dd>18</dd>
+            <dt>New phrases</dt><dd>4</dd>
+            <dt>Sound drill</dt><dd>õ and o</dd>
+          </dl>
+          <div class="actions">
+            <button class="btn btn-primary btn-block">Done</button>
+            <button class="btn btn-quiet btn-block">Keep going</button>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap">Session summary</div>
+    </div>
+  </div>
+
+  <div class="peng-row">
+    <figure class="big"><div data-peng="a:neutral"></div><figcaption>Neutral</figcaption></figure>
+    <figure class="big"><div data-peng="a:happy"></div><figcaption>Happy</figcaption></figure>
+    <figure class="big"><div data-peng="a:encourage"></div><figcaption>Encouraging</figcaption></figure>
+    <figure class="big"><div data-peng="a:asleep"></div><figcaption>Asleep</figcaption></figure>
+    <figure><div class="small-set"><div class="app-icon" style="background:#4568CF" data-peng="a:neutral"></div><div class="app-icon" style="background:#F5F6F2" data-peng="a:neutral"></div><div class="tiny" data-peng="a:neutral"></div></div><figcaption>App icon and 24 px</figcaption></figure>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="variant v-b" id="b">
+  <div class="variant-head">
+    <h2>B <span>Jää</span></h2>
+    <p>Friendlier and rounder. One typeface, Schibsted Grotesk, centred layout, soft tinted panels, feedback in a bottom sheet. The penguin is a chunky sticker with a rukkilill on its head. The streak is a flower that gains a petal each day of the week.</p>
+    <div class="specimen et">Õhtu, äär, öö, üks, šokolaad, žürii</div>
+  </div>
+
+  <div class="phones">
+    <div class="phone-col">
+      <div class="phone"><div class="screen card-screen" data-card>
+        <div class="statusbar"><span>9:41</span><i></i></div>
+        <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.42"><span></span></div></div>
+        <div class="card-body">
+          <div style="height:22px"></div>
+          <div class="prompt-panel">
+            <div class="peng peng-live" data-peng="b:neutral"></div>
+            <p class="prompt-label">Write in Estonian</p>
+            <p class="prompt">Do you speak English?</p>
+          </div>
+          <div class="answer-line"><input class="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here" aria-label="Your answer"></div>
+        </div>
+        <div class="kbd-area">
+          <div class="bar"><div class="letters" data-letters></div><button class="btn btn-accent check" disabled>Check</button></div>
+          <div class="kbd"></div>
+          <div class="sheet" aria-live="polite"><div class="fb"></div><button class="btn btn-primary btn-block continue">Continue</button></div>
+        </div>
+      </div></div>
+      <div class="states" data-states></div>
+      <div class="cap">Typing card</div>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><i></i></div>
+        <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.2"><span></span></div></div>
+        <div class="scroll"><div class="lesson">
+          <div><p class="kicker">New lesson</p><h1>Asking yes-or-no questions</h1></div>
+          <div class="note-panel">
+            <p>Put <b>kas</b> in front. Nothing else moves.</p>
+            <span class="et">Sa räägid eesti keelt.</span>
+            <span class="arrow" aria-hidden="true">↓</span>
+            <span class="et"><span class="chip">Kas</span> sa räägid eesti keelt?</span>
+          </div>
+          <ul class="phrases">
+            <li><span class="et">Kas sa räägid inglise keelt?</span><span class="en">Do you speak English?</span><span class="audio"><button class="round" aria-label="Play" data-say="Kas sa räägid inglise keelt?"><span data-icon="speaker"></span></button><button class="round" aria-label="Play slowly" data-say="Kas sa räägid inglise keelt?" data-slow>slow</button></span></li>
+            <li><span class="et">Jah, natuke.</span><span class="en">Yes, a little.</span><span class="audio"><button class="round" aria-label="Play" data-say="Jah, natuke."><span data-icon="speaker"></span></button><button class="round" aria-label="Play slowly" data-say="Jah, natuke." data-slow>slow</button></span></li>
+            <li><span class="et">Ma ei saa aru.</span><span class="en">I don't understand.</span><span class="audio"><button class="round" aria-label="Play" data-say="Ma ei saa aru."><span data-icon="speaker"></span></button><button class="round" aria-label="Play slowly" data-say="Ma ei saa aru." data-slow>slow</button></span></li>
+            <li><span class="et">Palun korda.</span><span class="en">Please say that again.</span><span class="audio"><button class="round" aria-label="Play" data-say="Palun korda."><span data-icon="speaker"></span></button><button class="round" aria-label="Play slowly" data-say="Palun korda." data-slow>slow</button></span></li>
+          </ul>
+        </div></div>
+        <div class="lesson-foot"><button class="btn btn-accent btn-block">Practise these</button></div>
+      </div></div>
+      <div class="cap">New lesson</div>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><i></i></div>
+        <div class="summary">
+          <div class="night-panel">
+            <div class="peng" data-peng="b:asleep"></div>
+            <div class="floe"></div>
+            <h1 class="et">Homseni!</h1>
+            <p class="sub">Until tomorrow. That's today done.</p>
+          </div>
+          <div class="streak"><span data-flower="4"></span><p><b>4-day streak</b><span>3 more petals for a full week</span></p></div>
+          <div class="stats">
+            <div><b>10</b><span>minutes</span></div>
+            <div><b>18</b><span>reviews</span></div>
+            <div><b>4</b><span>new phrases</span></div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary btn-block">Done</button>
+            <button class="btn btn-quiet btn-block">Keep going</button>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap">Session summary</div>
+    </div>
+  </div>
+
+  <div class="peng-row">
+    <figure class="big"><div data-peng="b:neutral"></div><figcaption>Neutral</figcaption></figure>
+    <figure class="big"><div data-peng="b:happy"></div><figcaption>Happy</figcaption></figure>
+    <figure class="big"><div data-peng="b:encourage"></div><figcaption>Encouraging</figcaption></figure>
+    <figure class="big"><div data-peng="b:asleep"></div><figcaption>Asleep</figcaption></figure>
+    <figure><div class="small-set"><div class="app-icon" style="background:#E1E8FA" data-peng="b:neutral"></div><div class="app-icon" style="background:#1C2B4A" data-peng="b:neutral"></div><div class="tiny" data-peng="b:neutral"></div></div><figcaption>App icon and 24 px</figcaption></figure>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="variant v-c" id="c">
+  <div class="variant-head">
+    <h2>C <span>Tint</span></h2>
+    <p>Estonian set in Newsreader italic, the way a dictionary marks the foreign word, with Figtree for the interface. What you type sits low, near your thumb. Feedback tints the whole screen from below, and the summary is a night scene. The penguin is a line drawing in a knitted tuttmüts.</p>
+    <div class="specimen et">Õhtu, äär, öö, üks, šokolaad, žürii</div>
+  </div>
+
+  <div class="phones">
+    <div class="phone-col">
+      <div class="phone"><div class="screen card-screen" data-card>
+        <div class="statusbar"><span>9:41</span><i></i></div>
+        <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="ticks" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i></div><div class="peng-live" data-peng="c:neutral"></div></div>
+        <div class="card-body">
+          <p class="prompt-label">Write in Estonian</p>
+          <p class="prompt">Do you speak English?</p>
+          <div class="answer-line"><textarea class="answer" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here" aria-label="Your answer"></textarea></div>
+          <div class="fb" aria-live="polite"></div>
+        </div>
+        <div class="kbd-area">
+          <div class="bar"><span data-letters style="display:flex;gap:6px"></span><button class="btn btn-accent check" disabled><span data-icon="arrow"></span><span class="lbl">Check</span></button></div>
+          <div class="kbd"></div>
+        </div>
+      </div></div>
+      <div class="states" data-states></div>
+      <div class="cap">Typing card</div>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone"><div class="screen">
+        <div class="statusbar"><span>9:41</span><i></i></div>
+        <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="ticks" aria-hidden="true"><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="scroll"><div class="lesson">
+          <p class="kicker">New lesson</p>
+          <h1>Asking yes-or-no questions</h1>
+          <p class="demo" data-demo><span class="et"><span class="kas">Kas</span> sa räägid eesti keelt?</span><span class="en">Do you speak Estonian?</span></p>
+          <p class="note">Put kas in front of a sentence and it becomes a yes-or-no question. Nothing else moves.</p>
+          <ul class="phrases">
+            <li><span class="et">Kas sa räägid inglise keelt?</span><span class="en">Do you speak English?</span><span class="audio"><button class="ring" aria-label="Play" data-say="Kas sa räägid inglise keelt?"><span data-icon="speaker"></span></button><button class="ring slow" data-say="Kas sa räägid inglise keelt?" data-slow>slow</button></span></li>
+            <li><span class="et">Jah, natuke.</span><span class="en">Yes, a little.</span><span class="audio"><button class="ring" aria-label="Play" data-say="Jah, natuke."><span data-icon="speaker"></span></button><button class="ring slow" data-say="Jah, natuke." data-slow>slow</button></span></li>
+            <li><span class="et">Ma ei saa aru.</span><span class="en">I don't understand.</span><span class="audio"><button class="ring" aria-label="Play" data-say="Ma ei saa aru."><span data-icon="speaker"></span></button><button class="ring slow" data-say="Ma ei saa aru." data-slow>slow</button></span></li>
+            <li><span class="et">Palun korda.</span><span class="en">Please say that again.</span><span class="audio"><button class="ring" aria-label="Play" data-say="Palun korda."><span data-icon="speaker"></span></button><button class="ring slow" data-say="Palun korda." data-slow>slow</button></span></li>
+          </ul>
+        </div></div>
+        <div class="lesson-foot"><button class="btn btn-primary btn-block">Practise these</button></div>
+      </div></div>
+      <div class="cap">New lesson</div>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone"><div class="screen night">
+        <div class="statusbar"><span>9:41</span><i></i></div>
+        <div class="sky">
+          <span class="star" style="left:40px;top:40px"></span><span class="star" style="left:120px;top:22px"></span><span class="star" style="left:90px;top:96px"></span><span class="star" style="left:220px;top:70px"></span><span class="star" style="left:30px;top:150px"></span><span class="star" style="left:290px;top:130px"></span>
+          <span class="moon"></span>
+          <div class="peng" data-peng="c:asleep"></div>
+        </div>
+        <div class="summary">
+          <h1>Homseni!</h1>
+          <p class="sub">Until tomorrow. That's today done.</p>
+          <div class="tally"><span data-tally="4"></span><span>4 days in a row</span></div>
+          <p class="recap">Ten minutes today. You reviewed 18 phrases, learned 4 new ones and practised hearing õ against o.</p>
+          <div class="actions">
+            <button class="btn btn-primary btn-block">Done</button>
+            <button class="btn btn-quiet btn-block">Keep going</button>
+          </div>
+        </div>
+      </div></div>
+      <div class="cap">Session summary</div>
+    </div>
+  </div>
+
+  <div class="peng-row">
+    <figure class="big"><div data-peng="c:neutral"></div><figcaption>Neutral</figcaption></figure>
+    <figure class="big"><div data-peng="c:happy"></div><figcaption>Happy</figcaption></figure>
+    <figure class="big"><div data-peng="c:encourage"></div><figcaption>Encouraging</figcaption></figure>
+    <figure class="big"><div data-peng="c:asleep"></div><figcaption>Asleep</figcaption></figure>
+    <figure><div class="small-set"><div class="app-icon" style="background:#F5F6F2;--pg-line:#1C2B4A;--pg-fill:#FBFBF8" data-peng="c:neutral"></div><div class="app-icon" style="background:#1A2542;--pg-line:#E9ECF3;--pg-fill:#25335A" data-peng="c:neutral"></div><div class="tiny" data-peng="c:neutral"></div></div><figcaption>App icon and 24 px</figcaption></figure>
+  </div>
+</section>
+
+<script>
+/* ---------- icons ---------- */
+const ICONS = {
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  speaker: '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path class="w" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  dot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>'
+};
+document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = ICONS[el.dataset.icon]);
+
+/* ---------- penguins ---------- */
+const mirror = s => `<g transform="translate(100 0) scale(-1 1)">${s}</g>`;
+const zz = `<text class="pg-zz" x="74" y="22" font-family="system-ui" font-weight="700" font-size="13" fill="var(--accent)">z</text><text class="pg-zz two" x="82" y="12" font-family="system-ui" font-weight="700" font-size="10" fill="var(--accent)">z</text>`;
+
+function penA(p) {
+  const fDown = 'M21 56 C13 63 12 74 15 81 C20 76 23 67 23 59 Z';
+  const fUp = 'M22 55 C14 50 9 42 10 35 C16 39 21 46 24 51 Z';
+  const eyes = p === 'happy' ? '<path d="M40.5 40 q2.8 -3.8 5.6 0 M53.9 40 q2.8 -3.8 5.6 0" stroke="var(--pg-eye)" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+    : p === 'asleep' ? '<path d="M40.5 38.5 q2.8 2.8 5.6 0 M53.9 38.5 q2.8 2.8 5.6 0" stroke="var(--pg-eye)" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="43.3" cy="38.5" r="2.6" fill="var(--pg-eye)"/><circle cx="56.7" cy="38.5" r="2.6" fill="var(--pg-eye)"/>';
+  const left = p === 'happy' ? fUp : fDown;
+  const right = (p === 'happy') ? `<path d="${fUp}" fill="var(--pg-body)"/>` : p === 'encourage' ? `<path class="pg-wave" d="${fUp}" fill="var(--pg-body)"/>` : `<path d="${fDown}" fill="var(--pg-body)"/>`;
+  return `<svg viewBox="0 0 100 100" class="pg-${p}" role="img" aria-label="Penguin, ${p}"><g class="pg-body-g">
+    <ellipse cx="41" cy="94" rx="6" ry="2.6" fill="var(--pg-feet)"/><ellipse cx="59" cy="94" rx="6" ry="2.6" fill="var(--pg-feet)"/>
+    <path d="${left}" fill="var(--pg-body)"/>${mirror(right)}
+    <path d="M50 14 C72 14 81 38 81 60 C81 82 68 94 50 94 C32 94 19 82 19 60 C19 38 28 14 50 14Z" fill="var(--pg-body)"/>
+    <ellipse cx="50" cy="40" rx="18" ry="14" fill="var(--pg-belly)"/><ellipse cx="50" cy="72" rx="21" ry="20" fill="var(--pg-belly)"/>
+    <path d="M19.5 51 C35 57.5 65 57.5 80.5 51 L80.5 58.5 C65 65 35 65 19.5 58.5 Z" fill="var(--accent)"/>
+    <path d="M61 59 L69.5 58 L72 74 L64 75 Z" fill="var(--accent)"/>
+    <path d="M65 75 v3 M68 74.6 v3 M71 74.2 v3" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/>
+    ${eyes}<path d="M46 44.5 Q50 43 54 44.5 L50 49.5 Z" fill="var(--pg-beak)"/>
+  </g>${p === 'asleep' ? zz : ''}</svg>`;
+}
+
+function flower(cx, cy, r, petals = 7, filled = 7, center = 'var(--pg-eye)') {
+  let s = '';
+  for (let i = 0; i < petals; i++) {
+    const a = (360 / petals) * i;
+    const on = i < filled;
+    s += `<ellipse cx="${cx}" cy="${cy - r}" rx="${r * .42}" ry="${r * .78}" transform="rotate(${a} ${cx} ${cy})" fill="${on ? 'var(--accent)' : 'none'}" stroke="${on ? 'none' : 'var(--rule)'}" stroke-width="${r * .12}"/>`;
+  }
+  return s + `<circle cx="${cx}" cy="${cy}" r="${r * .32}" fill="${center}"/>`;
+}
+
+function penB(p) {
+  const fDown = 'M23 50 q-10 10 -7 27 q8 -4 9 -15 z';
+  const fUp = 'M24 50 q-12 -5 -15 -19 q11 1 17 11 z';
+  const eyes = p === 'happy' ? '<path d="M38 40 q4 -5 8 0 M54 40 q4 -5 8 0" stroke="var(--pg-eye)" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : p === 'asleep' ? '<path d="M38 38.5 q4 3.5 8 0 M54 38.5 q4 3.5 8 0" stroke="var(--pg-eye)" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="42" cy="38.5" r="4.2" fill="var(--pg-eye)"/><circle cx="58" cy="38.5" r="4.2" fill="var(--pg-eye)"/><circle cx="43.4" cy="37" r="1.3" fill="#fff"/><circle cx="59.4" cy="37" r="1.3" fill="#fff"/>';
+  const head = p === 'encourage' ? '' : p === 'asleep' ? `<g transform="rotate(35 72 18)">${flower(72, 18, 6)}</g>` : flower(71, 16, 6);
+  const right = p === 'happy' ? `<path d="${fUp}" fill="var(--pg-body)"/>`
+    : p === 'encourage' ? `<g class="pg-wave"><path d="${fUp}" fill="var(--pg-body)"/><line x1="9" y1="31" x2="6" y2="22" stroke="var(--pg-body)" stroke-width="1.6" stroke-linecap="round"/>${flower(6, 18, 5.5)}</g>`
+    : `<path d="${fDown}" fill="var(--pg-body)"/>`;
+  return `<svg viewBox="0 0 100 100" class="pg-${p}" role="img" aria-label="Penguin, ${p}"><g class="pg-body-g">
+    <rect x="33" y="87" width="13" height="7" rx="3.5" fill="var(--pg-beak)"/><rect x="54" y="87" width="13" height="7" rx="3.5" fill="var(--pg-beak)"/>
+    <path d="${p === 'happy' ? fUp : fDown}" fill="var(--pg-body)"/>${mirror(right)}
+    <rect x="22" y="12" width="56" height="80" rx="28" fill="var(--pg-body)"/>
+    <circle cx="41.5" cy="39" r="11.5" fill="var(--pg-belly)"/><circle cx="58.5" cy="39" r="11.5" fill="var(--pg-belly)"/>
+    <rect x="32" y="40" width="36" height="46" rx="18" fill="var(--pg-belly)"/>
+    ${eyes}<rect x="45" y="45" width="10" height="5.5" rx="2.75" fill="var(--pg-beak)"/>
+    ${head}
+  </g>${p === 'asleep' ? zz : ''}</svg>`;
+}
+
+function penC(p) {
+  const L = 'stroke="var(--pg-line)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  const fDown = 'M29 54 C22 62 20 70 22 77';
+  const fUp = 'M29 52 C22 46 18 40 17 32';
+  const eyes = p === 'happy' ? `<path d="M40 40 q3 -4 6 0 M54 40 q3 -4 6 0" ${L} fill="none" stroke-width="2.4"/>`
+    : p === 'asleep' ? `<path d="M40 38.5 q3 3 6 0 M54 38.5 q3 3 6 0" ${L} fill="none" stroke-width="2.4"/>`
+    : '<circle cx="43" cy="39" r="2.5" fill="var(--pg-line)"/><circle cx="57" cy="39" r="2.5" fill="var(--pg-line)"/>';
+  const hat = p === 'asleep'
+    ? `<g transform="rotate(-18 50 24)"><path d="M31 31 C33 17 42 11 50 11 C58 11 67 17 69 31 C57 27 43 27 31 31Z" fill="var(--accent)" ${L}/><path d="M50 11 C60 6 70 10 74 18" ${L} fill="none"/><circle cx="76" cy="21" r="4.5" fill="var(--accent)" ${L}/></g>`
+    : `<path d="M31 31 C33 17 42 11 50 11 C58 11 67 17 69 31 C57 27 43 27 31 31Z" fill="var(--accent)" ${L}/><path d="M38 17 v10 M44 13.5 v12.5 M50 12 v14 M56 13.5 v12.5 M62 17 v10" stroke="var(--pg-line)" stroke-width="1.3" opacity=".5"/><circle cx="50" cy="8" r="5" fill="var(--accent)" ${L}/>`;
+  const right = p === 'happy' ? `<path d="${fUp}" ${L} fill="none"/>` : p === 'encourage' ? `<path class="pg-wave" d="${fUp}" ${L} fill="none"/>` : `<path d="${fDown}" ${L} fill="none"/>`;
+  return `<svg viewBox="0 0 100 100" class="pg-${p}" role="img" aria-label="Penguin, ${p}"><g class="pg-body-g">
+    <path d="M50 15 C65 15 72 28 72 43 C72 59 79 72 75 84 C72 92 62 93 50 93 C38 93 28 92 25 84 C21 72 28 59 28 43 C28 28 35 15 50 15Z" fill="var(--pg-fill)" ${L}/>
+    <path d="M38 50 C33 64 34 80 41 91 M62 50 C67 64 66 80 59 91" ${L} fill="none" stroke-width="2" opacity=".55"/>
+    <path d="${p === 'happy' ? fUp : fDown}" ${L} fill="none"/>${mirror(right)}
+    <path d="M42 93 l-5 3 M58 93 l5 3" ${L}/>
+    ${eyes}<path d="M46.5 44 L50 48.5 L53.5 44 Z" fill="var(--pg-beak)" ${L} stroke-width="1.8"/>
+    ${hat}
+  </g>${p === 'asleep' ? zz.replace(/x="74"/, 'x="12"').replace(/x="82"/, 'x="4"') : ''}</svg>`;
+}
+const PEN = { a: penA, b: penB, c: penC };
+function drawPeng(el) { const [v, p] = el.dataset.peng.split(':'); el.innerHTML = PEN[v](p); }
+document.querySelectorAll('[data-peng]').forEach(drawPeng);
+
+/* streak flower (B) and tally (C) */
+document.querySelectorAll('[data-flower]').forEach(el => {
+  el.innerHTML = `<svg viewBox="0 0 40 40" role="img" aria-label="${el.dataset.flower} of 7 petals">${flower(20, 20, 8.5, 7, +el.dataset.flower, 'var(--ink)')}</svg>`;
+});
+document.querySelectorAll('[data-tally]').forEach(el => {
+  const n = +el.dataset.tally; let s = '';
+  for (let i = 0; i < Math.min(n, 4); i++) s += `<path d="M${4 + i * 9} 4 l${i % 2 ? -1 : 1} 22" />`;
+  if (n >= 5) s += '<path d="M0 22 L38 6"/>';
+  el.innerHTML = `<svg viewBox="0 0 44 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" role="img" aria-label="${n} days">${s}</svg>`;
+});
+
+/* ---------- theme toggle ---------- */
+document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => {
+  const v = b.dataset.themeSet;
+  if (v === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = v;
+  document.querySelectorAll('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  try { localStorage.setItem('er-theme', v); } catch (e) {}
+}));
+try { const t = localStorage.getItem('er-theme'); if (t) document.querySelector(`[data-theme-set="${t}"]`)?.click(); } catch (e) {}
+
+/* ---------- typing card ---------- */
+const TARGET = 'Kas sa räägid inglise keelt?';
+const norm = s => s.toLowerCase().replace(/[.,!?;:"'¿¡]/g, '').replace(/\s+/g, ' ').trim();
+const bare = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function grade(v) {
+  const n = norm(v), t = norm(TARGET);
+  if (n === t) return 'correct';
+  if (bare(n) === bare(t) || lev(n, t) <= 1) return 'almost';
+  return 'wrong';
+}
+function marked(v) {
+  const n = norm(v), t = norm(TARGET);
+  let out = '';
+  for (let i = 0; i < t.length; i++) {
+    let c = i === 0 ? t[i].toUpperCase() : t[i];
+    out += (n.length === t.length && n[i] !== t[i]) ? `<mark>${c}</mark>` : c;
+  }
+  return out + '?';
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PRESETS = { empty: '', correct: 'kas sa räägid inglise keelt', almost: 'kas sa raagid inglise keelt', wrong: 'kas sina rääkida inglise' };
+const KB = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+
+document.querySelectorAll('[data-card]').forEach(card => {
+  const v = card.closest('.variant').id;
+  const input = card.querySelector('.answer');
+  const check = card.querySelector('.check');
+  const fb = card.querySelector('.fb');
+  const live = card.querySelector('.peng-live');
+  const cont = card.querySelector('.continue');
+  const col = card.closest('.phone-col');
+  let state = null;
+
+  // letter bar
+  const lb = card.querySelector('[data-letters]');
+  lb.innerHTML = ['õ', 'ä', 'ö', 'ü'].map(c => `<button class="letter" data-ch="${c}" aria-label="Insert ${c}">${c}</button>`).join('');
+  // keyboard mock
+  const kbd = card.querySelector('.kbd');
+  kbd.innerHTML = KB.map((r, i) => `<div class="row">${i === 2 ? '<button class="k wide" tabindex="-1" aria-hidden="true">⇧</button>' : ''}${[...r].map(c => `<button class="k" tabindex="-1" data-ch="${c}">${c}</button>`).join('')}${i === 2 ? '<button class="k wide" tabindex="-1" data-bs aria-label="Delete">⌫</button>' : ''}</div>`).join('')
+    + '<div class="row"><button class="k wide" tabindex="-1" aria-hidden="true">123</button><button class="k space" tabindex="-1" data-ch=" ">space</button><button class="k wide" tabindex="-1" data-enter aria-label="Return">⏎</button></div>';
+
+  const sync = () => {
+    check.disabled = !input.value.trim() && !state;
+    const lbl = check.querySelector('.lbl');
+    const text = state ? 'Continue' : 'Check';
+    if (lbl) lbl.textContent = text; else check.textContent = text;
+  };
+  const insert = ch => {
+    if (state) return;
+    const s = input.selectionStart ?? input.value.length, e = input.selectionEnd ?? s;
+    input.value = input.value.slice(0, s) + ch + input.value.slice(e);
+    input.setSelectionRange(s + ch.length, s + ch.length);
+    sync();
+  };
+  lb.addEventListener('mousedown', e => e.preventDefault());
+  lb.addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (b) { insert(b.dataset.ch); input.focus(); } });
+  kbd.addEventListener('mousedown', e => e.preventDefault());
+  kbd.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ch) insert(b.dataset.ch);
+    else if ('bs' in b.dataset && !state) { const s = input.selectionStart; if (s > 0) { input.value = input.value.slice(0, s - 1) + input.value.slice(input.selectionEnd); input.setSelectionRange(s - 1, s - 1); } sync(); }
+    else if ('enter' in b.dataset) act();
+  });
+  input.addEventListener('input', sync);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); act(); } });
+
+  function show(s) {
+    state = s;
+    card.classList.remove('is-correct', 'is-almost', 'is-wrong');
+    delete card.dataset.state;
+    input.readOnly = !!s;
+    if (!s) { fb.innerHTML = ''; if (live) { live.dataset.peng = v + ':neutral'; drawPeng(live); } sync(); return; }
+    void card.offsetWidth; // restart animations
+    card.classList.add('is-' + s); card.dataset.state = s;
+    const val = input.value;
+    const badge = v === 'b' ? `<span class="fb-badge">${ICONS[s === 'correct' ? 'check' : s === 'almost' ? 'dot' : 'x']}</span>` : '';
+    const head = t => v === 'b' ? `<div class="fb-head">${badge}<span class="fb-title">${t}</span></div>` : `<span class="fb-title">${t}</span>`;
+    if (s === 'correct') fb.innerHTML = head('Õige! Correct.') + (v === 'b' ? `<span class="fb-sub">Kas sa räägid inglise keelt?</span>` : '');
+    if (s === 'almost') fb.innerHTML = head('Almost. Check the marked letters.') + `<span class="fb-answer">${marked(val)}</span><span class="fb-sub">Counts as right. Typos don't cost you the card.</span>`;
+    if (s === 'wrong') fb.innerHTML = head('Not quite. The answer is') + `<span class="fb-answer">${TARGET}</span><span class="fb-sub">You wrote: ${esc(val)}</span>`;
+    if (live) { live.dataset.peng = v + ':' + (s === 'correct' ? 'happy' : s === 'almost' ? 'encourage' : 'neutral'); drawPeng(live); }
+    try { navigator.vibrate?.(s === 'correct' ? 12 : s === 'wrong' ? [20, 60, 20] : 12); } catch (e) {}
+    sync();
+    col.querySelectorAll('[data-states] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s));
+  }
+  function act() {
+    if (state) { input.value = ''; show(null); input.focus({ preventScroll: true }); col.querySelectorAll('[data-states] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === 'empty')); return; }
+    if (input.value.trim()) show(grade(input.value));
+  }
+  check.addEventListener('click', act);
+  cont?.addEventListener('click', act);
+
+  const st = col.querySelector('[data-states]');
+  st.innerHTML = ['empty', 'correct', 'almost', 'wrong'].map(s => `<button data-s="${s}" aria-pressed="${s === 'empty'}">${s === 'almost' ? 'Typo' : s[0].toUpperCase() + s.slice(1)}</button>`).join('');
+  st.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    input.value = PRESETS[b.dataset.s]; show(null);
+    if (b.dataset.s !== 'empty') show(b.dataset.s);
+    st.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  sync();
+});
+
+/* ---------- audio buttons (animation; speaks if the browser has an Estonian voice) ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-say]'); if (!b) return;
+  const slow = 'slow' in b.dataset;
+  b.classList.add('playing');
+  setTimeout(() => b.classList.remove('playing'), slow ? 2200 : 1400);
+  try {
+    const voice = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith('et'));
+    if (voice) { const u = new SpeechSynthesisUtterance(b.dataset.say); u.voice = voice; u.lang = voice.lang; u.rate = slow ? .65 : 1; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+  } catch (err) {}
+});
+
+/* lesson C: "kas" slides in when the screen comes into view */
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .6 });
+document.querySelectorAll('[data-demo]').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

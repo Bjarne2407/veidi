@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# next.js / opennext / wrangler
+.next/
+out/
+.open-next/
+.wrangler/
+next-env.d.ts
+
+# build and test output
+build/
+dist/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+*.tsbuildinfo
+
+# env files (never commit secrets; .env.example is the documented list)
+.env*
+!.env.example
+
+# EKI word lists: database right, internal coverage checks only (L7)
+content/_internal/
+
+# personal Claude Code settings
+.claude/settings.local.json
+
+# os and editor
+.DS_Store
+*.log
+.vscode/
+.idea/

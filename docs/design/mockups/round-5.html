@@ -1,0 +1,1949 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veidi round 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   TOKENS: one place. Map 1:1 onto Tailwind theme later.
+   ========================================================= */
+:root {
+  /* colour, light */
+  --paper: #F5F6F2;        /* cool off-white, not cream */
+  --paper-2: #ECEEE9;      /* panels */
+  --paper-3: #E2E5E1;      /* panel on panel, floe */
+  --ink: #1C2B4A;          /* deep ink blue, body text */
+  --ink-2: #4A5670;        /* secondary text */
+  --ink-3: #7C8599;        /* hints, placeholders */
+  --rule: #D6DAE0;
+  --accent: #4568CF;       /* rukkilill, cornflower */
+  --accent-ink: #FFFFFF;   /* text on accent */
+  --accent-soft: #E1E8FA;
+  --almost: #8F610E;       /* typo: birch-bark ochre */
+  --almost-soft: #F5ECD9;
+  --wrong: #A93847;
+  --wrong-soft: #F6E1E3;
+  --scrim: rgba(28, 43, 74, .38);
+  --snow: #B9C6E6;         /* seasonal snowfall only */
+
+  /* penguin */
+  --pg-body: #1C2B4A;
+  --pg-belly: #FBFBF8;
+  --pg-beak: #E0A43A;
+  --pg-eye: #1C2B4A;
+
+  /* system keyboard mock (not ours, just context) */
+  --kbd-bg: #D2D5DB; --kbd-key: #FFFFFF; --kbd-key-2: #ABB0BC; --kbd-ink: #111111;
+  /* browser chrome mock for desktop frames (not ours) */
+  --chrome: #DEE1E6; --chrome-2: #FFFFFF; --chrome-ink: #3C4043;
+
+  /* type: Schibsted Grotesk only. Scale 12 14 16 20 24 32 40 48 */
+  --font: 'Schibsted Grotesk', system-ui, sans-serif;
+  --t-xs: 0.75rem;  --t-sm: 0.875rem; --t-md: 1rem;   --t-lg: 1.25rem;
+  --t-xl: 1.5rem;   --t-2xl: 2rem;    --t-3xl: 2.5rem; --t-4xl: 3rem;
+
+  /* spacing: 4-pt grid */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+
+  /* radii: tile < field/card < panel < sheet */
+  --r-sm: 12px; --r-tile: 14px; --r-btn: 18px; --r-md: 20px; --r-lg: 28px; --r-pill: 999px;
+
+  /* layout widths (tablet 768+, desktop 1024+) */
+  --w-exercise: 560px;     /* exercises, forms: one focused column */
+  --w-tablet: 600px;       /* tablet: the phone layout, bigger, centred */
+  --w-reading: 640px;      /* dialogue */
+  --w-page: 1040px;        /* overview screens: two columns */
+
+  /* motion */
+  --ease-out: cubic-bezier(.22,.8,.3,1);
+  --dur-fast: 160ms; --dur: 280ms; --dur-slow: 600ms;
+
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121A2B; --paper-2: #1A2439; --paper-3: #222E47;
+    --ink: #E6E9EF; --ink-2: #A9B2C4; --ink-3: #737E95; --rule: #2A3550;
+    --accent: #8DA6F2; --accent-ink: #0F1626; --accent-soft: #223262;
+    --almost: #E4B660; --almost-soft: #3A2F1A;
+    --wrong: #F0909B; --wrong-soft: #40212A; --scrim: rgba(5, 9, 18, .6); --snow: rgba(230, 233, 239, .55);
+    --pg-body: #3A5189; --pg-belly: #E9ECF2; --pg-beak: #E8B557; --pg-eye: #121A2B;
+    --kbd-bg: #1E212B; --kbd-key: #454A58; --kbd-key-2: #2F333F; --kbd-ink: #F2F2F2;
+    --chrome: #1F2330; --chrome-2: #2C3242; --chrome-ink: #C9CDD6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121A2B; --paper-2: #1A2439; --paper-3: #222E47;
+  --ink: #E6E9EF; --ink-2: #A9B2C4; --ink-3: #737E95; --rule: #2A3550;
+  --accent: #8DA6F2; --accent-ink: #0F1626; --accent-soft: #223262;
+  --almost: #E4B660; --almost-soft: #3A2F1A;
+  --wrong: #F0909B; --wrong-soft: #40212A; --scrim: rgba(5, 9, 18, .6); --snow: rgba(230, 233, 239, .55);
+  --pg-body: #3A5189; --pg-belly: #E9ECF2; --pg-beak: #E8B557; --pg-eye: #121A2B;
+  --kbd-bg: #1E212B; --kbd-key: #454A58; --kbd-key-2: #2F333F; --kbd-ink: #F2F2F2;
+  --chrome: #1F2330; --chrome-2: #2C3242; --chrome-ink: #C9CDD6;
+  color-scheme: dark;
+}
+
+/* =========================================================
+   PRESENTATION PAGE + DEVICE FRAMES
+   ========================================================= */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-md)/1.5 var(--font); transition: background var(--dur), color var(--dur); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.page-head { max-width: 1240px; margin: 0 auto; padding: var(--s-7) var(--s-4) var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-5); align-items: end; justify-content: space-between; }
+.page-head h1 { font-size: var(--t-2xl); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; margin: 0 0 var(--s-2); }
+.page-head p { margin: 0; max-width: 64ch; color: var(--ink-2); }
+.toggles { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.toggle-group { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; gap: 2px; }
+.toggle-group button { border: 0; background: none; padding: 6px 14px; border-radius: 999px; font-size: var(--t-sm); color: var(--ink-2); }
+.toggle-group button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+.group { max-width: 1240px; margin: 0 auto; padding: var(--s-6) var(--s-4) var(--s-7); border-top: 1px solid var(--rule); }
+.group-head { margin-bottom: var(--s-5); max-width: 68ch; }
+.group-head h2 { margin: 0 0 4px; font-size: var(--t-xl); font-weight: 700; letter-spacing: -.01em; }
+.group-head p { margin: 0; color: var(--ink-2); }
+.shots { display: flex; flex-wrap: wrap; gap: var(--s-6) var(--s-5); }
+.shot { margin: 0; display: grid; gap: var(--s-3); justify-items: center; align-content: start; }
+.shot figcaption { font-size: var(--t-sm); color: var(--ink-2); max-width: 340px; text-align: center; }
+.states { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.states button { border: 1px solid var(--rule); background: none; border-radius: 999px; padding: 4px 12px; font-size: var(--t-xs); color: var(--ink-2); }
+.states button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+
+/* frame-box has the scaled size; frame keeps real device pixels so container queries see real widths */
+.frame-box { position: relative; overflow: hidden; }
+.frame { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: flex; flex-direction: column; background: #0E1320; box-shadow: 0 0 0 1px var(--rule), 0 24px 48px -24px rgba(20,30,60,.35); }
+[data-mode="phone"] .frame { width: 360px; height: 740px; padding: 10px; border-radius: 46px; }
+[data-mode="phone"] .screen { border-radius: 36px; }
+[data-mode="tablet"] .frame { width: 840px; height: 1120px; padding: 10px; border-radius: 36px; }
+[data-mode="tablet"] .screen { border-radius: 26px; }
+[data-mode="tablet"] .statusbar { height: 30px; padding-top: 0; font-size: 12px; }
+[data-mode="desktop"] .frame { width: 1280px; height: 800px; padding: 0; border-radius: 12px; background: var(--chrome); overflow: hidden; }
+[data-mode="desktop"] .screen { border-radius: 0; }
+[data-mode="desktop"] .statusbar { display: none; }
+.browserbar { display: none; }
+[data-mode="desktop"] .browserbar { display: flex; flex: none; height: 44px; align-items: center; gap: 14px; padding: 0 14px; color: var(--chrome-ink); font: 13px/1 system-ui, sans-serif; }
+.browserbar .dots { display: flex; gap: 7px; }
+.browserbar .dots i { width: 12px; height: 12px; border-radius: 99px; background: currentColor; opacity: .28; }
+.browserbar .url { flex: 1; max-width: 560px; margin: 0 auto; background: var(--chrome-2); border-radius: 99px; padding: 7px 16px; text-align: center; }
+
+.peng-row { display: flex; flex-wrap: wrap; gap: var(--s-6); align-items: end; }
+.peng-row figure { margin: 0; display: grid; gap: var(--s-2); justify-items: center; }
+.peng-row figcaption { font-size: var(--t-xs); color: var(--ink-3); }
+.peng-row .big svg { width: 112px; height: 112px; }
+.small-set { display: flex; gap: var(--s-4); align-items: end; }
+.icon-wrap { display: grid; gap: 6px; justify-items: center; font-size: var(--t-xs); font-weight: 600; }
+.app-icon { width: 64px; height: 64px; border-radius: 15px; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--rule); }
+.app-icon svg { width: 52px; height: 52px; }
+.tiny svg { width: 24px; height: 24px; }
+[data-peng] svg { overflow: visible; }
+
+/* =========================================================
+   SCREEN
+   ========================================================= */
+.screen { container: screen / inline-size; position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; text-align: center; font-family: var(--font); }
+.statusbar { flex: none; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 6px 26px 0; font: 600 14px/1 system-ui, sans-serif; }
+.statusbar i { display: inline-block; width: 24px; height: 11px; border: 1.5px solid currentColor; border-radius: 3px; opacity: .8; }
+.scroll { flex: 1; overflow-y: auto; min-height: 0; }
+.grow { flex: 1; }
+
+/* visibility by screen size (container queries; the app uses the same breakpoints as media queries) */
+@container screen (max-width: 767px) { .hide-phone { display: none !important; } }
+@container screen (min-width: 768px) { .only-phone { display: none !important; } }
+@container screen (max-width: 1023px) { .only-desktop { display: none !important; } }
+@container screen (min-width: 1024px) { .hide-desktop { display: none !important; } }
+
+/* =========================================================
+   COMPONENTS
+   ========================================================= */
+/* wordmark */
+.wordmark { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: var(--t-lg); letter-spacing: -.02em; color: var(--ink); }
+.wordmark svg { width: 24px; height: 24px; }
+
+/* app bar (overview screens) */
+.appbar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) var(--s-3) var(--s-2) var(--s-4); }
+.appbar .right { display: flex; align-items: center; gap: var(--s-2); }
+.nav { display: flex; gap: 4px; }
+.nav a { color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: var(--t-sm); padding: 8px 14px; border-radius: var(--r-pill); }
+.nav a[aria-current="page"] { background: var(--paper-2); color: var(--ink); }
+
+/* top bar with session meter (exercises) */
+.topbar { flex: none; display: flex; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-3) var(--s-2) var(--s-4); }
+.topbar .title { flex: 1; font-weight: 700; text-align: left; }
+.icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: none; border-radius: 999px; color: var(--ink-2); padding: 0; flex: none; }
+.icon-btn svg { width: 20px; height: 20px; }
+.meter { flex: 1; height: 8px; background: var(--paper-3); border-radius: 99px; overflow: hidden; }
+.meter span { display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--accent); border-radius: inherit; }
+
+/* buttons */
+.btn { border: 0; border-radius: var(--r-btn); padding: 15px 20px; font-weight: 600; font-size: var(--t-md); line-height: 1.2; transition: transform var(--dur-fast), background var(--dur), opacity var(--dur); }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-accent { background: var(--accent); color: var(--accent-ink); }
+.btn-quiet { background: none; color: var(--ink-2); font-weight: 500; }
+.btn[disabled] { opacity: .35; cursor: default; transform: none; }
+.btn-block { width: 100%; }
+.link { border: 0; background: none; padding: 4px; color: var(--ink-3); font-size: var(--t-xs); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+
+/* panels */
+.panel { background: var(--paper-2); border-radius: var(--r-lg); padding: var(--s-4) var(--s-4) var(--s-5); position: relative; }
+.panel .peng { position: absolute; left: 50%; top: -6px; transform: translate(-50%, -60%); }
+.panel .peng svg { width: 52px; height: 52px; }
+.prompt-label { margin: var(--s-3) 0 4px; font-size: var(--t-sm); color: var(--ink-3); }
+.prompt { margin: 0; font-size: var(--t-xl); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+.panel-gap { height: 22px; flex: none; }
+
+/* exercise column */
+.ex { flex: 1; display: flex; flex-direction: column; min-height: 0; width: 100%; }
+.body { flex: 1; padding: var(--s-3) var(--s-4); display: flex; flex-direction: column; gap: var(--s-4); min-height: 0; }
+.ex:has(> .grow) > .body { flex: 1 0 auto; } /* word tiles: never shrink under the spacer, or it swallows taps */
+
+/* answer box */
+.answer-line { border: 2px solid var(--rule); border-radius: var(--r-md); padding: 14px 16px; transition: border-color var(--dur); }
+.answer-line:focus-within { border-color: var(--accent); }
+.answer { width: 100%; border: 0; background: none; color: var(--ink); outline: none; padding: 0; caret-color: var(--accent); font-weight: 600; font-size: var(--t-xl); text-align: center; letter-spacing: -.01em; resize: none; height: 2.5em; line-height: 1.25; overflow: hidden; display: block; }
+.answer::placeholder { color: var(--ink-3); opacity: 1; }
+.answer:read-only { caret-color: transparent; }
+.is-wrong .answer-line { animation: nudge 320ms var(--ease-out); border-color: var(--wrong); }
+.is-correct .answer-line { border-color: var(--accent); }
+.is-almost .answer-line { border-color: var(--almost); }
+
+/* gap input (fill the gap) */
+.gap-sentence { margin: 0; font-size: var(--t-xl); font-weight: 600; line-height: 1.7; letter-spacing: -.01em; }
+.gap { width: 5.2ch; border: 0; border-bottom: 3px solid var(--rule); background: none; color: var(--ink); font-weight: 700; text-align: center; padding: 0 2px; outline: none; caret-color: var(--accent); border-radius: 0; transition: border-color var(--dur); }
+.gap:focus { border-color: var(--accent); }
+.is-correct .gap { border-color: var(--accent); color: var(--accent); }
+.is-almost .gap { border-color: var(--almost); }
+.is-wrong .gap { border-color: var(--wrong); color: var(--wrong); animation: nudge 320ms var(--ease-out); }
+.hint { display: inline-block; background: var(--paper-2); border-radius: var(--r-pill); padding: 4px 12px; font-size: var(--t-sm); color: var(--ink-2); }
+
+/* letter bar */
+.bar { padding: 8px 12px; display: grid; gap: 8px; flex: none; }
+.letters { display: flex; justify-content: center; gap: 8px; }
+.letter { width: 52px; height: 44px; border: 0; border-radius: var(--r-tile); background: var(--paper-2); color: var(--ink); font-size: var(--t-xl); font-weight: 600; }
+.letter:active { background: var(--accent-soft); }
+.kbd-hint { font-size: var(--t-xs); color: var(--ink-3); margin: 0; padding: 0 var(--s-4); }
+.kbd-hint kbd, .key { font: 600 11px/1 var(--font); border: 1.5px solid var(--rule); border-bottom-width: 3px; border-radius: 6px; padding: 2px 6px; color: var(--ink-2); font-style: normal; }
+
+/* keyboard mock (phone only) */
+.kbd { background: var(--kbd-bg); padding: 8px 3px 26px; display: grid; gap: 10px; flex: none; }
+.kbd .row { display: flex; justify-content: center; gap: 4px; }
+.kbd .k { flex: 0 0 29px; height: 40px; border: 0; border-radius: 5px; background: var(--kbd-key); color: var(--kbd-ink); font: 400 19px/1 system-ui, sans-serif; box-shadow: 0 1px 0 rgba(0,0,0,.25); padding: 0; }
+.kbd .k.wide { flex-basis: 42px; background: var(--kbd-key-2); font-size: 15px; }
+.kbd .k.space { flex: 0 0 180px; font-size: 14px; }
+.kbd .k:active { background: var(--kbd-key-2); }
+
+/* feedback sheet */
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; min-height: 280px; padding: var(--s-5) var(--s-5) 34px; border-radius: 28px 28px 0 0; display: none; flex-direction: column; gap: 6px; text-align: left; z-index: 3; }
+.has-kbd .sheet { height: 356px; }
+[data-state] .sheet, .sheet.open { display: flex; animation: sheetUp var(--dur) var(--ease-out); }
+.is-correct .sheet { background: var(--accent-soft); }
+.is-almost .sheet { background: var(--almost-soft); }
+.is-wrong .sheet { background: var(--wrong-soft); }
+.fb { display: grid; gap: 4px; }
+.fb-head { display: flex; align-items: center; gap: 10px; }
+.fb-badge { width: 32px; height: 32px; flex: none; border-radius: 99px; display: grid; place-items: center; color: var(--paper); animation: pop 420ms var(--ease-out) both; }
+.fb-badge svg { width: 18px; height: 18px; }
+.is-correct .fb-badge { background: var(--accent); }
+.is-almost .fb-badge { background: var(--almost); }
+.is-wrong .fb-badge { background: var(--wrong); }
+.fb-title { font-size: var(--t-lg); font-weight: 700; }
+.is-correct .fb-title { color: var(--accent); }
+.is-almost .fb-title { color: var(--almost); }
+.is-wrong .fb-title { color: var(--wrong); }
+.fb-answer { font-weight: 600; font-size: var(--t-xl); line-height: 1.25; margin-top: 6px; }
+.fb-sub { color: var(--ink-2); font-size: var(--t-sm); }
+mark { background: var(--almost); color: var(--paper); border-radius: 4px; padding: 0 2px; }
+.sheet > .btn { margin-top: auto; }
+.is-correct .sheet > .btn { background: var(--accent); color: var(--accent-ink); }
+
+/* bottom sheet (report) */
+.scrim { position: absolute; inset: 0; background: var(--scrim); z-index: 2; }
+.sheet.open { background: var(--paper); gap: var(--s-3); min-height: 0; }
+.sheet .handle { width: 40px; height: 5px; border-radius: 9px; background: var(--rule); margin: -10px auto 4px; }
+.sheet h2 { margin: 0; font-size: var(--t-xl); font-weight: 700; letter-spacing: -.01em; }
+.quote { background: var(--paper-2); border-radius: var(--r-sm); padding: 10px 14px; margin: 12px 0; }
+.quote b { display: block; font-weight: 600; }
+.quote span { font-size: var(--t-sm); color: var(--ink-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-btn { border: 2px solid var(--rule); background: none; border-radius: var(--r-pill); padding: 8px 14px; font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
+.chip-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.field { width: 100%; border: 2px solid var(--rule); border-radius: var(--r-md); background: none; padding: 12px 14px; outline: none; font-size: var(--t-md); resize: none; }
+.field:focus { border-color: var(--accent); }
+.field::placeholder { color: var(--ink-3); }
+
+/* audio buttons */
+.round { width: 44px; height: 44px; border-radius: 99px; border: 0; background: var(--paper); color: var(--accent); display: grid; place-items: center; padding: 0; font-size: 11px; font-weight: 700; flex: none; }
+.round svg { width: 20px; height: 20px; }
+.round.big { width: 72px; height: 72px; background: var(--accent); color: var(--accent-ink); }
+.round.big svg { width: 30px; height: 30px; }
+.round.playing { background: var(--accent); color: var(--accent-ink); }
+.round.playing svg .w, .btn.playing svg .w { animation: pulseW .7s ease-in-out infinite alternate; }
+.listen-row { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: var(--s-3); }
+.compact .body { gap: var(--s-3); padding-top: var(--s-1); }
+.compact .panel { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4); text-align: left; }
+.compact .panel .prompt-label { margin: 0; flex: 1; font-size: var(--t-md); font-weight: 600; color: var(--ink); }
+.compact .listen-row { margin: 0; }
+.compact .round.big { width: 56px; height: 56px; }
+.compact .round.big svg { width: 24px; height: 24px; }
+.compact .answer-line { padding: 10px 16px; }
+
+/* word tiles */
+.build { min-height: 120px; border: 2px dashed var(--rule); border-radius: var(--r-md); padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; justify-content: center; transition: border-color var(--dur); }
+.build:empty::before { content: 'Tap the words in order'; color: var(--ink-3); align-self: center; margin: auto; }
+.is-correct .build { border-color: var(--accent); border-style: solid; }
+.is-wrong .build { border-color: var(--wrong); border-style: solid; animation: nudge 320ms var(--ease-out); }
+.bank { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 0 var(--s-2); }
+.tile { border: 0; background: var(--paper); color: var(--ink); font-weight: 600; font-size: var(--t-lg); padding: 9px 16px; border-radius: var(--r-tile); box-shadow: inset 0 0 0 2px var(--rule), 0 3px 0 var(--rule); transition: transform var(--dur-fast); }
+.tile:active { transform: translateY(2px); box-shadow: inset 0 0 0 2px var(--rule), 0 1px 0 var(--rule); }
+.build .tile { animation: pop 260ms var(--ease-out); }
+.tile.used { background: var(--paper-2); color: transparent; box-shadow: none; pointer-events: none; }
+.foot { flex: none; padding: var(--s-3) var(--s-4) var(--s-5); }
+
+/* sound drill options */
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.opt { position: relative; border: 0; background: var(--paper-2); color: var(--ink); border-radius: var(--r-md); padding: 22px 8px; display: grid; gap: 2px; transition: background var(--dur), color var(--dur); }
+.opt b { font-size: var(--t-2xl); font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+.opt span { font-size: var(--t-sm); color: var(--ink-2); }
+.opt .key { position: absolute; top: 10px; left: 10px; }
+.opt.right { background: var(--accent); color: var(--accent-ink); animation: pop 380ms var(--ease-out); }
+.opt.right span { color: inherit; opacity: .85; }
+.opt.right .key, .opt.miss .key { color: inherit; border-color: currentColor; }
+.opt.miss { background: var(--wrong-soft); color: var(--wrong); animation: nudge 320ms var(--ease-out); }
+.opt.reveal { box-shadow: inset 0 0 0 3px var(--accent); }
+
+/* lesson */
+.lesson { padding: var(--s-2) var(--s-4) var(--s-6); display: grid; gap: var(--s-4); }
+.kicker { margin: 0; font-size: var(--t-sm); color: var(--ink-3); }
+.lesson h1, .h1 { font-size: var(--t-2xl); line-height: 1.1; margin: 0; letter-spacing: -.02em; font-weight: 700; }
+.note-panel { background: var(--accent-soft); border-radius: var(--r-lg); padding: var(--s-5) var(--s-4); display: grid; gap: var(--s-3); }
+.note-panel p { margin: 0; color: var(--ink-2); }
+.note-panel .et { font-size: var(--t-lg); color: var(--ink); line-height: 1.3; font-weight: 600; }
+.note-panel .arrow { color: var(--accent); font-size: var(--t-lg); line-height: 1; }
+.chip { display: inline-block; background: var(--accent); color: var(--accent-ink); border-radius: 8px; padding: 0 6px; }
+.phrases { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.phrases li { background: var(--paper-2); border-radius: var(--r-md); padding: var(--s-4); display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s-3); align-items: center; text-align: left; }
+.phrases .et { font-size: var(--t-lg); line-height: 1.25; font-weight: 600; }
+.phrases .en { color: var(--ink-2); font-size: var(--t-sm); grid-column: 1; }
+.phrases .audio { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; }
+
+/* streak */
+.streak { display: flex; align-items: center; justify-content: center; gap: var(--s-3); }
+.streak svg { width: 56px; height: 56px; }
+.streak p { margin: 0; text-align: left; }
+.streak b { display: block; font-size: var(--t-lg); }
+.streak span { font-size: var(--t-sm); color: var(--ink-2); }
+.streak-mini { display: inline-flex; align-items: center; gap: 4px; background: var(--paper-2); border-radius: var(--r-pill); padding: 4px 14px 4px 6px; font-weight: 700; }
+.streak-mini svg { width: 28px; height: 28px; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--paper-2); border-radius: var(--r-md); }
+.stats div { padding: var(--s-3) 4px; display: grid; }
+.stats div + div { border-left: 2px solid var(--paper-2); }
+.stats b { font-size: var(--t-xl); font-weight: 700; }
+.stats span { font-size: var(--t-xs); color: var(--ink-2); }
+
+/* summary */
+.summary { flex: 1; padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-4); min-height: 0; }
+.summary .side { flex: 1; display: flex; flex-direction: column; gap: var(--s-4); }
+.night-panel { background: var(--paper-2); border-radius: var(--r-lg); padding: var(--s-5) var(--s-4) var(--s-4); display: grid; justify-items: center; }
+.night-panel .peng svg { width: 120px; height: 120px; }
+.floe { width: 150px; height: 14px; border-radius: 50%; background: var(--paper-3); margin-top: -10px; }
+.summary h1, .welcome h1, .home h1 { font-size: var(--t-3xl); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin: var(--s-4) 0 2px; }
+.sub { margin: 0; color: var(--ink-2); }
+.actions { margin-top: auto; display: grid; gap: 4px; }
+
+/* first visit */
+.welcome { flex: 1; display: flex; flex-direction: column; padding: var(--s-4) var(--s-5) var(--s-4); min-height: 0; }
+.welcome .hero { margin-top: var(--s-5); display: grid; justify-items: center; }
+.welcome .hero .peng svg { width: 160px; height: 160px; }
+.welcome .hero .floe { width: 180px; height: 18px; }
+.welcome .copy { flex: 1; display: flex; flex-direction: column; }
+.welcome h1 { font-size: 4rem; margin-top: var(--s-5); }
+
+/* home */
+.home { flex: 1; display: flex; flex-direction: column; padding: 0 var(--s-5) var(--s-4); min-height: 0; }
+.home .greet { display: grid; justify-items: center; }
+.home .greet .peng svg { width: 104px; height: 104px; }
+.scroll > .home { min-height: 100%; }
+.seg-label { font-size: var(--t-sm); color: var(--ink-3); margin: var(--s-5) 0 var(--s-2); }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--paper-2); border-radius: var(--r-btn); padding: 4px; gap: 4px; margin-bottom: var(--s-3); }
+.seg button { border: 0; background: none; border-radius: var(--r-tile); padding: 12px 0; font-weight: 600; color: var(--ink-2); transition: background var(--dur), color var(--dur); }
+.seg button b { font-size: var(--t-lg); display: block; line-height: 1.1; }
+.seg button small { font-size: var(--t-xs); font-weight: 500; }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+.seg button[aria-checked="true"] small { color: inherit; opacity: .9; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; padding-top: var(--s-3); }
+.credit { font-size: var(--t-xs); color: var(--ink-3); margin: 0; }
+
+/* save progress */
+.save { flex: 1; display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-2) var(--s-5) var(--s-4); width: 100%; min-height: 0; }
+.save .peng svg { width: 96px; height: 96px; }
+.save .h1 { font-size: var(--t-2xl); }
+.save label { text-align: left; font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); margin-top: var(--s-3); }
+.save .field { font-size: var(--t-lg); padding: 14px 16px; }
+.code { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: var(--s-4); }
+.code i { height: 58px; border: 2px solid var(--rule); border-radius: var(--r-tile); display: grid; place-items: center; font-style: normal; font-size: var(--t-2xl); font-weight: 700; transition: border-color var(--dur), background var(--dur); }
+.code i.filled { border-color: var(--ink-3); }
+.code i.caret { border-color: var(--accent); }
+.code i.caret::after { content: ''; width: 2px; height: 26px; background: var(--accent); animation: blink 1s steps(1) infinite; }
+.code.done i { border-color: var(--accent); background: var(--accent-soft); animation: pop 360ms var(--ease-out) both; }
+.code.done i:nth-child(2) { animation-delay: 40ms } .code.done i:nth-child(3) { animation-delay: 80ms } .code.done i:nth-child(4) { animation-delay: 120ms } .code.done i:nth-child(5) { animation-delay: 160ms } .code.done i:nth-child(6) { animation-delay: 200ms }
+.code input { position: absolute; inset: 0; opacity: 0; width: 100%; font-size: 16px; }
+.code-note { font-size: var(--t-sm); color: var(--ink-3); margin: var(--s-2) 0 0; min-height: 1.5em; }
+.code-note.ok { color: var(--accent); font-weight: 600; }
+
+/* dialogue */
+.dlg { padding: var(--s-2) var(--s-4) var(--s-6); display: grid; gap: 10px; }
+.dlg-head { display: grid; gap: 2px; margin-bottom: var(--s-2); }
+.dlg-controls { display: flex; justify-content: center; gap: 8px; margin: var(--s-2) 0; }
+.dlg-controls .btn { padding: 10px 16px; font-size: var(--t-sm); display: inline-flex; align-items: center; gap: 6px; }
+.dlg-controls .btn svg { width: 18px; height: 18px; }
+.dlg-controls .toggle { background: var(--paper-2); color: var(--ink-2); }
+.line { max-width: 84%; padding: 10px 14px 12px; border-radius: 20px; text-align: left; justify-self: start; background: var(--paper-2); border-bottom-left-radius: 6px; transition: box-shadow var(--dur); }
+.line.me { justify-self: end; background: var(--accent-soft); border-bottom-left-radius: 20px; border-bottom-right-radius: 6px; }
+.line .who { display: block; font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); }
+.line .et { display: block; font-size: var(--t-lg); font-weight: 600; line-height: 1.25; }
+.line .en { display: block; font-size: var(--t-sm); color: var(--ink-2); }
+.no-en .line .en { display: none; }
+.line.speaking { box-shadow: 0 0 0 2.5px var(--accent); }
+
+/* progress */
+.prog { padding: var(--s-2) var(--s-4) var(--s-5); display: grid; gap: var(--s-4); }
+.prog-col { display: grid; gap: var(--s-4); align-content: start; }
+.prog-foot { display: grid; gap: var(--s-2); }
+.streak-panel { background: var(--paper-2); border-radius: var(--r-lg); padding: var(--s-5) var(--s-4); display: grid; justify-items: center; gap: 2px; }
+.streak-panel > span svg { width: 88px; height: 88px; }
+.streak-panel b { font-size: var(--t-xl); font-weight: 700; margin-top: var(--s-2); }
+.streak-panel .sub { font-size: var(--t-sm); }
+.weeks { display: flex; gap: var(--s-3); margin-top: var(--s-4); }
+.weeks div { display: grid; justify-items: center; gap: 2px; font-size: var(--t-xs); color: var(--ink-3); }
+.weeks svg { width: 34px; height: 34px; }
+.sec-title { margin: var(--s-2) 0 0; font-size: var(--t-md); font-weight: 700; text-align: left; }
+.units { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.unit { display: grid; grid-template-columns: 40px 1fr auto; gap: 2px var(--s-3); align-items: center; padding: var(--s-3) var(--s-4) var(--s-3) var(--s-3); background: var(--paper-2); border-radius: var(--r-md); text-align: left; }
+.unit .badge { grid-row: 1 / span 2; width: 40px; height: 40px; display: grid; place-items: center; }
+.unit .badge svg { width: 40px; height: 40px; }
+.unit b { font-weight: 600; }
+.unit small { color: var(--ink-2); font-size: var(--t-xs); grid-column: 2; }
+.unit .pct { grid-row: 1 / span 2; grid-column: 3; font-weight: 700; font-size: var(--t-sm); color: var(--ink-2); }
+.unit.locked { background: none; box-shadow: inset 0 0 0 2px var(--paper-2); }
+.unit.locked .badge { color: var(--ink-3); }
+.unit.locked .badge svg { width: 22px; height: 22px; }
+.skills { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); text-align: left; }
+.skills li { display: grid; gap: 6px; }
+.skills .row { display: flex; justify-content: space-between; font-size: var(--t-sm); }
+.skills .row span { color: var(--ink-3); }
+.skills .meter { height: 6px; flex: none; }
+.skills .meter span { background: var(--almost); }
+
+/* =========================================================
+   TABLET AND DESKTOP: 768px and up
+   ========================================================= */
+@container screen (min-width: 768px) {
+  .topbar .meter { max-width: 640px; margin: 0 auto; }
+
+  /* save progress: a centred form */
+  .save { max-width: 440px; margin: 0 auto; justify-content: center; }
+  .save .grow { flex: none; height: var(--s-4); }
+
+  /* exercises: one focused column, letter bar right under the answer */
+  .ex { flex: 1; max-width: var(--w-exercise); margin: var(--s-6) auto 0; }
+  .ex .body { flex: none; padding: var(--s-3) 0; }
+  .ex .bar { display: flex; align-items: center; justify-content: space-between; padding: var(--s-2) 0; }
+  .ex .letters { justify-content: flex-start; }
+  .ex .bar .check { width: auto; min-width: 160px; }
+  .ex .foot { padding: var(--s-4) 0; justify-content: stretch; }
+  .ex .foot .btn { width: 100%; }
+  .kbd { display: none; }
+  .round.big { width: 80px; height: 80px; }
+
+  /* feedback: a bar across the bottom, content aligned to the exercise column */
+  .sheet, .has-kbd .sheet { height: auto; min-height: 0; flex-direction: row; align-items: center; gap: var(--s-5); padding: var(--s-5) max(var(--s-5), calc((100% - var(--w-exercise)) / 2)) var(--s-6); border-radius: 28px 28px 0 0; }
+  .sheet .fb { flex: 1; }
+  .sheet > .btn { margin-top: 0; width: auto; min-width: 180px; }
+
+  /* dialogue: a reading column */
+  .dlg { max-width: var(--w-reading); margin: 0 auto; }
+}
+
+/* =========================================================
+   TABLET ONLY: 768 to 1023px. The phone layout, bigger, in one centred column
+   ========================================================= */
+@container screen (min-width: 768px) and (max-width: 1023px) {
+  .appbar, .topbar { padding: var(--s-4) max(var(--s-5), calc((100% - var(--w-tablet)) / 2)); }
+  .welcome, .home, .lesson, .summary, .prog, .settings, .recap, .stamps-wrap, .skel-home, .center-page { width: 100%; max-width: var(--w-tablet); margin-left: auto; margin-right: auto; }
+  .foot { padding: var(--s-4) max(var(--s-4), calc((100% - var(--w-tablet)) / 2)) var(--s-6); }
+
+  /* bigger type and penguin, same structure as the phone */
+  .welcome h1 { font-size: 5rem; }
+  .home h1, .summary h1 { font-size: var(--t-4xl); }
+  .lesson h1, .h1 { font-size: var(--t-3xl); }
+  .sub { font-size: var(--t-lg); line-height: 1.45; }
+  .prompt, .gap-sentence { font-size: var(--t-2xl); }
+  .phrases .et, .line .et, .note-panel .et { font-size: var(--t-xl); }
+  .seg button { padding: 16px 0; }
+  .seg button b { font-size: var(--t-xl); }
+  .welcome .hero .peng svg { width: 220px; height: 220px; }
+  .welcome .hero .floe { width: 240px; height: 20px; }
+  .home .greet .peng svg { width: 150px; height: 150px; }
+  .home .greet .floe { width: 190px; }
+  .summary .night-panel .peng svg { width: 160px; height: 160px; }
+  .center-page .peng svg { width: 160px; height: 160px; }
+
+  /* first visit, home and summary sit in the middle instead of stretching to the bottom */
+  .welcome { justify-content: center; }
+  .welcome .copy { flex: none; }
+  .welcome .actions { margin-top: var(--s-6); }
+  .home { padding-top: var(--s-6); }
+  .summary { justify-content: center; }
+  .summary .side { flex: none; }
+  .summary .actions { margin-top: var(--s-4); }
+
+  /* sheets slide up at column width, like on the phone */
+  .sheet.open { flex-direction: column; align-items: stretch; left: max(0px, calc((100% - var(--w-tablet)) / 2)); right: max(0px, calc((100% - var(--w-tablet)) / 2)); padding: var(--s-5) var(--s-5) var(--s-6); }
+}
+
+/* =========================================================
+   DESKTOP: 1024px and up. Overview screens spread into two columns
+   ========================================================= */
+@container screen (min-width: 1024px) {
+  .appbar, .topbar { padding: var(--s-4) max(var(--s-6), calc((100% - var(--w-page)) / 2)); }
+
+  /* first visit: penguin left, words right */
+  .welcome { justify-content: center; margin: 0 auto; width: 100%; max-width: 920px; flex-direction: row; align-items: center; gap: var(--s-7); }
+  .welcome .hero { margin: 0; flex: 1; }
+  .welcome .hero .peng svg { width: 260px; height: 260px; }
+  .welcome .hero .floe { width: 300px; height: 24px; }
+  .welcome .copy { flex: 1; text-align: left; }
+  .welcome h1 { margin-top: 0; font-size: 5rem; }
+  .welcome .actions { margin-top: var(--s-6); max-width: 320px; }
+
+  /* home: greeting and plan side by side as panels */
+  .home { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); align-content: start; width: 100%; max-width: var(--w-page); margin: 0 auto; padding: var(--s-7) var(--s-6) var(--s-5); }
+  .home .greet, .home .plan { background: var(--paper-2); border-radius: var(--r-lg); padding: var(--s-6); }
+  .home .plan { display: flex; flex-direction: column; text-align: left; }
+  .home .plan .seg-label { margin-top: 0; font-size: var(--t-md); font-weight: 700; color: var(--ink); }
+  .home .plan .seg { background: var(--paper); }
+  .home .grow { display: none; }
+  .home .footer-links { grid-column: 1 / -1; }
+
+  /* lesson: note on the left stays put, phrases on the right */
+  .lesson { grid-template-columns: 1fr 1fr; gap: var(--s-5); max-width: var(--w-page); margin: 0 auto; padding: var(--s-4) var(--s-6) var(--s-6); align-items: start; }
+  .lesson-head { grid-column: 1 / -1; text-align: left; }
+  .lesson .note-panel { position: sticky; top: 0; }
+  .foot { display: flex; justify-content: flex-end; padding: var(--s-4) max(var(--s-6), calc((100% - var(--w-page)) / 2)) var(--s-6); }
+  .foot .btn { width: auto; min-width: 280px; }
+
+  /* report and other sheets: a centred dialog */
+  .sheet.open { flex-direction: column; align-items: stretch; left: 50%; right: auto; top: 50%; bottom: auto; width: min(480px, calc(100% - 48px)); padding: var(--s-6); border-radius: var(--r-lg); transform: translate(-50%, -50%); animation: dialogIn var(--dur) var(--ease-out); }
+  .sheet.open .handle { display: none; }
+
+  /* summary: night panel and results side by side */
+  .summary { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); align-content: center; max-width: var(--w-page); margin: 0 auto; width: 100%; padding: var(--s-6); }
+  .summary .night-panel { padding: var(--s-7) var(--s-5); }
+  .summary .night-panel .peng svg { width: 180px; height: 180px; }
+  .summary .side { justify-content: center; }
+  .summary .actions { margin-top: var(--s-4); }
+
+  /* progress: streak and stats left, units and skills right */
+  .prog { grid-template-columns: 1fr 1fr; gap: var(--s-5); max-width: var(--w-page); margin: 0 auto; padding: var(--s-4) var(--s-6) var(--s-6); align-items: start; }
+  .prog-foot { grid-column: 1 / -1; }
+
+  .home .plan .wotd, .home .plan .notice { background: var(--paper); }
+  .stamps-wrap { max-width: var(--w-page); margin: 0 auto; padding: var(--s-4) var(--s-6) var(--s-6); }
+}
+
+/* =========================================================
+   ROUND 5: polish and gamification
+   ========================================================= */
+/* caption tags: what ships when */
+.tag { display: inline-block; font-size: var(--t-xs); font-weight: 600; border-radius: var(--r-pill); padding: 1px 8px; margin-right: 6px; vertical-align: 1px; }
+.tag.beta { background: var(--accent-soft); color: var(--ink); }
+.tag.later { background: var(--paper-2); color: var(--ink-2); }
+
+/* hover only where there is a pointer */
+@media (hover: hover) {
+  .btn-accent:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--ink) 88%, var(--accent)); }
+  .btn-quiet:hover, .icon-btn:hover { background: var(--paper-2); }
+  .tile:not(.used):hover { box-shadow: inset 0 0 0 2px var(--ink-3), 0 3px 0 var(--ink-3); }
+  .opt:not(.right):not(.miss):hover { background: var(--paper-3); }
+  .set-row.tap:hover { background: var(--paper-3); }
+}
+
+/* home: word of the day */
+.wotd { display: flex; align-items: center; gap: var(--s-3); background: var(--paper-2); border-radius: var(--r-md); padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4); text-align: left; margin-top: var(--s-4); }
+.wotd p { margin: 0; flex: 1; line-height: 1.3; }
+.wotd small { display: block; font-size: var(--t-xs); color: var(--ink-3); }
+.wotd b { font-size: var(--t-lg); font-weight: 700; letter-spacing: -.01em; }
+.wotd .en { color: var(--ink-2); font-size: var(--t-sm); margin-left: 6px; }
+.notice { display: flex; align-items: center; gap: var(--s-3); background: var(--accent-soft); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); text-align: left; font-size: var(--t-sm); margin-top: var(--s-3); }
+.notice .floe-ic svg { width: 32px; height: 32px; }
+
+/* summary: today's petal blooms, numbers count up */
+.petal-new { transform-box: fill-box; transform-origin: 50% 100%; animation: bloom 900ms var(--ease-out) 350ms both; }
+.night-panel { position: relative; overflow: hidden; }
+.night-panel.day { background: var(--accent-soft); }
+.burst { position: absolute; left: 50%; top: 38%; width: 0; height: 0; pointer-events: none; }
+.burst i { position: absolute; left: -5px; top: -8px; width: 10px; height: 16px; border-radius: 50%; background: var(--accent); opacity: 0; animation: burst 1200ms var(--ease-out) 250ms both; }
+.earned { display: flex; align-items: center; gap: var(--s-3); background: var(--paper-2); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); text-align: left; }
+.earned > span svg { width: 44px; height: 44px; }
+.earned p { margin: 0; }
+.earned b { display: block; }
+.earned span.s { font-size: var(--t-sm); color: var(--ink-2); }
+
+/* settings */
+.settings { padding: var(--s-2) var(--s-4) var(--s-6); display: grid; gap: var(--s-2); text-align: left; width: 100%; }
+.settings .sec-title { margin-top: var(--s-4); }
+.settings .sec-title:first-child { margin-top: 0; }
+.set-group { background: var(--paper-2); border-radius: var(--r-md); overflow: hidden; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); width: 100%; min-height: 56px; padding: var(--s-3) var(--s-4); border: 0; background: none; text-align: left; transition: background var(--dur-fast); }
+.set-row + .set-row { box-shadow: inset 0 2px 0 var(--paper); }
+.set-row.col { flex-direction: column; align-items: stretch; }
+.set-row > span { font-weight: 600; }
+.set-row small { display: block; font-weight: 400; font-size: var(--t-xs); color: var(--ink-2); }
+.set-row .chev { color: var(--ink-3); width: 18px; height: 18px; flex: none; }
+.set-row .chev svg { width: 18px; height: 18px; }
+.set-row.danger > span { color: var(--wrong); }
+.settings .seg { background: var(--paper); margin: 0; }
+.settings .seg button { padding: 9px 0; }
+.seg.three { grid-template-columns: repeat(3, 1fr); }
+.switch { flex: none; width: 52px; height: 32px; border: 0; border-radius: 99px; background: var(--paper-3); padding: 3px; position: relative; transition: background var(--dur); }
+.switch::after { content: ''; display: block; width: 26px; height: 26px; border-radius: 99px; background: var(--paper); transition: transform var(--dur) var(--ease-out); }
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"]::after { transform: translateX(20px); background: var(--accent-ink); }
+
+/* loading, offline, not found */
+.skel { background: var(--paper-2); border-radius: var(--r-md); animation: skel 1.4s ease-in-out infinite; }
+.skel-home { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.offline { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--paper-2); color: var(--ink-2); font-size: var(--t-xs); font-weight: 600; border-radius: var(--r-pill); padding: 6px 12px 6px 9px; }
+.offline svg { width: 16px; height: 16px; }
+.center-page { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--s-2); padding: var(--s-5); max-width: 440px; margin: 0 auto; width: 100%; }
+.center-page .peng svg { width: 120px; height: 120px; }
+.center-page .h1 { margin-top: var(--s-4); }
+.center-page .btn { margin-top: var(--s-5); }
+.empty-note { background: none; box-shadow: inset 0 0 0 2px var(--paper-2); border-radius: var(--r-md); padding: var(--s-4); color: var(--ink-2); font-size: var(--t-sm); text-align: left; margin: 0; }
+
+/* iPhone install sheet over a mock Safari toolbar */
+.viewport { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.steps { list-style: none; margin: var(--s-2) 0; padding: 0; display: grid; gap: var(--s-2); }
+.steps li { display: flex; align-items: center; gap: var(--s-3); background: var(--paper-2); border-radius: var(--r-md); padding: 10px var(--s-3); font-size: var(--t-sm); text-align: left; }
+.step-ic { width: 36px; height: 36px; border-radius: 10px; background: var(--paper); color: var(--accent); display: grid; place-items: center; flex: none; }
+.step-ic svg { width: 20px; height: 20px; }
+.safari { flex: none; background: var(--chrome); color: var(--chrome-ink); padding: 8px 18px 24px; display: grid; gap: 10px; font: 13px/1 system-ui, sans-serif; }
+.safari .url { background: var(--chrome-2); border-radius: 12px; padding: 10px; text-align: center; }
+.safari .ics { display: flex; justify-content: space-between; align-items: center; }
+.safari .ics span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; }
+.safari .ics svg { width: 22px; height: 22px; }
+.safari .ics .ring { color: var(--accent); animation: ring 1.8s ease-in-out infinite; }
+
+/* tab bar (after beta, when there are three places to go) */
+.tabbar { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px var(--s-2) 22px; box-shadow: inset 0 2px 0 var(--paper-2); background: var(--paper); }
+.tabbar a { display: grid; justify-items: center; gap: 2px; padding: 6px 0; color: var(--ink-3); text-decoration: none; font-size: var(--t-xs); font-weight: 600; }
+.tabbar a > span svg { width: 24px; height: 24px; }
+.tabbar a[aria-current="page"] { color: var(--accent); }
+
+/* meadow: one cornflower per finished unit */
+.meadow-panel { background: var(--paper-2); border-radius: var(--r-lg); padding: var(--s-4) var(--s-4) var(--s-3); display: grid; gap: 2px; }
+.meadow-panel svg { width: 100%; height: auto; display: block; overflow: visible; }
+.meadow-panel b { font-size: var(--t-lg); }
+.meadow-panel .sub { font-size: var(--t-sm); }
+.floes { display: inline-flex; align-items: center; gap: 2px; }
+.floes svg { width: 26px; height: 26px; }
+.streak-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); background: var(--paper-2); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); text-align: left; }
+.streak-row .streak { justify-content: flex-start; }
+.streak-row .streak svg { width: 44px; height: 44px; }
+.streak-row .floes-col { display: grid; justify-items: end; font-size: var(--t-xs); color: var(--ink-2); }
+
+/* stamps: a perforated edge from paper-coloured dots, sizes are multiples of the 11 px dot grid */
+.stamps-wrap { padding: var(--s-2) var(--s-4) var(--s-6); }
+.stamps-head { display: grid; gap: var(--s-2); text-align: left; }
+.stamps-head .meter { flex: none; }
+.stamps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 88px); justify-content: space-between; gap: var(--s-4) var(--s-2); }
+.stamps li { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.stamp { --st: var(--accent-soft); width: 88px; height: 110px; padding: 7px; background: radial-gradient(circle, var(--paper) 3.2px, transparent 3.7px) -5.5px -5.5px / 11px 11px, var(--st); display: grid; flex: none; }
+.stamp-in { background: var(--st); border-radius: 3px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 40%, transparent); display: grid; place-items: center; color: var(--accent); }
+.stamp-in svg { width: 44px; height: 44px; overflow: visible; }
+.stamps li:nth-child(3n+1) .stamp { transform: rotate(-2deg); }
+.stamps li:nth-child(3n) .stamp { transform: rotate(1.5deg); }
+.stamp.locked { --st: var(--paper-2); }
+.stamp.locked .stamp-in { box-shadow: inset 0 0 0 1.5px var(--rule); color: var(--ink-3); opacity: .6; filter: grayscale(1); }
+.stamps b { font-size: var(--t-sm); line-height: 1.2; }
+.stamps small { font-size: var(--t-xs); color: var(--ink-3); line-height: 1.3; }
+.stamp.small { width: 55px; height: 66px; padding: 5px; transform: rotate(-3deg); }
+.stamp.small .stamp-in svg { width: 30px; height: 30px; }
+
+/* weekly recap card, rendered to an image for sharing */
+.recap { padding: var(--s-2) var(--s-5) var(--s-5); display: grid; gap: var(--s-3); width: 100%; max-width: 440px; margin: 0 auto; }
+.recap-card { aspect-ratio: 4 / 5; background: var(--accent-soft); border-radius: var(--r-lg); padding: var(--s-4) var(--s-4) var(--s-3); display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; overflow: hidden; }
+.recap-card .top { align-self: stretch; display: flex; justify-content: space-between; align-items: center; font-size: var(--t-xs); color: var(--ink-2); }
+.recap-card .title { margin: var(--s-4) 0 0; font-size: var(--t-xl); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.recap-card .fl svg { width: 72px; height: 72px; margin-top: var(--s-3); }
+.recap-card .big { font-weight: 700; font-size: var(--t-lg); margin: 2px 0 var(--s-3); }
+.recap-card .stats { width: 100%; border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+.recap-card .stats div + div { border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+.recap-card .foot-row { margin-top: auto; align-self: stretch; display: flex; justify-content: space-between; align-items: end; font-weight: 700; font-size: var(--t-sm); }
+.recap-card .foot-row .peng svg { width: 48px; height: 48px; margin-bottom: -4px; }
+.btn .ic { display: inline-flex; vertical-align: -4px; margin-right: 8px; }
+.btn .ic svg { width: 20px; height: 20px; }
+
+/* seasonal snowfall, home only */
+.snow { position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: radial-gradient(circle, var(--snow) 1.6px, transparent 2.2px), radial-gradient(circle, var(--snow) 1px, transparent 1.6px); background-size: 60px 60px, 37px 37px; background-position: 0 0, 18px 11px; animation: snow 16s linear infinite; }
+.has-snow { position: relative; }
+.has-snow > :not(.snow) { position: relative; z-index: 1; }
+
+/* penguin sheet extras: icon set and splash */
+.icon-set { display: flex; gap: var(--s-4); align-items: end; flex-wrap: wrap; }
+.png { display: grid; place-items: center; background: #E1E8FA; }
+.png svg { width: 80%; height: 80%; }
+.png.maskable { position: relative; }
+.png.maskable svg { width: 60%; height: 60%; }
+.png.maskable::after { content: ''; position: absolute; inset: 10%; border-radius: 50%; border: 1.5px dashed #7C8599; }
+.splash { width: 120px; height: 250px; border-radius: 22px; background: var(--paper); box-shadow: 0 0 0 1px var(--rule); display: grid; place-items: center; align-content: center; gap: 6px; }
+.splash .peng svg { width: 64px; height: 64px; }
+.splash .wordmark { font-size: var(--t-md); }
+.splash .wordmark svg { width: 18px; height: 18px; }
+
+@container screen (min-width: 768px) {
+  .settings { max-width: var(--w-exercise); margin: 0 auto; padding-top: var(--s-4); }
+  .stamps { grid-template-columns: repeat(auto-fill, 88px); gap: var(--s-5) var(--s-5); justify-content: start; }
+  .tabbar { padding-bottom: 14px; }
+}
+
+/* motion */
+@keyframes bloom { 0% { transform: scale(0); opacity: 0 } 60% { transform: scale(1.18); opacity: 1 } 100% { transform: scale(1) } }
+@keyframes burst { 0% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(.4) } 20% { opacity: 1 } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-110px) scale(1) } }
+@keyframes skel { 50% { opacity: .5 } }
+@keyframes ring { 0%,100% { box-shadow: 0 0 0 2px var(--accent) } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent) } }
+@keyframes snow { to { background-position: 60px 600px, 0 370px } }
+@keyframes nudge { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-6px) } 60% { transform: translateX(4px) } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.08); opacity: 1 } 100% { transform: scale(1) } }
+@keyframes sheetUp { from { transform: translateY(40%); opacity: .4 } to { transform: none; opacity: 1 } }
+@keyframes dialogIn { from { transform: translate(-50%, -46%); opacity: 0 } to { transform: translate(-50%, -50%); opacity: 1 } }
+@keyframes breathe { 0%,100% { transform: scale(1) } 50% { transform: scale(1.025, .985) } }
+@keyframes zz { 0% { opacity: 0; transform: translate(0,4px) } 30% { opacity: 1 } 100% { opacity: 0; transform: translate(-6px,-10px) } }
+@keyframes wave { 0%,100% { transform: rotate(0) } 50% { transform: rotate(-14deg) } }
+@keyframes pulseW { from { opacity: .25 } to { opacity: 1 } }
+@keyframes blink { 50% { opacity: 0 } }
+.pg-zz { animation: zz 3s ease-in-out infinite; }
+.pg-zz.two { animation-delay: 1.5s; }
+.pg-asleep .pg-body-g { transform-origin: 50% 94%; animation: breathe 4s ease-in-out infinite; }
+.pg-encourage .pg-wave { transform-box: fill-box; transform-origin: 90% 90%; animation: wave 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+</style>
+</head>
+<body data-mode="phone">
+
+<header class="page-head">
+  <div>
+    <h1>Veidi, round 5</h1>
+    <p>Round 4 plus polish and the gamification drafts. <span class="tag beta">Beta</span> marks what ships on Friday, <span class="tag later">After beta</span> what gets built once the friends have used it. Captions without a tag are unchanged from round 4.</p>
+  </div>
+  <div class="toggles">
+    <div class="toggle-group" role="group" aria-label="Device">
+      <button data-mode-set="phone" aria-pressed="true">Phone</button>
+      <button data-mode-set="tablet" aria-pressed="false">Tablet</button>
+      <button data-mode-set="desktop" aria-pressed="false">Desktop</button>
+    </div>
+    <div class="toggle-group" role="group" aria-label="Colour theme">
+      <button data-theme-set="system" aria-pressed="true">System</button>
+      <button data-theme-set="light" aria-pressed="false">Light</button>
+      <button data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= START ======================= -->
+<section class="group">
+  <div class="group-head">
+    <h2>Start and home</h2>
+    <p>The first visit has one button. Saving progress comes after lesson 1, when there is something to save. Home is where the minutes picker lives.</p>
+  </div>
+  <div class="shots">
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="appbar"><span class="wordmark"><span data-flower="7"></span>Veidi</span></div>
+      <div class="welcome">
+        <div class="hero"><div class="peng" data-peng="neutral"></div><div class="floe"></div></div>
+        <div class="copy">
+          <h1>Tere!</h1>
+          <p class="sub">That's hello in Estonian. Veidi means "a little": a few minutes a day, starting with your first words right now.</p>
+          <div class="actions">
+            <button class="btn btn-accent btn-block">Start</button>
+            <button class="btn btn-quiet btn-block">I already have progress</button>
+          </div>
+        </div>
+      </div>
+    </div></div></div><figcaption>1 First visit. No sign-up, no picker.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="appbar">
+        <span class="wordmark"><span data-flower="7"></span>Veidi</span>
+        <div class="right">
+          <nav class="nav only-desktop" aria-label="Main"><a href="#" aria-current="page">Today</a><a href="#">Progress</a></nav>
+          <span class="streak-mini" aria-label="4-day streak"><span data-flower="4"></span>4</span>
+          <button class="icon-btn hide-desktop" aria-label="Progress" data-icon="chart"></button>
+          <button class="icon-btn" aria-label="Settings" data-icon="sliders"></button>
+        </div>
+      </div>
+      <div class="scroll"><div class="home">
+        <section class="greet">
+          <div class="peng" data-peng="happy"></div><div class="floe"></div>
+          <h1>Tere tagasi!</h1>
+          <p class="sub">Welcome back. 12 reviews and a new lesson are ready.</p>
+        </section>
+        <section class="plan">
+          <p class="seg-label" id="seg-l">How long today?</p>
+          <div class="seg" role="radiogroup" aria-labelledby="seg-l" data-seg>
+            <button role="radio" aria-checked="false" data-min="5"><b>5</b><small>min</small></button>
+            <button role="radio" aria-checked="true" data-min="10"><b>10</b><small>min</small></button>
+            <button role="radio" aria-checked="false" data-min="15"><b>15</b><small>min</small></button>
+            <button role="radio" aria-checked="false" data-min="open"><b>Open</b><small>no limit</small></button>
+          </div>
+          <button class="btn btn-accent btn-block" data-start>Start 10 minutes</button>
+          <div class="wotd">
+            <p><small>Word of the day, from unit 4</small><b>pood</b><span class="en">shop</span></p>
+            <button class="round" aria-label="Play pood" data-say="pood"><span data-icon="speaker"></span></button>
+          </div>
+        </section>
+        <div class="grow"></div>
+        <div class="footer-links"><button class="link">Report a mistake</button><button class="link">Privacy</button><button class="link">Impressum</button></div>
+      </div></div>
+    </div></div></div><figcaption><span class="tag beta">Beta</span>2 Home. A settings button, and a word of the day from a unit you've started. The footer's "Donate" became "Impressum", since the plan says no donations.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/save"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="appbar hide-phone"><span class="wordmark"><span data-flower="7"></span>Veidi</span></div>
+      <div class="save">
+        <div class="peng" data-peng="encourage"></div>
+        <p class="h1">Keep your progress</p>
+        <p class="sub">Your first 6 phrases are saved on this device only. Add your email and they follow you to any phone, tablet or computer.</p>
+        <label for="em">Email</label>
+        <input class="field" id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="alex@example.com">
+        <button class="btn btn-accent btn-block">Send code</button>
+        <button class="btn btn-quiet btn-block">Not now</button>
+        <div class="grow"></div>
+        <button class="link">How we use your email</button>
+      </div>
+    </div></div></div><figcaption>9 Save your progress, step 1</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/save"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="Back" data-icon="back"></button></div>
+      <div class="save">
+        <p class="h1">Check your email</p>
+        <p class="sub">We sent a 6-digit code to alex@example.com. It works for 10 minutes.</p>
+        <div class="code" data-code>
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+          <input inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code" value="481">
+        </div>
+        <p class="code-note" aria-live="polite">Type the code, it checks itself.</p>
+        <div class="grow"></div>
+        <button class="btn btn-quiet btn-block" disabled>Send a new code in 0:42</button>
+        <button class="btn btn-quiet btn-block">Use a different email</button>
+      </div>
+    </div></div></div><figcaption>9 Save your progress, step 2. Click the boxes and type 3 more digits.</figcaption></figure>
+
+  </div>
+</section>
+
+<!-- ======================= LEARNING ======================= -->
+<section class="group">
+  <div class="group-head">
+    <h2>Learning</h2>
+    <p>A new lesson, then its phrases come back as exercises. Exercises keep the same narrow column at every size, so the eye never travels. The phone keyboard mock only appears on phones.</p>
+  </div>
+  <div class="shots">
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/learn"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.2"><span></span></div><button class="icon-btn" aria-label="Report a mistake" data-icon="flag"></button></div>
+      <div class="scroll"><div class="lesson">
+        <div class="lesson-head"><p class="kicker">New lesson</p><h1>Asking yes-or-no questions</h1></div>
+        <div class="note-panel">
+          <p>Put <b>kas</b> in front. Nothing else moves.</p>
+          <span class="et">Sa räägid eesti keelt.</span>
+          <span class="arrow" aria-hidden="true">↓</span>
+          <span class="et"><span class="chip">Kas</span> sa räägid eesti keelt?</span>
+        </div>
+        <ul class="phrases">
+          <li><span class="et">Kas sa räägid inglise keelt?</span><span class="en">Do you speak English?</span><span class="audio"><button class="round" aria-label="Play" data-say="Kas sa räägid inglise keelt?"><span data-icon="speaker"></span></button><button class="round" aria-label="Play slowly" data-say="Kas sa räägid inglise keelt?" data-slow>slow</button></span></li>
+          <li><span class="et">Jah, natuke.</span><span class="en">Yes, a little.</span><span class="audio"><button class="round" aria-label="Play" data-say="Jah, natuke."><span data-icon="speaker"></span></button><button class="round" aria-label="Play slowly" data-say="Jah, natuke." data-slow>slow</button></span></li>
+          <li><span class="et">Ma ei saa aru.</span><span class="en">I don't understand.</span><span class="audio"><button class="round" aria-label="Play" data-say="Ma ei saa aru."><span data-icon="speaker"></span></button><button class="round" aria-label="Play slowly" data-say="Ma ei saa aru." data-slow>slow</button></span></li>
+          <li><span class="et">Palun korda.</span><span class="en">Please say that again.</span><span class="audio"><button class="round" aria-label="Play" data-say="Palun korda."><span data-icon="speaker"></span></button><button class="round" aria-label="Play slowly" data-say="Palun korda." data-slow>slow</button></span></li>
+        </ul>
+      </div></div>
+      <div class="foot"><button class="btn btn-accent btn-block">Practise these</button></div>
+    </div></div></div><figcaption>3 New lesson</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/learn"><div class="screen" data-tiles data-target="Ma ei saa aru" data-en="I don't understand." tabindex="-1">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.34"><span></span></div><button class="icon-btn" aria-label="Report a mistake" data-icon="flag"></button></div>
+      <div class="ex">
+        <div class="body">
+          <div class="panel-gap"></div>
+          <div class="panel">
+            <div class="peng peng-live" data-peng="neutral"></div>
+            <p class="prompt-label">Build it in Estonian</p>
+            <p class="prompt">I don't understand.</p>
+          </div>
+          <div class="build" aria-label="Your sentence"></div>
+          <div class="bank">
+            <button class="tile">saa</button><button class="tile">on</button><button class="tile">Ma</button><button class="tile">aru</button><button class="tile">sa</button><button class="tile">ei</button>
+          </div>
+        </div>
+        <div class="grow only-phone"></div>
+        <div class="foot"><button class="btn btn-accent btn-block check" disabled>Check</button></div>
+        <p class="kbd-hint only-desktop"><kbd>Enter</kbd> checks and continues</p>
+      </div>
+      <div class="sheet" aria-live="polite"><div class="fb"></div><button class="btn btn-primary btn-block continue">Continue</button></div>
+    </div></div></div><figcaption>4 Word tiles. Tap to place, tap again to take back.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/learn"><div class="screen has-kbd" data-card data-target="Kas sa räägid inglise keelt?">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.42"><span></span></div><button class="icon-btn" aria-label="Report a mistake" data-icon="flag"></button></div>
+      <div class="ex">
+        <div class="body">
+          <div class="panel-gap"></div>
+          <div class="panel">
+            <div class="peng peng-live" data-peng="neutral"></div>
+            <p class="prompt-label">Write in Estonian</p>
+            <p class="prompt">Do you speak English?</p>
+          </div>
+          <div class="answer-line"><textarea class="answer" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here" aria-label="Your answer"></textarea></div>
+        </div>
+        <div class="bar"><div class="letters" data-letters></div><button class="btn btn-accent check" disabled>Check</button></div>
+        <p class="kbd-hint only-desktop"><kbd>Enter</kbd> checks and continues</p>
+      </div>
+      <div class="kbd"></div>
+      <div class="sheet" aria-live="polite"><div class="fb"></div><button class="btn btn-primary btn-block continue">Continue</button></div>
+    </div></div></div><div class="states" data-states></div><figcaption>5 Typing card</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/learn"><div class="screen has-kbd" data-card data-target="räägin" data-full="Ma {} eesti keelt." data-en="I speak Estonian.">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.5"><span></span></div><button class="icon-btn" aria-label="Report a mistake" data-icon="flag"></button></div>
+      <div class="ex">
+        <div class="body">
+          <div class="panel-gap"></div>
+          <div class="panel">
+            <div class="peng peng-live" data-peng="neutral"></div>
+            <p class="prompt-label">Fill the gap</p>
+            <p class="prompt">I speak Estonian.</p>
+          </div>
+          <p class="gap-sentence">Ma <input class="gap answer-gap" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word"> eesti keelt.</p>
+          <div><span class="hint">rääkima, to speak</span></div>
+        </div>
+        <div class="bar"><div class="letters" data-letters></div><button class="btn btn-accent check" disabled>Check</button></div>
+        <p class="kbd-hint only-desktop"><kbd>Enter</kbd> checks and continues</p>
+      </div>
+      <div class="kbd"></div>
+      <div class="sheet" aria-live="polite"><div class="fb"></div><button class="btn btn-primary btn-block continue">Continue</button></div>
+    </div></div></div><figcaption>6 Fill the gap. Try "raagin" for the typo state.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/learn"><div class="screen has-kbd compact" data-card data-target="Ma ei saa aru." data-en="I don't understand.">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.58"><span></span></div><button class="icon-btn" aria-label="Report a mistake" data-icon="flag"></button></div>
+      <div class="ex">
+        <div class="body">
+          <div class="panel-gap"></div>
+          <div class="panel">
+            <div class="peng peng-live" data-peng="neutral"></div>
+            <p class="prompt-label">Write what you hear</p>
+            <div class="listen-row"><button class="round big" aria-label="Play" data-say="Ma ei saa aru."><span data-icon="speaker"></span></button><button class="round" aria-label="Play slowly" data-say="Ma ei saa aru." data-slow>slow</button></div>
+          </div>
+          <div class="answer-line"><textarea class="answer" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here" aria-label="Your answer"></textarea></div>
+        </div>
+        <div class="bar"><div class="letters" data-letters></div><button class="btn btn-accent check" disabled>Check</button></div>
+        <p class="kbd-hint only-desktop"><kbd>Enter</kbd> checks and continues</p>
+      </div>
+      <div class="kbd"></div>
+      <div class="sheet" aria-live="polite"><div class="fb"></div><button class="btn btn-primary btn-block continue">Continue</button></div>
+    </div></div></div><figcaption>6 Dictation</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/learn"><div class="screen" data-drill tabindex="-1">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.66"><span></span></div><button class="icon-btn" aria-label="Report a mistake" data-icon="flag"></button></div>
+      <div class="ex">
+        <div class="body">
+          <div class="panel-gap"></div>
+          <div class="panel">
+            <div class="peng peng-live" data-peng="neutral"></div>
+            <p class="prompt-label">Which word did you hear?</p>
+            <div class="listen-row"><button class="round big" aria-label="Play" data-say="kõrv"><span data-icon="speaker"></span></button><button class="round" aria-label="Play slowly" data-say="kõrv" data-slow>slow</button></div>
+          </div>
+          <div class="opts">
+            <button class="opt"><i class="key only-desktop">1</i><b>korv</b><span>basket</span></button>
+            <button class="opt" data-right><i class="key only-desktop">2</i><b>kõrv</b><span>ear</span></button>
+          </div>
+        </div>
+        <p class="kbd-hint only-desktop"><kbd>1</kbd> or <kbd>2</kbd> to answer, <kbd>Enter</kbd> to continue</p>
+      </div>
+      <div class="sheet" aria-live="polite"><div class="fb"></div><button class="btn btn-primary btn-block continue">Continue</button></div>
+    </div></div></div><figcaption>7 Sound drill, õ against o. The answer is kõrv.</figcaption></figure>
+
+  </div>
+</section>
+
+<!-- ======================= AFTER ======================= -->
+<section class="group">
+  <div class="group-head">
+    <h2>After the session</h2>
+    <p>The summary closes the day. A dialogue unlocks when a unit is finished. The progress page is where the flower grows into milestones. On tablet they keep the phone layout, bigger and centred. On desktop they use two columns, and report-a-mistake becomes a centred dialog.</p>
+  </div>
+  <div class="shots">
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/done"><div class="screen" data-celebrate>
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="appbar hide-phone"><span class="wordmark"><span data-flower="7"></span>Veidi</span></div>
+      <div class="summary">
+        <div class="night-panel">
+          <div class="peng" data-peng="asleep"></div>
+          <div class="floe"></div>
+          <h1>Homseni!</h1>
+          <p class="sub">Until tomorrow. That's today done.</p>
+        </div>
+        <div class="side">
+          <div class="streak"><span data-flower="4" data-bloom></span><p><b>4-day streak</b><span>Today's petal. 3 more for a full week.</span></p></div>
+          <div class="stats">
+            <div><b data-count="10">10</b><span>minutes</span></div>
+            <div><b data-count="18">18</b><span>reviews</span></div>
+            <div><b data-count="4">4</b><span>new phrases</span></div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary btn-block">Done</button>
+            <button class="btn btn-quiet btn-block">Veidi veel? Keep going</button>
+          </div>
+        </div>
+      </div>
+    </div></div></div><div class="states"><button data-replay>Replay</button></div><figcaption><span class="tag beta">Beta</span>10 Session summary. Today's petal blooms and the numbers count up, once, when the screen opens.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/dialogue/3"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="Close" data-icon="close"></button><div class="grow"></div><button class="icon-btn" aria-label="Report a mistake" data-icon="flag"></button></div>
+      <div class="scroll"><div class="dlg" data-dialogue>
+        <div class="dlg-head"><p class="kicker">Unit 3 is done. Here's a dialogue.</p><p class="h1">Kohvikus</p><p class="sub">At the café</p></div>
+        <div class="dlg-controls">
+          <button class="btn btn-accent" data-play-all><span data-icon="speaker"></span>Play all</button>
+          <button class="btn toggle" data-toggle-en aria-pressed="false">Hide English</button>
+        </div>
+        <div class="line"><span class="who">Mari</span><span class="et">Tere! Mida sa soovid?</span><span class="en">Hi! What would you like?</span></div>
+        <div class="line me"><span class="who">You</span><span class="et">Üks kohv, palun.</span><span class="en">A coffee, please.</span></div>
+        <div class="line"><span class="who">Mari</span><span class="et">Piimaga?</span><span class="en">With milk?</span></div>
+        <div class="line me"><span class="who">You</span><span class="et">Jah, natuke. Kui palju see maksab?</span><span class="en">Yes, a little. How much is it?</span></div>
+        <div class="line"><span class="who">Mari</span><span class="et">Kaks eurot.</span><span class="en">Two euros.</span></div>
+        <div class="line me"><span class="who">You</span><span class="et">Aitäh!</span><span class="en">Thanks!</span></div>
+      </div></div>
+      <div class="foot"><button class="btn btn-primary btn-block">Done</button></div>
+    </div></div></div><figcaption>8 Dialogue from a finished unit</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/progress"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar hide-desktop"><button class="icon-btn" aria-label="Back" data-icon="back"></button><span class="title">Progress</span></div>
+      <div class="appbar only-desktop">
+        <span class="wordmark"><span data-flower="7"></span>Veidi</span>
+        <div class="right">
+          <nav class="nav" aria-label="Main"><a href="#">Today</a><a href="#" aria-current="page">Progress</a></nav>
+          <span class="streak-mini" aria-label="4-day streak"><span data-flower="4"></span>4</span>
+        </div>
+      </div>
+      <div class="scroll"><div class="prog">
+        <div class="prog-col">
+          <div class="streak-panel">
+            <span data-flower="4"></span>
+            <b>4-day streak</b>
+            <span class="sub">Longest so far: 9 days</span>
+            <div class="weeks" aria-label="Last four weeks">
+              <div><span data-flower="7"></span>7 Sep</div><div><span data-flower="5"></span>14 Sep</div><div><span data-flower="7"></span>21 Sep</div><div><span data-flower="4"></span>This week</div>
+            </div>
+          </div>
+          <div class="stats">
+            <div><b>86</b><span>phrases learned</span></div>
+            <div><b>3</b><span>units done</span></div>
+            <div><b>52</b><span>minutes this week</span></div>
+          </div>
+          <p class="sec-title">Needs practice</p>
+          <ul class="skills">
+            <li><div class="row"><b>Partitive singular</b><span>kohvi, teed</span></div><div class="meter" style="--p:.35"><span></span></div></li>
+            <li><div class="row"><b>Hearing õ</b><span>kõrv, korv</span></div><div class="meter" style="--p:.48"><span></span></div></li>
+            <li><div class="row"><b>Numbers</b><span>kaks, kolm</span></div><div class="meter" style="--p:.55"><span></span></div></li>
+          </ul>
+          <p class="credit" style="text-align:left">Spare minutes in a session go to these.</p>
+        </div>
+        <div class="prog-col">
+          <p class="sec-title">Units</p>
+          <ul class="units">
+            <li class="unit"><span class="badge" data-flower="7"></span><b>Meeting people</b><small>Unit 1</small><span class="pct">Done</span></li>
+            <li class="unit"><span class="badge" data-flower="7"></span><b>Survival phrases</b><small>Unit 2</small><span class="pct">Done</span></li>
+            <li class="unit"><span class="badge" data-flower="7"></span><b>Café and restaurant</b><small>Unit 3</small><span class="pct">Done</span></li>
+            <li class="unit"><span class="badge" data-flower="4"></span><b>Shopping</b><small>Unit 4, 60% steady</small><span class="pct">60%</span></li>
+            <li class="unit locked"><span class="badge" data-icon="lock"></span><b>Prices and paying</b><small>Opens when unit 4 is 70% steady</small><span class="pct"></span></li>
+          </ul>
+        </div>
+        <div class="prog-foot">
+          <div class="footer-links"><button class="link">Report a mistake</button><button class="link">Privacy</button><button class="link">Delete my data</button></div>
+          <p class="credit">Audio: Neurokõne (TartuNLP). Phrases may contain mistakes, please report them.</p>
+        </div>
+      </div></div>
+    </div></div></div><figcaption>11 Progress, with the footer at the end</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/learn"><div class="screen" data-report>
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.42"><span></span></div><button class="icon-btn" aria-label="Report a mistake" data-icon="flag" data-open-report></button></div>
+      <div class="ex">
+        <div class="body">
+          <div class="panel-gap"></div>
+          <div class="panel"><div class="peng" data-peng="neutral"></div><p class="prompt-label">Write in Estonian</p><p class="prompt">Do you speak English?</p></div>
+        </div>
+      </div>
+      <div class="scrim" data-close-report></div>
+      <div class="sheet open" role="dialog" aria-label="Report a mistake">
+        <div class="handle"></div>
+        <div class="report-form">
+          <h2>Report a mistake</h2>
+          <div class="quote"><b>Kas sa räägid inglise keelt?</b><span>Do you speak English?</span></div>
+          <div class="chips" role="group" aria-label="What's wrong">
+            <button class="chip-btn" aria-pressed="false">Estonian is wrong</button>
+            <button class="chip-btn" aria-pressed="false">English is wrong</button>
+            <button class="chip-btn" aria-pressed="true">Audio sounds off</button>
+            <button class="chip-btn" aria-pressed="false">Something else</button>
+          </div>
+          <textarea class="field" rows="3" style="margin:12px 0" placeholder="What should it say? (optional)" aria-label="Details"></textarea>
+          <button class="btn btn-accent btn-block" data-send>Send report</button>
+        </div>
+      </div>
+    </div></div></div><figcaption>12 Report a mistake. Click the scrim or press Esc to close, the flag to reopen.</figcaption></figure>
+
+  </div>
+</section>
+
+<!-- ======================= BETA POLISH ======================= -->
+<section class="group">
+  <div class="group-head">
+    <h2>The screens nobody asks for</h2>
+    <p>Settings, loading, offline, leaving early, a wrong link, day one, installing on an iPhone. None of it is a feature, but without it the beta feels unfinished. All of it ships on Friday.</p>
+  </div>
+  <div class="shots">
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/settings"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="Back" data-icon="back"></button><span class="title">Settings</span></div>
+      <div class="scroll"><div class="settings">
+        <p class="sec-title">Sessions</p>
+        <div class="set-group">
+          <div class="set-row col"><span>Usual length</span>
+            <div class="seg" role="radiogroup" aria-label="Usual length" data-seg>
+              <button role="radio" aria-checked="false"><b>5</b><small>min</small></button>
+              <button role="radio" aria-checked="true"><b>10</b><small>min</small></button>
+              <button role="radio" aria-checked="false"><b>15</b><small>min</small></button>
+              <button role="radio" aria-checked="false"><b>Open</b><small>no limit</small></button>
+            </div>
+          </div>
+          <div class="set-row"><span>Sounds<small>A soft chime for right answers</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Sounds"></button></div>
+          <div class="set-row"><span>Play phrases automatically<small>When a new phrase appears</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Play phrases automatically"></button></div>
+          <div class="set-row"><span>Vibration<small>On Android phones</small></span><button class="switch" role="switch" aria-checked="true" aria-label="Vibration"></button></div>
+        </div>
+        <p class="sec-title">Look</p>
+        <div class="set-group">
+          <div class="set-row col"><span>Theme</span>
+            <div class="seg three" role="radiogroup" aria-label="Theme" data-theme-seg>
+              <button role="radio" aria-checked="true" data-v="system"><b>Auto</b></button>
+              <button role="radio" aria-checked="false" data-v="light"><b>Light</b></button>
+              <button role="radio" aria-checked="false" data-v="dark"><b>Dark</b></button>
+            </div>
+          </div>
+        </div>
+        <p class="sec-title">Account</p>
+        <div class="set-group">
+          <div class="set-row"><span>Email<small>alex@example.com</small></span></div>
+          <button class="set-row tap"><span>Log out</span><span class="chev" data-icon="chev"></span></button>
+        </div>
+        <p class="sec-title">Your data</p>
+        <div class="set-group">
+          <button class="set-row tap"><span>Download my data<small>Everything you answered, as a file</small></span><span class="chev" data-icon="download"></span></button>
+          <button class="set-row tap danger"><span>Delete my account<small>Removes all progress right away</small></span><span class="chev" data-icon="chev"></span></button>
+        </div>
+        <p class="sec-title">About</p>
+        <div class="set-group">
+          <button class="set-row tap"><span>Report a mistake</span><span class="chev" data-icon="chev"></span></button>
+          <button class="set-row tap"><span>Privacy</span><span class="chev" data-icon="chev"></span></button>
+          <button class="set-row tap"><span>Impressum</span><span class="chev" data-icon="chev"></span></button>
+        </div>
+        <p class="credit">Veidi 0.1 (a1b2c3d). Audio: Neurokõne (TartuNLP). Phrases are written with AI help and checked automatically, not by a native speaker.</p>
+      </div></div>
+    </div></div></div><figcaption><span class="tag beta">Beta</span>Settings. The theme switch really works. A guest sees "Save your progress" instead of the email row. The data download is due by the public launch.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="appbar"><span class="wordmark"><span data-flower="7"></span>Veidi</span><div class="right"><span class="skel" style="width:52px;height:36px;border-radius:99px"></span></div></div>
+      <div class="skel-home" aria-busy="true" aria-label="Loading">
+        <span class="skel" style="width:104px;height:104px;border-radius:50%;margin-top:8px"></span>
+        <span class="skel" style="width:220px;height:40px;margin-top:12px"></span>
+        <span class="skel" style="width:260px;height:16px;border-radius:8px"></span>
+        <span class="skel" style="width:100%;height:72px;margin-top:32px;border-radius:var(--r-btn)"></span>
+        <span class="skel" style="width:100%;height:52px;border-radius:var(--r-btn)"></span>
+      </div>
+    </div></div></div><figcaption><span class="tag beta">Beta</span>Loading. Same shapes as home, gently pulsing, while the events replay. Only shown if that takes longer than 300 ms.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/learn"><div class="screen has-kbd" data-card data-target="Ma ei saa aru." data-en="I don't understand.">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.46"><span></span></div><button class="offline" role="status" title="Your answers are kept on this device and sent when you're back online."><span data-icon="cloudOff"></span>Offline</button><button class="icon-btn" aria-label="Report a mistake" data-icon="flag"></button></div>
+      <div class="ex">
+        <div class="body">
+          <div class="panel-gap"></div>
+          <div class="panel">
+            <div class="peng peng-live" data-peng="neutral"></div>
+            <p class="prompt-label">Write in Estonian</p>
+            <p class="prompt">I don't understand.</p>
+          </div>
+          <div class="answer-line"><textarea class="answer" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here" aria-label="Your answer"></textarea></div>
+        </div>
+        <div class="bar"><div class="letters" data-letters></div><button class="btn btn-accent check" disabled>Check</button></div>
+        <p class="kbd-hint only-desktop"><kbd>Enter</kbd> checks and continues</p>
+      </div>
+      <div class="kbd"></div>
+      <div class="sheet" aria-live="polite"><div class="fb"></div><button class="btn btn-primary btn-block continue">Continue</button></div>
+    </div></div></div><figcaption><span class="tag beta">Beta</span>Offline. A quiet pill in the top bar, no alarm. Tapping it says the answers are kept on this device and sent later. The session goes on.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/learn"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="End session" data-icon="close"></button><div class="meter" style="--p:.6"><span></span></div><button class="icon-btn" aria-label="Report a mistake" data-icon="flag"></button></div>
+      <div class="ex">
+        <div class="body">
+          <div class="panel-gap"></div>
+          <div class="panel"><div class="peng" data-peng="neutral"></div><p class="prompt-label">Build it in Estonian</p><p class="prompt">A coffee, please.</p></div>
+        </div>
+      </div>
+      <div class="scrim"></div>
+      <div class="sheet open" role="dialog" aria-label="End the session">
+        <div class="handle"></div>
+        <h2>End the session?</h2>
+        <p class="sub">You're 6 minutes in. Everything you answered is saved, and today still counts for your streak.</p>
+        <div class="actions" style="margin-top:var(--s-3)">
+          <button class="btn btn-accent btn-block">Keep going</button>
+          <button class="btn btn-quiet btn-block">End session</button>
+        </div>
+      </div>
+    </div></div></div><figcaption><span class="tag beta">Beta</span>Leaving early. The safe choice is the big one. Any answer on the day keeps the streak alive.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/sõnaraamat"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="appbar"><span class="wordmark"><span data-flower="7"></span>Veidi</span></div>
+      <div class="center-page">
+        <div class="peng" data-peng="neutral"></div><div class="floe"></div>
+        <p class="h1">Seda lehte pole</p>
+        <p class="sub">That means "this page doesn't exist". The link may be old or mistyped.</p>
+        <button class="btn btn-accent btn-block">Back to today</button>
+      </div>
+    </div></div></div><figcaption><span class="tag beta">Beta</span>Not found. The same layout also works for "Something went wrong" with a "Try again" button.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/progress"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar hide-desktop"><button class="icon-btn" aria-label="Back" data-icon="back"></button><span class="title">Progress</span></div>
+      <div class="appbar only-desktop">
+        <span class="wordmark"><span data-flower="7"></span>Veidi</span>
+        <div class="right"><nav class="nav" aria-label="Main"><a href="#">Today</a><a href="#" aria-current="page">Progress</a></nav></div>
+      </div>
+      <div class="scroll"><div class="prog">
+        <div class="prog-col">
+          <div class="streak-panel">
+            <span data-flower="0"></span>
+            <b>Your first petal</b>
+            <span class="sub">Practise today and it grows. One petal a day, seven make a flower.</span>
+          </div>
+          <div class="stats">
+            <div><b>6</b><span>phrases learned</span></div>
+            <div><b>0</b><span>units done</span></div>
+            <div><b>4</b><span>minutes this week</span></div>
+          </div>
+          <p class="sec-title">Needs practice</p>
+          <p class="empty-note">Your weak spots show up here after a few sessions. Until then, everything counts as new.</p>
+        </div>
+        <div class="prog-col">
+          <p class="sec-title">Units</p>
+          <ul class="units">
+            <li class="unit"><span class="badge" data-flower="1"></span><b>Meeting people</b><small>Unit 1, just started</small><span class="pct">5%</span></li>
+            <li class="unit locked"><span class="badge" data-icon="lock"></span><b>Survival phrases</b><small>Opens when unit 1 is 70% steady</small><span class="pct"></span></li>
+            <li class="unit locked"><span class="badge" data-icon="lock"></span><b>Café and restaurant</b><small>Opens after unit 2</small><span class="pct"></span></li>
+          </ul>
+        </div>
+      </div></div>
+    </div></div></div><figcaption><span class="tag beta">Beta</span>Progress on day one. Every empty spot says what fills it.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="viewport">
+        <div class="appbar"><span class="wordmark"><span data-flower="7"></span>Veidi</span><div class="right"><span class="streak-mini"><span data-flower="1"></span>1</span></div></div>
+        <div class="home"><section class="greet"><div class="peng" data-peng="happy"></div><div class="floe"></div><h1>Homseni!</h1></section></div>
+        <div class="scrim"></div>
+        <div class="sheet open" role="dialog" aria-label="Add Veidi to your home screen">
+          <div class="handle"></div>
+          <h2>Put Veidi on your home screen</h2>
+          <p class="sub">It opens full screen like an app, and tomorrow's session is one tap away.</p>
+          <ol class="steps">
+            <li><span class="step-ic" data-icon="share"></span><span>Tap <b>Share</b> in Safari's bar below</span></li>
+            <li><span class="step-ic" data-icon="plusSq"></span><span>Scroll down, tap <b>Add to Home Screen</b></span></li>
+            <li><span class="step-ic" data-icon="check"></span><span>Tap <b>Add</b>. The penguin is on your home screen.</span></li>
+          </ol>
+          <div class="actions">
+            <button class="btn btn-primary btn-block">Got it</button>
+            <button class="btn btn-quiet btn-block">Not now</button>
+          </div>
+        </div>
+      </div>
+      <div class="safari" aria-hidden="true"><div class="url">veidi.app</div><div class="ics"><span data-icon="back"></span><span data-icon="chev"></span><span class="ring" data-icon="share"></span><span data-icon="book"></span><span data-icon="tabs"></span></div></div>
+    </div></div></div><figcaption><span class="tag beta">Beta</span>Install on iPhone. Only in iPhone Safari, only after the first session, never again after "Not now". Android gets Chrome's own install prompt.</figcaption></figure>
+
+  </div>
+</section>
+
+<!-- ======================= GAMIFICATION ======================= -->
+<section class="group">
+  <div class="group-head">
+    <h2>Growing things</h2>
+    <p>The gamification stays with the two things the app already has, the cornflower and the penguin. The streak grows petals, finished units grow flowers in a meadow, milestones become stamps. Everything is computed from the event log, so the server stores nothing new. A tab bar appears once there are three places to go.</p>
+  </div>
+  <div class="shots">
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/progress"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="appbar">
+        <span class="wordmark"><span data-flower="7"></span>Veidi</span>
+        <div class="right">
+          <nav class="nav only-desktop" aria-label="Main"><a href="#">Today</a><a href="#" aria-current="page">Progress</a><a href="#">Stamps</a></nav>
+          <span class="streak-mini"><span data-flower="2"></span>9</span>
+          <button class="icon-btn" aria-label="Settings" data-icon="sliders"></button>
+        </div>
+      </div>
+      <div class="scroll"><div class="prog">
+        <div class="prog-col">
+          <div class="meadow-panel">
+            <div data-meadow="7,7,7,4,0,0,0,0,0,0,0,0"></div>
+            <b>Your meadow</b>
+            <span class="sub">3 units in bloom, unit 4 is growing. A1 fills it with 12.</span>
+          </div>
+          <div class="streak-row">
+            <div class="streak"><span data-flower="2"></span><p><b>9-day streak</b><span>2 petals this week</span></p></div>
+            <div class="floes-col"><span class="floes"><span data-icon="floe"></span><span data-icon="floe"></span></span>2 ice floes</div>
+          </div>
+        </div>
+        <div class="prog-col">
+          <p class="sec-title">Units</p>
+          <ul class="units">
+            <li class="unit"><span class="badge" data-flower="7"></span><b>Café and restaurant</b><small>Unit 3</small><span class="pct">Done</span></li>
+            <li class="unit"><span class="badge" data-flower="4"></span><b>Shopping</b><small>Unit 4, 60% steady</small><span class="pct">60%</span></li>
+            <li class="unit locked"><span class="badge" data-icon="lock"></span><b>Prices and paying</b><small>Opens when unit 4 is 70% steady</small><span class="pct"></span></li>
+          </ul>
+        </div>
+      </div></div>
+      <nav class="tabbar hide-desktop" aria-label="Main"><a href="#"><span data-icon="today"></span>Today</a><a href="#" aria-current="page"><span data-icon="flowerTab"></span>Progress</a><a href="#"><span data-icon="stamp"></span>Stamps</a></nav>
+    </div></div></div><figcaption><span class="tag later">After beta</span>Meadow. One cornflower per finished unit, the unit in progress shows its petals, the rest are seeds. Ice floes sit next to the streak.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/done"><div class="screen" data-celebrate>
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="appbar hide-phone"><span class="wordmark"><span data-flower="7"></span>Veidi</span></div>
+      <div class="summary">
+        <div class="night-panel day">
+          <div class="burst" data-burst></div>
+          <div class="peng" data-peng="proud"></div>
+          <div class="floe"></div>
+          <h1>Valmis!</h1>
+          <p class="sub">That means "done". Unit 3, Café and restaurant, is yours.</p>
+        </div>
+        <div class="side">
+          <div class="earned"><span data-flower="7"></span><p><b>A new cornflower</b><span class="s">3 of 12 in your meadow</span></p></div>
+          <div class="earned"><div class="stamp small"><div class="stamp-in" data-stamp="cup"></div></div><p><b>New stamp: Kohvikus</b><span class="s">For ordering your first coffee in Estonian</span></p></div>
+          <div class="actions">
+            <button class="btn btn-accent btn-block"><span class="ic" data-icon="speaker"></span>Hear the café dialogue</button>
+            <button class="btn btn-quiet btn-block">Later</button>
+          </div>
+        </div>
+      </div>
+    </div></div></div><div class="states"><button data-replay>Replay</button></div><figcaption><span class="tag later">After beta</span>Unit finished. The one loud moment in the app: seven petals fly out once. It comes before the usual summary.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/stamps"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="appbar">
+        <span class="wordmark"><span data-flower="7"></span>Veidi</span>
+        <div class="right">
+          <nav class="nav only-desktop" aria-label="Main"><a href="#">Today</a><a href="#">Progress</a><a href="#" aria-current="page">Stamps</a></nav>
+          <span class="streak-mini"><span data-flower="2"></span>9</span>
+          <button class="icon-btn" aria-label="Settings" data-icon="sliders"></button>
+        </div>
+      </div>
+      <div class="scroll"><div class="stamps-wrap">
+        <div class="stamps-head">
+          <p class="h1">Stamps</p>
+          <p class="sub" style="text-align:left">5 of 9 collected. Tap one to see when you got it.</p>
+          <div class="meter" style="--p:.555;height:6px"><span></span></div>
+        </div>
+        <ul class="stamps" style="margin-top:var(--s-5)">
+          <li><div class="stamp"><div class="stamp-in" data-stamp="tere"></div></div><b>Tere</b><small>First lesson</small></li>
+          <li><div class="stamp"><div class="stamp-in" data-stamp="week"></div></div><b>Full week</b><small>7 petals</small></li>
+          <li><div class="stamp"><div class="stamp-in" data-stamp="cup"></div></div><b>Kohvikus</b><small>Unit 3</small></li>
+          <li><div class="stamp"><div class="stamp-in" data-stamp="ear"></div></div><b>Good ear</b><small>õ and o apart</small></li>
+          <li><div class="stamp"><div class="stamp-in" data-stamp="floe"></div></div><b>Saved</b><small>An ice floe</small></li>
+          <li><div class="stamp locked"><div class="stamp-in" data-stamp="hundred"></div></div><b>Sada</b><small>100 phrases</small></li>
+          <li><div class="stamp locked"><div class="stamp-in" data-stamp="snow"></div></div><b>Talv</b><small>7 days in December</small></li>
+          <li><div class="stamp locked"><div class="stamp-in" data-stamp="bouquet"></div></div><b>Kimp</b><small>30-day streak</small></li>
+          <li><div class="stamp locked"><div class="stamp-in" data-stamp="a1"></div></div><b>A1</b><small>All 12 units</small></li>
+        </ul>
+      </div></div>
+      <nav class="tabbar hide-desktop" aria-label="Main"><a href="#"><span data-icon="today"></span>Today</a><a href="#"><span data-icon="flowerTab"></span>Progress</a><a href="#" aria-current="page"><span data-icon="stamp"></span>Stamps</a></nav>
+    </div></div></div><figcaption><span class="tag later">After beta</span>Stamp book. Locked stamps say how to earn them. No points and no levels, just the story of your semester.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="appbar">
+        <span class="wordmark"><span data-flower="7"></span>Veidi</span>
+        <div class="right">
+          <nav class="nav only-desktop" aria-label="Main"><a href="#" aria-current="page">Today</a><a href="#">Progress</a><a href="#">Stamps</a></nav>
+          <span class="streak-mini"><span data-flower="3"></span>9</span>
+          <button class="icon-btn" aria-label="Settings" data-icon="sliders"></button>
+        </div>
+      </div>
+      <div class="scroll"><div class="home">
+        <section class="greet">
+          <div class="peng" data-peng="neutral"></div><div class="floe"></div>
+          <h1>Tere tagasi!</h1>
+          <div class="notice"><span class="floe-ic" data-icon="floe"></span><span>You missed yesterday, so an ice floe kept your 9-day streak. 1 floe left.</span></div>
+        </section>
+        <section class="plan">
+          <p class="seg-label">How long today?</p>
+          <div class="seg" role="radiogroup" aria-label="Minutes" data-seg>
+            <button role="radio" aria-checked="true" data-min="5"><b>5</b><small>min</small></button>
+            <button role="radio" aria-checked="false" data-min="10"><b>10</b><small>min</small></button>
+            <button role="radio" aria-checked="false" data-min="15"><b>15</b><small>min</small></button>
+            <button role="radio" aria-checked="false" data-min="open"><b>Open</b><small>no limit</small></button>
+          </div>
+          <button class="btn btn-accent btn-block" data-start>Start 5 minutes</button>
+        </section>
+      </div></div>
+      <nav class="tabbar hide-desktop" aria-label="Main"><a href="#" aria-current="page"><span data-icon="today"></span>Today</a><a href="#"><span data-icon="flowerTab"></span>Progress</a><a href="#"><span data-icon="stamp"></span>Stamps</a></nav>
+    </div></div></div><figcaption><span class="tag later">After beta</span>Ice floe. Every full week earns one, you can hold two. A missed day uses one up automatically, without asking.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app/week"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="topbar"><button class="icon-btn" aria-label="Back" data-icon="back"></button><span class="title">Your week</span></div>
+      <div class="scroll"><div class="recap">
+        <div class="recap-card">
+          <div class="top"><span class="wordmark" style="font-size:var(--t-md)"><span data-flower="7"></span>Veidi</span><span>21 to 27 Sep</span></div>
+          <p class="title">My week in Estonian</p>
+          <span class="fl" data-flower="5"></span>
+          <p class="big">5 of 7 days</p>
+          <div class="stats"><div><b>48</b><span>phrases</span></div><div><b>62</b><span>minutes</span></div><div><b>4</b><span>units done</span></div></div>
+          <div class="foot-row"><span>veidi.app</span><div class="peng" data-peng="happy"></div></div>
+        </div>
+        <p class="credit">The image shows only these numbers, no name or email.</p>
+        <button class="btn btn-accent btn-block"><span class="ic" data-icon="share"></span>Share</button>
+        <button class="btn btn-quiet btn-block">Save image</button>
+      </div></div>
+    </div></div></div><figcaption><span class="tag later">After beta</span>Weekly recap. On Sundays the summary links here. Share opens the phone's share sheet, so it goes straight into the Erasmus WhatsApp group.</figcaption></figure>
+
+    <figure class="shot"><div class="frame-box"><div class="frame" data-url="veidi.app"><div class="screen">
+      <div class="statusbar"><span>9:41</span><i></i></div>
+      <div class="appbar">
+        <span class="wordmark"><span data-flower="7"></span>Veidi</span>
+        <div class="right">
+          <nav class="nav only-desktop" aria-label="Main"><a href="#" aria-current="page">Today</a><a href="#">Progress</a><a href="#">Stamps</a></nav>
+          <span class="streak-mini"><span data-flower="5"></span>26</span>
+          <button class="icon-btn" aria-label="Settings" data-icon="sliders"></button>
+        </div>
+      </div>
+      <div class="scroll has-snow"><div class="snow" aria-hidden="true"></div><div class="home">
+        <section class="greet">
+          <div class="peng" data-peng="happy+scarf"></div><div class="floe"></div>
+          <h1>Talv on käes!</h1>
+          <p class="sub">Winter is here. Practise on 7 days in December for the Talv stamp.</p>
+        </section>
+        <section class="plan">
+          <p class="seg-label">How long today?</p>
+          <div class="seg" role="radiogroup" aria-label="Minutes" data-seg>
+            <button role="radio" aria-checked="false" data-min="5"><b>5</b><small>min</small></button>
+            <button role="radio" aria-checked="true" data-min="10"><b>10</b><small>min</small></button>
+            <button role="radio" aria-checked="false" data-min="15"><b>15</b><small>min</small></button>
+            <button role="radio" aria-checked="false" data-min="open"><b>Open</b><small>no limit</small></button>
+          </div>
+          <button class="btn btn-accent btn-block" data-start>Start 10 minutes</button>
+        </section>
+      </div></div>
+      <nav class="tabbar hide-desktop" aria-label="Main"><a href="#" aria-current="page"><span data-icon="today"></span>Today</a><a href="#"><span data-icon="flowerTab"></span>Progress</a><a href="#"><span data-icon="stamp"></span>Stamps</a></nav>
+    </div></div></div><figcaption><span class="tag later">After beta</span>Winter. From 1 December the penguin wears a scarf and a light snow falls on home. Driven by the date, no weather service.</figcaption></figure>
+
+  </div>
+</section>
+
+<!-- ======================= PENGUIN ======================= -->
+<section class="group">
+  <div class="group-head">
+    <h2>Penguin and icon</h2>
+    <p>The four round-4 poses, three new ones for the gamification, and the files the PWA manifest needs. The new poses follow the same rule: flat colours, no outlines, readable at 24 px.</p>
+  </div>
+  <div class="peng-row">
+    <figure class="big"><div data-peng="neutral"></div><figcaption>Neutral</figcaption></figure>
+    <figure class="big"><div data-peng="happy"></div><figcaption>Happy</figcaption></figure>
+    <figure class="big"><div data-peng="encourage"></div><figcaption>Encouraging</figcaption></figure>
+    <figure class="big"><div data-peng="asleep"></div><figcaption>Asleep</figcaption></figure>
+    <figure class="big"><div data-peng="proud"></div><figcaption><span class="tag later">After beta</span>Proud, unit finished</figcaption></figure>
+    <figure class="big"><div data-peng="bouquet"></div><figcaption><span class="tag later">After beta</span>Bouquet, 30 days</figcaption></figure>
+    <figure class="big"><div data-peng="happy+scarf"></div><figcaption><span class="tag later">After beta</span>Scarf, any pose</figcaption></figure>
+  </div>
+  <div class="peng-row" style="margin-top:var(--s-6)">
+    <figure><div class="small-set">
+      <div class="icon-wrap"><div class="app-icon" style="background:#E1E8FA" data-peng="neutral"></div>Veidi</div>
+      <div class="icon-wrap"><div class="app-icon" style="background:#1C2B4A" data-peng="neutral"></div>Veidi</div>
+      <div class="tiny" data-peng="neutral"></div>
+    </div><figcaption>App icon with label, and 24 px</figcaption></figure>
+    <figure><div class="icon-set">
+      <div class="icon-wrap"><div class="png" style="width:48px;height:48px" data-peng="neutral"></div>192</div>
+      <div class="icon-wrap"><div class="png" style="width:96px;height:96px" data-peng="neutral"></div>512</div>
+      <div class="icon-wrap"><div class="png maskable" style="width:96px;height:96px" data-peng="neutral"></div>512 maskable</div>
+      <div class="icon-wrap"><div class="png" style="width:32px;height:32px;border-radius:6px" data-peng="neutral"></div>favicon</div>
+    </div><figcaption><span class="tag beta">Beta</span>Manifest icons. Square, no rounding, the phone rounds them. The maskable one keeps the penguin inside the dashed safe circle.</figcaption></figure>
+    <figure><div class="splash"><div class="peng" data-peng="neutral"></div><span class="wordmark"><span data-flower="7"></span>Veidi</span></div><figcaption><span class="tag beta">Beta</span>Splash when the installed app opens</figcaption></figure>
+  </div>
+</section>
+
+<script>
+/* ---------- icons ---------- */
+const S = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+const ICONS = {
+  close: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+  back: `<svg viewBox="0 0 24 24" ${S} stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>`,
+  chart: `<svg viewBox="0 0 24 24" ${S} stroke-width="2.2"><path d="M6 20v-8M12 20V5M18 20v-5"/></svg>`,
+  flag: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><path d="M6 21V4h11l-2.5 4.5L17 13H6"/></svg>`,
+  lock: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>`,
+  speaker: '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path class="w" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  check: `<svg viewBox="0 0 24 24" ${S} stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+  dot: `<svg viewBox="0 0 24 24" ${S} stroke-width="2.6"><path d="M6 12h12"/></svg>`,
+  x: `<svg viewBox="0 0 24 24" ${S} stroke-width="2.6"><path d="M7 7l10 10M17 7L7 17"/></svg>`,
+  sliders: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg>`,
+  chev: `<svg viewBox="0 0 24 24" ${S} stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg>`,
+  download: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>`,
+  share: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 10H6v10h12V10h-2"/></svg>`,
+  plusSq: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`,
+  cloudOff: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.3 9 4.5 4.5 0 0 0 7 18z"/><path d="M4 4l16 16"/></svg>`,
+  book: `<svg viewBox="0 0 24 24" ${S} stroke-width="1.8"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/></svg>`,
+  tabs: `<svg viewBox="0 0 24 24" ${S} stroke-width="1.8"><rect x="4" y="7" width="12" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg>`,
+  today: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>`,
+  stamp: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><path d="M9.5 4h5v5.5l3.5 3V16H6v-3.5l3.5-3z"/><path d="M5 20h14"/></svg>`,
+  floe: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13 6.5 7h11l4 6z" fill="var(--accent)" opacity=".35"/><path d="M2.5 13h19l-3 5h-13z" fill="var(--accent)"/></svg>'
+};
+ICONS.flowerTab = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><ellipse cx="12" cy="4.8" rx="1.9" ry="2.5"/><ellipse cx="16.2" cy="9" rx="2.5" ry="1.9"/><ellipse cx="7.8" cy="9" rx="2.5" ry="1.9"/><ellipse cx="12" cy="13.2" rx="1.9" ry="2.5"/><path d="M12 15.7V21"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = ICONS[el.dataset.icon]);
+
+/* ---------- flower + penguin ---------- */
+function flower(cx, cy, r, petals = 7, filled = 7, center = 'var(--pg-eye)', fresh = -1) {
+  let s = '';
+  for (let i = 0; i < petals; i++) {
+    const on = i < filled;
+    const empty = i === fresh ? `<ellipse cx="${cx}" cy="${cy - r}" rx="${r * .42}" ry="${r * .78}" fill="none" stroke="var(--rule)" stroke-width="${r * .12}"/>` : '';
+    s += `<g transform="rotate(${(360 / petals) * i} ${cx} ${cy})">${empty}<ellipse${i === fresh ? ' class="petal-new"' : ''} cx="${cx}" cy="${cy - r}" rx="${r * .42}" ry="${r * .78}" fill="${on ? 'var(--accent)' : 'none'}" stroke="${on ? 'none' : 'var(--rule)'}" stroke-width="${r * .12}"/></g>`;
+  }
+  return s + `<circle cx="${cx}" cy="${cy}" r="${r * .32}" fill="${center}"/>`;
+}
+const mirror = s => `<g transform="translate(100 0) scale(-1 1)">${s}</g>`;
+const zz = `<text class="pg-zz" x="12" y="22" font-family="system-ui" font-weight="700" font-size="13" fill="var(--accent)">z</text><text class="pg-zz two" x="4" y="8" font-family="system-ui" font-weight="700" font-size="10" fill="var(--accent)">z</text>`;
+
+function penguin(spec) {
+  const [p, ...mods] = spec.split('+');
+  const scarf = mods.includes('scarf');
+  const joyful = p === 'happy' || p === 'proud' || p === 'bouquet';
+  const fDown = 'M23 50 q-10 10 -7 27 q8 -4 9 -15 z';
+  const fUp = 'M24 50 q-12 -5 -15 -19 q11 1 17 11 z';
+  const eyes = joyful ? '<path d="M38 40 q4 -5 8 0 M54 40 q4 -5 8 0" stroke="var(--pg-eye)" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    : p === 'asleep' ? '<path d="M38 38.5 q4 3.5 8 0 M54 38.5 q4 3.5 8 0" stroke="var(--pg-eye)" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+    : '<circle cx="42" cy="38.5" r="4.2" fill="var(--pg-eye)"/><circle cx="58" cy="38.5" r="4.2" fill="var(--pg-eye)"/><circle cx="43.4" cy="37" r="1.3" fill="#fff"/><circle cx="59.4" cy="37" r="1.3" fill="#fff"/>';
+  const head = p === 'encourage' || p === 'proud' || p === 'bouquet' ? '' : p === 'asleep' ? `<g transform="rotate(35 72 18)">${flower(72, 18, 6)}</g>` : flower(71, 16, 6);
+  const right = p === 'happy' ? `<path d="${fUp}" fill="var(--pg-body)"/>`
+    : p === 'proud' ? `<path d="${fUp}" fill="var(--pg-body)"/><line x1="9" y1="31" x2="11" y2="17" stroke="var(--pg-body)" stroke-width="1.8" stroke-linecap="round"/>${flower(11, 10, 8)}`
+    : p === 'encourage' ? `<g class="pg-wave"><path d="${fUp}" fill="var(--pg-body)"/><line x1="9" y1="31" x2="10" y2="25" stroke="var(--pg-body)" stroke-width="1.6" stroke-linecap="round"/>${flower(10, 20, 5)}</g>`
+    : `<path d="${fDown}" fill="var(--pg-body)"/>`;
+  const scarfSvg = scarf ? '<rect x="23" y="51" width="54" height="8" rx="4" fill="var(--accent)"/><rect x="56" y="55" width="9" height="18" rx="3" fill="var(--accent)"/><rect x="56" y="65" width="9" height="2.4" fill="var(--pg-belly)" opacity=".7"/>' : '';
+  const bouquet = p === 'bouquet' ? `<g stroke="var(--pg-body)" stroke-width="1.6" stroke-linecap="round"><line x1="50" y1="80" x2="41" y2="63"/><line x1="50" y1="80" x2="50" y2="59"/><line x1="50" y1="80" x2="59" y2="63"/></g>${flower(41, 62, 5)}${flower(59, 62, 5)}${flower(50, 58, 5.5)}` : '';
+  return `<svg viewBox="0 0 100 100" class="pg-${p}" role="img" aria-label="Penguin, ${p}${scarf ? ', with a scarf' : ''}"><g class="pg-body-g">
+    <rect x="33" y="87" width="13" height="7" rx="3.5" fill="var(--pg-beak)"/><rect x="54" y="87" width="13" height="7" rx="3.5" fill="var(--pg-beak)"/>
+    <path d="${p === 'happy' || p === 'proud' ? fUp : fDown}" fill="var(--pg-body)"/>${mirror(right)}
+    <rect x="22" y="12" width="56" height="80" rx="28" fill="var(--pg-body)"/>
+    <circle cx="41.5" cy="39" r="11.5" fill="var(--pg-belly)"/><circle cx="58.5" cy="39" r="11.5" fill="var(--pg-belly)"/>
+    <rect x="32" y="40" width="36" height="46" rx="18" fill="var(--pg-belly)"/>
+    ${scarfSvg}${eyes}<rect x="45" y="45" width="10" height="5.5" rx="2.75" fill="var(--pg-beak)"/>
+    ${head}${bouquet}
+  </g>${p === 'asleep' ? zz : ''}</svg>`;
+}
+const drawPeng = el => el.innerHTML = penguin(el.dataset.peng);
+document.querySelectorAll('[data-peng]').forEach(drawPeng);
+const drawFlower = el => {
+  const n = +el.dataset.flower;
+  el.innerHTML = `<svg viewBox="0 0 40 40" role="img" aria-label="${n} of 7 petals" style="overflow:visible">${flower(20, 20, 8.5, 7, n, 'var(--ink)', 'bloom' in el.dataset ? n - 1 : -1)}</svg>`;
+};
+document.querySelectorAll('[data-flower]').forEach(drawFlower);
+
+/* ---------- meadow: a cornflower per finished unit, petals for the one growing, seeds for the rest ---------- */
+document.querySelectorAll('[data-meadow]').forEach(el => {
+  const units = el.dataset.meadow.split(',').map(Number);
+  const n = units.length;
+  let s = '<path d="M0 124 Q70 104 150 116 T320 108 V160 H0Z" fill="var(--paper-3)"/>';
+  units.forEach((u, i) => {
+    const x = 14 + i * (236 / (n - 1));
+    const base = 124 - Math.sin(i * 0.55) * 5;
+    if (u >= 7) {
+      const h = 46 + ((i * 37) % 5) * 8;
+      s += `<path d="M${x} ${base} V${base - h}" stroke="var(--ink-3)" stroke-width="1.8"/><ellipse cx="${x + 5}" cy="${base - h * .4}" rx="5" ry="2" transform="rotate(-30 ${x + 5} ${base - h * .4})" fill="var(--ink-3)"/>${flower(x, base - h, 9.5, 7, 7, 'var(--ink)')}`;
+    } else if (u > 0) {
+      const h = 28;
+      s += `<path d="M${x} ${base} V${base - h}" stroke="var(--ink-3)" stroke-width="1.8"/>${flower(x, base - h, 7.5, 7, u, 'var(--ink)')}`;
+    } else {
+      s += `<ellipse cx="${x}" cy="${base + 3}" rx="3.5" ry="2.4" fill="var(--ink-3)" opacity=".35"/>`;
+    }
+  });
+  const peng = penguin('happy').replace('<svg ', '<svg x="258" y="62" width="62" height="62" ');
+  el.innerHTML = `<svg viewBox="0 0 320 150" role="img" aria-label="${units.filter(u => u >= 7).length} of ${n} units in bloom">${s}${peng}</svg>`;
+});
+
+/* ---------- stamp artwork ---------- */
+const T = (t, size) => `<svg viewBox="0 0 44 44"><text x="22" y="${22 + size * .36}" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-weight="800" font-size="${size}" fill="currentColor" letter-spacing="-.5">${t}</text></svg>`;
+const SS = 'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+const STAMPS = {
+  tere: T('Tere', 15),
+  hundred: T('100', 18),
+  a1: T('A1', 22),
+  week: `<svg viewBox="0 0 44 44">${flower(22, 22, 9.5, 7, 7, 'var(--ink)')}</svg>`,
+  cup: `<svg viewBox="0 0 44 44" ${SS}><path d="M10 18h19v8a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8z"/><path d="M29 21h2.5a4 4 0 0 1 0 8H29"/><path d="M15 8c0 2 2 3 2 5M22 8c0 2 2 3 2 5"/></svg>`,
+  ear: `<svg viewBox="0 0 44 44" ${SS}><path d="M8 18h6l7-6v20l-7-6H8z" fill="currentColor"/><path d="M27 17a6 6 0 0 1 0 10M31 13a12 12 0 0 1 0 18"/></svg>`,
+  snow: `<svg viewBox="0 0 44 44" ${SS}><path d="M22 7v30M9 14.5l26 15M9 29.5l26-15M18 9l4 4 4-4M18 35l4-4 4 4"/></svg>`,
+  floe: `<svg viewBox="0 0 44 44"><path d="M5 25l7-7h20l7 7z" fill="currentColor" opacity=".35"/><path d="M5 25h34l-5 7H10z" fill="currentColor"/></svg>`,
+  bouquet: `<svg viewBox="0 0 44 44"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="38" x2="13" y2="20"/><line x1="22" y1="38" x2="22" y2="16"/><line x1="22" y1="38" x2="31" y2="20"/></g>${flower(13, 18, 5, 7, 7, 'var(--ink)')}${flower(31, 18, 5, 7, 7, 'var(--ink)')}${flower(22, 13, 5.5, 7, 7, 'var(--ink)')}</svg>`
+};
+document.querySelectorAll('[data-stamp]').forEach(el => el.innerHTML = STAMPS[el.dataset.stamp]);
+
+/* ---------- device frames ---------- */
+document.querySelectorAll('.frame').forEach(f => f.insertAdjacentHTML('afterbegin', `<div class="browserbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">${f.dataset.url}</span></div>`));
+const FRAME = { phone: [360, 740], tablet: [840, 1120], desktop: [1280, 800] };
+function layoutFrames() {
+  const mode = document.body.dataset.mode;
+  const [w, h] = FRAME[mode];
+  document.querySelectorAll('.shots').forEach(row => {
+    const avail = row.clientWidth;
+    // phones: natural size; tablets: two per row when there is room; desktop: one per row
+    const target = mode === 'phone' ? Math.min(w, avail) : mode === 'tablet' ? (avail >= 900 ? (avail - 24) / 2 : avail) : avail;
+    const s = Math.min(1, target / w);
+    row.querySelectorAll('.frame-box').forEach(box => {
+      box.style.width = w * s + 'px'; box.style.height = h * s + 'px';
+      box.querySelector('.frame').style.transform = `scale(${s})`;
+    });
+  });
+}
+document.querySelectorAll('[data-mode-set]').forEach(b => b.addEventListener('click', () => {
+  document.body.dataset.mode = b.dataset.modeSet;
+  document.querySelectorAll('[data-mode-set]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  layoutFrames();
+  try { localStorage.setItem('veidi-mode', b.dataset.modeSet); } catch (e) {}
+}));
+window.addEventListener('resize', layoutFrames);
+try { const m = localStorage.getItem('veidi-mode'); if (m) document.querySelector(`[data-mode-set="${m}"]`)?.click(); } catch (e) {}
+layoutFrames();
+
+/* ---------- theme toggle ---------- */
+document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => {
+  const v = b.dataset.themeSet;
+  if (v === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = v;
+  document.querySelectorAll('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  try { localStorage.setItem('er-theme', v); } catch (e) {}
+}));
+try { const t = localStorage.getItem('er-theme'); if (t) document.querySelector(`[data-theme-set="${t}"]`)?.click(); } catch (e) {}
+
+/* ---------- shared feedback ---------- */
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const head = (s, t) => `<div class="fb-head"><span class="fb-badge">${ICONS[s === 'correct' ? 'check' : s === 'almost' ? 'dot' : 'x']}</span><span class="fb-title">${t}</span></div>`;
+function feedback(screen, state, html) {
+  screen.classList.remove('is-correct', 'is-almost', 'is-wrong');
+  delete screen.dataset.state;
+  const live = screen.querySelector('.peng-live');
+  if (!state) { if (live) { live.dataset.peng = 'neutral'; drawPeng(live); } return; }
+  void screen.offsetWidth; // restart animations
+  screen.classList.add('is-' + state); screen.dataset.state = state;
+  screen.querySelector('.sheet .fb').innerHTML = html;
+  if (live) { live.dataset.peng = state === 'correct' ? 'happy' : state === 'almost' ? 'encourage' : 'neutral'; drawPeng(live); }
+  try { navigator.vibrate?.(state === 'wrong' ? [20, 60, 20] : 12); } catch (e) {}
+}
+
+/* ---------- grading ---------- */
+const PUNCT = /[.,!?;:"'¿¡]/g;
+const norm = s => s.toLowerCase().replace(PUNCT, '').replace(/\s+/g, ' ').trim();
+const bare = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function grade(v, target) {
+  const n = norm(v), t = norm(target);
+  if (n === t) return 'correct';
+  if (bare(n) === bare(t) || (t.length > 3 && lev(n, t) <= 1)) return 'almost';
+  return 'wrong';
+}
+// target with the letters the learner got wrong wrapped in <mark>
+function marked(v, target) {
+  const n = norm(v), same = n.length === norm(target).length;
+  let k = 0, out = '';
+  for (const ch of target) {
+    if (/[.,!?;:"'¿¡]/.test(ch)) { out += ch; continue; }
+    const c = n[k++];
+    out += same && c !== ch.toLowerCase() ? `<mark>${ch}</mark>` : ch;
+  }
+  return out;
+}
+
+/* ---------- typing cards (typing, fill the gap, dictation) ---------- */
+const KB = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+document.querySelectorAll('[data-card]').forEach(screen => {
+  const target = screen.dataset.target, full = screen.dataset.full, en = screen.dataset.en;
+  const input = screen.querySelector('.answer, .answer-gap');
+  const check = screen.querySelector('.check');
+  const shot = screen.closest('.shot');
+  const inSentence = s => full ? full.replace('{}', s) : s;
+  let state = null;
+
+  const lb = screen.querySelector('[data-letters]');
+  lb.innerHTML = ['õ', 'ä', 'ö', 'ü'].map(c => `<button class="letter" data-ch="${c}" aria-label="Insert ${c}">${c}</button>`).join('');
+  const kbd = screen.querySelector('.kbd');
+  kbd.innerHTML = KB.map((r, i) => `<div class="row">${i === 2 ? '<button class="k wide" tabindex="-1" aria-hidden="true">⇧</button>' : ''}${[...r].map(c => `<button class="k" tabindex="-1" data-ch="${c}">${c}</button>`).join('')}${i === 2 ? '<button class="k wide" tabindex="-1" data-bs aria-label="Delete">⌫</button>' : ''}</div>`).join('')
+    + '<div class="row"><button class="k wide" tabindex="-1" aria-hidden="true">123</button><button class="k space" tabindex="-1" data-ch=" ">space</button><button class="k wide" tabindex="-1" data-enter aria-label="Return">⏎</button></div>';
+
+  const sync = () => { check.disabled = !input.value.trim(); };
+  const insert = ch => {
+    if (state) return;
+    const s = input.selectionStart ?? input.value.length, e = input.selectionEnd ?? s;
+    input.value = input.value.slice(0, s) + ch + input.value.slice(e);
+    input.setSelectionRange(s + ch.length, s + ch.length);
+    sync();
+  };
+  [lb, kbd].forEach(el => el.addEventListener('mousedown', e => e.preventDefault()));
+  lb.addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (b) { insert(b.dataset.ch); input.focus(); } });
+  kbd.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ch) insert(b.dataset.ch);
+    else if ('bs' in b.dataset && !state) { const s = input.selectionStart; if (s > 0) { input.value = input.value.slice(0, s - 1) + input.value.slice(input.selectionEnd); input.setSelectionRange(s - 1, s - 1); } sync(); }
+    else if ('enter' in b.dataset) act();
+  });
+  input.addEventListener('input', sync);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); act(); } });
+
+  function show(s) {
+    state = s; input.readOnly = !!s;
+    const v = input.value;
+    const html = s === 'correct' ? head(s, 'Õige! Correct.') + `<span class="fb-sub">${esc(inSentence(target))}${en && full ? ' ' + esc(en) : ''}</span>`
+      : s === 'almost' ? head(s, 'Almost') + `<span class="fb-answer">${inSentence(marked(v, target))}</span><span class="fb-sub">Check the marked letters. It still counts as right.</span>`
+      : s === 'wrong' ? head(s, 'Not quite. The answer is') + `<span class="fb-answer">${esc(inSentence(target))}</span><span class="fb-sub">You wrote: ${esc(v)}</span>` : '';
+    feedback(screen, s, html);
+    shot.querySelectorAll('[data-states] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === (s || 'empty')));
+  }
+  function act() {
+    if (state) { input.value = ''; show(null); sync(); input.focus({ preventScroll: true }); return; }
+    if (input.value.trim()) show(grade(input.value, target));
+  }
+  check.addEventListener('click', act);
+  screen.querySelector('.continue').addEventListener('click', act);
+
+  const st = shot.querySelector('[data-states]');
+  if (st) {
+    const PRESETS = { empty: '', correct: 'kas sa räägid inglise keelt', almost: 'kas sa raagid inglise keelt', wrong: 'kas sina rääkida inglise' };
+    st.innerHTML = ['empty', 'correct', 'almost', 'wrong'].map(s => `<button data-s="${s}" aria-pressed="${s === 'empty'}">${s === 'almost' ? 'Typo' : s[0].toUpperCase() + s.slice(1)}</button>`).join('');
+    st.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      input.value = PRESETS[b.dataset.s]; show(null);
+      if (b.dataset.s !== 'empty') show(b.dataset.s);
+      sync();
+    });
+  }
+  sync();
+});
+
+/* ---------- word tiles ---------- */
+document.querySelectorAll('[data-tiles]').forEach(screen => {
+  const build = screen.querySelector('.build'), bank = screen.querySelector('.bank');
+  const check = screen.querySelector('.check');
+  const target = screen.dataset.target;
+  const sync = () => { check.disabled = !build.children.length; };
+  bank.addEventListener('click', e => {
+    const t = e.target.closest('.tile'); if (!t || screen.dataset.state) return;
+    const placed = t.cloneNode(true);
+    placed._from = t; t.classList.add('used');
+    build.append(placed); sync();
+  });
+  build.addEventListener('click', e => {
+    const t = e.target.closest('.tile'); if (!t || screen.dataset.state) return;
+    t._from.classList.remove('used'); t.remove(); sync();
+  });
+  const doCheck = () => {
+    if (!build.children.length) return;
+    const said = [...build.children].map(t => t.textContent).join(' ');
+    const s = norm(said) === norm(target) ? 'correct' : 'wrong';
+    feedback(screen, s, s === 'correct'
+      ? head(s, 'Õige! Correct.') + `<span class="fb-sub">${esc(target)}. ${esc(screen.dataset.en)}</span>`
+      : head(s, 'Not quite. The answer is') + `<span class="fb-answer">${esc(target)}.</span><span class="fb-sub">You built: ${esc(said)}</span>`);
+  };
+  const reset = () => {
+    feedback(screen, null);
+    build.innerHTML = ''; bank.querySelectorAll('.used').forEach(t => t.classList.remove('used')); sync();
+  };
+  check.addEventListener('click', doCheck);
+  screen.querySelector('.continue').addEventListener('click', reset);
+  screen.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); screen.dataset.state ? reset() : doCheck(); } });
+});
+
+/* ---------- sound drill ---------- */
+document.querySelectorAll('[data-drill]').forEach(screen => {
+  const opts = [...screen.querySelectorAll('.opt')];
+  const right = opts.find(o => 'right' in o.dataset);
+  const word = o => o.querySelector('b').textContent;
+  const pick = o => {
+    if (screen.dataset.state) return;
+    if (o === right) {
+      o.classList.add('right');
+      feedback(screen, 'correct', head('correct', `Õige! You heard ${word(right)}.`) + '<span class="fb-sub">õ sits between o and u, with the lips spread instead of rounded.</span>');
+    } else {
+      o.classList.add('miss'); right.classList.add('reveal');
+      feedback(screen, 'wrong', head('wrong', `That was ${word(right)}`) + `<span class="fb-sub">You picked ${word(o)}. For õ the lips stay spread, for o they round. Play both again and listen for it.</span>`);
+    }
+  };
+  const reset = () => { feedback(screen, null); opts.forEach(o => o.classList.remove('right', 'miss', 'reveal')); };
+  opts.forEach(o => o.addEventListener('click', () => pick(o)));
+  screen.querySelector('.continue').addEventListener('click', reset);
+  screen.addEventListener('keydown', e => {
+    if (e.key === '1' || e.key === '2') pick(opts[+e.key - 1]);
+    else if (e.key === 'Enter' && screen.dataset.state) { e.preventDefault(); reset(); }
+  });
+});
+
+/* ---------- home: minutes picker ---------- */
+document.querySelectorAll('[data-seg]').forEach(seg => {
+  const start = seg.parentElement.querySelector('[data-start]');
+  seg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b));
+    if (start) start.textContent = b.dataset.min === 'open' ? 'Start' : `Start ${b.dataset.min} minutes`;
+  });
+});
+
+/* ---------- settings: switches and the theme picker (drives the page theme) ---------- */
+document.querySelectorAll('.switch').forEach(sw => sw.addEventListener('click', () => sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') !== 'true')));
+const themeSegs = [...document.querySelectorAll('[data-theme-seg]')];
+const markThemeSegs = v => themeSegs.forEach(seg => seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === v)));
+themeSegs.forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (b) document.querySelector(`[data-theme-set="${b.dataset.v}"]`).click();
+}));
+document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => markThemeSegs(b.dataset.themeSet)));
+markThemeSegs(document.querySelector('[data-theme-set][aria-pressed="true"]').dataset.themeSet);
+
+/* ---------- celebrations: bloom, count-up, petal burst. Once when the screen scrolls into view, again on Replay ---------- */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function celebrate(screen) {
+  screen.querySelectorAll('[data-bloom]').forEach(drawFlower);
+  screen.querySelectorAll('[data-burst]').forEach(b => {
+    b.innerHTML = Array.from({ length: 7 }, (_, i) => `<i style="--a:${i * 360 / 7}deg"></i>`).join('');
+  });
+  screen.querySelectorAll('[data-count]').forEach(el => {
+    const to = +el.dataset.count;
+    if (reduceMotion.matches) { el.textContent = to; return; }
+    const t0 = performance.now();
+    const step = t => {
+      const k = Math.min(1, (t - t0) / 900);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+const seen = new IntersectionObserver(entries => entries.forEach(en => {
+  if (en.isIntersecting) { celebrate(en.target); seen.unobserve(en.target); }
+}), { threshold: .5 });
+document.querySelectorAll('[data-celebrate]').forEach(sc => seen.observe(sc));
+document.querySelectorAll('[data-replay]').forEach(b => b.addEventListener('click', () => celebrate(b.closest('.shot').querySelector('[data-celebrate]'))));
+
+/* ---------- email code ---------- */
+document.querySelectorAll('[data-code]').forEach(code => {
+  const input = code.querySelector('input'), boxes = [...code.querySelectorAll('i')];
+  const note = code.parentElement.querySelector('.code-note');
+  const render = () => {
+    const v = input.value.replace(/\D/g, '').slice(0, 6);
+    input.value = v;
+    boxes.forEach((b, i) => { b.textContent = v[i] || ''; b.classList.toggle('filled', !!v[i]); b.classList.toggle('caret', i === v.length && document.activeElement === input); });
+    code.classList.toggle('done', v.length === 6);
+    note.classList.toggle('ok', v.length === 6);
+    note.textContent = v.length === 6 ? 'Saved. Your progress now follows you.' : 'Type the code, it checks itself.';
+  };
+  ['input', 'focus', 'blur'].forEach(ev => input.addEventListener(ev, render));
+  render();
+});
+
+/* ---------- dialogue ---------- */
+document.querySelectorAll('[data-dialogue]').forEach(d => {
+  const tog = d.querySelector('[data-toggle-en]');
+  tog.addEventListener('click', () => {
+    const hide = d.classList.toggle('no-en');
+    tog.textContent = hide ? 'Show English' : 'Hide English';
+    tog.setAttribute('aria-pressed', hide);
+  });
+  const play = d.querySelector('[data-play-all]');
+  play.addEventListener('click', () => {
+    if (play.classList.contains('playing')) return;
+    const lines = [...d.querySelectorAll('.line')];
+    play.classList.add('playing');
+    lines.forEach((l, i) => setTimeout(() => {
+      lines.forEach(x => x.classList.toggle('speaking', x === l));
+      l.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (i === lines.length - 1) setTimeout(() => { l.classList.remove('speaking'); play.classList.remove('playing'); }, 1300);
+    }, i * 1300));
+  });
+});
+
+/* ---------- report sheet ---------- */
+document.querySelectorAll('[data-report]').forEach(screen => {
+  const sheet = screen.querySelector('.sheet'), scrim = screen.querySelector('.scrim');
+  const form = sheet.querySelector('.report-form');
+  const formHTML = form.innerHTML;
+  const setOpen = open => { sheet.classList.toggle('open', open); scrim.hidden = !open; };
+  scrim.addEventListener('click', () => setOpen(false));
+  screen.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  screen.querySelector('[data-open-report]').addEventListener('click', () => { form.innerHTML = formHTML; setOpen(true); });
+  sheet.addEventListener('click', e => {
+    const chip = e.target.closest('.chip-btn');
+    if (chip) chip.parentElement.querySelectorAll('.chip-btn').forEach(c => c.setAttribute('aria-pressed', c === chip));
+    if (e.target.closest('[data-send]')) {
+      form.innerHTML = `<div style="display:grid;justify-items:center;gap:8px;text-align:center;padding:8px 0 4px"><div class="peng" style="width:80px;height:80px">${penguin('happy')}</div><h2>Report sent</h2><p class="sub">Thank you. Fixes go out with the next update.</p><button class="btn btn-primary btn-block" data-close style="margin-top:8px">Back to the card</button></div>`;
+    }
+    if (e.target.closest('[data-close]')) setOpen(false);
+  });
+});
+
+/* ---------- audio buttons (animation; speaks if the browser has an Estonian voice) ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-say]'); if (!b) return;
+  const slow = 'slow' in b.dataset;
+  b.classList.add('playing');
+  setTimeout(() => b.classList.remove('playing'), slow ? 2200 : 1400);
+  try {
+    const voice = speechSynthesis.getVoices().find(x => x.lang.toLowerCase().startsWith('et'));
+    if (voice) { const u = new SpeechSynthesisUtterance(b.dataset.say); u.voice = voice; u.lang = voice.lang; u.rate = slow ? .65 : 1; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+  } catch (err) {}
+});
+</script>
+</body>
+</html>

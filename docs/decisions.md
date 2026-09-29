@@ -1,0 +1,108 @@
+# Decisions
+
+Every decision about Veidi, in one place. Each row says what was decided
+and why, and links to where the detail lives. Decided by Bjarne on
+2026-09-29 unless the row says 2026-09-30.
+
+To change a decision: change the row here and the detail file it links to
+in the same commit, and add the date. Never silently contradict a row in
+code; a plan that needs a different decision stops and writes to
+`docs/plans/blocked.md`.
+
+IDs: **P** product, **A** architecture, **L** legal and operations,
+**UX** design, **E** engineering standards, **B** build process.
+
+## Product
+
+| ID | Decision | Why | Detail |
+|---|---|---|---|
+| P1 | Veidi teaches Estonian A1 and A2 to English speakers, about 25 units. A1 (units 1–12) in the beta, A2 weekly after | A1 + A2 is what makes the app useful beyond the first weeks | [product](product.md) |
+| P2 | Name Veidi ("a bit, a little"), veidi.app, registered at Cloudflare | Soft, short, Estonian. No conflicting company or EU trademark found | [design spec](design/spec.md#name) |
+| P3 | Milestones: beta for Bjarne + 10–20 friends on Fri 2 Oct 2026, public launch 1–2 weeks later | Find bugs and bad content with people who will say so | [product](product.md#milestones) |
+| P4 | Keep the old planner's adaptation unchanged; add word tiles before typing and õ ä ö ü buttons. No placement test yet | The old app already adapts per card, pace and weak spot. What's missing is a gentler start for beginners on a phone | [product](product.md#milestones) |
+| P5 | Sessions of 5, 10 or 15 minutes or open, default 10, remembered. First session skips the picker. Daily capacity floor 5 min | Short daily sessions are the goal. 5 minutes keeps a streak alive on a bad day | [product](product.md#milestones) |
+| P6 | Tiles ↔ typing per card: 2 correct tile answers → typing; 2 wrong typed in a row → back to tiles (typos don't count); 1 correct tile after a fallback → typing. Tile ratings: Good while new, Hard after a fallback, Again when wrong. **2026-09-30** | Beginners build before they type; struggling cards get support back without being stuck there. Recognition is weaker evidence than recall | [standards](standards.md#product-rules-decided-with-the-standards) |
+| P7 | No native-speaker review, also not before the public launch. Validation stage, user reports and a disclaimer instead | Bjarne's call. Reports and the admin error-rate list show where content is off | [content](content.md) |
+| P8 | Money: none. Free, no donations, no ads | As little admin overhead as possible. Monetising (e.g. an AI speaking assistant with the university's language department) is a later decision | [product](product.md) |
+| P9 | Report button on every phrase plus a Feedback entry; each report stored and emailed to Bjarne | Content errors are the main risk; reports feed the validation stage | [architecture](architecture.md) |
+| P10 | Admin page `/admin`: access and invites, reports inbox, users, analytics, content quality, in that priority | Closed beta by invite link, and a way to see where content is off | [product](product.md#milestones) |
+| P11 | Round 5 Beta screens and all of round 6 (living penguin, flower meter, kannel sounds, link preview) ship in the beta. **2026-09-30** | First impression; the story for people is in [story](story.md) | [design spec](design/spec.md) |
+| P12 | "Download my data" ships in the beta, not only before the public launch. **2026-09-30** | It's small, the design has it, and access requests are self-service from day one | [plan 08](plans/08-account-link-delete.md) |
+| P13 | Out for now: placement test, leaderboards, XP, friends, reminders/push, native apps, user-editable content, analytics beyond the admin page | Only if people ask for them after the beta | [product](product.md#milestones) |
+
+## Architecture
+
+| ID | Decision | Why | Detail |
+|---|---|---|---|
+| A1 | Next.js 16 (App Router, TypeScript, ≥16.3.7), Postgres, Drizzle, Better Auth, Zod, ts-fsrs | Bjarne's choice. Better Auth has a Drizzle adapter; Drizzle is light on Workers and works with Neon's serverless driver | [architecture](architecture.md) |
+| A2 | Cloudflare Workers Free via OpenNext + Neon Postgres Free (Frankfurt) + Brevo Free. Fallback Workers Paid, plan B Railway | Free, all three include a DPA on the free plan, domain already at Cloudflare | [architecture](architecture.md), [plan 19](plans/19-hosting.md) |
+| A3 | Build and test locally first; accounts and the hosting gate on Wed or Thu. **2026-09-30** | No accounts yet; nothing in the build needs them | [plan 19](plans/19-hosting.md) |
+| A4 | Login: guest first, save later with email + 6-digit one-time code. No Google | Nobody leaves at a signup wall. A code works inside an installed PWA, a magic link opens Safari. Less data, one processor fewer | [architecture](architecture.md) |
+| A5 | Sessions 90 days, rolling | People who come back weekly never see the code screen again | [architecture](architecture.md) |
+| A6 | Email via Brevo (French company, EU data) on veidi.app, behind one `src/server/mail.ts` | No US transfer for users' email addresses. Free 300/day. Swapping provider is a one-file change | [architecture](architecture.md) |
+| A7 | Server code: Route Handlers under `app/api/*` with Zod for every mutation. No Server Actions, enforced by lint | Every Server Action is a public POST endpoint easy to forget to protect; CVE-2025-55182; the sync needs plain HTTP anyway; stays usable for a native app | [architecture](architecture.md) |
+| A8 | Progress is an append-only event log, replayed on the client by a reducer | No sync conflicts, guest merge is a union, retries are safe, per-user FSRS optimisation later needs the full history | [architecture](architecture.md) |
+| A9 | Content lives in the repo as JSON, never in the DB. Item IDs are stable | Every change is a reviewable diff, deploys with the app, no admin panel | [architecture](architecture.md), [content](content.md) |
+| A10 | FSRS-6 via ts-fsrs behind `src/domain/srs.ts`, verified against the old `fsrs.mjs` | Official implementation; parity test proves nothing changed for learners | [plan 01](plans/01-srs.md) |
+| A11 | Offline: IndexedDB event queue for the beta; full offline (service worker) only if people ask | A dropped connection never loses an answer; full offline is more work than the beta needs | [architecture](architecture.md) |
+| A12 | Audio from TartuNLP Neurokõne, generated once at build time, credited | MIT-licensed API code and models; no terms restrict this use. Fallback: run the open model ourselves | [content](content.md) |
+| A13 | Kannel sounds made in the browser (Web Audio, Karplus-Strong), no audio files. **2026-09-30** | Feels handmade, costs nothing to ship | [design spec](design/spec.md#round-6-feel-agreed-2026-09-30-ships-in-the-beta) |
+| A14 | UI kit: Tailwind + shadcn/ui. Install as a PWA | Accessible basics without building them; feels like an app, no app store | [architecture](architecture.md) |
+
+## Legal and operations
+
+| ID | Decision | Why | Detail |
+|---|---|---|---|
+| L1 | Operator: Bjarne as a private individual, under German law | Simplest and cheapest. A company or non-profit is a question for when it outgrows this | [legal](legal.md) |
+| L2 | Impressum address: Bjarne's own flat in Germany | Safer than his parents' place if he moves; update the page when he does | [legal](legal.md) |
+| L3 | Impressum and full privacy policy from day one, also for friends. Terms before going public | Bjarne's call: as official as possible | [legal](legal.md) |
+| L4 | Retention: guests deleted after 60 days inactive, accounts after 12 months with a warning 2 weeks before; "delete my account" is immediate | Keep only what's used; the cron job comes after launch, first deletion due in December at the earliest | [architecture](architecture.md) |
+| L5 | No outside emails needed while the project is free; TTS licence checked | Nothing to ask anyone for | [content](content.md) |
+| L6 | No third-party requests from the page, no cookie banner | Fonts self-hosted, no CDNs or embeds, only strictly necessary storage (§25(2) Nr. 2 TDDDG) | [legal](legal.md) |
+| L7 | EKI word lists only for internal coverage checks, never in git or the app | EU database right on the lists | [content](content.md#copyright) |
+
+## Design
+
+| ID | Decision | Why | Detail |
+|---|---|---|---|
+| UX1 | Direction B "Jää": calm, Nordic, friendly; centred layouts, soft panels, filled buttons, feedback in a bottom sheet | Chosen over A (serif, hairlines) and C (italic serif, tints) | [design spec](design/spec.md#direction) |
+| UX2 | One accent colour, cornflower (rukkilill). Correct is cornflower, never green. No flag colours, no owl | One calm accent that doubles as the gamification | [design spec](design/spec.md#colour) |
+| UX3 | Penguin mascot, unnamed for now (beta group votes) | Original, works small; the story is in [story](story.md) | [design spec](design/spec.md#penguin) |
+| UX4 | Schibsted Grotesk, one family, self-hosted via `next/font` | Covers õ ä ö ü š ž; no third-party requests | [design spec](design/spec.md#type) |
+| UX5 | `docs/design/mockups/round-5.html` is the reference for every screen, `round-6.html` for feel. When the spec and the HTML disagree, the HTML wins. **2026-09-30** | Final rounds agreed with Bjarne | [design spec](design/spec.md) |
+| UX6 | Brand colour tokens are `--brand`, `--brand-ink`, `--brand-soft`; shadcn keeps `--accent` as its hover tint. **2026-09-30** | Avoids the clash with shadcn's own `--accent` | [design spec](design/spec.md#tailwind-and-shadcnui) |
+| UX7 | Gamification grows over time (meadow, ice floes, stamp book) after the beta, in the order beta feedback suggests | Fits the calm look; not needed for Friday | [design spec](design/spec.md#round-5-agreed-2026-09-30) |
+
+## Engineering standards
+
+All **2026-09-30**. The rules themselves are in [standards](standards.md).
+
+| ID | Decision |
+|---|---|
+| E1 | GitHub repo private for good: `Bjarne2407/veidi`, over SSH via the `github.com-privat` alias |
+| E2 | Layered `src/`: app, contracts, domain, server, client, components |
+| E3 | ESLint (flat) + Prettier |
+| E4 | TypeScript at maximum strictness |
+| E5 | Import boundaries enforced by lint |
+| E6 | Vitest + Docker Postgres + Playwright/axe; 90% coverage on domain code only |
+| E7 | Zod at every boundary, throw only on broken invariants |
+| E8 | Style guide as in [standards](standards.md#style-guide) |
+| E9 | Review: four lenses in fresh sessions, blocking or note, at most 2 fix rounds |
+| E10 | Branch `pr/NN-slug`, worktree `../veidi-wt/NN-slug`, squash merge, conventional commits |
+| E11 | Node 24 LTS, pnpm pinned |
+
+## Build process
+
+All **2026-09-30**. Detail in [plans](plans/README.md).
+
+| ID | Decision | Why |
+|---|---|---|
+| B1 | One plan per PR in `docs/plans/`, built by an orchestrator in herdr with one worktree per plan | Small reviewable PRs, parallel work without collisions |
+| B2 | Contracts (`src/contracts`) and all dependencies land in the foundation (00) and are frozen after | Parallel plans never fight over shared files |
+| B3 | Models: Opus for the main orchestrator, Opus plan lead per worktree, Sonnet coder subagents per step (Opus coder for 01, 05, 08, 09 and C4–C7), Opus reviewers in fresh `claude -p` sessions | Judgment where it matters, cheap tokens for well-specified code; the domain, data-loss and Estonian-language plans get the stronger coder |
+| B4 | 4 plans in parallel, critical path first | Widest wave; keeps rate limits and the laptop comfortable |
+| B5 | Auto-merge on green (CI and no blocking review findings) | Later waves need earlier ones merged |
+| B6 | Workers run in auto mode with a deny list and hooks; blocked questions go to `docs/plans/blocked.md` | Nothing stalls on a prompt at night; product questions are never guessed |
+| B7 | Tests use Docker Postgres, one database per worktree | Close to production, isolated per worktree |
+| B8 | The content lane runs beside the app lane, one fresh session per stage | Validation never grades its own work |
+| B9 | Documentation lives in one `docs/` directory, split by topic, with this register | Workers read only what their plan needs |
