@@ -2,7 +2,13 @@
 // model.mjs planNext. Frozen after plan 00.
 import { z } from "zod";
 
-import { dialogueSchema, itemIdSchema, lessonSchema, soundPairSchema, soundTagSchema } from "@/contracts/content";
+import {
+  dialogueSchema,
+  itemIdSchema,
+  lessonSchema,
+  soundPairSchema,
+  soundTagSchema,
+} from "@/contracts/content";
 import { answerModeSchema } from "@/contracts/events";
 
 const cardActivitySchema = z.strictObject({

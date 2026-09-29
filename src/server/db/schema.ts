@@ -128,7 +128,10 @@ export const event = pgTable(
   },
   (table) => [
     index("event_user_id_at_idx").on(table.userId, table.at),
-    check("event_kind_check", sql`${table.kind} in ('answer', 'sound', 'dialogue', 'lesson', 'time')`),
+    check(
+      "event_kind_check",
+      sql`${table.kind} in ('answer', 'sound', 'dialogue', 'lesson', 'time')`,
+    ),
   ],
 );
 
@@ -146,7 +149,12 @@ export const userSettings = pgTable(
       .$onUpdate(() => new Date())
       .notNull(),
   },
-  (table) => [check("user_settings_minutes_check", sql`${table.minutes} is null or ${table.minutes} in (5, 10, 15)`)],
+  (table) => [
+    check(
+      "user_settings_minutes_check",
+      sql`${table.minutes} is null or ${table.minutes} in (5, 10, 15)`,
+    ),
+  ],
 );
 
 // Goes with the account (docs/architecture.md, Retention).

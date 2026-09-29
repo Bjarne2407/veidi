@@ -4,7 +4,11 @@ import { type Content, contentSchema, unitSchema } from "@/contracts/content";
 
 // Shaped like the old lessons/unit-01.json, trimmed.
 const content: Content = {
-  tags: { "g:olema": "olema (to be)", "t:social": "Meeting people", "s:length": "Sound: short vs long" },
+  tags: {
+    "g:olema": "olema (to be)",
+    "t:social": "Meeting people",
+    "s:length": "Sound: short vs long",
+  },
   units: [
     {
       unit: 1,
@@ -29,7 +33,13 @@ const content: Content = {
             ],
           },
           items: [
-            { id: "u01-2-02", et: "Mis see on?", en: "What is this?", tags: ["t:social", "g:olema"], words: ["mis"] },
+            {
+              id: "u01-2-02",
+              et: "Mis see on?",
+              en: "What is this?",
+              tags: ["t:social", "g:olema"],
+              words: ["mis"],
+            },
             {
               id: "u01-5-01",
               et: "ma",
@@ -93,7 +103,10 @@ describe("content schema", () => {
 
   it("rejects a dialogue answer index past the options", () => {
     const dialogue = unit?.dialogue;
-    const bad = { ...unit, dialogue: { ...dialogue, questions: [{ q: "?", options: ["a", "b"], answer: 2 }] } };
+    const bad = {
+      ...unit,
+      dialogue: { ...dialogue, questions: [{ q: "?", options: ["a", "b"], answer: 2 }] },
+    };
     expect(() => unitSchema.parse(bad)).toThrow();
   });
 
@@ -104,7 +117,10 @@ describe("content schema", () => {
       { et: "b", en: "b" },
       { et: "c", en: "c" },
     ];
-    const bad = { ...unit, lessons: [{ ...lesson, sound: { note: "<p>x</p>", pairs: [{ tag: "s:length", words }] } }] };
+    const bad = {
+      ...unit,
+      lessons: [{ ...lesson, sound: { note: "<p>x</p>", pairs: [{ tag: "s:length", words }] } }],
+    };
     expect(() => unitSchema.parse(bad)).toThrow();
   });
 });

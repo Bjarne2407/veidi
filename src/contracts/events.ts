@@ -2,7 +2,12 @@
 // (decision A8); the reducer in src/domain replays it. Frozen after plan 00.
 import { z } from "zod";
 
-import { dialogueIdSchema, itemIdSchema, lessonIdSchema, soundTagSchema } from "@/contracts/content";
+import {
+  dialogueIdSchema,
+  itemIdSchema,
+  lessonIdSchema,
+  soundTagSchema,
+} from "@/contracts/content";
 
 export const eventIdSchema = z.uuid({ version: "v7" });
 
