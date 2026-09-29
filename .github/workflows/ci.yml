@@ -1,0 +1,81 @@
+# Every gate from docs/plans/00-foundation.md (Gates table, CI column).
+# The orchestrator merges a PR only when this job is green (decision B5).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: veidi
+          POSTGRES_PASSWORD: veidi
+          POSTGRES_DB: veidi
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U veidi -d veidi"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL: postgres://veidi:veidi@localhost:5432/veidi
+      # Not a secret: CI only, never used outside this job.
+      BETTER_AUTH_SECRET: ci-only-placeholder-value-for-tests-000000
+      NEXT_PUBLIC_COMMIT: ${{ github.sha }}
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: commitlint (PR title)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | pnpm exec commitlint
+
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: prettier
+        run: pnpm format:check
+      - name: eslint
+        run: pnpm lint
+      - name: typecheck
+        run: pnpm typecheck
+      - name: unit tests with domain coverage floor
+        run: pnpm exec vitest run --project unit --project ui --coverage
+      - name: integration tests (Postgres)
+        run: pnpm test:int
+      - name: knip
+        run: pnpm knip
+      - name: content check
+        run: pnpm run --if-present content:check
+      - name: drizzle-kit check and migration drift
+        run: pnpm db:check && pnpm db:drift
+      - name: next build
+        run: pnpm build
+      - name: OpenNext build
+        run: pnpm build:worker
