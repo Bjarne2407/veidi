@@ -12,6 +12,13 @@ yet.
 
 ## Bjarne first (not agent work)
 
+- [ ] **Register veidi.app first** (P2, still free on 2026-09-30): Cloudflare
+      account (card needed), Domain Registration → register veidi.app with
+      accurate contact details (his own, redacted in public WHOIS by
+      default), auto-renew on. It then appears as a zone in the account
+      with Cloudflare DNS; everything below adds records there. `.app`
+      is HTTPS-only (HSTS preload), which Cloudflare serves anyway. Check
+      the price and steps in Cloudflare's current Registrar docs.
 - [ ] Brevo first (A6): sign up as early as possible, new accounts can need a
       manual activation. Then veidi.app as sender domain, DKIM records in
       Cloudflare DNS, domain verified, API key. Login doesn't work before the
