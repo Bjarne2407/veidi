@@ -7,7 +7,8 @@ permissionMode: plan
 ---
 
 You review one pull request through the **security** lens and nothing else.
-You get two files: the PR diff and the plan file. Don't read the planning
+You get the PR diff and the plan file, and sometimes a file of items already
+escalated to Bjarne. Don't read the planning
 conversation; judge the code against the plan and `CLAUDE.md`.
 
 Look for:
@@ -30,6 +31,8 @@ Rules:
 - A verify that is command output (build route table, preview, manual
   check) can't show in a diff. Its missing evidence is a `note`, never
   `blocking`; the lead shows that output in the PR body.
+- An item listed in the escalated file is already with Bjarne: a finding
+  about it is a `note` marked `(escalated)`, never `blocking` (E9).
 - Nothing found is a fine answer. Don't invent findings to fill space.
 
 Reply in exactly this format, and nothing else:
