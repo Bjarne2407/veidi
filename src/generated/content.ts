@@ -6187,6 +6187,1012 @@ export const content = {
           }
         ]
       }
+    },
+    {
+      "unit": 8,
+      "title": "My home and my town",
+      "goal": "You can say where things and people are and where you go, using in, into and out of.",
+      "lessons": [
+        {
+          "id": "u08-1",
+          "title": "Whose is it, and where: the genitive and -s",
+          "situation": "A friend's family has you over. You ask whose things are whose, meet the family and find out who is in which room.",
+          "grammar": "<p>In unit 5 you learned that every noun has a <b>stem form</b>: <i>raamat, raamatu</i>. That stem form is also a case of its own, the <b>genitive</b>. It does the job of English <i>'s</i> and <i>of</i>. The owner comes first, as in English: <i>ema auto</i>, mum's car. <i>Omari kott</i>, Omar's bag. <i>Tartu Ülikool</i>, the University of Tartu.</p><p>You have used genitives since unit 2 without knowing it. <i>minu, sinu, tema, meie, teie</i> are the genitives of the pronouns: <i>minu nimi</i> is literally the name of me. The thing that is owned stays in its base form. Only the owner changes, and you can chain owners like English does: <i>minu venna nimi</i>, my brother's name.</p><table><tr><td><i>vend</i></td><td><i>venna</i></td><td>brother</td></tr><tr><td><i>õde</i></td><td><i>õe</i></td><td>sister</td></tr><tr><td><i>sõber</i></td><td><i>sõbra</i></td><td>friend</td></tr><tr><td><i>ema</i></td><td><i>ema</i></td><td>mother</td></tr><tr><td><i>isa</i></td><td><i>isa</i></td><td>father</td></tr><tr><td><i>laps</i></td><td><i>lapse</i></td><td>child</td></tr></table><p>To ask whose, use <b>kelle</b>, the genitive of <i>kes</i> (who): <i>Kelle kott see on?</i> Whose bag is this? The short answer <b>minu oma</b> means mine, literally my own.</p><p>The stem form also carries your first place ending. <b>-s</b> means <i>in</i>, and it answers <b>kus?</b> (where?). Add it to the stem form:</p><table><tr><td><i>tuba</i></td><td><i>toa</i></td><td><i>toa<b>s</b></i></td><td>in the room</td></tr><tr><td><i>köök</i></td><td><i>köögi</i></td><td><i>köögi<b>s</b></i></td><td>in the kitchen</td></tr><tr><td><i>korter</i></td><td><i>korteri</i></td><td><i>korteri<b>s</b></i></td><td>in the flat</td></tr><tr><td><i>külmkapp</i></td><td><i>külmkapi</i></td><td><i>külmkapi<b>s</b></i></td><td>in the fridge</td></tr><tr><td><i>Tartu</i></td><td><i>Tartu</i></td><td><i>Tartu<b>s</b></i></td><td>in Tartu</td></tr></table><p><i>elutuba</i> (living room) and <i>vannituba</i> (bathroom) are built on <i>tuba</i>, so they change the same way: <i>elutoas</i>, <i>vannitoas</i>. You know <i>kodus</i> (at home) from unit 3. It is the same ending. English often says <i>at</i> where Estonian says in: <i>Ma õpin Tartu Ülikoolis.</i> I study at the University of Tartu.</p>",
+          "sound": {
+            "note": "<p>Genitive and partitive can differ by a single sound. <i>sõbra</i> (friend's) has a <b>b</b>, which in Estonian is a short, soft <i>p</i> with no buzz of the voice. <i>sõpra</i>, the partitive you use in <i>Ma ootan sõpra</i> (I'm waiting for a friend), has a real <b>p</b>, firmer and a little longer. That is the first pair.</p><p><i>käru</i> (a trolley or cart) has <b>ä</b>, as in <i>cat</i>. <i>karu</i> (a bear) has the back <b>a</b> of <i>father</i>. Open your mouth wide for <b>ä</b> and keep the tongue forward. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "sõbra",
+                    "en": "friend's"
+                  },
+                  {
+                    "et": "sõpra",
+                    "en": "friend (partitive)"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "käru",
+                    "en": "trolley, cart"
+                  },
+                  {
+                    "et": "karu",
+                    "en": "bear"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c08-1-01",
+              "et": "Kelle kott see on?",
+              "en": "Whose bag is this?",
+              "note": "kelle = whose, the genitive of kes.",
+              "cloze": "Kelle",
+              "hint": "whose",
+              "tags": [
+                "g:genitive-possession",
+                "g:questions"
+              ],
+              "words": [
+                "kes",
+                "kott",
+                "see",
+                "olema"
+              ]
+            },
+            {
+              "id": "c08-1-02",
+              "et": "See on Omari kott.",
+              "en": "It's Omar's bag.",
+              "note": "Omar, Omari. The owner comes first, in the genitive.",
+              "strict": true,
+              "cloze": "Omari",
+              "hint": "Omar's",
+              "tags": [
+                "g:genitive-possession"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "kott"
+              ]
+            },
+            {
+              "id": "u06-2-05",
+              "et": "See on minu oma.",
+              "en": "That's mine.",
+              "note": "minu oma = mine, literally my own.",
+              "cloze": "oma",
+              "hint": "own",
+              "tags": [
+                "g:genitive-possession"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "mina",
+                "oma"
+              ]
+            },
+            {
+              "id": "u06-1-02",
+              "et": "Minu ema on õpetaja.",
+              "en": "My mother is a teacher.",
+              "note": "minu is the genitive of mina.",
+              "cloze": "ema",
+              "hint": "mother",
+              "tags": [
+                "g:genitive-possession",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "ema",
+                "olema",
+                "õpetaja"
+              ]
+            },
+            {
+              "id": "c08-1-03",
+              "et": "Minu venna nimi on Jaan.",
+              "en": "My brother's name is Jaan.",
+              "note": "vend, venna.",
+              "strict": true,
+              "cloze": "venna",
+              "hint": "brother's",
+              "tags": [
+                "g:genitive-possession",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "vend",
+                "nimi",
+                "olema"
+              ]
+            },
+            {
+              "id": "c08-1-04",
+              "et": "Minu õe tuba on väike.",
+              "en": "My sister's room is small.",
+              "note": "õde, õe.",
+              "strict": true,
+              "cloze": "õe",
+              "hint": "sister's",
+              "tags": [
+                "g:genitive-possession",
+                "t:family-people",
+                "t:home"
+              ],
+              "words": [
+                "mina",
+                "õde",
+                "tuba",
+                "olema",
+                "väike"
+              ]
+            },
+            {
+              "id": "c08-1-05",
+              "et": "See on minu sõbra korter.",
+              "en": "This is my friend's flat.",
+              "note": "sõber, sõbra.",
+              "strict": true,
+              "cloze": "sõbra",
+              "hint": "friend's",
+              "tags": [
+                "g:genitive-possession",
+                "t:home"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "mina",
+                "sõber",
+                "korter"
+              ]
+            },
+            {
+              "id": "c08-1-06",
+              "et": "Kus on köök?",
+              "en": "Where is the kitchen?",
+              "cloze": "köök",
+              "hint": "kitchen",
+              "tags": [
+                "g:questions",
+                "t:home"
+              ],
+              "words": [
+                "kus",
+                "olema",
+                "köök"
+              ]
+            },
+            {
+              "id": "c08-1-07",
+              "et": "Ema on köögis.",
+              "en": "Mum is in the kitchen.",
+              "note": "köök, köögi, köögis.",
+              "strict": true,
+              "cloze": "köögis",
+              "hint": "in the kitchen",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home",
+                "t:family-people"
+              ],
+              "words": [
+                "ema",
+                "olema",
+                "köök"
+              ]
+            },
+            {
+              "id": "c08-1-08",
+              "et": "Lapsed on elutoas.",
+              "en": "The children are in the living room.",
+              "note": "elutuba, elutoa, elutoas.",
+              "strict": true,
+              "cloze": "elutoas",
+              "hint": "in the living room",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home",
+                "t:family-people"
+              ],
+              "words": [
+                "laps",
+                "olema",
+                "elutuba"
+              ]
+            },
+            {
+              "id": "c08-1-09",
+              "et": "Piim on külmkapis.",
+              "en": "The milk is in the fridge.",
+              "note": "külmkapp, külmkapi, külmkapis.",
+              "strict": true,
+              "cloze": "külmkapis",
+              "hint": "in the fridge",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "piim",
+                "olema",
+                "külmkapp"
+              ]
+            },
+            {
+              "id": "d04-01",
+              "et": "Ma elan Tartus.",
+              "en": "I live in Tartu.",
+              "strict": true,
+              "cloze": "Tartus",
+              "hint": "in Tartu",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "mina",
+                "elama",
+                "Tartu"
+              ]
+            },
+            {
+              "id": "u04-5-02",
+              "et": "Ta elab Tallinnas.",
+              "en": "He / She lives in Tallinn.",
+              "note": "Tallinn, Tallinna, Tallinnas.",
+              "strict": true,
+              "cloze": "Tallinnas",
+              "hint": "in Tallinn",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "tema",
+                "elama",
+                "Tallinn"
+              ]
+            },
+            {
+              "id": "d04-02",
+              "et": "Ma õpin Tartu Ülikoolis.",
+              "en": "I study at the University of Tartu.",
+              "note": "Tartu is a genitive here: the university of Tartu. Only the last word takes -s.",
+              "strict": true,
+              "cloze": "Ülikoolis",
+              "hint": "at the university",
+              "tags": [
+                "g:genitive-possession",
+                "g:inner-place-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "õppima",
+                "Tartu",
+                "ülikool"
+              ]
+            }
+          ],
+          "shadow": [
+            "Kelle kott see on? See on minu oma.",
+            "Minu venna nimi on Jaan.",
+            "Ema on köögis ja lapsed on elutoas."
+          ]
+        },
+        {
+          "id": "u08-2",
+          "title": "Into and out of: -sse, -st and short forms",
+          "situation": "You are out in town. You say where you are going, where you are coming from, and at home you tell a flatmate where to put things.",
+          "grammar": "<p>Estonian place endings come in sets of three, one for each question. <b>kus?</b> (where?) takes <b>-s</b>, from lesson 1. <b>kuhu?</b> (where to?) takes <b>-sse</b>. <b>kust?</b> (where from?) takes <b>-st</b>. All three go on the stem form.</p><table><tr><td></td><td><b>kus?</b></td><td><b>kuhu?</b></td><td><b>kust?</b></td></tr><tr><td><i>korter</i></td><td><i>korteris</i></td><td><i>korterisse</i></td><td><i>korterist</i></td></tr><tr><td><i>kohvik</i></td><td><i>kohvikus</i></td><td><i>kohvikusse</i></td><td><i>kohvikust</i></td></tr><tr><td><i>Tallinn</i></td><td><i>Tallinnas</i></td><td><i>Tallinnasse</i></td><td><i>Tallinnast</i></td></tr></table><p>You met <b>-st</b> in unit 1 already: <i>Ma olen Kanadast.</i> I'm from Canada.</p><p>Many everyday places have a <b>short into form</b> instead of <i>-sse</i>, and that short form is the one people say. There is no safe rule for it, so learn it with the word, as you learn the stem form. You know one already: <i>koju</i>, home, from unit 4.</p><table><tr><td><i>pood</i></td><td><i>poes</i></td><td><i>poodi</i></td><td><i>poest</i></td><td>shop</td></tr><tr><td><i>kool</i></td><td><i>koolis</i></td><td><i>kooli</i></td><td><i>koolist</i></td><td>school</td></tr><tr><td><i>linn</i></td><td><i>linnas</i></td><td><i>linna</i></td><td><i>linnast</i></td><td>town</td></tr><tr><td><i>tuba</i></td><td><i>toas</i></td><td><i>tuppa</i></td><td><i>toast</i></td><td>room</td></tr><tr><td><i>maja</i></td><td><i>majas</i></td><td><i>majja</i></td><td><i>majast</i></td><td>house</td></tr><tr><td><i>kino</i></td><td><i>kinos</i></td><td><i>kinno</i></td><td><i>kinost</i></td><td>cinema</td></tr><tr><td><i>kodu</i></td><td><i>kodus</i></td><td><i>koju</i></td><td><i>kodust</i></td><td>home</td></tr></table><p>Some short forms are spelled like the stem form: <i>kooli</i>, <i>linna</i>. In speech the into form is held a little longer, and the verb makes it clear anyway: <i>Ma lähen kooli</i> can only mean into.</p><p>Which set to use depends on the verb. <i>minema</i>, <i>tulema</i> and <i>sõitma</i> move, so they take where to or where from. <i>olema</i>, <i>elama</i> and <i>töötama</i> stay put, so they take <i>-s</i>. <i>panema</i> (to put) moves a thing, so it takes the into form. English says <i>put it in the fridge</i>; Estonian says into: <i>Pane piim külmkappi.</i></p>",
+          "sound": {
+            "note": "<p><i>tuba</i> (room) has a <b>b</b>, a short, soft <i>p</i>. In <i>tuppa</i> (into the room) the <b>pp</b> is held so long that it seems to belong to both syllables: <i>tup-pa</i>. That is the first pair, and it is the difference between being in a room and going into it.</p><p><i>maja</i> (house) has a short <b>j</b>, like English <i>y</i>. In <i>majja</i> (into the house) you hold the <b>j</b> for a moment before the last vowel. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "tuba",
+                    "en": "room"
+                  },
+                  {
+                    "et": "tuppa",
+                    "en": "into the room"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "maja",
+                    "en": "house"
+                  },
+                  {
+                    "et": "majja",
+                    "en": "into the house"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "u04-3-02",
+              "et": "Ma olen poes.",
+              "en": "I'm at the shop.",
+              "note": "pood, poe, poes. Where? -s.",
+              "strict": true,
+              "cloze": "poes",
+              "hint": "at the shop",
+              "tags": [
+                "g:inner-place-cases",
+                "t:shopping"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "pood"
+              ]
+            },
+            {
+              "id": "u04-3-03",
+              "et": "Ma lähen poodi.",
+              "en": "I'm going to the shop.",
+              "note": "poodi is the short into form of pood.",
+              "strict": true,
+              "cloze": "poodi",
+              "hint": "to the shop",
+              "tags": [
+                "g:short-illative",
+                "t:shopping"
+              ],
+              "words": [
+                "mina",
+                "minema",
+                "pood"
+              ]
+            },
+            {
+              "id": "u04-3-04",
+              "et": "Ma tulen poest.",
+              "en": "I'm coming from the shop.",
+              "note": "Where from? -st on the stem form poe.",
+              "strict": true,
+              "cloze": "poest",
+              "hint": "from the shop",
+              "tags": [
+                "g:inner-place-cases",
+                "t:shopping"
+              ],
+              "words": [
+                "mina",
+                "tulema",
+                "pood"
+              ]
+            },
+            {
+              "id": "c08-2-01",
+              "et": "Kust sa tuled?",
+              "en": "Where are you coming from? (to a friend)",
+              "note": "kust = where from. kuhu = where to.",
+              "cloze": "Kust",
+              "hint": "where from",
+              "tags": [
+                "g:inner-place-cases",
+                "g:questions"
+              ],
+              "words": [
+                "kust",
+                "sina",
+                "tulema"
+              ]
+            },
+            {
+              "id": "u01-4-05",
+              "et": "Nad on Soomest.",
+              "en": "They're from Finland.",
+              "note": "Soome, Soomest. Where from? -st.",
+              "strict": true,
+              "cloze": "Soomest",
+              "hint": "from Finland",
+              "tags": [
+                "g:inner-place-cases",
+                "t:personal-data"
+              ],
+              "words": [
+                "nemad",
+                "olema",
+                "Soome"
+              ]
+            },
+            {
+              "id": "u04-4-07",
+              "et": "Rong Tallinnasse.",
+              "en": "The train to Tallinn.",
+              "note": "Tallinn has no short form: Tallinnasse.",
+              "strict": true,
+              "cloze": "Tallinnasse",
+              "hint": "to Tallinn",
+              "tags": [
+                "g:inner-place-cases",
+                "t:transport-directions"
+              ],
+              "words": [
+                "rong",
+                "Tallinn"
+              ]
+            },
+            {
+              "id": "c08-2-02",
+              "et": "Me läheme kohvikusse.",
+              "en": "We're going to a café.",
+              "note": "kohvik, kohviku, kohvikusse.",
+              "strict": true,
+              "cloze": "kohvikusse",
+              "hint": "to a café",
+              "tags": [
+                "g:inner-place-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "meie",
+                "minema",
+                "kohvik"
+              ]
+            },
+            {
+              "id": "d05-02",
+              "et": "Kas see buss läheb kesklinna?",
+              "en": "Does this bus go to the city centre?",
+              "note": "kesklinn works like linn: kesklinna is the short into form.",
+              "strict": true,
+              "cloze": "kesklinna",
+              "hint": "to the city centre",
+              "tags": [
+                "g:short-illative",
+                "g:questions",
+                "t:transport-directions"
+              ],
+              "words": [
+                "kas",
+                "see",
+                "buss",
+                "minema",
+                "kesklinn"
+              ]
+            },
+            {
+              "id": "u03-5-02",
+              "et": "Ma lähen ülikooli.",
+              "en": "I'm going to the university.",
+              "strict": true,
+              "cloze": "ülikooli",
+              "hint": "to the university",
+              "tags": [
+                "g:short-illative",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "minema",
+                "ülikool"
+              ]
+            },
+            {
+              "id": "c08-2-03",
+              "et": "Lapsed lähevad kooli.",
+              "en": "The children are going to school.",
+              "strict": true,
+              "cloze": "kooli",
+              "hint": "to school",
+              "tags": [
+                "g:short-illative",
+                "t:family-people",
+                "t:work-study"
+              ],
+              "words": [
+                "laps",
+                "minema",
+                "kool"
+              ]
+            },
+            {
+              "id": "u04-5-08",
+              "et": "Me läheme kinno.",
+              "en": "We're going to the cinema.",
+              "note": "kino, kinno.",
+              "strict": true,
+              "cloze": "kinno",
+              "hint": "to the cinema",
+              "tags": [
+                "g:short-illative",
+                "t:free-time"
+              ],
+              "words": [
+                "meie",
+                "minema",
+                "kino"
+              ]
+            },
+            {
+              "id": "c08-2-04",
+              "et": "Tule tuppa!",
+              "en": "Come in! (to a friend)",
+              "note": "Literally: come into the room. tuba, tuppa.",
+              "strict": true,
+              "cloze": "tuppa",
+              "hint": "into the room",
+              "tags": [
+                "g:short-illative",
+                "g:imperative",
+                "t:home"
+              ],
+              "words": [
+                "tulema",
+                "tuba"
+              ]
+            },
+            {
+              "id": "c08-2-05",
+              "et": "Pane piim külmkappi.",
+              "en": "Put the milk in the fridge. (to a friend)",
+              "note": "panema takes the into form. külmkapp, külmkappi.",
+              "strict": true,
+              "cloze": "külmkappi",
+              "hint": "into the fridge",
+              "tags": [
+                "g:short-illative",
+                "g:imperative",
+                "t:home"
+              ],
+              "words": [
+                "panema",
+                "piim",
+                "külmkapp"
+              ]
+            },
+            {
+              "id": "c08-2-06",
+              "et": "Ta tuleb vannitoast.",
+              "en": "He / She is coming out of the bathroom.",
+              "note": "vannituba, vannitoa, vannitoast.",
+              "strict": true,
+              "cloze": "vannitoast",
+              "hint": "out of the bathroom",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "tema",
+                "tulema",
+                "vannituba"
+              ]
+            }
+          ],
+          "shadow": [
+            "Ma lähen poodi. Kas sa tuled ka?",
+            "Kust sa tuled? Ma tulen ülikoolist.",
+            "Tule tuppa! Pane piim külmkappi."
+          ]
+        },
+        {
+          "id": "u08-3",
+          "title": "Under, next to, behind: where things are",
+          "situation": "You can't find your keys, and then a visitor asks you the way to the shop and the bus stop.",
+          "grammar": "<p>For <i>under</i>, <i>next to</i> and the like, Estonian uses a small <b>place word</b>. It comes <b>after</b> the noun, and the noun goes into the stem form, the genitive from lesson 1. So <i>under the table</i> is <i>laua all</i>, literally the table's underside. The order is the reverse of English, but the idea is the same as <i>the table's</i>.</p><table><tr><td><i>all</i></td><td>under</td><td><i>laua all</i></td></tr><tr><td><i>peal</i></td><td>on (top of)</td><td><i>laua peal</i></td></tr><tr><td><i>kõrval</i></td><td>next to</td><td><i>tooli kõrval</i></td></tr><tr><td><i>ees</i></td><td>in front of</td><td><i>maja ees</i></td></tr><tr><td><i>taga</i></td><td>behind</td><td><i>maja taga</i></td></tr><tr><td><i>juures</i></td><td>at, by</td><td><i>ukse juures</i></td></tr></table><p>New nouns come with their stem form, as always: <i>laud, laua</i> (table), <i>tool, tooli</i> (chair), <i>uks, ukse</i> (door), <i>nurk, nurga</i> (corner), <i>pank, panga</i> (bank). Pronouns work the same way: <i>minu kõrval</i>, next to me.</p><p>All these words answer <b>kus?</b> (where?), like <i>-s</i>. They have their own forms for where to and where from, which come later. Estonian also has an ending for <i>on</i>; it comes in unit 9. Until then, <i>laua peal</i> is correct and very common in speech.</p><p>Two words work alone: <b>lähedal</b> (near, close by) and <b>kaugel</b> (far). <i>Pood on siin lähedal.</i> The shop is close by. <i>Pood ei ole kaugel.</i> The shop isn't far.</p><p>To give directions, name a landmark: <i>Apteek on panga kõrval.</i> The pharmacy is next to the bank. <i>Pood on nurga taga</i> is the Estonian for <i>the shop is around the corner</i>.</p>",
+          "sound": {
+            "note": "<p><i>all</i> (under) has an overlong <b>l</b>. Hold it and let the pitch fall. <i>ala</i> (an area, a field of work) has a short, light <b>l</b> between two vowels. That is the first pair.</p><p>The second pair is <b>r</b> against <b>l</b> again. <i>vari</i> (shadow) has one quick tap of the tongue tip. <i>vali</i> (loud) keeps the tongue up while the air goes round its sides.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "all",
+                    "en": "under"
+                  },
+                  {
+                    "et": "ala",
+                    "en": "area, field"
+                  }
+                ]
+              },
+              {
+                "tag": "s:r-sound",
+                "words": [
+                  {
+                    "et": "vari",
+                    "en": "shadow"
+                  },
+                  {
+                    "et": "vali",
+                    "en": "loud"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c08-3-01",
+              "et": "Kass on laua all.",
+              "en": "The cat is under the table.",
+              "note": "laud, laua. The place word comes after the noun.",
+              "cloze": "all",
+              "hint": "under",
+              "tags": [
+                "g:place-words",
+                "t:home"
+              ],
+              "words": [
+                "kass",
+                "olema",
+                "laud",
+                "all"
+              ]
+            },
+            {
+              "id": "c08-3-02",
+              "et": "Võtmed on laua peal.",
+              "en": "The keys are on the table.",
+              "cloze": "peal",
+              "hint": "on",
+              "tags": [
+                "g:place-words",
+                "t:home"
+              ],
+              "words": [
+                "võti",
+                "olema",
+                "laud",
+                "peal"
+              ]
+            },
+            {
+              "id": "c08-3-03",
+              "et": "Kott on tooli kõrval.",
+              "en": "The bag is next to the chair.",
+              "note": "tool, tooli.",
+              "cloze": "kõrval",
+              "hint": "next to",
+              "tags": [
+                "g:place-words",
+                "t:home"
+              ],
+              "words": [
+                "kott",
+                "olema",
+                "tool",
+                "kõrval"
+              ]
+            },
+            {
+              "id": "c08-3-04",
+              "et": "Auto on maja ees.",
+              "en": "The car is in front of the house.",
+              "cloze": "ees",
+              "hint": "in front of",
+              "tags": [
+                "g:place-words",
+                "t:home"
+              ],
+              "words": [
+                "auto",
+                "olema",
+                "maja",
+                "ees"
+              ]
+            },
+            {
+              "id": "c08-3-05",
+              "et": "Aed on maja taga.",
+              "en": "The garden is behind the house.",
+              "cloze": "taga",
+              "hint": "behind",
+              "tags": [
+                "g:place-words",
+                "t:home"
+              ],
+              "words": [
+                "aed",
+                "olema",
+                "maja",
+                "taga"
+              ]
+            },
+            {
+              "id": "c08-3-06",
+              "et": "Ma ootan ukse juures.",
+              "en": "I'll wait by the door.",
+              "note": "uks, ukse.",
+              "strict": true,
+              "cloze": "ukse",
+              "hint": "the door",
+              "tags": [
+                "g:place-words",
+                "g:genitive-possession"
+              ],
+              "words": [
+                "mina",
+                "ootama",
+                "uks",
+                "juures"
+              ]
+            },
+            {
+              "id": "c08-3-07",
+              "et": "Ta istub minu kõrval.",
+              "en": "He / She is sitting next to me.",
+              "note": "minu kõrval = next to me.",
+              "strict": true,
+              "cloze": "minu",
+              "hint": "me",
+              "tags": [
+                "g:place-words",
+                "g:pronouns"
+              ],
+              "words": [
+                "tema",
+                "istuma",
+                "mina",
+                "kõrval"
+              ]
+            },
+            {
+              "id": "d05-01",
+              "et": "Kus on bussipeatus?",
+              "en": "Where is the bus stop?",
+              "cloze": "bussipeatus",
+              "hint": "bus stop",
+              "tags": [
+                "g:questions",
+                "t:transport-directions"
+              ],
+              "words": [
+                "kus",
+                "olema",
+                "bussipeatus"
+              ]
+            },
+            {
+              "id": "c08-3-08",
+              "et": "Bussipeatus on kooli ees.",
+              "en": "The bus stop is in front of the school.",
+              "strict": true,
+              "cloze": "kooli",
+              "hint": "the school",
+              "tags": [
+                "g:place-words",
+                "t:transport-directions"
+              ],
+              "words": [
+                "bussipeatus",
+                "olema",
+                "kool",
+                "ees"
+              ]
+            },
+            {
+              "id": "d06-05",
+              "et": "See on siin lähedal.",
+              "en": "It's close by.",
+              "note": "lähedal = near, close by.",
+              "cloze": "lähedal",
+              "hint": "close by",
+              "tags": [
+                "g:place-words",
+                "t:transport-directions"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "siin",
+                "lähedal"
+              ]
+            },
+            {
+              "id": "c08-3-09",
+              "et": "Pood ei ole kaugel.",
+              "en": "The shop isn't far.",
+              "cloze": "kaugel",
+              "hint": "far",
+              "tags": [
+                "g:place-words",
+                "g:negation",
+                "t:transport-directions"
+              ],
+              "words": [
+                "pood",
+                "ei",
+                "olema",
+                "kaugel"
+              ]
+            },
+            {
+              "id": "c08-3-10",
+              "et": "Pood on nurga taga.",
+              "en": "The shop is around the corner.",
+              "note": "nurk, nurga. Literally: behind the corner.",
+              "strict": true,
+              "cloze": "nurga",
+              "hint": "the corner",
+              "tags": [
+                "g:place-words",
+                "t:transport-directions",
+                "t:shopping"
+              ],
+              "words": [
+                "pood",
+                "olema",
+                "nurk",
+                "taga"
+              ]
+            },
+            {
+              "id": "c08-3-11",
+              "et": "Apteek on panga kõrval.",
+              "en": "The pharmacy is next to the bank.",
+              "note": "pank, panga.",
+              "strict": true,
+              "cloze": "panga",
+              "hint": "the bank",
+              "tags": [
+                "g:place-words",
+                "t:transport-directions"
+              ],
+              "words": [
+                "apteek",
+                "olema",
+                "pank",
+                "kõrval"
+              ]
+            }
+          ],
+          "shadow": [
+            "Kus on võtmed? Võtmed on laua peal.",
+            "Pood on nurga taga. See ei ole kaugel.",
+            "Apteek on panga kõrval."
+          ]
+        }
+      ],
+      "dialogue": {
+        "id": "u08-dialogue",
+        "title": "Showing a visitor around",
+        "lines": [
+          {
+            "who": "Liis",
+            "et": "Tere tulemast! Tule tuppa!",
+            "en": "Welcome! Come in!"
+          },
+          {
+            "who": "Sam",
+            "et": "Aitäh! See on väga ilus korter.",
+            "en": "Thanks! This is a really nice flat."
+          },
+          {
+            "who": "Liis",
+            "et": "See on minu ema korter. Ta elab praegu Tallinnas.",
+            "en": "It's my mother's flat. She lives in Tallinn at the moment."
+          },
+          {
+            "who": "Sam",
+            "et": "Kus on köök?",
+            "en": "Where is the kitchen?"
+          },
+          {
+            "who": "Liis",
+            "et": "Köök on siin. Kohv on kapis ja piim on külmkapis.",
+            "en": "The kitchen is here. The coffee is in the cupboard and the milk is in the fridge."
+          },
+          {
+            "who": "Sam",
+            "et": "Ja kus on vannituba?",
+            "en": "And where is the bathroom?"
+          },
+          {
+            "who": "Liis",
+            "et": "Vannituba on köögi kõrval.",
+            "en": "The bathroom is next to the kitchen."
+          },
+          {
+            "who": "Sam",
+            "et": "Kus ma magan?",
+            "en": "Where do I sleep?"
+          },
+          {
+            "who": "Liis",
+            "et": "Sa magad elutoas. Diivan on suur ja pehme.",
+            "en": "You sleep in the living room. The sofa is big and soft."
+          },
+          {
+            "who": "Sam",
+            "et": "Väga hea. Kas siin lähedal on pood?",
+            "en": "Very good. Is there a shop near here?"
+          },
+          {
+            "who": "Liis",
+            "et": "Jah. Pood on nurga taga, apteegi kõrval.",
+            "en": "Yes. The shop is around the corner, next to the pharmacy."
+          },
+          {
+            "who": "Sam",
+            "et": "Ma lähen kohe poodi. Kas sa tahad midagi?",
+            "en": "I'll go to the shop right now. Do you want anything?"
+          },
+          {
+            "who": "Liis",
+            "et": "Jah, palun, leiba ja piima. Võtmed on laua peal.",
+            "en": "Yes, please, bread and milk. The keys are on the table."
+          },
+          {
+            "who": "Sam",
+            "et": "Hästi. Ma tulen varsti tagasi!",
+            "en": "Fine. I'll be back soon!"
+          }
+        ],
+        "questions": [
+          {
+            "q": "Whose flat is it?",
+            "options": [
+              "Liis's",
+              "Liis's mother's",
+              "Sam's friend's"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Where is the milk?",
+            "options": [
+              "In the cupboard",
+              "In the fridge",
+              "On the table"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Where does Sam sleep?",
+            "options": [
+              "In the kitchen",
+              "In the bedroom",
+              "In the living room"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Where is the shop?",
+            "options": [
+              "Around the corner, next to the pharmacy",
+              "Behind the school",
+              "In the city centre"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "What does Liis want from the shop?",
+            "options": [
+              "Coffee and milk",
+              "Bread and milk",
+              "Nothing"
+            ],
+            "answer": 1
+          }
+        ]
+      }
     }
   ],
   "tags": {
@@ -6304,8 +7310,12 @@ export const content = {
 } as const satisfies DeepReadonly<Content>;
 
 export const audio = {
+  "Aed on maja taga.": "/audio/0d43822d7983.m4a",
   "Aitäh!": "/audio/a532d540d097.m4a",
+  "Apteek on panga kõrval.": "/audio/93c5f67175cd.m4a",
   "Arve, palun.": "/audio/da763b0b78c0.m4a",
+  "Auto on maja ees.": "/audio/107fd82c067a.m4a",
+  "Bussipeatus on kooli ees.": "/audio/fd76f13923ec.m4a",
   "Ei, aitäh.": "/audio/c5cd4639ee1f.m4a",
   "Ei, ma ei ole eestlane.": "/audio/a0c60f3756ec.m4a",
   "Ei, ma olen hispaanlane.": "/audio/e3bd85248efb.m4a",
@@ -6314,6 +7324,8 @@ export const audio = {
   "Ei, vabandust.": "/audio/eb415d0b7caa.m4a",
   "Ei.": "/audio/6fefdce0b55f.m4a",
   "Eksam on homme.": "/audio/16a609f5cd20.m4a",
+  "Ema on köögis ja lapsed on elutoas.": "/audio/310552187f51.m4a",
+  "Ema on köögis.": "/audio/71ff10f5362c.m4a",
   "Hall või pruun?": "/audio/3cc31bdbed10.m4a",
   "Hall või pruun? Ma lihtsalt vaatan.": "/audio/523c6d8c1d6b.m4a",
   "Head aega!": "/audio/3d7e9bbd0d06.m4a",
@@ -6352,6 +7364,7 @@ export const audio = {
   "Kas sa saad hiljem helistada?": "/audio/32e6d11286c8.m4a",
   "Kas sa tahad filmi vaadata?": "/audio/b80212aaa004.m4a",
   "Kas sa tuled ka?": "/audio/7afac4f17384.m4a",
+  "Kas see buss läheb kesklinna?": "/audio/fd04715fe4ab.m4a",
   "Kas see on kaugel?": "/audio/83145443e5f8.m4a",
   "Kas see on lihaga?": "/audio/ec337ba8c682.m4a",
   "Kas see on sinu telefon?": "/audio/2d7972955d3d.m4a",
@@ -6369,6 +7382,9 @@ export const audio = {
   "Kas te saaksite aeglasemalt rääkida?": "/audio/4f0a74cd51a7.m4a",
   "Kas te saaksite natuke oodata?": "/audio/e480a0455f3e.m4a",
   "Kas täna on vaba laud?": "/audio/aaeddd7bab42.m4a",
+  "Kass on laua all.": "/audio/475fad21234b.m4a",
+  "Kelle kott see on?": "/audio/093dad39f788.m4a",
+  "Kelle kott see on? See on minu oma.": "/audio/d911830c88e6.m4a",
   "Kes see on?": "/audio/31a849b12453.m4a",
   "Kes see on? See on minu kolleeg Ahmed.": "/audio/2c80dacbdac6.m4a",
   "Kilo suhkrut, palun.": "/audio/7e07121ead62.m4a",
@@ -6379,6 +7395,7 @@ export const audio = {
   "Kolm teed, palun.": "/audio/0e26caf2bebd.m4a",
   "Kotid on seal.": "/audio/116c437f8bbd.m4a",
   "Kotid on suured ja rasked.": "/audio/981011efa3b9.m4a",
+  "Kott on tooli kõrval.": "/audio/c8177921cab5.m4a",
   "Kuhu sa lähed?": "/audio/770ae13d67dc.m4a",
   "Kuhu sa lähed? Ma lähen koju.": "/audio/3914b5dba535.m4a",
   "Kui palju see maksab?": "/audio/e0bd2516e6e2.m4a",
@@ -6389,16 +7406,23 @@ export const audio = {
   "Kuidas läheb? Hästi, aitäh!": "/audio/9340995e9e97.m4a",
   "Kuidas see eesti keeles on?": "/audio/f2253ef60585.m4a",
   "Kuidas, palun?": "/audio/e0afbaf6dae4.m4a",
+  "Kus on bussipeatus?": "/audio/a16693fc2e35.m4a",
+  "Kus on köök?": "/audio/94d9e0ca9d6e.m4a",
   "Kus on tualett?": "/audio/52f7447850fd.m4a",
   "Kus on tualett? Tualett on seal.": "/audio/706afdc46ea5.m4a",
   "Kus on võtmed?": "/audio/b8f4ae8bafbf.m4a",
+  "Kus on võtmed? Võtmed on laua peal.": "/audio/ecaf0ae12818.m4a",
   "Kus on võtmed? Võtmed on siin.": "/audio/181a801d656f.m4a",
   "Kus sa elad?": "/audio/af1433240d27.m4a",
   "Kus sa elad? Ma elan siin.": "/audio/a54e91c75b05.m4a",
   "Kus sa oled?": "/audio/767832236a5c.m4a",
   "Kust sa pärit oled?": "/audio/9a33ef31929f.m4a",
   "Kust sa pärit oled? Ma olen pärit Austraaliast.": "/audio/98a69c750a56.m4a",
+  "Kust sa tuled?": "/audio/3bedd7a5e418.m4a",
+  "Kust sa tuled? Ma tulen ülikoolist.": "/audio/54f670683d95.m4a",
   "Kuulake, palun.": "/audio/05e1c6a4e440.m4a",
+  "Lapsed lähevad kooli.": "/audio/3065717034a6.m4a",
+  "Lapsed on elutoas.": "/audio/d0e1e4f086e9.m4a",
   "Lapsed on kodus.": "/audio/f1ed7e6fb37e.m4a",
   "Ma ei joo kohvi.": "/audio/ef0eda040700.m4a",
   "Ma ei joo kohvi. Ma joon teed.": "/audio/900d6858999c.m4a",
@@ -6412,23 +7436,29 @@ export const audio = {
   "Ma ei tea.": "/audio/b07e95de333e.m4a",
   "Ma ei tööta täna.": "/audio/a1442a807ddb.m4a",
   "Ma ei tööta täna. Me läheme välja.": "/audio/e86a2cb2e31f.m4a",
+  "Ma elan Tartus.": "/audio/9953b8603429.m4a",
   "Ma elan koos sõbraga.": "/audio/2459ebf396f1.m4a",
   "Ma elan siin.": "/audio/dd61e17d9f14.m4a",
   "Ma joon kohvi.": "/audio/ad3a067fb436.m4a",
   "Ma lihtsalt vaatan.": "/audio/6cbc56fd451a.m4a",
   "Ma lähen koju.": "/audio/d54a523509ab.m4a",
   "Ma lähen magama.": "/audio/1d5d6a60cf5f.m4a",
+  "Ma lähen poodi.": "/audio/2539a1a3e9fc.m4a",
+  "Ma lähen poodi. Kas sa tuled ka?": "/audio/cedb15eb20b2.m4a",
+  "Ma lähen ülikooli.": "/audio/4e8e61c1151f.m4a",
   "Ma maksan kaardiga.": "/audio/4ce67bad285a.m4a",
   "Ma olen arst.": "/audio/5d7230882247.m4a",
   "Ma olen kakskümmend kaks aastat vana.": "/audio/d7ec9e15e74e.m4a",
   "Ma olen kanadalane.": "/audio/6401a786b4fd.m4a",
   "Ma olen kodus.": "/audio/5d5d7b7b7f66.m4a",
+  "Ma olen poes.": "/audio/236018f6a39b.m4a",
   "Ma olen pärit Austraaliast.": "/audio/f4e60bd321ef.m4a",
   "Ma olen pärit Indiast, aga ma elan siin.": "/audio/a401155a17f9.m4a",
   "Ma olen teie õpetaja.": "/audio/3026c559ccb3.m4a",
   "Ma olen tudeng.": "/audio/259977fb78cc.m4a",
   "Ma olen tudeng. Ta on õpetaja.": "/audio/e4ea8c8c5580.m4a",
   "Ma ootan siin.": "/audio/e27cd66eafb2.m4a",
+  "Ma ootan ukse juures.": "/audio/39af76e3f51d.m4a",
   "Ma oskan ujuda, aga ma ei oska tantsida.": "/audio/dc324ddc7370.m4a",
   "Ma oskan ujuda.": "/audio/275fc94f5560.m4a",
   "Ma otsin juustu.": "/audio/0dfe149272c1.m4a",
@@ -6446,9 +7476,13 @@ export const audio = {
   "Ma tahan lugeda.": "/audio/19347699b3a2.m4a",
   "Ma tahan täna välja minna.": "/audio/42aabe4c9914.m4a",
   "Ma tulen kohe.": "/audio/4d5ce9958bbc.m4a",
+  "Ma tulen poest.": "/audio/e897fe1a93b3.m4a",
   "Ma ärkan vara ja söön kodus.": "/audio/504dd2741ffb.m4a",
   "Ma ärkan vara.": "/audio/b36266b7b22b.m4a",
+  "Ma õpin Tartu Ülikoolis.": "/audio/89763fcd4bcb.m4a",
   "Ma õpin eesti keelt.": "/audio/ccd4156e0d85.m4a",
+  "Me läheme kinno.": "/audio/a9abff50b8ed.m4a",
+  "Me läheme kohvikusse.": "/audio/a249d094c522.m4a",
   "Me läheme ujuma.": "/audio/f130a76ad732.m4a",
   "Me läheme ujuma. Tule ka!": "/audio/214d269c0faa.m4a",
   "Me läheme välja.": "/audio/557b8963a0f0.m4a",
@@ -6476,10 +7510,13 @@ export const audio = {
   "Mina olen Tom ja tema on Kai.": "/audio/c01203b237e9.m4a",
   "Mina olen inglane, aga tema on šotlane.": "/audio/71233c7e946e.m4a",
   "Mine koju ja puhka!": "/audio/0f6514678286.m4a",
+  "Minu ema on õpetaja.": "/audio/47ef77089a4e.m4a",
   "Minu kingad on mustad.": "/audio/3886bc26e93e.m4a",
   "Minu nimi on Anna.": "/audio/69a37f5fcb22.m4a",
   "Minu number on viis kaks null kuus üheksa kolm neli.": "/audio/9712165516c6.m4a",
   "Minu telefon on vana.": "/audio/7faaa55ede74.m4a",
+  "Minu venna nimi on Jaan.": "/audio/958313366a82.m4a",
+  "Minu õe tuba on väike.": "/audio/02013ee6d4ee.m4a",
   "Mis need on?": "/audio/62ae1a0c00a1.m4a",
   "Mis see on?": "/audio/a70eab550ad0.m4a",
   "Mis sinu nimi on?": "/audio/77c4787a1da0.m4a",
@@ -6490,6 +7527,7 @@ export const audio = {
   "Mis värvi see on?": "/audio/aa5df1556fba.m4a",
   "Mis värvi see on? See on sinine.": "/audio/d1f0c791bb82.m4a",
   "Mitu inimest?": "/audio/e3f5ce9849e4.m4a",
+  "Nad on Soomest.": "/audio/c3f6d401e8be.m4a",
   "Nad on eestlased.": "/audio/e10e7f966cc3.m4a",
   "Nad on siin.": "/audio/155f2e7528b7.m4a",
   "Nad tahavad muusikat kuulata.": "/audio/f47ca87f94c3.m4a",
@@ -6510,10 +7548,16 @@ export const audio = {
   "Palun rääkige aeglasemalt.": "/audio/49aeb6c2c5c1.m4a",
   "Palun väga!": "/audio/d188f44a7055.m4a",
   "Palun!": "/audio/baff9b55b4d5.m4a",
+  "Pane piim külmkappi.": "/audio/e3d3b286d1a5.m4a",
+  "Piim on külmkapis.": "/audio/cd029635cdc7.m4a",
   "Piima pole.": "/audio/14154055ca7c.m4a",
   "Poed on täna kinni.": "/audio/9c9d9d2381ad.m4a",
   "Pole probleemi.": "/audio/1cdcd135e34f.m4a",
+  "Pood ei ole kaugel.": "/audio/9922df7127c8.m4a",
+  "Pood on nurga taga.": "/audio/e10d234af4a5.m4a",
+  "Pood on nurga taga. See ei ole kaugel.": "/audio/61f6f6dfce73.m4a",
   "Punane kleit on väga ilus.": "/audio/0a82306df52d.m4a",
+  "Rong Tallinnasse.": "/audio/43e62673a9cf.m4a",
   "Räägi aeglasemalt, palun.": "/audio/ba99f583891d.m4a",
   "Sa ei pea ootama.": "/audio/119a8451fb04.m4a",
   "Sa oled väga tubli!": "/audio/0328fa218bc5.m4a",
@@ -6523,13 +7567,17 @@ export const audio = {
   "See kott on väga suur.": "/audio/778f6d0b6047.m4a",
   "See maksab kaks eurot.": "/audio/e19e9832bd23.m4a",
   "See on Kai.": "/audio/942671afdb03.m4a",
+  "See on Omari kott.": "/audio/f4951e5b77a8.m4a",
   "See on kott. Need on kotid.": "/audio/e2076db4b43c.m4a",
   "See on liiga kallis.": "/audio/14fefd9ba1ec.m4a",
   "See on minu kolleeg Ahmed.": "/audio/9972b42e7200.m4a",
+  "See on minu oma.": "/audio/48d9b95953c2.m4a",
   "See on minu raamat.": "/audio/f05bcba3d2ae.m4a",
+  "See on minu sõbra korter.": "/audio/6675980d757e.m4a",
   "See on minu õpetaja.": "/audio/e043eee1f52e.m4a",
   "See on odav, ainult üks euro.": "/audio/d6b524336797.m4a",
   "See on odav.": "/audio/ee91f9072055.m4a",
+  "See on siin lähedal.": "/audio/6440e4c903d4.m4a",
   "See on sinine.": "/audio/e917a9aa4687.m4a",
   "See on sõnaraamat.": "/audio/76f8c66bb137.m4a",
   "See on väike, aga hea.": "/audio/d0a2e297d43c.m4a",
@@ -6538,6 +7586,8 @@ export const audio = {
   "Suur aitäh!": "/audio/f96b68f50f86.m4a",
   "Suur aitäh! Palun väga!": "/audio/58a037b2092c.m4a",
   "Ta ei räägi inglise keelt.": "/audio/bc2cbc685c8b.m4a",
+  "Ta elab Tallinnas.": "/audio/e25eab35ff56.m4a",
+  "Ta istub minu kõrval.": "/audio/302bc7f1a9e4.m4a",
   "Ta on ameeriklane.": "/audio/c2c88a37c167.m4a",
   "Ta on kuus aastat vana.": "/audio/d9544a899422.m4a",
   "Ta on minu sõber.": "/audio/e3c1f05b9de4.m4a",
@@ -6548,6 +7598,7 @@ export const audio = {
   "Ta oskab hästi laulda.": "/audio/6ea550b184ac.m4a",
   "Ta oskab natuke eesti keelt.": "/audio/480c7167eb8a.m4a",
   "Ta pole kodus.": "/audio/c2392abad158.m4a",
+  "Ta tuleb vannitoast.": "/audio/8cb73c5bd319.m4a",
   "Ta töötab kodus.": "/audio/627bf51d57d7.m4a",
   "Te olete väga lahke.": "/audio/44953f4f9cc4.m4a",
   "Te olete väga lahke. Aitäh!": "/audio/20c57df6ba26.m4a",
@@ -6567,6 +7618,8 @@ export const audio = {
   "Tule siia!": "/audio/797f7b83a920.m4a",
   "Tule siia! Ma tulen kohe.": "/audio/e4d2adaef880.m4a",
   "Tule sööma!": "/audio/76e5bda98d11.m4a",
+  "Tule tuppa!": "/audio/eb1e68b53c62.m4a",
+  "Tule tuppa! Pane piim külmkappi.": "/audio/f7f984c1a7c7.m4a",
   "Tulge sisse!": "/audio/3faa771f7337.m4a",
   "Tulge sisse! Palun istuge.": "/audio/63778013b5e0.m4a",
   "Tänan!": "/audio/8af4f18912a7.m4a",
@@ -6578,7 +7631,10 @@ export const audio = {
   "Valge särk on liiga väike.": "/audio/2533839cb08f.m4a",
   "Veel kord, palun.": "/audio/08977b04da46.m4a",
   "Väga meeldiv!": "/audio/a2f888c95586.m4a",
+  "Võtmed on laua peal.": "/audio/a411307ab915.m4a",
   "Võtmed on siin.": "/audio/8fb669b2d79d.m4a",
+  "ala": "/audio/fe91a59bca42.m4a",
+  "all": "/audio/f8daaff6c620.m4a",
   "hall": "/audio/95e5093c28c8.m4a",
   "häll": "/audio/c984b328f077.m4a",
   "jalg": "/audio/274767ff868b.m4a",
@@ -6597,6 +7653,7 @@ export const audio = {
   "kanna": "/audio/55f2acfa86f5.m4a",
   "kapi": "/audio/868fb09ba13e.m4a",
   "kari": "/audio/82debc5a2a8e.m4a",
+  "karu": "/audio/60df7ef69d1c.m4a",
   "kas": "/audio/4366acd372ca.m4a",
   "kass": "/audio/7ee0c82d050c.m4a",
   "kate": "/audio/0659ab180277.m4a",
@@ -6616,6 +7673,7 @@ export const audio = {
   "kult": "/audio/e884b55d192f.m4a",
   "kus": "/audio/3b0a8c8175d0.m4a",
   "kuus": "/audio/c5b5cf4b9047.m4a",
+  "käru": "/audio/6d9ea53444c1.m4a",
   "kõht": "/audio/091b8365e0b2.m4a",
   "kõrv": "/audio/81e517e2446c.m4a",
   "köök": "/audio/b710bc8aab65.m4a",
@@ -6630,6 +7688,8 @@ export const audio = {
   "ma": "/audio/0e238388ea82.m4a",
   "ma olen": "/audio/b3b9ed8c71f3.m4a",
   "maa": "/audio/12a5482a026f.m4a",
+  "maja": "/audio/c2f8136fbc82.m4a",
+  "majja": "/audio/cc8fbc9c5955.m4a",
   "me": "/audio/aec9c93f0724.m4a",
   "me oleme": "/audio/ef53a378a213.m4a",
   "mee": "/audio/06df1f5c0a92.m4a",
@@ -6658,6 +7718,8 @@ export const audio = {
   "suppi": "/audio/9ce973cd67d7.m4a",
   "suu": "/audio/de615f7092be.m4a",
   "säär": "/audio/4f1cb836334e.m4a",
+  "sõbra": "/audio/dedcd45ddbde.m4a",
+  "sõpra": "/audio/46c4c68cd063.m4a",
   "söö": "/audio/eb3ca89b3e56.m4a",
   "süü": "/audio/e11fcd38d6d8.m4a",
   "ta on": "/audio/c71fc1f43a7e.m4a",
@@ -6667,9 +7729,11 @@ export const audio = {
   "tee": "/audio/744bf5852db3.m4a",
   "too": "/audio/362298463fd9.m4a",
   "toru": "/audio/c48e187ea38d.m4a",
+  "tuba": "/audio/c8c249bcbee6.m4a",
   "tule": "/audio/0f15546f749f.m4a",
   "tuli": "/audio/56034000b325.m4a",
   "tulle": "/audio/8268268591ae.m4a",
+  "tuppa": "/audio/eea0936203a0.m4a",
   "tähtis": "/audio/ebdfbe728b18.m4a",
   "tõru": "/audio/127f6a4c38d8.m4a",
   "töö": "/audio/643c1f4f3054.m4a",
@@ -6679,6 +7743,7 @@ export const audio = {
   "vali": "/audio/7f990c01c31b.m4a",
   "vana": "/audio/2af500807ad4.m4a",
   "vanna": "/audio/7adf6b821080.m4a",
+  "vari": "/audio/812134253b5b.m4a",
   "viiskümmend senti": "/audio/df4b4bea2aa2.m4a",
   "vähe": "/audio/5307d5207af1.m4a",
   "väli": "/audio/8ad2537cf160.m4a",
@@ -6793,6 +7858,22 @@ export const dialogueAudio = {
     "/audio/39c5e0de5108.m4a",
     "/audio/04099cbda272.m4a",
     "/audio/19411d24f2f9.m4a"
+  ],
+  "u08-dialogue": [
+    "/audio/89c92ecc9c50.m4a",
+    "/audio/a76762b4b07d.m4a",
+    "/audio/7ebf1f714fae.m4a",
+    "/audio/28c09e8e96c9.m4a",
+    "/audio/80bef87c5bba.m4a",
+    "/audio/d9924a137d75.m4a",
+    "/audio/17be1540549c.m4a",
+    "/audio/54762d6984b0.m4a",
+    "/audio/48fdcfdb11f7.m4a",
+    "/audio/8f9a9d63fecf.m4a",
+    "/audio/0e778ffdfd6f.m4a",
+    "/audio/fe323ce00120.m4a",
+    "/audio/c0ac742bcbbc.m4a",
+    "/audio/20a29ca6bca3.m4a"
   ]
 } as const satisfies Readonly<
   Record<string, readonly string[]>
