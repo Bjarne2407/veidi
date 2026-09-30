@@ -42,11 +42,12 @@ export const auth = betterAuth({
     before: createAuthMiddleware(async (ctx) => {
       if (CLOSED_OTP_PATHS.includes(ctx.path)) throw new APIError("NOT_FOUND");
       if (ctx.path !== SEND_OTP_PATH) return;
-      // Only the two types Veidi mails. Rejected before the email is looked at, so
-      // the answer is the same whether or not the user exists.
+      // Only sign-in codes are mailed: the code proves the address, so there is no
+      // separate verification. Rejected before the email is looked at, so the
+      // answer is the same whether or not the user exists.
       const body = z.object({ type: z.string().optional() }).safeParse(ctx.body);
       const type = body.success ? body.data.type : undefined;
-      if (type !== "sign-in" && type !== "email-verification") {
+      if (type !== "sign-in") {
         throw new APIError("BAD_REQUEST", { message: "Invalid OTP type" });
       }
       // Normalise like the endpoint (lowercase, then validate) so the count and
@@ -73,7 +74,7 @@ export const auth = betterAuth({
       storeOTP: "hashed",
       async sendVerificationOTP({ email, otp, type }) {
         // A path we did not plan for fails loudly instead of mailing.
-        if (type !== "sign-in" && type !== "email-verification") {
+        if (type !== "sign-in") {
           throw new Error(`Unexpected OTP type: ${type}`);
         }
         await sendMail({ to: email, ...otpEmail(otp) });

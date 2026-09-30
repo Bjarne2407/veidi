@@ -85,23 +85,32 @@ describe("closed OTP paths", () => {
     );
   });
 
-  it("still mails an email-verification code to an existing user", async () => {
+  it("rejects email-verification sends like other types, uncounted, for existing and missing users", async () => {
     await post(
       "/email-otp/send-verification-otp",
       { email: "a@example.com", type: "sign-in" },
       "9.9.9.9",
     );
-    const code = /\b\d{6}\b/.exec(JSON.stringify(vi.mocked(sendMail).mock.calls[0]?.[0]))?.[0];
-    await post("/sign-in/email-otp", { email: "a@example.com", otp: code }, "9.9.9.8");
     vi.mocked(sendMail).mockClear();
+    const before = await db.select().from(rateLimit);
 
-    const res = await post(
+    const existing = await post(
       "/email-otp/send-verification-otp",
       { email: "a@example.com", type: "email-verification" },
       "7.7.7.3",
     );
-    expect(res.status).toBe(200);
-    expect(sendMail).toHaveBeenCalledTimes(1);
+    const missing = await post(
+      "/email-otp/send-verification-otp",
+      { email: "nobody@example.com", type: "email-verification" },
+      "7.7.7.4",
+    );
+    expect(existing.status).toBe(400);
+    expect(missing.status).toBe(400);
+    expect(sendMail).not.toHaveBeenCalled();
+    const after = await db.select().from(rateLimit);
+    expect(after.filter((r) => r.key.startsWith("email-otp:"))).toEqual(
+      before.filter((r) => r.key.startsWith("email-otp:")),
+    );
   });
 
   it("stores the code hashed, not as cleartext", async () => {

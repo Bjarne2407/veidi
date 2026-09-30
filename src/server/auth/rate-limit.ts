@@ -15,6 +15,8 @@ export const CLOSED_OTP_PATHS: readonly string[] = [
   "/email-otp/reset-password",
   "/email-otp/request-email-change",
   "/email-otp/change-email",
+  // Consumes an email-verification code, which is never issued.
+  "/email-otp/verify-email",
 ];
 
 export const SEND_OTP_MAX = 5;
