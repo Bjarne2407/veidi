@@ -29,6 +29,8 @@ export async function GET(req: Request): Promise<Response> {
       isGuest,
       createdAt: me.createdAt.toISOString(),
     },
+    // Placeholders until step 2 of plan 21 fills them from the database.
+    invite: null,
     settings: settings
       ? {
           minutes: SESSION_MINUTES.find((m) => m === settings.minutes) ?? null,
@@ -36,6 +38,8 @@ export async function GET(req: Request): Promise<Response> {
         }
       : null,
     events,
+    reports: [],
+    sessions: [],
   };
 
   return Response.json(body, {

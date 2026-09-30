@@ -92,8 +92,25 @@ export const exportResponseSchema = z.strictObject({
     isGuest: z.boolean(),
     createdAt: isoSchema,
   }),
+  // The invite link the account came through, if any (L11).
+  invite: z.strictObject({ code: z.string().min(1), label: z.string().min(1).max(100) }).nullable(),
   settings: settingsSchema.nullable(),
   events: z.array(eventSchema),
+  reports: z.array(
+    z.strictObject({
+      id: z.uuid(),
+      itemId: itemIdSchema.nullable(),
+      category: reportCategorySchema,
+      note: z.string().max(MAX_REPORT_NOTE_LENGTH),
+      context: reportContextSchema,
+      createdAt: isoSchema,
+      resolvedAt: isoSchema.nullable(),
+    }),
+  ),
+  // Never the token, IP or user agent (L8, L11); strict so they cannot slip in.
+  sessions: z.array(
+    z.strictObject({ createdAt: isoSchema, lastUsedAt: isoSchema, expiresAt: isoSchema }),
+  ),
 });
 export type ExportResponse = z.infer<typeof exportResponseSchema>;
 
