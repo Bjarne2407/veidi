@@ -13,12 +13,14 @@ interface AuthError {
 // Codes from better-auth's email-otp plugin (EMAIL_OTP_ERROR_CODES): OTP_EXPIRED
 // and INVALID_OTP are 400, TOO_MANY_ATTEMPTS is 403. 429 comes from Better Auth's
 // rate limiter and from our per-email send limit. Any other failed response is
-// "unknown"; "network" is only for a fetch that rejects (see run).
+// "unknown"; "signup-closed" is the invite gate (user.create.before), so it only
+// shows once a correct code is verified; "network" is only for a fetch that rejects (see run).
 export function errorKind(error: AuthError): SaveErrorKind {
   if (error.status === 429) return "rate-limited";
   if (error.code === "OTP_EXPIRED") return "expired";
   if (error.code === "TOO_MANY_ATTEMPTS") return "too-many-tries";
   if (error.code === "INVALID_OTP") return "wrong";
+  if (error.status === 403 && error.code === "signup_closed") return "signup-closed";
   return "unknown";
 }
 

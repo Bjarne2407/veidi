@@ -29,6 +29,8 @@ describe("errorKind", () => {
     [400, "INVALID_OTP", "wrong"],
     [400, "OTP_EXPIRED", "expired"],
     [403, "TOO_MANY_ATTEMPTS", "too-many-tries"],
+    [403, "signup_closed", "signup-closed"],
+    [403, undefined, "unknown"],
     [429, undefined, "rate-limited"],
     [500, undefined, "unknown"],
     [400, "INVALID_EMAIL", "unknown"],
