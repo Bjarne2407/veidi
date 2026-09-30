@@ -1,7 +1,6 @@
 ---
 name: review-pr
 description: Reviews one Veidi PR with four fresh Opus sessions (correctness, security, tests, and design for UI PRs), posts each lens as a PR comment and sets the review:blocking label. Used by the orchestrator; can be run by hand.
-disable-model-invocation: true
 argument-hint: "<PR number>"
 ---
 

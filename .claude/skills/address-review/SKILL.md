@@ -1,7 +1,6 @@
 ---
 name: address-review
 description: Plan lead fix round for a reviewed PR - fixes every blocking finding from the latest review round, verifies, pushes, and answers on the PR. At most 2 rounds per PR (D9).
-disable-model-invocation: true
 argument-hint: "<PR number>"
 ---
 

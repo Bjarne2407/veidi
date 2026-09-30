@@ -1,7 +1,6 @@
 ---
 name: implement-plan
 description: Plan lead for one Veidi plan in its own worktree. Splits the plan into steps, hands each to the coder subagent named in the plan header, checks every verify line, commits, and opens the PR. Started by the orchestrator as /implement-plan NN.
-disable-model-invocation: true
 argument-hint: "<plan number, e.g. 05>"
 ---
 
