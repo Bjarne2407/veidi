@@ -1,6 +1,11 @@
 # Blocked
 
-Questions the overnight run could not decide. Newest at the bottom. Format:
+Questions a run could not decide, and Bjarne's answers. Newest at the
+bottom. One place only: during a run, `/escalate` and Bjarne's decision
+sessions edit the main checkout's copy, and it is committed once, by a
+`pr/docs-*` PR at the end of the run (a lefthook job refuses it on any
+other branch). A decided State line is a spec: the lead of the named plan
+reads it and follows it. Format:
 
 ```
 ## NN slug · YYYY-MM-DD HH:MM
@@ -273,6 +278,12 @@ Question: Bjarne wants a designed code email (HTML, with the penguin). Brevo add
 Options: sending: a) Scaleway TEM (French, EU only, no tracking feature, 300/month free then €0.25 per 1,000); b) Lettermint (Dutch, EU, no tracking on free, €10/month above 300); c) Brevo with anonymous tracking, disclosed. Mailbox: a) mailbox.org Standard (German, €4/month, IMAP/SMTP); b) Migadu, Fastmail, Proton; c) Cloudflare Email Routing only (forward, can't send as hello@). Penguin embedded as an inline CID image, never loaded from a server.
 Recommendation: Scaleway TEM from a subdomain (e.g. mail.veidi.app) plus mailbox.org Standard. No US company then touches users' email addresses or reports; A6 and `src/server/mail.ts` change, and the privacy recipients and retention text name both.
 State: decided: sending stays Brevo (c), with a designed HTML code email incl. the penguin, anonymous tracking disclosed, retention 1 month, support asked to switch tracking off; mailbox a) mailbox.org Standard, domain stays at Cloudflare, one address hello@veidi.app. (Bjarne, 2026-09-30)
+
+## 15 legal-review claims-ahead-of-code · 2026-09-30 13:10
+Question: The new privacy text states some things that no code does yet, and that aren't covered by the merge gate (B1 #52, B3 legal-export, plan 12): (1) guest deletion after 30 days, account deletion after 12 months and the warning email two weeks before (L4: no cron job yet); (2) Cloudflare logs kept 3 days (L9: `observability` not yet set in `wrangler.jsonc`, plan 19); (3) "try Veidi for a day", then an account is needed (A4 gate, plan 14 step 2); (4) Brevo's anonymous open counting (A6 mail changes, separate PR). Everything else matches the code: 6-digit hashed code valid 10 minutes, rolling 90-day sessions, 7-day invite cookie, rate-limit rows pruned after the longest window (1 hour), `inviteCode` on the user.
+Options: a) merge as planned: (1) is due before the first deletion (December at the earliest, per L4), (2) and (4) land before launch with plan 19 and the mail PR, (3) is only stricter than today; b) add plan 14 and the A6 mail PR to the merge gate.
+Recommendation: a. Nothing stated is less protective than what the code does today, and each gap has an owner and a deadline before it matters.
+State: decided: a (Bjarne, 2026-09-30); the L4 job is plan 25 (pr/25-retention). Moved here from #53 on 2026-10-01, since blocked.md is committed only by pr/docs-* PRs.
 
 ## 15 mail-brevo penguin-image · 2026-09-30 12:44
 Question: The designed code email was to embed the penguin as an inline CID image. Brevo's transactional API can't do that: its `attachment` objects have only `url`, `content` and `name`, no content id, and Brevo staff confirmed on 2025-10-04 that "embedding images (CID header) is not supported for transactional emails either via API or SMTP" ([community thread](https://community.brevo.com/t/does-transactional-email-support-embedded-image/6665), [API reference](https://developers.brevo.com/reference/send-transac-email)). A base64 `data:` image isn't a way out either, because Gmail and Outlook drop it.
