@@ -15,7 +15,20 @@ Severity:
   small gaps in a note).
 - **judgement**: grammatical, but maybe odd or unnatural. A human decides.
   These are listed for the owner in `docs/plans/blocked.md` and nobody should
-  rewrite them on a hunch.
+  rewrite them on a hunch. The summary counts 19 judgement rows; they are 15
+  distinct lines, because some show up under two checks.
+
+## Open items
+
+C7 is not complete until both of these are cleared. Both are tracked in
+`docs/plans/blocked.md` ("C7 coverage-open").
+
+- **Coverage, all 12 units**: not run. The EKI lists were not available in
+  this worktree. Run it from a checkout that has `content/_internal/`, put
+  the numbers only in the gitignored `content/_internal/coverage.md`, and
+  replace the `open` line in each unit's Coverage section with findings.
+- **Verbatim, open-web layer for units 03, 06, 08, 09, 11, 12**: not run or
+  only partly run (search cap). The offline layer covered all 12 units.
 
 How each check ran, one fresh session each:
 
@@ -24,7 +37,7 @@ How each check ran, one fresh session each:
   sorted real errors from false alarms.
 - **Sequencing**: every Estonian string compared with the grammar
   `curriculum.md` places in that unit or earlier.
-- **Coverage**: not run, see each unit.
+- **Coverage**: open, see Open items.
 - **English-speaker fit**: the grep from `docs/content.md`, leftovers from the old course, grammar notes from zero,
   sound comparisons, names and countries, English wording, `alt` and
   `strict`.
@@ -64,6 +77,7 @@ Checks in this file: Morphology, Sequencing, Coverage, English-speaker fit, Back
 
 - Vabamorf via EstNLTK 1.7.5 (`scripts/content/morph/check.py`), guessing, proper-name guessing and disambiguation off, so every possible reading counts.
 - 1353 Estonian strings (item `et`, `alt`, `cloze`, lesson `shadow`, dialogue lines, sound pair words), 3899 word forms. 20 tokens unknown (13 distinct forms), 19 of them personal names; only "vanna" is a real error. 1668 `words` entries checked; one `removed` item skipped.
+- Not checked: Estonian example words inside the lesson grammar and sound notes (HTML). A bad form that appears only in a note would pass.
 - Limit: Vabamorf only confirms a form exists. A wrong case that is still a real word passes; case and agreement belong to the sequencing and back-translation checks.
 - Dismissed, names Vabamorf lacks (correctly inflected): Sam, Omar, Priya, Ahmed, Okafor, Lucas, Aisha, Mateo, Hana, Omari (gen.), Omarile (all.), Pontu (dog name).
 - Dismissed, known place and person names tagged as proper nouns, forms checked: Austraaliast, Iirimaalt, Iirimaal, Indiast, Indias, Nigeeriast, Kanadas, Kanadast, Mehhikos, Jaapanist, Brasiilias, Soomest, Soomes, Eestis, Tallinnas, Tallinnasse, Tartus, Tartusse, Pärnusse, Pärnust, Viljandisse, Kuressaares, Saaremaal, Tom, Daniel, Maria, Kertu, Siim, Liis.
@@ -115,7 +129,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
 
 ### English-speaker fit
 
@@ -149,7 +163,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
 
 ### English-speaker fit
 
@@ -184,7 +198,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
 
 ### English-speaker fit
 
@@ -212,7 +226,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
 
 ### English-speaker fit
 
@@ -245,7 +259,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
 
 ### English-speaker fit
 
@@ -275,7 +289,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
 
 ### English-speaker fit
 
@@ -312,7 +326,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
 
 ### English-speaker fit
 
@@ -345,7 +359,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
 
 ### English-speaker fit
 
@@ -381,7 +395,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
 
 ### English-speaker fit
 
@@ -417,7 +431,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
 
 ### English-speaker fit
 
@@ -448,7 +462,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
 
 ### English-speaker fit
 
@@ -487,7 +501,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
 
 ### English-speaker fit
 
