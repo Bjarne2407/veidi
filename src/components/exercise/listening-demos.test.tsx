@@ -8,15 +8,22 @@ import { ShadowingCardDemo } from "./shadowing-card-demo";
 let play: ReturnType<typeof vi.spyOn>;
 
 beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
   play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
 });
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 const next = () => screen.getByRole<HTMLButtonElement>("button", { name: "Next" });
+const option = (name: string) => screen.getByRole<HTMLButtonElement>("button", { name });
 
 describe("listening and shadowing demos", () => {
   it("shows the listen screen without playing", () => {
@@ -31,16 +38,21 @@ describe("listening and shadowing demos", () => {
     expect(screen.getByText("Question 1 of 2")).toBeTruthy();
     expect(screen.getByText("What does the customer order?")).toBeTruthy();
     expect(next().disabled).toBe(true);
+    expect(option("Coffee").dataset.state).toBeUndefined();
   });
 
   it("shows a right answer with Next enabled", () => {
     render(<QuizQuestionDemo picked={1} />);
     expect(next().disabled).toBe(false);
+    expect(option("Coffee").dataset.state).toBe("right");
+    expect(option("Tea").dataset.state).toBeUndefined();
   });
 
   it("shows a wrong answer with Next enabled", () => {
     render(<QuizQuestionDemo picked={0} />);
     expect(next().disabled).toBe(false);
+    expect(option("Tea").dataset.state).toBe("miss");
+    expect(option("Coffee").dataset.state).toBe("right");
   });
 
   it("shows the transcript with the score", () => {

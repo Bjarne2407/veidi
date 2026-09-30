@@ -12,6 +12,11 @@ const played: HTMLAudioElement[] = [];
 let pause: MockInstance<HTMLMediaElement["pause"]>;
 
 beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
   played.length = 0;
   vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (
     this: HTMLMediaElement,
@@ -25,6 +30,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 function setup(autoplay?: boolean, dialogue: Dialogue = QUIZ_DIALOGUE_FIXTURE) {
@@ -175,5 +181,29 @@ describe("listening quiz", () => {
       expect(within(group).getByRole("button", { name: "Play" })).toBeTruthy();
       expect(within(group).getByRole("button", { name: "Play slowly" })).toBeTruthy();
     }
+  });
+  it("announces nothing before a pick", () => {
+    setup(false);
+    click("To the questions");
+    expect(screen.getByRole("status").textContent).toBe("");
+    expect(document.querySelector("[data-state='correct']")).toBeNull();
+  });
+
+  it("announces a right pick and marks it with a correct badge", () => {
+    setup(false);
+    click("To the questions");
+    fireEvent.click(option("Coffee"));
+    expect(screen.getByRole("status").textContent).toBe("Õige! Correct.");
+    expect(option("Coffee").querySelector("[data-state='correct']")).toBeTruthy();
+    expect(option("Coffee").textContent).toBe("Coffee");
+  });
+
+  it("announces a wrong pick, marking it wrong and the answer correct", () => {
+    setup(false);
+    click("To the questions");
+    fireEvent.click(option("Tea"));
+    expect(screen.getByRole("status").textContent).toBe("Not quite. The answer is Coffee");
+    expect(option("Tea").querySelector("[data-state='wrong']")).toBeTruthy();
+    expect(option("Coffee").querySelector("[data-state='correct']")).toBeTruthy();
   });
 });

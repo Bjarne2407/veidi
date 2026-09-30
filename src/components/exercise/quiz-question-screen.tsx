@@ -18,6 +18,11 @@ interface QuizQuestionScreenProps {
   onNext: () => void;
 }
 
+function statusText(question: Dialogue["questions"][number], picked: number): string {
+  if (picked === question.answer) return "Õige! Correct.";
+  return `Not quite. The answer is ${question.options[question.answer]}`;
+}
+
 /** One question of the listening quiz, with "Hear it again" replaying the whole conversation. */
 export function QuizQuestionScreen({
   dialogue,
@@ -42,6 +47,8 @@ export function QuizQuestionScreen({
     return picked === option ? "miss" : undefined;
   };
 
+  const status = answered ? statusText(question, picked) : "";
+
   return (
     <div className="mx-auto flex w-full max-w-(--w-reading) flex-col">
       <div className="grid gap-4 px-4 pt-4 pb-6">
@@ -64,6 +71,9 @@ export function QuizQuestionScreen({
             />
           ))}
         </div>
+        <p role="status" className="sr-only">
+          {status}
+        </p>
         <div className="flex justify-center">
           <Button variant="quiet" disabled={player.index !== null} onClick={player.start}>
             Hear it again
