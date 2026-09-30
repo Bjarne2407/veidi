@@ -51,7 +51,8 @@ Updated: 2026-10-01 23:40
 
 States: `waiting` (deps not merged) · `ready` · `running` · `review` ·
 `fixing` · `merging` · `merged` · `blocked` · `parked` (PR open on
-purpose, e.g. waiting for another PR). Every state change is one log line:
+purpose, e.g. waiting for another PR; like `blocked`, its tab is closed
+and its worktree kept, so it holds no slot). Every state change is one log line:
 `- HH:MM NN <what happened>`.
 
 ## 2. Pick work
