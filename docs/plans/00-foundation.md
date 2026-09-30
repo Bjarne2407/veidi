@@ -133,3 +133,29 @@ Small PRs straight to `main` in the order below. No worktrees yet.
 - The dry run merged without Bjarne touching the keyboard.
 - `docs/plans/blocked.md` exists and is empty.
 - `docs/plans/kickoff.md` pre-flight list is ticked.
+
+## As built (30 Sep)
+
+Where the result differs from the steps above, and why.
+
+- Merging: branch protection and GitHub auto-merge need Pro on a private
+  repo. `scripts/merge-when-green.sh` is the only merge path (B5): `ci`
+  green, nothing pending, no `review:blocking` label.
+- Tooling on the latest majors that work together: ESLint 10 without
+  `eslint-config-next` (its plugins stop at 9), so `@next/eslint-plugin-next`,
+  `@eslint-react`, `jsx-a11y-x`, `import-x`; TypeScript 6.0 (typescript-eslint
+  doesn't support 7 yet); Drizzle 0.45 (1.0 is beta).
+- Postgres on `127.0.0.1:54329`, compose project `veidi` (one container for
+  all worktrees); 5432/5433 are taken by other local projects.
+- Env: `DEPLOY_ENV=production` (only on the Worker) makes Brevo, auth URL,
+  operator, admin and Impressum values required; `next build` is always
+  `NODE_ENV=production`, so that can't be the switch.
+- Owned by 00 because several plans need them: `src/server/db/client.ts`
+  (node-postgres; 19 adds Neon), `src/test/` (migrate, `resetDatabase`),
+  minimal `wrangler.jsonc` and `open-next.config.ts` for the CI build.
+- Commit scopes also allow `admin` and `legal`, which plans 15–17 use.
+- Harness: a Bash guard hook covers the deny-list items a prefix rule can't
+  match. Reviewers are read-only with `permissionMode: plan`; command-output
+  evidence missing from a diff is a note, not blocking (D9 unchanged, open
+  question for Bjarne: let reviewers read the PR description). Only
+  `orchestrate` is user-only; the other skills can be invoked by Claude.
