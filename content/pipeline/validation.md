@@ -42,21 +42,21 @@ Findings per unit, all checks together (blocking / minor / judgement).
 
 | Unit                               | Blocking | Minor   | Judgement |
 | ---------------------------------- | -------- | ------- | --------- |
-| 01 Hello and how Estonian sounds   | 0        | 10      | 1         |
+| 01 Hello and how Estonian sounds   | 0        | 12      | 1         |
 | 02 Who I am and who you are        | 0        | 10      | 4         |
-| 03 Asking and answering            | 0        | 2       | 0         |
+| 03 Asking and answering            | 0        | 3       | 0         |
 | 04 What I do every day             | 0        | 9       | 2         |
 | 05 Things, plurals and describing  | 0        | 4       | 2         |
 | 06 Numbers, prices and food        | 0        | 8       | 1         |
-| 07 Wanting, being able, having to  | 1        | 10      | 2         |
+| 07 Wanting, being able, having to  | 1        | 12      | 2         |
 | 08 My home and my town             | 2        | 9       | 0         |
-| 09 Places, people and what I have  | 1        | 9       | 1         |
+| 09 Places, people and what I have  | 1        | 10      | 1         |
 | 10 Likes, feelings and the weather | 0        | 7       | 1         |
 | 11 Time, days and dates            | 1        | 11      | 4         |
 | 12 Plans and what happened         | 0        | 11      | 1         |
-| **All**                            | **5**    | **100** | **19**    |
+| **All**                            | **5**    | **106** | **19**    |
 
-Checks in this file: Morphology, Sequencing, Coverage, English-speaker fit, Back-translation.
+Checks in this file: Morphology, Sequencing, Coverage, English-speaker fit, Back-translation, Verbatim.
 
 ## Across units
 
@@ -97,6 +97,16 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - Pass 1 translated 741 lines from an Estonian-only extract; a second session compared them with the given English. All dialogue question `answer` indexes are correct. `d01-02` is `removed` and was skipped.
 - "(polite)" label convention: te / -ge forms are labelled "(polite)" on `d01-05`, `u03-4-05`, `c04-3-03`, `c04-3-05`, `u07-2-04`, `c07-3-03`, `c07-3-04`, `c09-3-10`, `c10-1-12`, but "(several, or polite)" on `c04-1-03`, `c04-3-02`, `c04-3-07`, `c09-3-06`. One convention to pick; logged once in unit 01 and again in unit 04 where one lesson mixes both.
 
+### Verbatim: method
+
+- No blocking match: nothing is copied from a source beyond stock phrases. The minor matches are 5-word phrasebook sentences, one word over the ~4-word exception in `docs/content.md`; whether they count as stock is left to Bjarne.
+- 802 strings extracted: 161 dialogue lines, 181 item or shadow strings of 5+ words (50 of them 7+), 460 note sentences of 8+ words. Dialogue lines under 4 words count as excepted stock phrases.
+- Offline, all 12 units: Tatoeba API exact-phrase query for every item/shadow string and every dialogue line of 4+ words (whole and per sentence, 0 errors); exact match and 5-word overlap against the EKI Sõnaveeb learner phrase list (sonaveeb.ee/learn, ~3,600 lines); 5-word (Estonian) and 6-word (English notes) overlap against downloaded pages: 19 en.wikibooks Estonian pages, Omniglot, the Wikivoyage phrasebook, three Wikipedia articles, Lingvist, Preply, coLanguage.
+- Open web: WebSearch (ignores exact-phrase quotes, returns no snippets, so a web "none" is weak evidence) plus WebFetch to confirm. Full for units 01, 02, 04, 05, 07, 10; partial for 08 and 11; none for 03, 06, 09, 12, because the session hit its 200-search cap. Brave (honours quotes) rate-limited after ~20 queries; Bing returned nothing, DuckDuckGo showed a CAPTCHA, Mojeek, Qwant and Ecosia returned 403.
+- Unreachable sources: Keeleklikk and Speakly (login), Quizlet (403), the EU Academy course (login), printed textbooks, EKI example corpora other than Sõnaveeb Learn.
+- Dismissed as stock phrases or collocations: on Tatoeba "Kust sa pärit oled?", "Kui palju see maksab?", "See on minu oma.", "Kas sa tahad midagi?", "Kas sul on lemmikloom?", "Mis sul viga on?", "Kell on pool kolm."; on Sõnaveeb "Kas kõik on selge?", "Mul on väga kahju!"; in the notes "stress is always on the first syllable" and the month names. Two web hits are not teaching sources (a film titled "Tere! Mina olen Tom", an auto-translation page with "Kas sa oskad süüa teha?").
+- To finish: rerun the open-web layer for units 03, 06, 08, 09, 11, 12 in a fresh session.
+
 ## Unit 01 · Hello and how Estonian sounds
 
 ### Morphology
@@ -125,6 +135,11 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 ### Back-translation
 
 - minor · `d01-05` · ET "Kas te räägite inglise keelt?" · given "Do you speak English? (polite)" · back "(formal/plural you)" · "(polite)" hides the plural reading; see the label convention above.
+
+### Verbatim
+
+- minor · `d01-05` · "Kas te räägite inglise keelt?" verbatim in several phrasebooks; a 5-word stock question, one word over the exception · https://www.omniglot.com/language/phrases/estonian.php , https://en.wikibooks.org/wiki/Estonian/Common_phrases , https://lingvist.com/course/learn-estonian-online/resources/basic-estonian-words-and-phrases/
+- minor · `u01-dialogue` line 6 · "Kas te räägite eesti keelt?" verbatim on Omniglot and Tatoeba #12029919; same stock pattern · https://www.omniglot.com/language/phrases/estonian.php , https://tatoeba.org/en/sentences/show/12029919
 
 ## Unit 02 · Who I am and who you are
 
@@ -159,6 +174,10 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `u02-dialogue` line 9 · ET "Mis teie nimi on?" · given "What's your name?" · Mari is facing a class (line 7 "teie õpetaja" to the group), so teie could be plural; Q4's keyed answer "teie, the polite form" is the right index but its gloss rules out the group reading the scene suggests.
 - judgement · `u02-dialogue` line 11 · ET "Väga meeldiv! Me oleme valmis." · given "Nice to meet you! We're ready." · meaning matches; a teacher closing with "We're ready" reads abrupt ("Alustame!" suggested).
 
+### Verbatim
+
+- none
+
 ## Unit 03 · Asking and answering
 
 ### Morphology
@@ -181,6 +200,11 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 ### Back-translation
 
 - none
+
+### Verbatim
+
+- minor · `u03-3` shadow 1 · "Kui vana ta on? Ta on kuus aastat vana." Tatoeba #13945576 has "Kui vana ta on? – Ta on viiskümmend aastat vana." inside a longer mini-dialogue; only the number differs, both halves are stock A1 patterns · https://tatoeba.org/en/sentences/show/13945576
+- not fully run · no open-web search; checked against Tatoeba, Sõnaveeb Learn and downloaded pages only.
 
 ## Unit 04 · What I do every day
 
@@ -211,6 +235,10 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `u04-dialogue` lines 5–9 · Katrin leaves ("Ma lähen nüüd välja … Tšau!"), then in line 9 is back introducing Maria with nothing marking the time jump.
 - judgement · `u04-dialogue` line 10 · ET "Tere, Maria! Tulge sisse. Palun istuge." · said to Maria alone (Katrin lives there), so it is formal "you" to a peer, and Maria answers with sa in line 11. Whether that register shift is natural is a human call.
 
+### Verbatim
+
+- none
+
 ## Unit 05 · Things, plurals and describing
 
 ### Morphology
@@ -236,6 +264,10 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 ### Back-translation
 
 - judgement · `u05-dialogue` line 7 · ET "Ei, see on vana, aga väga soe." · given "No, it's old, but very warm." · a seller calling stock "old" is odd unless second-hand; u05-2 is a flea market but the dialogue title says "At the market stall", and in line 9 the same seller calls shoes "uued" (new).
+
+### Verbatim
+
+- none
 
 ## Unit 06 · Numbers, prices and food
 
@@ -264,6 +296,11 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 
 - minor · `u03-4-07`, `u07-1-01` · "Ma joon kohvi." / "Ma söön leiba ja juustu." · given "I'm drinking … / I'm eating …" · the lesson frames them as habits (cf. `u06-2-shadow-2` "Ma ei joo kohvi. Ma joon teed."); the English locks in the progressive.
 - minor · `c06-2-02` · "Piima pole." · no `alt` "Piima ei ole.", while `c09-2-10`, `c09-2-11` accept both.
+
+### Verbatim
+
+- none
+- not fully run · no open-web search; checked against Tatoeba, Sõnaveeb Learn and downloaded pages only.
 
 ## Unit 07 · Wanting, being able, having to
 
@@ -296,6 +333,11 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 
 - judgement · `c07-3-07` (also `u07-dialogue` line 2) · ET "Kas täna on vaba laud?" · meaning matches; for a booking call "Kas teil on täna vaba laud?" may be more usual.
 
+### Verbatim
+
+- minor · `d02-08`, `u07-dialogue` line 7 · "Kas ma saan kaardiga maksta?" verbatim in the EKI Sõnaveeb learner phrase list and Tatoeba #2979207; a 5-word stock question · https://sonaveeb.ee/learn , https://tatoeba.org/en/sentences/show/2979207
+- minor · `c07-2-08`, `u07-2` shadow 1 · "Ma ei saa praegu rääkida." is the first clause of Sõnaveeb's "Ma ei saa praegu rääkida, ma helistan tagasi."; ours ends there (followed by "Ma pean töötama." in the shadow line) · https://sonaveeb.ee/learn
+
 ## Unit 08 · My home and my town
 
 ### Morphology
@@ -325,6 +367,11 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `c08-3-09` · "Pood ei ole kaugel." · no `alt` "Pood pole kaugel." (pole taught in unit 4; `c04-2-02` carries the alt).
 - minor · `u08-dialogue` lines 5 and 13 · Liis says the milk is in the fridge, then asks Sam to buy "leiba ja piima"; nothing says the milk is running low.
 - minor · `u08-dialogue` · Liis and Sam were strangers at a hostel desk using te in unit 01; here they are friends using sa in Liis's mother's flat; Liis is also a barista in the u06 dialogue. No contradiction, but recurring names with shifting roles are worth a human look (compare the unit 09 blocking finding).
+
+### Verbatim
+
+- none
+- partly run · open-web search covered 7 of 12 dialogue lines (5 only in part) and no 5–6 word items or note sentences; the rest checked offline only.
 
 ## Unit 09 · Places, people and what I have
 
@@ -356,6 +403,11 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - blocking · `u09-dialogue` lines 9–10 · ET "Aga sinu pere? Kas nad elavad Iirimaal?" / "Minu ema ja isa elavad Iirimaal, aga minu õde elab siin Tartus." · In unit 03 the same pair, Kadri and Daniel (Okafor), meet and Daniel is "pärit Nigeeriast"; `c12-1-10` also keeps Nigeria in play. A learner will read them as the same people and see a contradiction. Either rename the pair or make the backstory agree.
 - minor · `c09-3-13` · ET "Helista emale!" · given "Call your mum! (to a friend)" · Estonian has no possessive and also allows "Call Mum!"; the English adds "your".
 
+### Verbatim
+
+- minor · `c09-3-02` · "Kas sa saad mind aidata?" verbatim on Tatoeba #4681094; a 5-word stock request · https://tatoeba.org/en/sentences/show/4681094
+- not fully run · no open-web search; checked against Tatoeba, Sõnaveeb Learn and downloaded pages only.
+
 ## Unit 10 · Likes, feelings and the weather
 
 ### Morphology
@@ -381,6 +433,10 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - judgement · `u10-3 grammar` · "Estonians rarely say plus or minus" needs a native check ("miinus viis" is common).
 
 ### Back-translation
+
+- none
+
+### Verbatim
 
 - none
 
@@ -418,6 +474,11 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `c11-3-05` · "Millal su sünnipäev on?" · no `alt` "Millal sinu sünnipäev on?", while `c02-2-01`, `u05-2-08` accept both su and sinu.
 - judgement · `c11-3-08` · ET "Mitmendal mail kontsert on?" · meaning matches; word order may sound off ("Mitmendal mail on kontsert?" or "… kontsert toimub?").
 
+### Verbatim
+
+- none
+- partly run · open-web search covered 9 of 13 dialogue lines and no items of 7+ words or note sentences; the rest checked offline only.
+
 ## Unit 12 · Plans and what happened
 
 ### Morphology
@@ -447,3 +508,8 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 ### Back-translation
 
 - minor · `c12-3-06` · ET "Minu vend tuli eile Kanadast." · given "My brother came back from Canada yesterday." · the English adds "back"; the Estonian has no tagasi.
+
+### Verbatim
+
+- none
+- not fully run · no open-web search; checked against Tatoeba, Sõnaveeb Learn and downloaded pages only.
