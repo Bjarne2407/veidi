@@ -104,3 +104,9 @@ Question: The summary's streak line "Today's petal. 3 more for a full week." has
 Options: a) "Today's petal." alone; b) new copy for a full week, e.g. a line about the full flower.
 Recommendation: b is nicer but is a copy decision; a until Bjarne writes it.
 State: worked around (a).
+
+## 13 home-progress-screens · 2026-09-30 11:00
+Question: Round 5 shows an active unit as "Unit 4, 60% steady" and on day one as "Unit 1, just started" (5%). Where does one switch to the other?
+Options: a) under 10% steady reads "just started"; b) only at 0%; c) another threshold.
+Recommendation: a. It matches both mockup rows. One constant in `src/components/progress/progress-copy.ts`.
+State: worked around (a).

@@ -1,4 +1,16 @@
+import { cn } from "cn";
+
 const PATHS = {
+  back: { width: 2.2, d: <path d="M15 5l-7 7 7 7" /> },
+  lock: {
+    width: 2,
+    d: (
+      <>
+        <rect x="5" y="11" width="14" height="9" rx="2.5" />
+        <path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" />
+      </>
+    ),
+  },
   chart: { width: 2.2, d: <path d="M6 20v-8M12 20V5M18 20v-5" /> },
   sliders: {
     width: 2,
@@ -12,8 +24,8 @@ const PATHS = {
   },
 };
 
-/** Round 5 icon map, the two glyphs the app bar needs. */
-export function HomeIcon({ name }: { name: keyof typeof PATHS }) {
+/** Round 5 icon map, the glyphs the home and progress bars need. */
+export function HomeIcon({ name, className }: { name: keyof typeof PATHS; className?: string }) {
   const { width, d } = PATHS[name];
   return (
     <svg
@@ -24,7 +36,7 @@ export function HomeIcon({ name }: { name: keyof typeof PATHS }) {
       strokeWidth={width}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-5"
+      className={cn("size-5", className)}
     >
       {d}
     </svg>

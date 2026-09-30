@@ -5,6 +5,8 @@ import { type ReactNode, useState } from "react";
 import { FirstVisit } from "@/components/home/first-visit";
 import { Home } from "@/components/home/home";
 import { DEFAULT_MINUTES, type Minutes } from "@/components/home/minutes-picker";
+import { dayOne, returningLearner } from "@/components/progress/__fixtures__/progress-fixtures";
+import { ProgressPage } from "@/components/progress/progress-page";
 import { SessionSummary } from "@/components/summary/session-summary";
 
 function Section({ label, children }: { label: string; children: ReactNode }) {
@@ -54,6 +56,12 @@ export function HomeScreens() {
           onDone={noop}
           onKeepGoing={noop}
         />
+      </Section>
+      <Section label="Progress">
+        <ProgressPage {...returningLearner} />
+      </Section>
+      <Section label="Progress, day one">
+        <ProgressPage {...dayOne} />
       </Section>
     </>
   );
