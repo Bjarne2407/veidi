@@ -206,6 +206,48 @@
       transform: scale(1);
     }
   }
+  /* feedback and summary, round 5 */
+  --animate-badge-pop: badge-pop 420ms var(--ease-out) both;
+  @keyframes badge-pop {
+    0% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  --animate-nudge: nudge 320ms var(--ease-out);
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-6px);
+    }
+    60% {
+      transform: translateX(4px);
+    }
+  }
+  --animate-bloom: bloom 900ms var(--ease-out) 350ms both;
+  @keyframes bloom {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.18);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
   --animate-pulse-w: pulse-w 0.7s ease-in-out infinite alternate;
   @keyframes pulse-w {
     from {

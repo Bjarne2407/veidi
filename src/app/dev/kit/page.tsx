@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { AudioLettersDemo } from "@/components/kit/audio-letters-demo";
 import { BaseDemo } from "@/components/kit/base-demo";
+import { MotionDemo } from "@/components/kit/motion-demo";
 import { Panel } from "@/components/kit/panel";
 import { Penguin, type PenguinPose } from "@/components/kit/penguin";
 import { StreakFlower } from "@/components/kit/streak-flower";
@@ -204,6 +205,9 @@ function ComponentSections() {
       </ThemedSection>
       <ThemedSection id="switch" title="Switch">
         <SwitchSet />
+      </ThemedSection>
+      <ThemedSection id="motion" title="Motion">
+        <MotionDemo />
       </ThemedSection>
       <ThemedSection id="panel" title="Panel">
         <Panel>
