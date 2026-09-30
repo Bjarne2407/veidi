@@ -20,6 +20,12 @@ export async function POST(req: Request): Promise<Response> {
   const user = await requireSession(req);
   if (user instanceof Response) return user;
 
+  // A stale tab can hold user A's outbox while the cookie is now user B's.
+  // The client names its outbox owner; refuse a missing or different one.
+  const claimed = req.headers.get("x-veidi-user");
+  if (!claimed) return errorResponse(400, "bad_request");
+  if (claimed !== user.id) return errorResponse(409, "conflict");
+
   // text() then parse: the keepalive flush is sent as text/plain.
   let body: unknown;
   try {
