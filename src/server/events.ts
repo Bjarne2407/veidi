@@ -1,4 +1,7 @@
+import { asc, eq } from "drizzle-orm";
+
 import type { ErrorCode, PostEventsRequest } from "@/contracts/api";
+import type { ProgressEvent } from "@/contracts/events";
 import { db } from "@/server/db/client";
 import { event } from "@/server/db/schema";
 
@@ -36,4 +39,26 @@ export async function insertEvents(
     .onConflictDoNothing({ target: event.id })
     .returning({ id: event.id });
   return rows.length;
+}
+
+// The caller's whole log in replay order. One select; rows were validated on
+// insert, so they are mapped back to the contract shape without a Zod parse.
+export async function listEvents(userId: string): Promise<ProgressEvent[]> {
+  const rows = await db
+    .select()
+    .from(event)
+    .where(eq(event.userId, userId))
+    .orderBy(asc(event.at), asc(event.id));
+  return rows.map(
+    (row) =>
+      // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- kind and data are typed per column, not as a union; the server validated the pair on insert and a per-row parse costs Workers CPU
+      ({
+        id: row.id,
+        at: row.at.getTime(),
+        offsetMin: row.offsetMin,
+        kind: row.kind,
+        ref: row.ref,
+        data: row.data,
+      }) as ProgressEvent,
+  );
 }

@@ -1,8 +1,20 @@
-import { postEventsRequestSchema, type PostEventsResponse } from "@/contracts/api";
+import {
+  type GetEventsResponse,
+  postEventsRequestSchema,
+  type PostEventsResponse,
+} from "@/contracts/api";
 import { requireSession } from "@/server/auth/guard";
-import { errorResponse, hasFutureEvent, insertEvents } from "@/server/events";
+import { errorResponse, hasFutureEvent, insertEvents, listEvents } from "@/server/events";
 
 export const dynamic = "force-dynamic";
+
+export async function GET(req: Request): Promise<Response> {
+  const user = await requireSession(req);
+  if (user instanceof Response) return user;
+
+  const res: GetEventsResponse = { events: await listEvents(user.id) };
+  return Response.json(res, { headers: { "Cache-Control": "no-store" } });
+}
 
 export async function POST(req: Request): Promise<Response> {
   const user = await requireSession(req);
