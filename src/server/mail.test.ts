@@ -42,11 +42,21 @@ describe("sendMail", () => {
     });
     expect(JSON.parse(init.body as string)).toEqual({
       sender: { name: "Veidi", email: "hallo@veidi.app" },
-      to: [{ email: "ann@example.com" }],
+      to: [{ email: "ann@example.com", contactPixelTrackingConsent: false }],
       subject: "Your code",
       textContent: "Code: 123456",
       htmlContent: "<p>Code: 123456</p>",
     });
+  });
+
+  it("asks Brevo to anonymize open tracking for the recipient", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 201 }));
+    await sendMail(mail);
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const body = JSON.parse(init.body as string) as {
+      to: { contactPixelTrackingConsent?: boolean }[];
+    };
+    expect(body.to[0]?.contactPixelTrackingConsent).toBe(false);
   });
 
   it("accepts a bare address as sender", async () => {

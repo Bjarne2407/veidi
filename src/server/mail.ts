@@ -35,7 +35,9 @@ export async function sendMail({ to, subject, text, html }: MailInput): Promise<
     },
     body: JSON.stringify({
       sender: parseSender(env.MAIL_FROM),
-      to: [{ email: to }],
+      // Opens and clicks are counted anonymously, in aggregate only, never
+      // tied to the person (A6).
+      to: [{ email: to, contactPixelTrackingConsent: false }],
       subject,
       textContent: text,
       htmlContent: html,
