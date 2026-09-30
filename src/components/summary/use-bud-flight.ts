@@ -18,7 +18,8 @@ interface Options {
 /**
  * Drives the summary flight. `landed` is true when today's state should show: at once
  * without a flight or under reduced motion, otherwise after the bud arrives.
- * `onLand` fires once either way.
+ * `onLand` fires once when the bud lands, or at once under reduced motion,
+ * and never after unmount.
  */
 export function useBudFlight({ flightFrom, onLand }: Options) {
   const reduced = useReducedMotion();
@@ -51,9 +52,6 @@ export function useBudFlight({ flightFrom, onLand }: Options) {
     }
     const flyer = flyerRef.current;
     const flower = flowerRef.current;
-    if (!flyer || !flower) return;
-    const { dx, dy, s } = flightDelta({ left, top, width, height }, flower.getBoundingClientRect());
-    const animation = flyer.animate(flightKeyframes(dx, dy, s), FLIGHT_OPTIONS);
     let live = true;
     // A cancel from the browser rejects `finished` while we are still live. Show today's state anyway.
     const arrive = () => {
@@ -61,6 +59,15 @@ export function useBudFlight({ flightFrom, onLand }: Options) {
       setArrived(true);
       land();
     };
+    if (!flyer || !flower) {
+      // Nothing to fly: show today's state rather than stall on yesterday's.
+      void Promise.resolve().then(arrive);
+      return () => {
+        live = false;
+      };
+    }
+    const { dx, dy, s } = flightDelta({ left, top, width, height }, flower.getBoundingClientRect());
+    const animation = flyer.animate(flightKeyframes(dx, dy, s), FLIGHT_OPTIONS);
     animation.finished.then(arrive, arrive);
     return () => {
       live = false;

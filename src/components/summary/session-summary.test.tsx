@@ -56,6 +56,18 @@ describe("SessionSummary", () => {
     expect(screen.getByText("Today's petal.")).toBeTruthy();
   });
 
+  it("counts six petals to go from a first petal of zero", () => {
+    mockMotion(true);
+    render(<SessionSummary {...props} petalsThisWeek={0} />);
+    expect(screen.getByText("Today's petal. 6 more for a full week.")).toBeTruthy();
+  });
+
+  it("clamps petals above seven to a full week", () => {
+    mockMotion(true);
+    render(<SessionSummary {...props} petalsThisWeek={9} />);
+    expect(screen.getByText("Today's petal.")).toBeTruthy();
+  });
+
   it("calls the handlers for Done and Keep going", () => {
     mockMotion(true);
     const onDone = vi.fn();

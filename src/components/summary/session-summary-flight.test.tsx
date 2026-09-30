@@ -146,6 +146,38 @@ describe("SessionSummary flight", () => {
     expect(onLand).toHaveBeenCalledTimes(1);
   });
 
+  it("goes from 0-day to 1-day on the first session ever", async () => {
+    mockMotion(false);
+    const { container } = render(
+      <SessionSummary {...base} streakDays={1} petalsThisWeek={1} flightFrom={flightFrom} />,
+    );
+    expect(days(container)?.textContent).toBe("0");
+    expect(container.textContent).toContain("0-day streak");
+    expect(flower()).toBe("0 of 7 petals");
+    expect(screen.getByText("Here comes today's petal.")).toBeTruthy();
+    await act(async () => {
+      finish();
+      await Promise.resolve();
+    });
+    expect(container.textContent).toContain("1-day streak");
+    expect(flower()).toBe("1 of 7 petals");
+    expect(screen.getByText("Today's petal. 6 more for a full week.")).toBeTruthy();
+  });
+
+  it("does not call onLand when unmounted before the bud lands", async () => {
+    mockMotion(false);
+    const onLand = vi.fn();
+    const { unmount } = render(
+      <SessionSummary {...base} flightFrom={flightFrom} onLand={onLand} />,
+    );
+    unmount();
+    await act(async () => {
+      finish();
+      await Promise.resolve();
+    });
+    expect(onLand).not.toHaveBeenCalled();
+  });
+
   it("shows today's state at once and does not animate without flightFrom", () => {
     mockMotion(false);
     const onLand = vi.fn();
