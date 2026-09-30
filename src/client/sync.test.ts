@@ -3,44 +3,10 @@ import "fake-indexeddb/auto";
 import { v7 as uuidv7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { fakeTarget, lesson, ok } from "@/client/__fixtures__/sync";
 import { type EventQueue, openQueue } from "@/client/queue";
 import { createSync, type Sync } from "@/client/sync";
 import type { ProgressEvent } from "@/contracts/events";
-
-function lesson(n: number): ProgressEvent {
-  return {
-    id: uuidv7(),
-    at: 1_700_000_000_000 + n,
-    offsetMin: 180,
-    kind: "lesson",
-    ref: "unit-01-lesson-01",
-    data: {},
-  };
-}
-
-type Listener = () => void;
-function fakeTarget(): {
-  addEventListener: (t: string, l: Listener) => void;
-  removeEventListener: (t: string, l: Listener) => void;
-  fire: (t: string) => void;
-} {
-  const map = new Map<string, Set<Listener>>();
-  return {
-    addEventListener: (t, l) => {
-      map.set(t, (map.get(t) ?? new Set()).add(l));
-    },
-    removeEventListener: (t, l) => {
-      map.get(t)?.delete(l);
-    },
-    fire: (t) => {
-      map.get(t)?.forEach((l) => {
-        l();
-      });
-    },
-  };
-}
-
-const ok = (): Response => new Response(JSON.stringify({ inserted: 1 }), { status: 200 });
 
 let counter = 0;
 let queue: EventQueue;
@@ -55,6 +21,7 @@ async function fill(count: number): Promise<ProgressEvent[]> {
 function make(fetchMock: typeof fetch, target = fakeTarget()): ReturnType<typeof fakeTarget> {
   sync = createSync({
     queue,
+    userId: "user-a",
     fetch: fetchMock,
     target,
     debounceMs: 100,
@@ -63,6 +30,16 @@ function make(fetchMock: typeof fetch, target = fakeTarget()): ReturnType<typeof
     backoffMaxMs: 8000,
   });
   return target;
+}
+
+function withQueue(q: EventQueue, fetchMock: typeof fetch): Sync {
+  return createSync({
+    queue: q,
+    userId: "user-a",
+    fetch: fetchMock,
+    target: fakeTarget(),
+    debounceMs: 100,
+  });
 }
 
 beforeEach(() => {
@@ -258,7 +235,7 @@ describe("event sync", () => {
       enqueue: () => Promise.reject(new Error("quota")),
     };
     const fetchMock = vi.fn<typeof fetch>().mockImplementation(() => Promise.resolve(ok()));
-    sync = createSync({ queue: failing, fetch: fetchMock, target: fakeTarget(), debounceMs: 100 });
+    sync = withQueue(failing, fetchMock);
     const event = lesson(1);
     sync.notify(event);
     expect(sync.status().pending).toBe(1);
@@ -272,7 +249,7 @@ describe("event sync", () => {
   it("posts the in-memory events when reading the outbox fails", async () => {
     const broken: EventQueue = { ...queue, pending: () => Promise.reject(new Error("blocked")) };
     const fetchMock = vi.fn<typeof fetch>().mockImplementation(() => Promise.resolve(ok()));
-    sync = createSync({ queue: broken, fetch: fetchMock, target: fakeTarget(), debounceMs: 100 });
+    sync = withQueue(broken, fetchMock);
     const event = lesson(1);
     sync.notify(event);
     await sync.flush();

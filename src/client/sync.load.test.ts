@@ -40,6 +40,15 @@ describe("loadProgress", () => {
     expect(result.events).toEqual([event]);
   });
 
+  it("prefers the server copy when both sides hold the same id with different content", async () => {
+    const pending = lessonEvent("u01-1");
+    const server = { ...pending, offsetMin: pending.offsetMin + 60 };
+    await queue.enqueue(pending);
+    const result = await loadProgress({ content: CONTENT, queue, fetch: serverWith([server]) });
+    expect(result.events).toHaveLength(1);
+    expect(result.events[0]).toEqual(server);
+  });
+
   it("shows server-only events and orders the union by time", async () => {
     const onServer = lessonEvent("u02-1", AT + 10);
     const pending = lessonEvent("u01-1", AT);

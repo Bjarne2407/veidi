@@ -3,6 +3,7 @@ import "fake-indexeddb/auto";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { FakeServer } from "@/client/__fixtures__/fake-server";
 import { type EventQueue, openQueue, queueFor } from "@/client/queue";
 import { useProgress, type UseProgressOptions } from "@/client/use-progress";
 import { eventSchema, type ProgressEvent } from "@/contracts/events";
@@ -30,22 +31,6 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllEnvs();
 });
-
-class FakeServer {
-  events: ProgressEvent[] = [];
-  online = true;
-  fetch: typeof fetch = (_input, init) => {
-    if (!this.online) return Promise.reject(new TypeError("Failed to fetch"));
-    if (init?.method === "POST") {
-      const body = eventSchema
-        .array()
-        .parse((JSON.parse(init.body as string) as { events: unknown[] }).events);
-      for (const e of body) if (!this.events.some((x) => x.id === e.id)) this.events.push(e);
-      return Promise.resolve(Response.json({ accepted: body.length }));
-    }
-    return Promise.resolve(Response.json({ events: this.events }));
-  };
-}
 
 const FAST = { debounceMs: 1, intervalMs: 60_000, backoffBaseMs: 5, backoffMaxMs: 20 };
 

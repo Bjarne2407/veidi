@@ -29,7 +29,7 @@ import {
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
 /** An event as the caller knows it; the hook stamps id, at and offsetMin. */
-export type ProgressEventInput = DistributiveOmit<ProgressEvent, "id" | "at" | "offsetMin">;
+type ProgressEventInput = DistributiveOmit<ProgressEvent, "id" | "at" | "offsetMin">;
 
 export interface UseProgressOptions {
   content: Content;
@@ -39,13 +39,15 @@ export interface UseProgressOptions {
   fetch?: typeof fetch;
   target?: SyncTarget;
   now?: () => number;
-  syncOptions?: Omit<SyncOptions, "queue" | "fetch" | "target">;
+  syncOptions?: Omit<SyncOptions, "queue" | "userId" | "fetch" | "target">;
 }
 
 export interface UseProgress {
   state: ProgressState;
   /** False until the first load (server or outbox) has finished. */
   isLoaded: boolean;
+  /** False until the server copy has been fetched; the state may miss server-only events. */
+  isServerLoaded: boolean;
   status: SyncStatus;
   record: (input: ProgressEventInput) => ProgressEvent;
 }
@@ -83,6 +85,7 @@ function useResetOnUser(
   userId: string,
   setState: Dispatch<SetStateAction<ProgressState>>,
   setIsLoaded: (v: boolean) => void,
+  setIsServerLoaded: (v: boolean) => void,
   setStatus: (s: SyncStatus) => void,
 ): void {
   const [seenUser, setSeenUser] = useState(userId);
@@ -90,7 +93,57 @@ function useResetOnUser(
   setSeenUser(userId);
   setState(emptyState());
   setIsLoaded(false);
+  setIsServerLoaded(false);
   setStatus(IDLE);
+}
+
+interface LoaderDeps {
+  content: Content;
+  queue: EventQueue;
+  target: SyncTarget | undefined;
+  /** The session's events by id; loaded events are merged into it. */
+  events: Map<string, ProgressEvent>;
+  fetch: typeof fetch | undefined;
+  onLoaded: (state: ProgressState, serverLoaded: boolean) => void;
+}
+
+// Loads the server copy plus the outbox. Retried on the online event and by the
+// caller after a successful flush, until the server copy has arrived.
+function makeLoader(d: LoaderDeps) {
+  let cancelled = false;
+  let loading = false;
+  let serverLoaded = false;
+  const onOnline = (): void => {
+    void load();
+  };
+  async function load(): Promise<void> {
+    if (loading || serverLoaded) return;
+    loading = true;
+    const loaded = await loadProgress({
+      content: d.content,
+      queue: d.queue,
+      ...(d.fetch && { fetch: d.fetch }),
+    }).finally(() => {
+      loading = false;
+    });
+    if (cancelled) return;
+    // Events recorded while loading are in the map but maybe not in `loaded`.
+    for (const e of loaded.events) d.events.set(e.id, e);
+    const all = [...d.events.values()].sort(byAtThenId);
+    serverLoaded = loaded.isServerLoaded;
+    if (serverLoaded) d.target?.removeEventListener("online", onOnline);
+    d.onLoaded(replay(all, d.content), serverLoaded);
+  }
+  return {
+    load,
+    listen: (): void => {
+      d.target?.addEventListener("online", onOnline);
+    },
+    cancel: (): void => {
+      cancelled = true;
+      d.target?.removeEventListener("online", onOnline);
+    },
+  };
 }
 
 export function useProgress(options: UseProgressOptions): UseProgress {
@@ -98,44 +151,47 @@ export function useProgress(options: UseProgressOptions): UseProgress {
   const [initial] = useState(options);
   const [state, setState] = useState<ProgressState>(emptyState);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isServerLoaded, setIsServerLoaded] = useState(false);
   const [status, setStatus] = useState<SyncStatus>(IDLE);
   // Every event known in this session, by id: loaded ones plus recorded ones.
   const events = useRef(new Map<string, ProgressEvent>());
-  useResetOnUser(userId, setState, setIsLoaded, setStatus);
+  useResetOnUser(userId, setState, setIsLoaded, setIsServerLoaded, setStatus);
   const engine = useRef<{ queue: EventQueue; sync: Sync } | undefined>(undefined);
 
   useEffect(() => {
     events.current = new Map();
     const queue = initial.queue ?? queueFor(userId);
     const target = initial.target ?? (typeof window === "undefined" ? undefined : window);
-    const withFetch = initial.fetch && { fetch: initial.fetch };
-    const io = { ...withFetch, ...(initial.target && { target: initial.target }) };
-    const sync = createSync({ ...initial.syncOptions, queue, ...io });
-    engine.current = { queue, sync };
-    let cancelled = false;
-
-    const onOnline = (): void => {
-      void load();
+    const io = {
+      ...(initial.fetch && { fetch: initial.fetch }),
+      ...(initial.target && { target: initial.target }),
     };
-    async function load(): Promise<void> {
-      const loaded = await loadProgress({ content, queue, ...withFetch });
-      if (cancelled) return;
-      // Events recorded while loading are in the map but maybe not in `loaded`.
-      for (const e of loaded.events) events.current.set(e.id, e);
-      const all = [...events.current.values()].sort(byAtThenId);
-      setState(replay(all, content));
-      setIsLoaded(true);
-      if (loaded.isServerLoaded) target?.removeEventListener("online", onOnline);
-    }
+    const sync = createSync({ ...initial.syncOptions, queue, userId, ...io });
+    engine.current = { queue, sync };
+    const loader = makeLoader({
+      content,
+      queue,
+      target,
+      events: events.current,
+      fetch: initial.fetch,
+      onLoaded: (next, serverLoaded) => {
+        setState(next);
+        setIsLoaded(true);
+        if (serverLoaded) setIsServerLoaded(true);
+      },
+    });
 
-    const unsubscribe = sync.subscribe(setStatus);
-    target?.addEventListener("online", onOnline);
+    // A drained outbox proves the server is reachable: retry a load that failed.
+    const unsubscribe = sync.subscribe((s) => {
+      setStatus(s);
+      if (s.state === "idle") void loader.load();
+    });
+    loader.listen();
     sync.start();
-    void load();
+    void loader.load();
     void sync.flush();
     return () => {
-      cancelled = true;
-      target?.removeEventListener("online", onOnline);
+      loader.cancel();
       unsubscribe();
       sync.stop();
       engine.current = undefined;
@@ -155,5 +211,5 @@ export function useProgress(options: UseProgressOptions): UseProgress {
     [content, now, queue, userId],
   );
 
-  return { state, isLoaded, status, record };
+  return { state, isLoaded, isServerLoaded, status, record };
 }

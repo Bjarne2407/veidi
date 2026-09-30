@@ -79,8 +79,10 @@ const perUser = new Map<string, EventQueue>();
 
 /**
  * The signed-in user's queue, opened on first use in the browser. Rows are per
- * user and stay until that user's session sends them, so another account on the
- * same browser never posts them.
+ * user. The sync engine stops at the first 401 or 409 and tags every POST with
+ * the user id (X-Veidi-User); the server-side check of that header is still
+ * pending (docs/plans/blocked.md), so until then a stale tab can still post
+ * under another account's cookie.
  */
 export function queueFor(userId: string): EventQueue {
   if (userId === "") throw new Error("queueFor needs a user id");

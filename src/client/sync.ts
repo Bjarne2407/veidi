@@ -14,7 +14,8 @@ import { replay } from "@/domain/reducer";
 
 import type { EventQueue } from "./queue";
 
-export type SyncState = "idle" | "syncing" | "retrying";
+/** "halted" is final: the server refused this session (401 or 409), so nothing is sent again. */
+type SyncState = "idle" | "syncing" | "retrying" | "halted";
 
 export interface SyncStatus {
   state: SyncState;
@@ -29,6 +30,8 @@ export interface SyncTarget {
 
 export interface SyncOptions {
   queue: EventQueue;
+  /** The signed-in user; sent as X-Veidi-User on every POST so the server can refuse a mismatch. */
+  userId: string;
   fetch?: typeof fetch;
   target?: SyncTarget;
   url?: string;
@@ -51,6 +54,15 @@ export interface Sync {
 
 // Browsers cap keepalive request bodies at 64 KiB in total; stay under it.
 const KEEPALIVE_MAX_BYTES = 60_000;
+
+const USER_HEADER = "X-Veidi-User";
+
+// The session no longer belongs to this user (401) or conflicts with it (409).
+function isHaltStatus(status: number): boolean {
+  return status === 401 || status === 409;
+}
+
+class HaltError extends Error {}
 
 function utf8Bytes(text: string): number {
   return new TextEncoder().encode(text).length;
@@ -78,6 +90,7 @@ function fitKeepalive(events: ProgressEvent[]): string | undefined {
 
 interface Config {
   queue: EventQueue;
+  userId: string;
   doFetch: typeof fetch;
   target: SyncTarget | undefined;
   url: string;
@@ -96,6 +109,7 @@ class SyncEngine implements Sync {
   private ackedDuringPrime: Set<string> | undefined;
   private failures = 0;
   private started = false;
+  private halted = false;
   // Aborted by stop(): in-flight flush requests are cancelled and a running drain quits.
   private abort = new AbortController();
   private debounceTimer: ReturnType<typeof setTimeout> | undefined;
@@ -121,6 +135,7 @@ class SyncEngine implements Sync {
         this.setStatus({ ...this.current, pending: this.snapshot.size });
       }
     }
+    if (this.halted) return;
     clearTimeout(this.debounceTimer);
     this.debounceTimer = setTimeout(() => {
       void this.flush();
@@ -128,6 +143,7 @@ class SyncEngine implements Sync {
   };
 
   flush = (): Promise<void> => {
+    if (this.halted) return Promise.resolve();
     this.running ??= this.run().finally(() => {
       this.running = undefined;
     });
@@ -135,7 +151,7 @@ class SyncEngine implements Sync {
   };
 
   start = (): void => {
-    if (this.started) return;
+    if (this.started || this.halted) return;
     this.started = true;
     if (this.abort.signal.aborted) this.abort = new AbortController();
     // Ids acked while this read is in flight must not be re-added from its stale result.
@@ -190,11 +206,21 @@ class SyncEngine implements Sync {
     const body = JSON.stringify({ events: batch } satisfies PostEventsRequest);
     const res = await this.c.doFetch(this.c.url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", [USER_HEADER]: this.c.userId },
       body,
       signal,
     });
+    if (isHaltStatus(res.status))
+      throw new HaltError(`POST ${this.c.url} refused with ${res.status}`);
     if (!res.ok) throw new Error(`POST ${this.c.url} failed with ${res.status}`);
+  }
+
+  // Final until a new engine is created. The outbox stays as it is.
+  private halt(reason: unknown, pending: number): void {
+    console.warn("Event sync halted, the server refused this session", reason);
+    this.halted = true;
+    this.stop();
+    this.setStatus({ state: "halted", pending });
   }
 
   private scheduleRetry(): void {
@@ -233,8 +259,8 @@ class SyncEngine implements Sync {
     }
   }
 
-  // A rejected batch (400, 401, 5xx, network) is never dropped: losing an
-  // answer is worse than retrying. Every failure just backs off and tries again.
+  // A rejected batch is never dropped: losing an answer is worse than retrying.
+  // A 401 or 409 halts the engine for good; every other failure backs off and retries.
   private async run(): Promise<void> {
     clearTimeout(this.retryTimer);
     const { signal } = this.abort;
@@ -248,6 +274,10 @@ class SyncEngine implements Sync {
       this.failures = 0;
       this.setStatus({ state: "idle", pending: 0 });
     } catch (error) {
+      if (error instanceof HaltError) {
+        this.halt(error, (await this.unsent()).length);
+        return;
+      }
       // stop() aborted the request: not a failure, so no warning and no retry.
       if (isStopped(signal)) {
         this.setStatus({ ...this.current, state: "idle" });
@@ -265,12 +295,13 @@ class SyncEngine implements Sync {
   // leaves the events queued (the server dedupes the resend). text/plain avoids
   // a CORS preflight, which a keepalive request cannot do.
   private flushOnHide(): void {
+    if (this.halted) return;
     const body = fitKeepalive([...this.snapshot.values()].sort(byAtThenId));
     if (body === undefined) return;
     this.c
       .doFetch(this.c.url, {
         method: "POST",
-        headers: { "Content-Type": "text/plain" },
+        headers: { "Content-Type": "text/plain", [USER_HEADER]: this.c.userId },
         body,
         keepalive: true,
       })
@@ -281,6 +312,7 @@ class SyncEngine implements Sync {
 export function createSync(options: SyncOptions): Sync {
   return new SyncEngine({
     queue: options.queue,
+    userId: options.userId,
     doFetch: options.fetch ?? ((...args: Parameters<typeof fetch>) => fetch(...args)),
     target: options.target ?? (typeof window === "undefined" ? undefined : window),
     url: options.url ?? "/api/events",
@@ -331,7 +363,8 @@ export async function loadProgress(options: LoadOptions): Promise<LoadedProgress
     server = await fetchServerEvents(doFetch, options.url ?? "/api/events");
   } catch (error) {
     // Offline or a bad response must not block the app: show what the outbox
-    // has. The hook retries the load when the browser comes back online.
+    // has. The hook retries the load on the online event and after each
+    // successful flush, until the server copy arrives.
     console.warn("Could not load events from the server, using pending events", error);
     isServerLoaded = false;
   }
