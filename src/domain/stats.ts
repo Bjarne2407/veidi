@@ -75,15 +75,17 @@ export function secPerReview(progress: ProgressState): number {
 
 // Cards due on each of the next `days` days, today first; overdue counts as today.
 export function dueForecast(
+  content: Content,
   progress: ProgressState,
   nowMs: number,
   offsetMin: number,
   days = FORECAST_DAYS,
 ): number[] {
+  const items = indexOf(content).items;
   const today = dayNumber(dayKey(nowMs, offsetMin));
   const out = Array.from({ length: days }, () => 0);
-  for (const card of Object.values(progress.cards)) {
-    if (card.dueAtMs === null) continue;
+  for (const [id, card] of Object.entries(progress.cards)) {
+    if (!items.has(id) || card.dueAtMs === null) continue;
     const d = Math.max(0, dayNumber(dayKey(card.dueAtMs, offsetMin)) - today);
     if (d < days) out[d] = (out[d] ?? 0) + 1;
   }
@@ -156,10 +158,11 @@ export function lessonStatus(
       return { ok: false, reason: "gate", lesson, unit: next.unit - 1, ready: prev.ready, need };
     }
   }
-  const forecast = dueForecast(progress, nowMs, offsetMin);
+  const forecast = dueForecast(content, progress, nowMs, offsetMin);
   const today = dayKey(nowMs, offsetMin);
-  const newToday = Object.values(progress.cards).filter(
-    (card) => dayKey(card.introducedAtMs, offsetMin) === today,
+  const items = indexOf(content).items;
+  const newToday = Object.entries(progress.cards).filter(
+    ([id, card]) => items.has(id) && dayKey(card.introducedAtMs, offsetMin) === today,
   ).length;
   // New items graduate with a ~2-day interval, so today's new items all land on roughly the same day.
   const projected = Math.max(...forecast.slice(1)) + newToday + next.items.length;

@@ -149,6 +149,31 @@ describe("lessonStatus", () => {
         cap: 4,
       });
     });
+
+    // Each base state projects exactly the cap of 4; one more card would mean "load".
+    it("does not count a removed item's card due tomorrow", () => {
+      const cards = {
+        ...unit1Cards(10),
+        "u01-w0": card({ introducedAtMs: NOW }),
+        "u01-gone": card({ dueAtMs: NOW + DAY_MS }),
+      };
+      expect(lessonStatus(PLANNER_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
+        ok: true,
+        lesson: LESSON_U02,
+      });
+    });
+
+    it("does not count a removed item's card introduced today", () => {
+      const cards = {
+        ...unit1Cards(10),
+        "u01-w0": card({ dueAtMs: NOW + DAY_MS }),
+        "u01-gone": card({ introducedAtMs: NOW }),
+      };
+      expect(lessonStatus(PLANNER_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
+        ok: true,
+        lesson: LESSON_U02,
+      });
+    });
   });
 });
 

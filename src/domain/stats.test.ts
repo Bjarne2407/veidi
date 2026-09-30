@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { progressStateSchema } from "@/contracts/progress";
+import { type CardState, progressStateSchema } from "@/contracts/progress";
 import {
   card,
   day,
@@ -59,33 +59,48 @@ describe("secPerReview", () => {
 });
 
 describe("dueForecast", () => {
+  const forecast = (cards: Record<string, CardState>, nowMs = NOW, offsetMin = OFFSET, days = 7) =>
+    dueForecast(PLANNER_CONTENT, progress({ cards }), nowMs, offsetMin, days);
+
   it("counts cards per day for the next 7 days, overdue as today", () => {
     const cards = {
-      overdue: card({ dueAtMs: NOW - 3 * DAY_MS }),
-      today: card({ dueAtMs: NOW }),
-      tomorrow: card({ dueAtMs: NOW + DAY_MS }),
-      inSix: card({ dueAtMs: NOW + 6 * DAY_MS }),
-      inSeven: card({ dueAtMs: NOW + 7 * DAY_MS }),
-      never: card({ dueAtMs: null }),
+      "u01-w0": card({ dueAtMs: NOW - 3 * DAY_MS }),
+      "u01-w1": card({ dueAtMs: NOW }),
+      "u01-w2": card({ dueAtMs: NOW + DAY_MS }),
+      "u01-w3": card({ dueAtMs: NOW + 6 * DAY_MS }),
+      "u01-w4": card({ dueAtMs: NOW + 7 * DAY_MS }),
+      "u01-w5": card({ dueAtMs: null }),
     };
-    expect(dueForecast(progress({ cards }), NOW, OFFSET)).toEqual([2, 1, 0, 0, 0, 0, 1]);
+    expect(forecast(cards)).toEqual([2, 1, 0, 0, 0, 0, 1]);
   });
 
   it("takes a custom number of days", () => {
-    const cards = { a: card({ dueAtMs: NOW + DAY_MS }), b: card({ dueAtMs: NOW + 2 * DAY_MS }) };
-    expect(dueForecast(progress({ cards }), NOW, OFFSET, 2)).toEqual([0, 1]);
+    const cards = {
+      "u01-w0": card({ dueAtMs: NOW + DAY_MS }),
+      "u01-w1": card({ dueAtMs: NOW + 2 * DAY_MS }),
+    };
+    expect(forecast(cards, NOW, OFFSET, 2)).toEqual([0, 1]);
+  });
+
+  it("leaves out cards of removed or unknown items", () => {
+    const cards = {
+      "u01-gone": card({ dueAtMs: NOW + DAY_MS }),
+      "not-in-content": card({ dueAtMs: NOW - DAY_MS }),
+      "u01-w0": card({ dueAtMs: NOW + DAY_MS }),
+    };
+    expect(forecast(cards).slice(0, 2)).toEqual([0, 1]);
   });
 
   it("puts a card due after 4 am local on the next day", () => {
     // 00:30 UTC is 03:30 in Tallinn, still 2026-09-29.
     const now = Date.UTC(2026, 8, 30, 0, 30);
     const cards = {
-      before: card({ dueAtMs: Date.UTC(2026, 8, 30, 0, 59) }),
-      after: card({ dueAtMs: Date.UTC(2026, 8, 30, 1, 0) }),
+      "u01-w0": card({ dueAtMs: Date.UTC(2026, 8, 30, 0, 59) }),
+      "u01-w1": card({ dueAtMs: Date.UTC(2026, 8, 30, 1, 0) }),
     };
-    expect(dueForecast(progress({ cards }), now, 180).slice(0, 2)).toEqual([1, 1]);
+    expect(forecast(cards, now, 180).slice(0, 2)).toEqual([1, 1]);
     // In UTC both are before 4 am on the same day.
-    expect(dueForecast(progress({ cards }), now, 0).slice(0, 2)).toEqual([2, 0]);
+    expect(forecast(cards, now, 0).slice(0, 2)).toEqual([2, 0]);
   });
 });
 
@@ -204,7 +219,7 @@ describe("purity", () => {
     const wordlists = deepFreeze({ a1: ["u01-w0"], a2: [] });
     expect(() => {
       secPerReview(state);
-      dueForecast(state, NOW, OFFSET);
+      dueForecast(content, state, NOW, OFFSET);
       dailyCapacity(state, NOW, OFFSET);
       unitStatus(content, state, 1);
       lessonStatus(content, state, NOW, OFFSET);
