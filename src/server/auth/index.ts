@@ -1,9 +1,10 @@
-// The Better Auth instance. Plugins: anonymous, emailOTP. Admin comes in a
-// later step of plan 03.
+// The Better Auth instance. Plugins: anonymous, emailOTP, admin. The admin
+// plugin grants admin rights at check time to users whose id is in
+// ADMIN_USER_IDS; it does not write role "admin" to their row.
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
-import { anonymous, emailOTP } from "better-auth/plugins";
+import { admin, anonymous, emailOTP } from "better-auth/plugins";
 import * as z from "zod";
 
 import { db } from "@/server/db/client";
@@ -51,6 +52,7 @@ export const auth = betterAuth({
   },
   plugins: [
     anonymous(),
+    admin({ adminUserIds: env.ADMIN_USER_IDS }),
     emailOTP({
       otpLength: OTP_LENGTH,
       expiresIn: OTP_TTL_SECONDS,
