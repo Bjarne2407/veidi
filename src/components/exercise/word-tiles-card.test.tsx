@@ -66,6 +66,21 @@ describe("word tiles card", () => {
     expect(check().disabled).toBe(false);
   });
 
+  it("keeps Enter's default on a tile, so it does not submit a half-built sentence", () => {
+    const { onAnswer } = setup();
+    tap("Ma");
+    const bankTile = screen.getByRole("button", { name: "ei" });
+    bankTile.focus();
+    // fireEvent returns false when the handler called preventDefault.
+    expect(fireEvent.keyDown(bankTile, { key: "Enter" })).toBe(true);
+    const placed = within(screen.getByRole("group", { name: "Your sentence" })).getByRole(
+      "button",
+      { name: "Ma" },
+    );
+    expect(fireEvent.keyDown(placed, { key: "Enter" })).toBe(true);
+    expect(onAnswer).not.toHaveBeenCalled();
+  });
+
   it("checks on Enter", () => {
     const { onAnswer } = setup();
     tap("Ma");

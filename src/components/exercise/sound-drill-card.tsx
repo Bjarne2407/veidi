@@ -89,6 +89,7 @@ function DrillSheet({
   );
 }
 
+/** Keyed by the caller with the item id, so state starts fresh for each item. */
 export function SoundDrillCard({
   pair,
   target,
@@ -112,7 +113,7 @@ export function SoundDrillCard({
     // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions
     <div
       tabIndex={-1}
-      className="relative flex w-full flex-1 flex-col"
+      className="flex w-full flex-1 flex-col"
       onKeyDown={(e) => {
         if (e.key === "1" || e.key === "2") pick(e.key === "1" ? 0 : 1);
         else if (e.key === "Enter" && answered) {

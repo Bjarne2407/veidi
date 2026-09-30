@@ -1,5 +1,7 @@
+"use client";
+
 import { cn } from "cn";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 
 import { FeedbackBadge, type FeedbackState } from "@/components/kit/feedback-badge";
 import { Button } from "@/components/ui/button";
@@ -34,20 +36,29 @@ const TITLE_COLOUR: Record<FeedbackState, string> = {
   wrong: "text-wrong",
 };
 
-/** Slides up over the bottom of the exercise screen (its parent must be `relative`). */
+/**
+ * Slides up over the bottom of the exercise screen (`ExerciseScreen` is its positioning parent).
+ * On a phone it is a sheet; from md up it is one bar across the screen, content in the exercise column.
+ * Focus moves to Continue when it appears, so Enter continues after the card locks.
+ */
 export function FeedbackSheet({ state, title, answer, sub, onContinue }: FeedbackSheetProps) {
+  const continueRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    continueRef.current?.focus({ preventScroll: true });
+  }, []);
   return (
     <div
       role="status"
       aria-label="Feedback"
       data-state={state}
       className={cn(
-        "absolute inset-x-0 bottom-0 z-10 mx-auto flex min-h-70 w-full flex-col gap-1.5 rounded-t-lg px-5 pt-5 pb-[34px] text-left",
+        "absolute inset-x-0 bottom-0 z-10 flex min-h-70 flex-col gap-1.5 rounded-t-lg px-5 pt-5 pb-[34px] text-left",
+        "md:min-h-0 md:flex-row md:items-center md:gap-5 md:px-[max(20px,calc((100%-var(--w-exercise))/2))] md:pb-6",
         "starting:translate-y-[40%] starting:opacity-40 transition-[transform,opacity] duration-(--dur) ease-(--ease-out)",
         SURFACE[state],
       )}
     >
-      <div className="grid gap-1">
+      <div className="grid gap-1 md:flex-1">
         <div className="flex items-center gap-2.5">
           <FeedbackBadge state={state} />
           <span className={cn("text-lg font-bold", TITLE_COLOUR[state])}>
@@ -62,8 +73,9 @@ export function FeedbackSheet({ state, title, answer, sub, onContinue }: Feedbac
       <Button
         variant={state === "correct" ? "accent" : "primary"}
         full
+        ref={continueRef}
         onClick={onContinue}
-        className="mt-auto"
+        className="mt-auto md:mt-0 md:w-auto md:min-w-45"
       >
         Continue
       </Button>

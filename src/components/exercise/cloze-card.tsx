@@ -28,6 +28,7 @@ interface ClozeCardProps {
   onFeedback?: (state: FeedbackState) => void;
 }
 
+/** Keyed by the caller with the item id, so state starts fresh for each item. */
 export function ClozeCard({
   prompt,
   before,
@@ -51,12 +52,12 @@ export function ClozeCard({
   };
 
   return (
-    <div className="relative flex w-full flex-1 flex-col">
+    <div className="flex w-full flex-1 flex-col">
       <div className="flex flex-col gap-4 text-center px-4 py-3 lg:px-0">
         <PromptPanel label="Fill the gap" state={result?.state} caretRef={inputRef}>
           {prompt}
         </PromptPanel>
-        <p className="text-xl leading-[1.7] font-semibold tracking-tight">
+        <p className="text-xl leading-[1.7] font-semibold tracking-tight md:text-2xl">
           {before}{" "}
           <GapInput
             value={value}

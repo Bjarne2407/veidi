@@ -27,6 +27,7 @@ interface TypingCardProps {
   onFeedback?: (state: FeedbackState) => void;
 }
 
+/** Keyed by the caller with the item id, so state starts fresh for each item. */
 export function TypingCard({
   prompt,
   label = "Write in Estonian",
@@ -48,7 +49,7 @@ export function TypingCard({
   };
 
   return (
-    <div className="relative flex w-full flex-1 flex-col">
+    <div className="flex w-full flex-1 flex-col">
       <div className="flex flex-col gap-4 px-4 py-3 lg:px-0">
         <PromptPanel label={label} state={result?.state} caretRef={inputRef}>
           {prompt}

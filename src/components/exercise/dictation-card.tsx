@@ -12,7 +12,10 @@ interface DictationCardProps {
   onFeedback?: (state: FeedbackState) => void;
 }
 
-/** Listen and write what you hear: a large play button, a slow one, and the typing box. */
+/**
+ * Listen and write what you hear: a large play button, a slow one, and the typing box.
+ * Keyed by the caller with the item id, so state starts fresh for each item.
+ */
 export function DictationCard({ audioSrc, ...rest }: DictationCardProps) {
   return (
     <TypingCard

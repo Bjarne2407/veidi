@@ -73,6 +73,7 @@ function TilesFooter({ disabled, onCheck }: { disabled: boolean; onCheck: () => 
   );
 }
 
+/** Keyed by the caller with the item id, so state starts fresh for each item. */
 export function WordTilesCard({
   prompt,
   words,
@@ -99,9 +100,11 @@ export function WordTilesCard({
     <div
       ref={rootRef}
       tabIndex={-1}
-      className="relative flex w-full flex-1 flex-col"
+      className="flex w-full flex-1 flex-col"
       onKeyDown={(e) => {
         if (e.key !== "Enter") return;
+        // On a tile, Enter keeps its default: it places or removes the tile.
+        if (e.target instanceof Element && e.target.closest("[data-tile]")) return;
         e.preventDefault();
         act();
       }}
