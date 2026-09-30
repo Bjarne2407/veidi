@@ -51,7 +51,7 @@ export const CONTENT: Content = {
       ],
     },
   ],
-  tags: {},
+  tags: { "g:test": "Test", "s:length": "Vowel length" },
 };
 
 // 2026-09-30 02:30 UTC: 05:30 in Tallinn (+180), 21:30 the evening before at -300.

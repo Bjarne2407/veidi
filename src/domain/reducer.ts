@@ -10,6 +10,7 @@ import type {
   DialogueEvent,
   LessonEvent,
   ProgressEvent,
+  SoundEvent,
 } from "@/contracts/events";
 import { RATING } from "@/contracts/events";
 import type { CardState, DayKey, DayState, ProgressState } from "@/contracts/progress";
@@ -32,6 +33,7 @@ interface Index {
   items: Map<string, Item>;
   lessons: Map<string, Lesson>;
   dialogues: Map<string, Dialogue>;
+  tags: Set<string>;
 }
 
 // Replay calls apply thousands of times with the same content, so index it once.
@@ -40,7 +42,12 @@ const indexes = new WeakMap<Content, Index>();
 function indexOf(content: Content): Index {
   let index = indexes.get(content);
   if (!index) {
-    index = { items: new Map(), lessons: new Map(), dialogues: new Map() };
+    index = {
+      items: new Map(),
+      lessons: new Map(),
+      dialogues: new Map(),
+      tags: new Set(Object.keys(content.tags)),
+    };
     for (const unit of content.units) {
       for (const lesson of unit.lessons) {
         index.lessons.set(lesson.id, lesson);
@@ -175,7 +182,7 @@ function answeredCard(prev: CardState, event: AnswerEvent): CardState {
 function applyAnswer(state: ProgressState, event: AnswerEvent, index: Index): ProgressState {
   const item = index.items.get(event.ref);
   const prev = state.cards[event.ref];
-  if (!item || !prev) return state;
+  if (!item || item.removed || !prev) return state;
   const { mode, result, ms, answer } = event.data;
   const key = dayKey(event.at, event.offsetMin);
   const reviewed = bumpDay(state.days, key, "reviews", 1);
@@ -192,6 +199,12 @@ function applyAnswer(state: ProgressState, event: AnswerEvent, index: Index): Pr
   };
 }
 
+// A sound pick folds into its s: tag, which the content must still label.
+function applySound(state: ProgressState, event: SoundEvent, index: Index): ProgressState {
+  if (!index.tags.has(event.ref)) return state;
+  return { ...state, tags: bumpTags(state.tags, [event.ref], event.data.isCorrect ? 1 : 0) };
+}
+
 // A finished dialogue quiz replaces any earlier result for that dialogue.
 function applyDialogue(state: ProgressState, event: DialogueEvent, index: Index): ProgressState {
   if (!index.dialogues.has(event.ref)) return state;
@@ -200,6 +213,9 @@ function applyDialogue(state: ProgressState, event: DialogueEvent, index: Index)
   return { ...state, dialogues: { ...state.dialogues, [event.ref]: { day, score, of } } };
 }
 
+// "Replay skips events for removed items" (docs/architecture.md): an event
+// whose ref is missing from the content, or an item marked removed, returns
+// the state unchanged. Each apply* checks its own ref; time has none.
 export function apply(state: ProgressState, event: ProgressEvent, content: Content): ProgressState {
   const index = indexOf(content);
   switch (event.kind) {
@@ -210,7 +226,7 @@ export function apply(state: ProgressState, event: ProgressEvent, content: Conte
       return applyAnswer(state, event, index);
     }
     case "sound": {
-      return { ...state, tags: bumpTags(state.tags, [event.ref], event.data.isCorrect ? 1 : 0) };
+      return applySound(state, event, index);
     }
     case "dialogue": {
       return applyDialogue(state, event, index);
