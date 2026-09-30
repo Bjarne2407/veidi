@@ -39,8 +39,13 @@ the engineering rules are in `docs/standards.md`.
 - Guest to account: Better Auth anonymous plugin's link hook moves the
   guest's events to the account. If the account already has events, the
   histories are merged the same way. A guest can learn for their first day
-  only: after the first session a skippable "save your progress" prompt,
-  from the next day (4 am rollover) the same screen is a gate (A4).
+  only: after the first session, or when a guest ends it early, a
+  skippable "save your progress" prompt; from the next day (4 am rollover)
+  the same screen is a gate on home, session and progress. Settings (with
+  export and delete) and the legal pages stay open. "Log in" links open
+  the same screen as a log-in (title "Log in", no "Not now"); an unknown
+  email while invite-only gets its own message instead of a generic error
+  (A4).
 - FSRS: `ts-fsrs` (official TypeScript implementation, FSRS-6) behind a thin
   `src/domain/srs.ts`, so the planner never sees library types. Settings as today:
   retention 0.9, learning steps 1 and 10 min, relearning 10 min, the old

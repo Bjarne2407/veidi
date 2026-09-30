@@ -20,7 +20,8 @@ machine and is written for one German learner.
   lesson (grammar note, sound drill, phrases with audio, recall), leftover
   practice, shadowing.
 - First visit: no picker, "Start" goes straight into lesson 1, then the
-  "save your progress" prompt, skippable on the first day. From the next
+  "save your progress" prompt, skippable on the first day (also when the
+  guest ends that first session early). From the next
   day (4 am rollover) it's a gate: sign up to keep learning (A4).
 - Session end: shadowing, then a summary with the streak, "come back
   tomorrow", and a quiet "keep going" button.
