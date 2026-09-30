@@ -65,7 +65,7 @@ describe("coverageReport", () => {
   });
 
   it("skips coverage without throwing when the directory is missing", () => {
-    const missing = path.join(tmpdir(), "veidi-cov-does-not-exist");
+    const missing = path.join(tmp({}), "never-created");
     expect(coverageReport(units, true, missing)).toEqual([
       "note: no internal word lists, coverage skipped",
     ]);

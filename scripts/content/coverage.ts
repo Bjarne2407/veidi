@@ -41,6 +41,7 @@ export function unknownWords(known: Set<string>, units: Unit[]): Map<string, str
   for (const u of units) {
     for (const lesson of u.lessons) {
       for (const item of lesson.items) {
+        if (item.removed) continue;
         for (const word of item.words) {
           if (known.has(word)) continue;
           const ids = out.get(word) ?? [];
