@@ -5,7 +5,12 @@
 set -euo pipefail
 pr=${1:?usage: scripts/merge-when-green.sh <pr-number>}
 
-# Wait for checks to settle; the verdict comes from the JSON below.
+# Right after a push GitHub hasn't registered the new run yet: wait up to
+# 3 minutes for the ci check to appear, then for all checks to settle.
+for _ in $(seq 1 36); do
+  gh pr checks "$pr" --json name --jq '.[].name' 2>/dev/null | grep -qx ci && break
+  sleep 5
+done
 gh pr checks "$pr" --watch --interval 15 >/dev/null 2>&1 || true
 
 checks=$(gh pr checks "$pr" --json name,bucket 2>/dev/null || echo "[]")
