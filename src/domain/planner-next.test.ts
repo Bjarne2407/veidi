@@ -198,4 +198,27 @@ describe("planNext", () => {
     expect(() => planNext(content, state, session, NOW, OFFSET)).not.toThrow();
     expect(session.extraCount).toBe(0);
   });
+
+  it("never mutates its inputs when planning extras", () => {
+    const content = deepFreeze(structuredClone(PLANNER_CONTENT));
+    const state = deepFreeze(
+      progress({
+        lessons: FINISHED,
+        dialogues: DIALOGUE_DONE,
+        cards: { "u01-w5": card({ lastReviewAtMs: NOW - 9 * DAY_MS }) },
+        tags: { "g:case": { accuracy: 0.3, count: 10 }, "s:length": { accuracy: 0.9, count: 10 } },
+      }),
+    );
+    const weakSpot = deepFreeze(running(0));
+    const soundTurn = deepFreeze({ ...running(0), extraCount: 5 });
+    expect(planNext(content, state, weakSpot, NOW, OFFSET).activity).toMatchObject({
+      id: "u01-w5",
+      focus: "g:case",
+    });
+    expect(planNext(content, state, soundTurn, NOW, OFFSET).activity).toMatchObject({
+      kind: "sound",
+    });
+    expect(weakSpot.extraCount).toBe(0);
+    expect(soundTurn.extraCount).toBe(5);
+  });
 });

@@ -14,6 +14,7 @@ import {
 } from "@/domain/__fixtures__/planner-content";
 import { newSession, planNext, type Session, soundPairs } from "@/domain/planner";
 
+const MIN = 60_000;
 const FINISHED = { "u01-1": "2026-09-20", "u01-2": "2026-09-21", "u02-1": "2026-09-22" };
 const DIALOGUE = PLANNER_CONTENT.units[0]!.dialogue!;
 const DIALOGUE_DONE = { [DIALOGUE.id]: { day: "2026-09-25", score: 1, of: 1 } };
@@ -207,7 +208,7 @@ describe("soundPairs", () => {
 });
 
 describe("card mode", () => {
-  const review = (id: string, startMs: number) =>
+  const review = (id: string, startMs: number, nowMs = NOW) =>
     planNext(
       PLANNER_CONTENT,
       progress({
@@ -216,12 +217,12 @@ describe("card mode", () => {
         cards: { [id]: card({ dueAtMs: NOW }) },
       }),
       newSession(startMs, 10),
-      NOW,
+      nowMs,
       OFFSET,
     ).activity;
 
-  const modeOf = (id: string, startMs: number) => {
-    const activity = review(id, startMs);
+  const modeOf = (id: string, startMs: number, nowMs = NOW) => {
+    const activity = review(id, startMs, nowMs);
     return activity?.kind === "card" ? activity.mode : null;
   };
 
@@ -243,8 +244,12 @@ describe("card mode", () => {
     expect(modes.filter((mode) => mode === "produce")).toHaveLength(200 - dictated);
     expect(dictated).toBeGreaterThan(40);
     expect(dictated).toBeLessThan(100);
+    // Re-planned later in the same session, the card keeps its mode.
     for (const start of starts.slice(0, 20)) {
-      expect(modeOf("u01-w0", start)).toBe(modeOf("u01-w0", start));
+      const first = modeOf("u01-w0", start);
+      for (const later of [MIN, 3 * MIN, 5 * MIN]) {
+        expect(modeOf("u01-w0", start, NOW + later)).toBe(first);
+      }
     }
   });
 
