@@ -1,0 +1,321 @@
+// The session planner, ported from the old model.mjs. The domain never
+// mutates, so a session is a value: planNext returns the next one and the
+// controller records what was shown. "Today" and card dates are read at the
+// device's current offset (decision A15). Items marked removed count as absent.
+import type { Activity, CardActivity, DialogueActivity, SoundActivity } from "@/contracts/activity";
+import type { SESSION_MINUTES } from "@/contracts/api";
+import type { Content, Item, Lesson, SoundPair } from "@/contracts/content";
+import type { AnswerMode } from "@/contracts/events";
+import type { CardState, ProgressState } from "@/contracts/progress";
+import { dayKey } from "@/domain/days";
+import { retrievability } from "@/domain/srs";
+import {
+  lessonStatus,
+  secPerReview,
+  type TagStat,
+  tagStats,
+  unitStatus,
+  weakest,
+} from "@/domain/stats";
+
+const MINUTE_MS = 60_000;
+const LEARN_AHEAD_MS = 20 * MINUTE_MS;
+// With a lesson waiting, reviews get at most half the time.
+const REVIEW_SHARE_WITH_LESSON = 0.5;
+// The first lesson of a session may start with this share of its estimate left.
+const FIRST_LESSON_FIT = 0.6;
+const LESSON_BASE_MS = 60_000;
+const LESSON_ITEM_MS = 15_000;
+const REVIEWS_TO_VARY = 5;
+const DICTATE_SHARE = 0.35;
+const SOUND_DRILL_EVERY = 6;
+const WEAK_TAGS = 3;
+// Cards this likely to be recalled are not worth an extra round.
+const EXTRA_MAX_RECALL = 0.97;
+
+type SessionMinutes = (typeof SESSION_MINUTES)[number];
+
+// A session: { start, budget (ms, Infinity = open), seen: Set, lastTopic, extra: 0, soundDone: Set, dialoguesDone: Set }
+export interface Session {
+  readonly startMs: number;
+  // Infinity for an open session.
+  readonly budgetMs: number;
+  // Item ids shown in this session.
+  readonly seen: ReadonlySet<string>;
+  // Topic tag of the last item shown, so the next one can vary it.
+  readonly lastTopic: string | null;
+  // Leftover-time rounds planned so far (past the dialogue check); every 6th
+  // is a sound drill.
+  readonly extraCount: number;
+  // Sound tags drilled in this session.
+  readonly soundDone: ReadonlySet<string>;
+  // Dialogue ids played in this session.
+  readonly dialoguesDone: ReadonlySet<string>;
+  // Lesson ids introduced in this session, in order.
+  readonly lessons: readonly string[];
+}
+
+export interface Plan {
+  // Null when the budget is used up or nothing is left to do.
+  activity: Activity | null;
+  session: Session;
+}
+
+// A fresh session of 5, 10 or 15 minutes, or open (null).
+export function newSession(startMs: number, minutes: SessionMinutes | null): Session {
+  return {
+    startMs,
+    budgetMs: minutes ? minutes * MINUTE_MS : Infinity,
+    seen: new Set(),
+    lastTopic: null,
+    extraCount: 0,
+    soundDone: new Set(),
+    dialoguesDone: new Set(),
+    lessons: [],
+  };
+}
+
+// A card with its live item.
+interface Entry {
+  id: string;
+  item: Item;
+  card: CardState;
+}
+
+const liveItemsByContent = new WeakMap<Content, Map<string, Item>>();
+
+function liveItems(content: Content): Map<string, Item> {
+  let items = liveItemsByContent.get(content);
+  if (!items) {
+    items = new Map();
+    for (const unit of content.units) {
+      for (const lesson of unit.lessons) {
+        for (const item of lesson.items) if (!item.removed) items.set(item.id, item);
+      }
+    }
+    liveItemsByContent.set(content, items);
+  }
+  return items;
+}
+
+function entries(content: Content, progress: ProgressState): Entry[] {
+  const items = liveItems(content);
+  return Object.entries(progress.cards).flatMap(([id, card]) => {
+    const item = items.get(id);
+    return item ? [{ id, item, card }] : [];
+  });
+}
+
+// Time to introduce a lesson: a minute, plus per item a look and two answers.
+export function estimateLessonMs(lesson: Lesson, progress: ProgressState): number {
+  const items = lesson.items.filter((item) => !item.removed).length;
+  return LESSON_BASE_MS + items * (LESSON_ITEM_MS + 2 * secPerReview(progress) * 1000);
+}
+
+// Learning and relearning cards due by limitMs, earliest first. A card with
+// no due date is never due.
+function learningDueBy(all: readonly Entry[], limitMs: number): Entry[] {
+  return all
+    .flatMap((e) =>
+      e.card.state !== "review" && e.card.dueAtMs !== null && e.card.dueAtMs <= limitMs
+        ? [{ e, dueAtMs: e.card.dueAtMs }]
+        : [],
+    )
+    .sort((a, b) => a.dueAtMs - b.dueAtMs)
+    .map(({ e }) => e);
+}
+
+// Most-forgotten first; among the five weakest, avoid repeating the last topic.
+function pickReview(
+  reviewsDue: readonly Entry[],
+  session: Session,
+  nowMs: number,
+  offsetMin: number,
+): Entry | undefined {
+  const ranked = reviewsDue
+    .map((e) => ({ e, recall: retrievability(e.card, nowMs, offsetMin) }))
+    .sort((a, b) => a.recall - b.recall)
+    .map(({ e }) => e);
+  return (
+    ranked.slice(0, REVIEWS_TO_VARY).find((e) => topicOf(e.item) !== session.lastTopic) ?? ranked[0]
+  );
+}
+
+// The next lesson if it may start and fits the time left. The first lesson of
+// a session may run a little over; a second one must fit completely.
+function lessonThatFits(
+  content: Content,
+  progress: ProgressState,
+  session: Session,
+  nowMs: number,
+  offsetMin: number,
+): Lesson | null {
+  const ls = lessonStatus(content, progress, nowMs, offsetMin);
+  if (!ls.ok) return null;
+  const leftMs = session.budgetMs - (nowMs - session.startMs);
+  const share = session.lessons.length ? 1 : FIRST_LESSON_FIT;
+  const fits = leftMs === Infinity || leftMs >= share * estimateLessonMs(ls.lesson, progress);
+  return fits ? ls.lesson : null;
+}
+
+// Learning due first, then the lesson or due reviews, then learning due soon,
+// then extras.
+export function planNext(
+  content: Content,
+  progress: ProgressState,
+  session: Session,
+  nowMs: number,
+  offsetMin: number,
+): Plan {
+  const elapsedMs = nowMs - session.startMs;
+  const leftMs = session.budgetMs - elapsedMs;
+  if (leftMs <= 0) return { activity: null, session };
+  const all = entries(content, progress);
+  const cardPlan = (e: Entry): Plan => ({ activity: cardActivity(e, session), session });
+
+  const learningDue = learningDueBy(all, nowMs)[0];
+  if (learningDue) return cardPlan(learningDue);
+
+  const today = dayKey(nowMs, offsetMin);
+  const reviewsDue = all.filter(
+    (e) =>
+      e.card.state === "review" &&
+      e.card.dueAtMs !== null &&
+      dayKey(e.card.dueAtMs, offsetMin) <= today,
+  );
+  const lesson = lessonThatFits(content, progress, session, nowMs, offsetMin);
+  const reviewsHadTheirShare =
+    session.budgetMs !== Infinity && elapsedMs >= REVIEW_SHARE_WITH_LESSON * session.budgetMs;
+  if (lesson && (!reviewsDue.length || reviewsHadTheirShare)) {
+    return { activity: { kind: "lesson", lesson }, session };
+  }
+
+  const review = pickReview(reviewsDue, session, nowMs, offsetMin);
+  if (review) return cardPlan(review);
+
+  const soon = learningDueBy(all, nowMs + LEARN_AHEAD_MS)[0];
+  if (soon) return cardPlan(soon);
+
+  return planExtra(content, progress, session, nowMs, offsetMin, all);
+}
+
+const topicOf = (item: Item): string | null => item.tags.find((t) => t.startsWith("t:")) ?? null;
+
+// Tiles while the reducer has the card on tiles (docs/standards.md, also for
+// gap and dictation cards). Otherwise fill-the-gap if the item has a gap; a
+// review card is sometimes dictated instead of produced.
+function modeFor(e: Entry, session: Session): AnswerMode {
+  if (e.card.inputMode === "tiles") return "tiles";
+  if (e.item.cloze) return "cloze";
+  if (e.card.state === "review" && hashish(`${e.id}${session.startMs}`) < DICTATE_SHARE) {
+    return "dictate";
+  }
+  return "produce";
+}
+
+function cardActivity(e: Entry, session: Session, isExtra = false): CardActivity {
+  return { kind: "card", id: e.id, mode: modeFor(e, session), isExtra };
+}
+
+// Deterministic per session and card, so the mode doesn't flip on re-planning.
+function hashish(s: string): number {
+  let h = 2166136261;
+  for (const ch of s) h = Math.imul(h ^ (ch.codePointAt(0) ?? 0), 16777619);
+  return (h >>> 0) / 4294967296;
+}
+
+// The first dialogue of a unit whose lessons are all introduced, not played yet.
+function dialogueFor(
+  content: Content,
+  progress: ProgressState,
+  session: Session,
+): DialogueActivity | null {
+  for (const unit of content.units) {
+    const d = unit.dialogue;
+    if (
+      d &&
+      progress.dialogues[d.id] === undefined &&
+      !session.dialoguesDone.has(d.id) &&
+      unitStatus(content, progress, unit.unit).done
+    ) {
+      return { kind: "dialogue", unit: unit.unit, dialogue: d };
+    }
+  }
+  return null;
+}
+
+// Weakest skill with at least a few answers, else the lowest-recall cards overall.
+function weakSpotCard(
+  all: readonly Entry[],
+  stats: readonly TagStat[],
+  session: Session,
+  nowMs: number,
+  offsetMin: number,
+): CardActivity | null {
+  const weak = weakest(stats).filter((s) => !s.tag.startsWith("s:"));
+  const pool = all.filter((e) => e.card.state === "review" && !session.seen.has(e.id));
+  for (const s of [...weak.slice(0, WEAK_TAGS), null]) {
+    const best = pool
+      .filter((e) => !s || e.item.tags.includes(s.tag) || `m:${modeFor(e, session)}` === s.tag)
+      .map((e) => ({ e, recall: retrievability(e.card, nowMs, offsetMin) }))
+      .filter(({ recall }) => recall < EXTRA_MAX_RECALL)
+      .sort((a, b) => a.recall - b.recall)[0];
+    if (best) return { ...cardActivity(best.e, session, true), ...(s ? { focus: s.tag } : {}) };
+  }
+  return null;
+}
+
+// Time left over: a dialogue from a finished unit, then alternate weak-spot cards and a sound drill.
+function planExtra(
+  content: Content,
+  progress: ProgressState,
+  session: Session,
+  nowMs: number,
+  offsetMin: number,
+  all: readonly Entry[],
+): Plan {
+  const dialogue = dialogueFor(content, progress, session);
+  if (dialogue) return { activity: dialogue, session };
+  const stats = tagStats(content, progress, nowMs, offsetMin);
+  const next: Session = { ...session, extraCount: session.extraCount + 1 };
+  if (next.extraCount % SOUND_DRILL_EVERY === 0) {
+    const sound = soundDrillFor(content, progress, stats, session);
+    if (sound) return { activity: sound, session: next };
+  }
+  const activity =
+    weakSpotCard(all, stats, session, nowMs, offsetMin) ??
+    soundDrillFor(content, progress, stats, session);
+  return { activity, session: next };
+}
+
+// Sound pairs of the lessons introduced so far, optionally of one tag.
+export function soundPairs(content: Content, progress: ProgressState, tag?: string): SoundPair[] {
+  return content.units
+    .flatMap((unit) => unit.lessons)
+    .filter((lesson) => progress.lessons[lesson.id] !== undefined)
+    .flatMap((lesson) => lesson.sound?.pairs ?? [])
+    .filter((pair) => !tag || pair.tag === tag);
+}
+
+// A drill for the least accurate sound not drilled this session, its pairs
+// without repeated word pairs.
+function soundDrillFor(
+  content: Content,
+  progress: ProgressState,
+  stats: readonly TagStat[],
+  session: Session,
+): SoundActivity | null {
+  const accuracy = (t: string): number => stats.find((s) => s.tag === t)?.accuracy ?? 0;
+  const tag = [...new Set(soundPairs(content, progress).map((p) => p.tag))]
+    .filter((t) => !session.soundDone.has(t))
+    .sort((a, b) => accuracy(a) - accuracy(b))[0];
+  if (tag === undefined) return null;
+  const seen = new Set<string>();
+  const pairs = soundPairs(content, progress, tag).filter((p) => {
+    const key = p.words.map((w) => w.et).join("|");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return { kind: "sound", tag, pairs };
+}
