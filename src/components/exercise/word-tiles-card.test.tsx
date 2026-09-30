@@ -149,4 +149,14 @@ describe("word tiles card", () => {
     setup();
     expect(screen.getByTestId("tiles-body").className).toContain("flex-[1_0_auto]");
   });
+
+  it("sets the tray to wrong when the check comes back wrong", () => {
+    setup(
+      { state: "wrong", answer: TILES_FIXTURE.answer, translation: TILES_FIXTURE.translation },
+      [2],
+    );
+    expect(screen.getByRole("group", { name: "Your sentence" }).getAttribute("data-state")).toBe(
+      "wrong",
+    );
+  });
 });

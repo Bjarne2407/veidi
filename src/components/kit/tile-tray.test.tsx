@@ -1,15 +1,40 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TileTray } from "./tile-tray";
 
-afterEach(cleanup);
+function stubMotion(reduce: boolean) {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: reduce,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+}
 
-function Harness({ words, disabled = false }: { words: string[]; disabled?: boolean }) {
+beforeEach(() => {
+  stubMotion(false);
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+function Harness({
+  words,
+  disabled = false,
+  state,
+}: {
+  words: string[];
+  disabled?: boolean;
+  state?: "correct" | "wrong";
+}) {
   const [value, setValue] = useState<number[]>([]);
-  return <TileTray words={words} value={value} onChange={setValue} disabled={disabled} />;
+  return (
+    <TileTray words={words} value={value} onChange={setValue} disabled={disabled} state={state} />
+  );
 }
 
 const answer = () => screen.getByRole("group", { name: "Your sentence" });
@@ -132,5 +157,34 @@ describe("TileTray", () => {
       expect(focused()).toBe("B");
       expect(answer().contains(document.activeElement)).toBe(false);
     });
+  });
+
+  it("keeps the plain dashed box with no state", () => {
+    render(<Harness words={["A"]} />);
+    expect(answer().getAttribute("data-state")).toBeNull();
+    expect(answer().classList.contains("border-brand")).toBe(false);
+    expect(answer().classList.contains("border-wrong")).toBe(false);
+    expect(answer().classList.contains("animate-nudge")).toBe(false);
+  });
+
+  it("turns the sentence box cornflower when correct, without a nudge", () => {
+    render(<Harness words={["A"]} state="correct" />);
+    expect(answer().getAttribute("data-state")).toBe("correct");
+    expect(answer().classList.contains("border-brand")).toBe(true);
+    expect(answer().classList.contains("animate-nudge")).toBe(false);
+  });
+
+  it("turns the sentence box red and nudges when wrong", () => {
+    render(<Harness words={["A"]} state="wrong" />);
+    expect(answer().getAttribute("data-state")).toBe("wrong");
+    expect(answer().classList.contains("border-wrong")).toBe(true);
+    expect(answer().classList.contains("animate-nudge")).toBe(true);
+  });
+
+  it("skips the nudge under reduced motion but keeps the red", () => {
+    stubMotion(true);
+    render(<Harness words={["A"]} state="wrong" />);
+    expect(answer().classList.contains("border-wrong")).toBe(true);
+    expect(answer().classList.contains("animate-nudge")).toBe(false);
   });
 });
