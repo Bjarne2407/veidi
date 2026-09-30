@@ -1,0 +1,115 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { SessionSummary, type SessionSummaryProps } from "./session-summary";
+
+function mockMotion(reduce: boolean) {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: reduce,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+}
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+const props: SessionSummaryProps = {
+  streakDays: 4,
+  petalsThisWeek: 4,
+  minutes: 10,
+  reviews: 18,
+  newPhrases: 4,
+  onDone: vi.fn(),
+  onKeepGoing: vi.fn(),
+};
+
+const ticking = (container: HTMLElement) =>
+  [...container.querySelectorAll("b[aria-hidden='true']")].map((b) => b.textContent);
+
+describe("SessionSummary", () => {
+  it("renders the headline, streak copy and actions", () => {
+    mockMotion(true);
+    render(<SessionSummary {...props} />);
+    expect(screen.getByRole("heading", { level: 1, name: "Homseni!" })).toBeTruthy();
+    expect(screen.getByText("Until tomorrow. That's today done.")).toBeTruthy();
+    expect(screen.getByText("4-day streak")).toBeTruthy();
+    expect(screen.getByText("Today's petal. 3 more for a full week.")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Done" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Veidi veel? Keep going" })).toBeTruthy();
+  });
+
+  it("says 1-day streak in the singular", () => {
+    mockMotion(true);
+    render(<SessionSummary {...props} streakDays={1} petalsThisWeek={1} />);
+    expect(screen.getByText("1-day streak")).toBeTruthy();
+    expect(screen.getByText("Today's petal. 6 more for a full week.")).toBeTruthy();
+  });
+
+  it("drops the count of petals left on a full week", () => {
+    mockMotion(true);
+    render(<SessionSummary {...props} petalsThisWeek={7} />);
+    expect(screen.getByText("Today's petal.")).toBeTruthy();
+  });
+
+  it("counts six petals to go from a first petal of zero", () => {
+    mockMotion(true);
+    render(<SessionSummary {...props} petalsThisWeek={0} />);
+    expect(screen.getByText("Today's petal. 6 more for a full week.")).toBeTruthy();
+  });
+
+  it("clamps petals above seven to a full week", () => {
+    mockMotion(true);
+    render(<SessionSummary {...props} petalsThisWeek={9} />);
+    expect(screen.getByText("Today's petal.")).toBeTruthy();
+  });
+
+  it("calls the handlers for Done and Keep going", () => {
+    mockMotion(true);
+    const onDone = vi.fn();
+    const onKeepGoing = vi.fn();
+    render(<SessionSummary {...props} onDone={onDone} onKeepGoing={onKeepGoing} />);
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    expect(onDone).toHaveBeenCalledTimes(1);
+    expect(onKeepGoing).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Veidi veel? Keep going" }));
+    expect(onKeepGoing).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows the final numbers at once under reduced motion, with no bloom", () => {
+    mockMotion(true);
+    const { container } = render(<SessionSummary {...props} />);
+    expect(ticking(container)).toEqual(["10", "18", "4"]);
+    expect(container.querySelector(".animate-bloom")).toBeNull();
+  });
+
+  it("counts up from zero to the final numbers with motion, and blooms today's petal", () => {
+    mockMotion(false);
+    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
+    const { container } = render(<SessionSummary {...props} />);
+    expect(ticking(container)).toEqual(["0", "0", "0"]);
+    expect(container.querySelector(".animate-bloom")).not.toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    const mid = ticking(container).map(Number);
+    expect(mid[1]).toBeGreaterThan(0);
+    expect(mid[1]).toBeLessThan(18);
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(ticking(container)).toEqual(["10", "18", "4"]);
+  });
+
+  it("gives screen readers the final numbers, not the ticking ones", () => {
+    mockMotion(false);
+    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
+    const { container } = render(<SessionSummary {...props} />);
+    const sr = [...container.querySelectorAll(".sr-only")].map((e) => e.textContent);
+    expect(sr).toEqual(["10", "18", "4"]);
+  });
+});

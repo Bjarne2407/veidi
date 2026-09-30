@@ -80,4 +80,39 @@ State: worked around (a). Before switching `signup_mode` to `public`, someone mu
 Question: The plan asks for icons and the preview image "exported with a script" but no script path is owned. 15 added `scripts/export-brand-images.ts` (Playwright's Chromium, already a devDependency) and a `brand:export` script in `package.json` so knip sees it as an entry. No dependency added.
 Options: a) keep it there; b) move it.
 Recommendation: a.
+
+## 13 home-progress-screens · 2026-09-30 10:00
+Question: The plan says first visit has "one Start button, disclaimer line", but round 5 screen 1 has Start plus a quiet "I already have progress" and no disclaimer. product.md wants a disclaimer on the first screen, with no fixed wording.
+Options: a) follow the HTML (Start + quiet "I already have progress") and add the disclaimer using the settings credit's existing words "Phrases are written with AI help and checked automatically, not by a native speaker."; b) drop the quiet button; c) wait for new copy.
+Recommendation: a. The HTML wins (UX5), Start stays the only main action, and the disclaimer reuses agreed copy.
+State: worked around (a).
+
+## 13 home-progress-screens · 2026-09-30 10:00
+Question: Home's sub line has one mockup wording, "Welcome back. 12 reviews and a new lesson are ready." There is no copy for no new lesson, one review, or nothing due.
+Options: a) derive grammatical variants from the same sentence ("12 reviews are ready.", "1 review and a new lesson are ready.", "A new lesson is ready.", plain "Welcome back." when nothing is due); b) wait for copy.
+Recommendation: a. Same words, only number and the missing half change.
+State: worked around (a).
+
+## 13 home-progress-screens · 2026-09-30 10:20
+Question: Home's word of the day in round 5 has one round speaker button. The kit's `AudioButton` (04, `src/components/kit/`, not owned by 13) always renders the play and "slow" pair.
+Options: a) use the kit pair as is; b) 04's owner adds a `slow={false}` prop so home can show the single button; c) 13 draws its own single button.
+Recommendation: b, as a small follow-up to the kit; until then a.
+State: worked around (a).
+
+## 13 home-progress-screens · 2026-09-30 10:40
+Question: The summary's streak line "Today's petal. 3 more for a full week." has no wording for the seventh petal (week complete).
+Options: a) "Today's petal." alone; b) new copy for a full week, e.g. a line about the full flower.
+Recommendation: b is nicer but is a copy decision; a until Bjarne writes it.
+State: worked around (a).
+
+## 13 home-progress-screens · 2026-09-30 11:00
+Question: Round 5 shows an active unit as "Unit 4, 60% steady" and on day one as "Unit 1, just started" (5%). Where does one switch to the other?
+Options: a) under 10% steady reads "just started"; b) only at 0%; c) another threshold.
+Recommendation: a. It matches both mockup rows. One constant in `src/components/progress/progress-copy.ts`.
+State: worked around (a).
+
+## 13 home-progress-screens · 2026-09-30 11:20
+Question: The iPhone install sheet needs a controlled `open` (the app decides when to show it), but the kit's `Sheet` (`src/components/ui/sheet.tsx`, 04) opens only from its own trigger.
+Options: a) 13 builds `install-sheet.tsx` on `@base-ui/react/dialog` (already a dependency) with the Sheet's classes copied; b) 04's owner adds `open`/`onOpenChange` to `Sheet` and 13 switches to it.
+Recommendation: b as a follow-up; one file changes in 13.
 State: worked around (a).

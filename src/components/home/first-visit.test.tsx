@@ -1,0 +1,59 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { FirstVisit } from "./first-visit";
+
+beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+function setup() {
+  const onStart = vi.fn();
+  const onHaveProgress = vi.fn();
+  render(<FirstVisit onStart={onStart} onHaveProgress={onHaveProgress} />);
+  return { onStart, onHaveProgress };
+}
+
+describe("FirstVisit", () => {
+  it("renders the welcome and the disclaimer", () => {
+    setup();
+    expect(screen.getByRole("heading", { level: 1, name: "Tere!" })).toBeTruthy();
+    expect(screen.getByText(/That's hello in Estonian/)).toBeTruthy();
+    expect(
+      screen.getByText(
+        "Phrases are written with AI help and checked automatically, not by a native speaker.",
+      ),
+    ).toBeTruthy();
+  });
+
+  it("calls onStart when Start is pressed", () => {
+    const { onStart, onHaveProgress } = setup();
+    fireEvent.click(screen.getByRole("button", { name: "Start" }));
+    expect(onStart).toHaveBeenCalledTimes(1);
+    expect(onHaveProgress).not.toHaveBeenCalled();
+  });
+
+  it("calls onHaveProgress when I already have progress is pressed", () => {
+    const { onStart, onHaveProgress } = setup();
+    fireEvent.click(screen.getByRole("button", { name: "I already have progress" }));
+    expect(onHaveProgress).toHaveBeenCalledTimes(1);
+    expect(onStart).not.toHaveBeenCalled();
+  });
+
+  it("offers exactly one accent action, named Start", () => {
+    const { container } = render(<FirstVisit onStart={vi.fn()} onHaveProgress={vi.fn()} />);
+    const accent = container.querySelectorAll("button.bg-brand");
+    expect(accent).toHaveLength(1);
+    expect(accent[0]?.textContent).toBe("Start");
+  });
+});
