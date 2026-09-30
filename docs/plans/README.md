@@ -7,47 +7,18 @@ dependency order; a worker reads exactly one of them.
 
 | File | What it is |
 |---|---|
-| `docs/plans/kickoff.md` | How to start the foundation session and the overnight run |
+| `docs/plans/kickoff.md` | How to start an orchestrator run |
 | `docs/standards.md` | Every decided standard; 00 turns it into rules and lint |
-| `00`–`19`, `C-content.md` | One plan per PR |
-| `docs/plans/blocked.md` | Questions the overnight run couldn't decide |
+| `00`–`26`, `C-content.md` | One plan per PR |
+| `docs/plans/blocked.md` | Questions a run couldn't decide, and Bjarne's answers |
+| `docs/plans/runs/` | Run logs, handovers, retros and start prompts |
 
-## Schedule
+## Runs
 
-Accounts don't exist yet, so everything is built and tested locally first
-and hosting comes after the overnight run. `docs/plans/kickoff.md` says how
-each session starts.
-
-**Wed 30 Sep, early (with Bjarne)**
-- Foundation, `docs/plans/00-foundation.md`: repo, scaffold, contracts, gates,
-  Claude Code harness, dry run → verify: the dry-run PR merges through
-  the full loop without Bjarne touching anything.
-
-**Wed 30 Sep (orchestrator, unattended)**
-- Plans 01–18 and the content lane C1–C7, 4 workers, critical path
-  00 → 01 → 05 → 09 → 14 → 18 first → verify: CI green on `main`,
-  `docs/plans/status.md` morning report, open questions in `docs/plans/blocked.md`.
-
-**Wed 30 Sep – Thu 1 Oct (with Bjarne)**
-- Review merged PRs and `docs/plans/blocked.md`, restart the orchestrator for what's
-  left → verify: nothing blocked without an answer.
-- Bjarne creates the accounts (see the to-do above).
-- Hosting, `docs/plans/19-hosting.md`: the hosting gate on veidi.app → verify:
-  a guest session, an email code via Brevo, events in Neon, CPU per
-  request well under 10 ms. Fails → Workers Paid; OpenNext trouble →
-  Railway.
-- Legal draft reviewed, Impressum values set.
-- Round 6 feel on a phone → verify: a 5-minute session plays a rising
-  note per right answer, the penguin hides on a wrong one, the flower
-  lands in the streak on the summary; with reduced motion nothing flies
-  or blinks; pasting veidi.app into a chat shows the preview image.
-
-**Fri 2 Oct**
-- Test on 2–3 phones, fix blockers → verify: nobody gets stuck without
-  Bjarne explaining; sound plays on an iPhone, also with the silent switch
-  on (or we know it doesn't and say so in Settings).
-- Share the beta with friends → verify: Neon shows new users, the Workers
-  dashboard shows no errors.
+The first two build runs (2026-09-30) merged 00–15, 11b and C1–C7. Their
+logs, the handover and the retro are in `docs/plans/runs/`. The last
+night run (2026-10-01) builds 16–18 and 20–26 plus C8; 19 (hosting) is
+with Bjarne on Thursday evening, beta on Friday 2 October.
 
 ## Graph
 
@@ -69,6 +40,20 @@ graph LR
   P03 & P06 --> P19[19 hosting, with Bjarne]
 ```
 
+The last night's plans (2026-10-01), on top of everything above being
+merged:
+
+```mermaid
+graph LR
+  P20[20 workers-db] --> P16[16 admin-core] & P25[25 retention] & P18[18 e2e]
+  P16 --> P17[17 admin-analytics]
+  P21[21 legal-export, then #53]
+  P22[22 learning-pace] & P23[23 save-login] --> P24[24 ui-pass]
+  P23 --> P18 & P16
+  P26[26 small-fixes]
+  C8[C8 verbatim gaps]
+```
+
 Content lane, runs beside the app lane:
 
 ```mermaid
@@ -78,14 +63,10 @@ graph LR
   C4 & C5 & C6 --> C7[C7 validation]
 ```
 
-Critical path: 00 → 01 → 05 → 09 → 14 → 18. Keep it moving before
-anything else: when one of the 4 slots frees up, the orchestrator picks
-the ready PR closest to the critical path, then app before content.
-
-If the night runs short, cut in this order (from `docs/product.md` Risks): 17
-admin analytics; inside 04 and 13 the five-tap flower drop, then the
-summary flight, then the iPhone install sheet. The living eyes, the kannel
-notes and the link preview stay.
+Critical path of the first runs: 00 → 01 → 05 → 09 → 14 → 18. For the
+last night the order is decided by Bjarne and given in the orchestrator's
+start prompt (`docs/plans/runs/2026-10-01-night-prompt.md`). Nothing is
+cut: what the night doesn't finish, Bjarne continues in the morning.
 
 | # | Plan | Depends on | Lane |
 |---|---|---|---|
@@ -105,11 +86,18 @@ notes and the link preview stay.
 | 13 | [home-progress-screens](13-home-progress-screens.md) | 04 | ui |
 | 14 | [session-wiring](14-session-wiring.md) | 09, 10, 11, 13 | integration |
 | 15 | [legal-pwa](15-legal-pwa.md) | 04 | ui |
-| 16 | [admin-core](16-admin-core.md) | 07, 12 | server + ui |
+| 16 | [admin-core](16-admin-core.md) | 07, 12, 20, 23 | server + ui |
 | 17 | [admin-analytics](17-admin-analytics.md) | 16 | server + ui |
-| 18 | [e2e](18-e2e.md) | 14, 08 | test |
+| 18 | [e2e](18-e2e.md) | 14, 08, 20, 23 | test |
 | 19 | [hosting](19-hosting.md) | 03, 06, accounts | with Bjarne |
-| C1–C7 | [content lane](C-content.md) | 00, 02 | content |
+| 20 | [workers-db](20-workers-db.md) | nothing | server |
+| 21 | [legal-export](21-legal-export.md), then #53 | nothing | server |
+| 22 | [learning-pace](22-learning-pace.md) | nothing | domain |
+| 23 | [save-login](23-save-login.md) | nothing | ui |
+| 24 | [ui-pass](24-ui-pass.md) | 22, 23 | ui |
+| 25 | [retention](25-retention.md) | 20 | server |
+| 26 | [small-fixes](26-small-fixes.md) | nothing | content |
+| C1–C8 | [content lane](C-content.md) | 00, 02 | content |
 
 ## Rules for every plan
 

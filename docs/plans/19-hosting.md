@@ -62,6 +62,28 @@ yet.
 6. (Dropped 2026-09-30: no GitHub backup job, see A2. Backups are Neon's
    restore history and manual snapshots.)
 
+## Decided since this plan was written (2026-09-30 to 2026-10-01)
+
+- The pg connection is per request since plan 20; step 2 picks the
+  production driver, Neon serverless or Hyperdrive (blocked.md "14 workers
+  db connection").
+- Build-time env for Workers Builds, not only runtime secrets:
+  `next.config.ts` imports `src/server/env.ts`, so the build needs
+  `DATABASE_URL`, `BETTER_AUTH_SECRET`, and with `DEPLOY_ENV=production`
+  every production value. `/impressum` is prerendered, so `OPERATOR_*` and
+  `CONTACT_EMAIL` must be build variables too. `NEXT_PUBLIC_COMMIT` comes
+  from the Workers Builds commit variable.
+- `ADMIN_USER_IDS` is required in production but Bjarne has no user id
+  before he signs up: first deploy with a placeholder id, sign up on
+  veidi.app, put his id in, redeploy.
+- `DEPLOY_ENV=production` in the Worker vars; the deploy check curls
+  `/dev/kit` and `/dev/screens` and expects 404 (blocked.md "04 ui-kit
+  06:40").
+- The retention cron trigger (plan 25) runs once on the deployed Worker.
+- Pre-launch checklist, not the beta: switching `signup_mode` to public
+  must also switch `robots.ts` and the robots meta, or the site stays
+  noindex (blocked.md "15 legal-pwa 05:10").
+
 ## Done when
 
 The hosting gate passed, or its failure has a decision (Paid or Railway)

@@ -1,12 +1,12 @@
 # 17 admin-analytics
 
-Wave 5 · depends on 16 · lane `server + ui` · branch `pr/17-admin-analytics` · coder `sonnet`
+Wave 8 · depends on 16 · lane `server + ui` · branch `pr/17-admin-analytics` · coder `sonnet`
 
 ## Goal
 
 Admin sections 4 and 5 from `docs/product.md`: analytics tiles, funnel, 30-day
-active users chart, and content quality. First to be cut if the night runs
-short.
+active users chart, and content quality. Ships in the beta (P10,
+2026-10-01); nothing is cut.
 
 ## Owns
 
