@@ -40,11 +40,11 @@ the JSON; if it needs a change, escalate (24 owns the components).
 
 ## After merge (orchestrator)
 
-Rebase #53 (`pr/legal-review`) onto main. In blocked.md "15 legal-review
-claims-ahead-of-code", set State to "decided: a (Bjarne, 2026-09-30); the
-L4 job is pr/25-retention", and set the privacy page's "Last updated" to
-the merge date. If the rebase changed more than those lines, run
-`/review-pr 53` again. Then `scripts/merge-when-green.sh 53`.
+Rebase #53 (`pr/legal-review`) onto main and drop its change to
+`docs/plans/blocked.md` (take main's file: its "claims-ahead-of-code"
+entry is already on main with State "decided: a"). Set the privacy page's
+"Last updated" to the merge date. If the rebase changed more than those
+lines, run `/review-pr 53` again. Then `scripts/merge-when-green.sh 53`.
 
 ## Done when
 

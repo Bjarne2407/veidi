@@ -18,15 +18,16 @@ Fri 2 Oct 2026.
 | [design/spec.md](design/spec.md) | Tokens, type, components, penguin, motion, round 5 and 6 |
 | [design/mockups/](design/mockups/) | `round-5.html` is the screen reference, `round-6.html` the feel reference; 1–4 are history |
 | [design/brief.md](design/brief.md) | The original brief for the design session (history) |
-| [plans/](plans/README.md) | The build: schedule, graph, one plan per PR, kickoff, blocked questions |
+| [plans/](plans/README.md) | The build: graph, one plan per PR, kickoff, blocked questions, run logs and retros |
 
 ## Reading order
 
 - **New to the project:** product → decisions → architecture.
-- **Plan lead (one plan):** `CLAUDE.md`, your plan file, and only what its
-  "Read first" lists.
-- **Main orchestrator:** `docs/plans/README.md`, `docs/plans/status.md`,
-  `docs/plans/blocked.md`.
+- **Plan lead (one plan):** `CLAUDE.md`, your plan file, what its "Read
+  first" lists, `docs/decisions.md`, and your plan's entries in
+  `docs/plans/blocked.md` (implement-plan Start 2).
+- **Main orchestrator:** its start prompt in `docs/plans/runs/`,
+  `docs/plans/README.md`, `docs/plans/status.md`, `docs/plans/blocked.md`.
 - **Reviewer:** the diff, the plan file, `docs/standards.md`, and for UI PRs
   `docs/design/spec.md` plus the round 5 mockup.
 - **Changing a decision:** edit the row in `docs/decisions.md` and the detail
