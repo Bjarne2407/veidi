@@ -14,105 +14,256 @@ State: plan paused | worked around (how)
 Question: The font (step 2) has to be applied on `<html>` in `src/app/layout.tsx`, which 04 doesn't own (15 owns the root metadata there).
 Options: a) 04 adds the import and `className` on `<html>` only; b) leave the font unapplied until 15.
 Recommendation: a. Two lines, no overlap with the metadata 15 owns.
-State: worked around (a); 15 should keep the `className` when it edits the file.
+State: decided: a, as built; 15 keeps the className. (Bjarne, 2026-09-30)
 
 ## 04 ui-kit · 2026-09-30 04:10
 Question: `--ink-3` (hints, placeholders, labels, footer links) is below WCAG AA 4.5:1 for normal text: light #7C8599 is 3.41 on `--paper`, 3.17 on `--paper-2`; dark #737E95 is 4.26 and 3.80. Axe flags every `--ink-3` text on `/dev/kit` (first: the word-tile hint "Tap the words in order").
 Options: a) keep the spec values and accept the axe findings; b) darken/lighten `--ink-3` to the nearest same-hue value that passes on both paper and paper-2: light #616C83 (4.87 / 4.52), dark #818BA0 (5.06 / 4.52); c) use `--ink-2` for text and keep `--ink-3` for non-text only.
 Recommendation: b. One token change, the look barely moves, and every screen passes AA.
-State: worked around: 04 builds with the spec's `--ink-3`; the kit's axe report lists only these contrast findings until this is decided. Changing it later is one line per theme in `src/app/globals.css`.
+State: decided: b, light #616C83, dark #818BA0 (checked: 4.86/4.51 and 5.08/4.53), in the UI follow-up PR (after 11b merges: D1 ink-3, D2 Estonian size, D7 kit props, American UI text). (Bjarne, 2026-09-30)
 
 ## 04 ui-kit · 2026-09-30 05:00
 Question: The living penguin is a button when tappable and needs an accessible name. The mockups have none (the penguin is unnamed, see spec "Still open").
 Options: a) "Penguin"; b) something that says what a tap does, e.g. "Penguin, tap for a word"; c) wait for the beta group's name.
 Recommendation: a for now; switch to the name once the beta group picks one. It's one default prop in `src/components/kit/live-penguin.tsx` (callers can pass `title`).
-State: worked around (a).
+State: decided: a, "Penguin" until the beta group names it. (Bjarne, 2026-09-30)
 
 ## 04 ui-kit · 2026-09-30 05:40
 Question: "Done when" asks `/dev/kit` to show every component in the spec's Components table (26), but the steps list only the shared primitives, and most of the rest are screen parts that plans 08, 11, 12, 13 and 15 build (top bar, answer box, feedback sheet, code input, chips, stats row, footer links…).
 Options: a) 04 builds all 26 in `src/components/kit` (takes steps from 08/11/12/13/15); b) 04 builds the steps' primitives plus the small shared ones nobody owns (Wordmark, Streak badge, Key badge); the kit page lists the rest with the plan that builds them.
 Recommendation: b. No plan's work moves, and each screen plan still composes from the kit.
-State: worked around (b).
+State: decided: b, as built. (Bjarne, 2026-09-30)
 
 ## 04 ui-kit · 2026-09-30 06:40
 Question: Spec and round 5 differ on three small sizes: the key badge (`.key`) uses 11 px text and a 6 px radius, and the audio button's "slow" label (`.round`) uses 11 px text. The spec's smallest type step is 0.75rem (12 px) and smallest radius `--r-sm` 12 px.
 Options: a) keep the mockup's 11 px / 6 px (HTML wins) and add them to the spec; b) round to the spec scale (12 px text, 12 px radius).
 Recommendation: a; they're tiny labels on key caps where 12 px looks heavy. The spec gets a line for them.
-State: worked around (a, built from the HTML).
+State: decided: a, keep 11 px / 6 px from the HTML; the spec gets a line for them. (Bjarne, 2026-09-30)
 
 ## 04 ui-kit · 2026-09-30 06:40
 Question: The kannel's pure note logic is in `src/client/kannel-notes.ts`, next to `src/client/sound.ts` (the only `src/client` path 04 owns), to keep both under the 300-line limit and testable without Web Audio.
 Options: a) keep the sibling file; b) fold it back into `sound.ts`.
 Recommendation: a. No other plan owns it; plan 14 imports from `sound.ts`.
-State: worked around (a).
+State: decided: a, as built. (Bjarne, 2026-09-30)
 
 ## 04 ui-kit · 2026-09-30 06:40
 Question: `/dev/kit` 404s only when the Worker runs with `DEPLOY_ENV=production`. `src/server/env.ts` defaults it to "local", and nothing sets it for the deployed Worker yet (`wrangler.jsonc` has no such var). Without it, the (static, noindex, data-free) kit page would be public.
 Options: a) plan 19 sets `DEPLOY_ENV=production` in the Worker's vars and curls `/dev/kit` for a 404 as part of its deploy check; b) also exclude `src/app/dev/**` from production builds.
 Recommendation: a (plan 19 already needs the var for env validation to require the production secrets).
-State: open for plan 19; 04 has a unit test for the guard.
+State: decided: a, plan 19 sets DEPLOY_ENV=production in the Worker vars and its deploy check curls /dev/kit and /dev/screens for a 404. (Bjarne, 2026-09-30)
 
 ## C4 unit-01-ellipsis · 2026-09-30
 Question: The unit 1 dialogue has Liis repeat slowly as "Kuidas … läheb?" / "How's … it going?". Is an ellipsis inside a line natural enough as text, and acceptable for the TTS clip?
 Options: keep it; write the line plainly ("Kuidas läheb?") and put "slowly" in the English; drop the line.
 Recommendation: write it plainly; the ellipsis reads oddly and TTS may pause strangely.
-State: worked around (kept as written; C7 reviews it)
+State: decided: write it plainly, "Kuidas läheb?", with "(slowly)" in the English line; built in the naturalness PR (see C7 naturalness-calls). (Bjarne, 2026-09-30)
 
 ## C4 unit-04-dialogue-jump · 2026-09-30
 Question: In the unit 4 dialogue Katrin says "Ma lähen nüüd välja" and "Tšau!", then two lines later she is back in the flat introducing Maria, with no line marking the time jump. Is that acceptable, or does it read as a contradiction?
 Options: a) split into two short scenes; b) cut the goodbye and have Maria arrive while Katrin is still there; c) keep it.
 Recommendation: b, the smallest change; it needs a naturalness check by a native reader.
-State: worked around (kept as written; C7 reviews it)
+State: decided: b, cut Katrin's goodbye so Maria arrives while she is there; Lucas says "Tule sisse" to Maria (sa form), not "Tulge"; built in the naturalness PR. (Bjarne, 2026-09-30)
 
 ## 15 legal-pwa · 2026-09-30 05:10
 Question: The privacy policy and Impressum text are drafts written from `docs/legal.md`; no mockup has legal copy. Does the wording hold?
 Options: a) Bjarne reviews both pages before Friday; b) ship as is.
 Recommendation: a. `/privacy` has one section per item of the Legal checklist (ids listed in the PR body); `/impressum` shows `{{OPERATOR_NAME}}` etc. until the env values are set.
-State: worked around (draft shipped, Bjarne reviews in the morning).
+State: open, left for Bjarne to review before Friday (decision session 2026-09-30). Add to the review: the privacy text on stored progress must mention the per-event UTC offset (A15). Impressum values are set as env vars at hosting (plan 19).
 
 ## 15 legal-pwa · 2026-09-30 05:10
 Question: Step 4 says noindex "while `signup_mode` is `invite`", but reading `app_settings` from the root layout doesn't work in the Worker yet. First OpenNext can't bundle `pg` ("Could not resolve pg-cloudflare", fixable with `serverExternalPackages` in `next.config.ts`). Then every second request hangs and is cancelled ("the Worker's code had hung"), because `src/server/db/client.ts` keeps one `pg` Pool across requests. Plan 19 swaps the driver. Plan 07's `src/server/access.ts` (reads `signup_mode`) isn't merged either.
 Options: a) noindex unconditionally for now (static `robots.ts` disallow + `robots` metadata), and tie it to `signup_mode` once 07 and 19 are in; b) read the DB per request now, breaking every page in the preview until 19; c) wait for 19.
 Recommendation: a. The app stays invite-only until after the beta, so the result is the same; pages stay static. Making it dynamic later: `robots.ts` and the root layout call 07's helper; keep the robots meta in `<head>` (render it in the layout, not via an async `generateMetadata`, which Next 16 streams into `<body>` for browsers and which also pushes the manifest link out of `<head>`).
-State: worked around (a). Before switching `signup_mode` to `public`, someone must do the follow-up above, or the site stays noindex.
+State: decided: a for the beta. On plan 19's pre-launch checklist: switching signup_mode to public must also make robots.ts and the robots meta follow it (the follow-up above), or the site stays noindex. (Bjarne, 2026-09-30)
 
 ## 15 legal-pwa · 2026-09-30 05:10
 Question: The plan asks for icons and the preview image "exported with a script" but no script path is owned. 15 added `scripts/export-brand-images.ts` (Playwright's Chromium, already a devDependency) and a `brand:export` script in `package.json` so knip sees it as an entry. No dependency added.
 Options: a) keep it there; b) move it.
 Recommendation: a.
+State: decided: a, keep scripts/export-brand-images.ts. (Bjarne, 2026-09-30)
 
 ## 13 home-progress-screens · 2026-09-30 10:00
 Question: The plan says first visit has "one Start button, disclaimer line", but round 5 screen 1 has Start plus a quiet "I already have progress" and no disclaimer. product.md wants a disclaimer on the first screen, with no fixed wording.
 Options: a) follow the HTML (Start + quiet "I already have progress") and add the disclaimer using the settings credit's existing words "Phrases are written with AI help and checked automatically, not by a native speaker."; b) drop the quiet button; c) wait for new copy.
 Recommendation: a. The HTML wins (UX5), Start stays the only main action, and the disclaimer reuses agreed copy.
-State: worked around (a).
+State: decided: a, as built. (Bjarne, 2026-09-30)
 
 ## 13 home-progress-screens · 2026-09-30 10:00
 Question: Home's sub line has one mockup wording, "Welcome back. 12 reviews and a new lesson are ready." There is no copy for no new lesson, one review, or nothing due.
 Options: a) derive grammatical variants from the same sentence ("12 reviews are ready.", "1 review and a new lesson are ready.", "A new lesson is ready.", plain "Welcome back." when nothing is due); b) wait for copy.
 Recommendation: a. Same words, only number and the missing half change.
-State: worked around (a).
+State: decided: a, as built. (Bjarne, 2026-09-30)
 
 ## 13 home-progress-screens · 2026-09-30 10:20
 Question: Home's word of the day in round 5 has one round speaker button. The kit's `AudioButton` (04, `src/components/kit/`, not owned by 13) always renders the play and "slow" pair.
 Options: a) use the kit pair as is; b) 04's owner adds a `slow={false}` prop so home can show the single button; c) 13 draws its own single button.
 Recommendation: b, as a small follow-up to the kit; until then a.
-State: worked around (a).
+State: decided: b, `slow={false}` on AudioButton in the UI follow-up PR (after 11b merges: D1 ink-3, D2 Estonian size, D7 kit props, American UI text); home switches to it there. (Bjarne, 2026-09-30)
 
 ## 13 home-progress-screens · 2026-09-30 10:40
 Question: The summary's streak line "Today's petal. 3 more for a full week." has no wording for the seventh petal (week complete).
 Options: a) "Today's petal." alone; b) new copy for a full week, e.g. a line about the full flower.
 Recommendation: b is nicer but is a copy decision; a until Bjarne writes it.
-State: worked around (a).
+State: decided: b, the full-week line is "Täis nädal! A whole week, a whole flower."; built in the UI follow-up PR. (Bjarne, 2026-09-30)
 
 ## 13 home-progress-screens · 2026-09-30 11:00
 Question: Round 5 shows an active unit as "Unit 4, 60% steady" and on day one as "Unit 1, just started" (5%). Where does one switch to the other?
 Options: a) under 10% steady reads "just started"; b) only at 0%; c) another threshold.
 Recommendation: a. It matches both mockup rows. One constant in `src/components/progress/progress-copy.ts`.
-State: worked around (a).
+State: decided: a, under 10% steady. (Bjarne, 2026-09-30)
 
 ## 13 home-progress-screens · 2026-09-30 11:20
 Question: The iPhone install sheet needs a controlled `open` (the app decides when to show it), but the kit's `Sheet` (`src/components/ui/sheet.tsx`, 04) opens only from its own trigger.
 Options: a) 13 builds `install-sheet.tsx` on `@base-ui/react/dialog` (already a dependency) with the Sheet's classes copied; b) 04's owner adds `open`/`onOpenChange` to `Sheet` and 13 switches to it.
 Recommendation: b as a follow-up; one file changes in 13.
-State: worked around (a).
+State: decided: b, controlled open/onOpenChange on Sheet and install-sheet switches to it, in the UI follow-up PR (after 11b merges: D1 ink-3, D2 Estonian size, D7 kit props, American UI text). (Bjarne, 2026-09-30)
+
+## 02 content-build · 2026-09-30 04:03
+Question: 02 content-build: pre-commit eslint job fails on any commit that stages src/generated/content.ts (eslint-ignored file passed by name → "File ignored" warning → --max-warnings=0 fails). Step 5 is verified but can't be committed. How should generated files pass the lefthook eslint job?
+Options: A: add `--no-warn-ignored` to the eslint job in lefthook.yml (one flag, ignore list in eslint.config.mjs stays the only source of truth; changing a gate, so it needs your OK; the plan lead's attempt was blocked as a gate change); B: add `exclude: ["src/generated/**"]` to that lefthook job (same effect, second copy of the ignore list); C: gitignore src/generated and run content:build before next build in CI (CI then needs ffmpeg and network whenever a clip is missing).
+Recommendation: A, it's one flag, fixes it for every future generated file, and keeps eslint.config.mjs as the only ignore list.
+State: resolved by #18 (option A, `--no-warn-ignored` on the lefthook eslint job); src/generated/content.ts committed in #19.
+
+## 01 srs · 2026-09-30 04:11
+Question: Plan 01's "Done when" wants "nothing outside srs.ts imports ts-fsrs" enforced by lint, but eslint.config.mjs allows every external module everywhere (boundaries policy `origin: external`); a probe file in src/domain importing ts-fsrs lints clean. The config belongs to 00/harness, not 01.
+Options: A: add a `no-restricted-imports` rule for `ts-fsrs` on `src/**` with an override allowing `src/domain/srs.ts` (5 lines, harness PR); B: leave it to review and grep; C: let 01 edit eslint.config.mjs.
+Recommendation: A, a small harness PR, since .claude/rules/domain.md already claims the rule exists.
+State: resolved by #21 (option A, no-restricted-imports for ts-fsrs outside src/domain/srs.ts)
+
+## 03 auth · 2026-09-30 04:15
+Question: PR #17 still has 1 blocking review finding after 2 fix rounds (D9 limit). Security lens, round 3: `/email-otp/send-verification-otp` with `type: "email-verification"` answers fast for unknown emails and slow (awaits the Brevo send) for existing users, so response timing reveals which emails have a Veidi account. Rounds 1–2 fixed the reset-path mail bomb, plain-text OTP storage, the Kelvin-sign per-email bypass and the forget-password status oracle.
+Options: A: allow only `type: "sign-in"` in the before hook and in `sendVerificationOTP` (sign-in mails new and existing addresses alike, so no timing gap; nothing in plan 03 uses email-verification, since sign-in by code already sets emailVerified), then one more review; B: keep email-verification and make it constant-time (mail in the background for both cases); C: accept the timing leak for the beta.
+Recommendation: A. It's a small change in src/server/auth/index.ts plus swapping the closed-paths test, and no plan needs verification codes. Allow a third fix round for #17: worktree ../veidi-wt/03-auth, lead session resumable with `claude --resume 2436eb8a-3ab3-4a53-b379-de107db93099`.
+State: decided: A, plus a third fix round for #17 (explicit exception to E9's 2-round cap), then /review-pr. The round does: (1) allow only `type: "sign-in"` in the before hook and in `sendVerificationOTP`, swap the closed-paths test so email-verification gets the same 400 as forget-password; (2) forward Better Auth's refreshed session cookie from `requireSession` so the 90-day rolling session (A5) also rolls in the browser; (3) rename the "case and spacing" test to case only (drop or test the `.trim()`), and add a `customRules` limit for `/sign-in/anonymous` (about 10 per hour per IP); (4) code email becomes draft B: subject "Your Veidi code: 123456"; body "Someone asked to sign in to Veidi (veidi.app) with this email address." / "Your code is 123456" / "It is valid for 10 minutes." / "If this wasn't you, you can ignore this email. Nothing happens unless the code is entered." / footer "Veidi · <CONTACT_EMAIL>" (the Impressum's address; footer line left out when unset). No links, no other content. Email verification is legally covered by the sign-in code (research 2026-09-30: no German duty for a free no-marketing account; the account exists only after the inbox owner types the code). Shorter admin sessions go to plan 16 later, not this round. (Bjarne, 2026-09-30)
+
+## 01 srs · 2026-09-30 04:40
+Question: Review of #20 blocks on the fixture path: plan 01 owns `src/domain/__fixtures__/`, but `unicorn/filename-case` in eslint.config.mjs rejects that folder for the linted `old-fsrs.mjs` (an inline disable can't silence the directory check), so #20 uses `src/domain/fixtures/`. #20 also adds `src/domain/srs.parity.test.ts` (srs.test.ts hit max-lines 300), which isn't in 01's Owns.
+Options: A: harness adds `src/**/__fixtures__/**` to eslint `globalIgnores` (1 line; plan 11 will hit the same rule with `src/components/exercise/__fixtures__/`), then 01 moves back with a `git mv` and Owns gains `srs.parity.test.ts`; B: amend 01's Owns to `src/domain/fixtures/` + `srs.parity.test.ts` and keep #20 as is (two fixture folder names in src/domain, since 05 uses `__fixtures__`); C: 01 edits eslint.config.mjs itself.
+Recommendation: A, the fixture folder name is used by three plans and the lint rule should allow it once.
+State: resolved by #22 (option A, `__fixtures__` allowed in unicorn/filename-case); #20 moves the fixtures back
+
+## 01 srs · 2026-09-30 04:40
+Question: `dayKey` (and so `review`/`retrievability`) reads the runtime's local time zone, as the old app did. Replaying one log on devices in different zones (travel, a laptop set to Berlin) gives different elapsed days for answers near 4 am, so S, D and due times differ per device, against "each client replays and gets the same result". The frozen contracts have no zone field.
+Options: A: store the user's IANA zone in settings and pass it to dayKey (contract change in `src/contracts`); B: store the UTC offset on each answer event (contract change, exact replay); C: accept it as the old app did and document it.
+Recommendation: B for exact replay, or C for the beta if a contract change is too much now; your call, it's architecture.
+State: decided: B, now, before 05 starts. Every event (not only answers, since streak and daily time use `time` events) gets a required top-level UTC offset in minutes at the moment it happened (e.g. 180 for EEST); no fallback needed, there is no real data yet. `dayKey`/`daysBetween` and the srs functions take the offset instead of reading the runtime zone. Landed by the orchestrator as one small contract PR after #20 merges (exception to the frozen contracts, B2), through /review-pr and merge-when-green; 05 starts after it. "Today" for the planner and home screen still uses the device's current zone. (Bjarne, 2026-09-30)
+
+## 01 srs · 2026-09-30 04:42
+Question: PR #20 still has 1 blocking review finding after 2 fix rounds (D9 limit). Tests lens, round 3: plan step 5 wants the wrapper run with fuzz off and S, D and interval to match the old scheduler within 1e-6. The wrapper hard-codes `enable_fuzz: true` (seeded by event id), so the parity test never runs it unfuzzed. Three day-interval mismatches are labelled FUZZ with nothing proving fuzz caused them; a real interval-rule change (e.g. 7 → 6 days) could hide inside the fuzz window. Rounds 1–2 fixed the fixture paths and pinned the sub-2.5-day rows.
+Options: A: give the internal ts-fsrs setup a fuzz flag (on in `review`, off in a test-only path inside srs.ts, frozen interface unchanged) and assert unfuzzed parity to 1e-6 on every row; B: pin the fuzz-off interval per mismatching row by computing it in the test from the old scheduler plus ts-fsrs's documented rules; C: accept the current fuzz-window test for the beta.
+Recommendation: A, if a non-exported fuzz flag counts as keeping the frozen interface; allow a third fix round for #20 (worktree ../veidi-wt/01-srs, lead session resumable with `claude --resume 12660cdf-ca2c-4bc4-a10c-dde7eb449367`).
+State: decided: C, accept the current fuzz-window test for the beta, no third fix round. The blocking finding is overridden: old progress is not imported (architecture.md), 105 of 121 replayed answers match to the ms, 13 differ only by ts-fsrs's documented learning-step rules (Hard 6 min vs 5.5 or 10), 3 are the fuzz rows (figure corrected after merge; the decision is unchanged), and the worst case is a 5–6 instead of 7 day interval. Lead rebases #20 onto main and adds the review notes' PR-body items (fuzz deviation from step 5 and the 2-day gap on u01-5-06, `pnpm test:cov` numbers for srs.ts and days.ts, the DST due-a-day-early edge case as a known difference). No code changes. Then the orchestrator removes `review:blocking` with a PR comment citing this entry and merges with merge-when-green. A fuzz-off parity test is an optional post-beta follow-up. (Bjarne, 2026-09-30)
+
+## 11 exercise-screens · 2026-09-30 05:58
+Question: Step 7 asks for a shadowing step (`Lesson.shadow`, product.md "Session end: shadowing"), but round 5, round 6 and the spec have no screen, layout or copy for it.
+Options: A: design it (label, how lines play, whether the learner records or just repeats, the button that ends it) and 11 or 14 builds it later, about one component plus a test; B: drop shadowing from the beta; C: a plain phrase list reusing the lesson intro's PhraseRow with a "Done" button, with the copy still needing sign-off.
+Recommendation: C for Friday, since it reuses finished parts, once someone signs off on a label and a button word.
+State: decided: port the old app's shadowing (learn-estonian/app/main.mjs doShadow) into the Veidi look, built in a new PR 11b (see the 11 exercise-screens · 06:21 entry). Up to 2 `Lesson.shadow` lines from today's lessons (fallback: one seen item), one card each: label "Shadowing · speak along with the audio, three times", the Estonian line, note "Copy the melody and the long sounds, not only the words. Start slow, then normal speed.", the kit's audio pair (autoplays slow), button "Done". No recording. (Bjarne, 2026-09-30)
+
+## 11 exercise-screens · 2026-09-30 05:58
+Question: Step 6 asks for dialogue comprehension questions, a score and audio per line, but round 5's dialogue has only the lines, "Play all", "Hide English" and "Done". `Dialogue.questions` exists in the contract.
+Options: A: design the question UI (option buttons, right and wrong states, score copy such as "2 of 3") and 11 adds it; B: questions are not shown in the beta; C: reuse the sound-drill option cards and sheet, with only the score copy needing sign-off.
+Recommendation: C, since the parts exist and only the score line is new copy.
+State: decided: port the old app's listening flow (main.mjs doDialogue) into the Veidi look, built in PR 11b. Listen screen: "Listen to the whole conversation. Don't read along: the text comes after the questions.", "Play conversation" (autoplays), "To the questions". Then per question: "Question N of M", the question, options as the sound drill's option cards (right in cornflower, wrong marked), "Hear it again", "Next" enabled after a pick. Then the round-5 dialogue screen as the transcript with per-line audio and the score line "N of M right", button "Continue". Records the `dialogue` event with score/of. (Bjarne, 2026-09-30)
+
+## 11 exercise-screens · 2026-09-30 05:58
+Question: The spec and plan 11's "Done when" say the Estonian text is the largest thing on every exercise screen, but round 5 (which wins over the spec) sizes the English prompt above it. At 375 px the word tiles are 20 against a 24 prompt; typing, cloze and dictation are 24 against 24; the lesson intro phrases are 20 against a 32 English title; the dialogue is 20 against a 32 title. Only the sound drill (32) meets the rule.
+Options: A: keep the mockup sizes and drop or relax the rule; B: follow the rule, with tiles and the typed answer at `--t-2xl` (32) and prompts staying at 24, a change of a few classes in `src/components/exercise`; C: shrink English prompts to `--t-lg`.
+Recommendation: B for the exercise cards, which is what the rule is for; keep the lesson intro and dialogue titles as in the mockup.
+State: decided: B, tiles and the typed answer at --t-2xl on the exercise cards, intro and dialogue titles as mocked, in the UI follow-up PR (after 11b merges: D1 ink-3, D2 Estonian size, D7 kit props, American UI text). (Bjarne, 2026-09-30)
+
+## 11 exercise-screens · 2026-09-30 05:58
+Question: The sound drill's feedback line explains the sound ("õ sits between o and u, …" when right, "For õ the lips stay spread, …" when wrong), but `SoundPair` in the frozen contract has no field for it. `Lesson.sound.note` is HTML for the intro.
+Options: A: add right and wrong notes per sound tag to content (a contract change); B: a small map from sound tag to notes kept in the UI or content build outside the contracts; C: no note line in the beta.
+Recommendation: B for the beta, so there's no contract change, with the content lane writing the lines.
+State: decided: B: a small data file outside src/contracts maps each sound tag (s:length, s:o-tilde, s:umlaut, s:r-sound, s:stops) to a right and a wrong note (American English), written by a content PR (pr/content-sound-notes, coder opus, seeded with the mockup's õ lines); plan 14 reads it and passes `notes` to SoundDrillCard. (Bjarne, 2026-09-30)
+
+## 11 exercise-screens · 2026-09-30 05:58
+Question: Step 1's "recall step" in the lesson intro has no mockup or copy. The intro in round 5 ends with "Practise these".
+Options: A: "Practise these" is the recall step (the lesson's items come back as cards via the planner); B: an in-intro recall (for example English hidden until tapped), which needs design and copy.
+Recommendation: A. It matches the mockup and the planner already schedules the lesson's items.
+State: decided: A, "Practise these" is the recall step (text becomes "Practice these", P14). (Bjarne, 2026-09-30)
+
+## 11 exercise-screens · 2026-09-30 05:58
+Question: The leave sheet says "You're N minutes in." There is no singular copy for 1 minute.
+Options: A: "You're 1 minute in."; B: never show the sheet before 2 minutes.
+Recommendation: A, as plain English.
+State: decided: A, "You're 1 minute in." for 1; built in the UI follow-up PR. (Bjarne, 2026-09-30)
+
+## 11 exercise-screens · 2026-09-30 07:10
+Question: Two review notes on #30 need paths that plan 11 doesn't own. (1) Nothing makes the exercise layout follow the on-screen keyboard. `src/app/layout.tsx` has no `viewport.interactiveWidget` and nothing reads `visualViewport`, so in iPhone Safari the keyboard may cover the letter bar and Check. (2) Round 5 turns the word-tile sentence box cornflower on right and red with a nudge on wrong, but the kit's `TileTray` (plan 04) has no `state` prop.
+Options: A: plan 14 sets `interactiveWidget: "resizes-content"` in layout.tsx plus a `visualViewport` offset in the session shell, checked on a real iPhone, and a small follow-up adds `state` to `TileTray`; B: accept both for the beta.
+Recommendation: A for the keyboard (it decides whether typing works on a phone). For the tile box, A if there's time, otherwise B.
+State: decided: A: plan 14 sets interactiveWidget resizes-content plus a visualViewport offset, checked on a real iPhone; TileTray `state` in the UI follow-up PR (after 11b merges: D1 ink-3, D2 Estonian size, D7 kit props, American UI text) if time allows before Friday, else after. (Bjarne, 2026-09-30)
+
+## C5 units-05-08 · 2026-09-30 06:55
+Question: Unit 7 asks for a free table as "Kas täna on vaba laud?" (item c07-3-07 and the u07-dialogue opening line). It is grammatical, but the usual phrasing is "Kas teil on täna vaba laud?", which needs the adessive from unit 9. Is the unit 7 wording natural enough to ship?
+Options: a) keep it as is (no cost, may sound slightly off to natives); b) use "Kas mõni laud on täna vaba?" (adds mõni, not yet taught); c) keep "Kas teil on täna vaba laud?" as a fixed chunk explained in a hint, ahead of unit 9 (small sequencing exception).
+Recommendation: c. It's what a learner will actually hear and say on the phone, and chunks before their grammar already happen in units 1–4.
+State: decided: c, "Kas teil on täna vaba laud?" as a fixed chunk with a hint, item c07-3-07 and the dialogue opening line; built in the naturalness PR. (Bjarne, 2026-09-30)
+
+## 11 exercise-screens · 2026-09-30 06:21
+Question: PR #30 still has 5 blocking review findings after 2 fix rounds (D9 limit). 4 are the design gaps lead11 already escalated above ("Step 6" dialogue comprehension questions, score and per-line audio; "Step 7" shadowing step): round 5/6 and docs/ have no mockup or copy for either, and all three lenses block on them every round. 1 is new (design): on the lesson intro at lg the "Practise these" button sits bottom left because `lg:justify-self-end` has no effect in a flex column (src/components/exercise/lesson-intro.tsx:65). Rounds 1–2 fixed the play-all double advance, Enter on tiles, focus after Check, the feedback bar layout, the flex-1 wrapper and the md breakpoint.
+Options: A: decide the questions/score and shadowing UI (answer the two Step 6 / Step 7 entries above), then allow a third fix round that builds them plus the one-line alignment fix; B: cut questions/score and shadowing from plan 11 (move them to a later plan) so #30 merges after the alignment fix; C: merge #30 as is with those parts deferred.
+Recommendation: B for tonight's graph (14 is blocked on 11), then A as its own plan once the design exists. Worktree ../veidi-wt/11-exercise-screens, lead session resumable with `claude --resume 75c9d105-1d01-4bd4-ba73-cdb0c46bd9fa`.
+State: decided: split. #30 gets a third fix round (explicit exception to E9) for the lesson-intro "Practise these" alignment only, then /review-pr; findings about the missing questions/score and shadowing are out of scope for #30 (they move to 11b) and are not blocking. Then a new PR 11b (branch pr/11b-dialogue-shadowing, new files in src/components/exercise/ plus their tests, coder sonnet) builds the listening quiz and shadowing exactly as decided in the Step 6 and Step 7 entries above, with its own review rounds. Plan 14 wires both. (Bjarne, 2026-09-30)
+
+## C6 unit-09-naturalness · 2026-09-30 07:40
+Question: Are these unit 9 lines natural enough? "Ütle talle tervist!" is taught as a set phrase and "talle külla" appears only in the dialogue, both slightly beyond the grammar note; "Kas sa tuled täna peole?" and "Väga tore!" read a little plain.
+Options: keep as written; rephrase the flagged lines in a fix PR after C7.
+Recommendation: keep; all are correct Estonian, and C7's back-translation will show if any confuses.
+State: decided: keep as written, except what C7 naturalness-calls changes. (Bjarne, 2026-09-30)
+
+## C6 unit-10-naturalness · 2026-09-30 07:40
+Question: Unit 10 lines a native speaker should check: "Jah, ma joon." (reply to "Joo palju teed!"; "Jah, joon küll" is more natural but küll comes later), "Mida sulle meeldib teha?" (vs spoken "Mis sulle meeldib teha?"), "Mul on nälg." (vs colloquial "Mul on kõht tühi"), and the kurk/kurg sound pair, whose final-stop difference is subtle.
+Options: keep as written; switch to the more colloquial forms; replace the kurk/kurg pair.
+Recommendation: keep; each is correct and fits the pattern the unit teaches.
+State: decided: keep as written, except what C7 naturalness-calls changes. (Bjarne, 2026-09-30)
+
+## C6 unit-11-naturalness · 2026-09-30 07:40
+Question: Unit 11 word order and phrasing: "Mitmendal mail kontsert on?" (vs "... on kontsert?") and "Mis kuupäev laupäeval on?" in the dialogue.
+Options: keep as written; move "on" before the subject.
+Recommendation: keep; both orders are used.
+State: decided: keep as written, except what C7 naturalness-calls changes. (Bjarne, 2026-09-30)
+
+## C6 unit-12-naturalness · 2026-09-30 07:40
+Question: Unit 12 lines to confirm: "Me nägime metsas põtra." (partitive with nägema), "Kuidas sa sinna sõitsid?" (chosen over the more idiomatic "Kuidas sa sinna said?" to practise sõitma), "Kas sa jääd siia?" (meaning leans on context).
+Options: keep as written; switch to "said"; add context to the "jääd" line.
+Recommendation: keep; all are correct, and the choices serve the lesson.
+State: decided: keep as written, except what C7 naturalness-calls changes. (Bjarne, 2026-09-30)
+
+## C7 naturalness-calls · 2026-09-30 08:05
+Question: C7 found 14 distinct "grammatical but maybe odd" lines it must not decide (19 `judgement` rows in `content/pipeline/validation.md`, PR #33, because some lines show under two checks; "to go" is in C7 english-variety): u09 dialogue, Kadri and Daniel reappear with a different backstory than in unit 03 (should recurring names keep theirs? also a blocking finding); u01-2-03 note "no separate word for it"; u02 dialogue "Me oleme valmis." as a class opener; kali glossed "kvass"; u04 dialogue scene jump and "Tulge sisse. Palun istuge." to one peer; u05-3 sound "English r can sound like l"; u05 dialogue seller calling stock "vana"; c07-3-07 "Kas täna on vaba laud?" vs "Kas teil on täna vaba laud?"; u10-3 "Estonians rarely say plus or minus"; c11-3-08 "Mitmendal mail kontsert on?"; u11 dialogue "reedel õhtul" vs u12 "reede õhtul"; u11 dialogue "Then the cinema is my present!"; u12 dialogue "My sister has her birthday on Saturday."
+Options: A: a native speaker goes through the list once and marks keep/change (an hour); B: keep all as written (no cost now, risk of odd lines shipping); C: fix PRs rewrite them on the reviewers' suggestions (fast, but that is the rewrite-on-a-hunch the plan forbids).
+Recommendation: A, and the fix PRs for blocking findings pick up whatever is marked "change".
+State: decided: no native-speaker review (P7). One content PR (pr/fix-naturalness) changes exactly these: u01 dialogue ellipsis line plain; u04 dialogue scene jump (C4 entry); c07-3-07 and u07 dialogue to "Kas teil on täna vaba laud?" as a chunk; "reede õhtul" in both u11 and u12; u11 English "Then the movie's on me!"; u12 English "It's my sister's birthday on Saturday."; u05-3 sound note "can sound like l" softened to "can sound unclear". Everything else in this list is kept as written (Kadri/Daniel is handled in C7 blocking-fixes). (Bjarne, 2026-09-30)
+
+## C7 english-variety · 2026-09-30 08:05
+Question: The course writes British English (flat, mum, colour, bill) but unit 06 has American "For here or to go?", and c11-3-16 gives "teisel korrusel" as "second floor", which is one floor too high in British English. Which variety is the target?
+Options: A: British throughout (change "to go" to "take away" and the floor to "first floor" or add a note on Estonian floor numbers); B: American throughout (change flat/mum/colour…, many items); C: allow both, add a floor-numbering note.
+Recommendation: A, it's two small fixes and matches almost everything already written.
+State: decided: B, American English throughout, content and app text, and for all future content (decisions.md P14). "For here or to go?" stays. c11-3-16 keeps "second floor" (correct in American English) and gets a note that Estonians count the ground floor as the first. One content PR sweeps the 12 units (flat → apartment, mum → mom, colour → color, bill → check, centre → center, …; English side only, no Estonian changes) and one small UI PR sweeps screen text ("Practise these" → "Practice these", …). Mockup wording still wins (UX5) except for spelling and word choice. (Bjarne, 2026-09-30)
+
+## C7 eslint-venv · 2026-09-30 08:05
+Question: The Vabamorf venv the plan puts at `scripts/content/morph/.venv` holds .js files from pip packages, and `pnpm lint` then fails on 51 problems in it. The fix is one line in `eslint.config.mjs` (not owned by C7).
+Options: A: add `"**/.venv/**"` to `globalIgnores` in `eslint.config.mjs`; B: move the venv outside the repo (changes the plan); C: delete the venv after each run (current workaround).
+Recommendation: A, one line, whoever owns the lint config next.
+State: resolved by #34 (option A, `**/.venv/**` in eslint globalIgnores)
+
+## C7 coverage-open · 2026-09-30 09:10
+Question: Two C7 checks are unfinished in PR #33. Coverage of the EKI A1 list was not run for any unit (the lists live only in the main checkout's gitignored `content/_internal/`; copying them into the C7 worktree was declined). The open-web verbatim search was not run for units 03, 06, 09, 12 and only partly for 08, 11 (search cap). `validation.md` marks both under "Open items".
+Options: A: after merge, a fresh C7 session in the main checkout runs coverage (numbers only to `content/_internal/coverage.md`) and the verbatim web layer for those six units, then replaces the `open` lines; B: allow copying the lists into C7 worktrees and rerun in this PR; C: drop coverage from C7 (changes the plan).
+Recommendation: A, it keeps the lists in one place and can run together with the C7 rerun after the fix PRs.
+State: decided: A, extended. After the four C7 fix PRs merge, one fresh session in the main checkout (where `content/_internal/` is) runs: (1) coverage of the EKI A1 list, numbers and missing words only in the gitignored `content/_internal/coverage.md` (L7: no list content in git); (2) the verbatim open-web layer for units 03, 06, 08, 09, 11, 12 and the fixed units; (3) a new cast check: our recurring characters (names, origins, roles, relations) against the casts of Keeleklikk, Keeletee, "E nagu Eesti" and "Tere!"; a matching cast is a blocking finding. Results replace the `open` lines in `content/pipeline/validation.md` in one small PR; new blocking findings become fix PRs like the first five. Missing A1 words are recorded only; adding vocabulary is a later content decision for Bjarne. (Bjarne, 2026-09-30)
+
+## C7 blocking-fixes · 2026-09-30 11:00
+Question: How to fix the 5 blocking findings in `content/pipeline/validation.md` (PR #33)?
+Options: one small `fix(content)` PR per unit (07, 08, 09, 11) with the fixes below; or rewrite more broadly.
+Recommendation: the four small PRs.
+State: decided: four PRs, one lead each, through review and merge-when-green, then C7's checks rerun on those units. (1) unit 07 sound pair and note: replace "vanna" with a real short/long n pair (e.g. lina / linna or kana / kanna), checked with Vabamorf. (2) unit 08 grammar u08-1: add one or two plain sentences on what a case is (Estonian has 14, learned one at a time) before "the genitive". (3) unit 08 u08-2: point to unit 2's "Ma olen pärit Austraaliast" instead of the removed unit 1 item. (4) unit 09 dialogue lines 9–10: keep Kadri and Daniel, make the backstory agree with unit 03 (Daniel's parents live in Nigeria, his sister in Tartu). (5) unit 11 c11-3-16: superseded by the English-variety decision (American): keep "second floor", add a note that Estonians count the ground floor as the first. (Bjarne, 2026-09-30)
+
+## A15 last-review-offset · 2026-09-30 11:20
+Question: PR #36 (A15): the frozen `SrsCard` has no field for the last review's UTC offset, so `review()` and `retrievability()` read the last review at the current answer's offset. After a review between 4 and 5 am followed by a DST switch or a trip, elapsed days can be one higher, once. Replay stays identical on every device.
+Options: accept (pinned in srs.ts header and the test "reads the last review at the new answer's offset"); add `lastReviewOffsetMin` to `srsCardSchema` (another contract change while 05 builds on it).
+Recommendation: accept.
+State: decided: accept, no further contract change. (Bjarne, 2026-09-30)
