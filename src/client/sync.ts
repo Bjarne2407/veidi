@@ -2,8 +2,15 @@
 // browser comes online, on an interval and when the page is hidden. Events
 // leave the queue only after a 2xx, and the server ignores duplicates, so a
 // retry or a double send is always safe.
-import { MAX_EVENTS_PER_BATCH, type PostEventsRequest } from "@/contracts/api";
+import {
+  getEventsResponseSchema,
+  MAX_EVENTS_PER_BATCH,
+  type PostEventsRequest,
+} from "@/contracts/api";
+import type { Content } from "@/contracts/content";
 import type { ProgressEvent } from "@/contracts/events";
+import type { ProgressState } from "@/contracts/progress";
+import { replay } from "@/domain/reducer";
 
 import { type EventQueue, queue as sharedQueue } from "./queue";
 
@@ -233,4 +240,49 @@ export function createSync(options: SyncOptions = {}): Sync {
     backoffBaseMs: options.backoffBaseMs ?? 2000,
     backoffMaxMs: options.backoffMaxMs ?? 60_000,
   });
+}
+
+export interface LoadOptions {
+  content: Content;
+  queue?: EventQueue;
+  fetch?: typeof fetch;
+  url?: string;
+}
+
+export interface LoadedProgress {
+  /** Server and pending events, one per id, ordered by at then id. */
+  events: ProgressEvent[];
+  state: ProgressState;
+  /** False when the server copy could not be fetched and only the outbox was replayed. */
+  isServerLoaded: boolean;
+}
+
+async function fetchServerEvents(doFetch: typeof fetch, url: string): Promise<ProgressEvent[]> {
+  const res = await doFetch(url);
+  if (!res.ok) throw new Error(`GET ${url} failed with ${res.status}`);
+  return getEventsResponseSchema.parse(await res.json()).events;
+}
+
+/**
+ * Loads the progress: the server's events plus the outbox, deduped by id (the
+ * server copy wins), replayed into a state. A pending event the server has not
+ * seen yet still counts, so an answer never disappears between flushes.
+ */
+export async function loadProgress(options: LoadOptions): Promise<LoadedProgress> {
+  const doFetch = options.fetch ?? ((...args: Parameters<typeof fetch>) => fetch(...args));
+  const pending = await (options.queue ?? sharedQueue()).pending();
+  let server: ProgressEvent[] = [];
+  let isServerLoaded = true;
+  try {
+    server = await fetchServerEvents(doFetch, options.url ?? "/api/events");
+  } catch (error) {
+    // Offline or a bad response must not block the app: show what the outbox
+    // has. The hook retries the load when the browser comes back online.
+    console.warn("Could not load events from the server, using pending events", error);
+    isServerLoaded = false;
+  }
+  const byId = new Map<string, ProgressEvent>();
+  for (const e of [...pending, ...server]) byId.set(e.id, e);
+  const events = [...byId.values()].sort(byAtThenId);
+  return { events, state: replay(events, options.content), isServerLoaded };
 }
