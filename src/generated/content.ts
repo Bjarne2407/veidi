@@ -6011,8 +6011,9 @@ export const content = {
             },
             {
               "id": "c07-3-07",
-              "et": "Kas täna on vaba laud?",
+              "et": "Kas teil on täna vaba laud?",
               "en": "Is there a free table today?",
+              "note": "A chunk. Literally: do you have a free table today? teil means at you (polite); unit 9 shows how Estonian says have.",
               "cloze": "laud",
               "hint": "table",
               "tags": [
@@ -6022,8 +6023,9 @@ export const content = {
               ],
               "words": [
                 "kas",
-                "täna",
+                "teie",
                 "olema",
+                "täna",
                 "vaba",
                 "laud"
               ]
@@ -6080,7 +6082,7 @@ export const content = {
           },
           {
             "who": "Aisha",
-            "et": "Tere! Kas täna on vaba laud?",
+            "et": "Tere! Kas teil on täna vaba laud?",
             "en": "Hello! Is there a free table today?"
           },
           {
@@ -11931,8 +11933,8 @@ export const audio = {
   "Kas te räägite inglise keelt?": "/audio/143e1734641a.m4a",
   "Kas te saaksite aeglasemalt rääkida?": "/audio/4f0a74cd51a7.m4a",
   "Kas te saaksite natuke oodata?": "/audio/e480a0455f3e.m4a",
+  "Kas teil on täna vaba laud?": "/audio/01687736aaf7.m4a",
   "Kas teile meeldib Eesti?": "/audio/a7f86d10cdc2.m4a",
-  "Kas täna on vaba laud?": "/audio/aaeddd7bab42.m4a",
   "Kass on laua all.": "/audio/475fad21234b.m4a",
   "Kell on juba pool üksteist!": "/audio/ba2d7f9bc34d.m4a",
   "Kell on kolm.": "/audio/6f8dcdda4c3c.m4a",
@@ -12598,7 +12600,7 @@ export const dialogueAudio = {
   ],
   "u07-dialogue": [
     "/audio/ff661e1d8800.m4a",
-    "/audio/917011f1d6dd.m4a",
+    "/audio/757ae5e7e046.m4a",
     "/audio/d3a76e47f3c2.m4a",
     "/audio/1abec7f2e656.m4a",
     "/audio/d952a69e46ee.m4a",
