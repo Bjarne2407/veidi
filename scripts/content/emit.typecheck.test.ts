@@ -16,6 +16,7 @@ afterAll(() => {
 });
 
 const tags = { "t:greet": "Greetings", "t:food": "Food" };
+const notes = { "s:vowels": { right: "Heard it.", wrong: "Listen again." } };
 
 function diagnose(source: string, name: string): string[] {
   const file = path.join(dir, `${name}.ts`);
@@ -39,12 +40,12 @@ function diagnose(source: string, name: string): string[] {
 
 describe("renderContent output", () => {
   it("typechecks a two-unit fixture against the Content contract", { timeout: 60_000 }, () => {
-    expect(diagnose(renderContent(twoUnits, tags), "ok")).toEqual([]);
+    expect(diagnose(renderContent(twoUnits, tags, notes), "ok")).toEqual([]);
   });
 
   it("fails to typecheck when a unit is missing its goal", { timeout: 60_000 }, () => {
     const broken = structuredClone(twoUnits);
     Reflect.deleteProperty(broken[0]!, "goal");
-    expect(diagnose(renderContent(broken, tags), "bad")).not.toEqual([]);
+    expect(diagnose(renderContent(broken, tags, notes), "bad")).not.toEqual([]);
   });
 });
