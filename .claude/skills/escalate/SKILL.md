@@ -1,6 +1,6 @@
 ---
 name: escalate
-description: Stop a Veidi plan on a question it must not decide (product, copy, legal, design, contract change, new dependency, another plan's path, review still blocking after 2 rounds) and record it in docs/plans/blocked.md for Bjarne.
+description: Stop a Veidi plan on a question it must not decide (product, copy, legal, design, contract change, new dependency, another plan's path, review still blocking after the fix rounds E9 allows) and record it in docs/plans/blocked.md for Bjarne.
 argument-hint: "<one-line question>"
 ---
 
@@ -24,5 +24,7 @@ dependency, or touch another open plan's paths. Instead:
    the answer, and the workaround is trivially reversible. Say how.
    Otherwise the plan is paused.
 3. Commit and push what is green on your branch (never a red commit), so
-   nothing is lost.
+   nothing is lost. Never stage `docs/plans/blocked.md`: it lives only in
+   the main checkout and is committed by a `pr/docs-*` PR at the end of a
+   run (the pre-commit hook refuses it on any other branch).
 4. Reply with exactly one last line: `BLOCKED: NN <one-line question>`.

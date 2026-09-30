@@ -11,7 +11,9 @@ argument-hint: "<stage, e.g. C4>"
 2. Read only the inputs your stage row lists (the previous stage's output
    file, the unit format in `src/contracts/content.ts`, old units where
    listed). Never read another stage's reasoning or PR discussion.
-3. Delegate the writing to `coder-opus` for C4–C7 and `coder` for C1–C3,
+3. Delegate the writing to `coder-opus` for C4–C7, `coder` for C1–C3 and
+   a `general-purpose` Opus agent for C8 (it needs web search), and run C8
+   from the main checkout as its section says,
    one fresh subagent call per unit (C4–C6) or per validation check (C7),
    handing it only the inputs above. Don't pass your own reasoning along.
 4. After each unit or check, run the stage's verify yourself:

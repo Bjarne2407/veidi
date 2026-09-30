@@ -18,3 +18,8 @@ paths:
   lint rule to get green; fix the code or escalate.
 - Time and randomness are passed in; no real clock in domain tests.
 - `fake-indexeddb` for IndexedDB, mocked `fetch` for Brevo and Neurokõne.
+- A test that creates users calls `setSignupMode("public")` (or seeds an
+  invite) first: the app is invite-only by default.
+- Env-dependent code reads its env in the test's setup: CI sets
+  `NEXT_PUBLIC_COMMIT`, a local run may not. `scripts/ci-local.sh` sets it
+  like CI.

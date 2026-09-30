@@ -24,6 +24,11 @@ pre-commit:
     - name: schema
       glob: "src/server/db/schema.ts"
       run: pnpm db:check && pnpm db:drift
+    - name: blocked-md
+      glob: "docs/plans/blocked.md"
+      run: >-
+        git branch --show-current | grep -q '^pr/docs-' ||
+        { echo "docs/plans/blocked.md is committed only on a pr/docs-* branch (escalate skill)"; exit 1; }
 
 commit-msg:
   jobs:

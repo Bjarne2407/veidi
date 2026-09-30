@@ -31,6 +31,9 @@ content/_internal/
 # plan worktrees (E10), each a full checkout of its own branch
 .claude/worktrees/
 
+# screenshots for the design review lens, per PR (implement-plan Finish)
+.claude/review-assets/
+
 # os and editor
 .DS_Store
 *.log
