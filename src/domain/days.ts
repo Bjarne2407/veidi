@@ -9,7 +9,7 @@ const DAY_ROLLOVER_HOUR = 4;
 const pad2 = (n: number): string => String(n).padStart(2, "0");
 
 // Days since the epoch for a "YYYY-MM-DD" key, independent of time zone.
-function dayNumber(key: DayKey): number {
+export function dayNumber(key: DayKey): number {
   const utcMs = Date.UTC(
     Number(key.slice(0, 4)),
     Number(key.slice(5, 7)) - 1,

@@ -10,9 +10,21 @@
 // or more (like the old app); learning steps and 1 or 2 day intervals never
 // move. Fuzz changes only the due time: stability and difficulty come from the
 // actual review times, never from the seed.
+//
+// Elapsed days are local calendar days with a 4 am rollover (daysBetween), as
+// in the old app: a review at 21:00 and one at 08:00 the next morning are a
+// day apart, and one at 01:30 still counts as the previous day. ts-fsrs only
+// counts UTC calendar days (dateDiffInDays in its init) and takes no elapsed-
+// day function, so the wrapper hands it day-aligned times instead of real
+// ones: noon UTC on the date of the review's local 4 am day. The UTC day
+// difference of two such times is exactly daysBetween. The due time ts-fsrs
+// returns is then shifted back onto the real review time, so learning steps
+// stay exact minutes and day intervals exact multiples of 24 h from the real
+// review, like the old app's `now + ms`. A review whose day is before the last
+// review's (never happens in a sorted replay) counts as same day, as in the
+// old app.
 import {
   type Card,
-  dateDiffInDays,
   type FSRS,
   fsrs,
   GenSeedStrategyWithCardId,
@@ -25,6 +37,7 @@ import {
 import { DEFAULT_RETENTION } from "@/contracts/api";
 import type { Rating } from "@/contracts/events";
 import type { SrsCard } from "@/contracts/progress";
+import { dayKey, dayNumber, daysBetween } from "@/domain/days";
 
 // Weights of the old scheduler (learn-estonian/app/fsrs.mjs `W`).
 const WEIGHTS = [
@@ -67,14 +80,12 @@ function scheduler(retention: number): FSRS {
   return instance;
 }
 
-// The one place ms become Dates. ts-fsrs counts elapsed days as UTC calendar
-// days (dateDiffInDays); plan 01 step 5/6 decides how the 4 am local rollover
-// fits in, and this is where it would go.
-const toDate = (atMs: number): Date => new Date(atMs);
+const DAY_MS = 86_400_000;
+const NOON_MS = DAY_MS / 2;
 
-function elapsedDays(fromMs: number, toMs: number): number {
-  return Math.max(0, dateDiffInDays(toDate(fromMs), toDate(toMs)));
-}
+// The one place ms become Dates: noon UTC on the date of atMs's local 4 am
+// day, so ts-fsrs's UTC day count equals daysBetween (see the header).
+const toFsrsTime = (atMs: number): Date => new Date(dayNumber(dayKey(atMs)) * DAY_MS + NOON_MS);
 
 const FSRS_STATE = {
   learning: State.Learning,
@@ -84,11 +95,13 @@ const FSRS_STATE = {
 
 // reps, lapses and elapsed_days only feed ts-fsrs's fuzz seed and its review
 // log. The review log is unused and the seed strategy above relies on reps
-// being fixed, so zeros are right.
+// being fixed, so zeros are right. A last review after atMs is clamped to atMs,
+// so ts-fsrs sees no time elapsed instead of throwing on a negative day count.
 function toFsrsCard(card: SrsCard, atMs: number): Card {
   const hasMemory = card.stabilityDays !== null && card.difficulty !== null;
+  const lastReviewMs = card.lastReviewAtMs === null ? null : Math.min(card.lastReviewAtMs, atMs);
   return {
-    due: toDate(card.dueAtMs ?? atMs),
+    due: toFsrsTime(card.dueAtMs ?? atMs),
     stability: card.stabilityDays ?? 0,
     difficulty: card.difficulty ?? 0,
     elapsed_days: 0,
@@ -97,11 +110,13 @@ function toFsrsCard(card: SrsCard, atMs: number): Card {
     reps: 0,
     lapses: 0,
     state: hasMemory ? FSRS_STATE[card.state] : State.New,
-    ...(card.lastReviewAtMs !== null && { last_review: toDate(card.lastReviewAtMs) }),
+    ...(lastReviewMs !== null && { last_review: toFsrsTime(lastReviewMs) }),
   };
 }
 
 function fromFsrsCard(card: Card, atMs: number): SrsCard {
+  // ts-fsrs schedules from the aligned time; keep the offset, drop the alignment.
+  const dueAtMs = atMs + (card.due.getTime() - toFsrsTime(atMs).getTime());
   switch (card.state) {
     case State.Learning:
     case State.Relearning: {
@@ -110,7 +125,7 @@ function fromFsrsCard(card: Card, atMs: number): SrsCard {
         step: card.learning_steps,
         stabilityDays: card.stability,
         difficulty: card.difficulty,
-        dueAtMs: card.due.getTime(),
+        dueAtMs,
         lastReviewAtMs: atMs,
       };
     }
@@ -120,7 +135,7 @@ function fromFsrsCard(card: Card, atMs: number): SrsCard {
         step: null,
         stabilityDays: card.stability,
         difficulty: card.difficulty,
-        dueAtMs: card.due.getTime(),
+        dueAtMs,
         lastReviewAtMs: atMs,
       };
     }
@@ -154,7 +169,7 @@ export function review(
   // Event ids are never empty; an empty seed would make every answer fuzz alike.
   if (seed === "") throw new Error("review needs the answer event id as seed");
   const input: Card & { [SEED_FIELD]: string } = { ...toFsrsCard(card, atMs), [SEED_FIELD]: seed };
-  const next = scheduler(retention).next(input, toDate(atMs), GRADES[rating]);
+  const next = scheduler(retention).next(input, toFsrsTime(atMs), GRADES[rating]);
   return fromFsrsCard(next.card, atMs);
 }
 
@@ -163,7 +178,7 @@ export function review(
 export function retrievability(card: SrsCard, atMs: number): number {
   if (card.stabilityDays === null || card.lastReviewAtMs === null) return 0;
   return scheduler(DEFAULT_RETENTION).forgetting_curve(
-    elapsedDays(card.lastReviewAtMs, atMs),
+    Math.max(0, daysBetween(card.lastReviewAtMs, atMs)),
     card.stabilityDays,
   );
 }

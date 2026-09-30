@@ -30,8 +30,8 @@ const oldFsrs = oldFsrsUntyped as unknown as OldFsrs;
 
 const MIN = 60_000;
 const DAY = 86_400_000;
-// 10:00 in Tallinn. Every review below falls between 04:00 and 23:59 local
-// and UTC, so ts-fsrs's UTC days and the old app's 4 am days agree.
+// 10:00 in Tallinn. Times where UTC days and 4 am local days disagree are
+// tested in srs.parity.test.ts.
 const T0 = Date.parse("2026-01-12T08:00:00Z");
 // Fuzz is on, but this seed happens to land every fuzzed interval before the
 // fuzz tests on its fuzz-off value, so due times still equal the old

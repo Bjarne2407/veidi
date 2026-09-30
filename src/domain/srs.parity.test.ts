@@ -3,10 +3,10 @@ import { z } from "zod";
 
 import type { Rating } from "@/contracts/events";
 import type { SrsCard } from "@/contracts/progress";
-import { daysBetween } from "@/domain/days";
+import { dayKey, daysBetween } from "@/domain/days";
 import * as oldFsrsUntyped from "@/domain/fixtures/old-fsrs.mjs";
 import reviewLogJson from "@/domain/fixtures/review-log.json";
-import { newCard, review } from "@/domain/srs";
+import { newCard, retrievability, review } from "@/domain/srs";
 
 // The old scheduler is untyped JS; this is the part the tests use.
 interface OldCard {
@@ -69,10 +69,6 @@ afterAll(() => {
   vi.unstubAllEnvs();
 });
 
-// ts-fsrs's elapsed days (dateDiffInDays): UTC calendar days.
-const utcDaysBetween = (fromMs: number, toMs: number): number =>
-  Math.floor(toMs / DAY) - Math.floor(fromMs / DAY);
-
 // ts-fsrs's fuzz window (get_fuzz_range), rewritten here because tests may not
 // import ts-fsrs. Same as in srs.test.ts; test files can't share helpers.
 function fuzzRange(days: number, elapsedDays: number): [min: number, max: number] {
@@ -124,12 +120,12 @@ interface IntervalMismatch {
 
 // An interval matches if it is equal, or, for intervals the old app would
 // fuzz (2.5 days or more), if it lies inside ts-fsrs's fuzz window around the
-// old fuzz-off interval. The window uses the wrapper's elapsed days.
+// old fuzz-off interval. The window uses the wrapper's elapsed days (daysBetween).
 function intervalMatches({ atMs, lastMs, card, oldCard }: Row): boolean {
   const oldDays = (oldCard.due! - atMs) / DAY;
   const newDays = (card.dueAtMs! - atMs) / DAY;
   if (oldDays < 2.5) return newDays === oldDays;
-  const [min, max] = fuzzRange(oldDays, lastMs === null ? 0 : utcDaysBetween(lastMs, atMs));
+  const [min, max] = fuzzRange(oldDays, lastMs === null ? 0 : daysBetween(lastMs, atMs));
   return newDays >= min && newDays <= max;
 }
 
@@ -138,7 +134,8 @@ const HARD_STEP_1 = "Hard on learning step 1: old repeats the step (10 min), ts-
 
 // Every answer whose interval differs from the old scheduler. All are ts-fsrs
 // learning-step rules (pinned one by one in srs.test.ts), under 5 minutes each.
-// The calendar-day rule never triggers on this log: see the test below.
+// Elapsed days follow the old app's calendar-day rule, so nothing is pinned for
+// it; the synthetic tests at the end cover the times where it matters.
 const PINNED: (IntervalMismatch & { cause: string })[] = [
   { index: 1, id: "d01-05", oldMin: 5.5, newMin: 6, cause: HARD_STEP_0 },
   { index: 6, id: "d01-04", oldMin: 5.5, newMin: 6, cause: HARD_STEP_0 },
@@ -156,15 +153,6 @@ const PINNED: (IntervalMismatch & { cause: string })[] = [
 ];
 
 describe("replay of the old review log", () => {
-  it("counts the same elapsed days as the old app on every answer", () => {
-    // Every answer falls between 08:00 and 14:00 UTC (11:00 to 17:00 in
-    // Tallinn), so UTC days and local days with a 4 am rollover agree.
-    for (const { atMs, lastMs } of rows) {
-      if (lastMs === null) continue;
-      expect(utcDaysBetween(lastMs, atMs)).toBe(daysBetween(lastMs, atMs));
-    }
-  });
-
   it("gives the same state and learning step on every answer", () => {
     for (const { card, oldCard } of rows) {
       expect(card.state).toBe(oldCard.state);
@@ -197,5 +185,118 @@ describe("replay of the old review log", () => {
     const fuzzed = rows.filter(({ atMs, oldCard }) => oldCard.due! - atMs >= 2.5 * DAY);
     expect(fuzzed.length).toBeGreaterThan(0);
     expect(fuzzed.some(({ card, oldCard }) => card.dueAtMs !== oldCard.due)).toBe(true);
+  });
+});
+
+// Synthetic reviews at times where ts-fsrs's UTC days and the old app's local
+// 4 am days disagree. The wrapper must follow the old app (daysBetween).
+describe("elapsed days are local calendar days with a 4 am rollover", () => {
+  const old = oldFsrs.scheduler({ fuzz: false, elapsedDays: daysBetween });
+  // What the old app would do with ts-fsrs's own rule, to show the times matter.
+  const oldUtc = oldFsrs.scheduler({
+    fuzz: false,
+    elapsedDays: (fromMs, toMs) => Math.floor(toMs / DAY) - Math.floor(fromMs / DAY),
+  });
+  const utc = (iso: string): number => Date.parse(`${iso}Z`);
+  const utcDate = (atMs: number): string => new Date(atMs).toISOString().slice(0, 10);
+  const seed = "answer-1";
+
+  interface Pair {
+    card: SrsCard;
+    oldCard: OldCard;
+  }
+  const both = (pair: Pair, rating: Rating, atMs: number): Pair => ({
+    card: review(pair.card, rating, atMs, seed),
+    oldCard: old.review(pair.oldCard, rating, atMs),
+  });
+  // Good twice, 10 minutes apart: a review card last reviewed at atMs.
+  const graduatedAt = (atMs: number): Pair =>
+    both(both({ card: newCard(), oldCard: oldFsrs.newCard() }, 3, atMs - 10 * MIN), 3, atMs);
+  function expectMatchesOld({ card, oldCard }: Pair): void {
+    expect(card.state).toBe(oldCard.state);
+    expect(card.step).toBe(oldCard.step);
+    expect(card.stabilityDays).toBeCloseTo(oldCard.S!, 6);
+    expect(card.difficulty).toBeCloseTo(oldCard.D!, 6);
+    expect(card.dueAtMs).toBe(oldCard.due);
+    expect(card.lastReviewAtMs).toBe(oldCard.last);
+  }
+
+  // Tallinn is UTC+2 in winter: 22:00 local is 20:00Z, 03:30 is 01:30Z.
+  const evening = utc("2026-01-12T20:00:00");
+  const night = utc("2026-01-13T01:30:00");
+
+  it("treats 22:00 and 03:30 the next night as the same day", () => {
+    expect(utcDate(night)).not.toBe(utcDate(evening));
+    expect(daysBetween(evening, night)).toBe(0);
+    const graduated = graduatedAt(evening);
+    const pair = both(graduated, 1, night);
+    const [w17, w18, w19] = [oldFsrs.W[17]!, oldFsrs.W[18]!, oldFsrs.W[19]!];
+    const s = graduated.card.stabilityDays!;
+    expect(pair.card.stabilityDays).toBeCloseTo(s * Math.exp(w17 * (w18 - 2)) * s ** -w19, 7);
+    expectMatchesOld(pair);
+    expect(pair.card.stabilityDays).not.toBeCloseTo(
+      oldUtc.review(graduated.oldCard, 1, night).S!,
+      3,
+    );
+  });
+
+  it("treats 03:30 and 20:00 on the same date as a day apart", () => {
+    const early = night;
+    const late = utc("2026-01-13T18:00:00");
+    expect(utcDate(late)).toBe(utcDate(early));
+    expect(daysBetween(early, late)).toBe(1);
+    const graduated = graduatedAt(early);
+    const pair = both(graduated, 3, late);
+    expectMatchesOld(pair);
+    expect(pair.card.stabilityDays).not.toBeCloseTo(
+      oldUtc.review(graduated.oldCard, 3, late).S!,
+      3,
+    );
+  });
+
+  it("counts days in day keys across the spring DST change (29 March 2026)", () => {
+    // 10:00 EET on 28 March, then 10:00 EEST on 30 March: 47 real hours.
+    const before = utc("2026-03-28T08:00:00");
+    const after = utc("2026-03-30T07:00:00");
+    expect(Math.floor((after - before) / DAY)).toBe(1);
+    expect(daysBetween(before, after)).toBe(2);
+    const graduated = graduatedAt(before);
+    const intervalDays = (graduated.card.dueAtMs! - before) / DAY;
+    expect(daysBetween(before, graduated.card.dueAtMs!)).toBe(intervalDays);
+    const pair = both(graduated, 3, after);
+    expectMatchesOld(pair);
+    const nextIntervalDays = (pair.card.dueAtMs! - after) / DAY;
+    expect(daysBetween(after, pair.card.dueAtMs!)).toBe(nextIntervalDays);
+  });
+
+  it("keeps learning steps in exact minutes across the 4 am rollover", () => {
+    const at = utc("2026-01-13T01:55:00"); // 03:55 local
+    const step = both({ card: newCard(), oldCard: oldFsrs.newCard() }, 3, at);
+    expect((step.card.dueAtMs! - at) / MIN).toBe(10);
+    expect(dayKey(step.card.dueAtMs!)).not.toBe(dayKey(at));
+    expectMatchesOld(step);
+    const again = both(step, 1, at + 5 * MIN);
+    expect((again.card.dueAtMs! - (at + 5 * MIN)) / MIN).toBe(1);
+    expectMatchesOld(again);
+    expectMatchesOld(both(step, 3, step.card.dueAtMs!));
+  });
+
+  it("gives retrievability 1 at 03:30 the night after a 22:00 review", () => {
+    const { card, oldCard } = graduatedAt(evening);
+    expect(retrievability(card, night)).toBe(1);
+    expect(retrievability(card, night)).toBe(retrievability(card, evening));
+    expect(retrievability(card, night)).toBeCloseTo(old.retrievability(oldCard, night), 7);
+    const nextEvening = evening + DAY;
+    expect(retrievability(card, nextEvening)).toBeLessThan(1);
+    expect(retrievability(card, nextEvening)).toBeCloseTo(
+      old.retrievability(oldCard, nextEvening),
+      7,
+    );
+  });
+
+  it("treats a review on a day before the last review as same day", () => {
+    const pair = both(graduatedAt(evening), 1, evening - 2 * DAY);
+    expect(pair.card.lastReviewAtMs).toBe(evening - 2 * DAY);
+    expectMatchesOld(pair);
   });
 });

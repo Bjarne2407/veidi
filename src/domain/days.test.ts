@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { addDaysKey, dayKey, daysBetween } from "@/domain/days";
+import { addDaysKey, dayKey, dayNumber, daysBetween } from "@/domain/days";
 
 // Instants are written in UTC so each case is unambiguous. Tallinn is UTC+2
 // in winter (EET) and UTC+3 in summer (EEST).
@@ -73,6 +73,14 @@ describe("daysBetween", () => {
     expect(daysBetween(utc("2026-03-28T10:00:00"), utc("2026-04-04T09:00:00"))).toBe(7);
     expect(daysBetween(utc("2026-10-24T09:00:00"), utc("2026-10-25T10:00:00"))).toBe(1);
     expect(daysBetween(utc("2026-10-24T09:00:00"), utc("2026-10-31T10:00:00"))).toBe(7);
+  });
+});
+
+describe("dayNumber", () => {
+  it("counts days since 1970-01-01, one per key", () => {
+    expect(dayNumber("1970-01-01")).toBe(0);
+    expect(dayNumber("2026-01-15")).toBe(Date.UTC(2026, 0, 15) / 86_400_000);
+    expect(dayNumber("2027-01-01") - dayNumber("2026-12-31")).toBe(1);
   });
 });
 
