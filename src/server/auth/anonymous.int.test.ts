@@ -17,6 +17,14 @@ function signInAnonymously() {
   );
 }
 
+function sessionCookie(res: Response): string {
+  const found = res.headers
+    .getSetCookie()
+    .find((c) => c.startsWith("__Secure-better-auth.session_token="));
+  expect(found).toBeDefined();
+  return found ?? "";
+}
+
 describe("anonymous sign-in", () => {
   beforeEach(resetDatabase);
 
@@ -24,8 +32,7 @@ describe("anonymous sign-in", () => {
     const res = await signInAnonymously();
     expect(res.status).toBe(200);
 
-    const setCookie = res.headers.get("set-cookie") ?? "";
-    expect(setCookie).toContain("__Secure-better-auth.session_token=");
+    const setCookie = sessionCookie(res);
     expect(setCookie).toMatch(/;\s*Secure/i);
     expect(setCookie).toMatch(/;\s*HttpOnly/i);
     expect(setCookie).toMatch(/;\s*SameSite=Lax/i);
@@ -40,7 +47,7 @@ describe("anonymous sign-in", () => {
 
   it("reads the anonymous session back with the cookie it set", async () => {
     const res = await signInAnonymously();
-    const cookie = (res.headers.get("set-cookie") ?? "").split(";")[0] ?? "";
+    const cookie = sessionCookie(res).split(";")[0] ?? "";
 
     const result = await auth.api.getSession({ headers: new Headers({ cookie }) });
     expect(result?.user.isAnonymous).toBe(true);

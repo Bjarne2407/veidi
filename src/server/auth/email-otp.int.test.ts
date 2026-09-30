@@ -58,7 +58,9 @@ describe("email OTP", () => {
     const code = await requestCode();
     const res = await signIn(code);
     expect(res.status).toBe(200);
-    expect(res.headers.get("set-cookie") ?? "").toContain("__Secure-better-auth.session_token=");
+    expect(
+      res.headers.getSetCookie().some((c) => c.startsWith("__Secure-better-auth.session_token=")),
+    ).toBe(true);
 
     const users = await db.select().from(user);
     expect(users).toHaveLength(1);

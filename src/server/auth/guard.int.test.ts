@@ -76,7 +76,12 @@ describe("route guards", () => {
         body: "{}",
       }),
     );
-    const cookie = (res.headers.get("set-cookie") ?? "").split(";")[0] ?? "";
+    const cookie =
+      (
+        res.headers
+          .getSetCookie()
+          .find((c) => c.startsWith("__Secure-better-auth.session_token=")) ?? ""
+      ).split(";")[0] ?? "";
 
     const guest = await requireSession(reqWith(cookie));
     expect(guest).not.toBeInstanceOf(Response);
