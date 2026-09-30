@@ -4,8 +4,11 @@ import { Dialog } from "@base-ui/react/dialog";
 import type { ReactElement, ReactNode } from "react";
 
 interface SheetProps {
-  /** The element that opens the sheet, e.g. a <Button>. */
-  trigger: ReactElement;
+  /** The element that opens the sheet, e.g. a <Button>. Omit when controlling `open`. */
+  trigger?: ReactElement;
+  /** Controlled open state. Leave undefined for the uncontrolled trigger mode. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   title: string;
   description?: string;
   children?: ReactNode;
@@ -14,10 +17,18 @@ interface SheetProps {
 }
 
 // Bottom sheet on phone and tablet (column width), centred dialog on desktop.
-export function Sheet({ trigger, title, description, children, theme }: SheetProps) {
+export function Sheet({
+  trigger,
+  open,
+  onOpenChange,
+  title,
+  description,
+  children,
+  theme,
+}: SheetProps) {
   return (
-    <Dialog.Root>
-      <Dialog.Trigger render={trigger} />
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      {trigger ? <Dialog.Trigger render={trigger} /> : null}
       <Dialog.Portal>
         <Dialog.Backdrop
           data-theme={theme}
