@@ -1,7 +1,6 @@
 ---
 name: content-stage
 description: Plan lead for one stage of the Veidi content lane (C1–C7 in docs/plans/C-content.md). One worktree per stage, fresh subagent sessions per unit and per validation check, so validation never grades its own work.
-disable-model-invocation: true
 argument-hint: "<stage, e.g. C4>"
 ---
 
