@@ -2,7 +2,15 @@
 // live items in unit 1 (so 70% is exactly 7), a unit 1 dialogue, sound pairs,
 // a fixed clock and builders for hand-made progress states.
 import type { Content, Item, SoundPair } from "@/contracts/content";
+import {
+  type AnswerMode,
+  type AnswerResult,
+  eventSchema,
+  type ProgressEvent,
+  type Rating,
+} from "@/contracts/events";
 import type { CardState, DayState, ProgressState } from "@/contracts/progress";
+import { nextId } from "@/domain/__fixtures__/reducer-content";
 import { emptyState } from "@/domain/reducer";
 
 const item = (id: string, fields: Partial<Item> = {}): Item => ({
@@ -131,4 +139,16 @@ export function day(fields: Partial<DayState> = {}): DayState {
 
 export function progress(fields: Partial<ProgressState> = {}): ProgressState {
   return { ...emptyState(), ...fields };
+}
+
+// An answer event on one item, for building card states through the reducer.
+export function answerEvent(
+  ref: string,
+  mode: AnswerMode,
+  result: AnswerResult,
+  rating: Rating,
+  at: number,
+): ProgressEvent {
+  const data = { mode, result, rating, ms: 3_000 };
+  return eventSchema.parse({ id: nextId(), at, offsetMin: OFFSET, kind: "answer", ref, data });
 }

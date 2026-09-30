@@ -201,9 +201,11 @@ export function planNext(
 
 const topicOf = (item: Item): string | null => item.tags.find((t) => t.startsWith("t:")) ?? null;
 
-// Fill-the-gap if the item has a gap; a review card is sometimes dictated
-// instead of produced. Step 4 of plan 09 adds tiles here.
+// Tiles while the reducer has the card on tiles (docs/standards.md, also for
+// gap and dictation cards). Otherwise fill-the-gap if the item has a gap; a
+// review card is sometimes dictated instead of produced.
 function modeFor(e: Entry, session: Session): AnswerMode {
+  if (e.card.inputMode === "tiles") return "tiles";
   if (e.item.cloze) return "cloze";
   if (e.card.state === "review" && hashish(`${e.id}${session.startMs}`) < DICTATE_SHARE) {
     return "dictate";
