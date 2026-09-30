@@ -112,33 +112,28 @@ function replay(): Row[] {
 }
 const rows = replay();
 
-// Due time minus review time, in minutes, so learning steps read naturally.
-interface IntervalMismatch {
-  index: number;
-  id: string;
-  oldMin: number;
-  newMin: number;
-}
+// Due time minus review time: minutes for learning steps, days for intervals
+// the old app would fuzz (2.5 days or more). Days are not rounded, so a due
+// time off by hours shows up as a fraction and fails the pinned list.
+type Interval = { oldMin: number; newMin: number } | { oldDays: number; newDays: number };
+type Mismatch = { index: number; id: string } & Interval;
 
-// An interval matches if it is equal, or, for intervals the old app would
-// fuzz (2.5 days or more), if it lies inside ts-fsrs's fuzz window around the
-// old fuzz-off interval. The window uses the wrapper's elapsed days (daysBetween).
-function intervalMatches({ atMs, lastMs, card, oldCard }: Row): boolean {
-  const oldDays = (oldCard.due! - atMs) / DAY;
-  const newDays = (card.dueAtMs! - atMs) / DAY;
-  if (oldDays < 2.5) return newDays === oldDays;
-  const [min, max] = fuzzRange(oldDays, lastMs === null ? 0 : daysBetween(lastMs, atMs));
-  return newDays >= min && newDays <= max;
+function mismatch({ index, id, atMs, card, oldCard }: Row): Mismatch {
+  const [oldMs, newMs] = [oldCard.due! - atMs, card.dueAtMs! - atMs];
+  if (oldMs < 2.5 * DAY) return { index, id, oldMin: oldMs / MIN, newMin: newMs / MIN };
+  return { index, id, oldDays: oldMs / DAY, newDays: newMs / DAY };
 }
 
 const HARD_STEP_0 = "Hard on learning step 0: old (1 + 10) / 2 = 5.5 min, ts-fsrs rounds to 6";
 const HARD_STEP_1 = "Hard on learning step 1: old repeats the step (10 min), ts-fsrs uses 6";
+// The old scheduler runs with fuzz off; the wrapper's fuzz is seeded `${id}@${t}`.
+const FUZZ = "fuzz";
 
-// Every answer whose interval differs from the old scheduler. All are ts-fsrs
-// learning-step rules (pinned one by one in srs.test.ts), under 5 minutes each.
-// Elapsed days follow the old app's calendar-day rule, so nothing is pinned for
-// it; the synthetic tests at the end cover the times where it matters.
-const PINNED: (IntervalMismatch & { cause: string })[] = [
+// Every answer whose due time differs from the old scheduler, to the ms. The
+// learning-step rules are pinned one by one in srs.test.ts. Elapsed days follow
+// the old app's calendar-day rule, so nothing is pinned for it; the synthetic
+// tests at the end cover the times where it matters.
+const PINNED: (Mismatch & { cause: string })[] = [
   { index: 1, id: "d01-05", oldMin: 5.5, newMin: 6, cause: HARD_STEP_0 },
   { index: 6, id: "d01-04", oldMin: 5.5, newMin: 6, cause: HARD_STEP_0 },
   { index: 22, id: "u01-2-03", oldMin: 5.5, newMin: 6, cause: HARD_STEP_0 },
@@ -152,6 +147,9 @@ const PINNED: (IntervalMismatch & { cause: string })[] = [
   { index: 88, id: "u01-3-09", oldMin: 5.5, newMin: 6, cause: HARD_STEP_0 },
   { index: 108, id: "u01-3-06", oldMin: 10, newMin: 6, cause: HARD_STEP_1 },
   { index: 110, id: "u01-3-07", oldMin: 10, newMin: 6, cause: HARD_STEP_1 },
+  { index: 114, id: "u01-5-01", oldDays: 7, newDays: 6, cause: FUZZ },
+  { index: 115, id: "u01-5-02", oldDays: 7, newDays: 6, cause: FUZZ },
+  { index: 117, id: "u01-5-06", oldDays: 7, newDays: 5, cause: FUZZ },
 ];
 
 describe("replay of the old review log", () => {
@@ -171,22 +169,23 @@ describe("replay of the old review log", () => {
     }
   });
 
-  it("gives the same interval except for the pinned learning-step Hard answers", () => {
-    const mismatches = rows
-      .filter((row) => !intervalMatches(row))
-      .map(({ index, id, atMs, card, oldCard }) => ({
-        index,
-        id,
-        oldMin: (oldCard.due! - atMs) / MIN,
-        newMin: (card.dueAtMs! - atMs) / MIN,
-      }));
-    expect(mismatches).toEqual(PINNED.map(({ cause: _cause, ...mismatch }) => mismatch));
+  it("gives the same due time except for the pinned learning-step and fuzz answers", () => {
+    const mismatches = rows.filter(({ card, oldCard }) => card.dueAtMs !== oldCard.due);
+    expect(mismatches.map(mismatch)).toEqual(PINNED.map(({ cause: _cause, ...m }) => m));
   });
 
-  it("checks some fuzzed intervals against the window, and fuzz moves some", () => {
+  // The window uses the wrapper's elapsed days (daysBetween).
+  it("keeps every fuzzed interval in whole days inside ts-fsrs's fuzz window", () => {
     const fuzzed = rows.filter(({ atMs, oldCard }) => oldCard.due! - atMs >= 2.5 * DAY);
     expect(fuzzed.length).toBeGreaterThan(0);
-    expect(fuzzed.some(({ card, oldCard }) => card.dueAtMs !== oldCard.due)).toBe(true);
+    for (const { atMs, lastMs, card, oldCard } of fuzzed) {
+      const newDays = (card.dueAtMs! - atMs) / DAY;
+      const elapsed = lastMs === null ? 0 : daysBetween(lastMs, atMs);
+      const [min, max] = fuzzRange((oldCard.due! - atMs) / DAY, elapsed);
+      expect(Number.isInteger(newDays)).toBe(true);
+      expect(newDays).toBeGreaterThanOrEqual(min);
+      expect(newDays).toBeLessThanOrEqual(max);
+    }
   });
 });
 
