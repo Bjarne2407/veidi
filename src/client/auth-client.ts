@@ -1,4 +1,4 @@
-// Browser side of Better Auth. Plugins are added with their plan 03 steps.
+// Browser side of Better Auth. Its plugins mirror the server's in src/server/auth.
 import { adminClient, anonymousClient, emailOTPClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 
