@@ -30,8 +30,8 @@ scripts/merge-when-green.sh <pr> # the only way a PR is merged
 
 - Work from your plan file in `docs/plans/`. Touch only the paths it owns.
 - Never change `src/contracts/`, add a dependency, or decide a product,
-  copy, legal or design question. Write it to `docs/plans/blocked.md`
-  (format in that file) and stop.
+  copy, legal or design question. `/escalate` it (it appends to the main
+  checkout's `docs/plans/blocked.md`, never your worktree's) and stop.
 - Decisions live in `docs/decisions.md`; never silently contradict a row.
 - Every step has a verify. Show its output; "should work" is not evidence.
 - Conventional commits, scope from `commitlint.config.mjs`. Never
