@@ -3,13 +3,39 @@ export const OTP_LENGTH = 6;
 export const OTP_TTL_SECONDS = 10 * 60;
 export const OTP_ALLOWED_ATTEMPTS = 3;
 
-export function otpEmail(code: string): { subject: string; text: string; html: string } {
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+export function otpEmail(
+  code: string,
+  contactEmail?: string,
+): { subject: string; text: string; html: string } {
   const minutes = OTP_TTL_SECONDS / 60;
+  const intro = "Someone asked to sign in to Veidi (veidi.app) with this email address.";
   const valid = `It is valid for ${minutes} minutes.`;
-  const ignore = "If you did not ask for it, you can ignore this email.";
+  const ignore =
+    "If this wasn't you, you can ignore this email. Nothing happens unless the code is entered.";
+  const footer = contactEmail ? `Veidi · ${contactEmail}` : undefined;
+  const paragraphs = [intro, `Your code is ${code}`, valid, ignore];
+  const htmlParagraphs = [
+    intro,
+    `Your code is <strong>${code}</strong>`,
+    valid,
+    escapeHtml(ignore),
+  ];
+  if (footer) {
+    paragraphs.push(footer);
+    htmlParagraphs.push(escapeHtml(footer));
+  }
   return {
-    subject: "Your Veidi code",
-    text: `Your Veidi code is ${code}\n\n${valid}\n${ignore}\n`,
-    html: `<p>Your Veidi code is <strong>${code}</strong></p><p>${valid}<br>${ignore}</p>`,
+    subject: `Your Veidi code: ${code}`,
+    text: `${paragraphs.join("\n\n")}\n`,
+    html: htmlParagraphs.map((p) => `<p>${p}</p>`).join(""),
   };
 }

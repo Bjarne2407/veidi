@@ -84,7 +84,7 @@ export const auth = betterAuth({
         if (type !== "sign-in") {
           throw new Error(`Unexpected OTP type: ${type}`);
         }
-        await sendMail({ to: email, ...otpEmail(otp) });
+        await sendMail({ to: email, ...otpEmail(otp, env.CONTACT_EMAIL) });
       },
     }),
     // Last, as Better Auth requires. Forwards the refreshed session cookie of
