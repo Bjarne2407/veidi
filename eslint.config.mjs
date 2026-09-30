@@ -178,6 +178,25 @@ export default defineConfig([
     },
   },
 
+  // The scheduler library stays behind the srs interface.
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/domain/srs.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            { name: "ts-fsrs", message: "Only src/domain/srs.ts imports ts-fsrs (plan 01)." },
+          ],
+          patterns: [
+            { group: ["ts-fsrs/*"], message: "Only src/domain/srs.ts imports ts-fsrs (plan 01)." },
+          ],
+        },
+      ],
+    },
+  },
+
   // Every API handler checks auth.
   {
     files: ["src/app/api/**/route.ts"],
