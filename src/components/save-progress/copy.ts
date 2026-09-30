@@ -1,0 +1,50 @@
+// Words for the save-progress flow and the delete-account dialog. Mockup strings
+// (round 5, screen 9) where they exist; the rest were set by the plan lead.
+
+export type SaveErrorKind =
+  "wrong" | "expired" | "too-many-tries" | "rate-limited" | "network" | "unknown";
+
+export type SaveResult = { ok: true } | { ok: false; error: SaveErrorKind };
+
+export const SAVE_COPY = {
+  emailTitle: "Keep your progress",
+  emailLabel: "Email",
+  emailPlaceholder: "you@example.com",
+  sendCode: "Send code",
+  notNow: "Not now",
+  howWeUseEmail: "How we use your email",
+  codeTitle: "Check your email",
+  codeLabel: "6-digit code",
+  codeHint: "Type the code, it checks itself.",
+  saved: "Saved. Your progress now follows you.",
+  resend: "Send a new code",
+  differentEmail: "Use a different email",
+  back: "Back",
+} as const;
+
+export function emailSubLine(phraseCount?: number): string {
+  if (phraseCount === undefined) {
+    return "Your progress is saved on this device only. Add your email and it follows you to any phone, tablet or computer.";
+  }
+  return `Your first ${String(phraseCount)} phrases are saved on this device only. Add your email and they follow you to any phone, tablet or computer.`;
+}
+
+export function codeSubLine(email: string): string {
+  return `We sent a 6-digit code to ${email}. It works for 10 minutes.`;
+}
+
+/** "Send a new code in 0:42". */
+export function resendIn(seconds: number): string {
+  const m = Math.floor(seconds / 60);
+  const s = String(seconds % 60).padStart(2, "0");
+  return `${SAVE_COPY.resend} in ${String(m)}:${s}`;
+}
+
+export const ERROR_COPY: Record<SaveErrorKind, string> = {
+  wrong: "That code doesn't match. Check the email and try again.",
+  expired: "This code has expired. Send a new code.",
+  "too-many-tries": "Too many tries with this code. Send a new code.",
+  "rate-limited": "Too many codes sent. Try again in a few minutes.",
+  network: "No connection. Check your internet and try again.",
+  unknown: "That didn't work. Try again in a moment.",
+};
