@@ -1,27 +1,18 @@
 // pnpm content:check: validate content/ without network or writes.
-import { unitSchema } from "@/contracts/content";
-
+import { missingClipErrors, planAudio } from "./audio";
 import { coverageReport } from "./coverage";
-import { checkIds, countNewIds, loadLock } from "./ids";
-import { loadContent } from "./load";
-import { validateContent } from "./validate";
+import { countNewIds } from "./ids";
+import { reportErrors, verifyContent } from "./verify";
 
-const { units, tags } = loadContent();
-const errors = validateContent(units, tags);
+const { units, lock, errors } = verifyContent();
 
 if (errors.length === 0) {
-  const parsed = units.map((u) => unitSchema.parse(u.data));
-  const lock = loadLock();
-  errors.push(...checkIds(lock, parsed));
-  const fresh = countNewIds(lock, parsed);
+  const fresh = countNewIds(lock, units);
   if (fresh > 0) console.log(`note: ${fresh} new id(s), run content:build to lock`);
   const words = process.argv.includes("--words");
-  for (const line of coverageReport(parsed, words)) console.log(line);
+  for (const line of coverageReport(units, words)) console.log(line);
+  errors.push(...missingClipErrors(planAudio(units)));
 }
 
-if (errors.length > 0) {
-  console.error(`${errors.length} error(s):`);
-  for (const line of errors) console.error(`  ${line}`);
-  process.exit(1);
-}
+if (errors.length > 0) reportErrors(errors);
 console.log(`content ok: ${units.length} units`);
