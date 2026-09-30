@@ -77,7 +77,7 @@ function SessionRound({ progress, start, minutes, isGuest, onKeepGoing }: RoundP
           progress={sessionProgress(controller.session(), controller.events(), tick.at)}
           onEnd={() => {
             controller.end();
-            router.push("/");
+            router.push(afterSessionHref(isGuest));
           }}
         />
       ) : (
