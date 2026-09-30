@@ -3,16 +3,32 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
+import { authClient } from "@/client/auth-client";
 import type { UseProgress } from "@/client/use-progress";
 
 import { Learner } from "../_learner/learner";
 import { useMinutes } from "../_learner/use-minutes";
 import { SessionLoop } from "./session-loop";
 
+// Right after Start, the session hook can still say "nobody" while it refetches
+// the new guest's session. Ask the server before sending anyone home; if a
+// session is there, the hook catches up and Learner renders the session.
 function BackHome() {
   const router = useRouter();
   useEffect(() => {
-    router.replace("/");
+    let cancelled = false;
+    void authClient
+      .getSession()
+      .then(({ data }) => {
+        if (!cancelled && !data) router.replace("/");
+      })
+      .catch((error: unknown) => {
+        console.warn("Could not check the session", error);
+        if (!cancelled) router.replace("/");
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [router]);
   return null;
 }

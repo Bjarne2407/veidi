@@ -18,7 +18,9 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/session",
 }));
 vi.mock("@/client/use-progress", () => ({ useProgress: vi.fn() }));
-vi.mock("@/client/auth-client", () => ({ authClient: { useSession: vi.fn() } }));
+vi.mock("@/client/auth-client", () => ({
+  authClient: { useSession: vi.fn(), getSession: vi.fn() },
+}));
 vi.mock("@/client/session-controller", async (importActual) => {
   const actual = await importActual<typeof SessionControllerModule>();
   return { ...actual, createSessionController: vi.fn(actual.createSessionController) };
@@ -95,14 +97,35 @@ describe("session route", () => {
     expect(vi.mocked(createSessionController).mock.calls[0]?.[0].minutes).toBe(10);
   });
 
-  it("sends a signed-out visitor home", () => {
+  it("sends a signed-out visitor home once the server confirms there is no session", async () => {
     vi.mocked(authClient.useSession).mockReturnValue({
       data: null,
       isPending: false,
     } as unknown as ReturnType<typeof authClient.useSession>);
+    vi.mocked(authClient.getSession).mockResolvedValue({ data: null, error: null });
     settings(10);
     render(<SessionEntry />);
-    expect(replace).toHaveBeenCalledWith("/");
+    await waitFor(() => {
+      expect(replace).toHaveBeenCalledWith("/");
+    });
     expect(createSessionController).not.toHaveBeenCalled();
+  });
+
+  it("stays on the session right after Start, while the hook still refetches the new guest", async () => {
+    vi.mocked(authClient.useSession).mockReturnValue({
+      data: null,
+      isPending: false,
+    } as unknown as ReturnType<typeof authClient.useSession>);
+    vi.mocked(authClient.getSession).mockResolvedValue({
+      data: { user: { id: "u1", isAnonymous: true } },
+      error: null,
+    });
+    settings(10);
+    render(<SessionEntry />);
+    await waitFor(() => {
+      expect(authClient.getSession).toHaveBeenCalled();
+    });
+    await Promise.resolve();
+    expect(replace).not.toHaveBeenCalled();
   });
 });
