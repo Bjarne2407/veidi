@@ -110,8 +110,10 @@ function introducedCard(atMs: number): CardState {
   };
 }
 
-// Its items become cards (existing cards stay as they are), and the lesson
-// counts as introduced on this event's day.
+// Its items become cards (existing cards stay as they are). Only the cards
+// this event creates count as fresh on its day, and the lesson keeps the day
+// it was first introduced, so a re-intro (another device, the next day)
+// counts nothing twice.
 function applyLesson(
   state: ProgressState,
   event: LessonEvent,
@@ -120,13 +122,18 @@ function applyLesson(
 ): ProgressState {
   const lesson = index.lessons.get(event.ref);
   if (!lesson) return state;
-  const items = lesson.items.filter((item) => !item.removed);
   const cards = own(state.cards);
-  for (const item of items) cards[item.id] ??= introducedCard(event.at);
+  let fresh = 0;
+  for (const item of lesson.items) {
+    if (item.removed || cards[item.id]) continue;
+    cards[item.id] = introducedCard(event.at);
+    fresh += 1;
+  }
   const key = dayKey(event.at, event.offsetMin);
   const lessons = own(state.lessons);
-  lessons[lesson.id] = key;
-  return { ...state, cards, lessons, days: bumpDay(state.days, key, "fresh", items.length, own) };
+  lessons[lesson.id] ??= key;
+  const days = fresh > 0 ? bumpDay(state.days, key, "fresh", fresh, own) : state.days;
+  return { ...state, cards, lessons, days };
 }
 
 // xs with x appended, keeping the newest size entries.

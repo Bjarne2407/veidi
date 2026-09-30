@@ -87,10 +87,10 @@ describe("apply for lesson events", () => {
     expect(after.lessons["u01-1"]).toBe("2026-09-30");
   });
 
-  it("moves the lesson day when the lesson is introduced again", () => {
+  it("keeps the first day when the lesson is introduced again", () => {
     const first = apply(emptyState(), lessonEvent("u01-1"), CONTENT);
     const again = apply(first, lessonEvent("u01-1", AT + 86_400_000), CONTENT);
-    expect(again.lessons["u01-1"]).toBe("2026-10-01");
+    expect(again.lessons["u01-1"]).toBe("2026-09-30");
   });
 
   it("adds the lesson's non-removed items to the day's fresh count", () => {
@@ -100,10 +100,25 @@ describe("apply for lesson events", () => {
     });
   });
 
-  it("counts every item as fresh again when a lesson is introduced again", () => {
+  it("does not count items as fresh again when a lesson is introduced again the same day", () => {
     const first = apply(emptyState(), lessonEvent("u01-1"), CONTENT);
     const again = apply(first, lessonEvent("u01-1", LATER), CONTENT);
-    expect(again.days["2026-09-30"]?.fresh).toBe(4);
+    expect(again.days["2026-09-30"]?.fresh).toBe(2);
+  });
+
+  it("adds no day entry when a lesson is introduced again the next day", () => {
+    const first = apply(emptyState(), lessonEvent("u01-1"), CONTENT);
+    const again = apply(first, lessonEvent("u01-1", AT + 86_400_000), CONTENT);
+    expect(again.days).toEqual({
+      "2026-09-30": { practiceMs: 0, reviews: 0, correct: 0, fresh: 2 },
+    });
+  });
+
+  it("still counts a second lesson's own items after the first is introduced again", () => {
+    const first = apply(emptyState(), lessonEvent("u01-1"), CONTENT);
+    const again = apply(first, lessonEvent("u01-1", LATER), CONTENT);
+    const second = apply(again, lessonEvent("u02-1", LATER + 1), CONTENT);
+    expect(second.days["2026-09-30"]?.fresh).toBe(3);
   });
 
   it("adds a second lesson's cards and fresh count to the same day", () => {

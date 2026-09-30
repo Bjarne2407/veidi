@@ -7,6 +7,7 @@ import {
   BIG_CONTENT,
   CONTENT,
   deepFreeze,
+  lessonEvent,
   nextId,
   SOUND_TAGS,
 } from "@/domain/__fixtures__/reducer-content";
@@ -179,6 +180,20 @@ describe("replay", () => {
     expect(replay([time(lower, 2), time(upper, 1)], CONTENT).dialogues["u01-dialogue"]?.score).toBe(
       2,
     );
+  });
+
+  it("counts a lesson introduced on two devices once, on its first day", () => {
+    const events = [
+      lessonEvent("u01-1"),
+      lessonEvent("u01-1", AT + 60_000),
+      lessonEvent("u01-1", AT + 86_400_000),
+    ];
+    const state = replay(events, CONTENT);
+    expect(state.lessons).toEqual({ "u01-1": "2026-09-30" });
+    expect(state.days).toEqual({
+      "2026-09-30": { practiceMs: 0, reviews: 0, correct: 0, fresh: 2 },
+    });
+    expect(state.cards["u01-tere"]?.introducedAtMs).toBe(AT);
   });
 
   it("gives the empty state for no events", () => {
