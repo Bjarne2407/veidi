@@ -17,6 +17,9 @@ import { OTP_ALLOWED_ATTEMPTS, OTP_LENGTH, OTP_TTL_SECONDS, otpEmail } from "./o
 import {
   CLOSED_OTP_PATHS,
   consumeEmailSend,
+  GUEST_SIGN_IN_MAX,
+  GUEST_SIGN_IN_PATH,
+  GUEST_SIGN_IN_WINDOW_SECONDS,
   SEND_OTP_MAX,
   SEND_OTP_PATH,
   SEND_OTP_WINDOW_SECONDS,
@@ -37,7 +40,10 @@ export const auth = betterAuth({
     // On by default only in production; the DB store because Workers share no memory.
     enabled: true,
     storage: "database",
-    customRules: { [SEND_OTP_PATH]: { window: SEND_OTP_WINDOW_SECONDS, max: SEND_OTP_MAX } },
+    customRules: {
+      [SEND_OTP_PATH]: { window: SEND_OTP_WINDOW_SECONDS, max: SEND_OTP_MAX },
+      [GUEST_SIGN_IN_PATH]: { window: GUEST_SIGN_IN_WINDOW_SECONDS, max: GUEST_SIGN_IN_MAX },
+    },
   },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {

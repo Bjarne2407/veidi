@@ -20,13 +20,19 @@ export const CLOSED_OTP_PATHS: readonly string[] = [
 ];
 
 export const SEND_OTP_MAX = 5;
-// One window for both keys, so Better Auth's pruning (older than its longest
-// window) never deletes a per-email row early.
+// Better Auth prunes rows older than its longest window (now the guest one), so
+// a per-email row is only ever deleted later than its own window, never early;
+// consumeEmailSend resets a stale row by its own window check.
 export const SEND_OTP_WINDOW_SECONDS = 10 * 60;
+
+// Each anonymous sign-in creates a user row; this stops guest-row flooding.
+export const GUEST_SIGN_IN_PATH = "/sign-in/anonymous";
+export const GUEST_SIGN_IN_MAX = 10;
+export const GUEST_SIGN_IN_WINDOW_SECONDS = 60 * 60;
 
 // Counts one send for this email. Returns true while it is within the limit.
 export async function consumeEmailSend(email: string, now: number = Date.now()): Promise<boolean> {
-  const key = `email-otp:${email.trim().toLowerCase()}`;
+  const key = `email-otp:${email.toLowerCase()}`;
   const expired = sql`${rateLimit.lastRequest} <= ${now - SEND_OTP_WINDOW_SECONDS * 1000}`;
   const rows = await db
     .insert(rateLimit)
