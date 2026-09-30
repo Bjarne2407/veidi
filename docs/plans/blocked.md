@@ -278,4 +278,60 @@ State: decided: sending stays Brevo (c), with a designed HTML code email incl. t
 Question: The designed code email was to embed the penguin as an inline CID image. Brevo's transactional API can't do that: its `attachment` objects have only `url`, `content` and `name`, no content id, and Brevo staff confirmed on 2025-10-04 that "embedding images (CID header) is not supported for transactional emails either via API or SMTP" ([community thread](https://community.brevo.com/t/does-transactional-email-support-embedded-image/6665), [API reference](https://developers.brevo.com/reference/send-transac-email)). A base64 `data:` image isn't a way out either, because Gmail and Outlook drop it.
 Options: a) hosted image on veidi.app (a static PNG such as `/email/penguin.png` in `<img src>`; the mail client fetches it from our server when the email is opened, which our logs and Cloudflare could see, and many clients block or proxy remote images by default); b) no image (the HTML is designed with the colors and type, just without the penguin).
 Recommendation: b. It keeps "never loaded from a server" from the entry above and adds no second open signal next to Brevo's anonymous pixel. Adding a) later is one `<img>` plus one static file.
-State: worked around (the designed HTML ships without the image in pr/mail-brevo), Bjarne deciding.
+State: decided: b, no image, as built in #54. (Bjarne, 2026-09-30)
+
+## 08 account-link-delete · 2026-09-30 11:25
+Question: The guest-link hook has to be registered as `anonymous({ onLinkAccount })` in `src/server/auth/index.ts`, which 08 doesn't own (03, merged; 07 edits the `databaseHooks` in the same file).
+Options: a) 08 changes only the `anonymous()` call and adds one import; b) leave the hook unregistered until someone who owns the file wires it.
+Recommendation: a. Two lines, away from the `databaseHooks` block 07 touches.
+State: decided: a, as built in #46. (Bjarne, 2026-09-30)
+
+## 08 account-link-delete · 2026-09-30 11:41
+Question: Copy the mockups and spec don't give for save progress and delete account. (1) Step 1 sub-line: the mockup says "Your first 6 phrases…", but /save has no phrase count until plan 14 wires replay. (2) Code errors: wrong, expired, too many tries, too many codes sent, no connection. (3) Where a successful save goes. (4) The delete confirm dialog (no mockup) and its error.
+Options: a) 08 ships these strings, all in `src/components/save-progress/copy.ts`: (1) "Your progress is saved on this device only. Add your email and it follows you to any phone, tablet or computer." (count version kept for when a count is passed); (2) "That code doesn't match. Check the email and try again." / "This code has expired. Send a new code." / "Too many tries with this code. Send a new code." / "Too many codes sent. Try again in a few minutes." / "No connection. Check your internet and try again."; (3) home `/`; (4) title "Delete your account?", body "Your progress, settings and reports are removed right away. This can't be undone.", buttons "Delete my account" / "Cancel", error "Your account wasn't deleted. Check your connection and try again."; b) Bjarne writes the strings and 08 waits.
+Recommendation: a. Follows the spec's copy rules (fact and fix, no apology), and each string is one line in one file.
+State: decided: a, all strings as shipped in #46. (Bjarne, 2026-09-30)
+
+## 08 account-link-delete · 2026-09-30 12:10
+Question: Save progress needs a message for errors that are neither a code problem nor a lost connection (server 500, an address the server rejects). Showing "No connection…" there would be wrong.
+Options: a) "That didn't work. Try again in a moment." in `src/components/save-progress/copy.ts`; b) Bjarne writes it.
+Recommendation: a. Same rules as the other strings in the 11:41 entry; one line to change.
+State: decided: a, as shipped in #46. (Bjarne, 2026-09-30)
+
+## 07 invite-gate · 2026-09-30 11:58
+Question: Rebasing #45 onto main (#44) turns 27 tests red in paths 07 doesn't own. `src/app/api/events/route.int.test.ts:16` and `src/app/api/settings/route.int.test.ts:15` create users with `ctx.internalAdapter.createUser(…)` outside a request and never set `signup_mode`. 07's hook reads a missing `signup_mode` as invite (the plan's closed beta by default) and refuses a create with no request context (fail closed). Who changes what so both hold?
+Options: A: 06's two test files call `setSignupMode("public")` (from `src/server/auth/test-helpers.ts`) after `resetDatabase()`, 2 lines each, done by the orchestrator or 06 once #45 lands (then #45 rebases green); B: `resetDatabase()` in `src/test/db.ts` (plan 00) seeds `signup_mode = public` for every test and invite-mode tests set invite explicitly, one place, but it hides the closed-by-default behaviour from every other test; C: 07 lets a create with no request context through, no other plan touched, but weakens fail closed, which review kept through two rounds.
+Recommendation: A. Smallest change, and the tests that create users say which mode they run in.
+State: resolved by the orchestrator: A, inside #45 (setSignupMode exists only on 07's branch; plan 06 is merged, so its two test files have no other owner). Test-only, no product impact. (orchestrator, 2026-09-30)
+
+## 12 reports · 2026-09-30 12:04
+Question: lead12 (started 12:03 in ../veidi-wt/12-reports with `--model opus --permission-mode auto`, like every other lead) had every Bash call denied, including `git branch --show-current; ls .env.local`, so it stopped at setup. Leads 08, 09 and 10 run in the same mode at the same time with Bash allowed. Nothing was changed and no coder started.
+Options: A: Bjarne checks the permission prompt or settings for that worktree and allows Bash, then the orchestrator resumes lead12 with /implement-plan 12; B: the orchestrator restarts lead12 once in a fresh session and escalates again if it repeats.
+Recommendation: B only with Bjarne's OK, since retrying a denial could count as working around it; otherwise A.
+State: resolved (Bjarne chose B): not a general Bash block. The only command lead12 tried was `git branch --show-current; ls .env.local`, and `ls .env.local` hits the `Read(./.env.local)` deny rule; a fresh session ran `git branch --show-current` fine. implement-plan step 1 ("`.env.local` exists") invites this; `test -f .env.local` or trusting dev-db.sh would avoid it (harness follow-up for Bjarne). 12 resumes in the next free slot. (orchestrator, 2026-09-30)
+
+## 10 event-sync · 2026-09-30 13:10
+Question: After review #47 the outbox is one IndexedDB database per user (`veidi-queue-<userId>`), so a shared browser never sends A's answers under B. When a guest links an account on /save (#46), onLinkAccount moves the guest's server rows, but answers still in the guest's local outbox stay in the guest's database and are never sent: the guest session is gone. What should happen to them?
+Options: A: /save flushes the guest outbox (`createSync({ queue: queueFor(guestId) }).flush()`) before starting the link, and refuses to link while it fails (a few lines in 08's `src/components/save-progress`; sign-in needs a connection anyway); B: after sign-in, the client moves rows from the last guest's database (id kept in localStorage) into the account's database, which then sends them (more code, covers an offline link); C: accept losing them (rare: needs unsent answers at the moment of linking).
+Recommendation: A. Smallest change, uses the existing flush, and linking already requires the network.
+State: decided: A. /save flushes the guest outbox before linking and refuses to link while the flush fails. Small follow-up PR in `src/components/save-progress` (08 is merged, no other owner). (Bjarne, 2026-09-30)
+
+## 10 event-sync · 2026-09-30 15:20
+Question: Review #47 round 2 (security): `/api/events` files rows under the cookie's user, so a stale tab still showing user A can post A's outbox with B's cookie after A signs out and B signs in on the same browser. The client side (plan 10) now tags every POST with `X-Veidi-User: <userId>` and stops at the first 401 or 409. If the tab was offline or idle during the switch, though, its first POST after the switch still goes out under B and succeeds. Only the server can close that, in `src/app/api/events/route.ts`, which plan 06 owns and which is merged.
+Options: A: the route returns 409 `conflict` when `X-Veidi-User` is present and differs from `user.id`, and 400 when it's missing (about five lines plus an int test; `conflict` is already in errorCodeSchema, so no contract change); B: A, but a missing header is allowed for a while (old tabs), to be tightened later; C: client only, accept the stale-tab gap.
+Recommendation: A. It closes the cross-account write for good, and the only client is the one that already sends the header.
+State: resolved by the orchestrator: the server check goes into #47 (plan 06 is merged, its route has no other owner). (orchestrator, 2026-09-30)
+
+## 12 reports copy · 2026-09-30 15:55
+Question: (from #57) The report sheet's chip labels follow `docs/architecture.md` (5), the round-5 mockup shows 4 with other wording. The error line "Couldn't send the report. Please try again." is placeholder.
+Options: a) architecture's 5: Estonian is wrong · Translation is wrong · Audio sounds wrong · App bug · Other; b) mockup wording; c) new wording.
+Recommendation: a.
+State: decided: a, as built in #57. The error line was not raised separately; it stays as shipped. (Bjarne, 2026-09-30)
+
+## fix-us leftovers · 2026-09-30 15:55
+Question: (from #58) English leftovers after the American sweep: "British *bird*" as a sound reference (u06-1, u09-1, u09-2) plus "like *law* with rounder lips" (u09-1, cot/caught merger); US phrasing for dates, clock times, "That's lovely!", "these ones"; veto any word swaps (training→practice, toilet→restroom, flatmate→roommate, lovely→beautiful, ill→sick, temperature→fever, football→soccer, "Pity."→"Too bad.", "Mind"→"Watch").
+State: decided: the sound notes describe the mouth position with no English reference word (small content fix PR over u06-1, u09-1, u09-2 notes, including the *law* line). Everything else stays: "the fifth of May", "half past two", "That's lovely!", "these ones", and every word swap in #58. (Bjarne, 2026-09-30)
+
+## harness implement-plan env check · 2026-09-30 15:55
+Question: (from 12 reports 12:04) implement-plan step 1 checks `.env.local` with `ls`, which hits the `Read(./.env.local)` deny rule.
+State: decided: change the check to `test -f .env.local` in the implement-plan skill, small harness PR. (Bjarne, 2026-09-30)
