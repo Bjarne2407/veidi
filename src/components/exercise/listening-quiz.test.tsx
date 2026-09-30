@@ -89,6 +89,38 @@ describe("listening quiz", () => {
     expect(document.activeElement).toBe(next());
   });
 
+  it("moves focus to each new screen's heading", () => {
+    setup(false);
+    click("To the questions");
+    const heading = () => screen.getByRole("heading", { level: 1 });
+    expect(document.activeElement).toBe(heading());
+    expect(heading().textContent).toBe("What does the customer order?");
+    fireEvent.click(option("Coffee"));
+    expect(document.activeElement).toBe(next());
+    click("Next");
+    expect(document.activeElement).toBe(heading());
+    expect(heading().textContent).toBe("How much does it cost?");
+    fireEvent.click(option("Two euros"));
+    click("Next");
+    expect(document.activeElement).toBe(heading());
+    expect(heading().textContent).toBe("Kohvikus");
+  });
+
+  it("hides and shows the English on the transcript", () => {
+    setup(false);
+    click("To the questions");
+    fireEvent.click(option("Coffee"));
+    click("Next");
+    fireEvent.click(option("Two euros"));
+    click("Next");
+    const english = QUIZ_DIALOGUE_FIXTURE.lines[0]?.en ?? "";
+    expect(screen.getByText(english)).toBeTruthy();
+    click("Hide English");
+    expect(screen.queryByText(english)).toBeNull();
+    click("Show English");
+    expect(screen.getByText(english)).toBeTruthy();
+  });
+
   it("marks the right option, and a wrong pick as wrong", () => {
     setup(false);
     click("To the questions");

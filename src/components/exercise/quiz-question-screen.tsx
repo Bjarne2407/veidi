@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 
 import { QuizOption } from "@/components/exercise/quiz-option";
+import { QuizQuestionHeader } from "@/components/exercise/quiz-question-header";
 import { usePlayAll } from "@/components/exercise/use-play-all";
 import { Button } from "@/components/ui/button";
 import type { Dialogue } from "@/contracts/content";
@@ -52,12 +53,7 @@ export function QuizQuestionScreen({
   return (
     <div className="mx-auto flex w-full max-w-(--w-reading) flex-col">
       <div className="grid gap-4 px-4 pt-4 pb-6">
-        <header className="grid gap-1 text-center">
-          <p className="text-ink-3 text-sm">
-            Question {index + 1} of {dialogue.questions.length}
-          </p>
-          <h1 className="text-2xl leading-tight font-bold tracking-tight">{question.q}</h1>
-        </header>
+        <QuizQuestionHeader index={index} of={dialogue.questions.length} question={question.q} />
         <div className="grid gap-2.5">
           {question.options.map((option, i) => (
             <QuizOption

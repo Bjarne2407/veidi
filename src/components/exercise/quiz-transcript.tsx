@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { QuizTranscriptHeader } from "@/components/exercise/quiz-transcript-header";
 import { TranscriptControls } from "@/components/exercise/transcript-controls";
 import { TranscriptLine } from "@/components/exercise/transcript-line";
 import { usePlayAll } from "@/components/exercise/use-play-all";
@@ -31,16 +32,14 @@ export function QuizTranscript({
   return (
     <div className="mx-auto flex w-full max-w-(--w-reading) flex-col">
       <div className="grid gap-2.5 px-4 pt-2 pb-6">
-        <header className="mb-2 grid gap-0.5 text-center">
-          <h1 className="text-2xl leading-tight font-bold tracking-tight md:text-3xl">
-            {dialogue.title}
-          </h1>
-          {dialogue.questions.length > 0 && (
-            <p className="text-ink-2">
-              {score} of {dialogue.questions.length} right
-            </p>
-          )}
-        </header>
+        <QuizTranscriptHeader
+          title={dialogue.title}
+          score={
+            dialogue.questions.length > 0
+              ? { right: score, of: dialogue.questions.length }
+              : undefined
+          }
+        />
         <TranscriptControls
           playing={player.index !== null}
           showEnglish={showEnglish}
