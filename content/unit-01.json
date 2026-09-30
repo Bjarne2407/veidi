@@ -1,0 +1,30 @@
+{
+  "unit": 1,
+  "title": "Placeholder",
+  "goal": "Placeholder until the content lane delivers unit 1.",
+  "lessons": [
+    {
+      "id": "u01-1",
+      "title": "Placeholder",
+      "situation": "Placeholder lesson so the app builds.",
+      "grammar": "<p>Placeholder.</p>",
+      "items": [
+        {
+          "id": "d01-01",
+          "et": "Tere!",
+          "en": "Hello!",
+          "tags": ["t:social"],
+          "words": ["tere"]
+        },
+        {
+          "id": "d01-02",
+          "et": "Aitäh!",
+          "en": "Thank you!",
+          "tags": ["t:survival"],
+          "words": ["aitäh"]
+        }
+      ],
+      "shadow": []
+    }
+  ]
+}

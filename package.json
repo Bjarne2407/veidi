@@ -18,6 +18,8 @@
     "test:int": "vitest run --project integration",
     "test:cov": "vitest run --project unit --coverage",
     "knip": "knip",
+    "content:build": "tsx scripts/content/build.ts",
+    "content:check": "tsx scripts/content/check.ts",
     "db:up": "docker compose up -d --wait",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
