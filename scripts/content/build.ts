@@ -3,6 +3,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+import { format, resolveConfig } from "prettier";
+
 import { tagLabelsSchema } from "@/contracts/content";
 
 import { AUDIO_DIR, planAudio, syncAudio } from "./audio";
@@ -15,7 +17,11 @@ const { units, lock, errors } = verifyContent();
 if (errors.length > 0) reportErrors(errors);
 
 const lockFile = path.join(CONTENT_DIR, "ids.lock.json");
-const nextText = `${JSON.stringify(nextLock(lock, units), null, 2)}\n`;
+// Formatted like the prettier hook would, so a commit never rewrites it.
+const nextText = await format(JSON.stringify(nextLock(lock, units)), {
+  ...(await resolveConfig(lockFile)),
+  filepath: lockFile,
+});
 if (!existsSync(lockFile) || readFileSync(lockFile, "utf8") !== nextText) {
   writeFileSync(lockFile, nextText);
   console.log("ids.lock.json updated");
