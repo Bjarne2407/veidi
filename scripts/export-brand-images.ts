@@ -72,6 +72,29 @@ try {
     }
   });
   await splash.screenshot({ path: path.join(out, "splash.png") });
+
+  // Link preview: the round 6 .og element at exactly 1200 px wide (630 tall
+  // by its aspect ratio), no rounding or shadow.
+  const og = await browser.newPage({
+    deviceScaleFactor: 1,
+    viewport: { width: 1400, height: 1000 },
+  });
+  await og.goto(path.join("file://", root, "docs/design/mockups/round-6.html"));
+  await og.evaluate(() => document.fonts.ready);
+  await og.waitForSelector(".og-big svg");
+  const card = og.locator(".og-big").first();
+  await card.evaluate((node) => {
+    if (!(node instanceof HTMLElement)) return;
+    const s = node.style;
+    s.width = "1200px";
+    s.height = "630px";
+    s.position = "fixed";
+    s.inset = "0 auto auto 0";
+    s.zIndex = "99999";
+    s.borderRadius = "0";
+    s.boxShadow = "none";
+  });
+  await card.screenshot({ path: path.join(root, "public/og.png") });
 } finally {
   await browser.close();
 }
