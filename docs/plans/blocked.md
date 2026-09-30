@@ -80,4 +80,15 @@ State: worked around (a). Before switching `signup_mode` to `public`, someone mu
 Question: The plan asks for icons and the preview image "exported with a script" but no script path is owned. 15 added `scripts/export-brand-images.ts` (Playwright's Chromium, already a devDependency) and a `brand:export` script in `package.json` so knip sees it as an entry. No dependency added.
 Options: a) keep it there; b) move it.
 Recommendation: a.
+
+## 13 home-progress-screens · 2026-09-30 10:00
+Question: The plan says first visit has "one Start button, disclaimer line", but round 5 screen 1 has Start plus a quiet "I already have progress" and no disclaimer. product.md wants a disclaimer on the first screen, with no fixed wording.
+Options: a) follow the HTML (Start + quiet "I already have progress") and add the disclaimer using the settings credit's existing words "Phrases are written with AI help and checked automatically, not by a native speaker."; b) drop the quiet button; c) wait for new copy.
+Recommendation: a. The HTML wins (UX5), Start stays the only main action, and the disclaimer reuses agreed copy.
+State: worked around (a).
+
+## 13 home-progress-screens · 2026-09-30 10:00
+Question: Home's sub line has one mockup wording, "Welcome back. 12 reviews and a new lesson are ready." There is no copy for no new lesson, one review, or nothing due.
+Options: a) derive grammatical variants from the same sentence ("12 reviews are ready.", "1 review and a new lesson are ready.", "A new lesson is ready.", plain "Welcome back." when nothing is due); b) wait for copy.
+Recommendation: a. Same words, only number and the missing half change.
 State: worked around (a).
