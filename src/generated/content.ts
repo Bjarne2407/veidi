@@ -3318,8 +3318,8 @@ export const content = {
           },
           {
             "who": "Katrin",
-            "et": "Aitäh! Ma lähen nüüd välja.",
-            "en": "Thanks! I'm going out now."
+            "et": "Aitäh!",
+            "en": "Thanks!"
           },
           {
             "who": "Lucas",
@@ -3328,13 +3328,8 @@ export const content = {
           },
           {
             "who": "Katrin",
-            "et": "Jah! Suur aitäh. Tšau!",
-            "en": "Yes! Thanks a lot. Bye!"
-          },
-          {
-            "who": "Lucas",
-            "et": "Tšau!",
-            "en": "Bye!"
+            "et": "Jah! Suur aitäh.",
+            "en": "Yes! Thanks a lot."
           },
           {
             "who": "Katrin",
@@ -3343,7 +3338,7 @@ export const content = {
           },
           {
             "who": "Lucas",
-            "et": "Tere, Maria! Tulge sisse. Palun istuge.",
+            "et": "Tere, Maria! Tule sisse. Palun istuge.",
             "en": "Hello, Maria! Come in. Please sit down."
           },
           {
@@ -3377,7 +3372,7 @@ export const content = {
             "answer": 1
           },
           {
-            "q": "What does Katrin almost leave behind?",
+            "q": "What does Lucas find?",
             "options": [
               "Her bag",
               "Her dictionary",
@@ -12565,12 +12560,11 @@ export const dialogueAudio = {
     "/audio/612b03785b48.m4a",
     "/audio/22a8e091a021.m4a",
     "/audio/feaa573d7fba.m4a",
-    "/audio/69b642b70be6.m4a",
+    "/audio/4e076419dc92.m4a",
     "/audio/838fe72aeca6.m4a",
-    "/audio/f0527c6b432f.m4a",
-    "/audio/f70a1ff688e3.m4a",
+    "/audio/9976f877ab23.m4a",
     "/audio/25a6da012fee.m4a",
-    "/audio/3b7ac86080c1.m4a",
+    "/audio/27926b75c835.m4a",
     "/audio/22ec31cd2e89.m4a",
     "/audio/526da07bc182.m4a"
   ],
