@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { INVITE_COOKIE } from "@/server/access";
 import { auth } from "@/server/auth";
@@ -8,7 +8,7 @@ import { invite, user } from "@/server/db/schema";
 import { sendMail } from "@/server/mail";
 import { resetDatabase } from "@/test/db";
 
-import { SIGNUP_CLOSED } from "./invite-gate";
+import { gateUserCreate, SIGNUP_CLOSED } from "./invite-gate";
 import { setSignupMode } from "./test-helpers";
 
 vi.mock("@/server/mail", () => ({ sendMail: vi.fn().mockResolvedValue(undefined) }));
@@ -93,6 +93,10 @@ describe("invite gate", () => {
     await setSignupMode("invite");
   });
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   describe("guest sign-in", () => {
     it("rejects a guest without an invite cookie and creates no user", async () => {
       await expectClosed(await signInAsGuest());
@@ -126,6 +130,57 @@ describe("invite gate", () => {
       await expectClosed(await signInAsGuest([inviteCookie("abc")]));
       expect(await db.select().from(user)).toHaveLength(1);
       expect(await usesOf("abc")).toBe(1);
+    });
+  });
+
+  describe("when the user insert fails", () => {
+    it("leaves the invite unused so a retry with the same cookie succeeds", async () => {
+      await addInvite("abc");
+      const realInsert = db.insert.bind(db) as (table: unknown) => unknown;
+      vi.spyOn(db, "insert").mockImplementation(((table: unknown) => {
+        if (table === user) throw new Error("connection lost");
+        return realInsert(table);
+      }) as unknown as typeof db.insert);
+
+      const failed = await signInAsGuest([inviteCookie("abc")]);
+      expect(failed.status).toBe(500);
+      expect(failed.headers.getSetCookie()).toEqual([]);
+      expect(await usesOf("abc")).toBe(0);
+      expect(await db.select().from(user)).toHaveLength(0);
+
+      vi.restoreAllMocks();
+      const retry = await signInAsGuest([inviteCookie("abc")]);
+      expect(retry.status).toBe(200);
+      expect(await db.select().from(user)).toHaveLength(1);
+      expect(await usesOf("abc")).toBe(1);
+    });
+  });
+
+  it("lets exactly one of two parallel guest sign-ups win a single-use invite", async () => {
+    await addInvite("abc");
+    const [a, b] = await Promise.all([
+      signInAsGuest([inviteCookie("abc")]),
+      signInAsGuest([inviteCookie("abc")]),
+    ]);
+    expect([a.status, b.status].sort()).toEqual([200, 403]);
+    await expectClosed(a.status === 403 ? a : b);
+    expect(await db.select().from(user)).toHaveLength(1);
+    expect(await usesOf("abc")).toBe(1);
+  });
+
+  it("expires the invite cookie on the sign-up response", async () => {
+    await addInvite("abc");
+    const res = await signInAsGuest([inviteCookie("abc")]);
+    expect(res.status).toBe(200);
+    const cookie = res.headers.getSetCookie().find((c) => c.startsWith(`${INVITE_COOKIE}=;`));
+    expect(cookie).toBeDefined();
+    expect(cookie).toMatch(/Max-Age=0/i);
+    expect(cookie).toMatch(/Path=\//);
+  });
+
+  it("fails closed in invite mode when there is no request context", async () => {
+    await expect(gateUserCreate(null)).rejects.toMatchObject({
+      body: { code: SIGNUP_CLOSED },
     });
   });
 
@@ -172,6 +227,32 @@ describe("invite gate", () => {
     expect(res.status).toBe(200);
     const emailUser = (await db.select().from(user)).find((u) => u.email === EMAIL);
     expect(emailUser?.inviteCode).toBe("abc");
+    expect(await usesOf("abc")).toBe(1);
+  });
+
+  it("gives a guest created in public mode no invite code when it saves after the mode flips", async () => {
+    await setSignupMode("public");
+    const guest = await signInAsGuest();
+    expect(guest.status).toBe(200);
+    await setSignupMode("invite");
+
+    const res = await signInWithEmail([sessionCookie(guest)]);
+    expect(res.status).toBe(200);
+    const users = await db.select().from(user);
+    expect(users).toHaveLength(1);
+    expect(users[0]?.email).toBe(EMAIL);
+    expect(users[0]?.inviteCode).toBeNull();
+  });
+
+  it("stops the guest pass once the guest has saved", async () => {
+    await addInvite("abc");
+    const guest = await signInAsGuest([inviteCookie("abc")]);
+    const guestCookie = sessionCookie(guest);
+    expect((await signInWithEmail([guestCookie])).status).toBe(200);
+
+    await expectClosed(await signInWithEmail([guestCookie], "second@example.com"));
+    const users = await db.select().from(user);
+    expect(users.map((u) => u.email)).toEqual([EMAIL]);
     expect(await usesOf("abc")).toBe(1);
   });
 

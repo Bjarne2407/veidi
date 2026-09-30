@@ -13,7 +13,7 @@ import * as schema from "@/server/db/schema";
 import { env } from "@/server/env";
 import { sendMail } from "@/server/mail";
 
-import { gateUserCreate } from "./invite-gate";
+import { consumeCookieInvite, gateUserCreate } from "./invite-gate";
 import { OTP_ALLOWED_ATTEMPTS, OTP_LENGTH, OTP_TTL_SECONDS, otpEmail } from "./otp-email";
 import {
   CLOSED_OTP_PATHS,
@@ -76,7 +76,12 @@ export const auth = betterAuth({
     }),
   },
   databaseHooks: {
-    user: { create: { before: async (_user, ctx) => gateUserCreate(ctx) } },
+    user: {
+      create: {
+        before: async (_user, ctx) => gateUserCreate(ctx),
+        after: async (created, ctx) => consumeCookieInvite(created, ctx),
+      },
+    },
   },
   plugins: [
     anonymous(),

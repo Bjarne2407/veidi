@@ -64,7 +64,7 @@ describe("consumeInvite", () => {
     expect(await usesOf("multi")).toBe(2);
   });
 
-  it("lets exactly one of two parallel sign-ups win a single-use invite", async () => {
+  it("lets exactly one of two parallel consumers win a single-use invite", async () => {
     await db.insert(invite).values({ code: "single", label: "test" });
     const results = await Promise.all([
       db.transaction((tx) => consumeInvite(tx, "single")),
@@ -72,17 +72,6 @@ describe("consumeInvite", () => {
     ]);
     expect(results.filter(Boolean)).toHaveLength(1);
     expect(await usesOf("single")).toBe(1);
-  });
-
-  it("rolls the use back when the surrounding transaction rolls back", async () => {
-    await db.insert(invite).values({ code: "rb", label: "test" });
-    await expect(
-      db.transaction(async (tx) => {
-        expect(await consumeInvite(tx, "rb")).toBe(true);
-        throw new Error("user insert failed");
-      }),
-    ).rejects.toThrow("user insert failed");
-    expect(await usesOf("rb")).toBe(0);
   });
 });
 

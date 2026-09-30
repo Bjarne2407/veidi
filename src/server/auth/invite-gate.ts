@@ -1,9 +1,11 @@
-// The user.create.before hook (plan 07): in invite mode a new user needs a
-// usable invite cookie, or an existing session that was already admitted.
+// The user.create hooks (plan 07): in invite mode a new user needs a usable
+// invite cookie, or an existing session that was already admitted. The before
+// hook only checks; the after hook consumes, so a failed user insert never
+// burns an invite.
 import { APIError, getSessionFromCtx } from "better-auth/api";
 import { eq } from "drizzle-orm";
 
-import { consumeInvite, getSignupMode, INVITE_COOKIE } from "@/server/access";
+import { consumeInvite, getSignupMode, INVITE_COOKIE, isInviteUsable } from "@/server/access";
 import { db } from "@/server/db/client";
 import { user as userTable } from "@/server/db/schema";
 
@@ -12,13 +14,17 @@ export const SIGNUP_CLOSED = "signup_closed";
 
 type HookContext = Parameters<typeof getSessionFromCtx>[0];
 
+// Requests whose before hook admitted the user on the invite cookie (not the
+// guest pass). Better Auth hands both hooks the same endpoint context object.
+const admittedByCookie = new WeakSet<object>();
+
 function closed(): APIError {
   return new APIError("FORBIDDEN", { message: SIGNUP_CLOSED, code: SIGNUP_CLOSED });
 }
 
 // Returns extra fields to store on the new user, or undefined to change nothing.
-// Throws when sign-up is closed. Consuming the invite is its own atomic
-// statement: the hook gets no transaction handle from Better Auth.
+// Throws when sign-up is closed. Read-only: the invite is consumed in
+// consumeCookieInvite once the user row exists.
 export async function gateUserCreate(
   ctx: HookContext | null,
 ): Promise<{ data: { inviteCode: string | null } } | undefined> {
@@ -28,6 +34,8 @@ export async function gateUserCreate(
 
   // A guest saving progress was admitted already; their cookie may have expired.
   // Only a guest: a saved account must not mint further accounts without an invite.
+  // Relies on the anonymous plugin deleting the guest after linking
+  // (disableDeleteAnonymousUser must stay off), so a guest pass works once.
   const session = await getSessionFromCtx(ctx);
   if (session) {
     const [guest] = await db
@@ -38,6 +46,36 @@ export async function gateUserCreate(
   }
 
   const code = ctx.getCookie(INVITE_COOKIE);
-  if (!code || !(await consumeInvite(db, code))) throw closed();
+  if (!code || !(await isInviteUsable(db, code))) throw closed();
+  admittedByCookie.add(ctx);
   return { data: { inviteCode: code } };
+}
+
+// The user.create.after hook. Only users admitted on the cookie consume: the
+// before hook marks the request, so a guest's copied code is never counted twice.
+// A lost race or a failed consume removes the user again (rows cascade); the
+// endpoint has not created a session yet, so the thrown error is the response.
+export async function consumeCookieInvite(
+  created: { id: string; inviteCode?: string | null },
+  ctx: HookContext | null,
+): Promise<void> {
+  if (!ctx || !admittedByCookie.has(ctx) || !created.inviteCode) return;
+  let consumed = false;
+  try {
+    consumed = await consumeInvite(db, created.inviteCode);
+  } catch (error) {
+    console.error(`[invite] consume failed for user ${created.id}, removing the user`, error);
+  }
+  if (!consumed) {
+    await db.delete(userTable).where(eq(userTable.id, created.id));
+    throw closed();
+  }
+  // Spent for this browser: expire the cookie on the same response.
+  ctx.setCookie(INVITE_COOKIE, "", {
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
+  });
 }
