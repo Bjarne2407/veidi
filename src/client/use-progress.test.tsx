@@ -145,6 +145,25 @@ describe("useProgress record", () => {
     });
   });
 
+  it("keeps and sends an answer whose outbox write failed", async () => {
+    const server = new FakeServer();
+    const real = freshQueue();
+    const failing: EventQueue = { ...real, enqueue: () => Promise.reject(new Error("quota")) };
+    const { result } = mount(server, failing, { now: () => AT });
+    await waitFor(() => {
+      expect(result.current.isLoaded).toBe(true);
+    });
+    let event!: ProgressEvent;
+    act(() => {
+      event = result.current.record({ kind: "lesson", ref: "u01-1", data: {} });
+    });
+    expect(result.current.state.cards["u01-tere"]).toBeDefined();
+    await waitFor(() => {
+      expect(server.events).toEqual([event]);
+    });
+    expect(console.warn).toHaveBeenCalled();
+  });
+
   it("reports retrying after a failed post", async () => {
     const server = new FakeServer();
     const { result } = mount(server, freshQueue());

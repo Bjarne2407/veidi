@@ -61,14 +61,12 @@ function stamp(input: ProgressEventInput, at: number): ProgressEvent {
 // Before the mount effect there is no sync yet; the event is still queued, and
 // the flush on start sends it.
 function enqueueAndNotify(queue: EventQueue, sync: Sync | undefined, event: ProgressEvent): void {
-  queue.enqueue(event).then(
-    () => {
-      sync?.notify(event);
-    },
-    (error: unknown) => {
-      console.warn("Could not save the event to the outbox", error);
-    },
-  );
+  // Notify at once, not after the write: if the outbox write fails the sync
+  // engine still holds the event in memory and sends it.
+  queue.enqueue(event).catch((error: unknown) => {
+    console.warn("Could not save the event to the outbox", error);
+  });
+  sync?.notify(event);
 }
 
 export function useProgress(options: UseProgressOptions): UseProgress {

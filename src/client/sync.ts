@@ -88,6 +88,7 @@ class SyncEngine implements Sync {
   private running: Promise<void> | undefined;
   // Events known to be unacked, so pagehide can call fetch without awaiting IndexedDB.
   private readonly snapshot = new Map<string, ProgressEvent>();
+  private ackedDuringPrime: Set<string> | undefined;
   private failures = 0;
   private started = false;
   private debounceTimer: ReturnType<typeof setTimeout> | undefined;
@@ -106,7 +107,13 @@ class SyncEngine implements Sync {
   };
 
   notify = (event?: ProgressEvent): void => {
-    if (event) this.snapshot.set(event.id, event);
+    if (event) {
+      this.snapshot.set(event.id, event);
+      // The event may be memory-only (its outbox write can fail), so show it as unsent.
+      if (this.snapshot.size !== this.current.pending) {
+        this.setStatus({ ...this.current, pending: this.snapshot.size });
+      }
+    }
     clearTimeout(this.debounceTimer);
     this.debounceTimer = setTimeout(() => {
       void this.flush();
@@ -123,7 +130,18 @@ class SyncEngine implements Sync {
   start = (): void => {
     if (this.started) return;
     this.started = true;
-    this.c.queue.pending().then(this.remember, () => undefined);
+    // Ids acked while this read is in flight must not be re-added from its stale result.
+    const acked = new Set<string>();
+    this.ackedDuringPrime = acked;
+    this.c.queue.pending().then(
+      (events) => {
+        this.remember(events.filter((e) => !acked.has(e.id)));
+        if (this.ackedDuringPrime === acked) this.ackedDuringPrime = undefined;
+      },
+      () => {
+        if (this.ackedDuringPrime === acked) this.ackedDuringPrime = undefined;
+      },
+    );
     this.c.target?.addEventListener("online", this.onOnline);
     this.c.target?.addEventListener("pagehide", this.onHide);
     this.intervalTimer = setInterval(() => {
@@ -178,15 +196,29 @@ class SyncEngine implements Sync {
     }, delay);
   }
 
+  // Everything unsent: the outbox plus the in-memory snapshot, so an event whose
+  // outbox write failed is still sent. A failing outbox read falls back to the snapshot.
+  private async unsent(): Promise<ProgressEvent[]> {
+    try {
+      this.remember(await this.c.queue.pending());
+    } catch (error) {
+      console.warn("Could not read the outbox, sending in-memory events only", error);
+    }
+    return [...this.snapshot.values()].sort(byAtThenId);
+  }
+
   private async drain(): Promise<void> {
     for (;;) {
-      const events = await this.c.queue.pending();
-      this.remember(events);
+      const events = await this.unsent();
       if (events.length === 0) return;
       const batch = events.slice(0, MAX_EVENTS_PER_BATCH);
+      const ids = batch.map((e) => e.id);
       await this.post(batch);
-      await this.c.queue.ack(batch.map((e) => e.id));
-      batch.forEach((e) => this.snapshot.delete(e.id));
+      ids.forEach((id) => {
+        this.snapshot.delete(id);
+        this.ackedDuringPrime?.add(id);
+      });
+      await this.c.queue.ack(ids);
       this.setStatus({ state: "syncing", pending: events.length - batch.length });
     }
   }
@@ -202,10 +234,7 @@ class SyncEngine implements Sync {
       this.setStatus({ state: "idle", pending: 0 });
     } catch (error) {
       console.warn("Event sync failed, will retry", error);
-      const pending = await this.c.queue.pending().then(
-        (e) => e.length,
-        () => this.current.pending,
-      );
+      const pending = (await this.unsent()).length;
       this.setStatus({ state: "retrying", pending });
       if (this.started) this.scheduleRetry();
     }
@@ -270,7 +299,12 @@ async function fetchServerEvents(doFetch: typeof fetch, url: string): Promise<Pr
  */
 export async function loadProgress(options: LoadOptions): Promise<LoadedProgress> {
   const doFetch = options.fetch ?? ((...args: Parameters<typeof fetch>) => fetch(...args));
-  const pending = await (options.queue ?? sharedQueue()).pending();
+  let pending: ProgressEvent[] = [];
+  try {
+    pending = await (options.queue ?? sharedQueue()).pending();
+  } catch (error) {
+    console.warn("Could not read the outbox, using the server copy only", error);
+  }
   let server: ProgressEvent[] = [];
   let isServerLoaded = true;
   try {

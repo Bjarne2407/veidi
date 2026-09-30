@@ -50,6 +50,19 @@ describe("loadProgress", () => {
     expect(result.state.cards["u01-tere"]).toBeDefined();
   });
 
+  it("still returns the server events when reading the outbox fails", async () => {
+    const onServer = lessonEvent("u02-1", AT);
+    const broken: EventQueue = { ...queue, pending: () => Promise.reject(new Error("blocked")) };
+    const result = await loadProgress({
+      content: CONTENT,
+      queue: broken,
+      fetch: serverWith([onServer]),
+    });
+    expect(result.isServerLoaded).toBe(true);
+    expect(result.events).toEqual([onServer]);
+    expect(console.warn).toHaveBeenCalled();
+  });
+
   it.each([
     ["a network error", () => Promise.reject(new Error("offline"))],
     ["a 500", () => Promise.resolve(new Response("no", { status: 500 }))],

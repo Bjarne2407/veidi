@@ -120,17 +120,20 @@ describe("event sync", () => {
   });
 
   it("sends 450 events as batches of 200, 200 and 50", async () => {
-    await fill(450);
+    const events = await fill(450);
     const sizes: number[] = [];
+    const bodies: { events: unknown[] }[] = [];
     make(
       vi.fn<typeof fetch>().mockImplementation((_url, init) => {
         const body = JSON.parse(init?.body as string) as { events: unknown[] };
+        bodies.push(body);
         sizes.push(body.events.length);
         return Promise.resolve(ok());
       }),
     );
     await sync?.flush();
     expect(sizes).toEqual([200, 200, 50]);
+    expect(bodies[0]?.events).toEqual(events.slice(0, 200));
     expect(await queue.pending()).toEqual([]);
   });
 
@@ -211,10 +214,70 @@ describe("event sync", () => {
     const init = fetchMock.mock.calls[0]?.[1];
     const body = init?.body as string;
     expect(new TextEncoder().encode(body).length).toBeLessThan(60_000);
-    expect(body.length).toBeLessThan(60_000);
     const sent = (JSON.parse(body) as { events: unknown[] }).events.length;
     expect(sent).toBeGreaterThan(0);
     expect(sent).toBeLessThan(100);
+  });
+
+  it("caps the retry delay at backoffMaxMs", async () => {
+    await fill(1);
+    const fetchMock = vi.fn<typeof fetch>().mockRejectedValue(new TypeError("offline"));
+    make(fetchMock);
+    sync?.start();
+    await sync?.flush();
+    // Delays 1000, 2000, 4000, 8000 (the cap), then 8000 again.
+    for (const delay of [1000, 2000, 4000, 8000]) {
+      const calls = fetchMock.mock.calls.length;
+      await vi.advanceTimersByTimeAsync(delay - 1);
+      expect(fetchMock).toHaveBeenCalledTimes(calls);
+      await vi.advanceTimersByTimeAsync(1);
+      await vi.waitFor(() => {
+        expect(fetchMock).toHaveBeenCalledTimes(calls + 1);
+      });
+    }
+    const calls = fetchMock.mock.calls.length;
+    await vi.advanceTimersByTimeAsync(7999);
+    expect(fetchMock).toHaveBeenCalledTimes(calls);
+    await vi.advanceTimersByTimeAsync(1);
+    await vi.waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(calls + 1);
+    });
+  });
+
+  it("joins two concurrent flush calls into a single fetch", async () => {
+    await fill(1);
+    const fetchMock = vi.fn<typeof fetch>().mockImplementation(() => Promise.resolve(ok()));
+    make(fetchMock);
+    await Promise.all([sync?.flush(), sync?.flush()]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("still posts an event whose outbox write failed", async () => {
+    const failing: EventQueue = {
+      ...queue,
+      enqueue: () => Promise.reject(new Error("quota")),
+    };
+    const fetchMock = vi.fn<typeof fetch>().mockImplementation(() => Promise.resolve(ok()));
+    sync = createSync({ queue: failing, fetch: fetchMock, target: fakeTarget(), debounceMs: 100 });
+    const event = lesson(1);
+    sync.notify(event);
+    expect(sync.status().pending).toBe(1);
+    await vi.advanceTimersByTimeAsync(100);
+    await vi.waitFor(() => {
+      expect(sync?.status()).toEqual({ state: "idle", pending: 0 });
+    });
+    expect(JSON.parse(fetchMock.mock.calls[0]?.[1]?.body as string)).toEqual({ events: [event] });
+  });
+
+  it("posts the in-memory events when reading the outbox fails", async () => {
+    const broken: EventQueue = { ...queue, pending: () => Promise.reject(new Error("blocked")) };
+    const fetchMock = vi.fn<typeof fetch>().mockImplementation(() => Promise.resolve(ok()));
+    sync = createSync({ queue: broken, fetch: fetchMock, target: fakeTarget(), debounceMs: 100 });
+    const event = lesson(1);
+    sync.notify(event);
+    await sync.flush();
+    expect(JSON.parse(fetchMock.mock.calls[0]?.[1]?.body as string)).toEqual({ events: [event] });
+    expect(sync.status()).toEqual({ state: "idle", pending: 0 });
   });
 
   it("stops flushing after stop", async () => {
