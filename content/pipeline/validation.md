@@ -14,7 +14,7 @@ Severity:
 - **minor**: worth fixing, not wrong (tags, missing `alt` or `strict`,
   small gaps in a note).
 - **judgement**: grammatical, but maybe odd or unnatural. A human decides.
-  These are listed for Bjarne in `docs/plans/blocked.md` and nobody should
+  These are listed for the owner in `docs/plans/blocked.md` and nobody should
   rewrite them on a hunch.
 
 How each check ran, one fresh session each:
@@ -25,7 +25,7 @@ How each check ran, one fresh session each:
 - **Sequencing**: every Estonian string compared with the grammar
   `curriculum.md` places in that unit or earlier.
 - **Coverage**: not run, see each unit.
-- **English-speaker fit**: the grep, German traces, grammar notes from zero,
+- **English-speaker fit**: the grep from `docs/content.md`, leftovers from the old course, grammar notes from zero,
   sound comparisons, names and countries, English wording, `alt` and
   `strict`.
 - **Back-translation**: one session translated an Estonian-only extract
@@ -84,13 +84,7 @@ Checks in this file: Morphology, Sequencing, Coverage, English-speaker fit, Back
 
 ### English-speaker fit: grep
 
-```
-$ grep -ri "bjarne\|german\|saksa\|hamburg" content/
-$ echo $?
-1
-```
-
-Empty. No German-speaker traces beyond the grep either: sound comparisons use English words only (a few flagged as British or Scottish). Names rotate across 22 names and home countries across 13; "Minu nimi on …" is kept as the learner's pattern (`d01-01`).
+The grep from `docs/content.md` ("Validation checks", English-speaker fit) over `content/` prints nothing and exits 1. No leftovers from the old course beyond the grep either: sound comparisons use English words only (a few flagged as British or Scottish). Names rotate across 22 names and home countries across 13; "Minu nimi on …" is kept as the learner's pattern (`d01-01`).
 
 ### Back-translation: across units
 
@@ -99,7 +93,7 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 
 ### Verbatim: method
 
-- No blocking match: nothing is copied from a source beyond stock phrases. The minor matches are 5-word phrasebook sentences, one word over the ~4-word exception in `docs/content.md`; whether they count as stock is left to Bjarne.
+- No blocking match: nothing is copied from a source beyond stock phrases. The minor matches are 5-word phrasebook sentences, one word over the ~4-word exception in `docs/content.md`; whether they count as stock is left to the owner.
 - 802 strings extracted: 161 dialogue lines, 181 item or shadow strings of 5+ words (50 of them 7+), 460 note sentences of 8+ words. Dialogue lines under 4 words count as excepted stock phrases.
 - Offline, all 12 units: Tatoeba API exact-phrase query for every item/shadow string and every dialogue line of 4+ words (whole and per sentence, 0 errors); exact match and 5-word overlap against the EKI Sõnaveeb learner phrase list (sonaveeb.ee/learn, ~3,600 lines); 5-word (Estonian) and 6-word (English notes) overlap against downloaded pages: 19 en.wikibooks Estonian pages, Omniglot, the Wikivoyage phrasebook, three Wikipedia articles, Lingvist, Preply, coLanguage.
 - Open web: WebSearch (ignores exact-phrase quotes, returns no snippets, so a web "none" is weak evidence) plus WebFetch to confirm. Full for units 01, 02, 04, 05, 07, 10; partial for 08 and 11; none for 03, 06, 09, 12, because the session hit its 200-search cap. Brave (honours quotes) rate-limited after ~20 queries; Bing returned nothing, DuckDuckGo showed a CAPTCHA, Mojeek, Qwant and Ecosia returned 403.
