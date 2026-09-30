@@ -2,7 +2,7 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { dayOne, returningLearner } from "./__fixtures__/progress-fixtures";
+import { brokenStreak, dayOne, returningLearner } from "./__fixtures__/progress-fixtures";
 import { ProgressPage } from "./progress-page";
 
 beforeEach(() => {
@@ -77,6 +77,22 @@ describe("ProgressPage for a returning learner", () => {
       expect(screen.getByRole("link", { name: n })).toBeTruthy();
     }
     expect(screen.getByText(/Audio: Neurokõne/)).toBeTruthy();
+  });
+});
+
+describe("ProgressPage after a broken streak", () => {
+  it("keeps the record, the weeks and the flower instead of the empty state", () => {
+    render(<ProgressPage {...brokenStreak} />);
+    expect(screen.getByText("0-day streak")).toBeTruthy();
+    expect(screen.getByText("Longest so far: 9 days")).toBeTruthy();
+    expect(screen.queryByText("Your first petal")).toBeNull();
+    expect(screen.getByRole("group", { name: "Last four weeks" })).toBeTruthy();
+    expect(screen.getAllByRole("img", { name: "3 of 7 petals" }).length).toBeGreaterThan(0);
+  });
+
+  it("still shows the streak badge on desktop", () => {
+    render(<ProgressPage {...brokenStreak} />);
+    expect(screen.getByRole("img", { name: "0-day streak" })).toBeTruthy();
   });
 });
 

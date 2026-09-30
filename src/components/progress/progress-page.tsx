@@ -20,7 +20,7 @@ export interface ProgressPageProps extends ProgressHrefs {
 }
 
 const FOOTER_LINK =
-  "text-ink-3 decoration-rule p-1 text-xs underline underline-offset-3 " +
+  "text-ink-3 decoration-rule inline-flex min-h-11 items-center p-1 text-xs underline underline-offset-3 " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /** Round 5 screen 11 and its day-one empty state. Plain view-model in, no logic. */
@@ -32,7 +32,7 @@ export function ProgressPage(props: ProgressPageProps) {
         backHref={props.backHref}
         todayHref={props.todayHref}
         progressHref={props.progressHref}
-        {...(streak.days > 0
+        {...(streak.longest > 0
           ? { streak: { days: streak.days, petals: streak.petalsThisWeek } }
           : {})}
       />

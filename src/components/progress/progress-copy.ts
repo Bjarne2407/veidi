@@ -8,7 +8,7 @@ export function unitSubtitle(unit: UnitView): string {
   const label = `Unit ${String(unit.number)}`;
   if (unit.state === "done") return label;
   if (unit.state === "locked") return unit.unlockHint ?? label;
-  const pct = unit.steadyPct ?? 0;
+  const pct = Math.round(unit.steadyPct ?? 0);
   return pct < JUST_STARTED_BELOW ? `${label}, just started` : `${label}, ${String(pct)}% steady`;
 }
 
@@ -16,5 +16,5 @@ export function unitSubtitle(unit: UnitView): string {
 export function unitFigure(unit: UnitView): string {
   if (unit.state === "done") return "Done";
   if (unit.state === "locked") return "";
-  return `${String(unit.steadyPct ?? 0)}%`;
+  return `${String(Math.round(unit.steadyPct ?? 0))}%`;
 }

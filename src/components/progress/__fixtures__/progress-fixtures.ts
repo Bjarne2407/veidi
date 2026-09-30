@@ -64,3 +64,19 @@ export const dayOne: ProgressPageProps = {
     { number: 3, name: "Café and restaurant", state: "locked", unlockHint: "Opens after unit 2" },
   ],
 };
+
+/** A returning learner whose streak broke: days 0, but the record and weeks remain. */
+export const brokenStreak: ProgressPageProps = {
+  ...returningLearner,
+  streak: {
+    days: 0,
+    longest: 9,
+    petalsThisWeek: 3,
+    weeks: [
+      { label: "7 Sep", petals: 7 },
+      { label: "14 Sep", petals: 5 },
+      { label: "21 Sep", petals: 7 },
+      { label: "This week", petals: 3 },
+    ],
+  },
+};

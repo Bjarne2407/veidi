@@ -28,6 +28,21 @@ describe("unitSubtitle", () => {
   });
 });
 
+describe("rounding and gaps", () => {
+  it("rounds a fractional percentage in both lines", () => {
+    expect(unitSubtitle(active(60.333))).toBe("Unit 4, 60% steady");
+    expect(unitFigure(active(60.333))).toBe("60%");
+  });
+  it("names only the unit for a locked unit without a hint", () => {
+    expect(unitSubtitle({ number: 6, name: "x", state: "locked" })).toBe("Unit 6");
+  });
+  it("treats an active unit without a percentage as just started at 0%", () => {
+    const u: UnitView = { number: 2, name: "x", state: "active" };
+    expect(unitSubtitle(u)).toBe("Unit 2, just started");
+    expect(unitFigure(u)).toBe("0%");
+  });
+});
+
 describe("unitFigure", () => {
   it("is Done, a percentage, or empty", () => {
     expect(unitFigure({ number: 1, name: "x", state: "done" })).toBe("Done");

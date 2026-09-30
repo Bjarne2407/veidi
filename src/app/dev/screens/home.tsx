@@ -8,7 +8,11 @@ import { InstallSheet } from "@/components/home/install-sheet";
 import { DEFAULT_MINUTES, type Minutes } from "@/components/home/minutes-picker";
 import { NotFound } from "@/components/home/not-found";
 import { FlowerMeter } from "@/components/kit/flower-meter";
-import { dayOne, returningLearner } from "@/components/progress/__fixtures__/progress-fixtures";
+import {
+  brokenStreak,
+  dayOne,
+  returningLearner,
+} from "@/components/progress/__fixtures__/progress-fixtures";
 import { ProgressPage } from "@/components/progress/progress-page";
 import { LoadingSkeleton } from "@/components/settings/loading-skeleton";
 import { SettingsPage } from "@/components/settings/settings-page";
@@ -93,6 +97,22 @@ function FlightDemo() {
   );
 }
 
+function ProgressDemos() {
+  return (
+    <>
+      <Section label="Progress">
+        <ProgressPage {...returningLearner} />
+      </Section>
+      <Section label="Progress, streak broken">
+        <ProgressPage {...brokenStreak} />
+      </Section>
+      <Section label="Progress, day one">
+        <ProgressPage {...dayOne} />
+      </Section>
+    </>
+  );
+}
+
 function InstallDemo() {
   const [open, setOpen] = useState(false);
   const close = () => {
@@ -149,12 +169,7 @@ export function HomeScreens() {
           onKeepGoing={noop}
         />
       </Section>
-      <Section label="Progress">
-        <ProgressPage {...returningLearner} />
-      </Section>
-      <Section label="Progress, day one">
-        <ProgressPage {...dayOne} />
-      </Section>
+      <ProgressDemos />
       <Section label="Summary flight">
         <FlightDemo />
       </Section>

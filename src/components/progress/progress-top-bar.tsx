@@ -8,11 +8,12 @@ export interface ProgressTopBarProps {
   backHref: string;
   todayHref: string;
   progressHref: string;
-  /** Left out on day one: there is no streak to show yet. */
+  /** Left out until the learner has practised once: there is no streak to show yet. */
   streak?: { days: number; petals: number };
 }
 
-const NAV = "text-ink-2 rounded-pill px-3.5 py-2 text-sm font-semibold no-underline";
+const NAV =
+  "text-ink-2 rounded-pill inline-flex min-h-11 items-center px-3.5 py-2 text-sm font-semibold no-underline";
 
 /** Phone and tablet: back arrow and title. Desktop: wordmark, nav and streak badge. */
 export function ProgressTopBar({ backHref, todayHref, progressHref, streak }: ProgressTopBarProps) {

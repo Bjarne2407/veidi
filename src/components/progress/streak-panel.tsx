@@ -1,9 +1,12 @@
 import { StreakFlower } from "@/components/kit/streak-flower";
 import type { StreakView } from "@/components/progress/progress-types";
 
-/** Round 5 `.streak-panel`. On day one it is the empty state: an empty flower and how it grows. */
+/**
+ * Round 5 `.streak-panel`. The empty state is for a learner who has never practised
+ * (longest 0), not for one whose streak broke: they keep their record and weeks.
+ */
 export function StreakPanel({ streak }: { streak: StreakView }) {
-  const started = streak.days > 0;
+  const started = streak.longest > 0;
   return (
     <div className="bg-paper-2 grid justify-items-center gap-0.5 rounded-lg px-4 py-6">
       <StreakFlower filled={started ? streak.petalsThisWeek : 0} size={88} />
