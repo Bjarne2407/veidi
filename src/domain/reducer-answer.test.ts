@@ -179,7 +179,7 @@ describe("apply for answer events", () => {
     expect(before).toEqual(snapshot);
   });
 
-  it("walks one card through tiles, typing, a fallback and typing again", () => {
+  it("walks one card through tiles, typing, fallbacks and typing again", () => {
     const walk: [AnswerData["mode"], AnswerData["result"], string][] = [
       ["tiles", "ok", "tiles 1 0 false"],
       ["tiles", "wrong", "tiles 1 0 false"],
@@ -193,6 +193,9 @@ describe("apply for answer events", () => {
       ["produce", "wrong", "tiles 0 0 true"],
       ["cloze", "ok", "tiles 0 0 true"], // typed answer on a tiles card
       ["tiles", "ok", "typing 0 0 true"],
+      ["produce", "wrong", "typing 0 1 true"],
+      ["dictate", "wrong", "tiles 0 0 true"], // falls back a second time
+      ["tiles", "almost", "typing 0 0 true"], // a typo counts as a tile correct
     ];
     let state = START;
     for (const [step, [mode, result, expected]] of walk.entries()) {
