@@ -5,10 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createSessionController, type SessionController } from "@/client/session-controller";
 import type { UseProgress } from "@/client/use-progress";
 import type { ProgressEvent } from "@/contracts/events";
+import { dayKey } from "@/domain/days";
 import { newSession } from "@/domain/planner";
 import { emptyState } from "@/domain/reducer";
 
 import { CONTENT } from "../_learner/content";
+import { deviceOffsetMin } from "../_learner/save-gate";
 import { SessionLoop } from "./session-loop";
 
 const push = vi.fn();
@@ -18,6 +20,8 @@ vi.mock("@/client/session-controller", () => ({ createSessionController: vi.fn()
 const LESSON = CONTENT.units[0]?.lessons[0];
 const NEW_PHRASES = LESSON?.items.filter((i) => !i.removed).length ?? -1;
 const MINUTE_MS = 60_000;
+// Noon: far from the 04:00 day rollover in any timezone the suite runs in.
+const NOON = new Date(2026, 8, 15, 12).getTime();
 const BASE = { id: "e", at: 0, offsetMin: 0 };
 
 // A finished session: one lesson introduced, 2 answers, 3 minutes of time, practised today.
@@ -25,7 +29,7 @@ function finished(): SessionController {
   const now = Date.now();
   const state = {
     ...emptyState(),
-    days: { [new Date(now).toISOString().slice(0, 10)]: { practiceMs: 3 * MINUTE_MS, fresh: 0 } },
+    days: { [dayKey(now, deviceOffsetMin(now))]: { practiceMs: 3 * MINUTE_MS, fresh: 0 } },
   };
   const answer: ProgressEvent = {
     ...BASE,
@@ -50,6 +54,8 @@ function finished(): SessionController {
 const progress = { state: emptyState(), isLoaded: true, record: vi.fn() } as unknown as UseProgress;
 
 beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(NOON);
   vi.mocked(createSessionController).mockImplementation(finished);
   vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
   vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => undefined);
@@ -62,6 +68,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   vi.clearAllMocks();
