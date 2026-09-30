@@ -23,7 +23,11 @@ export function loadLock(dir: string = CONTENT_DIR): IdsLock {
   const file = path.join(dir, "ids.lock.json");
   if (!existsSync(file)) return EMPTY_LOCK;
   const parsed: unknown = JSON.parse(readFileSync(file, "utf8"));
-  return idsLockSchema.parse(parsed);
+  const result = idsLockSchema.safeParse(parsed);
+  if (!result.success) {
+    throw new Error(`ids.lock / file: ${result.error.issues.map((i) => i.message).join("; ")}`);
+  }
+  return result.data;
 }
 
 // Removed items stay in the file with removed: true, so they still count as present.
