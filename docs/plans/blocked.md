@@ -335,3 +335,38 @@ State: decided: the sound notes describe the mouth position with no English refe
 ## harness implement-plan env check · 2026-09-30 15:55
 Question: (from 12 reports 12:04) implement-plan step 1 checks `.env.local` with `ls`, which hits the `Read(./.env.local)` deny rule.
 State: decided: change the check to `test -f .env.local` in the implement-plan skill, small harness PR. (Bjarne, 2026-09-30)
+
+## orchestrator L4 retention job · 2026-09-30 17:40
+Question: The privacy text (#53) promises guest deletion after 30 days, account deletion after 12 months and a warning email two weeks before (L4). No plan builds that job.
+Options: a new small retention PR now; inside plan 19; soften the text.
+Recommendation: a new small PR now.
+State: decided: new small PR (pr/retention): scheduled job deleting inactive guests (30 days) and accounts (12 months) with the warning mail two weeks before; lands before the beta. #53 merges as planned (its 'claims-ahead-of-code' entry: a). (Bjarne, 2026-09-30)
+
+## 14 open-session meter · 2026-09-30 17:40
+Question: The open-session meter fills after 20 answered cards (OPEN_SESSION_CARDS, stand-in; the spec gives no number).
+State: decided: 20 cards, as built in #61. (Bjarne, 2026-09-30)
+
+## 09 five-minute lessons · 2026-09-30 17:40
+Question: A 5-minute session can't fit a new lesson (lesson 1 needs ~5.5 min to start), so 5-minute learners rarely get new material.
+Options: start it anyway when nothing is due; keep as is; shorter lessons.
+State: decided: keep as is. 5-minute learners mostly review; the first visit uses 10 minutes. (Bjarne, 2026-09-30)
+
+## 09 sound drill placement · 2026-09-30 17:40
+Question: The planner puts sound drills only into leftover time; product.md puts one inside the lesson; P4 says keep the old planner's adaptation.
+State: decided: product.md wins here: a sound drill right after the lesson's sound note, plus leftover-time drills as now. Small planner PR (src/domain, plan 09 is merged). (Bjarne, 2026-09-30)
+
+## 14 bud flight and end chord · 2026-09-30 17:40
+Question: The bud flight into the summary's streak and the end chord were left out of #61 (FlowerMeter exposes no bud position).
+State: decided: small follow-up PR before the beta: FlowerMeter exposes the bud's rect/ref, the summary wires the flight and the chord. (Bjarne, 2026-09-30)
+
+## C7 rerun unit 12 verbatim · 2026-09-30 17:40
+Question: u12 c12-2-09 "Ma ootasin sind pool tundi." / "I waited for you for half an hour." matches the 50languages phrasebook (lesson 24) word for word (#60).
+State: decided: keep it as a stock phrase; downgrade the finding to minor in content/pipeline/validation.md. (Bjarne, 2026-09-30)
+
+## C7 rerun verbatim gaps · 2026-09-30 17:40
+Question: The open-web verbatim layer of the rerun (#60) is partial (search budget ran out; coder-opus has no web search).
+State: decided: finish it before the beta: one fresh session per unit with web-capable (general-purpose Opus) agents, notes first, from the main checkout; new matches become fix PRs. (Bjarne, 2026-09-30)
+
+## 14 workers db connection · 2026-09-30 17:40
+Question: In the OpenNext Workers preview Start never gets you in; src/server/db/client.ts likely keeps one pg connection that Workers can't reuse across requests.
+State: decided: fix now in a small PR: open the pg connection per request, no new dependency, so the preview and plan 18's e2e work. Plan 19 still picks the production driver (Neon driver or Hyperdrive). (Bjarne, 2026-09-30)
