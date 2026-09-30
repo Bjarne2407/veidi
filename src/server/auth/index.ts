@@ -83,6 +83,11 @@ export const auth = betterAuth({
         after: async (created, ctx) => consumeCookieInvite(created, ctx),
       },
     },
+    session: {
+      // L8: sessions keep no IP address or user agent. Rate limiting reads the
+      // request header itself, so it is unaffected.
+      create: { before: () => Promise.resolve({ data: { ipAddress: null, userAgent: null } }) },
+    },
   },
   plugins: [
     anonymous({ onLinkAccount }),
