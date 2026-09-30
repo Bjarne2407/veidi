@@ -34,5 +34,7 @@ if gh pr view "$pr" --json labels --jq '.labels[].name' | grep -qx 'review:block
   exit 1
 fi
 
-gh pr merge "$pr" --squash --delete-branch
+# No --delete-branch: gh 2.101 then also removes the branch's local worktree,
+# which cleanup still needs. GitHub deletes the remote branch on merge.
+gh pr merge "$pr" --squash
 echo "PR #$pr merged."
