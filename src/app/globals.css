@@ -197,3 +197,23 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
 }
+
+/* Hover tints mixed from existing tokens (round 5). Use as hover:bg-brand-hover;
+   Tailwind wraps hover: in (hover: hover), so touch devices never see them. */
+@utility bg-brand-hover {
+  background-color: color-mix(in srgb, var(--brand) 88%, var(--ink));
+}
+@utility bg-ink-hover {
+  background-color: color-mix(in srgb, var(--ink) 88%, var(--brand));
+}
+
+/* Animations and transitions drop to instant. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
+import { BaseDemo } from "@/components/kit/base-demo";
 import { env } from "@/server/env";
 
 export const metadata: Metadata = {
@@ -63,6 +64,19 @@ export default async function KitPage() {
             <div key={theme} data-theme={theme} className="bg-paper text-ink p-4">
               <h3 className="mb-3 font-semibold">{theme}</h3>
               <ColourSwatches />
+            </div>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="base">
+        <h2 id="base" className="text-ink px-4 pt-4 text-xl font-bold">
+          Base components
+        </h2>
+        <div className="grid gap-0 md:grid-cols-2">
+          {THEMES.map((theme) => (
+            <div key={theme} data-theme={theme} className="bg-paper text-ink p-4">
+              <h3 className="mb-3 font-semibold">{theme}</h3>
+              <BaseDemo theme={theme} />
             </div>
           ))}
         </div>
