@@ -114,7 +114,12 @@ describe("planNext", () => {
   });
 
   it("keeps a timed session to one lesson while anything else is left", () => {
-    const session: Session = { ...running(0), lessons: ["u01-2"] };
+    // u01-2's sound drill is done, so its note does not come first.
+    const session: Session = {
+      ...running(0),
+      lessons: ["u01-2"],
+      soundDone: new Set(["s:length"]),
+    };
     expect(plan(unit1Done(), session).activity?.kind).toBe("dialogue");
   });
 

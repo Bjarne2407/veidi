@@ -127,34 +127,40 @@ describe("one new lesson per timed session", () => {
 
     const { lines } = runSession(make, fresh(10));
     const cards = U01_1.map((id) => `card ${id} tiles`);
-    // Where the dump took u01-2 (+86 s), the lesson's cards come round again
-    // (learn-ahead; step 2 puts the sound drill first), then the extras.
+    // The sound note is followed by a drill on one of its sounds. Where the
+    // dump took u01-2 after the cards, they come round again (learn-ahead),
+    // then the extras: the lesson's other sound.
     expect(lines.slice(0, 29).map((l) => l.replace(/^\+\d+s /, ""))).toEqual([
       "lesson u01-1",
-      ...cards,
-      ...cards,
       "sound s:o-tilde",
+      ...cards,
+      ...cards,
       "sound s:umlaut",
     ]);
-    expect(lines[14]).toBe("+86s card c01-1-01 tiles");
+    expect(lines[1]).toBe("+47s sound s:o-tilde");
+    expect(lines[15]).toBe("+116s card c01-1-01 tiles");
     // The next lesson comes only once nothing else is left.
     expect(lines[29]).toBe("+186s lesson u01-2");
   });
 
   it("gives an open session the next lesson as soon as nothing is due", () => {
     const { lines } = runSession(paceEventMaker(), fresh(null));
-    expect(lines.slice(0, 15)).toEqual([
+    expect(lines.slice(0, 16)).toEqual([
       "+0s lesson u01-1",
-      ...U01_1.map((id, n) => `${lines[n + 1]!.split(" ")[0]!} card ${id} tiles`),
-      "+86s lesson u01-2",
+      "+47s sound s:o-tilde",
+      ...U01_1.map((id, n) => `${lines[n + 2]!.split(" ")[0]!} card ${id} tiles`),
+      "+116s lesson u01-2",
     ]);
   });
 
   it("lets a fresh keep-going round start the next lesson while extras are left", () => {
-    // Stopped after u01-1 and its cards twice, with the sound drills still to come.
-    const { end } = runSession(paceEventMaker(), fresh(10), 27);
+    // Stopped after u01-1, its sound drill and its cards twice, with a sound drill still to come.
+    const { end } = runSession(paceEventMaker(), fresh(10), 28);
     expect(end.session.lessons).toEqual(["u01-1"]);
-    expect(plan(end.state, end.session, end.nowMs).activity).toMatchObject({ kind: "sound" });
+    expect(plan(end.state, end.session, end.nowMs).activity).toMatchObject({
+      kind: "sound",
+      tag: "s:umlaut",
+    });
     const keepGoing = newSession(end.nowMs, 10);
     expect(plan(end.state, keepGoing, end.nowMs).activity).toMatchObject({
       kind: "lesson",

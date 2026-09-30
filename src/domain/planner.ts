@@ -163,8 +163,9 @@ function lessonThatFits(
 const hadItsLesson = (session: Session): boolean =>
   session.budgetMs !== Infinity && session.lessons.length > 0;
 
-// Learning due first, then the lesson or due reviews, then learning due soon,
-// then extras, then (P4) a timed session's next lesson.
+// A sound drill right after a lesson's sound note, then learning due, then the
+// lesson or due reviews, then learning due soon, then extras, then (P4) a
+// timed session's next lesson.
 export function planNext(
   content: Content,
   progress: ProgressState,
@@ -177,6 +178,9 @@ export function planNext(
   if (leftMs <= 0) return { activity: null, session };
   const all = entries(content, progress);
   const cardPlan = (e: Entry): Plan => ({ activity: cardActivity(e, session), session });
+
+  const noteDrill = soundAfterNote(content, progress, session, nowMs, offsetMin);
+  if (noteDrill) return { activity: noteDrill, session };
 
   const learningDue = learningDueBy(all, nowMs)[0];
   if (learningDue) return cardPlan(learningDue);
@@ -311,6 +315,33 @@ function planExtra(
   return { activity, session: next };
 }
 
+// Blocked.md "09 sound drill placement": the lesson just introduced has a
+// sound note, so the next activity drills one of its sounds. Not once one of
+// them is drilled or the lesson's cards have started, so a re-plan never
+// puts it mid-lesson. Its other sounds are left to the leftover-time drills.
+function soundAfterNote(
+  content: Content,
+  progress: ProgressState,
+  session: Session,
+  nowMs: number,
+  offsetMin: number,
+): SoundActivity | null {
+  const id = session.lessons.at(-1);
+  const lesson = content.units.flatMap((unit) => unit.lessons).find((l) => l.id === id);
+  const tags = new Set(lesson?.sound?.pairs?.map((p) => p.tag));
+  const started =
+    [...tags].some((t) => session.soundDone.has(t)) ||
+    (lesson?.items.some((item) => session.seen.has(item.id)) ?? false);
+  if (!tags.size || started) return null;
+  return soundDrillFor(
+    content,
+    progress,
+    tagStats(content, progress, nowMs, offsetMin),
+    session,
+    tags,
+  );
+}
+
 // Sound pairs of the lessons introduced so far, optionally of one tag.
 export function soundPairs(content: Content, progress: ProgressState, tag?: string): SoundPair[] {
   return content.units
@@ -320,17 +351,18 @@ export function soundPairs(content: Content, progress: ProgressState, tag?: stri
     .filter((pair) => !tag || pair.tag === tag);
 }
 
-// A drill for the least accurate sound not drilled this session, its pairs
-// without repeated word pairs.
+// A drill for the least accurate sound not drilled this session, optionally
+// among `only`, its pairs without repeated word pairs.
 function soundDrillFor(
   content: Content,
   progress: ProgressState,
   stats: readonly TagStat[],
   session: Session,
+  only?: ReadonlySet<string>,
 ): SoundActivity | null {
   const accuracy = (t: string): number => stats.find((s) => s.tag === t)?.accuracy ?? 0;
   const tag = [...new Set(soundPairs(content, progress).map((p) => p.tag))]
-    .filter((t) => !session.soundDone.has(t))
+    .filter((t) => !session.soundDone.has(t) && (!only || only.has(t)))
     .sort((a, b) => accuracy(a) - accuracy(b))[0];
   if (tag === undefined) return null;
   const seen = new Set<string>();
