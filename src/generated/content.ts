@@ -595,7 +595,7 @@ export const content = {
           "situation": "The receptionist talks fast. You ask her to repeat and to slow down.",
           "grammar": "<p>Estonian has <b>no words for a, an or the</b>. <i>keel</i> means language, a language or the language; the situation makes it clear. That is one reason Estonian phrases are short.</p><p>There is also <b>no grammatical gender</b>. Nouns are not masculine or feminine, and nothing has to agree with them. In the next unit you will see that one word, <i>ta</i>, means both he and she.</p><p>What Estonian has instead is endings. <i>eesti keel</i> is the Estonian language, but in <i>ma räägin eesti keelt</i> (I speak Estonian) it becomes <i>keelt</i>. Those endings come step by step in later units. For now, learn every phrase in this lesson <b>whole</b>, as a chunk, the way you learned <i>Minu nimi on …</i>.</p><p>Two of the phrases are polite requests to a stranger: <i>korrake</i> (repeat) and <i>rääkige</i> (speak). The <i>-ke</i>/<i>-ge</i> ending is the form for a stranger or for several people. With <i>palun</i> in front, they sound friendly.</p>",
           "sound": {
-            "note": "<p>Keep the stress on the first syllable even in long words: <i>AEG-la-se-malt</i>, <i>TÄ-hen-dab</i>, <i>KOR-ra-ke</i>. English speakers tend to stress the middle of long words, which makes them hard to recognise.</p><p>The <b>rr</b> in <i>korrake</i> is a longer roll than the single <b>r</b> in <i>korv</i>.</p>"
+            "note": "<p>Keep the stress on the first syllable even in long words: <i>AEG-la-se-malt</i>, <i>TÄ-hen-dab</i>, <i>KOR-ra-ke</i>. English speakers tend to stress the middle of long words, which makes them hard to recognize.</p><p>The <b>rr</b> in <i>korrake</i> is a longer roll than the single <b>r</b> in <i>korv</i>.</p>"
           },
           "items": [
             {
@@ -875,7 +875,7 @@ export const content = {
           "id": "u02-1",
           "title": "I, you, he, she",
           "situation": "First day of a language course. You sit down next to a new classmate and say who you are.",
-          "grammar": "<p>Estonian pronouns come in two versions, a short one and a long one. The short ones are what you hear most. The long ones add weight, the way English speakers stress a word: <i>MINA olen Tom</i>, <i>I</i> am Tom (and somebody else is not).</p><table><tr><td><b>ma</b></td><td><b>mina</b></td><td>I</td></tr><tr><td><b>sa</b></td><td><b>sina</b></td><td>you (one person you know well)</td></tr><tr><td><b>ta</b></td><td><b>tema</b></td><td>he, she</td></tr><tr><td><b>me</b></td><td><b>meie</b></td><td>we</td></tr><tr><td><b>te</b></td><td><b>teie</b></td><td>you (several people, or one person politely)</td></tr><tr><td><b>nad</b></td><td><b>nemad</b></td><td>they</td></tr></table><p><b>ta means both he and she.</b> Estonian has no gender, so one word is enough. The name or the situation tells you who is meant.</p><p>The verb <b>olema</b> (to be) changes with the person, just as English has am, are and is. This lesson has the singular: <i>ma olen</i> (I am), <i>sa oled</i> (you are), <i>ta on</i> (he or she is).</p><p>After the verb, a job or a nationality stays in its dictionary form, and there is no word for a or an: <i>Ma olen tudeng</i> is I'm a student. Nationalities are written with a small letter, and many end in <b>-lane</b>: <i>eestlane</i> (an Estonian), <i>kanadalane</i> (a Canadian), <i>ameeriklane</i> (an American).</p><p>You know <i>Minu nimi on …</i> from unit 1. The same works for anyone: <i>Tema nimi on Omar</i>, his name is Omar.</p>",
+          "grammar": "<p>Estonian pronouns come in two versions, a short one and a long one. The short ones are what you hear most. The long ones add weight, the way English speakers stress a word: <i>MINA olen Tom</i>, <i>I</i> am Tom (and somebody else is not).</p><table><tr><td><b>ma</b></td><td><b>mina</b></td><td>I</td></tr><tr><td><b>sa</b></td><td><b>sina</b></td><td>you (one person you know well)</td></tr><tr><td><b>ta</b></td><td><b>tema</b></td><td>he, she</td></tr><tr><td><b>me</b></td><td><b>meie</b></td><td>we</td></tr><tr><td><b>te</b></td><td><b>teie</b></td><td>you (several people, or one person politely)</td></tr><tr><td><b>nad</b></td><td><b>nemad</b></td><td>they</td></tr></table><p><b>ta means both he and she.</b> Estonian has no gender, so one word is enough. The name or the situation tells you who is meant.</p><p>The verb <b>olema</b> (to be) changes with the person, just as English has am, are and is. This lesson has the singular: <i>ma olen</i> (I am), <i>sa oled</i> (you are), <i>ta on</i> (he or she is).</p><p>After the verb, a job or a nationality stays in its dictionary form, and there is no word for a or an: <i>Ma olen tudeng</i> is I'm a student. Nationalities are written with a lowercase letter, and many end in <b>-lane</b>: <i>eestlane</i> (an Estonian), <i>kanadalane</i> (a Canadian), <i>ameeriklane</i> (an American).</p><p>You know <i>Minu nimi on …</i> from unit 1. The same works for anyone: <i>Tema nimi on Omar</i>, his name is Omar.</p>",
           "sound": {
             "note": "<p>The short pronouns <i>ma</i>, <i>sa</i>, <i>me</i> and <i>te</i> have short vowels. Keep them short: stretch the vowel and you say a different word. Each pair below differs only in length.</p>",
             "pairs": [
@@ -995,7 +995,7 @@ export const content = {
               "id": "c02-1-01",
               "et": "Ma olen kanadalane.",
               "en": "I'm Canadian.",
-              "note": "Nationalities are written with a small letter.",
+              "note": "Nationalities are written with a lowercase letter.",
               "cloze": "kanadalane",
               "hint": "a Canadian",
               "tags": [
@@ -1354,7 +1354,7 @@ export const content = {
         {
           "id": "u02-3",
           "title": "We, they and where we are from",
-          "situation": "The class goes round the room: who everyone is and which country they come from.",
+          "situation": "The class goes around the room: who everyone is and which country they come from.",
           "grammar": "<p>Here is the whole of <b>olema</b> in the present:</p><table><tr><td><i>ma olen</i></td><td>I am</td><td><i>me oleme</i></td><td>we are</td></tr><tr><td><i>sa oled</i></td><td>you are</td><td><i>te olete</i></td><td>you are</td></tr><tr><td><i>ta on</i></td><td>he, she is</td><td><i>nad on</i></td><td>they are</td></tr></table><p><i>ta on</i> and <i>nad on</i> share one form. The other four have their own ending: <b>-n</b> for I, <b>-d</b> for you, <b>-me</b> for we, <b>-te</b> for you plural. Almost every Estonian verb uses these endings, so this table pays off in unit 4.</p><p>Because the ending already shows the person, you may leave out the pronoun: <i>Olen tudeng</i> is also correct. That does not work with <i>on</i>, which could be anyone.</p><p>With <i>me</i>, <i>te</i> and <i>nad</i>, a noun after the verb usually takes the plural ending <b>-d</b>: <i>Me oleme tudengid</i>, we are students. Plurals come in unit 5; for now learn the two plural sentences here as chunks. Some words never change, such as <i>valmis</i> (ready): <i>Me oleme valmis</i>.</p><p>To say where you come from, use <b>pärit</b> (originally from) and add <b>-st</b> to the country: <i>Ma olen pärit Austraaliast</i>. Country names ending in <b>-maa</b> take <b>-lt</b> instead: <i>Iirimaalt</i>, <i>Inglismaalt</i>. Learn your own country as a chunk; these endings are explained later. The question is <i>Kust sa pärit oled?</i>, or politely <i>Kust te pärit olete?</i></p>",
           "sound": {
             "note": "<p>The Estonian <b>r</b> is a short roll with the tip of the tongue, as in <i>pärit</i>, <i>sõber</i> and <i>iirlane</i>. Keep it apart from <b>l</b>: in the first two pairs, r against l is the only difference.</p><p>The last pair is <b>ä</b> against <b>a</b>, the vowel in <i>pärit</i>. For <i>ä</i>, open your mouth as for English <i>cat</i>.</p>",
@@ -1711,7 +1711,7 @@ export const content = {
         {
           "id": "u03-1",
           "title": "Yes or no: kas",
-          "situation": "You join a weekend sports club. The organiser checks a few things with you before you sign up.",
+          "situation": "You join a weekend sports club. The organizer checks a few things with you before you sign up.",
           "grammar": "<p>English builds a yes/no question by swapping words or adding <i>do</i>: <i>you are</i> becomes <i>are you</i>. Estonian keeps the sentence exactly as it is and puts <b>kas</b> in front. <i>kas</i> has no meaning of its own. It just announces: a question is coming.</p><table><tr><td><i>Sa oled eestlane.</i></td><td>You are Estonian.</td></tr><tr><td><i><b>Kas</b> sa oled eestlane?</i></td><td>Are you Estonian?</td></tr><tr><td><i>See on sinu telefon.</i></td><td>This is your phone.</td></tr><tr><td><i><b>Kas</b> see on sinu telefon?</i></td><td>Is this your phone?</td></tr></table><p>In everyday speech you also hear the question without <i>kas</i>. Then the verb moves to the very front: <i>Oled sa valmis?</i>, are you ready? Both are correct. <i>kas</i> is the safe choice while you learn.</p><p><b>Answering.</b> Estonian has no short answer like <i>yes, I am</i> built from a helper verb. You repeat the verb itself, in the right form: <i>Kas sa oled tudeng? Jah, olen.</i> <i>Kas siin on vaba? Jah, on.</i> A full sentence is always fine too: <i>Jah, see on minu kott.</i></p><p>For a no, the easiest way is <i>ei</i> plus the right answer: <i>Ei, ma olen hispaanlane.</i> The full <i>I am not</i> is <i>ma ei ole</i>. Learn <i>Ei, ma ei ole eestlane</i> as a chunk for now; unit 4 explains how saying no works.</p>",
           "sound": {
             "note": "<p>A question with <i>kas</i> does not need a rising voice. <i>kas</i> already marks the question, so Estonians often let the voice fall at the end, as in a statement. Rising is not wrong, but falling sounds more at home.</p><p>The <b>k</b> in <i>kas</i> and <i>kott</i> has no puff of air after it, unlike English <i>k</i>. Estonian <b>b</b>, <b>d</b>, <b>g</b> are not voiced either, so to an English ear they sound close to <i>p</i>, <i>t</i>, <i>k</i>. What tells them apart between two vowels is length: a written <b>p</b>, <b>t</b> or <b>k</b> there is held longer. Each pair below differs only in that.</p>",
@@ -1971,7 +1971,7 @@ export const content = {
         {
           "id": "u03-2",
           "title": "Who, what, where, when",
-          "situation": "At the club you look around, ask who people are, where things are and when the first training is.",
+          "situation": "At the club you look around, ask who people are, where things are and when the first practice is.",
           "grammar": "<p>Questions that ask for information start with a question word. You already know <i>mis</i> from <i>Mis teie nimi on?</i> and <i>kust</i> from <i>Kust sa pärit oled?</i> Here are the rest for now:</p><table><tr><td><b>kes</b></td><td>who</td><td><i>Kes see on?</i></td></tr><tr><td><b>mis</b></td><td>what</td><td><i>Mis see on?</i></td></tr><tr><td><b>kus</b></td><td>where</td><td><i>Kus on tualett?</i></td></tr><tr><td><b>kust</b></td><td>where from</td><td><i>Kust sa pärit oled?</i></td></tr><tr><td><b>millal</b></td><td>when</td><td><i>Millal on eksam?</i></td></tr><tr><td><b>kuidas</b></td><td>how</td><td><i>Kuidas läheb?</i></td></tr></table><p>A question word never needs <i>kas</i> as well. Pick one or the other.</p><p><b>Word order.</b> The question word comes first, and usually the verb comes straight after it: <i>Kus on tualett?</i> With a short pronoun (<i>ma</i>, <i>sa</i>, <i>ta</i>, <i>su</i>) the pronoun often slips in first and the verb goes to the end: <i>Kus sa oled?</i>, <i>Mis su nimi on?</i> Learn both patterns as you meet them.</p><p>The answer is an ordinary sentence. Here Estonian has one firm rule: <b>the verb is the second part of the sentence</b>. Usually the person or thing comes first: <i>Eksam on homme</i>, the exam is tomorrow. If you start with something else, such as <i>homme</i> (tomorrow) or <i>täna</i> (today), the verb still stays in second place and the rest moves behind it: <i>Homme on eksam</i>. Never <i>Homme eksam on</i>. English does this only in a few set phrases, such as <i>here comes the bus</i>.</p>",
           "sound": {
             "note": "<p>Several question words are short, one-syllable words, and length matters around them. <i>kus</i> (where) has a short <i>u</i>; stretch it and you say <i>kuus</i>, six. The same goes for the pronoun <i>te</i> and the word <i>tee</i> (tea, or road). Each pair below differs only in length.</p>",
@@ -2086,7 +2086,7 @@ export const content = {
             {
               "id": "c03-2-03",
               "et": "Kus on tualett?",
-              "en": "Where is the toilet?",
+              "en": "Where is the restroom?",
               "cloze": "Kus",
               "hint": "where",
               "tags": [
@@ -2102,7 +2102,7 @@ export const content = {
             {
               "id": "c03-2-04",
               "et": "Tualett on seal.",
-              "en": "The toilet is over there.",
+              "en": "The restroom is over there.",
               "cloze": "seal",
               "hint": "there",
               "tags": [
@@ -2210,8 +2210,8 @@ export const content = {
         {
           "id": "u03-3",
           "title": "Numbers, age and class questions",
-          "situation": "The organiser fills in your sign-up form: phone number, age, and a check that everything is right.",
-          "grammar": "<p>The numbers up to ten are enough for a phone number:</p><table><tr><td>0 <i>null</i></td><td>1 <i>üks</i></td><td>2 <i>kaks</i></td><td>3 <i>kolm</i></td></tr><tr><td>4 <i>neli</i></td><td>5 <i>viis</i></td><td>6 <i>kuus</i></td><td>7 <i>seitse</i></td></tr><tr><td>8 <i>kaheksa</i></td><td>9 <i>üheksa</i></td><td>10 <i>kümme</i></td><td></td></tr></table><p>Give a phone number one digit at a time: <i>viis kaks null …</i>. Estonian mobile numbers usually start with 5. The question is <i>Mis su telefoninumber on?</i>, with the verb at the end as in <i>Mis su nimi on?</i> Politely: <i>Mis teie telefoninumber on?</i></p><p>Age is asked just like in English: <i>Kui vana sa oled?</i>, literally how old are you. <i>kui</i> means how, before a describing word. The answer can be the bare number, or the number plus <i>aastat vana</i>, years old: <i>Ta on kuus aastat vana.</i> Take <i>aastat vana</i> as a chunk. Numbers above ten come in unit 6.</p><p>A few questions keep a class or a form moving. All of them follow the pattern from lesson 1: <i>Kas see on õige?</i> (is this right?), <i>Kas kõik on selge?</i> (is everything clear?). The opposite of <i>õige</i> is <i>vale</i>, wrong. To ask for a word, say <i>Kuidas see eesti keeles on?</i>, literally how is that in Estonian.</p>",
+          "situation": "The organizer fills out your sign-up form: phone number, age, and a check that everything is right.",
+          "grammar": "<p>The numbers up to ten are enough for a phone number:</p><table><tr><td>0 <i>null</i></td><td>1 <i>üks</i></td><td>2 <i>kaks</i></td><td>3 <i>kolm</i></td></tr><tr><td>4 <i>neli</i></td><td>5 <i>viis</i></td><td>6 <i>kuus</i></td><td>7 <i>seitse</i></td></tr><tr><td>8 <i>kaheksa</i></td><td>9 <i>üheksa</i></td><td>10 <i>kümme</i></td><td></td></tr></table><p>Give a phone number one digit at a time: <i>viis kaks null …</i>. Estonian cell phone numbers usually start with 5. The question is <i>Mis su telefoninumber on?</i>, with the verb at the end as in <i>Mis su nimi on?</i> Politely: <i>Mis teie telefoninumber on?</i></p><p>Age is asked just like in English: <i>Kui vana sa oled?</i>, literally how old are you. <i>kui</i> means how, before a describing word. The answer can be the bare number, or the number plus <i>aastat vana</i>, years old: <i>Ta on kuus aastat vana.</i> Take <i>aastat vana</i> as a chunk. Numbers above ten come in unit 6.</p><p>A few questions keep a class or a form moving. All of them follow the pattern from lesson 1: <i>Kas see on õige?</i> (is this right?), <i>Kas kõik on selge?</i> (is everything clear?). The opposite of <i>õige</i> is <i>vale</i>, wrong. To ask for a word, say <i>Kuidas see eesti keeles on?</i>, literally how is that in Estonian.</p>",
           "sound": {
             "note": "<p>Two numbers start with <b>ü</b>: <i>üks</i> and <i>üheksa</i>. Say <i>ee</i> as in <i>see</i> and round your lips as for <i>oo</i>. If the lips round but the tongue slides back, you get <b>u</b>, and a different word. Each pair below differs only in <b>ü</b> against <b>u</b>.</p><p>Stress stays on the first syllable, even in longer numbers: <i>KA-hek-sa</i>, <i>Ü-hek-sa</i>, <i>SEIT-se</i>.</p>",
             "pairs": [
@@ -2478,7 +2478,7 @@ export const content = {
           {
             "who": "Kadri",
             "et": "Mina olen Kadri. Mis teie perekonnanimi on?",
-            "en": "I'm Kadri. What's your surname?"
+            "en": "I'm Kadri. What's your last name?"
           },
           {
             "who": "Daniel",
@@ -2533,12 +2533,12 @@ export const content = {
           {
             "who": "Daniel",
             "et": "Jah, see on õige. Millal on trenn?",
-            "en": "Yes, that's right. When is training?"
+            "en": "Yes, that's right. When is practice?"
           },
           {
             "who": "Kadri",
             "et": "Homme on trenn. Kas kõik on selge?",
-            "en": "Training is tomorrow. Is everything clear?"
+            "en": "Practice is tomorrow. Is everything clear?"
           },
           {
             "who": "Daniel",
@@ -2568,14 +2568,14 @@ export const content = {
           {
             "q": "What does Kadri ask Daniel to say again?",
             "options": [
-              "His surname",
+              "His last name",
               "His phone number",
               "Where he is from"
             ],
             "answer": 1
           },
           {
-            "q": "When is training?",
+            "q": "When is practice?",
             "options": [
               "Today",
               "Tomorrow"
@@ -2593,7 +2593,7 @@ export const content = {
         {
           "id": "u04-1",
           "title": "I live, you work: verb endings",
-          "situation": "You move into a shared flat. Over breakfast your new flatmate asks where you live, what you do and who is coming round.",
+          "situation": "You move into a shared apartment. Over breakfast your new roommate asks where you live, what you do and who is coming over.",
           "grammar": "<p>An Estonian dictionary lists a verb in its <b>ma-form</b>: <i>elama</i> (to live), <i>töötama</i> (to work), <i>tulema</i> (to come). Take off <i>-ma</i> and you have the stem: <i>ela-</i>, <i>tööta-</i>, <i>tule-</i>.</p><p>English changes the verb only for he, she and it: <i>I live</i>, but <i>she lives</i>. Estonian adds an ending for every person. You already know the pattern from <i>olema</i>: <i>ma ole<b>n</b></i>, <i>sa ole<b>d</b></i>. Most verbs take the same endings:</p><table><tr><td><i>ma ela<b>n</b></i></td><td>I live</td></tr><tr><td><i>sa ela<b>d</b></i></td><td>you live (one friend)</td></tr><tr><td><i>ta ela<b>b</b></i></td><td>he / she lives</td></tr><tr><td><i>me ela<b>me</b></i></td><td>we live</td></tr><tr><td><i>te ela<b>te</b></i></td><td>you live (several, or polite)</td></tr><tr><td><i>nad ela<b>vad</b></i></td><td>they live</td></tr></table><p>The same endings go on <i>tööta-</i>: <i>ma töötan</i>, <i>ta töötab</i>, <i>nad töötavad</i>. Since the ending already shows who it is, people often leave out <i>ma</i> or <i>sa</i> in speech: <i>Elan siin.</i> Keeping the pronoun is always correct.</p><p>Estonian has one present form where English has two. <i>Ma töötan</i> is both <i>I work</i> and <i>I am working</i>. It also covers plans: <i>Nad tulevad homme</i>, they are coming tomorrow.</p><p>Questions work as in unit 3, with no extra <i>do</i>. The verb itself goes into the question: <i>Kas te elate siin?</i>, do you live here? <i>Kus sa elad?</i>, where do you live?</p>",
           "sound": {
             "note": "<p>Stress stays on the first syllable, however many endings follow: <i>E-la-vad</i>, <i>TÖÖ-ta-me</i>. Let the endings run on lightly after it.</p><p>The pronouns <i>ma</i>, <i>sa</i> and <i>ta</i> have a short vowel. Hold it longer and you get a different word. Each pair below differs only in length.</p>",
@@ -2833,7 +2833,7 @@ export const content = {
         {
           "id": "u04-2",
           "title": "Saying no, and verbs that change",
-          "situation": "It is your day off. Your flatmate asks what you are doing and where you are going, and you say what you are not doing today.",
+          "situation": "It is your day off. Your roommate asks what you are doing and where you are going, and you say what you are not doing today.",
           "grammar": "<p><b>Saying no.</b> English adds <i>do not</i>: <i>I work</i>, <i>I do not work</i>. Estonian puts <b>ei</b> in front of the verb and drops the person ending. What is left is the same for everyone:</p><table><tr><td><i>ma töötan</i></td><td><i>ma <b>ei tööta</b></i></td><td>I don't work</td></tr><tr><td><i>sa töötad</i></td><td><i>sa <b>ei tööta</b></i></td><td>you don't work</td></tr><tr><td><i>nad töötavad</i></td><td><i>nad <b>ei tööta</b></i></td><td>they don't work</td></tr></table><p>A quick way to find the form: take the I-form and drop the <i>-n</i>. <i>tean</i> (I know) gives <i>ei tea</i>, <i>räägin</i> gives <i>ei räägi</i>, <i>olen</i> gives <i>ei ole</i>. You met this in unit 1 with <i>Ma ei saa aru</i>. In speech <i>ei ole</i> often shrinks to <b>pole</b>: <i>Ta pole kodus</i>, he or she isn't at home.</p><p><b>Verbs that change.</b> A few very common verbs do not keep the stem of their ma-form. The endings are the regular ones; only the stem moves.</p><table><tr><td><i>minema</i> (to go)</td><td><i>ma lähen, sa lähed, ta läheb, me läheme, te lähete, nad lähevad</i></td><td><i>ei lähe</i></td></tr><tr><td><i>tegema</i> (to do, make)</td><td><i>ma teen, sa teed, ta teeb, me teeme, te teete, nad teevad</i></td><td><i>ei tee</i></td></tr></table><p>Other verbs change one consonant inside: <i>rääkima</i> (to speak) gives <i>ma räägin</i>, <i>õppima</i> (to study, learn) gives <i>ma õpin</i>. So learn the I-form together with each new verb. It shows you the stem, and the stem gives you every other form.</p>",
           "sound": {
             "note": "<p>The <b>ä</b> in <i>lähen</i> and <i>räägin</i> is close to the <i>a</i> in English <i>cat</i>: mouth wide open, tongue forward. Estonian <b>a</b> is further back, as in <i>father</i>. Each pair below differs only in <b>ä</b> against <b>a</b>.</p>",
@@ -3080,7 +3080,7 @@ export const content = {
         {
           "id": "u04-3",
           "title": "Come, wait, look: commands",
-          "situation": "Friends come round to the flat. You call them in, ask them to sit down and hurry your flatmate along.",
+          "situation": "Friends come over to the apartment. You call them in, ask them to sit down and hurry your flatmate along.",
           "grammar": "<p>To tell <b>one friend</b> to do something, use the form you already know from <i>ei</i>: the I-form without <i>-n</i>.</p><table><tr><td><i>ma tulen</i></td><td><i><b>Tule!</b></i></td><td>Come!</td></tr><tr><td><i>ma ootan</i></td><td><i><b>Oota!</b></i></td><td>Wait!</td></tr><tr><td><i>ma vaatan</i></td><td><i><b>Vaata!</b></i></td><td>Look!</td></tr><tr><td><i>ma räägin</i></td><td><i><b>Räägi!</b></i></td><td>Speak!</td></tr></table><p>One common verb breaks the rule: <i>minema</i> (to go) gives <b>Mine!</b>, not <i>lähe</i>.</p><p>To a <b>stranger</b>, or to more than one person, the command ends in <b>-ge</b> or <b>-ke</b>: <i>Tulge!</i>, <i>Istuge!</i>, <i>Oodake!</i>, <i>Vaadake!</i>. The stem sometimes shifts, as in <i>oota</i> and <i>oodake</i>, so learn these forms whole. You know one from unit 1: <i>Palun korrake</i>.</p><p>Add <i>palun</i> to make any command a polite request: <i>Palun oodake siin.</i> English does the same with <i>please</i>. How to say <i>don't</i> comes later in the course.</p>",
           "sound": {
             "note": "<p>Commands are short and the stress falls on the first syllable: <i>TU-le</i>, <i>OO-ta</i>, <i>VAA-ta</i>. A single consonant between vowels is short; a double one is held. Each pair below differs only in that.</p>",
@@ -3294,7 +3294,7 @@ export const content = {
       ],
       "dialogue": {
         "id": "u04-dialogue",
-        "title": "A weekday in the flat",
+        "title": "A weekday in the apartment",
         "lines": [
           {
             "who": "Katrin",
@@ -3395,13 +3395,13 @@ export const content = {
     {
       "unit": 5,
       "title": "Things, plurals and describing",
-      "goal": "You can name several things and describe them with a colour or a simple adjective.",
+      "goal": "You can name several things and describe them with a color or a simple adjective.",
       "lessons": [
         {
           "id": "u05-1",
           "title": "One bag, two bags: the plural",
           "situation": "You are packing up after a weekend at a friend's place. Books, bags and keys are everywhere, and you sort out what is where.",
-          "grammar": "<p>English nouns hardly change: <i>book</i>, <i>books</i>, <i>book's</i>. Estonian nouns change their ending much more, depending on their job in the sentence. The form you have used so far, <i>kott</i> (bag) or <i>raamat</i> (book), is the <b>base form</b>. It is the one in the dictionary and the one that does the action or gets described: <i>See on minu raamat.</i></p><p>Every noun has a second key form, the <b>stem form</b>. It often looks a little different from the base form, and there is no safe rule to guess it, so dictionaries list it next to the base form. From now on, learn each noun as a pair:</p><table><tr><td><i>raamat</i></td><td><i>raamatu</i></td><td>book</td></tr><tr><td><i>kott</i></td><td><i>koti</i></td><td>bag</td></tr><tr><td><i>pood</i></td><td><i>poe</i></td><td>shop</td></tr><tr><td><i>laps</i></td><td><i>lapse</i></td><td>child</td></tr><tr><td><i>võti</i></td><td><i>võtme</i></td><td>key</td></tr><tr><td><i>auto</i></td><td><i>auto</i></td><td>car</td></tr></table><p>The stem form will carry many endings later in the course. The first one is the <b>plural</b>: add <b>-d</b> to the stem form. <i>raamatu</i> gives <i>raamatu<b>d</b></i>, <i>koti</i> gives <i>koti<b>d</b></i>, <i>poe</i> gives <i>poe<b>d</b></i>, <i>võtme</i> gives <i>võtme<b>d</b></i>. That is why <i>kott</i> becomes <i>kotid</i> with one <i>t</i>, and <i>võti</i> becomes <i>võtmed</i>: the stem was already different.</p><p><i>see</i> (this, that) has its own plural, <b>need</b> (these, those). The verb stays <i>on</i>, just as <i>ta on</i> and <i>nad on</i> share one form: <i>See on kott. Need on kotid.</i></p>",
+          "grammar": "<p>English nouns hardly change: <i>book</i>, <i>books</i>, <i>book's</i>. Estonian nouns change their ending much more, depending on their job in the sentence. The form you have used so far, <i>kott</i> (bag) or <i>raamat</i> (book), is the <b>base form</b>. It is the one in the dictionary and the one that does the action or gets described: <i>See on minu raamat.</i></p><p>Every noun has a second key form, the <b>stem form</b>. It often looks a little different from the base form, and there is no safe rule to guess it, so dictionaries list it next to the base form. From now on, learn each noun as a pair:</p><table><tr><td><i>raamat</i></td><td><i>raamatu</i></td><td>book</td></tr><tr><td><i>kott</i></td><td><i>koti</i></td><td>bag</td></tr><tr><td><i>pood</i></td><td><i>poe</i></td><td>store</td></tr><tr><td><i>laps</i></td><td><i>lapse</i></td><td>child</td></tr><tr><td><i>võti</i></td><td><i>võtme</i></td><td>key</td></tr><tr><td><i>auto</i></td><td><i>auto</i></td><td>car</td></tr></table><p>The stem form will carry many endings later in the course. The first one is the <b>plural</b>: add <b>-d</b> to the stem form. <i>raamatu</i> gives <i>raamatu<b>d</b></i>, <i>koti</i> gives <i>koti<b>d</b></i>, <i>poe</i> gives <i>poe<b>d</b></i>, <i>võtme</i> gives <i>võtme<b>d</b></i>. That is why <i>kott</i> becomes <i>kotid</i> with one <i>t</i>, and <i>võti</i> becomes <i>võtmed</i>: the stem was already different.</p><p><i>see</i> (this, that) has its own plural, <b>need</b> (these, those). The verb stays <i>on</i>, just as <i>ta on</i> and <i>nad on</i> share one form: <i>See on kott. Need on kotid.</i></p>",
           "sound": {
             "note": "<p>The plural <b>-d</b> is short and soft. Estonian <b>d</b>, <b>b</b> and <b>g</b> have no buzz of the voice and no puff of air, so they sit between English <i>d</i> and <i>t</i>. At the end of a word, stop cleanly and don't add a vowel after it: <i>kotid</i>, not <i>kotidə</i>.</p><p>Estonian <b>t</b> is held a little longer and firmer than <b>d</b>. Each pair below differs only in <b>d</b> against <b>t</b> at the end.</p>",
             "pairs": [
@@ -3581,11 +3581,11 @@ export const content = {
             {
               "id": "c05-1-08",
               "et": "Poed on täna kinni.",
-              "en": "The shops are closed today.",
+              "en": "The stores are closed today.",
               "note": "pood, poe, poed. kinni means closed, shut.",
               "strict": true,
               "cloze": "Poed",
-              "hint": "shops",
+              "hint": "stores",
               "tags": [
                 "g:plural-nominative",
                 "t:shopping"
@@ -3879,11 +3879,11 @@ export const content = {
         },
         {
           "id": "u05-3",
-          "title": "Red, black, green: colours and clothes",
-          "situation": "At a clothes stall at the market you look through hats, scarves and shoes, ask about colours and say what fits and what doesn't.",
-          "grammar": "<p>Colours are adjectives, so everything from lesson 2 applies: <i>Müts on punane.</i> The hat is red. <i>punane müts</i>, a red hat.</p><p>Many colours end in <b>-ne</b>. Their stem form ends in <b>-se</b>, and the plural in <b>-sed</b>:</p><table><tr><td><i>punane</i></td><td><i>punase</i></td><td><i>punased</i></td><td>red</td></tr><tr><td><i>sinine</i></td><td><i>sinise</i></td><td><i>sinised</i></td><td>blue</td></tr><tr><td><i>roheline</i></td><td><i>rohelise</i></td><td><i>rohelised</i></td><td>green</td></tr><tr><td><i>kollane</i></td><td><i>kollase</i></td><td><i>kollased</i></td><td>yellow</td></tr></table><p>The others you learn as pairs, like any word: <i>must, musta</i> (black), <i>valge, valge</i> (white), <i>hall, halli</i> (grey), <i>pruun, pruuni</i> (brown). Plural: <i>mustad</i>, <i>valged</i>, <i>hallid</i>, <i>pruunid</i>.</p><p>Clothes work the same way: <i>särk, särgi</i> (shirt), <i>kleit, kleidi</i> (dress), <i>müts, mütsi</i> (hat), <i>king, kinga</i> (shoe), <i>sokk, soki</i> (sock), <i>jope, jope</i> (jacket). So a pair of black shoes is <i>mustad kingad</i>.</p><p>To ask about a colour, say <b>Mis värvi see on?</b>, what colour is it. <i>värv</i> is colour; take <i>mis värvi</i> as a chunk for now. To offer a choice, put <b>või</b> (or) in between: <i>Hall või pruun?</i></p>",
+          "title": "Red, black, green: colors and clothes",
+          "situation": "At a clothes stall at the market you look through hats, scarves and shoes, ask about colors and say what fits and what doesn't.",
+          "grammar": "<p>Colors are adjectives, so everything from lesson 2 applies: <i>Müts on punane.</i> The hat is red. <i>punane müts</i>, a red hat.</p><p>Many colors end in <b>-ne</b>. Their stem form ends in <b>-se</b>, and the plural in <b>-sed</b>:</p><table><tr><td><i>punane</i></td><td><i>punase</i></td><td><i>punased</i></td><td>red</td></tr><tr><td><i>sinine</i></td><td><i>sinise</i></td><td><i>sinised</i></td><td>blue</td></tr><tr><td><i>roheline</i></td><td><i>rohelise</i></td><td><i>rohelised</i></td><td>green</td></tr><tr><td><i>kollane</i></td><td><i>kollase</i></td><td><i>kollased</i></td><td>yellow</td></tr></table><p>The others you learn as pairs, like any word: <i>must, musta</i> (black), <i>valge, valge</i> (white), <i>hall, halli</i> (gray), <i>pruun, pruuni</i> (brown). Plural: <i>mustad</i>, <i>valged</i>, <i>hallid</i>, <i>pruunid</i>.</p><p>Clothes work the same way: <i>särk, särgi</i> (shirt), <i>kleit, kleidi</i> (dress), <i>müts, mütsi</i> (hat), <i>king, kinga</i> (shoe), <i>sokk, soki</i> (sock), <i>jope, jope</i> (jacket). So a pair of black shoes is <i>mustad kingad</i>.</p><p>To ask about a color, say <b>Mis värvi see on?</b>, what color is it. <i>värv</i> is color; take <i>mis värvi</i> as a chunk for now. To offer a choice, put <b>või</b> (or) in between: <i>Hall või pruun?</i></p>",
           "sound": {
-            "note": "<p>Keep the Estonian <b>r</b> a quick tap or roll of the tongue tip, as in <i>roheline</i>, <i>pruun</i> and <i>särk</i>. The English r, with the tongue pulled back, can sound unclear to Estonian ears. The first pair differs only in <b>r</b> against <b>l</b>.</p><p><i>hall</i> (grey) has a back <b>a</b>, as in <i>father</i>. Open the mouth wide and push the tongue forward, and you get <b>ä</b>, as in <i>cat</i>, and a different word. That is the second pair.</p>",
+            "note": "<p>Keep the Estonian <b>r</b> a quick tap or roll of the tongue tip, as in <i>roheline</i>, <i>pruun</i> and <i>särk</i>. The English r, with the tongue pulled back, can sound unclear to Estonian ears. The first pair differs only in <b>r</b> against <b>l</b>.</p><p><i>hall</i> (gray) has a back <b>a</b>, as in <i>father</i>. Open the mouth wide and push the tongue forward, and you get <b>ä</b>, as in <i>cat</i>, and a different word. That is the second pair.</p>",
             "pairs": [
               {
                 "tag": "s:r-sound",
@@ -3903,7 +3903,7 @@ export const content = {
                 "words": [
                   {
                     "et": "hall",
-                    "en": "grey"
+                    "en": "gray"
                   },
                   {
                     "et": "häll",
@@ -3934,10 +3934,10 @@ export const content = {
             {
               "id": "c05-3-01",
               "et": "Mis värvi see on?",
-              "en": "What colour is it?",
-              "note": "A chunk. värv is colour.",
+              "en": "What color is it?",
+              "note": "A chunk. värv is color.",
               "cloze": "värvi",
-              "hint": "colour",
+              "hint": "color",
               "tags": [
                 "g:questions",
                 "t:clothes-colours"
@@ -4081,7 +4081,7 @@ export const content = {
             {
               "id": "c05-3-09",
               "et": "Hall või pruun?",
-              "en": "Grey or brown?",
+              "en": "Gray or brown?",
               "cloze": "või",
               "hint": "or",
               "tags": [
@@ -4124,12 +4124,12 @@ export const content = {
           {
             "who": "Nora",
             "et": "Mis värvi see sall on?",
-            "en": "What colour is this scarf?"
+            "en": "What color is this scarf?"
           },
           {
             "who": "Siim",
             "et": "See on roheline. Aga need on sinised ja hallid.",
-            "en": "It's green. But these ones are blue and grey."
+            "en": "It's green. But these ones are blue and gray."
           },
           {
             "who": "Nora",
@@ -4159,7 +4159,7 @@ export const content = {
           {
             "who": "Siim",
             "et": "Kahju. Aga see kott? See on odav.",
-            "en": "Pity. But what about this bag? It's cheap."
+            "en": "Too bad. But what about this bag? It's cheap."
           },
           {
             "who": "Nora",
@@ -4178,10 +4178,10 @@ export const content = {
             "answer": 0
           },
           {
-            "q": "What colour is the first scarf Nora asks about?",
+            "q": "What color is the first scarf Nora asks about?",
             "options": [
               "Blue",
-              "Grey",
+              "Gray",
               "Green"
             ],
             "answer": 2
@@ -4225,7 +4225,7 @@ export const content = {
           "id": "u06-1",
           "title": "Eleven to a hundred: numbers and prices",
           "situation": "You are at a Saturday market with a few euros in your pocket. You ask what things cost and listen for the numbers in the answer.",
-          "grammar": "<p>You know <i>üks</i> to <i>kümme</i>. Every number up to a hundred is built from those ten words and two endings.</p><p><b>11 to 19</b>: add <b>-teist</b> to the small number. There are no special words like English <i>eleven</i> and <i>twelve</i>.</p><table><tr><td><i>üks<b>teist</b></i></td><td>11</td><td><i>kuus<b>teist</b></i></td><td>16</td></tr><tr><td><i>kaks<b>teist</b></i></td><td>12</td><td><i>seitse<b>teist</b></i></td><td>17</td></tr><tr><td><i>kolm<b>teist</b></i></td><td>13</td><td><i>kaheksa<b>teist</b></i></td><td>18</td></tr><tr><td><i>neli<b>teist</b></i></td><td>14</td><td><i>üheksa<b>teist</b></i></td><td>19</td></tr><tr><td><i>viis<b>teist</b></i></td><td>15</td><td></td><td></td></tr></table><p><b>Tens</b>: add <b>-kümmend</b>. <i>kaks<b>kümmend</b></i> (20), <i>kolm<b>kümmend</b></i> (30), <i>neli<b>kümmend</b></i> (40), <i>viis<b>kümmend</b></i> (50), up to <i>üheksa<b>kümmend</b></i> (90). Mind the spelling: on its own, ten is <i>kümme</i>; as part of a bigger number it is <i>-kümmend</i>.</p><p><b>In between</b>: say the ten, then the small number, as two words. <i>kakskümmend viis</i> is 25, <i>nelikümmend kaks</i> is 42. A hundred is <b>sada</b>.</p><p><b>Prices.</b> The money words are <i>euro</i> and <i>sent</i> (cent). After <i>üks</i> nothing changes: <i>üks euro</i>. After any number from two up, the word changes its ending: <i>kaks euro<b>t</b></i>, <i>viiskümmend sen<b>ti</b></i>. This form is the <b>partitive</b>, and lesson 2 is all about it. You have already met it in <i>kuus aasta<b>t</b> vana</i>.</p><p>To ask a price, say <b>Kui palju see maksab?</b>, how much does it cost. <i>maksma</i> means both to cost and to pay: <i>see maksab</i>, it costs; <i>ma maksan</i>, I pay. In speech the word for cents is often dropped: <i>kaheksa eurot viiskümmend</i>, eight fifty. In writing, Estonian uses a comma: 8,50 €.</p>",
+          "grammar": "<p>You know <i>üks</i> to <i>kümme</i>. Every number up to a hundred is built from those ten words and two endings.</p><p><b>11 to 19</b>: add <b>-teist</b> to the small number. There are no special words like English <i>eleven</i> and <i>twelve</i>.</p><table><tr><td><i>üks<b>teist</b></i></td><td>11</td><td><i>kuus<b>teist</b></i></td><td>16</td></tr><tr><td><i>kaks<b>teist</b></i></td><td>12</td><td><i>seitse<b>teist</b></i></td><td>17</td></tr><tr><td><i>kolm<b>teist</b></i></td><td>13</td><td><i>kaheksa<b>teist</b></i></td><td>18</td></tr><tr><td><i>neli<b>teist</b></i></td><td>14</td><td><i>üheksa<b>teist</b></i></td><td>19</td></tr><tr><td><i>viis<b>teist</b></i></td><td>15</td><td></td><td></td></tr></table><p><b>Tens</b>: add <b>-kümmend</b>. <i>kaks<b>kümmend</b></i> (20), <i>kolm<b>kümmend</b></i> (30), <i>neli<b>kümmend</b></i> (40), <i>viis<b>kümmend</b></i> (50), up to <i>üheksa<b>kümmend</b></i> (90). Watch the spelling: on its own, ten is <i>kümme</i>; as part of a bigger number it is <i>-kümmend</i>.</p><p><b>In between</b>: say the ten, then the small number, as two words. <i>kakskümmend viis</i> is 25, <i>nelikümmend kaks</i> is 42. A hundred is <b>sada</b>.</p><p><b>Prices.</b> The money words are <i>euro</i> and <i>sent</i> (cent). After <i>üks</i> nothing changes: <i>üks euro</i>. After any number from two up, the word changes its ending: <i>kaks euro<b>t</b></i>, <i>viiskümmend sen<b>ti</b></i>. This form is the <b>partitive</b>, and lesson 2 is all about it. You have already met it in <i>kuus aasta<b>t</b> vana</i>.</p><p>To ask a price, say <b>Kui palju see maksab?</b>, how much does it cost. <i>maksma</i> means both to cost and to pay: <i>see maksab</i>, it costs; <i>ma maksan</i>, I pay. In speech the word for cents is often dropped: <i>kaheksa eurot viiskümmend</i>, eight fifty. In writing, Estonian uses a comma: 8,50 €.</p>",
           "sound": {
             "note": "<p>Stress stays on the very first syllable, however long the number gets: <i>KAKS-küm-mend</i>, <i>Ü-hek-sa-teist</i>. Say the rest lightly and quickly. <i>euro</i> starts with <i>e</i> gliding into <i>u</i>, <i>EU-ro</i>, not English <i>yoo-ro</i>.</p><p><b>ö</b> is an <i>e</i> said with rounded lips, close to the vowel in British <i>bird</i>. Let the tongue slide back and you get <b>o</b>, and a different word. That is the first pair. The second pair differs only in length: <i>juust</i> (cheese) has a long <i>uu</i>, <i>just</i> (exactly) a short <i>u</i>.</p>",
             "pairs": [
@@ -5013,9 +5013,9 @@ export const content = {
             {
               "id": "u02-3-07",
               "et": "Arve, palun.",
-              "en": "The bill, please.",
+              "en": "The check, please.",
               "cloze": "Arve",
-              "hint": "bill",
+              "hint": "check",
               "tags": [
                 "t:food-drink",
                 "t:numbers-prices"
@@ -5284,7 +5284,7 @@ export const content = {
             {
               "id": "c07-1-04",
               "et": "Kas sa tahad filmi vaadata?",
-              "en": "Do you want to watch a film? (to a friend)",
+              "en": "Do you want to watch a movie? (to a friend)",
               "note": "vaatama, vaadata. film, filmi: partitive.",
               "strict": true,
               "cloze": "vaadata",
@@ -5305,7 +5305,7 @@ export const content = {
             {
               "id": "c07-1-05",
               "et": "Me tahame jalgpalli mängida.",
-              "en": "We want to play football.",
+              "en": "We want to play soccer.",
               "note": "mängima, mängida. The da-form comes last.",
               "strict": true,
               "cloze": "mängida",
@@ -5472,7 +5472,7 @@ export const content = {
           "situation": "Your phone rings while you are busy. You say you can't talk now, that you have to work, and when you can come.",
           "grammar": "<p><b>pidama</b> means <i>must</i> or <i>have to</i>. It takes the <b>ma-form</b>, the dictionary form: <i>Ma pean töötama.</i> I have to work. The stem changes: <i>ma pean, sa pead, ta peab, me peame, te peate, nad peavad</i>; <i>ei pea</i>.</p><p>Careful: <i>ei pea</i> means <i>don't have to</i>, not <i>mustn't</i>. <i>Sa ei pea ootama.</i> You don't have to wait.</p><p><b>minema</b> (to go) and <b>tulema</b> (to come) also take the ma-form when you go or come to do something. English says <i>go swimming</i>; Estonian says go to swim: <i>Me läheme ujuma.</i> <i>Ma lähen magama</i>, I'm going to bed. <i>Tule sööma!</i> Come and eat!</p><p>Now the other <i>can</i>. <b>saama</b> with the da-form means something is possible for you, or allowed: <i>Kas ma saan kaardiga maksta?</i> Can I pay by card? <i>Ma ei saa täna tulla.</i> I can't come today. You have used <i>saama</i> since unit 1, in <i>Ma ei saa aru</i>. Its forms: <i>ma saan, sa saad, ta saab</i>; <i>ei saa</i>.</p><p><b>võima</b> with the da-form means <i>may</i>. Use it to ask if something is all right: <i>Kas ma võin siin istuda?</i> May I sit here? <i>ma võin, sa võid, ta võib</i>.</p><p>A quick rule: <i>pidama</i>, <i>minema</i> and <i>tulema</i> take the ma-form. <i>tahtma</i>, <i>oskama</i>, <i>saama</i> and <i>võima</i> take the da-form.</p>",
           "sound": {
-            "note": "<p><i>võid</i> (you may) and <i>võit</i> (a win) differ only in the last sound. As in unit 6, a final <b>d</b> is short and soft, with no buzz of the voice. A final <b>t</b> is firmer and held a moment longer. That is the first pair. Both start with <b>õ</b>: say <i>o</i>, then spread your lips.</p><p>The second pair is <b>r</b> against <b>l</b>. Tap the tongue tip once for <i>saar</i> (island). For <i>saal</i> (hall) the tongue stays up and the air goes round its sides.</p>",
+            "note": "<p><i>võid</i> (you may) and <i>võit</i> (a win) differ only in the last sound. As in unit 6, a final <b>d</b> is short and soft, with no buzz of the voice. A final <b>t</b> is firmer and held a moment longer. That is the first pair. Both start with <b>õ</b>: say <i>o</i>, then spread your lips.</p><p>The second pair is <b>r</b> against <b>l</b>. Tap the tongue tip once for <i>saar</i> (island). For <i>saal</i> (hall) the tongue stays up and the air goes around its sides.</p>",
             "pairs": [
               {
                 "tag": "s:stops",
@@ -5785,7 +5785,7 @@ export const content = {
         {
           "id": "u07-3",
           "title": "I'd like: polite requests",
-          "situation": "You phone a cafe to ask about a table, then order and pay once you are there. You keep every request polite.",
+          "situation": "You call a cafe to ask about a table, then order and pay once you are there. You keep every request polite.",
           "grammar": "<p><i>Ma tahan</i> is fine with friends, but to a waiter it sounds as blunt as <i>I want</i> does in English. Estonian softens a verb with the ending <b>-ksin</b>, much as English turns <i>I want</i> into <i>I would like</i>. For now, learn four of these forms as fixed phrases. The full pattern comes later in the course.</p><table><tr><td><i>ma tahan</i></td><td><i>ma taha<b>ksin</b></i></td><td>I'd like</td></tr><tr><td><i>ma soovin</i></td><td><i>ma soovi<b>ksin</b></i></td><td>I'd like (a little more formal)</td></tr><tr><td><i>ma saan</i></td><td><i>kas ma saa<b>ksin</b> …?</i></td><td>could I (have) …?</td></tr><tr><td><i>te saate</i></td><td><i>kas te saa<b>ksite</b> …?</i></td><td>could you …?</td></tr></table><p>They work like the plain verbs from lessons 1 and 2. Put a noun after them in the partitive: <i>Ma tahaksin kohvi.</i> Or a da-form: <i>Ma tahaksin maksta.</i> I'd like to pay.</p><p><i>Kas ma saaksin …?</i> asks for a thing: <i>Kas ma saaksin menüü?</i> Could I have the menu? With a da-form it asks if you may do something: <i>Kas ma saaksin Mariga rääkida?</i> Could I speak to Mari? That is how you ask for someone on the phone.</p><p><i>Kas te saaksite …?</i> plus a da-form is the polite way to ask someone else to do something: <i>Kas te saaksite natuke oodata?</i> Could you wait a moment? No <i>palun</i> is needed, but adding it never hurts.</p>",
           "sound": {
             "note": "<p>However long the word gets, the stress stays on the first syllable: <i>TA-hak-sin</i>, <i>SOO-vik-sin</i>, <i>SAAK-si-te</i>. Say the <b>ks</b> quickly and keep the ending light.</p><p><i>tähtis</i> (important) has <b>ä</b>, as in <i>cat</i>. <i>tahtis</i> (wanted) has the back <b>a</b> of <i>father</i>. That is the first pair. The second pair is about length again: <i>kana</i> (hen) has a short <b>n</b>, <i>kanna!</i> (carry!) a long one.</p>",
@@ -6073,7 +6073,7 @@ export const content = {
       ],
       "dialogue": {
         "id": "u07-dialogue",
-        "title": "Phoning the cafe",
+        "title": "Calling the cafe",
         "lines": [
           {
             "who": "Mart",
@@ -6138,10 +6138,10 @@ export const content = {
         ],
         "questions": [
           {
-            "q": "Why does Aisha phone the cafe?",
+            "q": "Why does Aisha call the cafe?",
             "options": [
               "To ask if a table is free",
-              "To order food to take away",
+              "To order food to go",
               "To ask what time it closes"
             ],
             "answer": 0
@@ -6174,7 +6174,7 @@ export const content = {
             "answer": 1
           },
           {
-            "q": "Why don't they come straight away?",
+            "q": "Why don't they come right away?",
             "options": [
               "The cafe is still closed",
               "Her friend is late",
@@ -6194,9 +6194,9 @@ export const content = {
           "id": "u08-1",
           "title": "Whose is it, and where: the genitive and -s",
           "situation": "A friend's family has you over. You ask whose things are whose, meet the family and find out who is in which room.",
-          "grammar": "<p>In unit 5 you learned that every noun has a <b>stem form</b>: <i>raamat, raamatu</i>. A <b>case</b> is a form of a noun that shows its job in the sentence, where English would often use a small word like <i>of</i> or <i>in</i>. Estonian has 14 cases, and you learn them one at a time. That stem form is also a case of its own, the <b>genitive</b>. It does the job of English <i>'s</i> and <i>of</i>. The owner comes first, as in English: <i>ema auto</i>, mum's car. <i>Omari kott</i>, Omar's bag. <i>Tartu Ülikool</i>, the University of Tartu.</p><p>You have used genitives since unit 2 without knowing it. <i>minu, sinu, tema, meie, teie</i> are the genitives of the pronouns: <i>minu nimi</i> is literally the name of me. The thing that is owned stays in its base form. Only the owner changes, and you can chain owners like English does: <i>minu venna nimi</i>, my brother's name.</p><table><tr><td><i>vend</i></td><td><i>venna</i></td><td>brother</td></tr><tr><td><i>õde</i></td><td><i>õe</i></td><td>sister</td></tr><tr><td><i>sõber</i></td><td><i>sõbra</i></td><td>friend</td></tr><tr><td><i>ema</i></td><td><i>ema</i></td><td>mother</td></tr><tr><td><i>isa</i></td><td><i>isa</i></td><td>father</td></tr><tr><td><i>laps</i></td><td><i>lapse</i></td><td>child</td></tr></table><p>To ask whose, use <b>kelle</b>, the genitive of <i>kes</i> (who): <i>Kelle kott see on?</i> Whose bag is this? The short answer <b>minu oma</b> means mine, literally my own.</p><p>The stem form also carries your first place ending. <b>-s</b> means <i>in</i>, and it answers <b>kus?</b> (where?). Add it to the stem form:</p><table><tr><td><i>tuba</i></td><td><i>toa</i></td><td><i>toa<b>s</b></i></td><td>in the room</td></tr><tr><td><i>köök</i></td><td><i>köögi</i></td><td><i>köögi<b>s</b></i></td><td>in the kitchen</td></tr><tr><td><i>korter</i></td><td><i>korteri</i></td><td><i>korteri<b>s</b></i></td><td>in the flat</td></tr><tr><td><i>külmkapp</i></td><td><i>külmkapi</i></td><td><i>külmkapi<b>s</b></i></td><td>in the fridge</td></tr><tr><td><i>Tartu</i></td><td><i>Tartu</i></td><td><i>Tartu<b>s</b></i></td><td>in Tartu</td></tr></table><p><i>elutuba</i> (living room) and <i>vannituba</i> (bathroom) are built on <i>tuba</i>, so they change the same way: <i>elutoas</i>, <i>vannitoas</i>. You know <i>kodus</i> (at home) from unit 3. It is the same ending. English often says <i>at</i> where Estonian says in: <i>Ma õpin Tartu Ülikoolis.</i> I study at the University of Tartu.</p>",
+          "grammar": "<p>In unit 5 you learned that every noun has a <b>stem form</b>: <i>raamat, raamatu</i>. A <b>case</b> is a form of a noun that shows its job in the sentence, where English would often use a small word like <i>of</i> or <i>in</i>. Estonian has 14 cases, and you learn them one at a time. That stem form is also a case of its own, the <b>genitive</b>. It does the job of English <i>'s</i> and <i>of</i>. The owner comes first, as in English: <i>ema auto</i>, mom's car. <i>Omari kott</i>, Omar's bag. <i>Tartu Ülikool</i>, the University of Tartu.</p><p>You have used genitives since unit 2 without knowing it. <i>minu, sinu, tema, meie, teie</i> are the genitives of the pronouns: <i>minu nimi</i> is literally the name of me. The thing that is owned stays in its base form. Only the owner changes, and you can chain owners like English does: <i>minu venna nimi</i>, my brother's name.</p><table><tr><td><i>vend</i></td><td><i>venna</i></td><td>brother</td></tr><tr><td><i>õde</i></td><td><i>õe</i></td><td>sister</td></tr><tr><td><i>sõber</i></td><td><i>sõbra</i></td><td>friend</td></tr><tr><td><i>ema</i></td><td><i>ema</i></td><td>mother</td></tr><tr><td><i>isa</i></td><td><i>isa</i></td><td>father</td></tr><tr><td><i>laps</i></td><td><i>lapse</i></td><td>child</td></tr></table><p>To ask whose, use <b>kelle</b>, the genitive of <i>kes</i> (who): <i>Kelle kott see on?</i> Whose bag is this? The short answer <b>minu oma</b> means mine, literally my own.</p><p>The stem form also carries your first place ending. <b>-s</b> means <i>in</i>, and it answers <b>kus?</b> (where?). Add it to the stem form:</p><table><tr><td><i>tuba</i></td><td><i>toa</i></td><td><i>toa<b>s</b></i></td><td>in the room</td></tr><tr><td><i>köök</i></td><td><i>köögi</i></td><td><i>köögi<b>s</b></i></td><td>in the kitchen</td></tr><tr><td><i>korter</i></td><td><i>korteri</i></td><td><i>korteri<b>s</b></i></td><td>in the apartment</td></tr><tr><td><i>külmkapp</i></td><td><i>külmkapi</i></td><td><i>külmkapi<b>s</b></i></td><td>in the fridge</td></tr><tr><td><i>Tartu</i></td><td><i>Tartu</i></td><td><i>Tartu<b>s</b></i></td><td>in Tartu</td></tr></table><p><i>elutuba</i> (living room) and <i>vannituba</i> (bathroom) are built on <i>tuba</i>, so they change the same way: <i>elutoas</i>, <i>vannitoas</i>. You know <i>kodus</i> (at home) from unit 3. It is the same ending. English often says <i>at</i> where Estonian says in: <i>Ma õpin Tartu Ülikoolis.</i> I study at the University of Tartu.</p>",
           "sound": {
-            "note": "<p>Genitive and partitive can differ by a single sound. <i>sõbra</i> (friend's) has a <b>b</b>, which in Estonian is a short, soft <i>p</i> with no buzz of the voice. <i>sõpra</i>, the partitive you use in <i>Ma ootan sõpra</i> (I'm waiting for a friend), has a real <b>p</b>, firmer and a little longer. That is the first pair.</p><p><i>käru</i> (a trolley or cart) has <b>ä</b>, as in <i>cat</i>. <i>karu</i> (a bear) has the back <b>a</b> of <i>father</i>. Open your mouth wide for <b>ä</b> and keep the tongue forward. That is the second pair.</p>",
+            "note": "<p>Genitive and partitive can differ by a single sound. <i>sõbra</i> (friend's) has a <b>b</b>, which in Estonian is a short, soft <i>p</i> with no buzz of the voice. <i>sõpra</i>, the partitive you use in <i>Ma ootan sõpra</i> (I'm waiting for a friend), has a real <b>p</b>, firmer and a little longer. That is the first pair.</p><p><i>käru</i> (a cart) has <b>ä</b>, as in <i>cat</i>. <i>karu</i> (a bear) has the back <b>a</b> of <i>father</i>. Open your mouth wide for <b>ä</b> and keep the tongue forward. That is the second pair.</p>",
             "pairs": [
               {
                 "tag": "s:stops",
@@ -6216,7 +6216,7 @@ export const content = {
                 "words": [
                   {
                     "et": "käru",
-                    "en": "trolley, cart"
+                    "en": "cart"
                   },
                   {
                     "et": "karu",
@@ -6340,7 +6340,7 @@ export const content = {
             {
               "id": "c08-1-05",
               "et": "See on minu sõbra korter.",
-              "en": "This is my friend's flat.",
+              "en": "This is my friend's apartment.",
               "note": "sõber, sõbra.",
               "strict": true,
               "cloze": "sõbra",
@@ -6376,7 +6376,7 @@ export const content = {
             {
               "id": "c08-1-07",
               "et": "Ema on köögis.",
-              "en": "Mum is in the kitchen.",
+              "en": "Mom is in the kitchen.",
               "note": "köök, köögi, köögis.",
               "strict": true,
               "cloze": "köögis",
@@ -6494,8 +6494,8 @@ export const content = {
         {
           "id": "u08-2",
           "title": "Into and out of: -sse, -st and short forms",
-          "situation": "You are out in town. You say where you are going, where you are coming from, and at home you tell a flatmate where to put things.",
-          "grammar": "<p>Estonian place endings come in sets of three, one for each question. <b>kus?</b> (where?) takes <b>-s</b>, from lesson 1. <b>kuhu?</b> (where to?) takes <b>-sse</b>. <b>kust?</b> (where from?) takes <b>-st</b>. All three go on the stem form.</p><table><tr><td></td><td><b>kus?</b></td><td><b>kuhu?</b></td><td><b>kust?</b></td></tr><tr><td><i>korter</i></td><td><i>korteris</i></td><td><i>korterisse</i></td><td><i>korterist</i></td></tr><tr><td><i>kohvik</i></td><td><i>kohvikus</i></td><td><i>kohvikusse</i></td><td><i>kohvikust</i></td></tr><tr><td><i>Tallinn</i></td><td><i>Tallinnas</i></td><td><i>Tallinnasse</i></td><td><i>Tallinnast</i></td></tr></table><p>You met <b>-st</b> in unit 2 already: <i>Ma olen pärit Austraaliast.</i> I'm from Australia.</p><p>Many everyday places have a <b>short into form</b> instead of <i>-sse</i>, and that short form is the one people say. There is no safe rule for it, so learn it with the word, as you learn the stem form. You know one already: <i>koju</i>, home, from unit 4.</p><table><tr><td><i>pood</i></td><td><i>poes</i></td><td><i>poodi</i></td><td><i>poest</i></td><td>shop</td></tr><tr><td><i>kool</i></td><td><i>koolis</i></td><td><i>kooli</i></td><td><i>koolist</i></td><td>school</td></tr><tr><td><i>linn</i></td><td><i>linnas</i></td><td><i>linna</i></td><td><i>linnast</i></td><td>town</td></tr><tr><td><i>tuba</i></td><td><i>toas</i></td><td><i>tuppa</i></td><td><i>toast</i></td><td>room</td></tr><tr><td><i>maja</i></td><td><i>majas</i></td><td><i>majja</i></td><td><i>majast</i></td><td>house</td></tr><tr><td><i>kino</i></td><td><i>kinos</i></td><td><i>kinno</i></td><td><i>kinost</i></td><td>cinema</td></tr><tr><td><i>kodu</i></td><td><i>kodus</i></td><td><i>koju</i></td><td><i>kodust</i></td><td>home</td></tr></table><p>Some short forms are spelled like the stem form: <i>kooli</i>, <i>linna</i>. In speech the into form is held a little longer, and the verb makes it clear anyway: <i>Ma lähen kooli</i> can only mean into.</p><p>Which set to use depends on the verb. <i>minema</i>, <i>tulema</i> and <i>sõitma</i> move, so they take where to or where from. <i>olema</i>, <i>elama</i> and <i>töötama</i> stay put, so they take <i>-s</i>. <i>panema</i> (to put) moves a thing, so it takes the into form. English says <i>put it in the fridge</i>; Estonian says into: <i>Pane piim külmkappi.</i></p>",
+          "situation": "You are out in town. You say where you are going, where you are coming from, and at home you tell a roommate where to put things.",
+          "grammar": "<p>Estonian place endings come in sets of three, one for each question. <b>kus?</b> (where?) takes <b>-s</b>, from lesson 1. <b>kuhu?</b> (where to?) takes <b>-sse</b>. <b>kust?</b> (where from?) takes <b>-st</b>. All three go on the stem form.</p><table><tr><td></td><td><b>kus?</b></td><td><b>kuhu?</b></td><td><b>kust?</b></td></tr><tr><td><i>korter</i></td><td><i>korteris</i></td><td><i>korterisse</i></td><td><i>korterist</i></td></tr><tr><td><i>kohvik</i></td><td><i>kohvikus</i></td><td><i>kohvikusse</i></td><td><i>kohvikust</i></td></tr><tr><td><i>Tallinn</i></td><td><i>Tallinnas</i></td><td><i>Tallinnasse</i></td><td><i>Tallinnast</i></td></tr></table><p>You met <b>-st</b> in unit 2 already: <i>Ma olen pärit Austraaliast.</i> I'm from Australia.</p><p>Many everyday places have a <b>short into form</b> instead of <i>-sse</i>, and that short form is the one people say. There is no safe rule for it, so learn it with the word, as you learn the stem form. You know one already: <i>koju</i>, home, from unit 4.</p><table><tr><td><i>pood</i></td><td><i>poes</i></td><td><i>poodi</i></td><td><i>poest</i></td><td>store</td></tr><tr><td><i>kool</i></td><td><i>koolis</i></td><td><i>kooli</i></td><td><i>koolist</i></td><td>school</td></tr><tr><td><i>linn</i></td><td><i>linnas</i></td><td><i>linna</i></td><td><i>linnast</i></td><td>town</td></tr><tr><td><i>tuba</i></td><td><i>toas</i></td><td><i>tuppa</i></td><td><i>toast</i></td><td>room</td></tr><tr><td><i>maja</i></td><td><i>majas</i></td><td><i>majja</i></td><td><i>majast</i></td><td>house</td></tr><tr><td><i>kino</i></td><td><i>kinos</i></td><td><i>kinno</i></td><td><i>kinost</i></td><td>movie theater</td></tr><tr><td><i>kodu</i></td><td><i>kodus</i></td><td><i>koju</i></td><td><i>kodust</i></td><td>home</td></tr></table><p>Some short forms are spelled like the stem form: <i>kooli</i>, <i>linna</i>. In speech the into form is held a little longer, and the verb makes it clear anyway: <i>Ma lähen kooli</i> can only mean into.</p><p>Which set to use depends on the verb. <i>minema</i>, <i>tulema</i> and <i>sõitma</i> move, so they take where to or where from. <i>olema</i>, <i>elama</i> and <i>töötama</i> stay put, so they take <i>-s</i>. <i>panema</i> (to put) moves a thing, so it takes the into form. English says <i>put it in the fridge</i>; Estonian says into: <i>Pane piim külmkappi.</i></p>",
           "sound": {
             "note": "<p><i>tuba</i> (room) has a <b>b</b>, a short, soft <i>p</i>. In <i>tuppa</i> (into the room) the <b>pp</b> is held so long that it seems to belong to both syllables: <i>tup-pa</i>. That is the first pair, and it is the difference between being in a room and going into it.</p><p><i>maja</i> (house) has a short <b>j</b>, like English <i>y</i>. In <i>majja</i> (into the house) you hold the <b>j</b> for a moment before the last vowel. That is the second pair.</p>",
             "pairs": [
@@ -6531,11 +6531,11 @@ export const content = {
             {
               "id": "u04-3-02",
               "et": "Ma olen poes.",
-              "en": "I'm at the shop.",
+              "en": "I'm at the store.",
               "note": "pood, poe, poes. Where? -s.",
               "strict": true,
               "cloze": "poes",
-              "hint": "at the shop",
+              "hint": "at the store",
               "tags": [
                 "g:inner-place-cases",
                 "t:shopping"
@@ -6549,11 +6549,11 @@ export const content = {
             {
               "id": "u04-3-03",
               "et": "Ma lähen poodi.",
-              "en": "I'm going to the shop.",
+              "en": "I'm going to the store.",
               "note": "poodi is the short into form of pood.",
               "strict": true,
               "cloze": "poodi",
-              "hint": "to the shop",
+              "hint": "to the store",
               "tags": [
                 "g:short-illative",
                 "t:shopping"
@@ -6567,11 +6567,11 @@ export const content = {
             {
               "id": "u04-3-04",
               "et": "Ma tulen poest.",
-              "en": "I'm coming from the shop.",
+              "en": "I'm coming from the store.",
               "note": "Where from? -st on the stem form poe.",
               "strict": true,
               "cloze": "poest",
-              "hint": "from the shop",
+              "hint": "from the store",
               "tags": [
                 "g:inner-place-cases",
                 "t:shopping"
@@ -6655,11 +6655,11 @@ export const content = {
             {
               "id": "d05-02",
               "et": "Kas see buss läheb kesklinna?",
-              "en": "Does this bus go to the city centre?",
+              "en": "Does this bus go to the city center?",
               "note": "kesklinn works like linn: kesklinna is the short into form.",
               "strict": true,
               "cloze": "kesklinna",
-              "hint": "to the city centre",
+              "hint": "to the city center",
               "tags": [
                 "g:short-illative",
                 "g:questions",
@@ -6711,11 +6711,11 @@ export const content = {
             {
               "id": "u04-5-08",
               "et": "Me läheme kinno.",
-              "en": "We're going to the cinema.",
+              "en": "We're going to the movies.",
               "note": "kino, kinno.",
               "strict": true,
               "cloze": "kinno",
-              "hint": "to the cinema",
+              "hint": "to the movies",
               "tags": [
                 "g:short-illative",
                 "t:free-time"
@@ -6791,10 +6791,10 @@ export const content = {
         {
           "id": "u08-3",
           "title": "Under, next to, behind: where things are",
-          "situation": "You can't find your keys, and then a visitor asks you the way to the shop and the bus stop.",
-          "grammar": "<p>For <i>under</i>, <i>next to</i> and the like, Estonian uses a small <b>place word</b>. It comes <b>after</b> the noun, and the noun goes into the stem form, the genitive from lesson 1. So <i>under the table</i> is <i>laua all</i>, literally the table's underside. The order is the reverse of English, but the idea is the same as <i>the table's</i>.</p><table><tr><td><i>all</i></td><td>under</td><td><i>laua all</i></td></tr><tr><td><i>peal</i></td><td>on (top of)</td><td><i>laua peal</i></td></tr><tr><td><i>kõrval</i></td><td>next to</td><td><i>tooli kõrval</i></td></tr><tr><td><i>ees</i></td><td>in front of</td><td><i>maja ees</i></td></tr><tr><td><i>taga</i></td><td>behind</td><td><i>maja taga</i></td></tr><tr><td><i>juures</i></td><td>at, by</td><td><i>ukse juures</i></td></tr></table><p>New nouns come with their stem form, as always: <i>laud, laua</i> (table), <i>tool, tooli</i> (chair), <i>uks, ukse</i> (door), <i>nurk, nurga</i> (corner), <i>pank, panga</i> (bank). Pronouns work the same way: <i>minu kõrval</i>, next to me.</p><p>All these words answer <b>kus?</b> (where?), like <i>-s</i>. They have their own forms for where to and where from, which come later. Estonian also has an ending for <i>on</i>; it comes in unit 9. Until then, <i>laua peal</i> is correct and very common in speech.</p><p>Two words work alone: <b>lähedal</b> (near, close by) and <b>kaugel</b> (far). <i>Pood on siin lähedal.</i> The shop is close by. <i>Pood ei ole kaugel.</i> The shop isn't far.</p><p>To give directions, name a landmark: <i>Apteek on panga kõrval.</i> The pharmacy is next to the bank. <i>Pood on nurga taga</i> is the Estonian for <i>the shop is around the corner</i>.</p>",
+          "situation": "You can't find your keys, and then a visitor asks you the way to the store and the bus stop.",
+          "grammar": "<p>For <i>under</i>, <i>next to</i> and the like, Estonian uses a small <b>place word</b>. It comes <b>after</b> the noun, and the noun goes into the stem form, the genitive from lesson 1. So <i>under the table</i> is <i>laua all</i>, literally the table's underside. The order is the reverse of English, but the idea is the same as <i>the table's</i>.</p><table><tr><td><i>all</i></td><td>under</td><td><i>laua all</i></td></tr><tr><td><i>peal</i></td><td>on (top of)</td><td><i>laua peal</i></td></tr><tr><td><i>kõrval</i></td><td>next to</td><td><i>tooli kõrval</i></td></tr><tr><td><i>ees</i></td><td>in front of</td><td><i>maja ees</i></td></tr><tr><td><i>taga</i></td><td>behind</td><td><i>maja taga</i></td></tr><tr><td><i>juures</i></td><td>at, by</td><td><i>ukse juures</i></td></tr></table><p>New nouns come with their stem form, as always: <i>laud, laua</i> (table), <i>tool, tooli</i> (chair), <i>uks, ukse</i> (door), <i>nurk, nurga</i> (corner), <i>pank, panga</i> (bank). Pronouns work the same way: <i>minu kõrval</i>, next to me.</p><p>All these words answer <b>kus?</b> (where?), like <i>-s</i>. They have their own forms for where to and where from, which come later. Estonian also has an ending for <i>on</i>; it comes in unit 9. Until then, <i>laua peal</i> is correct and very common in speech.</p><p>Two words work alone: <b>lähedal</b> (near, close by) and <b>kaugel</b> (far). <i>Pood on siin lähedal.</i> The store is close by. <i>Pood ei ole kaugel.</i> The store isn't far.</p><p>To give directions, name a landmark: <i>Apteek on panga kõrval.</i> The pharmacy is next to the bank. <i>Pood on nurga taga</i> is the Estonian for <i>the store is around the corner</i>.</p>",
           "sound": {
-            "note": "<p><i>all</i> (under) has an overlong <b>l</b>. Hold it and let the pitch fall. <i>ala</i> (an area, a field of work) has a short, light <b>l</b> between two vowels. That is the first pair.</p><p>The second pair is <b>r</b> against <b>l</b> again. <i>vari</i> (shadow) has one quick tap of the tongue tip. <i>vali</i> (loud) keeps the tongue up while the air goes round its sides.</p>",
+            "note": "<p><i>all</i> (under) has an overlong <b>l</b>. Hold it and let the pitch fall. <i>ala</i> (an area, a field of work) has a short, light <b>l</b> between two vowels. That is the first pair.</p><p>The second pair is <b>r</b> against <b>l</b> again. <i>vari</i> (shadow) has one quick tap of the tongue tip. <i>vali</i> (loud) keeps the tongue up while the air goes around its sides.</p>",
             "pairs": [
               {
                 "tag": "s:length",
@@ -7005,7 +7005,7 @@ export const content = {
             {
               "id": "c08-3-09",
               "et": "Pood ei ole kaugel.",
-              "en": "The shop isn't far.",
+              "en": "The store isn't far.",
               "cloze": "kaugel",
               "hint": "far",
               "tags": [
@@ -7023,7 +7023,7 @@ export const content = {
             {
               "id": "c08-3-10",
               "et": "Pood on nurga taga.",
-              "en": "The shop is around the corner.",
+              "en": "The store is around the corner.",
               "note": "nurk, nurga. Literally: behind the corner.",
               "strict": true,
               "cloze": "nurga",
@@ -7079,12 +7079,12 @@ export const content = {
           {
             "who": "Sam",
             "et": "Aitäh! See on väga ilus korter.",
-            "en": "Thanks! This is a really nice flat."
+            "en": "Thanks! This is a really nice apartment."
           },
           {
             "who": "Liis",
             "et": "See on minu ema korter. Ta elab praegu Tallinnas.",
-            "en": "It's my mother's flat. She lives in Tallinn at the moment."
+            "en": "It's my mother's apartment. She lives in Tallinn at the moment."
           },
           {
             "who": "Sam",
@@ -7119,17 +7119,17 @@ export const content = {
           {
             "who": "Sam",
             "et": "Väga hea. Kas siin lähedal on pood?",
-            "en": "Very good. Is there a shop near here?"
+            "en": "Very good. Is there a store near here?"
           },
           {
             "who": "Liis",
             "et": "Jah. Pood on nurga taga, apteegi kõrval.",
-            "en": "Yes. The shop is around the corner, next to the pharmacy."
+            "en": "Yes. The store is around the corner, next to the pharmacy."
           },
           {
             "who": "Sam",
             "et": "Ma lähen kohe poodi. Kas sa tahad midagi?",
-            "en": "I'll go to the shop right now. Do you want anything?"
+            "en": "I'll go to the store right now. Do you want anything?"
           },
           {
             "who": "Liis",
@@ -7144,7 +7144,7 @@ export const content = {
         ],
         "questions": [
           {
-            "q": "Whose flat is it?",
+            "q": "Whose apartment is it?",
             "options": [
               "Liis's",
               "Liis's mother's",
@@ -7171,16 +7171,16 @@ export const content = {
             "answer": 2
           },
           {
-            "q": "Where is the shop?",
+            "q": "Where is the store?",
             "options": [
               "Around the corner, next to the pharmacy",
               "Behind the school",
-              "In the city centre"
+              "In the city center"
             ],
             "answer": 0
           },
           {
-            "q": "What does Liis want from the shop?",
+            "q": "What does Liis want from the store?",
             "options": [
               "Coffee and milk",
               "Bread and milk",
@@ -7200,7 +7200,7 @@ export const content = {
           "id": "u09-1",
           "title": "On, onto, off: -l, -le, -lt",
           "situation": "A busy day. You are at work, a friend is at the market, and everyone wants to know who is coming to the party. At home you put things on the table and take them off again.",
-          "grammar": "<p>In unit 8 you learned the <b>inner</b> place endings: <i>-s</i> (in), <i>-sse</i> (into), <i>-st</i> (out of). Estonian has a second set of three, the <b>outer</b> endings. They go on the same stem form and answer the same three questions.</p><table><tr><td></td><td><b>kus?</b> where?</td><td><b>kuhu?</b> where to?</td><td><b>kust?</b> where from?</td></tr><tr><td>inner</td><td><i>-s</i> in</td><td><i>-sse</i> into</td><td><i>-st</i> out of</td></tr><tr><td>outer</td><td><i>-l</i> on, at</td><td><i>-le</i> onto, to</td><td><i>-lt</i> off, from</td></tr></table><p>The first use is the English <i>on</i>: on a surface. In unit 8 you said <i>laua peal</i>, on top of the table. With the ending it is one word, <i>laual</i>, and that is the usual way to say it.</p><table><tr><td><i>laud</i></td><td><i>laua</i></td><td><i>laua<b>l</b></i></td><td><i>laua<b>le</b></i></td><td><i>laua<b>lt</b></i></td><td>table</td></tr><tr><td><i>sein</i></td><td><i>seina</i></td><td><i>seina<b>l</b></i></td><td><i>seina<b>le</b></i></td><td><i>seina<b>lt</b></i></td><td>wall</td></tr><tr><td><i>töö</i></td><td><i>töö</i></td><td><i>töö<b>l</b></i></td><td><i>töö<b>le</b></i></td><td><i>töö<b>lt</b></i></td><td>work</td></tr><tr><td><i>turg</i></td><td><i>turu</i></td><td><i>turu<b>l</b></i></td><td><i>turu<b>le</b></i></td><td><i>turu<b>lt</b></i></td><td>market</td></tr><tr><td><i>pidu</i></td><td><i>peo</i></td><td><i>peo<b>l</b></i></td><td><i>peo<b>le</b></i></td><td><i>peo<b>lt</b></i></td><td>party</td></tr></table><p>The second use is the English <i>at</i>. Open places and events take the outer set: <i>tööl</i> (at work), <i>turul</i> (at the market), <i>peol</i> (at a party), <i>kontserdil</i> (at a concert), <i>koosolekul</i> (in a meeting). Buildings, rooms and towns take the inner set, as in unit 8. There are exceptions, so learn the set with the word. Islands take the outer set too: <i>Saaremaal</i>, on Saaremaa. You met one outer form in unit 2 already: <i>Ta on pärit Iirimaalt</i>, from Ireland.</p><p>The verb decides the question, exactly as in unit 8. <i>olema</i> stays put, so <i>tööl</i>. <i>minema</i> and <i>panema</i> move towards, so <i>tööle</i>, <i>lauale</i>. <i>tulema</i> and <i>võtma</i> (to take) move away, so <i>töölt</i>, <i>laualt</i>.</p>",
+          "grammar": "<p>In unit 8 you learned the <b>inner</b> place endings: <i>-s</i> (in), <i>-sse</i> (into), <i>-st</i> (out of). Estonian has a second set of three, the <b>outer</b> endings. They go on the same stem form and answer the same three questions.</p><table><tr><td></td><td><b>kus?</b> where?</td><td><b>kuhu?</b> where to?</td><td><b>kust?</b> where from?</td></tr><tr><td>inner</td><td><i>-s</i> in</td><td><i>-sse</i> into</td><td><i>-st</i> out of</td></tr><tr><td>outer</td><td><i>-l</i> on, at</td><td><i>-le</i> onto, to</td><td><i>-lt</i> off, from</td></tr></table><p>The first use is the English <i>on</i>: on a surface. In unit 8 you said <i>laua peal</i>, on top of the table. With the ending it is one word, <i>laual</i>, and that is the usual way to say it.</p><table><tr><td><i>laud</i></td><td><i>laua</i></td><td><i>laua<b>l</b></i></td><td><i>laua<b>le</b></i></td><td><i>laua<b>lt</b></i></td><td>table</td></tr><tr><td><i>sein</i></td><td><i>seina</i></td><td><i>seina<b>l</b></i></td><td><i>seina<b>le</b></i></td><td><i>seina<b>lt</b></i></td><td>wall</td></tr><tr><td><i>töö</i></td><td><i>töö</i></td><td><i>töö<b>l</b></i></td><td><i>töö<b>le</b></i></td><td><i>töö<b>lt</b></i></td><td>work</td></tr><tr><td><i>turg</i></td><td><i>turu</i></td><td><i>turu<b>l</b></i></td><td><i>turu<b>le</b></i></td><td><i>turu<b>lt</b></i></td><td>market</td></tr><tr><td><i>pidu</i></td><td><i>peo</i></td><td><i>peo<b>l</b></i></td><td><i>peo<b>le</b></i></td><td><i>peo<b>lt</b></i></td><td>party</td></tr></table><p>The second use is the English <i>at</i>. Open places and events take the outer set: <i>tööl</i> (at work), <i>turul</i> (at the market), <i>peol</i> (at a party), <i>kontserdil</i> (at a concert), <i>koosolekul</i> (in a meeting). Buildings, rooms and towns take the inner set, as in unit 8. There are exceptions, so learn the set with the word. Islands take the outer set too: <i>Saaremaal</i>, on Saaremaa. You met one outer form in unit 2 already: <i>Ta on pärit Iirimaalt</i>, from Ireland.</p><p>The verb decides the question, exactly as in unit 8. <i>olema</i> stays put, so <i>tööl</i>. <i>minema</i> and <i>panema</i> move toward, so <i>tööle</i>, <i>lauale</i>. <i>tulema</i> and <i>võtma</i> (to take) move away, so <i>töölt</i>, <i>laualt</i>.</p>",
           "sound": {
             "note": "<p><i>töö</i> (work) has <b>ö</b>. Say the vowel of British <i>bird</i> and round your lips as if for <i>o</i>. <i>too</i> (bring it!) has a plain long <b>o</b>, like <i>law</i> with rounder lips. That is the first pair.</p><p><i>sada</i> (a hundred) has a short <b>a</b> in the first syllable. <i>saada</i> (to get) holds that <b>a</b> for twice as long. Everything else stays the same. That is the second pair.</p>",
             "pairs": [
@@ -7363,7 +7363,7 @@ export const content = {
             {
               "id": "c09-1-08",
               "et": "Ema on turul.",
-              "en": "Mum is at the market.",
+              "en": "Mom is at the market.",
               "note": "turg, turu, turul.",
               "strict": true,
               "cloze": "turul",
@@ -7575,7 +7575,7 @@ export const content = {
             {
               "id": "c09-2-04",
               "et": "Meil on väike korter.",
-              "en": "We have a small flat.",
+              "en": "We have a small apartment.",
               "strict": true,
               "cloze": "Meil",
               "hint": "we (have)",
@@ -7794,8 +7794,8 @@ export const content = {
         {
           "id": "u09-3",
           "title": "Me and you as objects: mind, sind, mulle",
-          "situation": "You wait for a friend, ask a neighbour for help, and pass things around. You promise to call, and send your greetings to someone who isn't there.",
-          "grammar": "<p>English changes <i>I</i> to <i>me</i> and <i>they</i> to <i>them</i> when the person is the object. Estonian does the same. Many common verbs take their object in the <b>partitive</b>, as you saw in unit 6 with <i>Ma joon kohvi</i>. These are the partitive forms of the pronouns:</p><table><tr><td><i>mina</i></td><td><i>mind</i></td><td>me</td></tr><tr><td><i>sina</i></td><td><i>sind</i></td><td>you (a friend)</td></tr><tr><td><i>tema</i></td><td><i>teda</i></td><td>him, her</td></tr><tr><td><i>meie</i></td><td><i>meid</i></td><td>us</td></tr><tr><td><i>teie</i></td><td><i>teid</i></td><td>you (several, or polite)</td></tr><tr><td><i>nemad</i></td><td><i>neid</i></td><td>them</td></tr></table><p>Verbs that always work this way include <i>ootama</i> (to wait for), <i>aitama</i> (to help), <i>armastama</i> (to love), <i>kuulama</i> (to listen to) and <i>tundma</i> (to know a person: <i>tunnen, tunned, tunneb</i>). English often needs a small word like <i>for</i> or <i>to</i>. Estonian does not: <i>Ma ootan sind</i>, I'm waiting for you.</p><p>For <b>to me</b>, <b>to you</b>, Estonian uses the <b>-le</b> ending from lesson 1. The pronouns have short forms here too:</p><table><tr><td><i>mulle</i></td><td>to me</td></tr><tr><td><i>sulle</i></td><td>to you (a friend)</td></tr><tr><td><i>talle</i></td><td>to him, to her</td></tr><tr><td><i>meile</i></td><td>to us</td></tr><tr><td><i>teile</i></td><td>to you (several, or polite)</td></tr><tr><td><i>neile</i></td><td>to them</td></tr></table><p>You need them with verbs of giving and telling: <i>andma</i> (to give), <i>näitama</i> (to show), <i>ütlema</i> (to say, to tell), <i>kirjutama</i> (to write). <i>helistama</i> (to phone) also takes <i>-le</i>, where English has no <i>to</i>: <i>Helista mulle!</i> Call me! Nouns work the same way with the stem form: <i>Helista emale</i>, <i>Anna see Omarile</i>.</p>",
+          "situation": "You wait for a friend, ask a neighbor for help, and pass things around. You promise to call, and send your greetings to someone who isn't there.",
+          "grammar": "<p>English changes <i>I</i> to <i>me</i> and <i>they</i> to <i>them</i> when the person is the object. Estonian does the same. Many common verbs take their object in the <b>partitive</b>, as you saw in unit 6 with <i>Ma joon kohvi</i>. These are the partitive forms of the pronouns:</p><table><tr><td><i>mina</i></td><td><i>mind</i></td><td>me</td></tr><tr><td><i>sina</i></td><td><i>sind</i></td><td>you (a friend)</td></tr><tr><td><i>tema</i></td><td><i>teda</i></td><td>him, her</td></tr><tr><td><i>meie</i></td><td><i>meid</i></td><td>us</td></tr><tr><td><i>teie</i></td><td><i>teid</i></td><td>you (several, or polite)</td></tr><tr><td><i>nemad</i></td><td><i>neid</i></td><td>them</td></tr></table><p>Verbs that always work this way include <i>ootama</i> (to wait for), <i>aitama</i> (to help), <i>armastama</i> (to love), <i>kuulama</i> (to listen to) and <i>tundma</i> (to know a person: <i>tunnen, tunned, tunneb</i>). English often needs a small word like <i>for</i> or <i>to</i>. Estonian does not: <i>Ma ootan sind</i>, I'm waiting for you.</p><p>For <b>to me</b>, <b>to you</b>, Estonian uses the <b>-le</b> ending from lesson 1. The pronouns have short forms here too:</p><table><tr><td><i>mulle</i></td><td>to me</td></tr><tr><td><i>sulle</i></td><td>to you (a friend)</td></tr><tr><td><i>talle</i></td><td>to him, to her</td></tr><tr><td><i>meile</i></td><td>to us</td></tr><tr><td><i>teile</i></td><td>to you (several, or polite)</td></tr><tr><td><i>neile</i></td><td>to them</td></tr></table><p>You need them with verbs of giving and telling: <i>andma</i> (to give), <i>näitama</i> (to show), <i>ütlema</i> (to say, to tell), <i>kirjutama</i> (to write). <i>helistama</i> (to call) also takes <i>-le</i>, where English has no <i>to</i>: <i>Helista mulle!</i> Call me! Nouns work the same way with the stem form: <i>Helista emale</i>, <i>Anna see Omarile</i>.</p>",
           "sound": {
             "note": "<p><i>sulle</i> (to you) has a long <b>ll</b>. Hold the <b>l</b> for a moment so that it belongs to both syllables: <i>sul-le</i>. <i>sule</i> (a feather's) has a single, quick <b>l</b>. That is the first pair.</p><p><i>lugu</i> (a story) has a <b>g</b>, which in Estonian is a short, soft <i>k</i> without any buzz of the voice. <i>luku</i> (a lock's) has a real <b>k</b>, a little longer and firmer. That is the second pair.</p>",
             "pairs": [
@@ -8050,11 +8050,11 @@ export const content = {
             {
               "id": "c09-3-13",
               "et": "Helista emale!",
-              "en": "Call your mum! (to a friend)",
+              "en": "Call your mom! (to a friend)",
               "note": "Nouns take -le too: ema, emale.",
               "strict": true,
               "cloze": "emale",
-              "hint": "mum (to mum)",
+              "hint": "mom (to mom)",
               "tags": [
                 "g:outer-place-cases",
                 "g:imperative",
@@ -8142,7 +8142,7 @@ export const content = {
           {
             "who": "Daniel",
             "et": "Minu ema ja isa elavad Nigeerias, aga minu õde elab siin Tartus. Tal on väike tütar.",
-            "en": "My mum and dad live in Nigeria, but my sister lives here in Tartu. She has a little daughter."
+            "en": "My mom and dad live in Nigeria, but my sister lives here in Tartu. She has a little daughter."
           },
           {
             "who": "Kadri",
@@ -8232,8 +8232,8 @@ export const content = {
         {
           "id": "u10-1",
           "title": "I like it: mulle meeldib",
-          "situation": "A new friend wants to know what you like: food, music, sport, things to do at the weekend. You say what you love and what you don't like, and ask them back.",
-          "grammar": "<p>English says <i>I like coffee</i>. The person who likes is the subject, and the coffee is the object. Estonian turns this around. The thing you like is the subject, and it <b>pleases</b> you. The verb is <b>meeldima</b>, to please, and the person gets the <b>-le</b> ending from unit 9: <i>mulle</i>, to me.</p><p><i>Mulle meeldib kohv.</i> I like coffee, literally to me pleases coffee.</p><table><tr><td><i>mulle meeldib</i></td><td>I like</td></tr><tr><td><i>sulle meeldib</i></td><td>you like (a friend)</td></tr><tr><td><i>talle meeldib</i></td><td>he / she likes</td></tr><tr><td><i>meile meeldib</i></td><td>we like</td></tr><tr><td><i>teile meeldib</i></td><td>you like (several, or polite)</td></tr><tr><td><i>neile meeldib</i></td><td>they like</td></tr></table><p>For a noun, add <b>-le</b> to the stem form, as with <i>Helista emale</i>: <i>õde, õe</i>, <i>Minu õele meeldivad kassid</i>, my sister likes cats.</p><p>Because the thing is the subject, the verb agrees with the thing, not with the person. One thing: <b>meeldib</b>. Several things: <b>meeldivad</b>. <i>Mulle meeldib koer</i>, but <i>Mulle meeldivad koerad</i>. The thing stays in its base form, never the partitive.</p><p>To say you like <b>doing</b> something, put the da-infinitive from unit 7 after <i>meeldib</i>: <i>Mulle meeldib ujuda</i>, I like swimming. Here it is always <i>meeldib</i>, even with two activities: <i>Mulle meeldib lugeda ja muusikat kuulata.</i></p><p>For <b>don't like</b>, use <i>ei meeldi</i>, the same for one thing or several: <i>Mulle ei meeldi kala. Mulle ei meeldi koerad.</i> To ask, start with <i>kas</i>: <i>Kas sulle meeldib tee?</i> The short answers repeat the verb: <i>Jah, meeldib.</i> or <i>Ei meeldi.</i></p><p>Word order is free, as long as the verb stays second. <i>See film meeldib mulle väga</i> puts the film first and means I really like this film. For something you really love, <i>armastama</i> from unit 9 works too, with the partitive: <i>Ma armastan šokolaadi.</i></p>",
+          "situation": "A new friend wants to know what you like: food, music, sports, things to do on the weekend. You say what you love and what you don't like, and ask them back.",
+          "grammar": "<p>English says <i>I like coffee</i>. The person who likes is the subject, and the coffee is the object. Estonian turns this around. The thing you like is the subject, and it <b>pleases</b> you. The verb is <b>meeldima</b>, to please, and the person gets the <b>-le</b> ending from unit 9: <i>mulle</i>, to me.</p><p><i>Mulle meeldib kohv.</i> I like coffee, literally to me pleases coffee.</p><table><tr><td><i>mulle meeldib</i></td><td>I like</td></tr><tr><td><i>sulle meeldib</i></td><td>you like (a friend)</td></tr><tr><td><i>talle meeldib</i></td><td>he / she likes</td></tr><tr><td><i>meile meeldib</i></td><td>we like</td></tr><tr><td><i>teile meeldib</i></td><td>you like (several, or polite)</td></tr><tr><td><i>neile meeldib</i></td><td>they like</td></tr></table><p>For a noun, add <b>-le</b> to the stem form, as with <i>Helista emale</i>: <i>õde, õe</i>, <i>Minu õele meeldivad kassid</i>, my sister likes cats.</p><p>Because the thing is the subject, the verb agrees with the thing, not with the person. One thing: <b>meeldib</b>. Several things: <b>meeldivad</b>. <i>Mulle meeldib koer</i>, but <i>Mulle meeldivad koerad</i>. The thing stays in its base form, never the partitive.</p><p>To say you like <b>doing</b> something, put the da-infinitive from unit 7 after <i>meeldib</i>: <i>Mulle meeldib ujuda</i>, I like swimming. Here it is always <i>meeldib</i>, even with two activities: <i>Mulle meeldib lugeda ja muusikat kuulata.</i></p><p>For <b>don't like</b>, use <i>ei meeldi</i>, the same for one thing or several: <i>Mulle ei meeldi kala. Mulle ei meeldi koerad.</i> To ask, start with <i>kas</i>: <i>Kas sulle meeldib tee?</i> The short answers repeat the verb: <i>Jah, meeldib.</i> or <i>Ei meeldi.</i></p><p>Word order is free, as long as the verb stays second. <i>See film meeldib mulle väga</i> puts the movie first and means I really like this movie. For something you really love, <i>armastama</i> from unit 9 works too, with the partitive: <i>Ma armastan šokolaadi.</i></p>",
           "sound": {
             "note": "<p><i>käpp</i> (a paw) has <b>ä</b>, the vowel of English <i>cat</i>, with the mouth quite open. <i>kapp</i> (a cupboard) has a plain <b>a</b>, the vowel of <i>father</i> but short. That is the first pair.</p><p><i>rind</i> (a chest) starts with a rolled <b>r</b>: tap the tip of your tongue quickly against the ridge behind your top teeth, as in a Scottish <i>r</i>. <i>lind</i> (a bird) starts with a clear <b>l</b>, as in <i>leaf</i>. That is the second pair.</p>",
             "pairs": [
@@ -8306,7 +8306,7 @@ export const content = {
             {
               "id": "c10-1-03",
               "et": "Talle meeldib jalgpall.",
-              "en": "He / She likes football.",
+              "en": "He / She likes soccer.",
               "strict": true,
               "cloze": "Talle",
               "hint": "to him / her",
@@ -8515,8 +8515,8 @@ export const content = {
             {
               "id": "c10-1-14",
               "et": "See film meeldib mulle väga.",
-              "en": "I really like this film.",
-              "note": "The film comes first here. The verb still stays second.",
+              "en": "I really like this movie.",
+              "note": "The movie comes first here. The verb still stays second.",
               "strict": true,
               "cloze": "mulle",
               "hint": "to me",
@@ -8562,7 +8562,7 @@ export const content = {
           "id": "u10-2",
           "title": "How I feel: mul on külm",
           "situation": "A friend looks pale and says they feel unwell. You ask what is wrong, say you are sorry and tell them to rest. Later you are cold, hungry and a little bored yourself.",
-          "grammar": "<p>English uses <i>be</i> for most feelings: <i>I am cold</i>, <i>I am bored</i>. Estonian uses the having pattern from unit 9 for many of them. <i>Mul on külm</i> is literally on me is cold.</p><table><tr><td><i>Mul on külm.</i></td><td>I'm cold.</td></tr><tr><td><i>Mul on palav.</i></td><td>I'm hot.</td></tr><tr><td><i>Mul on igav.</i></td><td>I'm bored.</td></tr><tr><td><i>Mul on nälg.</i></td><td>I'm hungry.</td></tr><tr><td><i>Mul on hea meel.</i></td><td>I'm glad.</td></tr><tr><td><i>Mul on kahju.</i></td><td>I'm sorry (to hear that).</td></tr><tr><td><i>Mul on paha olla.</i></td><td>I feel sick, I feel unwell.</td></tr></table><p>The person changes exactly as for having: <i>Kas sul on külm?</i> Are you cold? <i>Tal on igav.</i> He or she is bored. <i>Kahju</i> is for sympathy. For your own mistake, say <i>Vabandust</i> from unit 1.</p><p>Some states work as in English, with <b>olema</b> and an adjective: <i>Ma olen väsinud</i>, I'm tired. <i>Ta on haige</i>, he or she is ill.</p><p>For pain, Estonian has a verb: <b>valutama</b>, to ache. The sore body part is the subject, and the person takes <b>-l</b> again: <i>Mul valutab pea</i>, I have a headache, literally on me aches the head. Some body parts: <i>pea</i> (head), <i>kõht</i> (stomach), <i>kurk</i> (throat), <i>selg</i> (back), <i>jalg</i> (leg, foot). If several parts hurt, the verb takes <b>-vad</b>: <i>Mul valutavad jalad</i>.</p><p>Illnesses are things you have: <i>Mul on palavik</i>, I have a temperature. <i>Mul on nohu</i>, I have a cold. To ask what is wrong, say <i>Mis sul viga on?</i> To wish someone well, say <i>Paranemist!</i></p>",
+          "grammar": "<p>English uses <i>be</i> for most feelings: <i>I am cold</i>, <i>I am bored</i>. Estonian uses the having pattern from unit 9 for many of them. <i>Mul on külm</i> is literally on me is cold.</p><table><tr><td><i>Mul on külm.</i></td><td>I'm cold.</td></tr><tr><td><i>Mul on palav.</i></td><td>I'm hot.</td></tr><tr><td><i>Mul on igav.</i></td><td>I'm bored.</td></tr><tr><td><i>Mul on nälg.</i></td><td>I'm hungry.</td></tr><tr><td><i>Mul on hea meel.</i></td><td>I'm glad.</td></tr><tr><td><i>Mul on kahju.</i></td><td>I'm sorry (to hear that).</td></tr><tr><td><i>Mul on paha olla.</i></td><td>I feel sick, I feel unwell.</td></tr></table><p>The person changes exactly as for having: <i>Kas sul on külm?</i> Are you cold? <i>Tal on igav.</i> He or she is bored. <i>Kahju</i> is for sympathy. For your own mistake, say <i>Vabandust</i> from unit 1.</p><p>Some states work as in English, with <b>olema</b> and an adjective: <i>Ma olen väsinud</i>, I'm tired. <i>Ta on haige</i>, he or she is sick.</p><p>For pain, Estonian has a verb: <b>valutama</b>, to ache. The sore body part is the subject, and the person takes <b>-l</b> again: <i>Mul valutab pea</i>, I have a headache, literally on me aches the head. Some body parts: <i>pea</i> (head), <i>kõht</i> (stomach), <i>kurk</i> (throat), <i>selg</i> (back), <i>jalg</i> (leg, foot). If several parts hurt, the verb takes <b>-vad</b>: <i>Mul valutavad jalad</i>.</p><p>Illnesses are things you have: <i>Mul on palavik</i>, I have a fever. <i>Mul on nohu</i>, I have a cold. To ask what is wrong, say <i>Mis sul viga on?</i> To wish someone well, say <i>Paranemist!</i></p>",
           "sound": {
             "note": "<p><i>õnn</i> (happiness, luck) has <b>õ</b>. Keep your lips flat and spread, pull the tongue back and say something between the vowels of <i>but</i> and <i>bird</i>. <i>onn</i> (a hut) has a plain <b>o</b> with round lips. Both hold the <b>nn</b> long. That is the first pair.</p><p><i>kurk</i> (a throat) ends in a firm <b>k</b>, a little longer than the English one. <i>kurg</i> (a crane, the bird) ends in <b>g</b>, which in Estonian is a short, soft <i>k</i> with no buzz of the voice. That is the second pair.</p>",
             "pairs": [
@@ -8703,9 +8703,9 @@ export const content = {
             {
               "id": "c10-2-07",
               "et": "Ta on täna haige.",
-              "en": "He / She is ill today.",
+              "en": "He / She is sick today.",
               "cloze": "haige",
-              "hint": "ill",
+              "hint": "sick",
               "tags": [
                 "g:feelings-states",
                 "g:olema-present",
@@ -8758,7 +8758,7 @@ export const content = {
             {
               "id": "c10-2-10",
               "et": "Mul valutab kõht.",
-              "en": "I have a stomach ache.",
+              "en": "I have a stomachache.",
               "cloze": "kõht",
               "hint": "stomach",
               "tags": [
@@ -8793,7 +8793,7 @@ export const content = {
             {
               "id": "c10-2-12",
               "et": "Mul on palavik.",
-              "en": "I have a temperature.",
+              "en": "I have a fever.",
               "cloze": "palavik",
               "hint": "temperature, fever",
               "tags": [
@@ -8863,8 +8863,8 @@ export const content = {
         {
           "id": "u10-3",
           "title": "What's the weather like?",
-          "situation": "Winter in Tartu. A friend from abroad asks about the weather, you look out of the window, and you both talk about the seasons you like.",
-          "grammar": "<p>English weather sentences need an empty <i>it</i>: <i>it's cold</i>, <i>it's raining</i>. Estonian has no such word. You just leave it out. Usually a word for when or where comes first, and the verb stays second, as in unit 3: <i>Täna on külm</i>, it's cold today. <i>Väljas on soe</i>, it's warm outside.</p><p>Rain and snow <b>fall</b>. The verb is <b>sadama</b>, and the rain or snow comes after it in the partitive, like some of it: <i>Sajab vihma</i>, it's raining (<i>vihm, vihma</i>). <i>Sajab lund</i>, it's snowing (<i>lumi, lund</i>). The sun shines: <i>Päike paistab</i>. For wind, the easy word is <i>tuuline</i>, windy: <i>Täna on tuuline</i>.</p><table><tr><td><i>Mis ilm täna on?</i></td><td>What's the weather like today?</td></tr><tr><td><i>ilus ilm</i></td><td>lovely weather</td></tr><tr><td><i>külm, soe, palav</i></td><td>cold, warm, hot</td></tr><tr><td><i>vihmane, tuuline</i></td><td>rainy, windy</td></tr></table><p>For the temperature, Estonians rarely say plus or minus. They count <b>degrees of warmth</b> or <b>degrees of cold</b>. After the number, both words go into the partitive, as in unit 6: <i>viis kraadi külma</i>, minus five. <i>kakskümmend kraadi sooja</i>, twenty degrees.</p><p>The four seasons are <i>kevad</i> (spring), <i>suvi</i> (summer), <i>sügis</i> (autumn) and <i>talv</i> (winter). Here you use them as things: <i>Talv on pikk</i>, <i>Mulle meeldib suvi</i>. How to say <i>in</i> summer comes in unit 11.</p>",
+          "situation": "Winter in Tartu. A friend from abroad asks about the weather, you look out the window, and you both talk about the seasons you like.",
+          "grammar": "<p>English weather sentences need an empty <i>it</i>: <i>it's cold</i>, <i>it's raining</i>. Estonian has no such word. You just leave it out. Usually a word for when or where comes first, and the verb stays second, as in unit 3: <i>Täna on külm</i>, it's cold today. <i>Väljas on soe</i>, it's warm outside.</p><p>Rain and snow <b>fall</b>. The verb is <b>sadama</b>, and the rain or snow comes after it in the partitive, like some of it: <i>Sajab vihma</i>, it's raining (<i>vihm, vihma</i>). <i>Sajab lund</i>, it's snowing (<i>lumi, lund</i>). The sun shines: <i>Päike paistab</i>. For wind, the easy word is <i>tuuline</i>, windy: <i>Täna on tuuline</i>.</p><table><tr><td><i>Mis ilm täna on?</i></td><td>What's the weather like today?</td></tr><tr><td><i>ilus ilm</i></td><td>beautiful weather</td></tr><tr><td><i>külm, soe, palav</i></td><td>cold, warm, hot</td></tr><tr><td><i>vihmane, tuuline</i></td><td>rainy, windy</td></tr></table><p>For the temperature, Estonians rarely say plus or minus. They count <b>degrees of warmth</b> or <b>degrees of cold</b>. After the number, both words go into the partitive, as in unit 6: <i>viis kraadi külma</i>, minus five. <i>kakskümmend kraadi sooja</i>, twenty degrees.</p><p>The four seasons are <i>kevad</i> (spring), <i>suvi</i> (summer), <i>sügis</i> (fall) and <i>talv</i> (winter). Here you use them as things: <i>Talv on pikk</i>, <i>Mulle meeldib suvi</i>. How to say <i>in</i> summer comes in unit 11.</p>",
           "sound": {
             "note": "<p><i>tule</i> (come!) has a short <b>u</b>, like the vowel in <i>put</i>. <i>tuule</i> (the wind's) holds the <b>u</b> long, like <i>pool</i>. That is the first pair.</p><p><i>lume</i> (the snow's) has a single, quick <b>m</b>. <i>lumme</i> (into the snow) holds the <b>m</b> so that it belongs to both syllables: <i>lum-me</i>. That is the second pair.</p>",
             "pairs": [
@@ -8917,9 +8917,9 @@ export const content = {
             {
               "id": "c10-3-02",
               "et": "Täna on ilus ilm.",
-              "en": "The weather is lovely today.",
+              "en": "The weather is beautiful today.",
               "cloze": "ilus",
-              "hint": "lovely",
+              "hint": "beautiful",
               "tags": [
                 "g:word-order-v2",
                 "t:weather"
@@ -9113,9 +9113,9 @@ export const content = {
             {
               "id": "c10-3-13",
               "et": "Sügis on ilus, aga vihmane.",
-              "en": "Autumn is beautiful, but rainy.",
+              "en": "Fall is beautiful, but rainy.",
               "cloze": "Sügis",
-              "hint": "autumn",
+              "hint": "fall",
               "tags": [
                 "g:adjectives-basic",
                 "t:weather"
@@ -9176,7 +9176,7 @@ export const content = {
       ],
       "dialogue": {
         "id": "u10-dialogue",
-        "title": "Mateo is ill",
+        "title": "Mateo is sick",
         "lines": [
           {
             "who": "Kertu",
@@ -9196,7 +9196,7 @@ export const content = {
           {
             "who": "Mateo",
             "et": "Mul valutab pea ja mul on palavik.",
-            "en": "I've got a headache and a temperature."
+            "en": "I've got a headache and a fever."
           },
           {
             "who": "Kertu",
@@ -9206,7 +9206,7 @@ export const content = {
           {
             "who": "Mateo",
             "et": "Jah, ma joon. Aga mul on nii igav. Ja väljas on nii ilus ilm!",
-            "en": "Yes, I am. But I'm so bored. And the weather outside is so lovely!"
+            "en": "Yes, I am. But I'm so bored. And the weather outside is so beautiful!"
           },
           {
             "who": "Kertu",
@@ -9258,9 +9258,9 @@ export const content = {
           {
             "q": "How is Mateo?",
             "options": [
-              "He has a headache and a temperature",
+              "He has a headache and a fever",
               "He is fine but tired",
-              "He has a stomach ache"
+              "He has a stomachache"
             ],
             "answer": 0
           },
@@ -9312,7 +9312,7 @@ export const content = {
           "id": "u11-1",
           "title": "What time is it? Clock and days",
           "situation": "Your phone is dead and a classmate has no watch either. You ask a stranger the time, then work out with your classmate what day it is and how long until the weekend.",
-          "grammar": "<p>To ask the time, say <i>Mis kell on?</i> <b>kell</b> means a clock or a watch, and it is also the word for <i>o'clock</i>. The answer is literally <i>the clock is three</i>: <i>Kell on kolm.</i> The numbers are the ones from unit 6, from <i>üks</i> to <i>kaksteist</i>.</p><p>Half hours work differently from English. Estonian counts <b>towards</b> the next hour. <i>pool kolm</i> is half of the way to three, so <b>2:30</b>. If you know British English, be careful: <i>half three</i> there means 3:30, but <i>pool kolm</i> is 2:30. Quarters follow the same idea:</p><table><tr><td><i>Kell on kaks.</i></td><td>2:00</td></tr><tr><td><i>Kell on veerand kolm.</i></td><td>2:15, a quarter of the way to three</td></tr><tr><td><i>Kell on pool kolm.</i></td><td>2:30, half of the way to three</td></tr><tr><td><i>Kell on kolmveerand kolm.</i></td><td>2:45, three quarters of the way to three</td></tr><tr><td><i>Kell on täpselt kolm.</i></td><td>exactly 3:00</td></tr></table><p>Timetables, shops and tickets use the 24-hour clock, written with a dot: <i>18.00</i>. You say it as a plain number, <i>kell kaheksateist</i>.</p><p>The days of the week all end in <b>päev</b>, day, except Friday. The first four simply count: Monday is the first day, Tuesday the second, and so on.</p><table><tr><td><i>esmaspäev</i></td><td>Monday (the first day)</td></tr><tr><td><i>teisipäev</i></td><td>Tuesday (the second day)</td></tr><tr><td><i>kolmapäev</i></td><td>Wednesday (the third day)</td></tr><tr><td><i>neljapäev</i></td><td>Thursday (the fourth day)</td></tr><tr><td><i>reede</i></td><td>Friday</td></tr><tr><td><i>laupäev</i></td><td>Saturday</td></tr><tr><td><i>pühapäev</i></td><td>Sunday (the holy day)</td></tr></table><p>Days and months are written with a small letter, unlike English. To ask the day, say <i>Mis päev täna on?</i> Answer with <i>täna</i> (today), <i>homme</i> (tomorrow) or <i>ülehomme</i> (the day after tomorrow): <i>Täna on reede.</i> Saturday and Sunday together are <i>nädalavahetus</i>, the weekend, literally the change of the week.</p>",
+          "grammar": "<p>To ask the time, say <i>Mis kell on?</i> <b>kell</b> means a clock or a watch, and it is also the word for <i>o'clock</i>. The answer is literally <i>the clock is three</i>: <i>Kell on kolm.</i> The numbers are the ones from unit 6, from <i>üks</i> to <i>kaksteist</i>.</p><p>Half hours work differently from English. Estonian counts <b>toward</b> the next hour. <i>pool kolm</i> is half of the way to three, so <b>2:30</b>. If you know British English, be careful: <i>half three</i> there means 3:30, but <i>pool kolm</i> is 2:30. Quarters follow the same idea:</p><table><tr><td><i>Kell on kaks.</i></td><td>2:00</td></tr><tr><td><i>Kell on veerand kolm.</i></td><td>2:15, a quarter of the way to three</td></tr><tr><td><i>Kell on pool kolm.</i></td><td>2:30, half of the way to three</td></tr><tr><td><i>Kell on kolmveerand kolm.</i></td><td>2:45, three quarters of the way to three</td></tr><tr><td><i>Kell on täpselt kolm.</i></td><td>exactly 3:00</td></tr></table><p>Schedules, stores and tickets use the 24-hour clock, written with a dot: <i>18.00</i>. You say it as a plain number, <i>kell kaheksateist</i>.</p><p>The days of the week all end in <b>päev</b>, day, except Friday. The first four simply count: Monday is the first day, Tuesday the second, and so on.</p><table><tr><td><i>esmaspäev</i></td><td>Monday (the first day)</td></tr><tr><td><i>teisipäev</i></td><td>Tuesday (the second day)</td></tr><tr><td><i>kolmapäev</i></td><td>Wednesday (the third day)</td></tr><tr><td><i>neljapäev</i></td><td>Thursday (the fourth day)</td></tr><tr><td><i>reede</i></td><td>Friday</td></tr><tr><td><i>laupäev</i></td><td>Saturday</td></tr><tr><td><i>pühapäev</i></td><td>Sunday (the holy day)</td></tr></table><p>Days and months are written with a small letter, unlike English. To ask the day, say <i>Mis päev täna on?</i> Answer with <i>täna</i> (today), <i>homme</i> (tomorrow) or <i>ülehomme</i> (the day after tomorrow): <i>Täna on reede.</i> Saturday and Sunday together are <i>nädalavahetus</i>, the weekend, literally the change of the week.</p>",
           "sound": {
             "note": "<p><i>tema</i> (he, she) has a short <b>e</b>, like the vowel in <i>bed</i>. <i>teema</i> (a topic) holds the <b>e</b> long, twice as long, with the mouth in the same place. It never slides into an English <i>ay</i>. That is the first pair.</p><p><i>varu</i> (a spare, a supply) has a rolled <b>r</b>, one quick tap of the tongue tip behind the top teeth. You hear the same tap in <i>reede</i>, Friday. <i>valu</i> (pain) has a clear <b>l</b>, as in <i>lamp</i>. That is the second pair.</p>",
             "pairs": [
@@ -9631,8 +9631,8 @@ export const content = {
         {
           "id": "u11-2",
           "title": "When? On Monday, in May, in the evening",
-          "situation": "You and a new flatmate compare your weeks: when you work, when the language course starts, when the shops are busy. Then you tell them what the seasons are like here and back home.",
-          "grammar": "<p>English uses three small words for time: <i>at</i> five, <i>on</i> Monday, <i>in</i> May. Estonian uses no small word at all. It uses endings you already know from the place cases.</p><p><b>Clock times</b> need nothing: put <b>kell</b> before the number. <i>kell viis</i> is at five. <i>Kontsert algab kell seitse</i>, the concert starts at seven. To ask, say <i>Mis kell?</i> (at what time?) or <i>Millal?</i> (when?).</p><p><b>Days</b>, <b>parts of the day</b> and <b>seasons</b> take the <b>-l</b> ending from unit 9, the one for <i>on</i> and <i>at</i>. It goes on the stem form, as always:</p><table><tr><td><i>esmaspäev</i></td><td><i>esmaspäeval</i></td><td>on Monday</td></tr><tr><td><i>reede</i></td><td><i>reedel</i></td><td>on Friday</td></tr><tr><td><i>nädalavahetus</i></td><td><i>nädalavahetusel</i></td><td>at the weekend</td></tr><tr><td><i>hommik</i></td><td><i>hommikul</i></td><td>in the morning</td></tr><tr><td><i>päev</i></td><td><i>päeval</i></td><td>in the daytime</td></tr><tr><td><i>õhtu</i></td><td><i>õhtul</i></td><td>in the evening</td></tr><tr><td><i>öö</i></td><td><i>öösel</i></td><td>at night (a one-off form)</td></tr><tr><td><i>kevad, suvi</i></td><td><i>kevadel, suvel</i></td><td>in spring, in summer</td></tr><tr><td><i>sügis, talv</i></td><td><i>sügisel, talvel</i></td><td>in autumn, in winter</td></tr></table><p>You can combine them: <i>kell seitse hommikul</i> is 7 a.m., <i>kell üheksa õhtul</i> is 9 p.m.</p><p><b>Months</b> are different. They take <b>-s</b>, the <i>in</i> ending from unit 8, as if a month were a room you are inside: <i>mais</i>, in May. The months are <i>jaanuar, veebruar, märts, aprill, mai, juuni, juuli, august, september, oktoober, november, detsember</i>, all with a small letter. Most just add <b>-s</b>: <i>jaanuaris, märtsis, juulis</i>. The last four lose an <b>e</b> first: <i>septembris, oktoobris, novembris, detsembris</i>.</p><p>Some time words never change: <i>täna</i>, <i>homme</i>, <i>praegu</i> (now), <i>iga päev</i> (every day). A time word often starts the sentence. The verb then stays second and the person comes after it: <i>Laupäeval lähen ma turule.</i></p>",
+          "situation": "You and a new roommate compare your weeks: when you work, when the language course starts, when the stores are busy. Then you tell them what the seasons are like here and back home.",
+          "grammar": "<p>English uses three small words for time: <i>at</i> five, <i>on</i> Monday, <i>in</i> May. Estonian uses no small word at all. It uses endings you already know from the place cases.</p><p><b>Clock times</b> need nothing: put <b>kell</b> before the number. <i>kell viis</i> is at five. <i>Kontsert algab kell seitse</i>, the concert starts at seven. To ask, say <i>Mis kell?</i> (at what time?) or <i>Millal?</i> (when?).</p><p><b>Days</b>, <b>parts of the day</b> and <b>seasons</b> take the <b>-l</b> ending from unit 9, the one for <i>on</i> and <i>at</i>. It goes on the stem form, as always:</p><table><tr><td><i>esmaspäev</i></td><td><i>esmaspäeval</i></td><td>on Monday</td></tr><tr><td><i>reede</i></td><td><i>reedel</i></td><td>on Friday</td></tr><tr><td><i>nädalavahetus</i></td><td><i>nädalavahetusel</i></td><td>on the weekend</td></tr><tr><td><i>hommik</i></td><td><i>hommikul</i></td><td>in the morning</td></tr><tr><td><i>päev</i></td><td><i>päeval</i></td><td>in the daytime</td></tr><tr><td><i>õhtu</i></td><td><i>õhtul</i></td><td>in the evening</td></tr><tr><td><i>öö</i></td><td><i>öösel</i></td><td>at night (a one-off form)</td></tr><tr><td><i>kevad, suvi</i></td><td><i>kevadel, suvel</i></td><td>in spring, in summer</td></tr><tr><td><i>sügis, talv</i></td><td><i>sügisel, talvel</i></td><td>in fall, in winter</td></tr></table><p>You can combine them: <i>kell seitse hommikul</i> is 7 a.m., <i>kell üheksa õhtul</i> is 9 p.m.</p><p><b>Months</b> are different. They take <b>-s</b>, the <i>in</i> ending from unit 8, as if a month were a room you are inside: <i>mais</i>, in May. The months are <i>jaanuar, veebruar, märts, aprill, mai, juuni, juuli, august, september, oktoober, november, detsember</i>, all with a small letter. Most just add <b>-s</b>: <i>jaanuaris, märtsis, juulis</i>. The last four lose an <b>e</b> first: <i>septembris, oktoobris, novembris, detsembris</i>.</p><p>Some time words never change: <i>täna</i>, <i>homme</i>, <i>praegu</i> (now), <i>iga päev</i> (every day). A time word often starts the sentence. The verb then stays second and the person comes after it: <i>Laupäeval lähen ma turule.</i></p>",
           "sound": {
             "note": "<p><i>lõik</i> (a slice, a section) has <b>õ</b>: lips flat and spread, tongue pulled back, a sound between the vowels of <i>but</i> and <i>bird</i>. <i>loik</i> (a puddle) has a plain round <b>o</b>, as in <i>lot</i>. That is the first pair.</p><p><i>säde</i> (a spark) has <b>ä</b>, the vowel of <i>cat</i>, with the mouth open. <i>sade</i> (rain or snow, what falls from the sky) has <b>a</b>, like a short <i>father</i>. The same <b>ä</b> is in <i>päev</i>, and you hear it in every day of the week. That is the second pair.</p>",
             "pairs": [
@@ -9705,7 +9705,7 @@ export const content = {
             {
               "id": "c11-2-03",
               "et": "Mis kell film algab?",
-              "en": "What time does the film start?",
+              "en": "What time does the movie start?",
               "cloze": "algab",
               "hint": "starts",
               "tags": [
@@ -10302,8 +10302,8 @@ export const content = {
             {
               "id": "c11-3-16",
               "et": "Minu korter on teisel korrusel.",
-              "en": "My flat is on the second floor.",
-              "note": "teine, teisel. korrus = a floor, a storey. Estonians count the ground floor as the first, esimene korrus, so teine korrus is one floor up, as in American English.",
+              "en": "My apartment is on the second floor.",
+              "note": "teine, teisel. korrus = a floor, a story. Estonians count the ground floor as the first, esimene korrus, so teine korrus is one floor up, as in American English.",
               "strict": true,
               "cloze": "teisel",
               "hint": "on the second",
@@ -10350,7 +10350,7 @@ export const content = {
       ],
       "dialogue": {
         "id": "u11-dialogue",
-        "title": "A film on Saturday",
+        "title": "A movie on Saturday",
         "lines": [
           {
             "who": "Siim",
@@ -10365,7 +10365,7 @@ export const content = {
           {
             "who": "Siim",
             "et": "Õhtul. Kinos on uus eesti film.",
-            "en": "In the evening. There's a new Estonian film at the cinema."
+            "en": "In the evening. There's a new Estonian movie at the movie theater."
           },
           {
             "who": "Priya",
@@ -10375,17 +10375,17 @@ export const content = {
           {
             "who": "Siim",
             "et": "Aga laupäeval? Film algab laupäeval kell pool kaheksa.",
-            "en": "What about Saturday? On Saturday the film starts at half past seven."
+            "en": "What about Saturday? On Saturday the movie starts at half past seven."
           },
           {
             "who": "Priya",
             "et": "Laupäev sobib hästi. Kus me kohtume?",
-            "en": "Saturday suits me fine. Where shall we meet?"
+            "en": "Saturday works well. Where should we meet?"
           },
           {
             "who": "Siim",
             "et": "Kohtume kino ees, kell veerand kaheksa.",
-            "en": "Let's meet in front of the cinema, at a quarter past seven."
+            "en": "Let's meet in front of the movie theater, at a quarter past seven."
           },
           {
             "who": "Priya",
@@ -10425,21 +10425,21 @@ export const content = {
           {
             "who": "Siim",
             "et": "Näeme! Kell veerand kaheksa kino ees.",
-            "en": "See you! A quarter past seven in front of the cinema."
+            "en": "See you! A quarter past seven in front of the movie theater."
           }
         ],
         "questions": [
           {
             "q": "Why can't Priya go on Friday?",
             "options": [
-              "She is ill",
+              "She is sick",
               "She works in the evening",
               "She is in India"
             ],
             "answer": 1
           },
           {
-            "q": "When does the film start on Saturday?",
+            "q": "When does the movie start on Saturday?",
             "options": [
               "At a quarter past seven",
               "At half past eight",
@@ -10450,8 +10450,8 @@ export const content = {
           {
             "q": "Where do they meet?",
             "options": [
-              "In front of the cinema",
-              "At Priya's flat",
+              "In front of the movie theater",
+              "At Priya's apartment",
               "At the market"
             ],
             "answer": 0
@@ -10486,7 +10486,7 @@ export const content = {
           "id": "u12-1",
           "title": "Tomorrow and next week: plans",
           "situation": "A friend asks what you are up to. You tell them about tomorrow, the weekend and a trip you have planned for the summer, and ask if they want to come along.",
-          "grammar": "<p>Estonian has no future tense and no word for <i>will</i>. The present tense from unit 4 covers the future as well. A time word tells you when. <i>Ma sõidan Tartusse</i> can mean I'm going to Tartu right now, or I'll go to Tartu. Add <i>homme</i> and it is clearly tomorrow: <i>Homme sõidan ma Tartusse.</i></p><p>So one Estonian form does the work of several English ones. <i>Ma kirjutan sulle homme</i> is I'll write to you tomorrow, I'm writing to you tomorrow and I'm going to write to you tomorrow, all at once.</p><p>These time words point forward:</p><table><tr><td><i>homme</i></td><td>tomorrow</td></tr><tr><td><i>ülehomme</i></td><td>the day after tomorrow</td></tr><tr><td><i>täna õhtul</i></td><td>this evening, tonight</td></tr><tr><td><i>nädalavahetusel</i></td><td>at the weekend</td></tr><tr><td><i>järgmisel nädalal</i></td><td>next week</td></tr><tr><td><i>järgmisel aastal</i></td><td>next year</td></tr><tr><td><i>suvel</i></td><td>in summer</td></tr><tr><td><i>varsti</i></td><td>soon</td></tr><tr><td><i>hiljem</i></td><td>later</td></tr></table><p><i>järgmine</i> means next. Like the ordinals in unit 11, it takes <b>-l</b> together with its noun: <i>järgmisel nädalal</i>, just as <i>teisel korrusel</i>. Learn these as whole chunks for now.</p><p>Remember the word order rule from unit 3: the verb comes second. When the time word starts the sentence, <i>ma</i> moves behind the verb: <i>Suvel lähen ma Pärnusse.</i> You can also leave out the pronoun, because the ending already says who, <b>-n</b> for I and <b>-me</b> for we: <i>Homme sõidame rongiga Tallinnasse.</i></p><p>Two useful verbs for trips. <b>sõitma</b> is to travel by car, bus, train or bike, anything that is not on foot: <i>ma sõidan, ta sõidab</i>. <b>minema</b>, to go, is the general word and works for walking too. To say you plan to do something, use <b>kavatsema</b> with the da-infinitive from unit 7: <i>Ma kavatsen reisida</i>, I plan to travel.</p>",
+          "grammar": "<p>Estonian has no future tense and no word for <i>will</i>. The present tense from unit 4 covers the future as well. A time word tells you when. <i>Ma sõidan Tartusse</i> can mean I'm going to Tartu right now, or I'll go to Tartu. Add <i>homme</i> and it is clearly tomorrow: <i>Homme sõidan ma Tartusse.</i></p><p>So one Estonian form does the work of several English ones. <i>Ma kirjutan sulle homme</i> is I'll write to you tomorrow, I'm writing to you tomorrow and I'm going to write to you tomorrow, all at once.</p><p>These time words point forward:</p><table><tr><td><i>homme</i></td><td>tomorrow</td></tr><tr><td><i>ülehomme</i></td><td>the day after tomorrow</td></tr><tr><td><i>täna õhtul</i></td><td>this evening, tonight</td></tr><tr><td><i>nädalavahetusel</i></td><td>on the weekend</td></tr><tr><td><i>järgmisel nädalal</i></td><td>next week</td></tr><tr><td><i>järgmisel aastal</i></td><td>next year</td></tr><tr><td><i>suvel</i></td><td>in summer</td></tr><tr><td><i>varsti</i></td><td>soon</td></tr><tr><td><i>hiljem</i></td><td>later</td></tr></table><p><i>järgmine</i> means next. Like the ordinals in unit 11, it takes <b>-l</b> together with its noun: <i>järgmisel nädalal</i>, just as <i>teisel korrusel</i>. Learn these as whole chunks for now.</p><p>Remember the word order rule from unit 3: the verb comes second. When the time word starts the sentence, <i>ma</i> moves behind the verb: <i>Suvel lähen ma Pärnusse.</i> You can also leave out the pronoun, because the ending already says who, <b>-n</b> for I and <b>-me</b> for we: <i>Homme sõidame rongiga Tallinnasse.</i></p><p>Two useful verbs for trips. <b>sõitma</b> is to travel by car, bus, train or bike, anything that is not on foot: <i>ma sõidan, ta sõidab</i>. <b>minema</b>, to go, is the general word and works for walking too. To say you plan to do something, use <b>kavatsema</b> with the da-infinitive from unit 7: <i>Ma kavatsen reisida</i>, I plan to travel.</p>",
           "sound": {
             "note": "<p><i>jama</i> (nonsense) has a short <b>a</b>. <i>jaama</i> (to the station) holds the <b>a</b> twice as long, with the mouth in the same place. In Estonian that length alone changes the word, so take your time on the double letter. That is the first pair.</p><p><i>säng</i> (a bed) has <b>ä</b>, the vowel of English <i>cat</i>, with the mouth quite open. <i>sang</i> (a handle) has a plain <b>a</b>, the vowel of <i>father</i> but short. That is the second pair.</p>",
             "pairs": [
@@ -10561,7 +10561,7 @@ export const content = {
             {
               "id": "c12-1-03",
               "et": "Täna õhtul lähen ma kinno.",
-              "en": "I'm going to the cinema this evening.",
+              "en": "I'm going to the movies this evening.",
               "strict": true,
               "cloze": "õhtul",
               "hint": "in the evening",
@@ -10581,7 +10581,7 @@ export const content = {
             {
               "id": "c12-1-04",
               "et": "Nädalavahetusel lähen ma matkama.",
-              "en": "At the weekend I'm going hiking.",
+              "en": "On the weekend I'm going hiking.",
               "note": "minema + the ma-infinitive, as in Me läheme ujuma.",
               "strict": true,
               "cloze": "matkama",
@@ -10619,8 +10619,8 @@ export const content = {
             {
               "id": "c12-1-06",
               "et": "Järgmisel nädalal on mul puhkus.",
-              "en": "I'm on holiday next week.",
-              "note": "Literally: next week I have a holiday. puhkus = time off work.",
+              "en": "I'm on vacation next week.",
+              "note": "Literally: next week I have a vacation. puhkus = time off work.",
               "strict": true,
               "cloze": "Järgmisel",
               "hint": "next (with -l)",
@@ -10721,7 +10721,7 @@ export const content = {
             {
               "id": "c12-1-11",
               "et": "Ma jään nädalavahetusel koju.",
-              "en": "I'm staying at home at the weekend.",
+              "en": "I'm staying at home on the weekend.",
               "note": "jääma koju = to stay at home. Estonian uses the into form here: koju.",
               "strict": true,
               "cloze": "jään",
@@ -10845,7 +10845,7 @@ export const content = {
           "id": "u12-2",
           "title": "Yesterday: the past with -si-",
           "situation": "It is Monday morning and a colleague asks about your week. You tell them what you did yesterday and last week, and ask whether they slept well.",
-          "grammar": "<p>For the past, most Estonian verbs add <b>-si-</b>. English has <i>worked, watched, lived</i>. Estonian has <i>töötasin, vaatasin, elasin</i>.</p><p>Start from the ma-infinitive you learned in unit 7, for example <i>elama</i>, to live. Take off <b>-ma</b> and you have <i>ela-</i>. Then add the past endings:</p><table><tr><td><i>ma elasin</i></td><td>I lived</td></tr><tr><td><i>sa elasid</i></td><td>you lived (a friend)</td></tr><tr><td><i>ta elas</i></td><td>he / she lived</td></tr><tr><td><i>me elasime</i></td><td>we lived</td></tr><tr><td><i>te elasite</i></td><td>you lived (several, or polite)</td></tr><tr><td><i>nad elasid</i></td><td>they lived</td></tr></table><p>Look at <i>ta elas</i>: the he / she form has only <b>-s</b>, with no <b>i</b>. And <i>sa elasid</i> and <i>nad elasid</i> are the same word, so the pronoun or the context tells you who. After <b>-si-</b>, the endings are the present ones you already know: <b>-n, -d, -me, -te, -d</b>.</p><p>The same pattern works for many verbs you know:</p><table><tr><td><i>töötama</i></td><td><i>töötasin</i></td><td>I worked</td></tr><tr><td><i>vaatama</i></td><td><i>vaatasin</i></td><td>I watched</td></tr><tr><td><i>õppima</i></td><td><i>õppisin</i></td><td>I studied</td></tr><tr><td><i>helistama</i></td><td><i>helistasin</i></td><td>I called</td></tr><tr><td><i>ootama</i></td><td><i>ootasin</i></td><td>I waited</td></tr><tr><td><i>rääkima</i></td><td><i>rääkisin</i></td><td>I talked, I told</td></tr><tr><td><i>käima</i></td><td><i>käisin</i></td><td>I went (and came back)</td></tr></table><p>One Estonian past covers several English ones. <i>Ma töötasin</i> is I worked, I was working and I did work. <i>käima</i> with an <i>in</i> or <i>at</i> place means you went somewhere and came back: <i>Eile käisin ma kinos</i>, I went to the cinema yesterday.</p><p>Time words for the past:</p><table><tr><td><i>eile</i></td><td>yesterday</td></tr><tr><td><i>üleeile</i></td><td>the day before yesterday</td></tr><tr><td><i>eile õhtul</i></td><td>yesterday evening, last night</td></tr><tr><td><i>täna hommikul</i></td><td>this morning</td></tr><tr><td><i>eelmisel nädalal</i></td><td>last week</td></tr><tr><td><i>eelmisel aastal</i></td><td>last year</td></tr></table><p><i>eelmine</i>, last or previous, works like <i>järgmine</i> in lesson 1. Saying that you did <b>not</b> do something uses a different form. It comes later in the course, so for now talk about what did happen.</p>",
+          "grammar": "<p>For the past, most Estonian verbs add <b>-si-</b>. English has <i>worked, watched, lived</i>. Estonian has <i>töötasin, vaatasin, elasin</i>.</p><p>Start from the ma-infinitive you learned in unit 7, for example <i>elama</i>, to live. Take off <b>-ma</b> and you have <i>ela-</i>. Then add the past endings:</p><table><tr><td><i>ma elasin</i></td><td>I lived</td></tr><tr><td><i>sa elasid</i></td><td>you lived (a friend)</td></tr><tr><td><i>ta elas</i></td><td>he / she lived</td></tr><tr><td><i>me elasime</i></td><td>we lived</td></tr><tr><td><i>te elasite</i></td><td>you lived (several, or polite)</td></tr><tr><td><i>nad elasid</i></td><td>they lived</td></tr></table><p>Look at <i>ta elas</i>: the he / she form has only <b>-s</b>, with no <b>i</b>. And <i>sa elasid</i> and <i>nad elasid</i> are the same word, so the pronoun or the context tells you who. After <b>-si-</b>, the endings are the present ones you already know: <b>-n, -d, -me, -te, -d</b>.</p><p>The same pattern works for many verbs you know:</p><table><tr><td><i>töötama</i></td><td><i>töötasin</i></td><td>I worked</td></tr><tr><td><i>vaatama</i></td><td><i>vaatasin</i></td><td>I watched</td></tr><tr><td><i>õppima</i></td><td><i>õppisin</i></td><td>I studied</td></tr><tr><td><i>helistama</i></td><td><i>helistasin</i></td><td>I called</td></tr><tr><td><i>ootama</i></td><td><i>ootasin</i></td><td>I waited</td></tr><tr><td><i>rääkima</i></td><td><i>rääkisin</i></td><td>I talked, I told</td></tr><tr><td><i>käima</i></td><td><i>käisin</i></td><td>I went (and came back)</td></tr></table><p>One Estonian past covers several English ones. <i>Ma töötasin</i> is I worked, I was working and I did work. <i>käima</i> with an <i>in</i> or <i>at</i> place means you went somewhere and came back: <i>Eile käisin ma kinos</i>, I went to the movies yesterday.</p><p>Time words for the past:</p><table><tr><td><i>eile</i></td><td>yesterday</td></tr><tr><td><i>üleeile</i></td><td>the day before yesterday</td></tr><tr><td><i>eile õhtul</i></td><td>yesterday evening, last night</td></tr><tr><td><i>täna hommikul</i></td><td>this morning</td></tr><tr><td><i>eelmisel nädalal</i></td><td>last week</td></tr><tr><td><i>eelmisel aastal</i></td><td>last year</td></tr></table><p><i>eelmine</i>, last or previous, works like <i>järgmine</i> in lesson 1. Saying that you did <b>not</b> do something uses a different form. It comes later in the course, so for now talk about what did happen.</p>",
           "sound": {
             "note": "<p><i>kõrts</i> (an old country inn) has <b>õ</b>. Say the <b>e</b> of <i>bed</i>, then pull your tongue back without rounding your lips. It sits somewhere near the vowel in English <i>but</i>, but further back in the mouth. <i>korts</i> (a wrinkle) has a plain rounded <b>o</b>, as in <i>hot</i>. That is the first pair.</p><p><i>riik</i> (a state, a country) starts with a rolled <b>r</b>, one quick tap of the tongue tip behind the top teeth. <i>liik</i> (a kind, a species) starts with a clear <b>l</b>, as in <i>leaf</i>. Both have a long <b>ii</b>. That is the second pair.</p>",
             "pairs": [
@@ -10901,7 +10901,7 @@ export const content = {
             {
               "id": "c12-2-02",
               "et": "Eile õhtul vaatasime filmi.",
-              "en": "Last night we watched a film.",
+              "en": "Last night we watched a movie.",
               "strict": true,
               "cloze": "vaatasime",
               "hint": "we watched",
@@ -11096,7 +11096,7 @@ export const content = {
             {
               "id": "c12-2-12",
               "et": "Üleeile käisin ma kinos.",
-              "en": "The day before yesterday I went to the cinema.",
+              "en": "The day before yesterday I went to the movies.",
               "note": "käima + an in form: I went there and came back.",
               "strict": true,
               "cloze": "käisin",
@@ -11136,7 +11136,7 @@ export const content = {
             {
               "id": "c12-2-14",
               "et": "Ma kirjutasin emale kirja.",
-              "en": "I wrote a letter to my mum.",
+              "en": "I wrote a letter to my mom.",
               "strict": true,
               "cloze": "kirjutasin",
               "hint": "I wrote",
@@ -11183,7 +11183,7 @@ export const content = {
           "id": "u12-3",
           "title": "What did you do? A postcard from a trip",
           "situation": "You are on a trip in Estonia and write a postcard to a friend at home: where you were, what you ate and saw, and where you are going next.",
-          "grammar": "<p>A few very common verbs do not add <b>-si-</b> in the past. They add only <b>-i-</b>, and some change their stem as well. They are everyday verbs, so you will need them often. Learn them as pairs, I form and he / she form:</p><table><tr><td><i>olema</i></td><td><i>olin, oli</i></td><td>was</td></tr><tr><td><i>tulema</i></td><td><i>tulin, tuli</i></td><td>came</td></tr><tr><td><i>minema</i></td><td><i>läksin, läks</i></td><td>went</td></tr><tr><td><i>tegema</i></td><td><i>tegin, tegi</i></td><td>did, made</td></tr><tr><td><i>nägema</i></td><td><i>nägin, nägi</i></td><td>saw</td></tr><tr><td><i>saama</i></td><td><i>sain, sai</i></td><td>got</td></tr><tr><td><i>sööma</i></td><td><i>sõin, sõi</i></td><td>ate</td></tr><tr><td><i>jooma</i></td><td><i>jõin, jõi</i></td><td>drank</td></tr></table><p>The other persons follow the I form: <i>olin, olid, oli, olime, olite, olid</i>. Note how <i>sööma</i> and <i>jooma</i> turn into <b>õi</b>: <i>me sõime, nad jõid</i>. <i>minema</i> uses a new stem, <i>läks-</i>: <i>me läksime</i>.</p><p>Some verbs have a ma-infinitive with a consonant just before <b>-ma</b>, like <i>ostma</i> (to buy) and <i>sõitma</i>. They add <b>-si-</b> as usual, but the he / she form ends in <b>-is</b>: <i>ma ostsin</i>, but <i>ta ostis</i>. <i>ma sõitsin</i>, but <i>ta sõitis</i>.</p><p><b>Writing a postcard.</b> Estonian letters and cards to friends often start with <i>Kallis</i> and the name, followed by an exclamation mark: <i>Kallis Liis!</i> (<i>kallis</i> means dear here, and expensive in a shop.) A card from a trip often opens with <i>Tervitused</i> and the place with <b>-st</b>: <i>Tervitused Pärnust!</i>, greetings from Pärnu. A good friendly ending is <i>Kohtumiseni!</i>, until we meet, and then your name.</p><p>A postcard mixes the tenses freely: the past for what happened, the present for what is happening now and for what comes next. <i>Eile olime Saaremaal. Siin on soe. Homme sõidame edasi Viljandisse.</i></p>",
+          "grammar": "<p>A few very common verbs do not add <b>-si-</b> in the past. They add only <b>-i-</b>, and some change their stem as well. They are everyday verbs, so you will need them often. Learn them as pairs, I form and he / she form:</p><table><tr><td><i>olema</i></td><td><i>olin, oli</i></td><td>was</td></tr><tr><td><i>tulema</i></td><td><i>tulin, tuli</i></td><td>came</td></tr><tr><td><i>minema</i></td><td><i>läksin, läks</i></td><td>went</td></tr><tr><td><i>tegema</i></td><td><i>tegin, tegi</i></td><td>did, made</td></tr><tr><td><i>nägema</i></td><td><i>nägin, nägi</i></td><td>saw</td></tr><tr><td><i>saama</i></td><td><i>sain, sai</i></td><td>got</td></tr><tr><td><i>sööma</i></td><td><i>sõin, sõi</i></td><td>ate</td></tr><tr><td><i>jooma</i></td><td><i>jõin, jõi</i></td><td>drank</td></tr></table><p>The other persons follow the I form: <i>olin, olid, oli, olime, olite, olid</i>. Note how <i>sööma</i> and <i>jooma</i> turn into <b>õi</b>: <i>me sõime, nad jõid</i>. <i>minema</i> uses a new stem, <i>läks-</i>: <i>me läksime</i>.</p><p>Some verbs have a ma-infinitive with a consonant just before <b>-ma</b>, like <i>ostma</i> (to buy) and <i>sõitma</i>. They add <b>-si-</b> as usual, but the he / she form ends in <b>-is</b>: <i>ma ostsin</i>, but <i>ta ostis</i>. <i>ma sõitsin</i>, but <i>ta sõitis</i>.</p><p><b>Writing a postcard.</b> Estonian letters and cards to friends often start with <i>Kallis</i> and the name, followed by an exclamation mark: <i>Kallis Liis!</i> (<i>kallis</i> means dear here, and expensive in a store.) A card from a trip often opens with <i>Tervitused</i> and the place with <b>-st</b>: <i>Tervitused Pärnust!</i>, greetings from Pärnu. A good friendly ending is <i>Kohtumiseni!</i>, until we meet, and then your name.</p><p>A postcard mixes the tenses freely: the past for what happened, the present for what is happening now and for what comes next. <i>Eile olime Saaremaal. Siin on soe. Homme sõidame edasi Viljandisse.</i></p>",
           "sound": {
             "note": "<p><i>sõi</i> (he / she ate) has <b>õ</b>, the unrounded vowel from lesson 2, gliding into <b>i</b>. <i>sai</i> (he / she got) has a plain <b>a</b>, close to English <i>sigh</i>. Both are past forms from this lesson. That is the first pair.</p><p><i>tegi</i> (he / she did) has a soft <b>g</b>: short and relaxed, with no voice buzz, so to English ears it sounds close to a gentle <i>k</i>. <i>teki</i> (of the blanket) has a firmer, tense <b>k</b>. Neither has the puff of air that English puts after <i>k</i>. That is the second pair.</p>",
             "pairs": [
@@ -11239,7 +11239,7 @@ export const content = {
             {
               "id": "c12-3-02",
               "et": "Eile olin ma haige.",
-              "en": "I was ill yesterday.",
+              "en": "I was sick yesterday.",
               "note": "olema, olin, oli.",
               "strict": true,
               "cloze": "olin",
@@ -11259,7 +11259,7 @@ export const content = {
             {
               "id": "c12-3-03",
               "et": "Ilm oli väga ilus.",
-              "en": "The weather was lovely.",
+              "en": "The weather was beautiful.",
               "strict": true,
               "cloze": "oli",
               "hint": "was",
@@ -11423,7 +11423,7 @@ export const content = {
             {
               "id": "c12-3-11",
               "et": "Ta ostis poest leiba.",
-              "en": "He / She bought some bread at the shop.",
+              "en": "He / She bought some bread at the store.",
               "note": "ostma, ostsin, but ta ostis.",
               "strict": true,
               "cloze": "ostis",
@@ -11656,7 +11656,7 @@ export const content = {
         ],
         "questions": [
           {
-            "q": "Where was Hana at the weekend?",
+            "q": "Where was Hana on the weekend?",
             "options": [
               "In Tartu",
               "On Saaremaa",
@@ -11785,7 +11785,7 @@ export const content = {
     "s:stops": "Sound: b/d/g vs p/t/k",
     "s:stress": "Sound: stress on the first syllable",
     "s:umlaut": "Sound: ä, ö, ü",
-    "t:clothes-colours": "Clothes and colours",
+    "t:clothes-colours": "Clothes and colors",
     "t:culture-events": "Culture and events",
     "t:daily-routine": "Daily routine",
     "t:family-people": "Family and people",
@@ -12713,7 +12713,7 @@ export const soundNotes = {
     "wrong": "For õ the lips stay spread, for o they round. Play both again and listen for it."
   },
   "s:r-sound": {
-    "right": "The Estonian r is a quick tap or roll of the tongue tip. For l the tongue stays up and the air goes round its sides.",
+    "right": "The Estonian r is a quick tap or roll of the tongue tip. For l the tongue stays up and the air goes around its sides.",
     "wrong": "Listen for the quick tap of the tongue tip that makes r; l is smooth and steady. Give the pair another listen."
   },
   "s:stops": {

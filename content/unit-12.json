@@ -7,7 +7,7 @@
       "id": "u12-1",
       "title": "Tomorrow and next week: plans",
       "situation": "A friend asks what you are up to. You tell them about tomorrow, the weekend and a trip you have planned for the summer, and ask if they want to come along.",
-      "grammar": "<p>Estonian has no future tense and no word for <i>will</i>. The present tense from unit 4 covers the future as well. A time word tells you when. <i>Ma sõidan Tartusse</i> can mean I'm going to Tartu right now, or I'll go to Tartu. Add <i>homme</i> and it is clearly tomorrow: <i>Homme sõidan ma Tartusse.</i></p><p>So one Estonian form does the work of several English ones. <i>Ma kirjutan sulle homme</i> is I'll write to you tomorrow, I'm writing to you tomorrow and I'm going to write to you tomorrow, all at once.</p><p>These time words point forward:</p><table><tr><td><i>homme</i></td><td>tomorrow</td></tr><tr><td><i>ülehomme</i></td><td>the day after tomorrow</td></tr><tr><td><i>täna õhtul</i></td><td>this evening, tonight</td></tr><tr><td><i>nädalavahetusel</i></td><td>at the weekend</td></tr><tr><td><i>järgmisel nädalal</i></td><td>next week</td></tr><tr><td><i>järgmisel aastal</i></td><td>next year</td></tr><tr><td><i>suvel</i></td><td>in summer</td></tr><tr><td><i>varsti</i></td><td>soon</td></tr><tr><td><i>hiljem</i></td><td>later</td></tr></table><p><i>järgmine</i> means next. Like the ordinals in unit 11, it takes <b>-l</b> together with its noun: <i>järgmisel nädalal</i>, just as <i>teisel korrusel</i>. Learn these as whole chunks for now.</p><p>Remember the word order rule from unit 3: the verb comes second. When the time word starts the sentence, <i>ma</i> moves behind the verb: <i>Suvel lähen ma Pärnusse.</i> You can also leave out the pronoun, because the ending already says who, <b>-n</b> for I and <b>-me</b> for we: <i>Homme sõidame rongiga Tallinnasse.</i></p><p>Two useful verbs for trips. <b>sõitma</b> is to travel by car, bus, train or bike, anything that is not on foot: <i>ma sõidan, ta sõidab</i>. <b>minema</b>, to go, is the general word and works for walking too. To say you plan to do something, use <b>kavatsema</b> with the da-infinitive from unit 7: <i>Ma kavatsen reisida</i>, I plan to travel.</p>",
+      "grammar": "<p>Estonian has no future tense and no word for <i>will</i>. The present tense from unit 4 covers the future as well. A time word tells you when. <i>Ma sõidan Tartusse</i> can mean I'm going to Tartu right now, or I'll go to Tartu. Add <i>homme</i> and it is clearly tomorrow: <i>Homme sõidan ma Tartusse.</i></p><p>So one Estonian form does the work of several English ones. <i>Ma kirjutan sulle homme</i> is I'll write to you tomorrow, I'm writing to you tomorrow and I'm going to write to you tomorrow, all at once.</p><p>These time words point forward:</p><table><tr><td><i>homme</i></td><td>tomorrow</td></tr><tr><td><i>ülehomme</i></td><td>the day after tomorrow</td></tr><tr><td><i>täna õhtul</i></td><td>this evening, tonight</td></tr><tr><td><i>nädalavahetusel</i></td><td>on the weekend</td></tr><tr><td><i>järgmisel nädalal</i></td><td>next week</td></tr><tr><td><i>järgmisel aastal</i></td><td>next year</td></tr><tr><td><i>suvel</i></td><td>in summer</td></tr><tr><td><i>varsti</i></td><td>soon</td></tr><tr><td><i>hiljem</i></td><td>later</td></tr></table><p><i>järgmine</i> means next. Like the ordinals in unit 11, it takes <b>-l</b> together with its noun: <i>järgmisel nädalal</i>, just as <i>teisel korrusel</i>. Learn these as whole chunks for now.</p><p>Remember the word order rule from unit 3: the verb comes second. When the time word starts the sentence, <i>ma</i> moves behind the verb: <i>Suvel lähen ma Pärnusse.</i> You can also leave out the pronoun, because the ending already says who, <b>-n</b> for I and <b>-me</b> for we: <i>Homme sõidame rongiga Tallinnasse.</i></p><p>Two useful verbs for trips. <b>sõitma</b> is to travel by car, bus, train or bike, anything that is not on foot: <i>ma sõidan, ta sõidab</i>. <b>minema</b>, to go, is the general word and works for walking too. To say you plan to do something, use <b>kavatsema</b> with the da-infinitive from unit 7: <i>Ma kavatsen reisida</i>, I plan to travel.</p>",
       "sound": {
         "note": "<p><i>jama</i> (nonsense) has a short <b>a</b>. <i>jaama</i> (to the station) holds the <b>a</b> twice as long, with the mouth in the same place. In Estonian that length alone changes the word, so take your time on the double letter. That is the first pair.</p><p><i>säng</i> (a bed) has <b>ä</b>, the vowel of English <i>cat</i>, with the mouth quite open. <i>sang</i> (a handle) has a plain <b>a</b>, the vowel of <i>father</i> but short. That is the second pair.</p>",
         "pairs": [
@@ -52,7 +52,7 @@
         {
           "id": "c12-1-03",
           "et": "Täna õhtul lähen ma kinno.",
-          "en": "I'm going to the cinema this evening.",
+          "en": "I'm going to the movies this evening.",
           "cloze": "õhtul",
           "hint": "in the evening",
           "strict": true,
@@ -62,7 +62,7 @@
         {
           "id": "c12-1-04",
           "et": "Nädalavahetusel lähen ma matkama.",
-          "en": "At the weekend I'm going hiking.",
+          "en": "On the weekend I'm going hiking.",
           "note": "minema + the ma-infinitive, as in Me läheme ujuma.",
           "cloze": "matkama",
           "hint": "hiking (to hike)",
@@ -82,8 +82,8 @@
         {
           "id": "c12-1-06",
           "et": "Järgmisel nädalal on mul puhkus.",
-          "en": "I'm on holiday next week.",
-          "note": "Literally: next week I have a holiday. puhkus = time off work.",
+          "en": "I'm on vacation next week.",
+          "note": "Literally: next week I have a vacation. puhkus = time off work.",
           "cloze": "Järgmisel",
           "hint": "next (with -l)",
           "strict": true,
@@ -140,7 +140,7 @@
         {
           "id": "c12-1-11",
           "et": "Ma jään nädalavahetusel koju.",
-          "en": "I'm staying at home at the weekend.",
+          "en": "I'm staying at home on the weekend.",
           "note": "jääma koju = to stay at home. Estonian uses the into form here: koju.",
           "cloze": "jään",
           "hint": "I stay",
@@ -209,7 +209,7 @@
       "id": "u12-2",
       "title": "Yesterday: the past with -si-",
       "situation": "It is Monday morning and a colleague asks about your week. You tell them what you did yesterday and last week, and ask whether they slept well.",
-      "grammar": "<p>For the past, most Estonian verbs add <b>-si-</b>. English has <i>worked, watched, lived</i>. Estonian has <i>töötasin, vaatasin, elasin</i>.</p><p>Start from the ma-infinitive you learned in unit 7, for example <i>elama</i>, to live. Take off <b>-ma</b> and you have <i>ela-</i>. Then add the past endings:</p><table><tr><td><i>ma elasin</i></td><td>I lived</td></tr><tr><td><i>sa elasid</i></td><td>you lived (a friend)</td></tr><tr><td><i>ta elas</i></td><td>he / she lived</td></tr><tr><td><i>me elasime</i></td><td>we lived</td></tr><tr><td><i>te elasite</i></td><td>you lived (several, or polite)</td></tr><tr><td><i>nad elasid</i></td><td>they lived</td></tr></table><p>Look at <i>ta elas</i>: the he / she form has only <b>-s</b>, with no <b>i</b>. And <i>sa elasid</i> and <i>nad elasid</i> are the same word, so the pronoun or the context tells you who. After <b>-si-</b>, the endings are the present ones you already know: <b>-n, -d, -me, -te, -d</b>.</p><p>The same pattern works for many verbs you know:</p><table><tr><td><i>töötama</i></td><td><i>töötasin</i></td><td>I worked</td></tr><tr><td><i>vaatama</i></td><td><i>vaatasin</i></td><td>I watched</td></tr><tr><td><i>õppima</i></td><td><i>õppisin</i></td><td>I studied</td></tr><tr><td><i>helistama</i></td><td><i>helistasin</i></td><td>I called</td></tr><tr><td><i>ootama</i></td><td><i>ootasin</i></td><td>I waited</td></tr><tr><td><i>rääkima</i></td><td><i>rääkisin</i></td><td>I talked, I told</td></tr><tr><td><i>käima</i></td><td><i>käisin</i></td><td>I went (and came back)</td></tr></table><p>One Estonian past covers several English ones. <i>Ma töötasin</i> is I worked, I was working and I did work. <i>käima</i> with an <i>in</i> or <i>at</i> place means you went somewhere and came back: <i>Eile käisin ma kinos</i>, I went to the cinema yesterday.</p><p>Time words for the past:</p><table><tr><td><i>eile</i></td><td>yesterday</td></tr><tr><td><i>üleeile</i></td><td>the day before yesterday</td></tr><tr><td><i>eile õhtul</i></td><td>yesterday evening, last night</td></tr><tr><td><i>täna hommikul</i></td><td>this morning</td></tr><tr><td><i>eelmisel nädalal</i></td><td>last week</td></tr><tr><td><i>eelmisel aastal</i></td><td>last year</td></tr></table><p><i>eelmine</i>, last or previous, works like <i>järgmine</i> in lesson 1. Saying that you did <b>not</b> do something uses a different form. It comes later in the course, so for now talk about what did happen.</p>",
+      "grammar": "<p>For the past, most Estonian verbs add <b>-si-</b>. English has <i>worked, watched, lived</i>. Estonian has <i>töötasin, vaatasin, elasin</i>.</p><p>Start from the ma-infinitive you learned in unit 7, for example <i>elama</i>, to live. Take off <b>-ma</b> and you have <i>ela-</i>. Then add the past endings:</p><table><tr><td><i>ma elasin</i></td><td>I lived</td></tr><tr><td><i>sa elasid</i></td><td>you lived (a friend)</td></tr><tr><td><i>ta elas</i></td><td>he / she lived</td></tr><tr><td><i>me elasime</i></td><td>we lived</td></tr><tr><td><i>te elasite</i></td><td>you lived (several, or polite)</td></tr><tr><td><i>nad elasid</i></td><td>they lived</td></tr></table><p>Look at <i>ta elas</i>: the he / she form has only <b>-s</b>, with no <b>i</b>. And <i>sa elasid</i> and <i>nad elasid</i> are the same word, so the pronoun or the context tells you who. After <b>-si-</b>, the endings are the present ones you already know: <b>-n, -d, -me, -te, -d</b>.</p><p>The same pattern works for many verbs you know:</p><table><tr><td><i>töötama</i></td><td><i>töötasin</i></td><td>I worked</td></tr><tr><td><i>vaatama</i></td><td><i>vaatasin</i></td><td>I watched</td></tr><tr><td><i>õppima</i></td><td><i>õppisin</i></td><td>I studied</td></tr><tr><td><i>helistama</i></td><td><i>helistasin</i></td><td>I called</td></tr><tr><td><i>ootama</i></td><td><i>ootasin</i></td><td>I waited</td></tr><tr><td><i>rääkima</i></td><td><i>rääkisin</i></td><td>I talked, I told</td></tr><tr><td><i>käima</i></td><td><i>käisin</i></td><td>I went (and came back)</td></tr></table><p>One Estonian past covers several English ones. <i>Ma töötasin</i> is I worked, I was working and I did work. <i>käima</i> with an <i>in</i> or <i>at</i> place means you went somewhere and came back: <i>Eile käisin ma kinos</i>, I went to the movies yesterday.</p><p>Time words for the past:</p><table><tr><td><i>eile</i></td><td>yesterday</td></tr><tr><td><i>üleeile</i></td><td>the day before yesterday</td></tr><tr><td><i>eile õhtul</i></td><td>yesterday evening, last night</td></tr><tr><td><i>täna hommikul</i></td><td>this morning</td></tr><tr><td><i>eelmisel nädalal</i></td><td>last week</td></tr><tr><td><i>eelmisel aastal</i></td><td>last year</td></tr></table><p><i>eelmine</i>, last or previous, works like <i>järgmine</i> in lesson 1. Saying that you did <b>not</b> do something uses a different form. It comes later in the course, so for now talk about what did happen.</p>",
       "sound": {
         "note": "<p><i>kõrts</i> (an old country inn) has <b>õ</b>. Say the <b>e</b> of <i>bed</i>, then pull your tongue back without rounding your lips. It sits somewhere near the vowel in English <i>but</i>, but further back in the mouth. <i>korts</i> (a wrinkle) has a plain rounded <b>o</b>, as in <i>hot</i>. That is the first pair.</p><p><i>riik</i> (a state, a country) starts with a rolled <b>r</b>, one quick tap of the tongue tip behind the top teeth. <i>liik</i> (a kind, a species) starts with a clear <b>l</b>, as in <i>leaf</i>. Both have a long <b>ii</b>. That is the second pair.</p>",
         "pairs": [
@@ -244,7 +244,7 @@
         {
           "id": "c12-2-02",
           "et": "Eile õhtul vaatasime filmi.",
-          "en": "Last night we watched a film.",
+          "en": "Last night we watched a movie.",
           "cloze": "vaatasime",
           "hint": "we watched",
           "strict": true,
@@ -346,7 +346,7 @@
         {
           "id": "c12-2-12",
           "et": "Üleeile käisin ma kinos.",
-          "en": "The day before yesterday I went to the cinema.",
+          "en": "The day before yesterday I went to the movies.",
           "note": "käima + an in form: I went there and came back.",
           "cloze": "käisin",
           "hint": "I went (and came back)",
@@ -368,7 +368,7 @@
         {
           "id": "c12-2-14",
           "et": "Ma kirjutasin emale kirja.",
-          "en": "I wrote a letter to my mum.",
+          "en": "I wrote a letter to my mom.",
           "cloze": "kirjutasin",
           "hint": "I wrote",
           "strict": true,
@@ -396,7 +396,7 @@
       "id": "u12-3",
       "title": "What did you do? A postcard from a trip",
       "situation": "You are on a trip in Estonia and write a postcard to a friend at home: where you were, what you ate and saw, and where you are going next.",
-      "grammar": "<p>A few very common verbs do not add <b>-si-</b> in the past. They add only <b>-i-</b>, and some change their stem as well. They are everyday verbs, so you will need them often. Learn them as pairs, I form and he / she form:</p><table><tr><td><i>olema</i></td><td><i>olin, oli</i></td><td>was</td></tr><tr><td><i>tulema</i></td><td><i>tulin, tuli</i></td><td>came</td></tr><tr><td><i>minema</i></td><td><i>läksin, läks</i></td><td>went</td></tr><tr><td><i>tegema</i></td><td><i>tegin, tegi</i></td><td>did, made</td></tr><tr><td><i>nägema</i></td><td><i>nägin, nägi</i></td><td>saw</td></tr><tr><td><i>saama</i></td><td><i>sain, sai</i></td><td>got</td></tr><tr><td><i>sööma</i></td><td><i>sõin, sõi</i></td><td>ate</td></tr><tr><td><i>jooma</i></td><td><i>jõin, jõi</i></td><td>drank</td></tr></table><p>The other persons follow the I form: <i>olin, olid, oli, olime, olite, olid</i>. Note how <i>sööma</i> and <i>jooma</i> turn into <b>õi</b>: <i>me sõime, nad jõid</i>. <i>minema</i> uses a new stem, <i>läks-</i>: <i>me läksime</i>.</p><p>Some verbs have a ma-infinitive with a consonant just before <b>-ma</b>, like <i>ostma</i> (to buy) and <i>sõitma</i>. They add <b>-si-</b> as usual, but the he / she form ends in <b>-is</b>: <i>ma ostsin</i>, but <i>ta ostis</i>. <i>ma sõitsin</i>, but <i>ta sõitis</i>.</p><p><b>Writing a postcard.</b> Estonian letters and cards to friends often start with <i>Kallis</i> and the name, followed by an exclamation mark: <i>Kallis Liis!</i> (<i>kallis</i> means dear here, and expensive in a shop.) A card from a trip often opens with <i>Tervitused</i> and the place with <b>-st</b>: <i>Tervitused Pärnust!</i>, greetings from Pärnu. A good friendly ending is <i>Kohtumiseni!</i>, until we meet, and then your name.</p><p>A postcard mixes the tenses freely: the past for what happened, the present for what is happening now and for what comes next. <i>Eile olime Saaremaal. Siin on soe. Homme sõidame edasi Viljandisse.</i></p>",
+      "grammar": "<p>A few very common verbs do not add <b>-si-</b> in the past. They add only <b>-i-</b>, and some change their stem as well. They are everyday verbs, so you will need them often. Learn them as pairs, I form and he / she form:</p><table><tr><td><i>olema</i></td><td><i>olin, oli</i></td><td>was</td></tr><tr><td><i>tulema</i></td><td><i>tulin, tuli</i></td><td>came</td></tr><tr><td><i>minema</i></td><td><i>läksin, läks</i></td><td>went</td></tr><tr><td><i>tegema</i></td><td><i>tegin, tegi</i></td><td>did, made</td></tr><tr><td><i>nägema</i></td><td><i>nägin, nägi</i></td><td>saw</td></tr><tr><td><i>saama</i></td><td><i>sain, sai</i></td><td>got</td></tr><tr><td><i>sööma</i></td><td><i>sõin, sõi</i></td><td>ate</td></tr><tr><td><i>jooma</i></td><td><i>jõin, jõi</i></td><td>drank</td></tr></table><p>The other persons follow the I form: <i>olin, olid, oli, olime, olite, olid</i>. Note how <i>sööma</i> and <i>jooma</i> turn into <b>õi</b>: <i>me sõime, nad jõid</i>. <i>minema</i> uses a new stem, <i>läks-</i>: <i>me läksime</i>.</p><p>Some verbs have a ma-infinitive with a consonant just before <b>-ma</b>, like <i>ostma</i> (to buy) and <i>sõitma</i>. They add <b>-si-</b> as usual, but the he / she form ends in <b>-is</b>: <i>ma ostsin</i>, but <i>ta ostis</i>. <i>ma sõitsin</i>, but <i>ta sõitis</i>.</p><p><b>Writing a postcard.</b> Estonian letters and cards to friends often start with <i>Kallis</i> and the name, followed by an exclamation mark: <i>Kallis Liis!</i> (<i>kallis</i> means dear here, and expensive in a store.) A card from a trip often opens with <i>Tervitused</i> and the place with <b>-st</b>: <i>Tervitused Pärnust!</i>, greetings from Pärnu. A good friendly ending is <i>Kohtumiseni!</i>, until we meet, and then your name.</p><p>A postcard mixes the tenses freely: the past for what happened, the present for what is happening now and for what comes next. <i>Eile olime Saaremaal. Siin on soe. Homme sõidame edasi Viljandisse.</i></p>",
       "sound": {
         "note": "<p><i>sõi</i> (he / she ate) has <b>õ</b>, the unrounded vowel from lesson 2, gliding into <b>i</b>. <i>sai</i> (he / she got) has a plain <b>a</b>, close to English <i>sigh</i>. Both are past forms from this lesson. That is the first pair.</p><p><i>tegi</i> (he / she did) has a soft <b>g</b>: short and relaxed, with no voice buzz, so to English ears it sounds close to a gentle <i>k</i>. <i>teki</i> (of the blanket) has a firmer, tense <b>k</b>. Neither has the puff of air that English puts after <i>k</i>. That is the second pair.</p>",
         "pairs": [
@@ -431,7 +431,7 @@
         {
           "id": "c12-3-02",
           "et": "Eile olin ma haige.",
-          "en": "I was ill yesterday.",
+          "en": "I was sick yesterday.",
           "note": "olema, olin, oli.",
           "cloze": "olin",
           "hint": "I was",
@@ -442,7 +442,7 @@
         {
           "id": "c12-3-03",
           "et": "Ilm oli väga ilus.",
-          "en": "The weather was lovely.",
+          "en": "The weather was beautiful.",
           "cloze": "oli",
           "hint": "was",
           "strict": true,
@@ -528,7 +528,7 @@
         {
           "id": "c12-3-11",
           "et": "Ta ostis poest leiba.",
-          "en": "He / She bought some bread at the shop.",
+          "en": "He / She bought some bread at the store.",
           "note": "ostma, ostsin, but ta ostis.",
           "cloze": "ostis",
           "hint": "he / she bought",
@@ -698,7 +698,7 @@
     ],
     "questions": [
       {
-        "q": "Where was Hana at the weekend?",
+        "q": "Where was Hana on the weekend?",
         "options": ["In Tartu", "On Saaremaa", "At home"],
         "answer": 1
       },

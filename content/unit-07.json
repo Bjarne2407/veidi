@@ -74,7 +74,7 @@
         {
           "id": "c07-1-04",
           "et": "Kas sa tahad filmi vaadata?",
-          "en": "Do you want to watch a film? (to a friend)",
+          "en": "Do you want to watch a movie? (to a friend)",
           "note": "vaatama, vaadata. film, filmi: partitive.",
           "cloze": "vaadata",
           "hint": "to watch",
@@ -85,7 +85,7 @@
         {
           "id": "c07-1-05",
           "et": "Me tahame jalgpalli mängida.",
-          "en": "We want to play football.",
+          "en": "We want to play soccer.",
           "note": "mängima, mängida. The da-form comes last.",
           "cloze": "mängida",
           "hint": "to play",
@@ -177,7 +177,7 @@
       "situation": "Your phone rings while you are busy. You say you can't talk now, that you have to work, and when you can come.",
       "grammar": "<p><b>pidama</b> means <i>must</i> or <i>have to</i>. It takes the <b>ma-form</b>, the dictionary form: <i>Ma pean töötama.</i> I have to work. The stem changes: <i>ma pean, sa pead, ta peab, me peame, te peate, nad peavad</i>; <i>ei pea</i>.</p><p>Careful: <i>ei pea</i> means <i>don't have to</i>, not <i>mustn't</i>. <i>Sa ei pea ootama.</i> You don't have to wait.</p><p><b>minema</b> (to go) and <b>tulema</b> (to come) also take the ma-form when you go or come to do something. English says <i>go swimming</i>; Estonian says go to swim: <i>Me läheme ujuma.</i> <i>Ma lähen magama</i>, I'm going to bed. <i>Tule sööma!</i> Come and eat!</p><p>Now the other <i>can</i>. <b>saama</b> with the da-form means something is possible for you, or allowed: <i>Kas ma saan kaardiga maksta?</i> Can I pay by card? <i>Ma ei saa täna tulla.</i> I can't come today. You have used <i>saama</i> since unit 1, in <i>Ma ei saa aru</i>. Its forms: <i>ma saan, sa saad, ta saab</i>; <i>ei saa</i>.</p><p><b>võima</b> with the da-form means <i>may</i>. Use it to ask if something is all right: <i>Kas ma võin siin istuda?</i> May I sit here? <i>ma võin, sa võid, ta võib</i>.</p><p>A quick rule: <i>pidama</i>, <i>minema</i> and <i>tulema</i> take the ma-form. <i>tahtma</i>, <i>oskama</i>, <i>saama</i> and <i>võima</i> take the da-form.</p>",
       "sound": {
-        "note": "<p><i>võid</i> (you may) and <i>võit</i> (a win) differ only in the last sound. As in unit 6, a final <b>d</b> is short and soft, with no buzz of the voice. A final <b>t</b> is firmer and held a moment longer. That is the first pair. Both start with <b>õ</b>: say <i>o</i>, then spread your lips.</p><p>The second pair is <b>r</b> against <b>l</b>. Tap the tongue tip once for <i>saar</i> (island). For <i>saal</i> (hall) the tongue stays up and the air goes round its sides.</p>",
+        "note": "<p><i>võid</i> (you may) and <i>võit</i> (a win) differ only in the last sound. As in unit 6, a final <b>d</b> is short and soft, with no buzz of the voice. A final <b>t</b> is firmer and held a moment longer. That is the first pair. Both start with <b>õ</b>: say <i>o</i>, then spread your lips.</p><p>The second pair is <b>r</b> against <b>l</b>. Tap the tongue tip once for <i>saar</i> (island). For <i>saal</i> (hall) the tongue stays up and the air goes around its sides.</p>",
         "pairs": [
           {
             "tag": "s:stops",
@@ -353,7 +353,7 @@
     {
       "id": "u07-3",
       "title": "I'd like: polite requests",
-      "situation": "You phone a cafe to ask about a table, then order and pay once you are there. You keep every request polite.",
+      "situation": "You call a cafe to ask about a table, then order and pay once you are there. You keep every request polite.",
       "grammar": "<p><i>Ma tahan</i> is fine with friends, but to a waiter it sounds as blunt as <i>I want</i> does in English. Estonian softens a verb with the ending <b>-ksin</b>, much as English turns <i>I want</i> into <i>I would like</i>. For now, learn four of these forms as fixed phrases. The full pattern comes later in the course.</p><table><tr><td><i>ma tahan</i></td><td><i>ma taha<b>ksin</b></i></td><td>I'd like</td></tr><tr><td><i>ma soovin</i></td><td><i>ma soovi<b>ksin</b></i></td><td>I'd like (a little more formal)</td></tr><tr><td><i>ma saan</i></td><td><i>kas ma saa<b>ksin</b> …?</i></td><td>could I (have) …?</td></tr><tr><td><i>te saate</i></td><td><i>kas te saa<b>ksite</b> …?</i></td><td>could you …?</td></tr></table><p>They work like the plain verbs from lessons 1 and 2. Put a noun after them in the partitive: <i>Ma tahaksin kohvi.</i> Or a da-form: <i>Ma tahaksin maksta.</i> I'd like to pay.</p><p><i>Kas ma saaksin …?</i> asks for a thing: <i>Kas ma saaksin menüü?</i> Could I have the menu? With a da-form it asks if you may do something: <i>Kas ma saaksin Mariga rääkida?</i> Could I speak to Mari? That is how you ask for someone on the phone.</p><p><i>Kas te saaksite …?</i> plus a da-form is the polite way to ask someone else to do something: <i>Kas te saaksite natuke oodata?</i> Could you wait a moment? No <i>palun</i> is needed, but adding it never hurts.</p>",
       "sound": {
         "note": "<p>However long the word gets, the stress stays on the first syllable: <i>TA-hak-sin</i>, <i>SOO-vik-sin</i>, <i>SAAK-si-te</i>. Say the <b>ks</b> quickly and keep the ending light.</p><p><i>tähtis</i> (important) has <b>ä</b>, as in <i>cat</i>. <i>tahtis</i> (wanted) has the back <b>a</b> of <i>father</i>. That is the first pair. The second pair is about length again: <i>kana</i> (hen) has a short <b>n</b>, <i>kanna!</i> (carry!) a long one.</p>",
@@ -520,7 +520,7 @@
   ],
   "dialogue": {
     "id": "u07-dialogue",
-    "title": "Phoning the cafe",
+    "title": "Calling the cafe",
     "lines": [
       { "who": "Mart", "et": "Kohvik Kuu, tere!", "en": "Café Kuu, hello!" },
       {
@@ -569,10 +569,10 @@
     ],
     "questions": [
       {
-        "q": "Why does Aisha phone the cafe?",
+        "q": "Why does Aisha call the cafe?",
         "options": [
           "To ask if a table is free",
-          "To order food to take away",
+          "To order food to go",
           "To ask what time it closes"
         ],
         "answer": 0
@@ -593,7 +593,7 @@
         "answer": 1
       },
       {
-        "q": "Why don't they come straight away?",
+        "q": "Why don't they come right away?",
         "options": [
           "The cafe is still closed",
           "Her friend is late",
