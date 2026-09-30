@@ -6,7 +6,7 @@ import { SettingsTapRow } from "@/components/settings/settings-tap-row";
 import { SettingsTopBar } from "@/components/settings/settings-top-bar";
 import { type Theme, ThemePicker } from "@/components/settings/theme-picker";
 
-export type SettingsAccount = { kind: "saved"; email: string } | { kind: "guest" };
+type SettingsAccount = { kind: "saved"; email: string } | { kind: "guest" };
 
 export interface SettingsPageProps {
   minutes: Minutes;

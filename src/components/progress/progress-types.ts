@@ -1,4 +1,4 @@
-export interface StreakWeek {
+interface StreakWeek {
   label: string;
   /** Petals filled that week, 0 to 7. */
   petals: number;
