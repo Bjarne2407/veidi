@@ -158,8 +158,13 @@ function lessonThatFits(
   return fits ? ls.lesson : null;
 }
 
+// A timed session introduces one lesson; another only once nothing else is
+// left (decision P4). An open session has no such limit.
+const hadItsLesson = (session: Session): boolean =>
+  session.budgetMs !== Infinity && session.lessons.length > 0;
+
 // Learning due first, then the lesson or due reviews, then learning due soon,
-// then extras.
+// then extras, then (P4) a timed session's next lesson.
 export function planNext(
   content: Content,
   progress: ProgressState,
@@ -183,7 +188,9 @@ export function planNext(
       e.card.dueAtMs !== null &&
       dayKey(e.card.dueAtMs, offsetMin) <= today,
   );
-  const lesson = lessonThatFits(content, progress, session, nowMs, offsetMin);
+  const lesson = hadItsLesson(session)
+    ? null
+    : lessonThatFits(content, progress, session, nowMs, offsetMin);
   const reviewsHadTheirShare =
     session.budgetMs !== Infinity && elapsedMs >= REVIEW_SHARE_WITH_LESSON * session.budgetMs;
   if (lesson && (!reviewsDue.length || reviewsHadTheirShare)) {
@@ -196,7 +203,23 @@ export function planNext(
   const soon = learningDueBy(all, nowMs + LEARN_AHEAD_MS)[0];
   if (soon) return cardPlan(soon);
 
-  return planExtra(content, progress, session, nowMs, offsetMin, all);
+  return planLast(content, progress, session, nowMs, offsetMin, all);
+}
+
+// Extras; with none left, the next lesson of a timed session that had its
+// one, if it fits completely.
+function planLast(
+  content: Content,
+  progress: ProgressState,
+  session: Session,
+  nowMs: number,
+  offsetMin: number,
+  all: readonly Entry[],
+): Plan {
+  const extra = planExtra(content, progress, session, nowMs, offsetMin, all);
+  if (extra.activity || !hadItsLesson(session)) return extra;
+  const lesson = lessonThatFits(content, progress, session, nowMs, offsetMin);
+  return lesson ? { activity: { kind: "lesson", lesson }, session } : extra;
 }
 
 const topicOf = (item: Item): string | null => item.tags.find((t) => t.startsWith("t:")) ?? null;

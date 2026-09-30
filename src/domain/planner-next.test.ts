@@ -113,13 +113,22 @@ describe("planNext", () => {
     expect(plan(unit1Done(), left(0.6 * U02_ESTIMATE_MS - 1)).activity?.kind).toBe("dialogue");
   });
 
-  it("starts a second lesson only if it fits completely", () => {
-    const left = (ms: number): Session => ({ ...running(10 * MIN - ms), lessons: ["u01-2"] });
-    expect(plan(unit1Done(), left(U02_ESTIMATE_MS)).activity).toEqual({
-      kind: "lesson",
-      lesson: LESSON_U02,
+  it("keeps a timed session to one lesson while anything else is left", () => {
+    const session: Session = { ...running(0), lessons: ["u01-2"] };
+    expect(plan(unit1Done(), session).activity?.kind).toBe("dialogue");
+  });
+
+  it("starts a second lesson once nothing else is left, only if it fits completely", () => {
+    const left = (ms: number): Session => ({
+      ...running(10 * MIN - ms),
+      lessons: ["u01-2"],
+      dialoguesDone: new Set(["u01-dialogue"]),
+      soundDone: new Set(["s:length", "s:vowel"]),
     });
-    expect(plan(unit1Done(), left(U02_ESTIMATE_MS - 1)).activity?.kind).toBe("dialogue");
+    const session = left(U02_ESTIMATE_MS);
+    const result = plan(unit1Done(), session);
+    expect(result).toEqual({ activity: { kind: "lesson", lesson: LESSON_U02 }, session });
+    expect(plan(unit1Done(), left(U02_ESTIMATE_MS - 1)).activity).toBeNull();
   });
 
   it("does not start a lesson held back by the unit gate", () => {
