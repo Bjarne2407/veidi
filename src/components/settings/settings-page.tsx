@@ -1,5 +1,5 @@
 import type { Minutes } from "@/components/home/minutes-picker";
-import { FeedbackLink } from "@/components/report/feedback-link";
+import { ReportRow } from "@/components/settings/report-row";
 import { SessionsGroup } from "@/components/settings/sessions-group";
 import { SettingsGroup } from "@/components/settings/settings-group";
 import { SettingsRow } from "@/components/settings/settings-row";
@@ -80,7 +80,7 @@ export function SettingsPage(props: SettingsPageProps) {
           />
         </SettingsGroup>
         <SettingsGroup title="About">
-          <FeedbackLink />
+          <ReportRow />
           <SettingsTapRow label="Privacy" href={props.privacyHref} />
           <SettingsTapRow label="Impressum" href={props.impressumHref} />
         </SettingsGroup>

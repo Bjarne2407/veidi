@@ -57,6 +57,16 @@ describe("SettingsPage", () => {
     expect(screen.getByRole("heading", { name: "Settings" })).toBeTruthy();
   });
 
+  it("shows Report a mistake as a tap row that opens the report sheet", () => {
+    setup();
+    const row = screen.getByRole("button", { name: "Report a mistake" });
+    expect(row.className).toContain("min-h-14");
+    expect(row.querySelector("svg")).toBeTruthy();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(row);
+    expect(screen.getByRole("dialog", { name: "Report a mistake" })).toBeTruthy();
+  });
+
   it.each([
     ["Sounds", "onSoundsChange"],
     ["Play phrases automatically", "onAutoPlayChange"],
