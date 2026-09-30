@@ -10369,7 +10369,7 @@ export const content = {
           },
           {
             "who": "Priya",
-            "et": "Kahjuks töötan ma reedel õhtul.",
+            "et": "Kahjuks töötan ma reede õhtul.",
             "en": "Unfortunately I work on Friday evening."
           },
           {
@@ -10405,7 +10405,7 @@ export const content = {
           {
             "who": "Siim",
             "et": "Siis on kino minu kingitus!",
-            "en": "Then the cinema is my present!"
+            "en": "Then the movie's on me!"
           },
           {
             "who": "Priya",
@@ -12667,7 +12667,7 @@ export const dialogueAudio = {
     "/audio/c62dd0f44e7e.m4a",
     "/audio/82d0fc7da6c7.m4a",
     "/audio/8f8ad90dc2b6.m4a",
-    "/audio/51ef5fa1bbd5.m4a",
+    "/audio/59f34b81fef2.m4a",
     "/audio/bf2a07e48c90.m4a",
     "/audio/075750593ade.m4a",
     "/audio/7cb9c4b9faea.m4a",
