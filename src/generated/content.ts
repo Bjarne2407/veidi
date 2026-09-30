@@ -12,92 +12,1058 @@ export const content = {
   "units": [
     {
       "unit": 1,
-      "title": "Placeholder",
-      "goal": "Placeholder until the content lane delivers unit 1.",
+      "title": "Hello and how Estonian sounds",
+      "goal": "You can read Estonian words aloud, greet someone and hear short, long and overlong sounds.",
       "lessons": [
         {
           "id": "u01-1",
-          "title": "Placeholder",
-          "situation": "Placeholder lesson so the app builds.",
-          "grammar": "<p>Placeholder.</p>",
+          "title": "Hello and goodbye",
+          "situation": "Walking into a hostel and greeting the person at the desk, at any time of day.",
+          "grammar": "<p>Good news first: Estonian is written the way it sounds. Each letter stands for one sound, and every letter is spoken, including the <b>h</b> in <i>aitäh</i> and <i>õhtu</i>. Once you know the letters, you can read any word aloud.</p><p><b>Stress is always on the first syllable</b>: <i>TE-re</i>, <i>HOM-mi-kust</i>, <i>NÄ-ge-mist</i>. English moves stress around (<i>reCEPtion</i>, <i>HOStel</i>); Estonian never does, even in long words.</p><p>Most letters are the Latin ones you know. Four vowels are new:</p><table><tr><td><b>ä</b></td><td>like the <i>a</i> in <i>cat</i></td><td><i>päev</i>, <i>aitäh</i></td></tr><tr><td><b>ö</b></td><td>the vowel of <i>bird</i> (no r), with rounded lips</td><td><i>öö</i></td></tr><tr><td><b>ü</b></td><td>say <i>ee</i> as in <i>see</i>, then round your lips as for <i>oo</i></td><td><i>üks</i></td></tr><tr><td><b>õ</b></td><td>no English match: say a short <i>o</i>, keep your tongue still and pull your lips flat into a smile</td><td><i>õhtu</i></td></tr></table><p>A few consonants to watch: <b>j</b> is English <i>y</i> (<i>jah</i> sounds like <i>yah</i>). <b>r</b> is a light roll with the tip of the tongue. <b>š</b> is <i>sh</i>, so <i>tšau</i> sounds like <i>chow</i>.</p><p>Two vowels side by side are both spoken: <i>ai</i> in <i>aitäh</i> is close to English <i>eye</i>, and <i>head</i> is <i>he-ad</i>, two sounds, nothing like English <i>head</i>.</p><p>The greetings for the time of day are all <i>tere</i> plus a word: <i>tere hommikust</i> (morning), <i>tere päevast</i> (day), <i>tere õhtust</i> (evening). Learn them whole. Plain <i>tere</i> works at any hour.</p>",
+          "sound": {
+            "note": "<p>The new vowels change meaning, so it pays to hear them apart. Each pair below differs in one vowel only.</p><p><b>õ</b> vs <b>o</b>: for <i>o</i> your lips are round, for <i>õ</i> they are flat. <b>ü</b> vs <b>u</b>, <b>ö</b> vs <b>o</b>, <b>ä</b> vs <b>a</b>: the first sound of each pair is made further forward in the mouth.</p>",
+            "pairs": [
+              {
+                "tag": "s:o-tilde",
+                "words": [
+                  {
+                    "et": "kõrv",
+                    "en": "ear"
+                  },
+                  {
+                    "et": "korv",
+                    "en": "basket"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "tüli",
+                    "en": "quarrel"
+                  },
+                  {
+                    "et": "tuli",
+                    "en": "fire"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "süü",
+                    "en": "guilt"
+                  },
+                  {
+                    "et": "suu",
+                    "en": "mouth"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "köök",
+                    "en": "kitchen"
+                  },
+                  {
+                    "et": "kook",
+                    "en": "cake"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "vähe",
+                    "en": "few, little"
+                  },
+                  {
+                    "et": "vahe",
+                    "en": "difference"
+                  }
+                ]
+              }
+            ]
+          },
           "items": [
             {
-              "id": "d01-01",
+              "id": "c01-1-01",
               "et": "Tere!",
-              "en": "Hello!",
+              "en": "Hello! / Hi!",
+              "note": "Works at any time of day, with anyone.",
               "tags": [
-                "t:social"
+                "t:greetings",
+                "g:sounds-alphabet"
               ],
               "words": [
                 "tere"
               ]
             },
             {
+              "id": "c01-1-02",
+              "et": "Tere hommikust!",
+              "en": "Good morning!",
+              "cloze": "hommikust",
+              "hint": "morning",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "tere",
+                "hommik"
+              ]
+            },
+            {
+              "id": "c01-1-03",
+              "et": "Tere päevast!",
+              "en": "Good afternoon!",
+              "note": "Literally: hello of the day. Used from late morning to early evening.",
+              "cloze": "päevast",
+              "hint": "day",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "tere",
+                "päev"
+              ]
+            },
+            {
+              "id": "c01-1-04",
+              "et": "Tere õhtust!",
+              "en": "Good evening!",
+              "cloze": "õhtust",
+              "hint": "evening",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "tere",
+                "õhtu"
+              ]
+            },
+            {
+              "id": "c01-1-05",
+              "et": "Head ööd!",
+              "en": "Good night!",
+              "note": "Said when you part late or go to bed, not as a hello.",
+              "cloze": "ööd",
+              "hint": "night",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "hea",
+                "öö"
+              ]
+            },
+            {
+              "id": "c01-1-06",
+              "et": "Tere tulemast!",
+              "en": "Welcome!",
+              "note": "A fixed phrase. You will hear it more than you say it.",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "tere",
+                "tulema"
+              ]
+            },
+            {
+              "id": "d01-01",
+              "et": "Minu nimi on Anna.",
+              "en": "My name is Anna.",
+              "note": "Learn it as one chunk and put your own name at the end.",
+              "cloze": "nimi",
+              "hint": "name",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "mina",
+                "nimi",
+                "olema"
+              ]
+            },
+            {
               "id": "d01-02",
+              "et": "Ma olen Kanadast.",
+              "en": "I'm from Canada.",
+              "tags": [
+                "t:personal-data"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "Kanada"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c01-1-07",
+              "et": "Väga meeldiv!",
+              "en": "Nice to meet you!",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "väga",
+                "meeldiv"
+              ]
+            },
+            {
+              "id": "d01-08",
+              "et": "Kuidas läheb?",
+              "en": "How's it going?",
+              "note": "A fixed question. The usual answer: Hästi, aitäh!",
+              "cloze": "läheb",
+              "hint": "goes",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "kuidas",
+                "minema"
+              ]
+            },
+            {
+              "id": "c01-1-08",
+              "et": "Hästi, aitäh!",
+              "en": "Fine, thanks!",
+              "cloze": "Hästi",
+              "hint": "well, fine",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "hästi",
+                "aitäh"
+              ]
+            },
+            {
+              "id": "u01-2-08",
+              "et": "Head aega!",
+              "en": "Goodbye!",
+              "alt": [
+                "Nägemist!"
+              ],
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "hea",
+                "aeg"
+              ]
+            },
+            {
+              "id": "u01-2-09",
+              "et": "Nägemist!",
+              "en": "Bye! / See you!",
+              "alt": [
+                "Head aega!"
+              ],
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "nägemist"
+              ]
+            },
+            {
+              "id": "c01-1-09",
+              "et": "Tšau!",
+              "en": "Hi! / Bye! (casual)",
+              "note": "For friends. Sounds like English chow.",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "tšau"
+              ]
+            }
+          ],
+          "shadow": [
+            "Tere õhtust! Minu nimi on Anna.",
+            "Kuidas läheb? Hästi, aitäh!",
+            "Head ööd! Nägemist!"
+          ]
+        },
+        {
+          "id": "u01-2",
+          "title": "Please, thank you, sorry",
+          "situation": "Being polite at the hostel desk: thanking, saying sorry, answering yes or no.",
+          "grammar": "<p>In English, <i>ship</i> and <i>sheep</i> differ in the quality of the vowel. In Estonian, <b>length alone</b> can make a different word. One letter is short, a double letter is long:</p><table><tr><td><i>ma</i></td><td>I</td><td><i>maa</i></td><td>land</td></tr><tr><td><i>te</i></td><td>you (several)</td><td><i>tee</i></td><td>tea, road</td></tr></table><p>Consonants work the same way. In <i>linna</i> the <b>n</b> is held, like the <i>nn</i> in English <i>unnamed</i>. In <i>suur</i> (big) and <i>probleem</i> hold the double vowel clearly longer than a single one.</p><p>There is a third length, called <b>overlong</b>: some long sounds are held a little longer still. Spelling does not show it, so you learn it by ear. For now, the rule that matters is: double letter, longer sound.</p><p><b>b, d, g</b> are softer than in English: short and without voice. <b>p, t, k</b> are longer, and <b>pp, tt, kk</b> longer again. None of them has the puff of air of English <i>p</i> in <i>pin</i>; think of the <i>p</i> in <i>spin</i>.</p><p><i>Palun</i> is the busiest word in this lesson. It means <i>please</i>, but also <i>you're welcome</i> and <i>here you are</i> when you hand something over.</p>",
+          "sound": {
+            "note": "<p>Listen for the difference in length. In the first five pairs the sound is the same, short then long. Double the time you spend on the double letter.</p><p>The last two pairs show <b>g/d</b> against <b>kk/t</b>: the difference is mostly length, not voice.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "ma",
+                    "en": "I"
+                  },
+                  {
+                    "et": "maa",
+                    "en": "land"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "te",
+                    "en": "you (several)"
+                  },
+                  {
+                    "et": "tee",
+                    "en": "tea, road"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "lina",
+                    "en": "linen"
+                  },
+                  {
+                    "et": "linna",
+                    "en": "of the town"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "koli",
+                    "en": "junk"
+                  },
+                  {
+                    "et": "kooli",
+                    "en": "of the school"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "mure",
+                    "en": "worry"
+                  },
+                  {
+                    "et": "murre",
+                    "en": "dialect"
+                  }
+                ]
+              },
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "kogu",
+                    "en": "whole"
+                  },
+                  {
+                    "et": "kokku",
+                    "en": "together"
+                  }
+                ]
+              },
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "kade",
+                    "en": "envious"
+                  },
+                  {
+                    "et": "kate",
+                    "en": "cover"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c01-2-01",
               "et": "Aitäh!",
               "en": "Thank you!",
+              "alt": [
+                "Tänan!"
+              ],
               "tags": [
-                "t:survival"
+                "t:survival",
+                "g:sounds-alphabet"
               ],
               "words": [
                 "aitäh"
               ]
+            },
+            {
+              "id": "c01-2-02",
+              "et": "Suur aitäh!",
+              "en": "Thanks a lot!",
+              "note": "suur = big. Hold the uu.",
+              "cloze": "Suur",
+              "hint": "big",
+              "tags": [
+                "t:survival",
+                "g:sound-length"
+              ],
+              "words": [
+                "suur",
+                "aitäh"
+              ]
+            },
+            {
+              "id": "c01-2-03",
+              "et": "Tänan!",
+              "en": "Thank you! (a little more formal)",
+              "alt": [
+                "Aitäh!"
+              ],
+              "tags": [
+                "t:survival",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "tänama"
+              ]
+            },
+            {
+              "id": "c01-2-04",
+              "et": "Palun!",
+              "en": "Please! / You're welcome! / Here you are!",
+              "tags": [
+                "t:survival",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "palun"
+              ]
+            },
+            {
+              "id": "c01-2-05",
+              "et": "Palun väga!",
+              "en": "You're very welcome!",
+              "cloze": "väga",
+              "hint": "very",
+              "tags": [
+                "t:survival",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "palun",
+                "väga"
+              ]
+            },
+            {
+              "id": "u01-2-01",
+              "et": "Vabandust!",
+              "en": "Excuse me! / Sorry!",
+              "note": "Stress on the first syllable: VA-ban-dust.",
+              "tags": [
+                "t:survival",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "vabandust"
+              ]
+            },
+            {
+              "id": "c01-2-06",
+              "et": "Jah.",
+              "en": "Yes.",
+              "note": "Sounds like English yah. In speech you also hear jaa.",
+              "alt": [
+                "Jaa."
+              ],
+              "tags": [
+                "t:survival",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "jah"
+              ]
+            },
+            {
+              "id": "c01-2-07",
+              "et": "Ei.",
+              "en": "No.",
+              "note": "Sounds close to English ay in say.",
+              "tags": [
+                "t:survival",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "ei"
+              ]
+            },
+            {
+              "id": "c01-2-08",
+              "et": "Jah, palun.",
+              "en": "Yes, please.",
+              "tags": [
+                "t:survival",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "jah",
+                "palun"
+              ]
+            },
+            {
+              "id": "c01-2-09",
+              "et": "Ei, aitäh.",
+              "en": "No, thank you.",
+              "cloze": "Ei",
+              "hint": "no",
+              "tags": [
+                "t:survival",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "ei",
+                "aitäh"
+              ]
+            },
+            {
+              "id": "u01-2-06",
+              "et": "Jah, muidugi.",
+              "en": "Yes, of course.",
+              "cloze": "muidugi",
+              "hint": "of course",
+              "tags": [
+                "t:survival",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "jah",
+                "muidugi"
+              ]
+            },
+            {
+              "id": "u01-2-07",
+              "et": "Pole probleemi.",
+              "en": "No problem.",
+              "note": "A fixed phrase. Hold the long ee in probleemi.",
+              "cloze": "probleemi",
+              "hint": "problem",
+              "tags": [
+                "t:survival",
+                "g:sound-length"
+              ],
+              "words": [
+                "pole",
+                "probleem"
+              ]
             }
           ],
-          "shadow": []
+          "shadow": [
+            "Suur aitäh! Palun väga!",
+            "Vabandust! Pole probleemi.",
+            "Jah, palun. Ei, aitäh."
+          ]
+        },
+        {
+          "id": "u01-3",
+          "title": "Sorry, I don't understand",
+          "situation": "The receptionist talks fast. You ask her to repeat and to slow down.",
+          "grammar": "<p>Estonian has <b>no words for a, an or the</b>. <i>keel</i> means language, a language or the language; the situation makes it clear. That is one reason Estonian phrases are short.</p><p>There is also <b>no grammatical gender</b>. Nouns are not masculine or feminine, and nothing has to agree with them. In the next unit you will see that one word, <i>ta</i>, means both he and she.</p><p>What Estonian has instead is endings. <i>eesti keel</i> is the Estonian language, but in <i>ma räägin eesti keelt</i> (I speak Estonian) it becomes <i>keelt</i>. Those endings come step by step in later units. For now, learn every phrase in this lesson <b>whole</b>, as a chunk, the way you learned <i>Minu nimi on …</i>.</p><p>Two of the phrases are polite requests to a stranger: <i>korrake</i> (repeat) and <i>rääkige</i> (speak). The <i>-ke</i>/<i>-ge</i> ending is the form for a stranger or for several people. With <i>palun</i> in front, they sound friendly.</p>",
+          "sound": {
+            "note": "<p>Keep the stress on the first syllable even in long words: <i>AEG-la-se-malt</i>, <i>TÄ-hen-dab</i>, <i>KOR-ra-ke</i>. English speakers tend to stress the middle of long words, which makes them hard to recognise.</p><p>The <b>rr</b> in <i>korrake</i> is a longer roll than the single <b>r</b> in <i>korv</i>.</p>"
+          },
+          "items": [
+            {
+              "id": "d01-06",
+              "et": "Ma ei saa aru.",
+              "en": "I don't understand.",
+              "note": "A chunk. aru saama is to understand; ei makes it negative.",
+              "cloze": "aru",
+              "hint": "aru saama = understand",
+              "tags": [
+                "t:not-understanding",
+                "g:no-articles-gender"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "aru saama"
+              ]
+            },
+            {
+              "id": "d01-07",
+              "et": "Palun korrake.",
+              "en": "Please repeat. (polite)",
+              "note": "A chunk, polite to a stranger.",
+              "cloze": "korrake",
+              "hint": "repeat (polite)",
+              "tags": [
+                "t:not-understanding",
+                "g:sound-length"
+              ],
+              "words": [
+                "palun",
+                "kordama"
+              ]
+            },
+            {
+              "id": "c01-3-01",
+              "et": "Veel kord, palun.",
+              "en": "Once more, please.",
+              "cloze": "kord",
+              "hint": "time, as in one more time",
+              "tags": [
+                "t:not-understanding",
+                "g:sound-length"
+              ],
+              "words": [
+                "veel",
+                "kord",
+                "palun"
+              ]
+            },
+            {
+              "id": "c01-3-02",
+              "et": "Kuidas, palun?",
+              "en": "Sorry? / Pardon?",
+              "note": "Literally: how, please? Use it when you missed what was said.",
+              "tags": [
+                "t:not-understanding",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "kuidas",
+                "palun"
+              ]
+            },
+            {
+              "id": "u01-2-05",
+              "et": "Palun rääkige aeglasemalt.",
+              "en": "Please speak more slowly.",
+              "note": "A chunk, polite to a stranger.",
+              "cloze": "aeglasemalt",
+              "hint": "more slowly",
+              "tags": [
+                "t:not-understanding",
+                "g:sound-length"
+              ],
+              "words": [
+                "palun",
+                "rääkima",
+                "aeglane"
+              ]
+            },
+            {
+              "id": "c01-3-03",
+              "et": "Palun aeglasemalt.",
+              "en": "More slowly, please.",
+              "tags": [
+                "t:not-understanding",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "palun",
+                "aeglane"
+              ]
+            },
+            {
+              "id": "u01-2-03",
+              "et": "Mida see tähendab?",
+              "en": "What does that mean?",
+              "note": "A chunk. see means this, that or it; there is no separate word for it.",
+              "cloze": "tähendab",
+              "hint": "means",
+              "tags": [
+                "t:not-understanding",
+                "g:no-articles-gender"
+              ],
+              "words": [
+                "mis",
+                "see",
+                "tähendama"
+              ]
+            },
+            {
+              "id": "d01-05",
+              "et": "Kas te räägite inglise keelt?",
+              "en": "Do you speak English? (polite)",
+              "note": "A chunk. Literally: do you speak English language.",
+              "cloze": "inglise",
+              "hint": "English",
+              "tags": [
+                "t:not-understanding",
+                "g:no-articles-gender"
+              ],
+              "words": [
+                "kas",
+                "teie",
+                "rääkima",
+                "inglise",
+                "keel"
+              ]
+            },
+            {
+              "id": "d01-04",
+              "et": "Ma räägin natuke eesti keelt.",
+              "en": "I speak a little Estonian.",
+              "note": "A chunk. eesti = Estonian, keel = language.",
+              "cloze": "natuke",
+              "hint": "a little",
+              "tags": [
+                "t:not-understanding",
+                "g:no-articles-gender"
+              ],
+              "words": [
+                "mina",
+                "rääkima",
+                "natuke",
+                "eesti",
+                "keel"
+              ]
+            },
+            {
+              "id": "c01-3-04",
+              "et": "Jah, natuke.",
+              "en": "Yes, a little.",
+              "tags": [
+                "t:not-understanding",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "jah",
+                "natuke"
+              ]
+            },
+            {
+              "id": "c01-3-05",
+              "et": "Ei, vabandust.",
+              "en": "No, sorry.",
+              "tags": [
+                "t:not-understanding",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "ei",
+                "vabandust"
+              ]
+            }
+          ],
+          "shadow": [
+            "Vabandust, ma ei saa aru. Palun korrake.",
+            "Palun rääkige aeglasemalt.",
+            "Ma räägin natuke eesti keelt."
+          ]
         }
-      ]
+      ],
+      "dialogue": {
+        "id": "u01-dialogue",
+        "title": "At the hostel desk",
+        "lines": [
+          {
+            "who": "Liis",
+            "et": "Tere õhtust! Tere tulemast!",
+            "en": "Good evening! Welcome!"
+          },
+          {
+            "who": "Sam",
+            "et": "Tere! Minu nimi on Sam.",
+            "en": "Hi! My name is Sam."
+          },
+          {
+            "who": "Liis",
+            "et": "Väga meeldiv! Kuidas läheb?",
+            "en": "Nice to meet you! How's it going?"
+          },
+          {
+            "who": "Sam",
+            "et": "Vabandust, ma ei saa aru. Palun rääkige aeglasemalt.",
+            "en": "Sorry, I don't understand. Please speak more slowly."
+          },
+          {
+            "who": "Liis",
+            "et": "Kuidas … läheb?",
+            "en": "How's … it going?"
+          },
+          {
+            "who": "Sam",
+            "et": "Hästi, aitäh!",
+            "en": "Fine, thanks!"
+          },
+          {
+            "who": "Liis",
+            "et": "Kas te räägite eesti keelt?",
+            "en": "Do you speak Estonian?"
+          },
+          {
+            "who": "Sam",
+            "et": "Jah, natuke.",
+            "en": "Yes, a little."
+          },
+          {
+            "who": "Liis",
+            "et": "Väga hea! Head ööd!",
+            "en": "Very good! Good night!"
+          },
+          {
+            "who": "Sam",
+            "et": "Aitäh! Head ööd!",
+            "en": "Thanks! Good night!"
+          }
+        ],
+        "questions": [
+          {
+            "q": "What time of day is it?",
+            "options": [
+              "Morning",
+              "Afternoon",
+              "Evening"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "What does Sam ask Liis to do?",
+            "options": [
+              "Speak more slowly",
+              "Speak English",
+              "Say her name again"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "How much Estonian does Sam speak?",
+            "options": [
+              "None at all",
+              "A little",
+              "A lot"
+            ],
+            "answer": 1
+          }
+        ]
+      }
     }
   ],
   "tags": {
-    "g:abessive": "-ta (without)",
-    "g:comitative": "-ga (with)",
-    "g:conditional": "Would: tahaksin, sooviksin",
-    "g:genitive": "Genitive (of, possession)",
+    "g:adjective-agreement": "Adjective agreement",
+    "g:adjectives-basic": "Adjectives",
+    "g:adverbs-from-adjectives": "Adverbs from adjectives",
+    "g:adverbs-time-manner": "Time and manner adverbs",
+    "g:causative-pairs": "Verb pairs: learn, teach",
+    "g:clock-days-months": "Clock, days, months",
+    "g:comitative-abessive": "With and without: -ga, -ta",
+    "g:comparison": "Comparing",
+    "g:compounds": "Compound words",
+    "g:conditional": "Would: conditional",
+    "g:conjunctions": "Conjunctions",
+    "g:dates-years": "Dates and years",
+    "g:demonstratives-quantifiers": "This, that, some, every",
+    "g:derivation": "Word building",
+    "g:exclamations-kull": "Exclamations and kull",
+    "g:feelings-states": "Feelings and states",
+    "g:formal-informal-address": "You: sina and teie",
+    "g:frequency-adverbs": "How often",
+    "g:full-case-system": "All fourteen cases",
+    "g:future-with-present": "Future with the present",
+    "g:genitive-possession": "Genitive: of, possession",
+    "g:genitive-stem-gradation": "Genitive stem and gradation",
+    "g:hakkama-future": "Starting to: hakkama",
+    "g:having-adessive": "Having: mul on",
     "g:imperative": "Commands",
-    "g:infinitive": "ma- and da-infinitive",
-    "g:inner-cases": "Into / in / out of: -sse, -s, -st",
-    "g:meeldima": "Liking: mulle meeldib",
-    "g:mul-on": "Having: mul on",
-    "g:negation": "Negation: ei, pole",
-    "g:numbers": "Numbers",
-    "g:olema": "olema (to be)",
-    "g:outer-cases": "Onto / on / off: -le, -l, -lt",
-    "g:partitive": "Partitive singular",
-    "g:partitive-plural": "Partitive plural",
-    "g:pidama": "Must: pean",
-    "g:plural": "Plural -d",
-    "g:pronoun-cases": "Pronoun forms: mind, mulle, minu",
+    "g:impersonal-forms": "Impersonal forms",
+    "g:infinitives": "ma- and da-infinitive",
+    "g:information-structure": "Emphasis and word order",
+    "g:inner-place-cases": "In, into, out of: -s, -sse, -st",
+    "g:irregular-verb-forms": "Irregular verb forms",
+    "g:liking": "Liking: mulle meeldib",
+    "g:ma-infinitive-inflected": "Inflected ma-infinitive",
+    "g:modal-verbs": "Can, want, must",
+    "g:negation": "Negation: ei",
+    "g:negative-imperative": "Do not: ära",
+    "g:negative-past": "Negative past",
+    "g:no-articles-gender": "No articles, no gender",
+    "g:noun-forms-basic": "Noun forms: basic",
+    "g:number-only-nouns": "Plural-only nouns",
+    "g:numbers-cardinal": "Numbers",
+    "g:numbers-declined": "Declined numbers",
+    "g:olema-present": "To be: olema",
+    "g:ordinals-dates": "Ordinals and dates",
+    "g:outer-place-cases": "On, onto, off: -l, -le, -lt",
+    "g:participles": "Participles: -nud, -tud",
+    "g:particle-verbs": "Particle verbs",
+    "g:partitive-uses": "Partitive uses",
+    "g:perfect-pluperfect": "Perfect and pluperfect",
+    "g:place-name-cases": "Place names and cases",
+    "g:place-words": "Place words: under, next to",
+    "g:plural-all-cases": "Plural in all cases",
+    "g:plural-nominative": "Plural -d",
+    "g:polite-conditional-fixed": "Polite requests: tahaksin",
+    "g:postpositions": "Postpositions",
+    "g:pronoun-object-allative": "Pronoun forms: mind, mulle",
+    "g:pronoun-variants": "Short and long pronoun forms",
     "g:pronouns": "Personal pronouns",
-    "g:question": "Questions: kas and question words",
-    "g:terminative": "Until: -ni",
-    "g:time": "Clock time and days",
-    "g:verb-present": "Present tense endings",
+    "g:quantity-measures": "Quantities and measures",
+    "g:questions": "Questions",
+    "g:questions-extended": "Questions, extended",
+    "g:reflexive-ise": "Reflexive: ise",
+    "g:sentence-types": "Sentence types",
+    "g:short-illative": "Short into form",
+    "g:simple-past": "Simple past",
+    "g:sound-length": "Short, long and overlong sounds",
+    "g:sounds-alphabet": "Alphabet and stress",
+    "g:spelling-conventions": "Spelling and punctuation",
+    "g:time-cases-extended": "Time cases, extended",
+    "g:time-expressions-cases": "Time expressions",
+    "g:total-partial-object": "Whole and partial object",
+    "g:translative-terminative-essive": "Becoming, until, as",
+    "g:verb-government": "Verbs and their cases",
+    "g:verb-present-regular": "Present tense endings",
+    "g:word-order-v2": "Word order",
     "s:length": "Sound: short vs long",
     "s:o-tilde": "Sound: õ",
+    "s:r-sound": "Sound: rolled r",
     "s:stops": "Sound: b/d/g vs p/t/k",
+    "s:stress": "Sound: stress on the first syllable",
     "s:umlaut": "Sound: ä, ö, ü",
-    "t:cafe": "Café and restaurant",
-    "t:daily": "Daily life",
-    "t:directions": "Directions and places",
-    "t:family": "Family and people",
-    "t:feelings": "Feelings and states",
-    "t:food": "Food and cooking",
-    "t:money": "Prices and paying",
-    "t:shop": "Shopping",
+    "t:clothes-colours": "Clothes and colours",
+    "t:culture-events": "Culture and events",
+    "t:daily-routine": "Daily routine",
+    "t:family-people": "Family and people",
+    "t:food-drink": "Food and drink",
+    "t:free-time": "Free time",
+    "t:greetings": "Greetings",
+    "t:health": "Health",
+    "t:holidays": "Holidays and trips",
+    "t:home": "Home",
+    "t:housing-renting": "Housing and renting",
+    "t:job-search": "Jobs",
+    "t:not-understanding": "Not understanding",
+    "t:numbers-prices": "Numbers and prices",
+    "t:opinions-wishes": "Opinions and wishes",
+    "t:past-events": "Past events",
+    "t:personal-data": "About me",
+    "t:persuasion-requests": "Requests and suggestions",
+    "t:phone-messages": "Phone and messages",
+    "t:public-services": "Public services",
+    "t:shopping": "Shopping",
     "t:social": "Meeting people",
+    "t:social-functions": "Social situations",
     "t:survival": "Survival phrases",
-    "t:time": "Time and days",
-    "t:transport": "Bus, train, bike",
-    "t:university": "University"
+    "t:time-calendar": "Time and dates",
+    "t:transport-directions": "Transport and directions",
+    "t:travel-booking": "Travel and booking",
+    "t:weather": "Weather",
+    "t:work-study": "Work and study",
+    "t:writing": "Writing"
   }
 } as const satisfies DeepReadonly<Content>;
 
 export const audio = {
   "Aitäh!": "/audio/a532d540d097.m4a",
-  "Tere!": "/audio/161546eb2ce5.m4a"
+  "Ei, aitäh.": "/audio/c5cd4639ee1f.m4a",
+  "Ei, vabandust.": "/audio/eb415d0b7caa.m4a",
+  "Ei.": "/audio/6fefdce0b55f.m4a",
+  "Head aega!": "/audio/3d7e9bbd0d06.m4a",
+  "Head ööd!": "/audio/c96db4a88773.m4a",
+  "Head ööd! Nägemist!": "/audio/eb23247a30ee.m4a",
+  "Hästi, aitäh!": "/audio/cd1b63e7159b.m4a",
+  "Jah, muidugi.": "/audio/8840d0b46293.m4a",
+  "Jah, natuke.": "/audio/38b5a15c8bb9.m4a",
+  "Jah, palun.": "/audio/6dafb68f6a5f.m4a",
+  "Jah, palun. Ei, aitäh.": "/audio/4e104c9e58f9.m4a",
+  "Jah.": "/audio/4f39463082b7.m4a",
+  "Kas te räägite inglise keelt?": "/audio/143e1734641a.m4a",
+  "Kuidas läheb?": "/audio/948c205a9587.m4a",
+  "Kuidas läheb? Hästi, aitäh!": "/audio/9340995e9e97.m4a",
+  "Kuidas, palun?": "/audio/e0afbaf6dae4.m4a",
+  "Ma ei saa aru.": "/audio/8d6608aeb861.m4a",
+  "Ma räägin natuke eesti keelt.": "/audio/a71d2eacfac0.m4a",
+  "Mida see tähendab?": "/audio/e1a4455b11ea.m4a",
+  "Minu nimi on Anna.": "/audio/69a37f5fcb22.m4a",
+  "Nägemist!": "/audio/53421cdbf694.m4a",
+  "Palun aeglasemalt.": "/audio/cb445a2370ea.m4a",
+  "Palun korrake.": "/audio/a7b44895121f.m4a",
+  "Palun rääkige aeglasemalt.": "/audio/49aeb6c2c5c1.m4a",
+  "Palun väga!": "/audio/d188f44a7055.m4a",
+  "Palun!": "/audio/baff9b55b4d5.m4a",
+  "Pole probleemi.": "/audio/1cdcd135e34f.m4a",
+  "Suur aitäh!": "/audio/f96b68f50f86.m4a",
+  "Suur aitäh! Palun väga!": "/audio/58a037b2092c.m4a",
+  "Tere hommikust!": "/audio/d0404e8003e3.m4a",
+  "Tere päevast!": "/audio/9ffadd68d060.m4a",
+  "Tere tulemast!": "/audio/cc38b5a3e826.m4a",
+  "Tere õhtust!": "/audio/c18d19a65808.m4a",
+  "Tere õhtust! Minu nimi on Anna.": "/audio/221491d66809.m4a",
+  "Tere!": "/audio/161546eb2ce5.m4a",
+  "Tänan!": "/audio/8af4f18912a7.m4a",
+  "Tšau!": "/audio/0c6cdaacc839.m4a",
+  "Vabandust!": "/audio/4ab7e48c327c.m4a",
+  "Vabandust! Pole probleemi.": "/audio/1e158e8a2a17.m4a",
+  "Vabandust, ma ei saa aru. Palun korrake.": "/audio/fefd8473ba6b.m4a",
+  "Veel kord, palun.": "/audio/08977b04da46.m4a",
+  "Väga meeldiv!": "/audio/a2f888c95586.m4a",
+  "kade": "/audio/87c158a80175.m4a",
+  "kate": "/audio/0659ab180277.m4a",
+  "kogu": "/audio/78ecd8db43c7.m4a",
+  "kokku": "/audio/2f1a759bfc4f.m4a",
+  "koli": "/audio/07714e621c0d.m4a",
+  "kook": "/audio/6a62f031c75b.m4a",
+  "kooli": "/audio/abc4c33ab64e.m4a",
+  "korv": "/audio/a3e741444bb8.m4a",
+  "kõrv": "/audio/81e517e2446c.m4a",
+  "köök": "/audio/b710bc8aab65.m4a",
+  "lina": "/audio/ff0e93e00b2f.m4a",
+  "linna": "/audio/4721aa162fa3.m4a",
+  "ma": "/audio/0e238388ea82.m4a",
+  "maa": "/audio/12a5482a026f.m4a",
+  "mure": "/audio/b49ad23320d8.m4a",
+  "murre": "/audio/d4eb5ab3f161.m4a",
+  "suu": "/audio/de615f7092be.m4a",
+  "süü": "/audio/e11fcd38d6d8.m4a",
+  "te": "/audio/6e878ac541ac.m4a",
+  "tee": "/audio/744bf5852db3.m4a",
+  "tuli": "/audio/56034000b325.m4a",
+  "tüli": "/audio/fedeb7cb40b3.m4a",
+  "vahe": "/audio/773a5bba25b0.m4a",
+  "vähe": "/audio/5307d5207af1.m4a"
 } as const satisfies Readonly<Record<string, string>>;
 
-export const dialogueAudio = {} as const satisfies Readonly<
+export const dialogueAudio = {
+  "u01-dialogue": [
+    "/audio/b25caf2c278a.m4a",
+    "/audio/779dfe6fae9f.m4a",
+    "/audio/de75066e9f01.m4a",
+    "/audio/39a152ec748e.m4a",
+    "/audio/18246ee7f01a.m4a",
+    "/audio/5e36b99ae58d.m4a",
+    "/audio/5349459e089c.m4a",
+    "/audio/f7eb89877a34.m4a",
+    "/audio/9d8ec7cf3997.m4a",
+    "/audio/ee23d0860649.m4a"
+  ]
+} as const satisfies Readonly<
   Record<string, readonly string[]>
 >;

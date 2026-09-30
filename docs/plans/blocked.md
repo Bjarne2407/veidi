@@ -51,3 +51,9 @@ Question: `/dev/kit` 404s only when the Worker runs with `DEPLOY_ENV=production`
 Options: a) plan 19 sets `DEPLOY_ENV=production` in the Worker's vars and curls `/dev/kit` for a 404 as part of its deploy check; b) also exclude `src/app/dev/**` from production builds.
 Recommendation: a (plan 19 already needs the var for env validation to require the production secrets).
 State: open for plan 19; 04 has a unit test for the guard.
+
+## C4 unit-01-ellipsis · 2026-09-30
+Question: The unit 1 dialogue has Liis repeat slowly as "Kuidas … läheb?" / "How's … it going?". Is an ellipsis inside a line natural enough as text, and acceptable for the TTS clip?
+Options: keep it; write the line plainly ("Kuidas läheb?") and put "slowly" in the English; drop the line.
+Recommendation: write it plainly; the ellipsis reads oddly and TTS may pause strangely.
+State: worked around (kept as written; C7 reviews it)
