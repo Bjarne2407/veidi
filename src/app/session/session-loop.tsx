@@ -1,0 +1,77 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useCallback, useMemo, useState } from "react";
+
+import { createSessionController } from "@/client/session-controller";
+import type { UseProgress } from "@/client/use-progress";
+import type { Minutes } from "@/components/home/minutes-picker";
+
+import { afterSessionHref } from "../_learner/after-session";
+import { CONTENT } from "../_learner/content";
+import { deviceOffsetMin } from "../_learner/save-gate";
+import { fromMinutes } from "../_learner/use-minutes";
+import { itemsById } from "./card-model";
+import type { Run } from "./run";
+import { SessionEnd } from "./session-end";
+import { SessionShell } from "./session-shell";
+import { SessionStep } from "./session-step";
+
+const ITEMS = itemsById(CONTENT);
+const MINUTE_MS = 60_000;
+
+interface SessionLoopProps {
+  progress: UseProgress;
+  minutes: Minutes;
+  isGuest: boolean;
+}
+
+/**
+ * Runs one session. The controller is a mutable object held for the whole visit; `tick` (with the
+ * time of the last move) re-renders after each activity change.
+ */
+export function SessionLoop({ progress, minutes, isGuest }: SessionLoopProps) {
+  const router = useRouter();
+  const [controller] = useState(() =>
+    createSessionController({
+      content: CONTENT,
+      progress: progress.state,
+      minutes: fromMinutes(minutes),
+      record: progress.record,
+      now: Date.now,
+      offsetMin: () => deviceOffsetMin(Date.now()),
+    }),
+  );
+  const [tick, setTick] = useState(() => ({ n: 0, at: Date.now() }));
+  const refresh = useCallback(() => {
+    const at = Date.now();
+    setTick((t) => ({ n: t.n + 1, at }));
+  }, []);
+  const run: Run = useMemo(() => ({ controller, refresh }), [controller, refresh]);
+  const activity = controller.current();
+  const spent = Math.floor((tick.at - controller.session().startMs) / MINUTE_MS);
+  return (
+    <SessionShell>
+      {activity ? (
+        <SessionStep
+          key={tick.n}
+          activity={activity}
+          item={activity.kind === "card" ? ITEMS.get(activity.id) : undefined}
+          run={run}
+          minutes={spent}
+          onEnd={() => {
+            controller.end();
+            router.push("/");
+          }}
+        />
+      ) : (
+        <SessionEnd
+          run={run}
+          onFinish={() => {
+            router.push(afterSessionHref(isGuest));
+          }}
+        />
+      )}
+    </SessionShell>
+  );
+}

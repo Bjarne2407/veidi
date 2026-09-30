@@ -153,7 +153,6 @@ export function HomeScreens() {
           todayHref="#"
           progressHref="#"
           settingsHref="#"
-          reportHref="#"
           privacyHref="#"
           impressumHref="#"
         />

@@ -1,0 +1,131 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import type { UseProgress } from "@/client/use-progress";
+import type { ProgressEvent } from "@/contracts/events";
+import { emptyState } from "@/domain/reducer";
+
+import { CONTENT } from "../_learner/content";
+import { SessionLoop } from "./session-loop";
+
+const push = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => "/session" }));
+vi.mock("@/client/env", () => ({ clientEnv: { NEXT_PUBLIC_COMMIT: "test-commit" } }));
+vi.mock("@/components/report/post-report", () => ({ postReport: vi.fn() }));
+
+const LESSON = CONTENT.units[0]?.lessons[0];
+const events: ProgressEvent[] = [];
+
+// A progress stand-in: the controller keeps its own copy, so record only has to stamp and return.
+const progress = {
+  state: emptyState(),
+  isLoaded: true,
+  record: (input: object) => {
+    const event = { ...input, id: `e${String(events.length)}`, at: Date.now(), offsetMin: 0 };
+    events.push(event as ProgressEvent);
+    return event;
+  },
+} as unknown as UseProgress;
+
+beforeEach(() => {
+  events.length = 0;
+  push.mockReset();
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+  vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
+  vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => undefined);
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+const setup = (isGuest = false) =>
+  render(<SessionLoop progress={progress} minutes={10} isGuest={isGuest} />);
+
+function practise() {
+  fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
+}
+
+describe("session loop", () => {
+  it("opens with the first lesson and records it when practising starts", () => {
+    setup();
+    expect(screen.getByRole("heading", { level: 1, name: LESSON?.title ?? "" })).toBeTruthy();
+    practise();
+    expect(events.filter((e) => e.kind !== "time").map((e) => [e.kind, e.ref])).toEqual([
+      ["lesson", LESSON?.id],
+    ]);
+    expect(screen.queryByRole("button", { name: "Practice these" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Check" })).toBeTruthy();
+  });
+
+  it("puts a report flag on every phrase of the lesson, besides the top bar's", () => {
+    setup();
+    const phrases = screen.getByRole("list", { name: "Phrases" });
+    expect(within(phrases).getAllByRole("button", { name: "Report a mistake" })).toHaveLength(
+      LESSON?.items.length ?? -1,
+    );
+  });
+
+  it("shows the answer sheet after Check and moves to the next card on Continue", () => {
+    setup();
+    practise();
+    const prompt = screen.getByText("Build it in Estonian").parentElement?.textContent;
+    const bank = document.querySelector<HTMLElement>('[data-tile^="bank-"]');
+    if (!bank) throw new Error("no tile");
+    fireEvent.click(bank);
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    const sheet = screen.getByRole("status", { name: "Feedback" });
+    expect(events.at(-1)?.kind).toBe("answer");
+    fireEvent.click(within(sheet).getByRole("button", { name: "Continue" }));
+    expect(screen.queryByRole("status", { name: "Feedback" })).toBeNull();
+    expect(screen.getByText("Build it in Estonian").parentElement?.textContent).not.toBe(prompt);
+  });
+
+  it("offers a report flag with the answer sheet", () => {
+    setup();
+    practise();
+    const bank = document.querySelector<HTMLElement>('[data-tile^="bank-"]');
+    if (bank) fireEvent.click(bank);
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    const sheet = screen.getByRole("status", { name: "Feedback" });
+    expect(within(sheet).getByRole("button", { name: "Report a mistake" })).toBeTruthy();
+  });
+
+  it("ends the session, logging the time so far, and goes home when the learner leaves", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    setup();
+    practise();
+    events.length = 0;
+    vi.setSystemTime(Date.now() + 90_000);
+    fireEvent.click(screen.getByRole("button", { name: "End session" }));
+    fireEvent.click(screen.getByRole("button", { name: "End session" }));
+    expect(events.map((e) => e.kind)).toEqual(["time"]);
+    expect(push).toHaveBeenCalledWith("/");
+    vi.useRealTimers();
+  });
+
+  it("opens the report sheet for the card from the top bar flag", async () => {
+    const { postReport } = await import("@/components/report/post-report");
+    vi.mocked(postReport).mockResolvedValue({ id: "6f9619ff-8b86-4d11-b42d-00c04fc964ff" });
+    setup();
+    practise();
+    fireEvent.click(screen.getAllByRole("button", { name: "Report a mistake" })[0]!);
+    fireEvent.click(await screen.findByRole("button", { name: "Estonian is wrong" }));
+    fireEvent.click(screen.getByRole("button", { name: "Send report" }));
+    await waitFor(() => {
+      expect(postReport).toHaveBeenCalledWith(
+        expect.objectContaining({
+          itemId: expect.stringMatching(/^[a-z0-9-]+$/) as string,
+          context: expect.objectContaining({ mode: "tiles", path: "/session" }) as object,
+        }),
+      );
+    });
+  });
+});

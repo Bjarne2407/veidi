@@ -1,0 +1,108 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { authClient } from "@/client/auth-client";
+import type * as SessionControllerModule from "@/client/session-controller";
+import { createSessionController } from "@/client/session-controller";
+import { useProgress } from "@/client/use-progress";
+import { emptyState } from "@/domain/reducer";
+
+import { CONTENT } from "../_learner/content";
+import { SessionEntry } from "./session-entry";
+
+const push = vi.fn();
+const replace = vi.fn();
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push, replace }),
+  usePathname: () => "/session",
+}));
+vi.mock("@/client/use-progress", () => ({ useProgress: vi.fn() }));
+vi.mock("@/client/auth-client", () => ({ authClient: { useSession: vi.fn() } }));
+vi.mock("@/client/session-controller", async (importActual) => {
+  const actual = await importActual<typeof SessionControllerModule>();
+  return { ...actual, createSessionController: vi.fn(actual.createSessionController) };
+});
+
+function signedIn(isAnonymous: boolean) {
+  vi.mocked(authClient.useSession).mockReturnValue({
+    data: { user: { id: "u1", isAnonymous } },
+    isPending: false,
+  } as unknown as ReturnType<typeof authClient.useSession>);
+}
+
+beforeEach(() => {
+  vi.mocked(useProgress).mockReturnValue({
+    state: emptyState(),
+    isLoaded: true,
+    record: vi.fn(),
+  } as unknown as ReturnType<typeof useProgress>);
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  vi.clearAllMocks();
+});
+
+const settings = (minutes: number | null) =>
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(() => Promise.resolve(Response.json({ minutes, retention: 0.9 }))),
+  );
+
+describe("session route", () => {
+  it("starts with the saved minutes, so a reload keeps the choice", async () => {
+    signedIn(false);
+    settings(15);
+    render(<SessionEntry />);
+    await waitFor(() => {
+      expect(createSessionController).toHaveBeenCalledTimes(1);
+    });
+    expect(vi.mocked(createSessionController).mock.calls[0]?.[0]).toMatchObject({
+      minutes: 15,
+      content: CONTENT,
+    });
+    expect(screen.getByRole("button", { name: "Practice these" })).toBeTruthy();
+  });
+
+  it("starts with an open session when that is the saved choice", async () => {
+    signedIn(false);
+    settings(null);
+    render(<SessionEntry />);
+    await waitFor(() => {
+      expect(createSessionController).toHaveBeenCalledTimes(1);
+    });
+    expect(vi.mocked(createSessionController).mock.calls[0]?.[0].minutes).toBeNull();
+  });
+
+  it("defaults to 10 minutes when the settings cannot be read", async () => {
+    signedIn(true);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => Promise.resolve(new Response("no", { status: 500 }))),
+    );
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    render(<SessionEntry />);
+    await waitFor(() => {
+      expect(createSessionController).toHaveBeenCalledTimes(1);
+    });
+    expect(vi.mocked(createSessionController).mock.calls[0]?.[0].minutes).toBe(10);
+  });
+
+  it("sends a signed-out visitor home", () => {
+    vi.mocked(authClient.useSession).mockReturnValue({
+      data: null,
+      isPending: false,
+    } as unknown as ReturnType<typeof authClient.useSession>);
+    settings(10);
+    render(<SessionEntry />);
+    expect(replace).toHaveBeenCalledWith("/");
+    expect(createSessionController).not.toHaveBeenCalled();
+  });
+});
