@@ -7,7 +7,7 @@ const NOTE =
 export function WeakSkills({ skills }: { skills: readonly WeakSkill[] }) {
   return (
     <>
-      <p className="mt-2 mb-0 text-left text-base font-bold">Needs practice</p>
+      <h2 className="mt-2 mb-0 text-left text-base font-bold">Needs practice</h2>
       {skills.length === 0 ? (
         <p className={NOTE}>
           Your weak spots show up here after a few sessions. Until then, everything counts as new.

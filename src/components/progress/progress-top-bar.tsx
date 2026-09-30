@@ -27,12 +27,13 @@ export function ProgressTopBar({ backHref, todayHref, progressHref, streak }: Pr
           >
             <HomeIcon name="back" />
           </a>
-          <span className="flex-1 text-left font-bold">Progress</span>
+          <h1 className="flex-1 text-left font-bold">Progress</h1>
         </div>
       </header>
       <header className="hidden px-6 py-4 lg:block">
         <div className="mx-auto flex w-full max-w-(--w-page) items-center justify-between gap-3">
           <Wordmark />
+          <h1 className="sr-only">Progress</h1>
           <div className="flex items-center gap-2">
             <nav aria-label="Main" className="flex gap-1">
               <a href={todayHref} className={NAV}>

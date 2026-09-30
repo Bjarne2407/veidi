@@ -29,6 +29,18 @@ describe("ProgressPage for a returning learner", () => {
     }
   });
 
+  it("has one h1 and h2 section headings", () => {
+    render(<ProgressPage {...returningLearner} />);
+    // jsdom ignores CSS, so both h1s are in the tree; Tailwind shows one per breakpoint.
+    const h1s = screen.getAllByRole("heading", { level: 1, name: "Progress" });
+    expect(h1s.map((h) => h.closest("header")?.className.includes("lg:hidden"))).toEqual([
+      true,
+      false,
+    ]);
+    expect(screen.getByRole("heading", { level: 2, name: "Needs practice" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Units" })).toBeTruthy();
+  });
+
   it("shows the three stats", () => {
     render(<ProgressPage {...returningLearner} />);
     expect(screen.getByText("86").nextSibling?.textContent).toBe("phrases learned");

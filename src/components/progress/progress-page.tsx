@@ -47,7 +47,7 @@ export function ProgressPage(props: ProgressPageProps) {
           <WeakSkills skills={props.weakSkills} />
         </div>
         <div className="grid content-start gap-4">
-          <p className="mt-2 mb-0 text-left text-base font-bold">Units</p>
+          <h2 className="mt-2 mb-0 text-left text-base font-bold">Units</h2>
           <ul aria-label="Units" className="m-0 grid list-none gap-2 p-0">
             {props.units.map((u) => (
               <UnitRow key={u.number} unit={u} />
