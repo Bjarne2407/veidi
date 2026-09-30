@@ -1,81 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import type { Content, Item } from "@/contracts/content";
-import { eventSchema, type ProgressEvent } from "@/contracts/events";
+import { eventSchema } from "@/contracts/events";
 import { type CardState, progressStateSchema } from "@/contracts/progress";
+import {
+  AT,
+  CONTENT,
+  deepFreeze,
+  LATER,
+  lessonEvent,
+  nextId,
+} from "@/domain/__fixtures__/reducer-content";
 import { apply, emptyState } from "@/domain/reducer";
-
-const item = (id: string, fields: Partial<Item> = {}): Item => ({
-  id,
-  et: `et ${id}`,
-  en: `en ${id}`,
-  tags: ["g:test"],
-  words: [],
-  ...fields,
-});
-
-const CONTENT: Content = {
-  units: [
-    {
-      unit: 1,
-      title: "Unit 1",
-      goal: "Say hello",
-      lessons: [
-        {
-          id: "u01-1",
-          title: "Hello",
-          situation: "Meeting someone",
-          grammar: "<p>none</p>",
-          items: [item("u01-tere"), item("u01-aitah"), item("u01-old", { removed: true })],
-          shadow: [],
-        },
-      ],
-      dialogue: {
-        id: "u01-dialogue",
-        title: "Café",
-        lines: [{ who: "A", et: "Tere!", en: "Hello!" }],
-        questions: [],
-      },
-    },
-    {
-      unit: 2,
-      title: "Unit 2",
-      goal: "Order coffee",
-      lessons: [
-        {
-          id: "u02-1",
-          title: "Coffee",
-          situation: "At a café",
-          grammar: "<p>none</p>",
-          items: [item("u02-kohv")],
-          shadow: [],
-        },
-      ],
-    },
-  ],
-  tags: {},
-};
-
-// 2026-09-30 02:30 UTC: 05:30 in Tallinn (+180), 21:30 the evening before at -300.
-const AT = Date.UTC(2026, 8, 30, 2, 30);
-const LATER = AT + 3_600_000;
-
-let seq = 0;
-const nextId = (): string =>
-  `01923b4c-5d6e-7${(seq++).toString(16).padStart(3, "0")}-8abc-0123456789ab`;
-
-function lessonEvent(ref: string, at = AT, offsetMin = 180): ProgressEvent {
-  return eventSchema.parse({ id: nextId(), at, offsetMin, kind: "lesson", ref, data: {} });
-}
-
-// Recursively freezes, so any mutation of the input throws in strict mode.
-function deepFreeze<T>(value: T): T {
-  if (value && typeof value === "object") {
-    for (const child of Object.values(value)) deepFreeze(child);
-    Object.freeze(value);
-  }
-  return value;
-}
 
 describe("emptyState", () => {
   it("has no cards, tags, days, lessons, dialogues or speed samples", () => {
@@ -196,11 +131,6 @@ describe("apply for lesson events", () => {
 
 describe("apply for kinds not handled yet", () => {
   const events = [
-    {
-      kind: "answer",
-      ref: "u01-tere",
-      data: { mode: "tiles", result: "ok", rating: 3, ms: 1200 },
-    },
     { kind: "sound", ref: "s:length", data: { isCorrect: true } },
     { kind: "dialogue", ref: "u01-dialogue", data: { score: 1, of: 1 } },
     { kind: "time", ref: "session", data: { ms: 60_000 } },
