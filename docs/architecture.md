@@ -38,7 +38,9 @@ the engineering rules are in `docs/standards.md`.
   replays. Nothing overwrites anything.
 - Guest to account: Better Auth anonymous plugin's link hook moves the
   guest's events to the account. If the account already has events, the
-  histories are merged the same way.
+  histories are merged the same way. A guest can learn for their first day
+  only: after the first session a skippable "save your progress" prompt,
+  from the next day (4 am rollover) the same screen is a gate (A4).
 - FSRS: `ts-fsrs` (official TypeScript implementation, FSRS-6) behind a thin
   `src/domain/srs.ts`, so the planner never sees library types. Settings as today:
   retention 0.9, learning steps 1 and 10 min, relearning 10 min, the old
@@ -51,8 +53,9 @@ the engineering rules are in `docs/standards.md`.
   translation is wrong, audio sounds wrong, app bug, other. Context is
   filled in automatically: item ID, exercise type, what the user typed,
   page, app version (git commit). A report button on every phrase plus a
-  general "Feedback" entry in the footer. Each report also emails Bjarne
-  through Brevo. Content reports feed the validation stage of that unit;
+  general "Feedback" entry in the footer. Each report also sends Bjarne a
+  short notification email ("New report, see /admin") without the report's
+  content (P9). Content reports feed the validation stage of that unit;
   the fix is a content diff, then `resolved_at` is set.
 - Guest linking gotcha: Better Auth deletes the anonymous user when it links
   an account. `onLinkAccount({ anonymousUser, newUser })` moves the guest's
@@ -67,11 +70,13 @@ the engineering rules are in `docs/standards.md`.
 - Admin: Better Auth `admin` plugin, Bjarne via `adminUserIds`. `/admin`
   only for role `admin`. Aggregations in SQL in server components; one
   shadcn chart (Recharts v3) in a client component.
-- Retention: guests deleted after 60 days without activity. Saved accounts
+- Retention: guests deleted after 30 days without activity. Saved accounts
   deleted after 12 months without activity, with a warning email 2 weeks
   before. Reports go with the account. "Delete my account" is immediate.
   A daily Cloudflare cron trigger does this, built after the public launch (the
   first deletion is due in December at the earliest).
+- Sessions don't store IP address or user agent: a session create hook
+  blanks both (L8). Rate limiting reads the IP from the request.
 - Login: Better Auth `emailOTP` plugin. 6-digit code, valid 10 minutes,
   limited attempts per code. Rate limit sends per email and per IP so the
   form can't be used to spam strangers or burn the Brevo quota.
@@ -105,6 +110,8 @@ the engineering rules are in `docs/standards.md`.
 - Security: auth is checked in every route handler and on the admin page,
   never only in `proxy.ts` (Next 16's middleware). Keep Next.js and Better
   Auth on their latest patch versions; both had critical fixes in 2025–26.
-- Backups: Neon Free only keeps 6 hours of history. A daily `pg_dump` in a
-  scheduled GitHub Actions job keeps our own copy (encrypted, private).
-  It can't run inside a Worker.
+- Backups: Neon's restore history (6 hours on Free) plus a manual Neon
+  snapshot before risky changes (a migration, a release touching guest
+  linking or deletion). No GitHub backup job: GitHub's DPA doesn't cover
+  free accounts. Before the public launch, decide on Neon Launch with
+  daily snapshots kept 30 days (A2).

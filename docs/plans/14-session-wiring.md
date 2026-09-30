@@ -27,8 +27,11 @@ the summary and progress page show real state.
    budget → verify: unit test driving a fake 5-minute session to the
    summary.
 2. First visit: no picker, Start → anonymous sign-in → lesson 1 → after it
-   the save-your-progress prompt (from 08) → verify: component test with
-   mocked auth client.
+   the save-your-progress prompt (from 08), skippable that day. From the
+   next day (4 am rollover, first event's day key) a guest sees the same
+   screen as a gate before anything else, with a quiet "I already have an
+   account" (A4) → verify: component test with mocked auth client,
+   including a guest whose first event was yesterday.
 3. Home and session routes wired; minutes choice saved to settings →
    verify: reload keeps the choice.
 4. Summary and progress routes wired to real state; word of the day from
