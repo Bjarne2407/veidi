@@ -29,6 +29,7 @@ IDs: **P** product, **A** architecture, **L** legal and operations,
 | P11 | Round 5 Beta screens and all of round 6 (living penguin, flower meter, kannel sounds, link preview) ship in the beta. **2026-09-30** | First impression; the story for people is in [story](story.md) | [design spec](design/spec.md) |
 | P12 | "Download my data" ships in the beta, not only before the public launch. **2026-09-30** | It's small, the design has it, and access requests are self-service from day one | [plan 08](plans/08-account-link-delete.md) |
 | P13 | Out for now: placement test, leaderboards, XP, friends, reminders/push, native apps, user-editable content, analytics beyond the admin page | Only if people ask for them after the beta | [product](product.md#milestones) |
+| P14 | The English side of the course and the app is American English (spelling and word choice), for all current and future content. **2026-09-30** | What Duolingo teaches and what most learners read online; Bjarne's preference | [blocked.md C7 english-variety](plans/blocked.md) |
 
 ## Architecture
 
@@ -38,7 +39,7 @@ IDs: **P** product, **A** architecture, **L** legal and operations,
 | A2 | Cloudflare Workers Free via OpenNext + Neon Postgres Free (Frankfurt) + Brevo Free. Fallback Workers Paid, plan B Railway | Free, all three include a DPA on the free plan, domain already at Cloudflare | [architecture](architecture.md), [plan 19](plans/19-hosting.md) |
 | A3 | Build and test locally first; accounts and the hosting gate on Wed or Thu. **2026-09-30** | No accounts yet; nothing in the build needs them | [plan 19](plans/19-hosting.md) |
 | A4 | Login: guest first, save later with email + 6-digit one-time code. No Google | Nobody leaves at a signup wall. A code works inside an installed PWA, a magic link opens Safari. Less data, one processor fewer | [architecture](architecture.md) |
-| A5 | Sessions 90 days, rolling | People who come back weekly never see the code screen again | [architecture](architecture.md) |
+| A5 | Sessions 90 days, rolling, in the database and the browser cookie. Only `sign-in` email codes are accepted; the code proves the address, no separate verification. Admin sessions get a shorter limit (or a fresh code before admin actions) in plan 16. **2026-09-30** | People who come back weekly never see the code screen again. Matches Notion; a fixed expiry interrupts daily learners for little gain. A second code type only added an account-existence timing leak | [architecture](architecture.md), [blocked.md 03](plans/blocked.md) |
 | A6 | Email via Brevo (French company, EU data) on veidi.app, behind one `src/server/mail.ts` | No US transfer for users' email addresses. Free 300/day. Swapping provider is a one-file change | [architecture](architecture.md) |
 | A7 | Server code: Route Handlers under `app/api/*` with Zod for every mutation. No Server Actions, enforced by lint | Every Server Action is a public POST endpoint easy to forget to protect; CVE-2025-55182; the sync needs plain HTTP anyway; stays usable for a native app | [architecture](architecture.md) |
 | A8 | Progress is an append-only event log, replayed on the client by a reducer | No sync conflicts, guest merge is a union, retries are safe, per-user FSRS optimisation later needs the full history | [architecture](architecture.md) |
@@ -48,6 +49,7 @@ IDs: **P** product, **A** architecture, **L** legal and operations,
 | A12 | Audio from TartuNLP Neurokõne, generated once at build time, credited | MIT-licensed API code and models; no terms restrict this use. Fallback: run the open model ourselves | [content](content.md) |
 | A13 | Kannel sounds made in the browser (Web Audio, Karplus-Strong), no audio files. **2026-09-30** | Feels handmade, costs nothing to ship | [design spec](design/spec.md#round-6-feel-agreed-2026-09-30-ships-in-the-beta) |
 | A14 | UI kit: Tailwind + shadcn/ui. Install as a PWA | Accessible basics without building them; feels like an app, no app store | [architecture](architecture.md) |
+| A15 | Every progress event stores the UTC offset (minutes) of the moment it happened; day counting (4 am rollover) uses it, not the device's zone. Contract change after 00, landed as its own PR (#36) before 05. The card does not store the last review's offset; the rare one-day difference after a 4–5 am review plus a clock change or trip is accepted. **2026-09-30** | Replaying one log on any device gives the same days, due dates and streak, also when travelling | [blocked.md 01 srs · 04:40](plans/blocked.md) |
 
 ## Legal and operations
 
