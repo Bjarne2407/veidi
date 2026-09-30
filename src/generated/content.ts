@@ -11636,7 +11636,7 @@ export const content = {
           {
             "who": "Mart",
             "et": "Minu õel on laupäeval sünnipäev.",
-            "en": "My sister has her birthday on Saturday."
+            "en": "It's my sister's birthday on Saturday."
           },
           {
             "who": "Hana",
