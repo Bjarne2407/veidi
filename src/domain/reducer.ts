@@ -7,6 +7,7 @@ import type {
   AnswerEvent,
   AnswerMode,
   AnswerResult,
+  DialogueEvent,
   LessonEvent,
   ProgressEvent,
 } from "@/contracts/events";
@@ -191,6 +192,14 @@ function applyAnswer(state: ProgressState, event: AnswerEvent, index: Index): Pr
   };
 }
 
+// A finished dialogue quiz replaces any earlier result for that dialogue.
+function applyDialogue(state: ProgressState, event: DialogueEvent, index: Index): ProgressState {
+  if (!index.dialogues.has(event.ref)) return state;
+  const { score, of } = event.data;
+  const day = dayKey(event.at, event.offsetMin);
+  return { ...state, dialogues: { ...state.dialogues, [event.ref]: { day, score, of } } };
+}
+
 export function apply(state: ProgressState, event: ProgressEvent, content: Content): ProgressState {
   const index = indexOf(content);
   switch (event.kind) {
@@ -200,11 +209,15 @@ export function apply(state: ProgressState, event: ProgressEvent, content: Conte
     case "answer": {
       return applyAnswer(state, event, index);
     }
-    // TODO(05): sound, dialogue and time events (step 4).
-    case "sound":
-    case "dialogue":
+    case "sound": {
+      return { ...state, tags: bumpTags(state.tags, [event.ref], event.data.isCorrect ? 1 : 0) };
+    }
+    case "dialogue": {
+      return applyDialogue(state, event, index);
+    }
     case "time": {
-      return state;
+      const key = dayKey(event.at, event.offsetMin);
+      return { ...state, days: bumpDay(state.days, key, "practiceMs", event.data.ms) };
     }
   }
 }
