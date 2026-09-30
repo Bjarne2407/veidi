@@ -5,9 +5,10 @@
     "src/domain/srs.ts",
     "src/client/env.ts",
     "src/test/**/*.ts",
-    "eslint/**/*.mjs"
+    "eslint/**/*.mjs",
+    "scripts/content/*.ts"
   ],
-  "project": ["src/**/*.{ts,tsx}", "eslint/**/*.{ts,mjs}"],
+  "project": ["src/**/*.{ts,tsx}", "eslint/**/*.{ts,mjs}", "scripts/**/*.ts"],
   "ignoreDependencies": [
     "@axe-core/playwright",
     "@base-ui/react",
@@ -23,7 +24,6 @@
     "shadcn",
     "tailwindcss",
     "ts-fsrs",
-    "tsx",
     "tw-animate-css"
   ]
 }

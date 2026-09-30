@@ -1,0 +1,180 @@
+import { describe, expect, it } from "vitest";
+
+import { type RawUnit, validateContent } from "./validate";
+
+const tags = { "g:olema": "olema", "t:food": "Food", "s:o-oo": "o and õ" };
+
+type Obj = Record<string, unknown>;
+
+function item(id: string, extra: Obj = {}): Obj {
+  return { id, et: "Ma olen siin", en: "I am here", tags: ["g:olema"], words: ["olema"], ...extra };
+}
+
+function unit(n: number, lessonId: string, items: Obj[], extra: Obj = {}): Obj {
+  return {
+    unit: n,
+    title: "T",
+    goal: "G",
+    lessons: [
+      {
+        id: lessonId,
+        title: "L",
+        situation: "S",
+        grammar: "<p>g</p>",
+        items,
+        shadow: [],
+        ...extra,
+      },
+    ],
+  };
+}
+
+function run(units: Obj[], t: unknown = tags): string[] {
+  const raw: RawUnit[] = units.map((data, i) => ({
+    name: `unit-${String(i + 1).padStart(2, "0")}`,
+    data,
+  }));
+  return validateContent(raw, t);
+}
+
+describe("validateContent", () => {
+  it("accepts a valid unit and zero units", () => {
+    expect(run([unit(1, "hello", [item("i-one")])])).toEqual([]);
+    expect(run([])).toEqual([]);
+  });
+
+  it("reports a wrong unit number", () => {
+    expect(run([unit(2, "hello", [item("i-one")])])).toEqual([
+      "unit-01 / unit: expected unit number 1, got 2",
+    ]);
+  });
+
+  it("reports a file name that does not match its position", () => {
+    const errors = validateContent(
+      [{ name: "unit-03", data: unit(1, "hello", [item("a")]) }],
+      tags,
+    );
+    expect(errors).toEqual(["unit-03 / file: expected the file name unit-01"]);
+  });
+
+  it("reports a duplicate lesson id across units", () => {
+    expect(run([unit(1, "hello", [item("a")]), unit(2, "hello", [item("b")])])).toEqual([
+      "unit-02 / hello: duplicate lesson id",
+    ]);
+  });
+
+  it("reports a duplicate item id across units", () => {
+    expect(run([unit(1, "one", [item("a")]), unit(2, "two", [item("a")])])).toEqual([
+      "unit-02 / a: duplicate item id",
+    ]);
+  });
+
+  it("reports a sound pair with a tag that is not in tags.json", () => {
+    const pairs = [
+      {
+        tag: "s:missing",
+        words: [
+          { et: "a", en: "a" },
+          { et: "b", en: "b" },
+        ],
+      },
+    ];
+    expect(run([unit(1, "one", [item("a")], { sound: { note: "n", pairs } })])).toEqual([
+      "unit-01 / one: sound pair has unknown tag s:missing",
+    ]);
+  });
+
+  it("reports a sound pair tag that is not an s: tag", () => {
+    const pairs = [
+      {
+        tag: "g:olema",
+        words: [
+          { et: "a", en: "a" },
+          { et: "b", en: "b" },
+        ],
+      },
+    ];
+    const errors = run([unit(1, "one", [item("a")], { sound: { note: "n", pairs } })]);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(/^unit-01 \/ one: sound\.pairs\.0\.tag: /);
+  });
+
+  it("reports a sound pair without exactly two words", () => {
+    const pairs = [{ tag: "s:o-oo", words: [{ et: "a", en: "a" }] }];
+    const errors = run([unit(1, "one", [item("a")], { sound: { note: "n", pairs } })]);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(/^unit-01 \/ one: sound\.pairs\.0\.words: /);
+  });
+
+  it("reports an item tag that is not in tags.json", () => {
+    expect(run([unit(1, "one", [item("a", { tags: ["g:nope"] })])])).toEqual([
+      "unit-01 / a: unknown or sound tag g:nope",
+    ]);
+  });
+
+  it("reports a sound tag on an item", () => {
+    expect(run([unit(1, "one", [item("a", { tags: ["s:o-oo"] })])])).toEqual([
+      "unit-01 / a: unknown or sound tag s:o-oo",
+    ]);
+  });
+
+  it("reports a cloze that is not a whole word in et", () => {
+    expect(run([unit(1, "one", [item("a", { cloze: "ol", hint: "be" })])])).toEqual([
+      "unit-01 / a: cloze 'ol' is not a word in 'Ma olen siin'",
+    ]);
+  });
+
+  it("accepts a cloze next to Estonian letters only as a whole word", () => {
+    const ok = item("a", { et: "Ta on õpilane", cloze: "õpilane", hint: "student" });
+    const bad = item("b", { et: "Ta on õpilane", cloze: "pilane", hint: "student" });
+    expect(run([unit(1, "one", [ok, bad])])).toEqual([
+      "unit-01 / b: cloze 'pilane' is not a word in 'Ta on õpilane'",
+    ]);
+  });
+
+  it("reports a cloze without a hint", () => {
+    expect(run([unit(1, "one", [item("a", { cloze: "olen" })])])).toEqual([
+      "unit-01 / a: cloze without hint",
+    ]);
+  });
+
+  it("reports a dialogue line missing a field", () => {
+    const u = {
+      ...unit(1, "one", [item("a")]),
+      dialogue: {
+        id: "dlg",
+        title: "D",
+        lines: [{ who: "A", et: "Tere" }],
+        questions: [],
+      },
+    };
+    const errors = run([u]);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(/^unit-01 \/ dlg: lines\.0\.en: /);
+  });
+
+  it("reports a dialogue answer index out of range", () => {
+    const u = {
+      ...unit(1, "one", [item("a")]),
+      dialogue: {
+        id: "dlg",
+        title: "D",
+        lines: [{ who: "A", et: "Tere", en: "Hi" }],
+        questions: [{ q: "Who?", options: ["A", "B"], answer: 2 }],
+      },
+    };
+    expect(run([u])).toEqual(["unit-01 / dlg: questions.0: answer index out of range"]);
+  });
+
+  it("reports schema errors against the nearest item id", () => {
+    const errors = run([unit(1, "one", [item("a", { en: "" })])]);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(/^unit-01 \/ a: en: /);
+  });
+
+  it("reports a malformed tags file", () => {
+    const errors = run([], { "bad tag": "x" });
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(/^tags \/ /);
+  });
+});
