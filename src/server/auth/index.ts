@@ -14,6 +14,7 @@ import { env } from "@/server/env";
 import { sendMail } from "@/server/mail";
 
 import { consumeCookieInvite, gateUserCreate } from "./invite-gate";
+import { onLinkAccount } from "./link";
 import { OTP_ALLOWED_ATTEMPTS, OTP_LENGTH, OTP_TTL_SECONDS, otpEmail } from "./otp-email";
 import {
   CLOSED_OTP_PATHS,
@@ -84,7 +85,7 @@ export const auth = betterAuth({
     },
   },
   plugins: [
-    anonymous(),
+    anonymous({ onLinkAccount }),
     admin({ adminUserIds: env.ADMIN_USER_IDS }),
     emailOTP({
       otpLength: OTP_LENGTH,
