@@ -8139,13 +8139,13 @@ export const content = {
           },
           {
             "who": "Kadri",
-            "et": "Ta on kaheksa aastat vana. Aga sinu pere? Kas nad elavad Iirimaal?",
-            "en": "He's eight. And your family? Do they live in Ireland?"
+            "et": "Ta on kaheksa aastat vana. Aga sinu pere? Kas nad elavad Nigeerias?",
+            "en": "He's eight. And your family? Do they live in Nigeria?"
           },
           {
             "who": "Daniel",
-            "et": "Minu ema ja isa elavad Iirimaal, aga minu õde elab siin Tartus. Tal on väike tütar.",
-            "en": "My mum and dad live in Ireland, but my sister lives here in Tartu. She has a little daughter."
+            "et": "Minu ema ja isa elavad Nigeerias, aga minu õde elab siin Tartus. Tal on väike tütar.",
+            "en": "My mum and dad live in Nigeria, but my sister lives here in Tartu. She has a little daughter."
           },
           {
             "who": "Kadri",
@@ -8210,7 +8210,7 @@ export const content = {
             "q": "Where do Daniel's parents live?",
             "options": [
               "In Tartu",
-              "In Ireland",
+              "In Nigeria",
               "On Saaremaa"
             ],
             "answer": 1
@@ -12641,8 +12641,8 @@ export const dialogueAudio = {
     "/audio/affbb1705960.m4a",
     "/audio/4e868a6d871e.m4a",
     "/audio/54c29afb3024.m4a",
-    "/audio/184c3467821d.m4a",
-    "/audio/2a074e6ae1dc.m4a",
+    "/audio/6133f30c9af2.m4a",
+    "/audio/b90ccb36ee56.m4a",
     "/audio/4bd1eb7b47c2.m4a",
     "/audio/22af8d222f2a.m4a",
     "/audio/a058288d5420.m4a",

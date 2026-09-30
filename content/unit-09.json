@@ -572,13 +572,13 @@
       { "who": "Daniel", "et": "Kui vana sinu poeg on?", "en": "How old is your son?" },
       {
         "who": "Kadri",
-        "et": "Ta on kaheksa aastat vana. Aga sinu pere? Kas nad elavad Iirimaal?",
-        "en": "He's eight. And your family? Do they live in Ireland?"
+        "et": "Ta on kaheksa aastat vana. Aga sinu pere? Kas nad elavad Nigeerias?",
+        "en": "He's eight. And your family? Do they live in Nigeria?"
       },
       {
         "who": "Daniel",
-        "et": "Minu ema ja isa elavad Iirimaal, aga minu õde elab siin Tartus. Tal on väike tütar.",
-        "en": "My mum and dad live in Ireland, but my sister lives here in Tartu. She has a little daughter."
+        "et": "Minu ema ja isa elavad Nigeerias, aga minu õde elab siin Tartus. Tal on väike tütar.",
+        "en": "My mum and dad live in Nigeria, but my sister lives here in Tartu. She has a little daughter."
       },
       { "who": "Kadri", "et": "Väga tore!", "en": "That's lovely!" },
       {
@@ -625,7 +625,7 @@
       },
       {
         "q": "Where do Daniel's parents live?",
-        "options": ["In Tartu", "In Ireland", "On Saaremaa"],
+        "options": ["In Tartu", "In Nigeria", "On Saaremaa"],
         "answer": 1
       },
       {
