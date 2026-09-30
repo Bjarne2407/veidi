@@ -1,8 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 
 import { FirstVisit } from "@/components/home/first-visit";
+import { Home } from "@/components/home/home";
+import { DEFAULT_MINUTES, type Minutes } from "@/components/home/minutes-picker";
 
 function Section({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -17,9 +19,30 @@ const noop = () => undefined;
 
 /** Home and progress screens with fixture props. Later steps add more sections. */
 export function HomeScreens() {
+  const [minutes, setMinutes] = useState<Minutes>(DEFAULT_MINUTES);
   return (
-    <Section label="First visit">
-      <FirstVisit onStart={noop} onHaveProgress={noop} />
-    </Section>
+    <>
+      <Section label="First visit">
+        <FirstVisit onStart={noop} onHaveProgress={noop} />
+      </Section>
+      <Section label="Home">
+        <Home
+          streakDays={4}
+          streakPetals={4}
+          dueCount={12}
+          hasNewLesson
+          minutes={minutes}
+          onMinutesChange={setMinutes}
+          onStart={noop}
+          wordOfTheDay={{ et: "pood", en: "shop", unit: 4 }}
+          todayHref="#"
+          progressHref="#"
+          settingsHref="#"
+          reportHref="#"
+          privacyHref="#"
+          impressumHref="#"
+        />
+      </Section>
+    </>
   );
 }

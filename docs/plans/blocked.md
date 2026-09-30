@@ -92,3 +92,9 @@ Question: Home's sub line has one mockup wording, "Welcome back. 12 reviews and 
 Options: a) derive grammatical variants from the same sentence ("12 reviews are ready.", "1 review and a new lesson are ready.", "A new lesson is ready.", plain "Welcome back." when nothing is due); b) wait for copy.
 Recommendation: a. Same words, only number and the missing half change.
 State: worked around (a).
+
+## 13 home-progress-screens · 2026-09-30 10:20
+Question: Home's word of the day in round 5 has one round speaker button. The kit's `AudioButton` (04, `src/components/kit/`, not owned by 13) always renders the play and "slow" pair.
+Options: a) use the kit pair as is; b) 04's owner adds a `slow={false}` prop so home can show the single button; c) 13 draws its own single button.
+Recommendation: b, as a small follow-up to the kit; until then a.
+State: worked around (a).
