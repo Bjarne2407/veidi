@@ -19,7 +19,7 @@ can't be checked, the review lens named in the last column catches it.
 | D4 | **TypeScript at maximum**: `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`. No `any`, no `as` casts outside tests and Zod boundaries, no non-null `!` |
 | D6 | **Tests**: Vitest for domain and route handlers (handlers against Docker Postgres, one database per worktree), Playwright + axe on iPhone and Pixel viewports from plan 18. Coverage floor 90% lines and branches on `src/domain` only |
 | D7 | **Errors**: Zod at every boundary (request, env, content, IndexedDB read). Domain throws only on broken invariants. Route handlers return `{ error: code }` with a status from one helper |
-| D9 | **Review**: four lenses (correctness, security, tests, design for UI PRs), each a fresh `claude -p` session that sees only the diff and the plan file. Findings are `blocking` or `note`. At most 2 fix rounds, then `docs/plans/blocked.md` |
+| D9 | **Review**: four lenses (correctness, security, tests, design for UI PRs), each a fresh `claude -p` session that sees only the diff and the plan file. Findings are `blocking` or `note`. At most 2 fix rounds (a third per E9), then `docs/plans/blocked.md` |
 | D10 | **Git**: branch `pr/NN-slug`, worktree `.claude/worktrees/NN-slug`, squash merge, PR title is the conventional commit. Scopes: `domain`, `server`, `client`, `ui`, `app`, `content`, `harness`, `test` |
 | D11 | **Runtime**: Node 24 LTS in `.nvmrc` and `engines`, pnpm pinned via `packageManager`, CI uses the same |
 | — | **Orchestrator**: 4 workers at most, auto-merge on green, critical path first |
@@ -63,6 +63,10 @@ can't be checked, the review lens named in the last column catches it.
   from a fallback, 1 correct tile answer → typing again. Cloze and
   dictation cards follow the same rule. FSRS rating for tile answers:
   correct = Good while the card is new, Hard after a fallback; wrong =
-  Again. Thresholds are named constants.
+  Again. Thresholds are named constants. Every tile build mixes in 2–3
+  wrong tiles from other phrases of the same lesson (P15).
+- **Typed modes** (P15): learning cards use the gap fill when the item has
+  one; review cards rotate gap fill ~40%, whole phrase ~35%, dictation ~25%,
+  picked deterministically from the card and its review count.
 - **Data export ships in the beta**: `GET /api/export` returns the user's
   events and settings as JSON; the Settings row "Download my data" uses it.

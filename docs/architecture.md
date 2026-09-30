@@ -73,8 +73,7 @@ the engineering rules are in `docs/standards.md`.
 - Retention: guests deleted after 30 days without activity. Saved accounts
   deleted after 12 months without activity, with a warning email 2 weeks
   before. Reports go with the account. "Delete my account" is immediate.
-  A daily Cloudflare cron trigger does this, built after the public launch (the
-  first deletion is due in December at the earliest).
+  A daily Cloudflare cron trigger does this; it lands before the beta (L4).
 - Sessions don't store IP address or user agent: a session create hook
   blanks both (L8). Rate limiting reads the IP from the request.
 - Login: Better Auth `emailOTP` plugin. 6-digit code, valid 10 minutes,
@@ -91,8 +90,9 @@ the engineering rules are in `docs/standards.md`.
   check, Zod validation, one DB write. If the admin page's server rendering
   goes over, it renders in the browser instead. Paid plan ($5/month) lifts
   both limits without code changes.
-- DB driver: Neon serverless driver (HTTP for single queries, WebSocket
-  pool for transactions such as the guest merge).
+- DB driver: one `pg` connection per request until plan 19; plan 19 picks
+  the production driver (Neon serverless driver or Hyperdrive) when the
+  accounts exist.
 - Email: Brevo HTTP API via `fetch` (no SMTP from Workers), sender
   hello@veidi.app, anonymous tracking, log retention 1 month. The inbox for
   hello@ is mailbox.org; MX to mailbox.org, one SPF record naming both,
