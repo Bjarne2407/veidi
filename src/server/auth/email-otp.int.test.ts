@@ -11,11 +11,20 @@ vi.mock("@/server/mail", () => ({ sendMail: vi.fn().mockResolvedValue(undefined)
 const ORIGIN = "http://localhost:3000";
 const EMAIL = "learner@example.com";
 
+// Each request gets its own IP so the default sign-in limit (3 per 10 s per IP)
+// does not hide the attempt limit these tests are about.
+let requestCount = 0;
+
 function post(path: string, body: unknown) {
+  requestCount += 1;
   return auth.handler(
     new Request(`${ORIGIN}/api/auth/${path}`, {
       method: "POST",
-      headers: { origin: ORIGIN, "content-type": "application/json" },
+      headers: {
+        origin: ORIGIN,
+        "content-type": "application/json",
+        "cf-connecting-ip": `10.0.0.${requestCount}`,
+      },
       body: JSON.stringify(body),
     }),
   );
