@@ -3,6 +3,7 @@
 import { type ReactNode, useState } from "react";
 
 import { authClient } from "@/client/auth-client";
+import { useDeviceSettings } from "@/client/use-device-settings";
 import { type UseProgress, useProgress } from "@/client/use-progress";
 
 import { CONTENT } from "./content";
@@ -41,6 +42,8 @@ function SignedIn({ userId, isGuest, children }: SignedInProps) {
 
 /** Resolves the auth session and progress for a route, with the day-one gate in front. */
 export function Learner({ signedOut, children }: LearnerProps) {
+  // Puts the saved theme and Sounds switch to work on every learner route.
+  useDeviceSettings();
   const { data, isPending } = authClient.useSession();
   if (isPending) return null;
   if (!data) return signedOut;

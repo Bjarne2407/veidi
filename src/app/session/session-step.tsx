@@ -20,6 +20,8 @@ interface SessionStepProps {
   run: Run;
   /** Whole minutes into the session, for the leave sheet. */
   minutes: number;
+  /** The flower meter's value, 0 to 1. */
+  progress: number;
   onEnd: () => void;
 }
 
@@ -36,13 +38,13 @@ function StepBody({ activity, item, run }: Pick<SessionStepProps, "activity" | "
   }
 }
 
-/** One activity under the top bar. The meter's value comes with the feel step. */
-export function SessionStep({ activity, item, run, minutes, onEnd }: SessionStepProps) {
+/** One activity under the top bar. */
+export function SessionStep({ activity, item, run, minutes, progress, onEnd }: SessionStepProps) {
   const [reporting, setReporting] = useState(false);
   return (
     <>
       <ExerciseScreen
-        progress={0}
+        progress={progress}
         minutes={minutes}
         onEnd={onEnd}
         onReport={() => {

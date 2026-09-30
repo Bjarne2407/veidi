@@ -15,6 +15,7 @@
 // their sum is the elapsed time up to the last advance. Zero-length slices are
 // skipped (the contract needs ms > 0). `end()` flushes the open slice when the
 // learner quits early.
+import type { Kannel } from "@/client/sound";
 import type {
   Activity,
   CardActivity,
@@ -51,6 +52,8 @@ export interface SessionControllerOptions {
   /** The device's UTC offset in minutes now: `0 - new Date(now()).getTimezoneOffset()` (A15). */
   offsetMin: () => number;
   onFeedback?: (feedback: AnswerFeedback) => void;
+  /** The kannel: each answer plays the next note up, a wrong one the low D and a reset. */
+  kannel?: Pick<Kannel, "playAnswer" | "resetRun">;
 }
 
 export interface CardOutcome {
@@ -110,6 +113,7 @@ class Controller implements SessionController {
     this.sess = newSession(o.now(), o.minutes);
     this.sliceStartMs = this.sess.startMs;
     this.shownAtMs = this.sess.startMs;
+    o.kannel?.resetRun();
     this.plan();
   }
 
@@ -192,12 +196,14 @@ class Controller implements SessionController {
     });
     this.log({ kind: "answer", ref: card.id, data: { mode, result, rating, ms, answer } });
     this.patch({ seen: new Set(this.sess.seen).add(card.id), lastTopic: topicOf(item) });
+    this.o.kannel?.playAnswer(result === "ok" ? "right" : result);
     this.o.onFeedback?.({ kind: "card", isCorrect: result !== "wrong" });
     return { result, rating, ms, item };
   }
 
   pickSound(isCorrect: boolean): void {
     this.log({ kind: "sound", ref: this.sound().tag, data: { isCorrect } });
+    this.o.kannel?.playAnswer(isCorrect ? "right" : "wrong");
     this.o.onFeedback?.({ kind: "sound", isCorrect });
   }
 

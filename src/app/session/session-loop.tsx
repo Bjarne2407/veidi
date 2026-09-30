@@ -4,8 +4,11 @@ import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 
 import { createSessionController } from "@/client/session-controller";
+import { kannel } from "@/client/sound";
+import { deviceSettings } from "@/client/use-device-settings";
 import type { UseProgress } from "@/client/use-progress";
 import type { Minutes } from "@/components/home/minutes-picker";
+import { vibrate } from "@/components/kit/vibrate";
 import type { ProgressState } from "@/contracts/progress";
 
 import { afterSessionHref } from "../_learner/after-session";
@@ -15,6 +18,7 @@ import { fromMinutes } from "../_learner/use-minutes";
 import { itemsById } from "./card-model";
 import type { Run } from "./run";
 import { SessionEnd } from "./session-end";
+import { sessionProgress } from "./session-progress";
 import { SessionShell } from "./session-shell";
 import { SessionStep } from "./session-step";
 
@@ -47,6 +51,10 @@ function SessionRound({ progress, start, minutes, isGuest, onKeepGoing }: RoundP
       record: progress.record,
       now: Date.now,
       offsetMin: () => deviceOffsetMin(Date.now()),
+      kannel,
+      onFeedback: ({ isCorrect }) => {
+        if (deviceSettings().vibration) vibrate(isCorrect ? "correct" : "wrong");
+      },
     }),
   );
   const [tick, setTick] = useState(() => ({ n: 0, at: Date.now() }));
@@ -58,7 +66,7 @@ function SessionRound({ progress, start, minutes, isGuest, onKeepGoing }: RoundP
   const activity = controller.current();
   const spent = Math.floor((tick.at - controller.session().startMs) / MINUTE_MS);
   return (
-    <SessionShell>
+    <SessionShell onGesture={kannel.unlock}>
       {activity ? (
         <SessionStep
           key={tick.n}
@@ -66,6 +74,7 @@ function SessionRound({ progress, start, minutes, isGuest, onKeepGoing }: RoundP
           item={activity.kind === "card" ? ITEMS.get(activity.id) : undefined}
           run={run}
           minutes={spent}
+          progress={sessionProgress(controller.session(), controller.events(), tick.at)}
           onEnd={() => {
             controller.end();
             router.push("/");

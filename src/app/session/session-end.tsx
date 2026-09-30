@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { useDeviceSettings } from "@/client/use-device-settings";
 import { ShadowingCard } from "@/components/exercise/shadowing-card";
 
 import { AUDIO, CONTENT } from "../_learner/content";
@@ -19,6 +20,7 @@ export function SessionEnd({
   onFinish: () => void;
   onKeepGoing: () => void;
 }) {
+  const { settings } = useDeviceSettings();
   const [lines] = useState(() => shadowLines(CONTENT, run.controller.session(), AUDIO));
   const [at, setAt] = useState(0);
   const line = lines[at];
@@ -27,6 +29,7 @@ export function SessionEnd({
     <ShadowingCard
       key={line.et}
       line={line}
+      autoplay={settings.autoPlay}
       onDone={() => {
         setAt(at + 1);
       }}

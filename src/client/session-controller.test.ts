@@ -1,13 +1,46 @@
 import { v7 as uuidv7 } from "uuid";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+import type * as Notes from "@/client/kannel-notes";
+import { SCALE, WRONG_NOTE } from "@/client/kannel-notes";
 import { createSessionController, type SessionController } from "@/client/session-controller";
+import { createKannel } from "@/client/sound";
 import type { CardActivity } from "@/contracts/activity";
 import { contentSchema } from "@/contracts/content";
 import { eventSchema, type ProgressEvent } from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
 import { emptyState, replay } from "@/domain/reducer";
 import { content as generated } from "@/generated/content";
+
+// The real note logic, with each pitch it picks recorded so the test can read them.
+const played = vi.hoisted(() => [] as number[]);
+vi.mock("@/client/kannel-notes", async (importOriginal) => {
+  const actual = await importOriginal<typeof Notes>();
+  return {
+    ...actual,
+    nextAnswer: (run: number, result: Parameters<typeof actual.nextAnswer>[1]) => {
+      const answer = actual.nextAnswer(run, result);
+      played.push(answer.freq);
+      return answer;
+    },
+  };
+});
+
+/** Just enough Web Audio for the kannel to run without sound. */
+function silentAudio(): AudioContext {
+  const node = { connect: vi.fn(), gain: { value: 0 }, frequency: { value: 0 }, type: "" };
+  const audio = {
+    state: "running",
+    sampleRate: 8000,
+    currentTime: 0,
+    destination: {},
+    createBuffer: () => ({ copyToChannel: vi.fn() }),
+    createBufferSource: () => ({ ...node, start: vi.fn(), buffer: undefined }),
+    createBiquadFilter: () => node,
+    createGain: () => node,
+  };
+  return audio as unknown as AudioContext;
+}
 
 const CONTENT = contentSchema.parse(generated);
 const FIRST_LESSON = CONTENT.units[0]?.lessons[0];
@@ -215,6 +248,29 @@ describe("session controller, other behaviour", () => {
     if (card?.kind !== "card") throw new Error("expected a card");
     c.answerCard(rightAnswer(card));
     expect(seen).toEqual([true]);
+  });
+
+  it("plays notes 1, 2, 3 for three right answers, then the low D for a wrong one", () => {
+    const r = rig(5, afterLessonOne());
+    const kannel = createKannel({ isEnabled: () => true, createContext: silentAudio });
+    const c = createSessionController({
+      content: CONTENT,
+      progress: afterLessonOne(),
+      minutes: 5,
+      now: () => r.clock.ms,
+      offsetMin: () => OFFSET_MIN,
+      record: (input) => stamped(input, r.clock.ms),
+      kannel,
+    });
+    played.length = 0;
+    for (const wrong of [false, false, false, true]) {
+      const card = c.current();
+      if (card?.kind !== "card") throw new Error("expected a card");
+      r.clock.ms += ANSWER_MS;
+      c.answerCard(wrong ? "kraaks" : rightAnswer(card));
+      c.next();
+    }
+    expect(played).toEqual([SCALE[0], SCALE[1], SCALE[2], WRONG_NOTE]);
   });
 
   it("throws when an action does not match the activity on screen", () => {

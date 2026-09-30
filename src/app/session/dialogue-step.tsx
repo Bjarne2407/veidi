@@ -1,5 +1,6 @@
 "use client";
 
+import { useDeviceSettings } from "@/client/use-device-settings";
 import { ListeningQuiz } from "@/components/exercise/listening-quiz";
 import type { DialogueActivity } from "@/contracts/activity";
 
@@ -19,10 +20,12 @@ function audioByLine(activity: DialogueActivity): Record<string, string> {
 
 /** The listening quiz. Dialogues are between named characters, so no line is "You". */
 export function DialogueStep({ activity, run }: { activity: DialogueActivity; run: Run }) {
+  const { settings } = useDeviceSettings();
   return (
     <ListeningQuiz
       dialogue={activity.dialogue}
       learner=""
+      autoplay={settings.autoPlay}
       audio={audioByLine(activity)}
       onDone={({ score, of }) => {
         // The event needs at least one question; a dialogue without any just moves on.
