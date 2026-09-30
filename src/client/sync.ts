@@ -1,0 +1,236 @@
+// Pushes the outbox to the server. Flushes on enqueue (debounced), when the
+// browser comes online, on an interval and when the page is hidden. Events
+// leave the queue only after a 2xx, and the server ignores duplicates, so a
+// retry or a double send is always safe.
+import { MAX_EVENTS_PER_BATCH, type PostEventsRequest } from "@/contracts/api";
+import type { ProgressEvent } from "@/contracts/events";
+
+import { type EventQueue, queue as sharedQueue } from "./queue";
+
+export type SyncState = "idle" | "syncing" | "retrying";
+
+export interface SyncStatus {
+  state: SyncState;
+  /** Events still in the outbox as of the last flush step. */
+  pending: number;
+}
+
+export interface SyncTarget {
+  addEventListener: (type: string, listener: () => void) => void;
+  removeEventListener: (type: string, listener: () => void) => void;
+}
+
+export interface SyncOptions {
+  queue?: EventQueue;
+  fetch?: typeof fetch;
+  target?: SyncTarget;
+  url?: string;
+  debounceMs?: number;
+  intervalMs?: number;
+  backoffBaseMs?: number;
+  backoffMaxMs?: number;
+}
+
+export interface Sync {
+  /** Call after enqueueing: schedules a debounced flush. */
+  notify: (event?: ProgressEvent) => void;
+  /** Sends everything pending in batches. Joins a flush already running. */
+  flush: () => Promise<void>;
+  start: () => void;
+  stop: () => void;
+  status: () => SyncStatus;
+  subscribe: (listener: (status: SyncStatus) => void) => () => void;
+}
+
+// Browsers cap keepalive request bodies at 64 KiB in total; stay under it.
+const KEEPALIVE_MAX_BYTES = 60_000;
+
+function utf8Bytes(text: string): number {
+  return new TextEncoder().encode(text).length;
+}
+
+function byAtThenId(a: ProgressEvent, b: ProgressEvent): number {
+  if (a.at !== b.at) return a.at - b.at;
+  return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+}
+
+function fitKeepalive(events: ProgressEvent[]): string | undefined {
+  let batch = events.slice(0, MAX_EVENTS_PER_BATCH);
+  let body = JSON.stringify({ events: batch } satisfies PostEventsRequest);
+  while (utf8Bytes(body) > KEEPALIVE_MAX_BYTES && batch.length > 1) {
+    batch = batch.slice(0, Math.floor(batch.length / 2));
+    body = JSON.stringify({ events: batch } satisfies PostEventsRequest);
+  }
+  return batch.length > 0 ? body : undefined;
+}
+
+interface Config {
+  queue: EventQueue;
+  doFetch: typeof fetch;
+  target: SyncTarget | undefined;
+  url: string;
+  debounceMs: number;
+  intervalMs: number;
+  backoffBaseMs: number;
+  backoffMaxMs: number;
+}
+
+class SyncEngine implements Sync {
+  private current: SyncStatus = { state: "idle", pending: 0 };
+  private readonly listeners = new Set<(status: SyncStatus) => void>();
+  private running: Promise<void> | undefined;
+  // Events known to be unacked, so pagehide can call fetch without awaiting IndexedDB.
+  private readonly snapshot = new Map<string, ProgressEvent>();
+  private failures = 0;
+  private started = false;
+  private debounceTimer: ReturnType<typeof setTimeout> | undefined;
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
+  private intervalTimer: ReturnType<typeof setInterval> | undefined;
+
+  constructor(private readonly c: Config) {}
+
+  status = (): SyncStatus => this.current;
+
+  subscribe = (listener: (status: SyncStatus) => void): (() => void) => {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  };
+
+  notify = (event?: ProgressEvent): void => {
+    if (event) this.snapshot.set(event.id, event);
+    clearTimeout(this.debounceTimer);
+    this.debounceTimer = setTimeout(() => {
+      void this.flush();
+    }, this.c.debounceMs);
+  };
+
+  flush = (): Promise<void> => {
+    this.running ??= this.run().finally(() => {
+      this.running = undefined;
+    });
+    return this.running;
+  };
+
+  start = (): void => {
+    if (this.started) return;
+    this.started = true;
+    this.c.queue.pending().then(this.remember, () => undefined);
+    this.c.target?.addEventListener("online", this.onOnline);
+    this.c.target?.addEventListener("pagehide", this.onHide);
+    this.intervalTimer = setInterval(() => {
+      void this.flush();
+    }, this.c.intervalMs);
+  };
+
+  stop = (): void => {
+    this.started = false;
+    this.c.target?.removeEventListener("online", this.onOnline);
+    this.c.target?.removeEventListener("pagehide", this.onHide);
+    clearInterval(this.intervalTimer);
+    clearTimeout(this.debounceTimer);
+    clearTimeout(this.retryTimer);
+  };
+
+  private readonly onOnline = (): void => {
+    void this.flush();
+  };
+
+  private readonly onHide = (): void => {
+    this.flushOnHide();
+  };
+
+  private readonly remember = (events: ProgressEvent[]): void => {
+    events.forEach((e) => this.snapshot.set(e.id, e));
+  };
+
+  private setStatus(next: SyncStatus): void {
+    this.current = next;
+    this.listeners.forEach((l) => {
+      l(next);
+    });
+  }
+
+  private async post(batch: ProgressEvent[]): Promise<void> {
+    const body = JSON.stringify({ events: batch } satisfies PostEventsRequest);
+    const res = await this.c.doFetch(this.c.url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+    });
+    if (!res.ok) throw new Error(`POST ${this.c.url} failed with ${res.status}`);
+  }
+
+  private scheduleRetry(): void {
+    this.failures += 1;
+    const delay = Math.min(this.c.backoffMaxMs, this.c.backoffBaseMs * 2 ** (this.failures - 1));
+    clearTimeout(this.retryTimer);
+    this.retryTimer = setTimeout(() => {
+      void this.flush();
+    }, delay);
+  }
+
+  private async drain(): Promise<void> {
+    for (;;) {
+      const events = await this.c.queue.pending();
+      this.remember(events);
+      if (events.length === 0) return;
+      const batch = events.slice(0, MAX_EVENTS_PER_BATCH);
+      await this.post(batch);
+      await this.c.queue.ack(batch.map((e) => e.id));
+      batch.forEach((e) => this.snapshot.delete(e.id));
+      this.setStatus({ state: "syncing", pending: events.length - batch.length });
+    }
+  }
+
+  // A rejected batch (400, 401, 5xx, network) is never dropped: losing an
+  // answer is worse than retrying. Every failure just backs off and tries again.
+  private async run(): Promise<void> {
+    clearTimeout(this.retryTimer);
+    this.setStatus({ ...this.current, state: "syncing" });
+    try {
+      await this.drain();
+      this.failures = 0;
+      this.setStatus({ state: "idle", pending: 0 });
+    } catch (error) {
+      console.warn("Event sync failed, will retry", error);
+      const pending = await this.c.queue.pending().then(
+        (e) => e.length,
+        () => this.current.pending,
+      );
+      this.setStatus({ state: "retrying", pending });
+      if (this.started) this.scheduleRetry();
+    }
+  }
+
+  // Runs while the page is going away, so it must call fetch in the same tick:
+  // it sends what fits of the in-memory snapshot with keepalive, never acks, and
+  // leaves the events queued (the server dedupes the resend). text/plain avoids
+  // a CORS preflight, which a keepalive request cannot do.
+  private flushOnHide(): void {
+    const body = fitKeepalive([...this.snapshot.values()].sort(byAtThenId));
+    if (body === undefined) return;
+    this.c
+      .doFetch(this.c.url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body,
+        keepalive: true,
+      })
+      .catch(() => undefined);
+  }
+}
+
+export function createSync(options: SyncOptions = {}): Sync {
+  return new SyncEngine({
+    queue: options.queue ?? sharedQueue(),
+    doFetch: options.fetch ?? ((...args: Parameters<typeof fetch>) => fetch(...args)),
+    target: options.target ?? (typeof window === "undefined" ? undefined : window),
+    url: options.url ?? "/api/events",
+    debounceMs: options.debounceMs ?? 1000,
+    intervalMs: options.intervalMs ?? 30_000,
+    backoffBaseMs: options.backoffBaseMs ?? 2000,
+    backoffMaxMs: options.backoffMaxMs ?? 60_000,
+  });
+}
