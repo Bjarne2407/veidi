@@ -4,7 +4,7 @@ import type { DayKey } from "@/contracts/progress";
 
 const HOUR_MS = 3_600_000;
 const DAY_MS = 86_400_000;
-export const DAY_ROLLOVER_HOUR = 4;
+const DAY_ROLLOVER_HOUR = 4;
 
 const pad2 = (n: number): string => String(n).padStart(2, "0");
 
