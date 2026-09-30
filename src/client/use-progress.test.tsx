@@ -28,6 +28,7 @@ afterEach(() => {
     q.close();
   });
   vi.restoreAllMocks();
+  vi.unstubAllEnvs();
 });
 
 class FakeServer {
@@ -84,8 +85,42 @@ describe("useProgress record", () => {
     expect(eventSchema.parse(event)).toEqual(event);
     expect(event.id[14]).toBe("7");
     expect(event.at).toBe(AT);
-    expect(event.offsetMin).toBe(-new Date(AT).getTimezoneOffset() || 0);
     expect(result.current.state.cards["u01-tere"]).toBeDefined();
+  });
+
+  it.each([
+    ["Europe/Tallinn", "2026-07-15T12:00:00Z", 180],
+    ["Europe/Tallinn", "2026-01-15T12:00:00Z", 120],
+    ["America/New_York", "2026-01-15T12:00:00Z", -300],
+    ["UTC", "2026-01-15T12:00:00Z", 0],
+  ])("stamps the %s offset for %s as %i minutes", async (zone, iso, expected) => {
+    vi.stubEnv("TZ", zone);
+    const server = new FakeServer();
+    const { result } = mount(server, freshQueue(), { now: () => Date.parse(iso) });
+    await waitFor(() => {
+      expect(result.current.isLoaded).toBe(true);
+    });
+    let event!: ProgressEvent;
+    act(() => {
+      event = result.current.record({ kind: "lesson", ref: "u01-1", data: {} });
+    });
+    expect(event.offsetMin).toBe(expected);
+    expect(Object.is(event.offsetMin, expected)).toBe(true);
+  });
+
+  it("sends an event recorded before the first load has finished", async () => {
+    const server = new FakeServer();
+    const queue = freshQueue();
+    const { result } = mount(server, queue, { now: () => AT });
+    expect(result.current.isLoaded).toBe(false);
+    let event!: ProgressEvent;
+    act(() => {
+      event = result.current.record({ kind: "lesson", ref: "u01-1", data: {} });
+    });
+    await waitFor(async () => {
+      expect(server.events).toEqual([event]);
+      expect(await queue.pending()).toEqual([]);
+    });
   });
 
   it("queues the event with its offset, then posts and acks it", async () => {

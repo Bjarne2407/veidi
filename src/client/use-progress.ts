@@ -53,7 +53,8 @@ function stamp(input: ProgressEventInput, at: number): ProgressEvent {
     ...input,
     id: uuidv7(),
     at,
-    offsetMin: -new Date(at).getTimezoneOffset(),
+    // `0 - x`, not `-x`: on a UTC device `-0` would survive IndexedDB but the server returns 0.
+    offsetMin: 0 - new Date(at).getTimezoneOffset(),
   });
 }
 
