@@ -1,0 +1,70 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { ExerciseTopBar } from "./exercise-top-bar";
+
+beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+function setup(props: { progress?: number; offline?: boolean } = {}) {
+  const onEnd = vi.fn();
+  const onReport = vi.fn();
+  render(
+    <ExerciseTopBar progress={0.2} minutes={6} onEnd={onEnd} onReport={onReport} {...props} />,
+  );
+  return { onEnd, onReport };
+}
+
+describe("exercise top bar", () => {
+  it("passes progress to the flower meter: 3 of 7 at three sevenths", () => {
+    setup({ progress: 3 / 7 });
+    const meter = screen.getByRole("progressbar");
+    expect(meter.getAttribute("aria-label")).toBe("3 of 7 petals");
+  });
+
+  it("shows no petals at the start and all seven at the end", () => {
+    setup({ progress: 0 });
+    expect(screen.getByRole("progressbar").getAttribute("aria-label")).toBe("0 of 7 petals");
+    cleanup();
+    setup({ progress: 1 });
+    expect(screen.getByRole("progressbar").getAttribute("aria-label")).toBe("7 of 7 petals");
+  });
+
+  it("shows the offline pill only when offline", () => {
+    setup();
+    expect(screen.queryByText("Offline")).toBeNull();
+    cleanup();
+    setup({ offline: true });
+    const pill = screen.getByRole("status");
+    expect(pill.getAttribute("role")).toBe("status");
+    const note = "Your answers are kept on this device and sent when you're back online.";
+    expect(pill.getAttribute("title")).toBe(note);
+    const described = pill.getAttribute("aria-describedby") ?? "";
+    expect(document.getElementById(described)?.textContent).toBe(note);
+  });
+
+  it("reports a mistake from the flag", () => {
+    const { onReport } = setup();
+    fireEvent.click(screen.getByRole("button", { name: "Report a mistake" }));
+    expect(onReport).toHaveBeenCalledOnce();
+  });
+
+  it("opens the leave sheet from the close button and ends the session from it", async () => {
+    const { onEnd } = setup();
+    fireEvent.click(screen.getByRole("button", { name: "End session" }));
+    const dialog = await screen.findByRole("dialog", { name: "End the session?" });
+    fireEvent.click(within(dialog).getByRole("button", { name: "End session" }));
+    expect(onEnd).toHaveBeenCalledOnce();
+  });
+});
