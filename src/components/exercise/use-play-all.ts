@@ -33,7 +33,11 @@ export function usePlayAll(sources: readonly (string | undefined)[]) {
     }
     const audio = new Audio(src);
     audioRef.current = audio;
+    // "error" and a rejected play() can both fire for one line; advance once.
+    let done = false;
     const next = () => {
+      if (done) return;
+      done = true;
       playFrom(i + 1, run);
     };
     audio.addEventListener("ended", next);
