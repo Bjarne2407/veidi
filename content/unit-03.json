@@ -6,7 +6,7 @@
     {
       "id": "u03-1",
       "title": "Yes or no: kas",
-      "situation": "You join a weekend sports club. The organiser checks a few things with you before you sign up.",
+      "situation": "You join a weekend sports club. The organizer checks a few things with you before you sign up.",
       "grammar": "<p>English builds a yes/no question by swapping words or adding <i>do</i>: <i>you are</i> becomes <i>are you</i>. Estonian keeps the sentence exactly as it is and puts <b>kas</b> in front. <i>kas</i> has no meaning of its own. It just announces: a question is coming.</p><table><tr><td><i>Sa oled eestlane.</i></td><td>You are Estonian.</td></tr><tr><td><i><b>Kas</b> sa oled eestlane?</i></td><td>Are you Estonian?</td></tr><tr><td><i>See on sinu telefon.</i></td><td>This is your phone.</td></tr><tr><td><i><b>Kas</b> see on sinu telefon?</i></td><td>Is this your phone?</td></tr></table><p>In everyday speech you also hear the question without <i>kas</i>. Then the verb moves to the very front: <i>Oled sa valmis?</i>, are you ready? Both are correct. <i>kas</i> is the safe choice while you learn.</p><p><b>Answering.</b> Estonian has no short answer like <i>yes, I am</i> built from a helper verb. You repeat the verb itself, in the right form: <i>Kas sa oled tudeng? Jah, olen.</i> <i>Kas siin on vaba? Jah, on.</i> A full sentence is always fine too: <i>Jah, see on minu kott.</i></p><p>For a no, the easiest way is <i>ei</i> plus the right answer: <i>Ei, ma olen hispaanlane.</i> The full <i>I am not</i> is <i>ma ei ole</i>. Learn <i>Ei, ma ei ole eestlane</i> as a chunk for now; unit 4 explains how saying no works.</p>",
       "sound": {
         "note": "<p>A question with <i>kas</i> does not need a rising voice. <i>kas</i> already marks the question, so Estonians often let the voice fall at the end, as in a statement. Rising is not wrong, but falling sounds more at home.</p><p>The <b>k</b> in <i>kas</i> and <i>kott</i> has no puff of air after it, unlike English <i>k</i>. Estonian <b>b</b>, <b>d</b>, <b>g</b> are not voiced either, so to an English ear they sound close to <i>p</i>, <i>t</i>, <i>k</i>. What tells them apart between two vowels is length: a written <b>p</b>, <b>t</b> or <b>k</b> there is held longer. Each pair below differs only in that.</p>",
@@ -158,7 +158,7 @@
     {
       "id": "u03-2",
       "title": "Who, what, where, when",
-      "situation": "At the club you look around, ask who people are, where things are and when the first training is.",
+      "situation": "At the club you look around, ask who people are, where things are and when the first practice is.",
       "grammar": "<p>Questions that ask for information start with a question word. You already know <i>mis</i> from <i>Mis teie nimi on?</i> and <i>kust</i> from <i>Kust sa pärit oled?</i> Here are the rest for now:</p><table><tr><td><b>kes</b></td><td>who</td><td><i>Kes see on?</i></td></tr><tr><td><b>mis</b></td><td>what</td><td><i>Mis see on?</i></td></tr><tr><td><b>kus</b></td><td>where</td><td><i>Kus on tualett?</i></td></tr><tr><td><b>kust</b></td><td>where from</td><td><i>Kust sa pärit oled?</i></td></tr><tr><td><b>millal</b></td><td>when</td><td><i>Millal on eksam?</i></td></tr><tr><td><b>kuidas</b></td><td>how</td><td><i>Kuidas läheb?</i></td></tr></table><p>A question word never needs <i>kas</i> as well. Pick one or the other.</p><p><b>Word order.</b> The question word comes first, and usually the verb comes straight after it: <i>Kus on tualett?</i> With a short pronoun (<i>ma</i>, <i>sa</i>, <i>ta</i>, <i>su</i>) the pronoun often slips in first and the verb goes to the end: <i>Kus sa oled?</i>, <i>Mis su nimi on?</i> Learn both patterns as you meet them.</p><p>The answer is an ordinary sentence. Here Estonian has one firm rule: <b>the verb is the second part of the sentence</b>. Usually the person or thing comes first: <i>Eksam on homme</i>, the exam is tomorrow. If you start with something else, such as <i>homme</i> (tomorrow) or <i>täna</i> (today), the verb still stays in second place and the rest moves behind it: <i>Homme on eksam</i>. Never <i>Homme eksam on</i>. English does this only in a few set phrases, such as <i>here comes the bus</i>.</p>",
       "sound": {
         "note": "<p>Several question words are short, one-syllable words, and length matters around them. <i>kus</i> (where) has a short <i>u</i>; stretch it and you say <i>kuus</i>, six. The same goes for the pronoun <i>te</i> and the word <i>tee</i> (tea, or road). Each pair below differs only in length.</p>",
@@ -226,7 +226,7 @@
         {
           "id": "c03-2-03",
           "et": "Kus on tualett?",
-          "en": "Where is the toilet?",
+          "en": "Where is the restroom?",
           "cloze": "Kus",
           "hint": "where",
           "tags": ["g:questions", "g:word-order-v2"],
@@ -235,7 +235,7 @@
         {
           "id": "c03-2-04",
           "et": "Tualett on seal.",
-          "en": "The toilet is over there.",
+          "en": "The restroom is over there.",
           "cloze": "seal",
           "hint": "there",
           "tags": ["g:word-order-v2", "g:olema-present"],
@@ -301,8 +301,8 @@
     {
       "id": "u03-3",
       "title": "Numbers, age and class questions",
-      "situation": "The organiser fills in your sign-up form: phone number, age, and a check that everything is right.",
-      "grammar": "<p>The numbers up to ten are enough for a phone number:</p><table><tr><td>0 <i>null</i></td><td>1 <i>üks</i></td><td>2 <i>kaks</i></td><td>3 <i>kolm</i></td></tr><tr><td>4 <i>neli</i></td><td>5 <i>viis</i></td><td>6 <i>kuus</i></td><td>7 <i>seitse</i></td></tr><tr><td>8 <i>kaheksa</i></td><td>9 <i>üheksa</i></td><td>10 <i>kümme</i></td><td></td></tr></table><p>Give a phone number one digit at a time: <i>viis kaks null …</i>. Estonian mobile numbers usually start with 5. The question is <i>Mis su telefoninumber on?</i>, with the verb at the end as in <i>Mis su nimi on?</i> Politely: <i>Mis teie telefoninumber on?</i></p><p>Age is asked just like in English: <i>Kui vana sa oled?</i>, literally how old are you. <i>kui</i> means how, before a describing word. The answer can be the bare number, or the number plus <i>aastat vana</i>, years old: <i>Ta on kuus aastat vana.</i> Take <i>aastat vana</i> as a chunk. Numbers above ten come in unit 6.</p><p>A few questions keep a class or a form moving. All of them follow the pattern from lesson 1: <i>Kas see on õige?</i> (is this right?), <i>Kas kõik on selge?</i> (is everything clear?). The opposite of <i>õige</i> is <i>vale</i>, wrong. To ask for a word, say <i>Kuidas see eesti keeles on?</i>, literally how is that in Estonian.</p>",
+      "situation": "The organizer fills out your sign-up form: phone number, age, and a check that everything is right.",
+      "grammar": "<p>The numbers up to ten are enough for a phone number:</p><table><tr><td>0 <i>null</i></td><td>1 <i>üks</i></td><td>2 <i>kaks</i></td><td>3 <i>kolm</i></td></tr><tr><td>4 <i>neli</i></td><td>5 <i>viis</i></td><td>6 <i>kuus</i></td><td>7 <i>seitse</i></td></tr><tr><td>8 <i>kaheksa</i></td><td>9 <i>üheksa</i></td><td>10 <i>kümme</i></td><td></td></tr></table><p>Give a phone number one digit at a time: <i>viis kaks null …</i>. Estonian cell phone numbers usually start with 5. The question is <i>Mis su telefoninumber on?</i>, with the verb at the end as in <i>Mis su nimi on?</i> Politely: <i>Mis teie telefoninumber on?</i></p><p>Age is asked just like in English: <i>Kui vana sa oled?</i>, literally how old are you. <i>kui</i> means how, before a describing word. The answer can be the bare number, or the number plus <i>aastat vana</i>, years old: <i>Ta on kuus aastat vana.</i> Take <i>aastat vana</i> as a chunk. Numbers above ten come in unit 6.</p><p>A few questions keep a class or a form moving. All of them follow the pattern from lesson 1: <i>Kas see on õige?</i> (is this right?), <i>Kas kõik on selge?</i> (is everything clear?). The opposite of <i>õige</i> is <i>vale</i>, wrong. To ask for a word, say <i>Kuidas see eesti keeles on?</i>, literally how is that in Estonian.</p>",
       "sound": {
         "note": "<p>Two numbers start with <b>ü</b>: <i>üks</i> and <i>üheksa</i>. Say <i>ee</i> as in <i>see</i> and round your lips as for <i>oo</i>. If the lips round but the tongue slides back, you get <b>u</b>, and a different word. Each pair below differs only in <b>ü</b> against <b>u</b>.</p><p>Stress stays on the first syllable, even in longer numbers: <i>KA-hek-sa</i>, <i>Ü-hek-sa</i>, <i>SEIT-se</i>.</p>",
         "pairs": [
@@ -460,7 +460,7 @@
       {
         "who": "Kadri",
         "et": "Mina olen Kadri. Mis teie perekonnanimi on?",
-        "en": "I'm Kadri. What's your surname?"
+        "en": "I'm Kadri. What's your last name?"
       },
       { "who": "Daniel", "et": "Okafor.", "en": "Okafor." },
       { "who": "Kadri", "et": "Kust te pärit olete?", "en": "Where are you from?" },
@@ -487,12 +487,12 @@
       {
         "who": "Daniel",
         "et": "Jah, see on õige. Millal on trenn?",
-        "en": "Yes, that's right. When is training?"
+        "en": "Yes, that's right. When is practice?"
       },
       {
         "who": "Kadri",
         "et": "Homme on trenn. Kas kõik on selge?",
-        "en": "Training is tomorrow. Is everything clear?"
+        "en": "Practice is tomorrow. Is everything clear?"
       },
       {
         "who": "Daniel",
@@ -513,11 +513,11 @@
       },
       {
         "q": "What does Kadri ask Daniel to say again?",
-        "options": ["His surname", "His phone number", "Where he is from"],
+        "options": ["His last name", "His phone number", "Where he is from"],
         "answer": 1
       },
       {
-        "q": "When is training?",
+        "q": "When is practice?",
         "options": ["Today", "Tomorrow"],
         "answer": 1
       }
