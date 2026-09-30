@@ -15,7 +15,7 @@ const envSchema = z
     BETTER_AUTH_URL: z.url().optional(),
     // Without it, mail is logged to the console instead of sent (plan 03).
     BREVO_API_KEY: optionalString,
-    MAIL_FROM: z.string().trim().min(1).default("Veidi <hallo@veidi.app>"),
+    MAIL_FROM: z.string().trim().min(1).default("Veidi <hello@veidi.app>"),
     // Where reports go (plan 12).
     OPERATOR_EMAIL: z.email().optional(),
     // Better Auth admin plugin (plan 03), comma separated.

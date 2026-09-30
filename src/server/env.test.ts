@@ -27,6 +27,10 @@ describe("parseEnv", () => {
     expect(env.ADMIN_USER_IDS).toEqual([]);
   });
 
+  it("defaults MAIL_FROM to the hello@ sender when unset", () => {
+    expect(parseEnv(minimal).MAIL_FROM).toBe("Veidi <hello@veidi.app>");
+  });
+
   it("treats empty values from a copied .env.example as unset", () => {
     expect(() =>
       parseEnv({ ...minimal, BETTER_AUTH_URL: "", OPERATOR_EMAIL: "", BREVO_API_KEY: "" }),

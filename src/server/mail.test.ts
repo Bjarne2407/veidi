@@ -4,7 +4,7 @@ import { sendMail } from "@/server/mail";
 
 const envMock = vi.hoisted(() => ({
   BREVO_API_KEY: undefined as string | undefined,
-  MAIL_FROM: "Veidi <hallo@veidi.app>",
+  MAIL_FROM: "Veidi <hello@veidi.app>",
 }));
 vi.mock("@/server/env", () => ({ env: envMock }));
 
@@ -21,7 +21,7 @@ describe("sendMail", () => {
     fetchMock.mockReset();
     vi.stubGlobal("fetch", fetchMock);
     envMock.BREVO_API_KEY = "xkeysib-secret";
-    envMock.MAIL_FROM = "Veidi <hallo@veidi.app>";
+    envMock.MAIL_FROM = "Veidi <hello@veidi.app>";
   });
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -41,7 +41,7 @@ describe("sendMail", () => {
       accept: "application/json",
     });
     expect(JSON.parse(init.body as string)).toEqual({
-      sender: { name: "Veidi", email: "hallo@veidi.app" },
+      sender: { name: "Veidi", email: "hello@veidi.app" },
       to: [{ email: "ann@example.com", contactPixelTrackingConsent: false }],
       subject: "Your code",
       textContent: "Code: 123456",
@@ -60,12 +60,12 @@ describe("sendMail", () => {
   });
 
   it("accepts a bare address as sender", async () => {
-    envMock.MAIL_FROM = "hallo@veidi.app";
+    envMock.MAIL_FROM = "hello@veidi.app";
     fetchMock.mockResolvedValue(new Response("{}", { status: 201 }));
     await sendMail(mail);
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect((JSON.parse(init.body as string) as { sender: unknown }).sender).toEqual({
-      email: "hallo@veidi.app",
+      email: "hello@veidi.app",
     });
   });
 

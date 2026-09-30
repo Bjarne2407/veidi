@@ -5,9 +5,9 @@ export function AccountSection() {
     <>
       <PrivacySection id="email-required" title="Is an email address required?">
         <p>
-          You can learn as a guest without one. Your progress then stays on your device and in a
-          guest record. To save progress across devices you need an account, and an account needs an
-          email address.
+          You can try Veidi for a day without an email address. After that, an account with an email
+          address is needed to keep learning. No law or contract requires it; it&apos;s how we keep
+          your progress safe.
         </p>
       </PrivacySection>
       <PrivacySection id="automated-decisions" title="Automated decisions">

@@ -4,12 +4,11 @@ export function StorageSection() {
   return (
     <PrivacySection id="cookies-storage" title="Cookies and local storage">
       <p>
-        Veidi sets one session cookie, which is strictly necessary to keep you signed in. It also
-        uses local storage and IndexedDB in your browser for your progress and device settings.
-      </p>
-      <p>
-        There is no tracking and no request to third parties, so there is no cookie banner (§25(2)
-        Nr. 2 TDDDG).
+        Veidi uses two cookies, both strictly necessary: a session cookie that keeps you signed in
+        (up to 90 days) and, if you came through an invite link, an invite cookie (7 days). Your
+        browser&apos;s local storage and IndexedDB hold your device settings and your progress,
+        including answers not yet sent. There is no tracking and nothing is loaded from other
+        companies&apos; servers, so no consent banner is needed (§ 25 (2) no. 2 TDDDG).
       </p>
     </PrivacySection>
   );
