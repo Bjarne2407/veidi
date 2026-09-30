@@ -27,6 +27,9 @@ Rules:
 - Mark each finding `blocking` (wrong behaviour, data loss, security hole,
   missing verify, plan not met) or `note` (worth doing, not required).
   Style that lint already enforces is never blocking.
+- A verify that is command output (build route table, preview, manual
+  check) can't show in a diff. Its missing evidence is a `note`, never
+  `blocking`; the lead shows that output in the PR body.
 - Nothing found is a fine answer. Don't invent findings to fill space.
 
 Reply in exactly this format, and nothing else:

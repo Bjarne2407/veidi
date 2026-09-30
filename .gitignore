@@ -42,3 +42,6 @@ content/_internal/
 
 # gitleaks-action report (CI)
 results.sarif
+
+# orchestrator state and morning report (local, never committed)
+docs/plans/status.md

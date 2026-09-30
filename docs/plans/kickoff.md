@@ -7,14 +7,16 @@ reads the files, not the planning conversation.
 
 **Before**
 
-- [ ] herdr open, this repo as the workspace (the dry run at the end
+- [x] herdr open, this repo as the workspace (the dry run at the end
       needs herdr panes).
-- [ ] Docker Desktop running.
-- [ ] On a network where port 22 works: `ssh -T git@github.com-privat`
+- [x] Docker Desktop running.
+- [x] On a network where port 22 works: `ssh -T git@github.com-privat`
       answers "Hi Bjarne2407" (uni Wi-Fi blocked it on 30 Sep).
-- [ ] `gh auth switch --user Bjarne2407`, so `gh auth status` shows
+      Port 22 was blocked again on 30 Sep; this repo now goes over
+      `ssh.github.com:443` via `git config core.sshCommand` (repo only).
+- [x] `gh auth switch --user Bjarne2407`, so `gh auth status` shows
       Bjarne2407 as active (switch back for N3MO work later).
-- [ ] Node 24 active (`node -v`), pnpm available.
+- [x] Node 24 active (`node -v`), pnpm available.
 
 **Start** Claude Code on Opus (`claude --model opus`) at the repo root, then:
 

@@ -64,6 +64,11 @@ herdr agent start lead<NN> --kind claude --pane <pane_id> -- --model opus --perm
 herdr agent prompt lead<NN> "/implement-plan <NN>"
 ```
 
+Every `herdr agent prompt` that starts with a slash command can be left
+unsubmitted (the command menu eats Enter). After each one, confirm the lead
+started: `herdr agent wait lead<NN> --until working --timeout 30000`; if it
+didn't, `herdr agent send-keys lead<NN> enter` and check again.
+
 For content stages use `/content-stage <C-id>` instead of `/implement-plan`.
 Log it, set `running`.
 
@@ -114,7 +119,7 @@ push --force-with-lease, then continue."` Re-evaluate step 2.
 
 ```
 herdr agent send-keys lead<NN> ctrl+c ctrl+c ; herdr tab close <tab_id>
-git worktree remove ../veidi-wt/<slug>        # merged plans only
+git worktree remove ../veidi-wt/<slug> 2>/dev/null || git worktree prune   # merged plans only
 docker compose exec -T postgres psql -U veidi -d veidi -c 'drop database if exists "veidi_<slug with _>"'
 git branch -D pr/<slug> 2>/dev/null ; git pull --ff-only
 ```
