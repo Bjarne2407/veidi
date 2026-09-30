@@ -291,17 +291,18 @@ function byAtThenId(a: ProgressEvent, b: ProgressEvent): number {
 
 // The state an event log adds up to, whatever order the events arrive in.
 // Sorts a copy, never the input. A client can hold a queued event and the
-// same event fetched back from the server, so a repeated id counts once.
+// same event fetched back from the server, so a repeated id counts once: the
+// first copy in (at, id) order wins, even if a copy differs in at or data.
 // The fold is apply's own logic, editing records in place: they all start in
 // this call's emptyState and nothing else holds them until it returns.
 export function replay(events: readonly ProgressEvent[], content: Content): ProgressState {
   const index = indexOf(content);
   const sorted = [...events].sort(byAtThenId);
   let state = emptyState();
-  let lastId: string | undefined;
+  const seen = new Set<string>();
   for (const event of sorted) {
-    if (event.id === lastId) continue;
-    lastId = event.id;
+    if (seen.has(event.id)) continue;
+    seen.add(event.id);
     state = step(state, event, index, inPlace);
   }
   return state;

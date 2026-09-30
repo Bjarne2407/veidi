@@ -196,6 +196,28 @@ describe("replay", () => {
     expect(state.cards["u01-tere"]?.introducedAtMs).toBe(AT);
   });
 
+  it("counts an id once even when its copies differ in at and data", () => {
+    const id = nextId();
+    const answer = (at: number, result: "ok" | "wrong") =>
+      eventSchema.parse({
+        id,
+        at,
+        offsetMin: 180,
+        kind: "answer",
+        ref: "u01-tere",
+        data: { mode: "produce", result, rating: result === "ok" ? 3 : 1, ms: 1200 },
+      });
+    // Another answer sits between the copies, so they are not neighbours.
+    const between = eventSchema.parse({ ...answer(AT + 86_400_000, "ok"), id: nextId() });
+    const base = [lessonEvent("u01-1"), between];
+    const first = answer(AT + 60_000, "ok");
+    const later = answer(AT + 2 * 86_400_000, "wrong");
+    const alone = replay([...base, first], CONTENT);
+    expect(replay([...base, later], CONTENT)).not.toEqual(alone);
+    expect(replay([...base, first, later], CONTENT)).toEqual(alone);
+    expect(replay([later, first, ...base], CONTENT)).toEqual(alone);
+  });
+
   it("gives the empty state for no events", () => {
     expect(replay([], CONTENT)).toEqual(emptyState());
   });
