@@ -20,6 +20,7 @@
     "knip": "knip",
     "content:build": "tsx scripts/content/build.ts",
     "content:check": "tsx scripts/content/check.ts",
+    "brand:export": "tsx scripts/export-brand-images.ts",
     "db:up": "docker compose up -d --wait",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
