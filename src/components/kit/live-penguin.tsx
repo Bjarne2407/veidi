@@ -33,6 +33,22 @@ const BUBBLE =
   "font-bold whitespace-nowrap after:absolute after:top-full after:left-1/2 after:-ml-[7px] " +
   "after:border-[7px] after:border-transparent after:border-t-ink after:content-['']";
 
+const BUTTON =
+  "inline-flex rounded-md [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+function buttonProps(
+  tappable: boolean,
+  title: string | undefined,
+  taps: ReturnType<typeof usePenguinTaps>,
+) {
+  if (!tappable) return { disabled: true, role: "presentation", tabIndex: -1, className: BUTTON };
+  return {
+    "aria-label": title ?? "Penguin",
+    onClick: taps.tap,
+    className: cn(BUTTON, "cursor-pointer", taps.boing && BOING[taps.boing]),
+  };
+}
+
 /** Client half of `<Penguin alive />`. Import `Penguin`, not this. */
 export function LivePenguin(props: LivePenguinProps) {
   const { caretRef, glance, words = [], onTap, onFlowerDrop, quiet, ...art } = props;
@@ -54,21 +70,12 @@ export function LivePenguin(props: LivePenguinProps) {
 
   return (
     <span className={cn("relative inline-flex", taps.dropping && "pg-drop")}>
-      {tappable ? (
-        <button
-          type="button"
-          aria-label={art.title ?? "Penguin"}
-          onClick={taps.tap}
-          className={cn(
-            "inline-flex cursor-pointer rounded-md [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-            taps.boing && BOING[taps.boing],
-          )}
-        >
-          {drawing}
-        </button>
-      ) : (
-        drawing
-      )}
+      {/* One tree shape whether tappable or not, so the svg is never remounted
+          and the eye and blink hooks keep their node. Inert: not focusable, no
+          role, no name, clicks ignored. */}
+      <button type="button" {...buttonProps(tappable, art.title, taps)}>
+        {drawing}
+      </button>
       {/* Always mounted so screen readers announce the text when it arrives. */}
       <span
         role="status"

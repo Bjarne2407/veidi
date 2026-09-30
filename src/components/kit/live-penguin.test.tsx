@@ -268,3 +268,33 @@ describe("eye target", () => {
     expect(shift()).toBe("translate(0.00px, 0.00px)");
   });
 });
+
+describe("quiet toggling", () => {
+  it("keeps the same svg and its moving pupils after quiet goes on and off", () => {
+    const words = [{ et: "Tere!", en: "Hello!" }];
+    const view = render(<Penguin pose="neutral" size={96} alive words={words} />);
+    const before = svg();
+    view.rerender(<Penguin pose="neutral" size={96} alive words={words} quiet />);
+    view.rerender(<Penguin pose="neutral" size={96} alive words={words} />);
+    expect(svg()).toBe(before);
+    expect(before.isConnected).toBe(true);
+    movePointer(0, 138.5);
+    frame();
+    expect(shift()).toBe("translate(-2.40px, 0.00px)");
+    movePointer(1000, 138.5);
+    frame();
+    expect(shift()).toBe("translate(2.40px, 0.00px)");
+  });
+
+  it("blinks the mounted svg after quiet goes on and off", () => {
+    vi.spyOn(Math, "random").mockReturnValue(0.3); // blinks after 2520 ms
+    const words = [{ et: "Tere!", en: "Hello!" }];
+    const view = render(<Penguin pose="neutral" size={96} alive words={words} />);
+    const before = svg();
+    view.rerender(<Penguin pose="neutral" size={96} alive words={words} quiet />);
+    view.rerender(<Penguin pose="neutral" size={96} alive words={words} />);
+    expect(svg()).toBe(before);
+    advance(2520);
+    expect(before.classList.contains("pg-blink")).toBe(true);
+  });
+});
