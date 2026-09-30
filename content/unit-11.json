@@ -563,7 +563,7 @@
           "id": "c11-3-16",
           "et": "Minu korter on teisel korrusel.",
           "en": "My flat is on the second floor.",
-          "note": "teine, teisel. korrus = a floor, a storey.",
+          "note": "teine, teisel. korrus = a floor, a storey. Estonians count the ground floor as the first, esimene korrus, so teine korrus is one floor up, as in American English.",
           "cloze": "teisel",
           "hint": "on the second",
           "strict": true,
