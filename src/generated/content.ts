@@ -3396,6 +3396,3803 @@ export const content = {
           }
         ]
       }
+    },
+    {
+      "unit": 5,
+      "title": "Things, plurals and describing",
+      "goal": "You can name several things and describe them with a colour or a simple adjective.",
+      "lessons": [
+        {
+          "id": "u05-1",
+          "title": "One bag, two bags: the plural",
+          "situation": "You are packing up after a weekend at a friend's place. Books, bags and keys are everywhere, and you sort out what is where.",
+          "grammar": "<p>English nouns hardly change: <i>book</i>, <i>books</i>, <i>book's</i>. Estonian nouns change their ending much more, depending on their job in the sentence. The form you have used so far, <i>kott</i> (bag) or <i>raamat</i> (book), is the <b>base form</b>. It is the one in the dictionary and the one that does the action or gets described: <i>See on minu raamat.</i></p><p>Every noun has a second key form, the <b>stem form</b>. It often looks a little different from the base form, and there is no safe rule to guess it, so dictionaries list it next to the base form. From now on, learn each noun as a pair:</p><table><tr><td><i>raamat</i></td><td><i>raamatu</i></td><td>book</td></tr><tr><td><i>kott</i></td><td><i>koti</i></td><td>bag</td></tr><tr><td><i>pood</i></td><td><i>poe</i></td><td>shop</td></tr><tr><td><i>laps</i></td><td><i>lapse</i></td><td>child</td></tr><tr><td><i>võti</i></td><td><i>võtme</i></td><td>key</td></tr><tr><td><i>auto</i></td><td><i>auto</i></td><td>car</td></tr></table><p>The stem form will carry many endings later in the course. The first one is the <b>plural</b>: add <b>-d</b> to the stem form. <i>raamatu</i> gives <i>raamatu<b>d</b></i>, <i>koti</i> gives <i>koti<b>d</b></i>, <i>poe</i> gives <i>poe<b>d</b></i>, <i>võtme</i> gives <i>võtme<b>d</b></i>. That is why <i>kott</i> becomes <i>kotid</i> with one <i>t</i>, and <i>võti</i> becomes <i>võtmed</i>: the stem was already different.</p><p><i>see</i> (this, that) has its own plural, <b>need</b> (these, those). The verb stays <i>on</i>, just as <i>ta on</i> and <i>nad on</i> share one form: <i>See on kott. Need on kotid.</i></p>",
+          "sound": {
+            "note": "<p>The plural <b>-d</b> is short and soft. Estonian <b>d</b>, <b>b</b> and <b>g</b> have no buzz of the voice and no puff of air, so they sit between English <i>d</i> and <i>t</i>. At the end of a word, stop cleanly and don't add a vowel after it: <i>kotid</i>, not <i>kotidə</i>.</p><p>Estonian <b>t</b> is held a little longer and firmer than <b>d</b>. Each pair below differs only in <b>d</b> against <b>t</b> at the end.</p>",
+            "pairs": [
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "laud",
+                    "en": "table"
+                  },
+                  {
+                    "et": "laut",
+                    "en": "cowshed"
+                  }
+                ]
+              },
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "kuld",
+                    "en": "gold"
+                  },
+                  {
+                    "et": "kult",
+                    "en": "cult"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "u06-4-04",
+              "et": "See on minu raamat.",
+              "en": "That's my book.",
+              "note": "raamat is the base form. Its stem form is raamatu.",
+              "cloze": "raamat",
+              "hint": "book",
+              "tags": [
+                "g:noun-forms-basic",
+                "g:olema-present"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "mina",
+                "raamat"
+              ]
+            },
+            {
+              "id": "c05-1-01",
+              "et": "Need on raamatud.",
+              "en": "These are books.",
+              "note": "raamatu + d. need is the plural of see.",
+              "strict": true,
+              "cloze": "raamatud",
+              "hint": "books",
+              "tags": [
+                "g:plural-nominative",
+                "g:noun-forms-basic"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "raamat"
+              ]
+            },
+            {
+              "id": "c05-1-02",
+              "et": "Mis need on?",
+              "en": "What are these?",
+              "note": "Word order as in Mis see on?",
+              "strict": true,
+              "cloze": "need",
+              "hint": "these",
+              "tags": [
+                "g:plural-nominative",
+                "g:questions"
+              ],
+              "words": [
+                "mis",
+                "see",
+                "olema"
+              ]
+            },
+            {
+              "id": "c05-1-03",
+              "et": "Kas need on sinu raamatud?",
+              "en": "Are these your books? (to a friend)",
+              "strict": true,
+              "cloze": "raamatud",
+              "hint": "books",
+              "tags": [
+                "g:plural-nominative",
+                "g:questions"
+              ],
+              "words": [
+                "kas",
+                "see",
+                "olema",
+                "sina",
+                "raamat"
+              ]
+            },
+            {
+              "id": "c05-1-04",
+              "et": "Kotid on seal.",
+              "en": "The bags are over there.",
+              "note": "kott, koti, kotid: the stem form has one t, so the plural does too.",
+              "strict": true,
+              "cloze": "Kotid",
+              "hint": "bags",
+              "tags": [
+                "g:plural-nominative",
+                "g:noun-forms-basic"
+              ],
+              "words": [
+                "kott",
+                "olema",
+                "seal"
+              ]
+            },
+            {
+              "id": "c05-1-05",
+              "et": "Kus on võtmed?",
+              "en": "Where are the keys?",
+              "note": "võti, võtme, võtmed. You can't guess the plural from võti alone.",
+              "strict": true,
+              "cloze": "võtmed",
+              "hint": "keys",
+              "tags": [
+                "g:plural-nominative",
+                "g:noun-forms-basic"
+              ],
+              "words": [
+                "kus",
+                "olema",
+                "võti"
+              ]
+            },
+            {
+              "id": "c05-1-06",
+              "et": "Võtmed on siin.",
+              "en": "The keys are here.",
+              "strict": true,
+              "cloze": "Võtmed",
+              "hint": "keys",
+              "tags": [
+                "g:plural-nominative",
+                "g:word-order-v2"
+              ],
+              "words": [
+                "võti",
+                "olema",
+                "siin"
+              ]
+            },
+            {
+              "id": "c05-1-07",
+              "et": "Lapsed on kodus.",
+              "en": "The children are at home.",
+              "note": "laps, lapse, lapsed.",
+              "strict": true,
+              "cloze": "Lapsed",
+              "hint": "children",
+              "tags": [
+                "g:plural-nominative",
+                "t:family-people"
+              ],
+              "words": [
+                "laps",
+                "olema",
+                "kodu"
+              ]
+            },
+            {
+              "id": "c05-1-08",
+              "et": "Poed on täna kinni.",
+              "en": "The shops are closed today.",
+              "note": "pood, poe, poed. kinni means closed, shut.",
+              "strict": true,
+              "cloze": "Poed",
+              "hint": "shops",
+              "tags": [
+                "g:plural-nominative",
+                "t:shopping"
+              ],
+              "words": [
+                "pood",
+                "olema",
+                "täna",
+                "kinni"
+              ]
+            },
+            {
+              "id": "u02-5-07",
+              "et": "Õunad ja banaanid.",
+              "en": "Apples and bananas.",
+              "note": "õun, õuna, õunad · banaan, banaani, banaanid.",
+              "strict": true,
+              "cloze": "banaanid",
+              "hint": "bananas",
+              "tags": [
+                "g:plural-nominative",
+                "t:shopping"
+              ],
+              "words": [
+                "õun",
+                "ja",
+                "banaan"
+              ]
+            }
+          ],
+          "shadow": [
+            "See on kott. Need on kotid.",
+            "Kus on võtmed? Võtmed on siin.",
+            "Kas need on sinu raamatud?"
+          ]
+        },
+        {
+          "id": "u05-2",
+          "title": "Big, small, new, old: describing things",
+          "situation": "You walk past the stalls at a weekend flea market and say what you see: this bag is big, that phone is old, those books are new.",
+          "grammar": "<p>A describing word, an <b>adjective</b>, can stand in two places, just as in English.</p><p><b>After on:</b> <i>Kott on suur.</i> The bag is big. <i>See on odav.</i> It's cheap.</p><p><b>Before the noun:</b> <i>suur kott</i>, a big bag. <i>See kott on väga suur.</i> This bag is very big. Here <i>see</i> works like English <i>this</i> or <i>that</i> before a noun.</p><p>There is no gender to match, since Estonian has none. What does change is <b>number</b>. When the thing is plural, the adjective gets <b>-d</b> as well, and it is built the same way as a noun plural, on the stem form:</p><table><tr><td><i>suur</i></td><td><i>suure</i></td><td><i>suure<b>d</b></i></td><td>big</td></tr><tr><td><i>väike</i></td><td><i>väikese</i></td><td><i>väikese<b>d</b></i></td><td>small</td></tr><tr><td><i>uus</i></td><td><i>uue</i></td><td><i>uue<b>d</b></i></td><td>new</td></tr><tr><td><i>vana</i></td><td><i>vana</i></td><td><i>vana<b>d</b></i></td><td>old</td></tr><tr><td><i>ilus</i></td><td><i>ilusa</i></td><td><i>ilusa<b>d</b></i></td><td>beautiful, nice</td></tr><tr><td><i>kallis</i></td><td><i>kalli</i></td><td><i>kalli<b>d</b></i></td><td>expensive</td></tr></table><p>So: <i>Raamat on uus.</i> <i>Raamatud on uue<b>d</b>.</i> And before the noun: <i>uued raamatud</i>, new books. With the other endings you will meet later, the adjective follows the noun too; that comes step by step.</p><p>Two small words make adjectives stronger: <b>väga</b> (very) and <b>liiga</b> (too). <i>väga ilus</i>, very nice. <i>liiga kallis</i>, too expensive.</p>",
+          "sound": {
+            "note": "<p>Many adjectives have a long vowel: <i>suur</i>, <i>uus</i>, <i>uued</i>, <i>suured</i>. Hold the double vowel clearly longer than a single one. In <i>väike</i> the <i>äi</i> glides in one syllable: <i>VÄI-ke</i>.</p><p>Consonants count too. A single consonant between vowels is short, a double one is held. Each pair below differs only in that.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "sina",
+                    "en": "you (one friend)"
+                  },
+                  {
+                    "et": "sinna",
+                    "en": "(to) there"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "kana",
+                    "en": "hen"
+                  },
+                  {
+                    "et": "kanna",
+                    "en": "carry!"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c05-2-01",
+              "et": "See kott on väga suur.",
+              "en": "This bag is very big.",
+              "cloze": "suur",
+              "hint": "big",
+              "tags": [
+                "g:adjectives-basic",
+                "t:shopping"
+              ],
+              "words": [
+                "see",
+                "kott",
+                "olema",
+                "väga",
+                "suur"
+              ]
+            },
+            {
+              "id": "u05-3-02",
+              "et": "See on odav.",
+              "en": "It's cheap.",
+              "cloze": "odav",
+              "hint": "cheap",
+              "tags": [
+                "g:adjectives-basic",
+                "t:shopping"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "odav"
+              ]
+            },
+            {
+              "id": "u05-3-03",
+              "et": "See on liiga kallis.",
+              "en": "It's too expensive.",
+              "note": "liiga means too, as in too much.",
+              "cloze": "kallis",
+              "hint": "expensive",
+              "tags": [
+                "g:adjectives-basic",
+                "t:shopping"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "liiga",
+                "kallis"
+              ]
+            },
+            {
+              "id": "c05-2-02",
+              "et": "Minu telefon on vana.",
+              "en": "My phone is old.",
+              "cloze": "vana",
+              "hint": "old",
+              "tags": [
+                "g:adjectives-basic",
+                "t:shopping"
+              ],
+              "words": [
+                "mina",
+                "telefon",
+                "olema",
+                "vana"
+              ]
+            },
+            {
+              "id": "c05-2-03",
+              "et": "Kas see raamat on uus?",
+              "en": "Is this book new?",
+              "cloze": "uus",
+              "hint": "new",
+              "tags": [
+                "g:adjectives-basic",
+                "g:questions"
+              ],
+              "words": [
+                "kas",
+                "see",
+                "raamat",
+                "olema",
+                "uus"
+              ]
+            },
+            {
+              "id": "c05-2-04",
+              "et": "Need raamatud on uued.",
+              "en": "These books are new.",
+              "note": "uus, uue, uued. Plural thing, plural adjective.",
+              "strict": true,
+              "cloze": "uued",
+              "hint": "new (plural)",
+              "tags": [
+                "g:adjectives-basic",
+                "g:plural-nominative"
+              ],
+              "words": [
+                "see",
+                "raamat",
+                "olema",
+                "uus"
+              ]
+            },
+            {
+              "id": "u02-5-04",
+              "et": "Kas see on värske?",
+              "en": "Is this fresh?",
+              "cloze": "värske",
+              "hint": "fresh",
+              "tags": [
+                "g:adjectives-basic",
+                "t:shopping"
+              ],
+              "words": [
+                "kas",
+                "see",
+                "olema",
+                "värske"
+              ]
+            },
+            {
+              "id": "c05-2-05",
+              "et": "See on väike, aga hea.",
+              "en": "It's small, but good.",
+              "cloze": "väike",
+              "hint": "small",
+              "tags": [
+                "g:adjectives-basic",
+                "t:shopping"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "väike",
+                "aga",
+                "hea"
+              ]
+            },
+            {
+              "id": "c05-2-06",
+              "et": "Kotid on suured ja rasked.",
+              "en": "The bags are big and heavy.",
+              "note": "suur, suure, suured · raske, raske, rasked.",
+              "strict": true,
+              "cloze": "suured",
+              "hint": "big (plural)",
+              "tags": [
+                "g:adjectives-basic",
+                "g:plural-nominative"
+              ],
+              "words": [
+                "kott",
+                "olema",
+                "suur",
+                "ja",
+                "raske"
+              ]
+            },
+            {
+              "id": "c05-2-07",
+              "et": "Ilusad lilled!",
+              "en": "Beautiful flowers!",
+              "note": "ilus, ilusa, ilusad · lill, lille, lilled.",
+              "strict": true,
+              "cloze": "Ilusad",
+              "hint": "beautiful (plural)",
+              "tags": [
+                "g:adjectives-basic",
+                "g:plural-nominative"
+              ],
+              "words": [
+                "ilus",
+                "lill"
+              ]
+            },
+            {
+              "id": "u06-3-01",
+              "et": "Ta on pikk.",
+              "en": "He / She is tall.",
+              "note": "pikk is long for things and tall for people.",
+              "cloze": "pikk",
+              "hint": "tall",
+              "tags": [
+                "g:adjectives-basic",
+                "t:family-people"
+              ],
+              "words": [
+                "tema",
+                "olema",
+                "pikk"
+              ]
+            },
+            {
+              "id": "u06-3-04",
+              "et": "Ta on noor.",
+              "en": "He / She is young.",
+              "cloze": "noor",
+              "hint": "young",
+              "tags": [
+                "g:adjectives-basic",
+                "t:family-people"
+              ],
+              "words": [
+                "tema",
+                "olema",
+                "noor"
+              ]
+            }
+          ],
+          "shadow": [
+            "See kott on väga suur.",
+            "See on väike, aga hea.",
+            "Need raamatud on uued. See on liiga kallis."
+          ]
+        },
+        {
+          "id": "u05-3",
+          "title": "Red, black, green: colours and clothes",
+          "situation": "At a clothes stall at the market you look through hats, scarves and shoes, ask about colours and say what fits and what doesn't.",
+          "grammar": "<p>Colours are adjectives, so everything from lesson 2 applies: <i>Müts on punane.</i> The hat is red. <i>punane müts</i>, a red hat.</p><p>Many colours end in <b>-ne</b>. Their stem form ends in <b>-se</b>, and the plural in <b>-sed</b>:</p><table><tr><td><i>punane</i></td><td><i>punase</i></td><td><i>punased</i></td><td>red</td></tr><tr><td><i>sinine</i></td><td><i>sinise</i></td><td><i>sinised</i></td><td>blue</td></tr><tr><td><i>roheline</i></td><td><i>rohelise</i></td><td><i>rohelised</i></td><td>green</td></tr><tr><td><i>kollane</i></td><td><i>kollase</i></td><td><i>kollased</i></td><td>yellow</td></tr></table><p>The others you learn as pairs, like any word: <i>must, musta</i> (black), <i>valge, valge</i> (white), <i>hall, halli</i> (grey), <i>pruun, pruuni</i> (brown). Plural: <i>mustad</i>, <i>valged</i>, <i>hallid</i>, <i>pruunid</i>.</p><p>Clothes work the same way: <i>särk, särgi</i> (shirt), <i>kleit, kleidi</i> (dress), <i>müts, mütsi</i> (hat), <i>king, kinga</i> (shoe), <i>sokk, soki</i> (sock), <i>jope, jope</i> (jacket). So a pair of black shoes is <i>mustad kingad</i>.</p><p>To ask about a colour, say <b>Mis värvi see on?</b>, what colour is it. <i>värv</i> is colour; take <i>mis värvi</i> as a chunk for now. To offer a choice, put <b>või</b> (or) in between: <i>Hall või pruun?</i></p>",
+          "sound": {
+            "note": "<p>Keep the Estonian <b>r</b> a quick tap or roll of the tongue tip, as in <i>roheline</i>, <i>pruun</i> and <i>särk</i>. The English r, with the tongue pulled back, can sound like <b>l</b> to Estonian ears. The first pair differs only in <b>r</b> against <b>l</b>.</p><p><i>hall</i> (grey) has a back <b>a</b>, as in <i>father</i>. Open the mouth wide and push the tongue forward, and you get <b>ä</b>, as in <i>cat</i>, and a different word. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:r-sound",
+                "words": [
+                  {
+                    "et": "raud",
+                    "en": "iron"
+                  },
+                  {
+                    "et": "laud",
+                    "en": "table"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "hall",
+                    "en": "grey"
+                  },
+                  {
+                    "et": "häll",
+                    "en": "cradle"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "d03-07",
+              "et": "Ma lihtsalt vaatan.",
+              "en": "I'm just looking.",
+              "note": "What you say when a seller asks if they can help.",
+              "cloze": "lihtsalt",
+              "hint": "just, simply",
+              "tags": [
+                "g:verb-present-regular",
+                "t:shopping"
+              ],
+              "words": [
+                "mina",
+                "lihtsalt",
+                "vaatama"
+              ]
+            },
+            {
+              "id": "c05-3-01",
+              "et": "Mis värvi see on?",
+              "en": "What colour is it?",
+              "note": "A chunk. värv is colour.",
+              "cloze": "värvi",
+              "hint": "colour",
+              "tags": [
+                "g:questions",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "mis",
+                "värv",
+                "see",
+                "olema"
+              ]
+            },
+            {
+              "id": "c05-3-02",
+              "et": "See on sinine.",
+              "en": "It's blue.",
+              "cloze": "sinine",
+              "hint": "blue",
+              "tags": [
+                "g:adjectives-basic",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "sinine"
+              ]
+            },
+            {
+              "id": "c05-3-03",
+              "et": "Punane kleit on väga ilus.",
+              "en": "The red dress is very nice.",
+              "cloze": "Punane",
+              "hint": "red",
+              "tags": [
+                "g:adjectives-basic",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "punane",
+                "kleit",
+                "olema",
+                "väga",
+                "ilus"
+              ]
+            },
+            {
+              "id": "c05-3-04",
+              "et": "Valge särk on liiga väike.",
+              "en": "The white shirt is too small.",
+              "cloze": "Valge",
+              "hint": "white",
+              "tags": [
+                "g:adjectives-basic",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "valge",
+                "särk",
+                "olema",
+                "liiga",
+                "väike"
+              ]
+            },
+            {
+              "id": "c05-3-05",
+              "et": "Minu kingad on mustad.",
+              "en": "My shoes are black.",
+              "note": "king, kinga, kingad · must, musta, mustad.",
+              "strict": true,
+              "cloze": "mustad",
+              "hint": "black (plural)",
+              "tags": [
+                "g:adjectives-basic",
+                "g:plural-nominative",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "mina",
+                "king",
+                "olema",
+                "must"
+              ]
+            },
+            {
+              "id": "c05-3-06",
+              "et": "Need sokid on rohelised.",
+              "en": "These socks are green.",
+              "note": "sokk, soki, sokid · roheline, rohelise, rohelised.",
+              "strict": true,
+              "cloze": "rohelised",
+              "hint": "green (plural)",
+              "tags": [
+                "g:adjectives-basic",
+                "g:plural-nominative",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "see",
+                "sokk",
+                "olema",
+                "roheline"
+              ]
+            },
+            {
+              "id": "c05-3-07",
+              "et": "Kollased mütsid on odavad.",
+              "en": "The yellow hats are cheap.",
+              "note": "kollane, kollase, kollased · müts, mütsi, mütsid.",
+              "strict": true,
+              "cloze": "Kollased",
+              "hint": "yellow (plural)",
+              "tags": [
+                "g:adjectives-basic",
+                "g:plural-nominative",
+                "t:shopping"
+              ],
+              "words": [
+                "kollane",
+                "müts",
+                "olema",
+                "odav"
+              ]
+            },
+            {
+              "id": "c05-3-08",
+              "et": "See jope on soe.",
+              "en": "This jacket is warm.",
+              "cloze": "soe",
+              "hint": "warm",
+              "tags": [
+                "g:adjectives-basic",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "see",
+                "jope",
+                "olema",
+                "soe"
+              ]
+            },
+            {
+              "id": "c05-3-09",
+              "et": "Hall või pruun?",
+              "en": "Grey or brown?",
+              "cloze": "või",
+              "hint": "or",
+              "tags": [
+                "g:adjectives-basic",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "hall",
+                "või",
+                "pruun"
+              ]
+            }
+          ],
+          "shadow": [
+            "Mis värvi see on? See on sinine.",
+            "Minu kingad on mustad.",
+            "Hall või pruun? Ma lihtsalt vaatan."
+          ]
+        }
+      ],
+      "dialogue": {
+        "id": "u05-dialogue",
+        "title": "At the market stall",
+        "lines": [
+          {
+            "who": "Siim",
+            "et": "Tere päevast!",
+            "en": "Good afternoon!"
+          },
+          {
+            "who": "Nora",
+            "et": "Tere! Ma lihtsalt vaatan.",
+            "en": "Hello! I'm just looking."
+          },
+          {
+            "who": "Siim",
+            "et": "Palun! Mütsid on siin, sallid on seal.",
+            "en": "Go ahead! The hats are here, the scarves are over there."
+          },
+          {
+            "who": "Nora",
+            "et": "Mis värvi see sall on?",
+            "en": "What colour is this scarf?"
+          },
+          {
+            "who": "Siim",
+            "et": "See on roheline. Aga need on sinised ja hallid.",
+            "en": "It's green. But these ones are blue and grey."
+          },
+          {
+            "who": "Nora",
+            "et": "Kas see müts on uus?",
+            "en": "Is this hat new?"
+          },
+          {
+            "who": "Siim",
+            "et": "Ei, see on vana, aga väga soe.",
+            "en": "No, it's old, but very warm."
+          },
+          {
+            "who": "Nora",
+            "et": "Ja need kingad?",
+            "en": "And these shoes?"
+          },
+          {
+            "who": "Siim",
+            "et": "Need on uued. Punased ja väga ilusad!",
+            "en": "They're new. Red and very nice!"
+          },
+          {
+            "who": "Nora",
+            "et": "Jah, ilusad, aga liiga väikesed.",
+            "en": "Yes, nice, but too small."
+          },
+          {
+            "who": "Siim",
+            "et": "Kahju. Aga see kott? See on odav.",
+            "en": "Pity. But what about this bag? It's cheap."
+          },
+          {
+            "who": "Nora",
+            "et": "Oi, suur ja must. Väga hea!",
+            "en": "Oh, big and black. Very good!"
+          }
+        ],
+        "questions": [
+          {
+            "q": "What does Nora say when she arrives?",
+            "options": [
+              "She is just looking",
+              "She needs a hat",
+              "She is in a hurry"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "What colour is the first scarf Nora asks about?",
+            "options": [
+              "Blue",
+              "Grey",
+              "Green"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "What is true about the hat?",
+            "options": [
+              "It is new and cheap",
+              "It is old but warm",
+              "It is too small"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Why are the red shoes no good for Nora?",
+            "options": [
+              "They are too expensive",
+              "They are old",
+              "They are too small"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "What is the bag like?",
+            "options": [
+              "Small and white",
+              "Big, black and cheap",
+              "Old and heavy"
+            ],
+            "answer": 1
+          }
+        ]
+      }
+    },
+    {
+      "unit": 6,
+      "title": "Numbers, prices and food",
+      "goal": "You can count, ask a price, order food and drink with the right partitive forms, and say with or without.",
+      "lessons": [
+        {
+          "id": "u06-1",
+          "title": "Eleven to a hundred: numbers and prices",
+          "situation": "You are at a Saturday market with a few euros in your pocket. You ask what things cost and listen for the numbers in the answer.",
+          "grammar": "<p>You know <i>üks</i> to <i>kümme</i>. Every number up to a hundred is built from those ten words and two endings.</p><p><b>11 to 19</b>: add <b>-teist</b> to the small number. There are no special words like English <i>eleven</i> and <i>twelve</i>.</p><table><tr><td><i>üks<b>teist</b></i></td><td>11</td><td><i>kuus<b>teist</b></i></td><td>16</td></tr><tr><td><i>kaks<b>teist</b></i></td><td>12</td><td><i>seitse<b>teist</b></i></td><td>17</td></tr><tr><td><i>kolm<b>teist</b></i></td><td>13</td><td><i>kaheksa<b>teist</b></i></td><td>18</td></tr><tr><td><i>neli<b>teist</b></i></td><td>14</td><td><i>üheksa<b>teist</b></i></td><td>19</td></tr><tr><td><i>viis<b>teist</b></i></td><td>15</td><td></td><td></td></tr></table><p><b>Tens</b>: add <b>-kümmend</b>. <i>kaks<b>kümmend</b></i> (20), <i>kolm<b>kümmend</b></i> (30), <i>neli<b>kümmend</b></i> (40), <i>viis<b>kümmend</b></i> (50), up to <i>üheksa<b>kümmend</b></i> (90). Mind the spelling: on its own, ten is <i>kümme</i>; as part of a bigger number it is <i>-kümmend</i>.</p><p><b>In between</b>: say the ten, then the small number, as two words. <i>kakskümmend viis</i> is 25, <i>nelikümmend kaks</i> is 42. A hundred is <b>sada</b>.</p><p><b>Prices.</b> The money words are <i>euro</i> and <i>sent</i> (cent). After <i>üks</i> nothing changes: <i>üks euro</i>. After any number from two up, the word changes its ending: <i>kaks euro<b>t</b></i>, <i>viiskümmend sen<b>ti</b></i>. This form is the <b>partitive</b>, and lesson 2 is all about it. You have already met it in <i>kuus aasta<b>t</b> vana</i>.</p><p>To ask a price, say <b>Kui palju see maksab?</b>, how much does it cost. <i>maksma</i> means both to cost and to pay: <i>see maksab</i>, it costs; <i>ma maksan</i>, I pay. In speech the word for cents is often dropped: <i>kaheksa eurot viiskümmend</i>, eight fifty. In writing, Estonian uses a comma: 8,50 €.</p>",
+          "sound": {
+            "note": "<p>Stress stays on the very first syllable, however long the number gets: <i>KAKS-küm-mend</i>, <i>Ü-hek-sa-teist</i>. Say the rest lightly and quickly. <i>euro</i> starts with <i>e</i> gliding into <i>u</i>, <i>EU-ro</i>, not English <i>yoo-ro</i>.</p><p><b>ö</b> is an <i>e</i> said with rounded lips, close to the vowel in British <i>bird</i>. Let the tongue slide back and you get <b>o</b>, and a different word. That is the first pair. The second pair differs only in length: <i>juust</i> (cheese) has a long <i>uu</i>, <i>just</i> (exactly) a short <i>u</i>.</p>",
+            "pairs": [
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "töö",
+                    "en": "work"
+                  },
+                  {
+                    "et": "too",
+                    "en": "bring!"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "juust",
+                    "en": "cheese"
+                  },
+                  {
+                    "et": "just",
+                    "en": "exactly, just"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "u05-2-01",
+              "et": "üksteist, kaksteist",
+              "en": "11, 12",
+              "note": "üks + teist, kaks + teist.",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "üksteist",
+                "kaksteist"
+              ]
+            },
+            {
+              "id": "c06-1-01",
+              "et": "kolmteist, neliteist, viisteist",
+              "en": "13, 14, 15",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "kolmteist",
+                "neliteist",
+                "viisteist"
+              ]
+            },
+            {
+              "id": "u05-2-02",
+              "et": "kakskümmend",
+              "en": "20",
+              "note": "kaks + kümmend. Alone, ten is kümme.",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "kakskümmend"
+              ]
+            },
+            {
+              "id": "u05-2-03",
+              "et": "kakskümmend viis",
+              "en": "25",
+              "note": "The ten first, then the small number, as two words.",
+              "cloze": "viis",
+              "hint": "five",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "kakskümmend",
+                "viis"
+              ]
+            },
+            {
+              "id": "c06-1-02",
+              "et": "kolmkümmend, nelikümmend, viiskümmend",
+              "en": "30, 40, 50",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "kolmkümmend",
+                "nelikümmend",
+                "viiskümmend"
+              ]
+            },
+            {
+              "id": "u05-2-04",
+              "et": "sada",
+              "en": "100",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "sada"
+              ]
+            },
+            {
+              "id": "u05-2-06",
+              "et": "Ma olen kakskümmend kaks aastat vana.",
+              "en": "I'm 22 years old.",
+              "note": "The aastat vana chunk from unit 3, now with a bigger number.",
+              "cloze": "kakskümmend",
+              "hint": "twenty",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:personal-data"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "kakskümmend",
+                "kaks",
+                "aasta",
+                "vana"
+              ]
+            },
+            {
+              "id": "d02-07",
+              "et": "Kui palju see maksab?",
+              "en": "How much does it cost?",
+              "note": "kui palju = how much. maksma means to cost and to pay.",
+              "cloze": "maksab",
+              "hint": "costs",
+              "tags": [
+                "g:questions",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "kui",
+                "palju",
+                "see",
+                "maksma"
+              ]
+            },
+            {
+              "id": "u05-3-01",
+              "et": "See maksab kaks eurot.",
+              "en": "It costs two euros.",
+              "note": "After kaks, euro becomes eurot. Lesson 2 explains why.",
+              "strict": true,
+              "cloze": "eurot",
+              "hint": "euros",
+              "tags": [
+                "g:numbers-cardinal",
+                "g:partitive-uses",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "see",
+                "maksma",
+                "kaks",
+                "euro"
+              ]
+            },
+            {
+              "id": "c06-1-03",
+              "et": "See on odav, ainult üks euro.",
+              "en": "It's cheap, only one euro.",
+              "note": "After üks, euro does not change. ainult = only.",
+              "strict": true,
+              "cloze": "euro",
+              "hint": "euro",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "odav",
+                "ainult",
+                "üks",
+                "euro"
+              ]
+            },
+            {
+              "id": "u05-2-05",
+              "et": "viiskümmend senti",
+              "en": "50 cents",
+              "note": "sent (cent) becomes senti after a number from two up.",
+              "strict": true,
+              "cloze": "senti",
+              "hint": "cents",
+              "tags": [
+                "g:numbers-cardinal",
+                "g:partitive-uses",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "viiskümmend",
+                "sent"
+              ]
+            },
+            {
+              "id": "c06-1-04",
+              "et": "See kott maksab kolmkümmend eurot.",
+              "en": "This bag costs thirty euros.",
+              "cloze": "kolmkümmend",
+              "hint": "thirty",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:shopping"
+              ],
+              "words": [
+                "see",
+                "kott",
+                "maksma",
+                "kolmkümmend",
+                "euro"
+              ]
+            },
+            {
+              "id": "u05-3-04",
+              "et": "Kokku kaheksa eurot viiskümmend.",
+              "en": "Eight fifty in total.",
+              "note": "kokku = in total, all together. The word for cents is left out, as in English.",
+              "cloze": "Kokku",
+              "hint": "in total",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "kokku",
+                "kaheksa",
+                "euro",
+                "viiskümmend"
+              ]
+            }
+          ],
+          "shadow": [
+            "Kui palju see maksab? See maksab kaks eurot.",
+            "Kokku kaheksa eurot viiskümmend.",
+            "kakskümmend viis, kolmkümmend, sada"
+          ]
+        },
+        {
+          "id": "u06-2",
+          "title": "Two coffees, please: the partitive",
+          "situation": "You stop at a small cafe on the way to work, order for yourself and a colleague, and say what you do and don't eat.",
+          "grammar": "<p>In lesson 1 <i>euro</i> became <i>eurot</i> after a number. That form is the <b>partitive</b>. Its name says what it is for: a <b>part</b> of something, an amount you don't count out exactly. English has nothing like it; the closest is <i>some</i>, as in <i>some coffee</i>.</p><p>Each noun has its own partitive. Sometimes it looks like the stem form from unit 5, sometimes it adds <b>-t</b> or <b>-d</b>, and a few words change more. Learn it as the third form of every noun:</p><table><tr><td><i>kohv</i></td><td><i>kohvi</i></td><td><i>kohvi</i></td><td>coffee</td></tr><tr><td><i>piim</i></td><td><i>piima</i></td><td><i>piima</i></td><td>milk</td></tr><tr><td><i>tee</i></td><td><i>tee</i></td><td><i>tee<b>d</b></i></td><td>tea</td></tr><tr><td><i>õlu</i></td><td><i>õlle</i></td><td><i>õlu<b>t</b></i></td><td>beer</td></tr><tr><td><i>leib</i></td><td><i>leiva</i></td><td><i>leiba</i></td><td>(dark) bread</td></tr><tr><td><i>juust</i></td><td><i>juustu</i></td><td><i>juustu</i></td><td>cheese</td></tr><tr><td><i>vesi</i></td><td><i>vee</i></td><td><i>vett</i></td><td>water</td></tr><tr><td><i>inimene</i></td><td><i>inimese</i></td><td><i>inimes<b>t</b></i></td><td>person</td></tr></table><p>For now, use the partitive in three places.</p><p><b>1. After a number from two up</b>, and after <b>mitu</b> (how many). The noun stays singular: <i>kaks kohvi</i>, two coffees; <i>kolm teed</i>, three teas; <i>Mitu inimest?</i>, how many people? Measure words work the same way: <i>klaas vett</i>, a glass of water; <i>kilo suhkrut</i>, a kilo of sugar.</p><p><b>2. For what you eat, drink or look for.</b> <i>Ma joon kohvi.</i> I drink coffee. <i>Ma otsin juustu.</i> I'm looking for cheese. <i>mida</i>, which you know from <i>Mida sa teed?</i>, is the partitive of <i>mis</i>. <i>jooma</i> (to drink) changes its stem: <i>ma joon, sa jood, ta joob</i>.</p><p><b>3. After ei.</b> <i>Ma ei joo kohvi.</i> I don't drink coffee. <i>Piima pole.</i> There's no milk.</p><p>When you simply name a thing, it stays in the base form: <i>Üks kohv, palun.</i> One coffee, please.</p>",
+          "sound": {
+            "note": "<p>The partitive often sounds like the stem form with a heavier middle. <i>supp</i> (soup) has the stem form <i>supi</i> and the partitive <i>suppi</i>. <i>kook</i> (cake) has <i>koogi</i> and <i>kooki</i>. The only difference is the consonant in the middle: short and soft in the stem form, long and firm in the partitive. <i>vesi</i> works the same way: hold the <b>tt</b> in <i>vett</i>.</p><p>Each pair below differs only in that middle consonant. Listen for it; it tells you which form you are hearing.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "supi",
+                    "en": "soup (stem form)"
+                  },
+                  {
+                    "et": "suppi",
+                    "en": "soup (partitive)"
+                  }
+                ]
+              },
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "koogi",
+                    "en": "cake (stem form)"
+                  },
+                  {
+                    "et": "kooki",
+                    "en": "cake (partitive)"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "d02-01",
+              "et": "Üks kohv, palun.",
+              "en": "One coffee, please.",
+              "note": "After üks, the base form.",
+              "strict": true,
+              "cloze": "kohv",
+              "hint": "coffee",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:food-drink"
+              ],
+              "words": [
+                "üks",
+                "kohv",
+                "palun"
+              ]
+            },
+            {
+              "id": "d02-02",
+              "et": "Kaks kohvi, palun.",
+              "en": "Two coffees, please.",
+              "note": "After kaks, the partitive: kohvi. The noun stays singular.",
+              "strict": true,
+              "cloze": "kohvi",
+              "hint": "coffees",
+              "tags": [
+                "g:partitive-uses",
+                "g:numbers-cardinal",
+                "t:food-drink"
+              ],
+              "words": [
+                "kaks",
+                "kohv",
+                "palun"
+              ]
+            },
+            {
+              "id": "u02-4-01",
+              "et": "Kolm teed, palun.",
+              "en": "Three teas, please.",
+              "note": "tee, tee, teed.",
+              "strict": true,
+              "cloze": "teed",
+              "hint": "teas",
+              "tags": [
+                "g:partitive-uses",
+                "g:numbers-cardinal",
+                "t:food-drink"
+              ],
+              "words": [
+                "kolm",
+                "tee",
+                "palun"
+              ]
+            },
+            {
+              "id": "u05-2-07",
+              "et": "Mitu inimest?",
+              "en": "How many people?",
+              "note": "What staff ask at the door. mitu takes the partitive: inimene, inimest.",
+              "strict": true,
+              "cloze": "inimest",
+              "hint": "people",
+              "tags": [
+                "g:partitive-uses",
+                "g:questions",
+                "t:food-drink"
+              ],
+              "words": [
+                "mitu",
+                "inimene"
+              ]
+            },
+            {
+              "id": "c06-2-01",
+              "et": "Mida te soovite?",
+              "en": "What would you like? (staff, polite)",
+              "note": "mida is the partitive of mis. soovima = to wish, to want.",
+              "cloze": "Mida",
+              "hint": "what",
+              "tags": [
+                "g:partitive-uses",
+                "g:questions",
+                "t:food-drink"
+              ],
+              "words": [
+                "mis",
+                "teie",
+                "soovima"
+              ]
+            },
+            {
+              "id": "u03-4-07",
+              "et": "Ma joon kohvi.",
+              "en": "I'm drinking coffee.",
+              "note": "jooma: ma joon, sa jood. What you drink takes the partitive.",
+              "cloze": "joon",
+              "hint": "drink",
+              "tags": [
+                "g:partitive-uses",
+                "g:irregular-verb-forms",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "jooma",
+                "kohv"
+              ]
+            },
+            {
+              "id": "u07-1-01",
+              "et": "Ma söön leiba ja juustu.",
+              "en": "I'm eating bread and cheese.",
+              "note": "leib, leiva, leiba · juust, juustu, juustu.",
+              "strict": true,
+              "cloze": "leiba",
+              "hint": "bread",
+              "tags": [
+                "g:partitive-uses",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "sööma",
+                "leib",
+                "ja",
+                "juust"
+              ]
+            },
+            {
+              "id": "u02-5-01",
+              "et": "Ma otsin juustu.",
+              "en": "I'm looking for cheese.",
+              "note": "otsima (to look for) always takes the partitive.",
+              "strict": true,
+              "cloze": "juustu",
+              "hint": "cheese",
+              "tags": [
+                "g:partitive-uses",
+                "t:shopping"
+              ],
+              "words": [
+                "mina",
+                "otsima",
+                "juust"
+              ]
+            },
+            {
+              "id": "u02-4-05",
+              "et": "Ma ei joo kohvi.",
+              "en": "I don't drink coffee.",
+              "cloze": "joo",
+              "hint": "drink",
+              "tags": [
+                "g:partitive-uses",
+                "g:negation",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "jooma",
+                "kohv"
+              ]
+            },
+            {
+              "id": "u07-1-04",
+              "et": "Ma ei söö liha.",
+              "en": "I don't eat meat.",
+              "note": "liha, liha, liha: all three forms are the same.",
+              "cloze": "söö",
+              "hint": "eat",
+              "tags": [
+                "g:partitive-uses",
+                "g:negation",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "sööma",
+                "liha"
+              ]
+            },
+            {
+              "id": "c06-2-02",
+              "et": "Piima pole.",
+              "en": "There's no milk.",
+              "note": "What is missing takes the partitive: piim, piima.",
+              "strict": true,
+              "cloze": "Piima",
+              "hint": "milk",
+              "tags": [
+                "g:partitive-uses",
+                "g:negation",
+                "t:food-drink"
+              ],
+              "words": [
+                "piim",
+                "pole"
+              ]
+            },
+            {
+              "id": "u02-3-04",
+              "et": "Üks klaas vett, palun.",
+              "en": "A glass of water, please.",
+              "note": "vesi, vee, vett. After klaas (glass), the partitive.",
+              "strict": true,
+              "cloze": "vett",
+              "hint": "water",
+              "tags": [
+                "g:partitive-uses",
+                "t:food-drink"
+              ],
+              "words": [
+                "üks",
+                "klaas",
+                "vesi",
+                "palun"
+              ]
+            },
+            {
+              "id": "c06-2-03",
+              "et": "Kilo suhkrut, palun.",
+              "en": "A kilo of sugar, please.",
+              "note": "suhkur, suhkru, suhkrut.",
+              "strict": true,
+              "cloze": "suhkrut",
+              "hint": "sugar",
+              "tags": [
+                "g:partitive-uses",
+                "t:shopping"
+              ],
+              "words": [
+                "kilo",
+                "suhkur",
+                "palun"
+              ]
+            }
+          ],
+          "shadow": [
+            "Kaks kohvi, palun.",
+            "Ma ei joo kohvi. Ma joon teed.",
+            "Mida te soovite? Üks klaas vett, palun."
+          ]
+        },
+        {
+          "id": "u06-3",
+          "title": "With milk, without sugar: -ga and -ta",
+          "situation": "At the counter of a busy coffee bar you say how you want your drink, ask what is in the food, and pay.",
+          "grammar": "<p>English puts <i>with</i> and <i>without</i> in front of a word. Estonian adds an ending to the <b>stem form</b> you learned in unit 5.</p><p><b>-ga</b> means <b>with</b>. <b>-ta</b> means <b>without</b>.</p><table><tr><td><i>piim</i></td><td><i>piima</i></td><td><i>piima<b>ga</b></i></td><td><i>piima<b>ta</b></i></td><td>milk</td></tr><tr><td><i>suhkur</i></td><td><i>suhkru</i></td><td><i>suhkru<b>ga</b></i></td><td><i>suhkru<b>ta</b></i></td><td>sugar</td></tr><tr><td><i>liha</i></td><td><i>liha</i></td><td><i>liha<b>ga</b></i></td><td><i>liha<b>ta</b></i></td><td>meat</td></tr><tr><td><i>sõber</i></td><td><i>sõbra</i></td><td><i>sõbra<b>ga</b></i></td><td></td><td>friend</td></tr><tr><td><i>kaart</i></td><td><i>kaardi</i></td><td><i>kaardi<b>ga</b></i></td><td></td><td>card</td></tr></table><p><i>Kohv piimaga.</i> Coffee with milk. <i>Tee sidruniga.</i> Tea with lemon.</p><p>With <i>-ta</i>, people usually put <b>ilma</b> in front as well. It adds nothing new, it just makes the <i>without</i> easier to hear: <i>ilma suhkruta</i>, without sugar.</p><p><i>-ga</i> also means <b>by</b> or <b>using</b>: <i>Ma maksan kaardiga.</i> I'll pay by card. And it works on pronouns, on the <i>minu</i> and <i>sinu</i> forms you know: <i>minuga</i>, with me; <i>sinuga</i>, with you. <i>Tule minuga!</i> Come with me!</p><p>To say that you do something together with a person, you can add <i>koos</i>: <i>Ma elan koos sõbraga.</i> I live with a friend.</p>",
+          "sound": {
+            "note": "<p>The <b>g</b> in <i>-ga</i> is the Estonian <b>g</b>: no buzz of the voice and no puff of air. It is softer and shorter than <b>k</b>, so <i>piimaga</i> never turns into <i>piimaka</i>. At the end of a word the same holds for <b>d</b> and <b>t</b>. That is the first pair.</p><p><b>õ</b>, as in <i>sõbraga</i> and <i>õlu</i>, has no English match. Say <i>o</i>, then spread your lips as for a smile and keep the tongue where it is. The second pair differs only in <b>õ</b> against <b>o</b>.</p>",
+            "pairs": [
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "sild",
+                    "en": "bridge"
+                  },
+                  {
+                    "et": "silt",
+                    "en": "sign, label"
+                  }
+                ]
+              },
+              {
+                "tag": "s:o-tilde",
+                "words": [
+                  {
+                    "et": "kõht",
+                    "en": "stomach"
+                  },
+                  {
+                    "et": "koht",
+                    "en": "place, seat"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "d02-03",
+              "et": "Kohv piimaga.",
+              "en": "Coffee with milk.",
+              "note": "piim, piima, piimaga.",
+              "strict": true,
+              "cloze": "piimaga",
+              "hint": "with milk",
+              "tags": [
+                "g:comitative-abessive",
+                "t:food-drink"
+              ],
+              "words": [
+                "kohv",
+                "piim"
+              ]
+            },
+            {
+              "id": "u02-4-07",
+              "et": "Tee sidruniga.",
+              "en": "Tea with lemon.",
+              "note": "sidrun, sidruni, sidruniga.",
+              "strict": true,
+              "cloze": "sidruniga",
+              "hint": "with lemon",
+              "tags": [
+                "g:comitative-abessive",
+                "t:food-drink"
+              ],
+              "words": [
+                "tee",
+                "sidrun"
+              ]
+            },
+            {
+              "id": "u02-3-03",
+              "et": "Ilma suhkruta, palun.",
+              "en": "Without sugar, please.",
+              "note": "suhkur, suhkru, suhkruta. ilma in front is optional but usual.",
+              "strict": true,
+              "cloze": "suhkruta",
+              "hint": "without sugar",
+              "tags": [
+                "g:comitative-abessive",
+                "t:food-drink"
+              ],
+              "words": [
+                "ilma",
+                "suhkur",
+                "palun"
+              ]
+            },
+            {
+              "id": "c06-3-01",
+              "et": "Üks kohv ilma piimata.",
+              "en": "One coffee without milk.",
+              "strict": true,
+              "cloze": "piimata",
+              "hint": "without milk",
+              "tags": [
+                "g:comitative-abessive",
+                "t:food-drink"
+              ],
+              "words": [
+                "üks",
+                "kohv",
+                "ilma",
+                "piim"
+              ]
+            },
+            {
+              "id": "c06-3-02",
+              "et": "Kas see on lihaga?",
+              "en": "Does this have meat in it?",
+              "note": "Literally: is this with meat?",
+              "strict": true,
+              "cloze": "lihaga",
+              "hint": "with meat",
+              "tags": [
+                "g:comitative-abessive",
+                "g:questions",
+                "t:food-drink"
+              ],
+              "words": [
+                "kas",
+                "see",
+                "olema",
+                "liha"
+              ]
+            },
+            {
+              "id": "c06-3-03",
+              "et": "Ei, see on ilma lihata.",
+              "en": "No, it's without meat.",
+              "strict": true,
+              "cloze": "lihata",
+              "hint": "without meat",
+              "tags": [
+                "g:comitative-abessive",
+                "t:food-drink"
+              ],
+              "words": [
+                "ei",
+                "see",
+                "olema",
+                "ilma",
+                "liha"
+              ]
+            },
+            {
+              "id": "u02-4-08",
+              "et": "Ma maksan kaardiga.",
+              "en": "I'll pay by card.",
+              "note": "kaart, kaardi, kaardiga. -ga also means by, using.",
+              "strict": true,
+              "cloze": "kaardiga",
+              "hint": "by card",
+              "tags": [
+                "g:comitative-abessive",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "mina",
+                "maksma",
+                "kaart"
+              ]
+            },
+            {
+              "id": "u07-2-07",
+              "et": "Me maksame eraldi.",
+              "en": "We'll pay separately.",
+              "cloze": "eraldi",
+              "hint": "separately",
+              "tags": [
+                "g:verb-present-regular",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "meie",
+                "maksma",
+                "eraldi"
+              ]
+            },
+            {
+              "id": "d02-04",
+              "et": "Siin või kaasa?",
+              "en": "For here or to go?",
+              "note": "A chunk. kaasa means along, with you.",
+              "cloze": "kaasa",
+              "hint": "to go",
+              "tags": [
+                "g:questions",
+                "t:food-drink"
+              ],
+              "words": [
+                "siin",
+                "või",
+                "kaasa"
+              ]
+            },
+            {
+              "id": "d02-05",
+              "et": "Kaasa, palun.",
+              "en": "To go, please.",
+              "tags": [
+                "t:food-drink"
+              ],
+              "words": [
+                "kaasa",
+                "palun"
+              ]
+            },
+            {
+              "id": "c06-3-04",
+              "et": "Tule minuga!",
+              "en": "Come with me! (to a friend)",
+              "note": "minu + ga.",
+              "strict": true,
+              "cloze": "minuga",
+              "hint": "with me",
+              "tags": [
+                "g:comitative-abessive",
+                "g:imperative"
+              ],
+              "words": [
+                "tulema",
+                "mina"
+              ]
+            },
+            {
+              "id": "c06-3-05",
+              "et": "Ma elan koos sõbraga.",
+              "en": "I live with a friend.",
+              "note": "sõber, sõbra, sõbraga. koos = together.",
+              "strict": true,
+              "cloze": "sõbraga",
+              "hint": "with a friend",
+              "tags": [
+                "g:comitative-abessive",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "elama",
+                "koos",
+                "sõber"
+              ]
+            },
+            {
+              "id": "u02-3-07",
+              "et": "Arve, palun.",
+              "en": "The bill, please.",
+              "cloze": "Arve",
+              "hint": "bill",
+              "tags": [
+                "t:food-drink",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "arve",
+                "palun"
+              ]
+            },
+            {
+              "id": "u07-2-08",
+              "et": "Head isu!",
+              "en": "Enjoy your meal!",
+              "note": "A fixed wish, said before eating. head is the partitive of hea (good).",
+              "tags": [
+                "g:partitive-uses",
+                "t:food-drink"
+              ],
+              "words": [
+                "hea",
+                "isu"
+              ]
+            }
+          ],
+          "shadow": [
+            "Kohv piimaga, ilma suhkruta.",
+            "Siin või kaasa? Kaasa, palun.",
+            "Ma maksan kaardiga."
+          ]
+        }
+      ],
+      "dialogue": {
+        "id": "u06-dialogue",
+        "title": "Two coffees at the counter",
+        "lines": [
+          {
+            "who": "Liis",
+            "et": "Tere! Mida te soovite?",
+            "en": "Hello! What would you like?"
+          },
+          {
+            "who": "Omar",
+            "et": "Tere! Kaks kohvi, palun.",
+            "en": "Hello! Two coffees, please."
+          },
+          {
+            "who": "Liis",
+            "et": "Piimaga või ilma?",
+            "en": "With milk or without?"
+          },
+          {
+            "who": "Omar",
+            "et": "Üks piimaga ja üks ilma.",
+            "en": "One with milk and one without."
+          },
+          {
+            "who": "Liis",
+            "et": "Suhkruga?",
+            "en": "With sugar?"
+          },
+          {
+            "who": "Omar",
+            "et": "Ei, aitäh. Ilma suhkruta.",
+            "en": "No, thanks. Without sugar."
+          },
+          {
+            "who": "Liis",
+            "et": "Siin või kaasa?",
+            "en": "For here or to go?"
+          },
+          {
+            "who": "Omar",
+            "et": "Kaasa, palun. Kui palju see maksab?",
+            "en": "To go, please. How much is it?"
+          },
+          {
+            "who": "Liis",
+            "et": "Kokku kuus eurot kakskümmend.",
+            "en": "Six twenty in total."
+          },
+          {
+            "who": "Omar",
+            "et": "Ma maksan kaardiga.",
+            "en": "I'll pay by card."
+          },
+          {
+            "who": "Liis",
+            "et": "Aitäh! Kohvid on kohe valmis.",
+            "en": "Thank you! The coffees will be ready in a moment."
+          },
+          {
+            "who": "Omar",
+            "et": "Suur aitäh!",
+            "en": "Thanks a lot!"
+          }
+        ],
+        "questions": [
+          {
+            "q": "How many coffees does Omar order?",
+            "options": [
+              "One",
+              "Two",
+              "Three"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "How does he want them?",
+            "options": [
+              "Both with milk",
+              "Both without milk",
+              "One with milk and one without"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "What about sugar?",
+            "options": [
+              "No sugar in either",
+              "Sugar in one",
+              "Sugar in both"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "How much does he pay?",
+            "options": [
+              "€2.60",
+              "€16.20",
+              "€6.20"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "How does he pay?",
+            "options": [
+              "By card",
+              "In cash",
+              "His friend pays"
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    },
+    {
+      "unit": 7,
+      "title": "Wanting, being able, having to",
+      "goal": "You can say what you want, can and must do, and make polite requests with fixed forms.",
+      "lessons": [
+        {
+          "id": "u07-1",
+          "title": "I want to read: the da-infinitive",
+          "situation": "A new friend asks what you like to do in your free time. You say what you want to do this week and what you can and can't do.",
+          "grammar": "<p>English has one form for <i>to read</i>. Estonian has two, and both mean the same thing. You know the first one already: the <b>ma-form</b> from the dictionary, <i>lugema</i>. The second is the <b>da-form</b>: <i>lugeda</i>. Which one you use depends on the verb in front of it.</p><p><b>tahtma</b> (to want) and <b>oskama</b> (to know how to) take the da-form. <i>Ma tahan luge<b>da</b>.</i> I want to read. <i>Ma oskan uju<b>da</b>.</i> I can swim.</p><p>Most verbs swap <i>-ma</i> for <b>-da</b>. Some take <b>-ta</b> or just <b>-a</b>, and a few very common verbs change more. Learn the da-form as the second form of every new verb.</p><table><tr><td><i>lugema</i></td><td><i>lugeda</i></td><td>to read</td></tr><tr><td><i>ujuma</i></td><td><i>ujuda</i></td><td>to swim</td></tr><tr><td><i>mängima</i></td><td><i>mängida</i></td><td>to play</td></tr><tr><td><i>tantsima</i></td><td><i>tantsida</i></td><td>to dance</td></tr><tr><td><i>laulma</i></td><td><i>laulda</i></td><td>to sing</td></tr><tr><td><i>vaatama</i></td><td><i>vaadata</i></td><td>to watch</td></tr><tr><td><i>kuulama</i></td><td><i>kuulata</i></td><td>to listen</td></tr><tr><td><i>jooksma</i></td><td><i>joosta</i></td><td>to run</td></tr><tr><td><i>tegema</i></td><td><i>teha</i></td><td>to do, make</td></tr><tr><td><i>sööma</i></td><td><i>süüa</i></td><td>to eat</td></tr><tr><td><i>jooma</i></td><td><i>juua</i></td><td>to drink</td></tr><tr><td><i>minema</i></td><td><i>minna</i></td><td>to go</td></tr></table><p><i>tahtma</i> changes its stem: <i>ma tahan, sa tahad, ta tahab, me tahame, te tahate, nad tahavad</i>; <i>ei taha</i>. <i>oskama</i> is regular: <i>ma oskan</i>, <i>ei oska</i>.</p><p>English <i>can</i> covers two ideas that Estonian keeps apart. <b>oskama</b> is <i>can</i> for a skill you have learned: swimming, dancing, cooking, a language. With a language you need no second verb: <i>Ta oskab natuke eesti keelt.</i> Lesson 2 has the other <i>can</i>.</p><p>The da-form usually comes last, after anything it is about: <i>Me tahame jalgpalli mängida.</i> The thing you want, eat or watch takes the partitive, as in unit 6: <i>Ma tahan kohvi.</i> <i>Kas sa tahad filmi vaadata?</i> One useful chunk: <b>süüa tegema</b>, to cook, literally to make something to eat.</p>",
+          "sound": {
+            "note": "<p>A da-form is often one sound longer than a word you already know. <i>mina</i> (I) has a short <b>n</b>. In <i>minna</i> (to go) you hold the <b>n</b>, as if it belonged to both syllables: <i>min-na</i>. If you cut it short you say <i>I</i> instead of <i>to go</i>. That is the first pair.</p><p><i>süüa</i> (to eat) has <b>üü</b>: say <i>ee</i> and round your lips. The command <i>söö!</i> (eat!) has <b>ö</b>, the rounded <i>e</i> from unit 6. Pull the tongue back and it becomes <i>soo</i>, a bog. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "mina",
+                    "en": "I"
+                  },
+                  {
+                    "et": "minna",
+                    "en": "to go"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "söö",
+                    "en": "eat!"
+                  },
+                  {
+                    "et": "soo",
+                    "en": "bog, swamp"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "d04-03",
+              "et": "Ma tahan kohvi.",
+              "en": "I want coffee.",
+              "note": "tahtma: ma tahan. What you want takes the partitive: kohv, kohvi.",
+              "cloze": "tahan",
+              "hint": "want",
+              "tags": [
+                "g:modal-verbs",
+                "g:partitive-uses",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "kohv"
+              ]
+            },
+            {
+              "id": "c07-1-01",
+              "et": "Ma tahan lugeda.",
+              "en": "I want to read.",
+              "note": "lugema, lugeda. After tahtma, the da-form.",
+              "strict": true,
+              "cloze": "lugeda",
+              "hint": "to read",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "lugema"
+              ]
+            },
+            {
+              "id": "c07-1-02",
+              "et": "Mida sa tahad teha?",
+              "en": "What do you want to do? (to a friend)",
+              "note": "tegema, teha.",
+              "strict": true,
+              "cloze": "teha",
+              "hint": "to do",
+              "tags": [
+                "g:infinitives",
+                "g:questions",
+                "t:free-time"
+              ],
+              "words": [
+                "mis",
+                "sina",
+                "tahtma",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c07-1-03",
+              "et": "Ma tahan täna välja minna.",
+              "en": "I want to go out today.",
+              "note": "minema, minna.",
+              "strict": true,
+              "cloze": "minna",
+              "hint": "to go",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "täna",
+                "välja",
+                "minema"
+              ]
+            },
+            {
+              "id": "c07-1-04",
+              "et": "Kas sa tahad filmi vaadata?",
+              "en": "Do you want to watch a film? (to a friend)",
+              "note": "vaatama, vaadata. film, filmi: partitive.",
+              "strict": true,
+              "cloze": "vaadata",
+              "hint": "to watch",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "tahtma",
+                "film",
+                "vaatama"
+              ]
+            },
+            {
+              "id": "c07-1-05",
+              "et": "Me tahame jalgpalli mängida.",
+              "en": "We want to play football.",
+              "note": "mängima, mängida. The da-form comes last.",
+              "strict": true,
+              "cloze": "mängida",
+              "hint": "to play",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "meie",
+                "tahtma",
+                "jalgpall",
+                "mängima"
+              ]
+            },
+            {
+              "id": "c07-1-06",
+              "et": "Nad tahavad muusikat kuulata.",
+              "en": "They want to listen to music.",
+              "note": "kuulama, kuulata. muusika, muusikat: partitive.",
+              "cloze": "tahavad",
+              "hint": "want",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "nemad",
+                "tahtma",
+                "muusika",
+                "kuulama"
+              ]
+            },
+            {
+              "id": "c07-1-07",
+              "et": "Ma ei taha täna süüa teha.",
+              "en": "I don't want to cook today.",
+              "note": "süüa tegema = to cook, a fixed chunk. ei taha: no ending after ei.",
+              "cloze": "taha",
+              "hint": "want",
+              "tags": [
+                "g:modal-verbs",
+                "g:negation",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "tahtma",
+                "täna",
+                "sööma",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c07-1-08",
+              "et": "Ma oskan ujuda.",
+              "en": "I can swim.",
+              "note": "oskama = to know how to. ujuma, ujuda.",
+              "cloze": "oskan",
+              "hint": "can (know how)",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "oskama",
+                "ujuma"
+              ]
+            },
+            {
+              "id": "c07-1-09",
+              "et": "Ma ei oska tantsida.",
+              "en": "I can't dance.",
+              "note": "tantsima, tantsida.",
+              "strict": true,
+              "cloze": "tantsida",
+              "hint": "to dance",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "g:negation",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "oskama",
+                "tantsima"
+              ]
+            },
+            {
+              "id": "c07-1-10",
+              "et": "Ta oskab hästi laulda.",
+              "en": "He / She sings well.",
+              "note": "Literally: he or she knows how to sing well. laulma, laulda.",
+              "strict": true,
+              "cloze": "laulda",
+              "hint": "to sing",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "tema",
+                "oskama",
+                "hästi",
+                "laulma"
+              ]
+            },
+            {
+              "id": "u07-3-03",
+              "et": "Kas sa oskad süüa teha?",
+              "en": "Can you cook? (to a friend)",
+              "cloze": "oskad",
+              "hint": "can (know how)",
+              "tags": [
+                "g:modal-verbs",
+                "g:questions",
+                "t:food-drink"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "oskama",
+                "sööma",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c07-1-11",
+              "et": "Ta oskab natuke eesti keelt.",
+              "en": "He / She knows a little Estonian.",
+              "note": "With a language, oskama needs no second verb.",
+              "cloze": "oskab",
+              "hint": "knows",
+              "tags": [
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "tema",
+                "oskama",
+                "natuke",
+                "eesti",
+                "keel"
+              ]
+            }
+          ],
+          "shadow": [
+            "Mida sa tahad teha? Ma tahan lugeda.",
+            "Ma oskan ujuda, aga ma ei oska tantsida.",
+            "Kas sa oskad süüa teha?"
+          ]
+        },
+        {
+          "id": "u07-2",
+          "title": "I have to, I can, I may",
+          "situation": "Your phone rings while you are busy. You say you can't talk now, that you have to work, and when you can come.",
+          "grammar": "<p><b>pidama</b> means <i>must</i> or <i>have to</i>. It takes the <b>ma-form</b>, the dictionary form: <i>Ma pean töötama.</i> I have to work. The stem changes: <i>ma pean, sa pead, ta peab, me peame, te peate, nad peavad</i>; <i>ei pea</i>.</p><p>Careful: <i>ei pea</i> means <i>don't have to</i>, not <i>mustn't</i>. <i>Sa ei pea ootama.</i> You don't have to wait.</p><p><b>minema</b> (to go) and <b>tulema</b> (to come) also take the ma-form when you go or come to do something. English says <i>go swimming</i>; Estonian says go to swim: <i>Me läheme ujuma.</i> <i>Ma lähen magama</i>, I'm going to bed. <i>Tule sööma!</i> Come and eat!</p><p>Now the other <i>can</i>. <b>saama</b> with the da-form means something is possible for you, or allowed: <i>Kas ma saan kaardiga maksta?</i> Can I pay by card? <i>Ma ei saa täna tulla.</i> I can't come today. You have used <i>saama</i> since unit 1, in <i>Ma ei saa aru</i>. Its forms: <i>ma saan, sa saad, ta saab</i>; <i>ei saa</i>.</p><p><b>võima</b> with the da-form means <i>may</i>. Use it to ask if something is all right: <i>Kas ma võin siin istuda?</i> May I sit here? <i>ma võin, sa võid, ta võib</i>.</p><p>A quick rule: <i>pidama</i>, <i>minema</i> and <i>tulema</i> take the ma-form. <i>tahtma</i>, <i>oskama</i>, <i>saama</i> and <i>võima</i> take the da-form.</p>",
+          "sound": {
+            "note": "<p><i>võid</i> (you may) and <i>võit</i> (a win) differ only in the last sound. As in unit 6, a final <b>d</b> is short and soft, with no buzz of the voice. A final <b>t</b> is firmer and held a moment longer. That is the first pair. Both start with <b>õ</b>: say <i>o</i>, then spread your lips.</p><p>The second pair is <b>r</b> against <b>l</b>. Tap the tongue tip once for <i>saar</i> (island). For <i>saal</i> (hall) the tongue stays up and the air goes round its sides.</p>",
+            "pairs": [
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "võid",
+                    "en": "you may"
+                  },
+                  {
+                    "et": "võit",
+                    "en": "win, victory"
+                  }
+                ]
+              },
+              {
+                "tag": "s:r-sound",
+                "words": [
+                  {
+                    "et": "saar",
+                    "en": "island"
+                  },
+                  {
+                    "et": "saal",
+                    "en": "hall"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "u03-5-07",
+              "et": "Ma pean õppima.",
+              "en": "I have to study.",
+              "note": "pidama: ma pean. It takes the ma-form.",
+              "cloze": "pean",
+              "hint": "have to",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "pidama",
+                "õppima"
+              ]
+            },
+            {
+              "id": "c07-2-01",
+              "et": "Ma pean täna töötama.",
+              "en": "I have to work today.",
+              "strict": true,
+              "cloze": "töötama",
+              "hint": "to work",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "pidama",
+                "täna",
+                "töötama"
+              ]
+            },
+            {
+              "id": "u07-3-02",
+              "et": "Me peame süüa tegema.",
+              "en": "We have to cook.",
+              "note": "After pidama, tegema stays in the ma-form. süüa does not change.",
+              "strict": true,
+              "cloze": "tegema",
+              "hint": "to make",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:food-drink"
+              ],
+              "words": [
+                "meie",
+                "pidama",
+                "sööma",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c07-2-02",
+              "et": "Sa ei pea ootama.",
+              "en": "You don't have to wait. (to a friend)",
+              "note": "ei pea = don't have to, not mustn't.",
+              "cloze": "pea",
+              "hint": "have to",
+              "tags": [
+                "g:modal-verbs",
+                "g:negation"
+              ],
+              "words": [
+                "sina",
+                "ei",
+                "pidama",
+                "ootama"
+              ]
+            },
+            {
+              "id": "c07-2-03",
+              "et": "Kas ma pean kohe maksma?",
+              "en": "Do I have to pay right away?",
+              "strict": true,
+              "cloze": "maksma",
+              "hint": "to pay",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "g:questions",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "kas",
+                "mina",
+                "pidama",
+                "kohe",
+                "maksma"
+              ]
+            },
+            {
+              "id": "u03-5-08",
+              "et": "Ma lähen magama.",
+              "en": "I'm going to bed.",
+              "note": "Literally: I'm going to sleep. minema takes the ma-form.",
+              "strict": true,
+              "cloze": "magama",
+              "hint": "to sleep",
+              "tags": [
+                "g:infinitives",
+                "t:daily-routine"
+              ],
+              "words": [
+                "mina",
+                "minema",
+                "magama"
+              ]
+            },
+            {
+              "id": "c07-2-04",
+              "et": "Me läheme ujuma.",
+              "en": "We're going swimming.",
+              "strict": true,
+              "cloze": "ujuma",
+              "hint": "swimming",
+              "tags": [
+                "g:infinitives",
+                "t:free-time"
+              ],
+              "words": [
+                "meie",
+                "minema",
+                "ujuma"
+              ]
+            },
+            {
+              "id": "c07-2-05",
+              "et": "Tule sööma!",
+              "en": "Come and eat! (to a friend)",
+              "strict": true,
+              "cloze": "sööma",
+              "hint": "to eat",
+              "tags": [
+                "g:infinitives",
+                "g:imperative",
+                "t:food-drink"
+              ],
+              "words": [
+                "tulema",
+                "sööma"
+              ]
+            },
+            {
+              "id": "d02-08",
+              "et": "Kas ma saan kaardiga maksta?",
+              "en": "Can I pay by card?",
+              "note": "saama + da-form: can, is it possible. maksma, maksta.",
+              "strict": true,
+              "cloze": "maksta",
+              "hint": "to pay",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "kas",
+                "mina",
+                "saama",
+                "kaart",
+                "maksma"
+              ]
+            },
+            {
+              "id": "c07-2-06",
+              "et": "Ma ei saa täna tulla.",
+              "en": "I can't come today.",
+              "note": "tulema, tulla.",
+              "strict": true,
+              "cloze": "tulla",
+              "hint": "to come",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "g:negation"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "saama",
+                "täna",
+                "tulema"
+              ]
+            },
+            {
+              "id": "u02-5-02",
+              "et": "Kas ma saan aidata?",
+              "en": "Can I help?",
+              "note": "aitama, aidata.",
+              "strict": true,
+              "cloze": "aidata",
+              "hint": "to help",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "g:questions"
+              ],
+              "words": [
+                "kas",
+                "mina",
+                "saama",
+                "aitama"
+              ]
+            },
+            {
+              "id": "c07-2-07",
+              "et": "Kas ma võin siin istuda?",
+              "en": "May I sit here?",
+              "note": "võima = may. istuma, istuda.",
+              "cloze": "võin",
+              "hint": "may",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "g:questions"
+              ],
+              "words": [
+                "kas",
+                "mina",
+                "võima",
+                "siin",
+                "istuma"
+              ]
+            },
+            {
+              "id": "c07-2-08",
+              "et": "Ma ei saa praegu rääkida.",
+              "en": "I can't talk right now.",
+              "note": "praegu = right now. rääkima, rääkida.",
+              "strict": true,
+              "cloze": "rääkida",
+              "hint": "to talk",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:phone-messages"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "saama",
+                "praegu",
+                "rääkima"
+              ]
+            },
+            {
+              "id": "c07-2-09",
+              "et": "Kas sa saad hiljem helistada?",
+              "en": "Can you call later? (to a friend)",
+              "note": "helistama, helistada. hiljem = later.",
+              "strict": true,
+              "cloze": "helistada",
+              "hint": "to call",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "saama",
+                "hiljem",
+                "helistama"
+              ]
+            }
+          ],
+          "shadow": [
+            "Ma ei saa praegu rääkida. Ma pean töötama.",
+            "Kas sa saad hiljem helistada?",
+            "Me läheme ujuma. Tule ka!"
+          ]
+        },
+        {
+          "id": "u07-3",
+          "title": "I'd like: polite requests",
+          "situation": "You phone a cafe to ask about a table, then order and pay once you are there. You keep every request polite.",
+          "grammar": "<p><i>Ma tahan</i> is fine with friends, but to a waiter it sounds as blunt as <i>I want</i> does in English. Estonian softens a verb with the ending <b>-ksin</b>, much as English turns <i>I want</i> into <i>I would like</i>. For now, learn four of these forms as fixed phrases. The full pattern comes later in the course.</p><table><tr><td><i>ma tahan</i></td><td><i>ma taha<b>ksin</b></i></td><td>I'd like</td></tr><tr><td><i>ma soovin</i></td><td><i>ma soovi<b>ksin</b></i></td><td>I'd like (a little more formal)</td></tr><tr><td><i>ma saan</i></td><td><i>kas ma saa<b>ksin</b> …?</i></td><td>could I (have) …?</td></tr><tr><td><i>te saate</i></td><td><i>kas te saa<b>ksite</b> …?</i></td><td>could you …?</td></tr></table><p>They work like the plain verbs from lessons 1 and 2. Put a noun after them in the partitive: <i>Ma tahaksin kohvi.</i> Or a da-form: <i>Ma tahaksin maksta.</i> I'd like to pay.</p><p><i>Kas ma saaksin …?</i> asks for a thing: <i>Kas ma saaksin menüü?</i> Could I have the menu? With a da-form it asks if you may do something: <i>Kas ma saaksin Mariga rääkida?</i> Could I speak to Mari? That is how you ask for someone on the phone.</p><p><i>Kas te saaksite …?</i> plus a da-form is the polite way to ask someone else to do something: <i>Kas te saaksite natuke oodata?</i> Could you wait a moment? No <i>palun</i> is needed, but adding it never hurts.</p>",
+          "sound": {
+            "note": "<p>However long the word gets, the stress stays on the first syllable: <i>TA-hak-sin</i>, <i>SOO-vik-sin</i>, <i>SAAK-si-te</i>. Say the <b>ks</b> quickly and keep the ending light.</p><p><i>tähtis</i> (important) has <b>ä</b>, as in <i>cat</i>. <i>tahtis</i> (wanted) has the back <b>a</b> of <i>father</i>. That is the first pair. The second pair is about length again: <i>vana</i> (old) has a short <b>n</b>, <i>vanna</i> (into the bath) a long one.</p>",
+            "pairs": [
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "tähtis",
+                    "en": "important"
+                  },
+                  {
+                    "et": "tahtis",
+                    "en": "wanted"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "vana",
+                    "en": "old"
+                  },
+                  {
+                    "et": "vanna",
+                    "en": "into the bath"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "u07-2-01",
+              "et": "Ma tahaksin kohvi.",
+              "en": "I'd like a coffee.",
+              "note": "tahaksin = I would like. Politer than tahan.",
+              "strict": true,
+              "cloze": "tahaksin",
+              "hint": "would like",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:partitive-uses",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "kohv"
+              ]
+            },
+            {
+              "id": "u07-2-03",
+              "et": "Ma sooviksin vett.",
+              "en": "I'd like some water.",
+              "note": "sooviksin is a little more formal than tahaksin. vesi, vett.",
+              "strict": true,
+              "cloze": "sooviksin",
+              "hint": "would like",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:partitive-uses",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "soovima",
+                "vesi"
+              ]
+            },
+            {
+              "id": "c07-3-01",
+              "et": "Ma tahaksin midagi juua.",
+              "en": "I'd like something to drink.",
+              "note": "midagi = something. jooma, juua.",
+              "strict": true,
+              "cloze": "juua",
+              "hint": "to drink",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:infinitives",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "miski",
+                "jooma"
+              ]
+            },
+            {
+              "id": "u07-2-02",
+              "et": "Kas ma saaksin menüü?",
+              "en": "Could I have the menu?",
+              "note": "saaksin = could I get, could I have.",
+              "strict": true,
+              "cloze": "saaksin",
+              "hint": "could I have",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:questions",
+                "t:food-drink"
+              ],
+              "words": [
+                "kas",
+                "mina",
+                "saama",
+                "menüü"
+              ]
+            },
+            {
+              "id": "u07-2-04",
+              "et": "Mida te soovitate?",
+              "en": "What do you recommend? (polite)",
+              "note": "soovitama = to recommend. Not the same verb as soovima, to wish.",
+              "cloze": "soovitate",
+              "hint": "recommend",
+              "tags": [
+                "g:questions",
+                "t:food-drink"
+              ],
+              "words": [
+                "mis",
+                "teie",
+                "soovitama"
+              ]
+            },
+            {
+              "id": "c07-3-02",
+              "et": "Ma tahaksin maksta.",
+              "en": "I'd like to pay.",
+              "strict": true,
+              "cloze": "maksta",
+              "hint": "to pay",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:infinitives",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "maksma"
+              ]
+            },
+            {
+              "id": "c07-3-03",
+              "et": "Kas te saaksite natuke oodata?",
+              "en": "Could you wait a moment? (polite)",
+              "note": "ootama, oodata.",
+              "strict": true,
+              "cloze": "saaksite",
+              "hint": "could you",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:infinitives",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kas",
+                "teie",
+                "saama",
+                "natuke",
+                "ootama"
+              ]
+            },
+            {
+              "id": "c07-3-04",
+              "et": "Kas te saaksite aeglasemalt rääkida?",
+              "en": "Could you speak more slowly? (polite)",
+              "strict": true,
+              "cloze": "rääkida",
+              "hint": "to speak",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:infinitives",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kas",
+                "teie",
+                "saama",
+                "aeglane",
+                "rääkima"
+              ]
+            },
+            {
+              "id": "c07-3-05",
+              "et": "Tere, kas ma saaksin Mariga rääkida?",
+              "en": "Hello, could I speak to Mari?",
+              "note": "On the phone. Mari + ga, as in unit 6.",
+              "strict": true,
+              "cloze": "Mariga",
+              "hint": "with Mari",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:comitative-abessive",
+                "t:phone-messages"
+              ],
+              "words": [
+                "tere",
+                "kas",
+                "mina",
+                "saama",
+                "rääkima"
+              ]
+            },
+            {
+              "id": "c07-3-06",
+              "et": "Hetk, palun.",
+              "en": "One moment, please.",
+              "note": "What people say on the phone before they pass it on.",
+              "cloze": "Hetk",
+              "hint": "moment",
+              "tags": [
+                "t:phone-messages"
+              ],
+              "words": [
+                "hetk",
+                "palun"
+              ]
+            },
+            {
+              "id": "c07-3-07",
+              "et": "Kas täna on vaba laud?",
+              "en": "Is there a free table today?",
+              "cloze": "laud",
+              "hint": "table",
+              "tags": [
+                "g:questions",
+                "t:food-drink",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kas",
+                "täna",
+                "olema",
+                "vaba",
+                "laud"
+              ]
+            },
+            {
+              "id": "c07-3-08",
+              "et": "Kas see on võimalik?",
+              "en": "Is that possible?",
+              "cloze": "võimalik",
+              "hint": "possible",
+              "tags": [
+                "g:questions",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kas",
+                "see",
+                "olema",
+                "võimalik"
+              ]
+            },
+            {
+              "id": "c07-3-09",
+              "et": "Kahjuks mitte.",
+              "en": "Unfortunately not.",
+              "note": "A polite no.",
+              "cloze": "Kahjuks",
+              "hint": "unfortunately",
+              "tags": [
+                "g:negation",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kahjuks",
+                "mitte"
+              ]
+            }
+          ],
+          "shadow": [
+            "Ma tahaksin kohvi. Kas ma saaksin menüü?",
+            "Tere, kas ma saaksin Mariga rääkida? Hetk, palun.",
+            "Kas te saaksite aeglasemalt rääkida?"
+          ]
+        }
+      ],
+      "dialogue": {
+        "id": "u07-dialogue",
+        "title": "Phoning the cafe",
+        "lines": [
+          {
+            "who": "Mart",
+            "et": "Kohvik Kuu, tere!",
+            "en": "Café Kuu, hello!"
+          },
+          {
+            "who": "Aisha",
+            "et": "Tere! Kas täna on vaba laud?",
+            "en": "Hello! Is there a free table today?"
+          },
+          {
+            "who": "Mart",
+            "et": "Jah, on. Mitu inimest?",
+            "en": "Yes, there is. How many people?"
+          },
+          {
+            "who": "Aisha",
+            "et": "Kaks. Ma tulen koos sõbraga.",
+            "en": "Two. I'm coming with a friend."
+          },
+          {
+            "who": "Mart",
+            "et": "Hästi. Mis teie nimi on?",
+            "en": "Fine. What's your name?"
+          },
+          {
+            "who": "Aisha",
+            "et": "Aisha. Minu sõber ei söö liha. Mida te soovitate?",
+            "en": "Aisha. My friend doesn't eat meat. What do you recommend?"
+          },
+          {
+            "who": "Mart",
+            "et": "Täna on seenesupp. See on ilma lihata.",
+            "en": "Today there's mushroom soup. It's without meat."
+          },
+          {
+            "who": "Aisha",
+            "et": "Väga hea! Kas ma saan kaardiga maksta?",
+            "en": "Very good! Can I pay by card?"
+          },
+          {
+            "who": "Mart",
+            "et": "Jah, muidugi. Millal te tulete?",
+            "en": "Yes, of course. When are you coming?"
+          },
+          {
+            "who": "Aisha",
+            "et": "Ma pean veel natuke töötama. Me tuleme varsti.",
+            "en": "I have to work a little longer. We'll come soon."
+          },
+          {
+            "who": "Mart",
+            "et": "Pole probleemi. Laud ootab!",
+            "en": "No problem. The table will be waiting!"
+          },
+          {
+            "who": "Aisha",
+            "et": "Suur aitäh! Nägemist!",
+            "en": "Thanks a lot! Bye!"
+          }
+        ],
+        "questions": [
+          {
+            "q": "Why does Aisha phone the cafe?",
+            "options": [
+              "To ask if a table is free",
+              "To order food to take away",
+              "To ask what time it closes"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "How many people are coming?",
+            "options": [
+              "One",
+              "Two",
+              "Three"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "What doesn't her friend eat?",
+            "options": [
+              "Fish",
+              "Meat",
+              "Cheese"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "How does Aisha want to pay?",
+            "options": [
+              "In cash",
+              "By card",
+              "Her friend pays"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Why don't they come straight away?",
+            "options": [
+              "The cafe is still closed",
+              "Her friend is late",
+              "Aisha has to work a little longer"
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    },
+    {
+      "unit": 8,
+      "title": "My home and my town",
+      "goal": "You can say where things and people are and where you go, using in, into and out of.",
+      "lessons": [
+        {
+          "id": "u08-1",
+          "title": "Whose is it, and where: the genitive and -s",
+          "situation": "A friend's family has you over. You ask whose things are whose, meet the family and find out who is in which room.",
+          "grammar": "<p>In unit 5 you learned that every noun has a <b>stem form</b>: <i>raamat, raamatu</i>. That stem form is also a case of its own, the <b>genitive</b>. It does the job of English <i>'s</i> and <i>of</i>. The owner comes first, as in English: <i>ema auto</i>, mum's car. <i>Omari kott</i>, Omar's bag. <i>Tartu Ülikool</i>, the University of Tartu.</p><p>You have used genitives since unit 2 without knowing it. <i>minu, sinu, tema, meie, teie</i> are the genitives of the pronouns: <i>minu nimi</i> is literally the name of me. The thing that is owned stays in its base form. Only the owner changes, and you can chain owners like English does: <i>minu venna nimi</i>, my brother's name.</p><table><tr><td><i>vend</i></td><td><i>venna</i></td><td>brother</td></tr><tr><td><i>õde</i></td><td><i>õe</i></td><td>sister</td></tr><tr><td><i>sõber</i></td><td><i>sõbra</i></td><td>friend</td></tr><tr><td><i>ema</i></td><td><i>ema</i></td><td>mother</td></tr><tr><td><i>isa</i></td><td><i>isa</i></td><td>father</td></tr><tr><td><i>laps</i></td><td><i>lapse</i></td><td>child</td></tr></table><p>To ask whose, use <b>kelle</b>, the genitive of <i>kes</i> (who): <i>Kelle kott see on?</i> Whose bag is this? The short answer <b>minu oma</b> means mine, literally my own.</p><p>The stem form also carries your first place ending. <b>-s</b> means <i>in</i>, and it answers <b>kus?</b> (where?). Add it to the stem form:</p><table><tr><td><i>tuba</i></td><td><i>toa</i></td><td><i>toa<b>s</b></i></td><td>in the room</td></tr><tr><td><i>köök</i></td><td><i>köögi</i></td><td><i>köögi<b>s</b></i></td><td>in the kitchen</td></tr><tr><td><i>korter</i></td><td><i>korteri</i></td><td><i>korteri<b>s</b></i></td><td>in the flat</td></tr><tr><td><i>külmkapp</i></td><td><i>külmkapi</i></td><td><i>külmkapi<b>s</b></i></td><td>in the fridge</td></tr><tr><td><i>Tartu</i></td><td><i>Tartu</i></td><td><i>Tartu<b>s</b></i></td><td>in Tartu</td></tr></table><p><i>elutuba</i> (living room) and <i>vannituba</i> (bathroom) are built on <i>tuba</i>, so they change the same way: <i>elutoas</i>, <i>vannitoas</i>. You know <i>kodus</i> (at home) from unit 3. It is the same ending. English often says <i>at</i> where Estonian says in: <i>Ma õpin Tartu Ülikoolis.</i> I study at the University of Tartu.</p>",
+          "sound": {
+            "note": "<p>Genitive and partitive can differ by a single sound. <i>sõbra</i> (friend's) has a <b>b</b>, which in Estonian is a short, soft <i>p</i> with no buzz of the voice. <i>sõpra</i>, the partitive you use in <i>Ma ootan sõpra</i> (I'm waiting for a friend), has a real <b>p</b>, firmer and a little longer. That is the first pair.</p><p><i>käru</i> (a trolley or cart) has <b>ä</b>, as in <i>cat</i>. <i>karu</i> (a bear) has the back <b>a</b> of <i>father</i>. Open your mouth wide for <b>ä</b> and keep the tongue forward. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "sõbra",
+                    "en": "friend's"
+                  },
+                  {
+                    "et": "sõpra",
+                    "en": "friend (partitive)"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "käru",
+                    "en": "trolley, cart"
+                  },
+                  {
+                    "et": "karu",
+                    "en": "bear"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c08-1-01",
+              "et": "Kelle kott see on?",
+              "en": "Whose bag is this?",
+              "note": "kelle = whose, the genitive of kes.",
+              "cloze": "Kelle",
+              "hint": "whose",
+              "tags": [
+                "g:genitive-possession",
+                "g:questions"
+              ],
+              "words": [
+                "kes",
+                "kott",
+                "see",
+                "olema"
+              ]
+            },
+            {
+              "id": "c08-1-02",
+              "et": "See on Omari kott.",
+              "en": "It's Omar's bag.",
+              "note": "Omar, Omari. The owner comes first, in the genitive.",
+              "strict": true,
+              "cloze": "Omari",
+              "hint": "Omar's",
+              "tags": [
+                "g:genitive-possession"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "kott"
+              ]
+            },
+            {
+              "id": "u06-2-05",
+              "et": "See on minu oma.",
+              "en": "That's mine.",
+              "note": "minu oma = mine, literally my own.",
+              "cloze": "oma",
+              "hint": "own",
+              "tags": [
+                "g:genitive-possession"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "mina",
+                "oma"
+              ]
+            },
+            {
+              "id": "u06-1-02",
+              "et": "Minu ema on õpetaja.",
+              "en": "My mother is a teacher.",
+              "note": "minu is the genitive of mina.",
+              "cloze": "ema",
+              "hint": "mother",
+              "tags": [
+                "g:genitive-possession",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "ema",
+                "olema",
+                "õpetaja"
+              ]
+            },
+            {
+              "id": "c08-1-03",
+              "et": "Minu venna nimi on Jaan.",
+              "en": "My brother's name is Jaan.",
+              "note": "vend, venna.",
+              "strict": true,
+              "cloze": "venna",
+              "hint": "brother's",
+              "tags": [
+                "g:genitive-possession",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "vend",
+                "nimi",
+                "olema"
+              ]
+            },
+            {
+              "id": "c08-1-04",
+              "et": "Minu õe tuba on väike.",
+              "en": "My sister's room is small.",
+              "note": "õde, õe.",
+              "strict": true,
+              "cloze": "õe",
+              "hint": "sister's",
+              "tags": [
+                "g:genitive-possession",
+                "t:family-people",
+                "t:home"
+              ],
+              "words": [
+                "mina",
+                "õde",
+                "tuba",
+                "olema",
+                "väike"
+              ]
+            },
+            {
+              "id": "c08-1-05",
+              "et": "See on minu sõbra korter.",
+              "en": "This is my friend's flat.",
+              "note": "sõber, sõbra.",
+              "strict": true,
+              "cloze": "sõbra",
+              "hint": "friend's",
+              "tags": [
+                "g:genitive-possession",
+                "t:home"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "mina",
+                "sõber",
+                "korter"
+              ]
+            },
+            {
+              "id": "c08-1-06",
+              "et": "Kus on köök?",
+              "en": "Where is the kitchen?",
+              "cloze": "köök",
+              "hint": "kitchen",
+              "tags": [
+                "g:questions",
+                "t:home"
+              ],
+              "words": [
+                "kus",
+                "olema",
+                "köök"
+              ]
+            },
+            {
+              "id": "c08-1-07",
+              "et": "Ema on köögis.",
+              "en": "Mum is in the kitchen.",
+              "note": "köök, köögi, köögis.",
+              "strict": true,
+              "cloze": "köögis",
+              "hint": "in the kitchen",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home",
+                "t:family-people"
+              ],
+              "words": [
+                "ema",
+                "olema",
+                "köök"
+              ]
+            },
+            {
+              "id": "c08-1-08",
+              "et": "Lapsed on elutoas.",
+              "en": "The children are in the living room.",
+              "note": "elutuba, elutoa, elutoas.",
+              "strict": true,
+              "cloze": "elutoas",
+              "hint": "in the living room",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home",
+                "t:family-people"
+              ],
+              "words": [
+                "laps",
+                "olema",
+                "elutuba"
+              ]
+            },
+            {
+              "id": "c08-1-09",
+              "et": "Piim on külmkapis.",
+              "en": "The milk is in the fridge.",
+              "note": "külmkapp, külmkapi, külmkapis.",
+              "strict": true,
+              "cloze": "külmkapis",
+              "hint": "in the fridge",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "piim",
+                "olema",
+                "külmkapp"
+              ]
+            },
+            {
+              "id": "d04-01",
+              "et": "Ma elan Tartus.",
+              "en": "I live in Tartu.",
+              "strict": true,
+              "cloze": "Tartus",
+              "hint": "in Tartu",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "mina",
+                "elama",
+                "Tartu"
+              ]
+            },
+            {
+              "id": "u04-5-02",
+              "et": "Ta elab Tallinnas.",
+              "en": "He / She lives in Tallinn.",
+              "note": "Tallinn, Tallinna, Tallinnas.",
+              "strict": true,
+              "cloze": "Tallinnas",
+              "hint": "in Tallinn",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "tema",
+                "elama",
+                "Tallinn"
+              ]
+            },
+            {
+              "id": "d04-02",
+              "et": "Ma õpin Tartu Ülikoolis.",
+              "en": "I study at the University of Tartu.",
+              "note": "Tartu is a genitive here: the university of Tartu. Only the last word takes -s.",
+              "strict": true,
+              "cloze": "Ülikoolis",
+              "hint": "at the university",
+              "tags": [
+                "g:genitive-possession",
+                "g:inner-place-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "õppima",
+                "Tartu",
+                "ülikool"
+              ]
+            }
+          ],
+          "shadow": [
+            "Kelle kott see on? See on minu oma.",
+            "Minu venna nimi on Jaan.",
+            "Ema on köögis ja lapsed on elutoas."
+          ]
+        },
+        {
+          "id": "u08-2",
+          "title": "Into and out of: -sse, -st and short forms",
+          "situation": "You are out in town. You say where you are going, where you are coming from, and at home you tell a flatmate where to put things.",
+          "grammar": "<p>Estonian place endings come in sets of three, one for each question. <b>kus?</b> (where?) takes <b>-s</b>, from lesson 1. <b>kuhu?</b> (where to?) takes <b>-sse</b>. <b>kust?</b> (where from?) takes <b>-st</b>. All three go on the stem form.</p><table><tr><td></td><td><b>kus?</b></td><td><b>kuhu?</b></td><td><b>kust?</b></td></tr><tr><td><i>korter</i></td><td><i>korteris</i></td><td><i>korterisse</i></td><td><i>korterist</i></td></tr><tr><td><i>kohvik</i></td><td><i>kohvikus</i></td><td><i>kohvikusse</i></td><td><i>kohvikust</i></td></tr><tr><td><i>Tallinn</i></td><td><i>Tallinnas</i></td><td><i>Tallinnasse</i></td><td><i>Tallinnast</i></td></tr></table><p>You met <b>-st</b> in unit 1 already: <i>Ma olen Kanadast.</i> I'm from Canada.</p><p>Many everyday places have a <b>short into form</b> instead of <i>-sse</i>, and that short form is the one people say. There is no safe rule for it, so learn it with the word, as you learn the stem form. You know one already: <i>koju</i>, home, from unit 4.</p><table><tr><td><i>pood</i></td><td><i>poes</i></td><td><i>poodi</i></td><td><i>poest</i></td><td>shop</td></tr><tr><td><i>kool</i></td><td><i>koolis</i></td><td><i>kooli</i></td><td><i>koolist</i></td><td>school</td></tr><tr><td><i>linn</i></td><td><i>linnas</i></td><td><i>linna</i></td><td><i>linnast</i></td><td>town</td></tr><tr><td><i>tuba</i></td><td><i>toas</i></td><td><i>tuppa</i></td><td><i>toast</i></td><td>room</td></tr><tr><td><i>maja</i></td><td><i>majas</i></td><td><i>majja</i></td><td><i>majast</i></td><td>house</td></tr><tr><td><i>kino</i></td><td><i>kinos</i></td><td><i>kinno</i></td><td><i>kinost</i></td><td>cinema</td></tr><tr><td><i>kodu</i></td><td><i>kodus</i></td><td><i>koju</i></td><td><i>kodust</i></td><td>home</td></tr></table><p>Some short forms are spelled like the stem form: <i>kooli</i>, <i>linna</i>. In speech the into form is held a little longer, and the verb makes it clear anyway: <i>Ma lähen kooli</i> can only mean into.</p><p>Which set to use depends on the verb. <i>minema</i>, <i>tulema</i> and <i>sõitma</i> move, so they take where to or where from. <i>olema</i>, <i>elama</i> and <i>töötama</i> stay put, so they take <i>-s</i>. <i>panema</i> (to put) moves a thing, so it takes the into form. English says <i>put it in the fridge</i>; Estonian says into: <i>Pane piim külmkappi.</i></p>",
+          "sound": {
+            "note": "<p><i>tuba</i> (room) has a <b>b</b>, a short, soft <i>p</i>. In <i>tuppa</i> (into the room) the <b>pp</b> is held so long that it seems to belong to both syllables: <i>tup-pa</i>. That is the first pair, and it is the difference between being in a room and going into it.</p><p><i>maja</i> (house) has a short <b>j</b>, like English <i>y</i>. In <i>majja</i> (into the house) you hold the <b>j</b> for a moment before the last vowel. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "tuba",
+                    "en": "room"
+                  },
+                  {
+                    "et": "tuppa",
+                    "en": "into the room"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "maja",
+                    "en": "house"
+                  },
+                  {
+                    "et": "majja",
+                    "en": "into the house"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "u04-3-02",
+              "et": "Ma olen poes.",
+              "en": "I'm at the shop.",
+              "note": "pood, poe, poes. Where? -s.",
+              "strict": true,
+              "cloze": "poes",
+              "hint": "at the shop",
+              "tags": [
+                "g:inner-place-cases",
+                "t:shopping"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "pood"
+              ]
+            },
+            {
+              "id": "u04-3-03",
+              "et": "Ma lähen poodi.",
+              "en": "I'm going to the shop.",
+              "note": "poodi is the short into form of pood.",
+              "strict": true,
+              "cloze": "poodi",
+              "hint": "to the shop",
+              "tags": [
+                "g:short-illative",
+                "t:shopping"
+              ],
+              "words": [
+                "mina",
+                "minema",
+                "pood"
+              ]
+            },
+            {
+              "id": "u04-3-04",
+              "et": "Ma tulen poest.",
+              "en": "I'm coming from the shop.",
+              "note": "Where from? -st on the stem form poe.",
+              "strict": true,
+              "cloze": "poest",
+              "hint": "from the shop",
+              "tags": [
+                "g:inner-place-cases",
+                "t:shopping"
+              ],
+              "words": [
+                "mina",
+                "tulema",
+                "pood"
+              ]
+            },
+            {
+              "id": "c08-2-01",
+              "et": "Kust sa tuled?",
+              "en": "Where are you coming from? (to a friend)",
+              "note": "kust = where from. kuhu = where to.",
+              "cloze": "Kust",
+              "hint": "where from",
+              "tags": [
+                "g:inner-place-cases",
+                "g:questions"
+              ],
+              "words": [
+                "kust",
+                "sina",
+                "tulema"
+              ]
+            },
+            {
+              "id": "u01-4-05",
+              "et": "Nad on Soomest.",
+              "en": "They're from Finland.",
+              "note": "Soome, Soomest. Where from? -st.",
+              "strict": true,
+              "cloze": "Soomest",
+              "hint": "from Finland",
+              "tags": [
+                "g:inner-place-cases",
+                "t:personal-data"
+              ],
+              "words": [
+                "nemad",
+                "olema",
+                "Soome"
+              ]
+            },
+            {
+              "id": "u04-4-07",
+              "et": "Rong Tallinnasse.",
+              "en": "The train to Tallinn.",
+              "note": "Tallinn has no short form: Tallinnasse.",
+              "strict": true,
+              "cloze": "Tallinnasse",
+              "hint": "to Tallinn",
+              "tags": [
+                "g:inner-place-cases",
+                "t:transport-directions"
+              ],
+              "words": [
+                "rong",
+                "Tallinn"
+              ]
+            },
+            {
+              "id": "c08-2-02",
+              "et": "Me läheme kohvikusse.",
+              "en": "We're going to a café.",
+              "note": "kohvik, kohviku, kohvikusse.",
+              "strict": true,
+              "cloze": "kohvikusse",
+              "hint": "to a café",
+              "tags": [
+                "g:inner-place-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "meie",
+                "minema",
+                "kohvik"
+              ]
+            },
+            {
+              "id": "d05-02",
+              "et": "Kas see buss läheb kesklinna?",
+              "en": "Does this bus go to the city centre?",
+              "note": "kesklinn works like linn: kesklinna is the short into form.",
+              "strict": true,
+              "cloze": "kesklinna",
+              "hint": "to the city centre",
+              "tags": [
+                "g:short-illative",
+                "g:questions",
+                "t:transport-directions"
+              ],
+              "words": [
+                "kas",
+                "see",
+                "buss",
+                "minema",
+                "kesklinn"
+              ]
+            },
+            {
+              "id": "u03-5-02",
+              "et": "Ma lähen ülikooli.",
+              "en": "I'm going to the university.",
+              "strict": true,
+              "cloze": "ülikooli",
+              "hint": "to the university",
+              "tags": [
+                "g:short-illative",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "minema",
+                "ülikool"
+              ]
+            },
+            {
+              "id": "c08-2-03",
+              "et": "Lapsed lähevad kooli.",
+              "en": "The children are going to school.",
+              "strict": true,
+              "cloze": "kooli",
+              "hint": "to school",
+              "tags": [
+                "g:short-illative",
+                "t:family-people",
+                "t:work-study"
+              ],
+              "words": [
+                "laps",
+                "minema",
+                "kool"
+              ]
+            },
+            {
+              "id": "u04-5-08",
+              "et": "Me läheme kinno.",
+              "en": "We're going to the cinema.",
+              "note": "kino, kinno.",
+              "strict": true,
+              "cloze": "kinno",
+              "hint": "to the cinema",
+              "tags": [
+                "g:short-illative",
+                "t:free-time"
+              ],
+              "words": [
+                "meie",
+                "minema",
+                "kino"
+              ]
+            },
+            {
+              "id": "c08-2-04",
+              "et": "Tule tuppa!",
+              "en": "Come in! (to a friend)",
+              "note": "Literally: come into the room. tuba, tuppa.",
+              "strict": true,
+              "cloze": "tuppa",
+              "hint": "into the room",
+              "tags": [
+                "g:short-illative",
+                "g:imperative",
+                "t:home"
+              ],
+              "words": [
+                "tulema",
+                "tuba"
+              ]
+            },
+            {
+              "id": "c08-2-05",
+              "et": "Pane piim külmkappi.",
+              "en": "Put the milk in the fridge. (to a friend)",
+              "note": "panema takes the into form. külmkapp, külmkappi.",
+              "strict": true,
+              "cloze": "külmkappi",
+              "hint": "into the fridge",
+              "tags": [
+                "g:short-illative",
+                "g:imperative",
+                "t:home"
+              ],
+              "words": [
+                "panema",
+                "piim",
+                "külmkapp"
+              ]
+            },
+            {
+              "id": "c08-2-06",
+              "et": "Ta tuleb vannitoast.",
+              "en": "He / She is coming out of the bathroom.",
+              "note": "vannituba, vannitoa, vannitoast.",
+              "strict": true,
+              "cloze": "vannitoast",
+              "hint": "out of the bathroom",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "tema",
+                "tulema",
+                "vannituba"
+              ]
+            }
+          ],
+          "shadow": [
+            "Ma lähen poodi. Kas sa tuled ka?",
+            "Kust sa tuled? Ma tulen ülikoolist.",
+            "Tule tuppa! Pane piim külmkappi."
+          ]
+        },
+        {
+          "id": "u08-3",
+          "title": "Under, next to, behind: where things are",
+          "situation": "You can't find your keys, and then a visitor asks you the way to the shop and the bus stop.",
+          "grammar": "<p>For <i>under</i>, <i>next to</i> and the like, Estonian uses a small <b>place word</b>. It comes <b>after</b> the noun, and the noun goes into the stem form, the genitive from lesson 1. So <i>under the table</i> is <i>laua all</i>, literally the table's underside. The order is the reverse of English, but the idea is the same as <i>the table's</i>.</p><table><tr><td><i>all</i></td><td>under</td><td><i>laua all</i></td></tr><tr><td><i>peal</i></td><td>on (top of)</td><td><i>laua peal</i></td></tr><tr><td><i>kõrval</i></td><td>next to</td><td><i>tooli kõrval</i></td></tr><tr><td><i>ees</i></td><td>in front of</td><td><i>maja ees</i></td></tr><tr><td><i>taga</i></td><td>behind</td><td><i>maja taga</i></td></tr><tr><td><i>juures</i></td><td>at, by</td><td><i>ukse juures</i></td></tr></table><p>New nouns come with their stem form, as always: <i>laud, laua</i> (table), <i>tool, tooli</i> (chair), <i>uks, ukse</i> (door), <i>nurk, nurga</i> (corner), <i>pank, panga</i> (bank). Pronouns work the same way: <i>minu kõrval</i>, next to me.</p><p>All these words answer <b>kus?</b> (where?), like <i>-s</i>. They have their own forms for where to and where from, which come later. Estonian also has an ending for <i>on</i>; it comes in unit 9. Until then, <i>laua peal</i> is correct and very common in speech.</p><p>Two words work alone: <b>lähedal</b> (near, close by) and <b>kaugel</b> (far). <i>Pood on siin lähedal.</i> The shop is close by. <i>Pood ei ole kaugel.</i> The shop isn't far.</p><p>To give directions, name a landmark: <i>Apteek on panga kõrval.</i> The pharmacy is next to the bank. <i>Pood on nurga taga</i> is the Estonian for <i>the shop is around the corner</i>.</p>",
+          "sound": {
+            "note": "<p><i>all</i> (under) has an overlong <b>l</b>. Hold it and let the pitch fall. <i>ala</i> (an area, a field of work) has a short, light <b>l</b> between two vowels. That is the first pair.</p><p>The second pair is <b>r</b> against <b>l</b> again. <i>vari</i> (shadow) has one quick tap of the tongue tip. <i>vali</i> (loud) keeps the tongue up while the air goes round its sides.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "all",
+                    "en": "under"
+                  },
+                  {
+                    "et": "ala",
+                    "en": "area, field"
+                  }
+                ]
+              },
+              {
+                "tag": "s:r-sound",
+                "words": [
+                  {
+                    "et": "vari",
+                    "en": "shadow"
+                  },
+                  {
+                    "et": "vali",
+                    "en": "loud"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c08-3-01",
+              "et": "Kass on laua all.",
+              "en": "The cat is under the table.",
+              "note": "laud, laua. The place word comes after the noun.",
+              "cloze": "all",
+              "hint": "under",
+              "tags": [
+                "g:place-words",
+                "t:home"
+              ],
+              "words": [
+                "kass",
+                "olema",
+                "laud",
+                "all"
+              ]
+            },
+            {
+              "id": "c08-3-02",
+              "et": "Võtmed on laua peal.",
+              "en": "The keys are on the table.",
+              "cloze": "peal",
+              "hint": "on",
+              "tags": [
+                "g:place-words",
+                "t:home"
+              ],
+              "words": [
+                "võti",
+                "olema",
+                "laud",
+                "peal"
+              ]
+            },
+            {
+              "id": "c08-3-03",
+              "et": "Kott on tooli kõrval.",
+              "en": "The bag is next to the chair.",
+              "note": "tool, tooli.",
+              "cloze": "kõrval",
+              "hint": "next to",
+              "tags": [
+                "g:place-words",
+                "t:home"
+              ],
+              "words": [
+                "kott",
+                "olema",
+                "tool",
+                "kõrval"
+              ]
+            },
+            {
+              "id": "c08-3-04",
+              "et": "Auto on maja ees.",
+              "en": "The car is in front of the house.",
+              "cloze": "ees",
+              "hint": "in front of",
+              "tags": [
+                "g:place-words",
+                "t:home"
+              ],
+              "words": [
+                "auto",
+                "olema",
+                "maja",
+                "ees"
+              ]
+            },
+            {
+              "id": "c08-3-05",
+              "et": "Aed on maja taga.",
+              "en": "The garden is behind the house.",
+              "cloze": "taga",
+              "hint": "behind",
+              "tags": [
+                "g:place-words",
+                "t:home"
+              ],
+              "words": [
+                "aed",
+                "olema",
+                "maja",
+                "taga"
+              ]
+            },
+            {
+              "id": "c08-3-06",
+              "et": "Ma ootan ukse juures.",
+              "en": "I'll wait by the door.",
+              "note": "uks, ukse.",
+              "strict": true,
+              "cloze": "ukse",
+              "hint": "the door",
+              "tags": [
+                "g:place-words",
+                "g:genitive-possession"
+              ],
+              "words": [
+                "mina",
+                "ootama",
+                "uks",
+                "juures"
+              ]
+            },
+            {
+              "id": "c08-3-07",
+              "et": "Ta istub minu kõrval.",
+              "en": "He / She is sitting next to me.",
+              "note": "minu kõrval = next to me.",
+              "strict": true,
+              "cloze": "minu",
+              "hint": "me",
+              "tags": [
+                "g:place-words",
+                "g:pronouns"
+              ],
+              "words": [
+                "tema",
+                "istuma",
+                "mina",
+                "kõrval"
+              ]
+            },
+            {
+              "id": "d05-01",
+              "et": "Kus on bussipeatus?",
+              "en": "Where is the bus stop?",
+              "cloze": "bussipeatus",
+              "hint": "bus stop",
+              "tags": [
+                "g:questions",
+                "t:transport-directions"
+              ],
+              "words": [
+                "kus",
+                "olema",
+                "bussipeatus"
+              ]
+            },
+            {
+              "id": "c08-3-08",
+              "et": "Bussipeatus on kooli ees.",
+              "en": "The bus stop is in front of the school.",
+              "strict": true,
+              "cloze": "kooli",
+              "hint": "the school",
+              "tags": [
+                "g:place-words",
+                "t:transport-directions"
+              ],
+              "words": [
+                "bussipeatus",
+                "olema",
+                "kool",
+                "ees"
+              ]
+            },
+            {
+              "id": "d06-05",
+              "et": "See on siin lähedal.",
+              "en": "It's close by.",
+              "note": "lähedal = near, close by.",
+              "cloze": "lähedal",
+              "hint": "close by",
+              "tags": [
+                "g:place-words",
+                "t:transport-directions"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "siin",
+                "lähedal"
+              ]
+            },
+            {
+              "id": "c08-3-09",
+              "et": "Pood ei ole kaugel.",
+              "en": "The shop isn't far.",
+              "cloze": "kaugel",
+              "hint": "far",
+              "tags": [
+                "g:place-words",
+                "g:negation",
+                "t:transport-directions"
+              ],
+              "words": [
+                "pood",
+                "ei",
+                "olema",
+                "kaugel"
+              ]
+            },
+            {
+              "id": "c08-3-10",
+              "et": "Pood on nurga taga.",
+              "en": "The shop is around the corner.",
+              "note": "nurk, nurga. Literally: behind the corner.",
+              "strict": true,
+              "cloze": "nurga",
+              "hint": "the corner",
+              "tags": [
+                "g:place-words",
+                "t:transport-directions",
+                "t:shopping"
+              ],
+              "words": [
+                "pood",
+                "olema",
+                "nurk",
+                "taga"
+              ]
+            },
+            {
+              "id": "c08-3-11",
+              "et": "Apteek on panga kõrval.",
+              "en": "The pharmacy is next to the bank.",
+              "note": "pank, panga.",
+              "strict": true,
+              "cloze": "panga",
+              "hint": "the bank",
+              "tags": [
+                "g:place-words",
+                "t:transport-directions"
+              ],
+              "words": [
+                "apteek",
+                "olema",
+                "pank",
+                "kõrval"
+              ]
+            }
+          ],
+          "shadow": [
+            "Kus on võtmed? Võtmed on laua peal.",
+            "Pood on nurga taga. See ei ole kaugel.",
+            "Apteek on panga kõrval."
+          ]
+        }
+      ],
+      "dialogue": {
+        "id": "u08-dialogue",
+        "title": "Showing a visitor around",
+        "lines": [
+          {
+            "who": "Liis",
+            "et": "Tere tulemast! Tule tuppa!",
+            "en": "Welcome! Come in!"
+          },
+          {
+            "who": "Sam",
+            "et": "Aitäh! See on väga ilus korter.",
+            "en": "Thanks! This is a really nice flat."
+          },
+          {
+            "who": "Liis",
+            "et": "See on minu ema korter. Ta elab praegu Tallinnas.",
+            "en": "It's my mother's flat. She lives in Tallinn at the moment."
+          },
+          {
+            "who": "Sam",
+            "et": "Kus on köök?",
+            "en": "Where is the kitchen?"
+          },
+          {
+            "who": "Liis",
+            "et": "Köök on siin. Kohv on kapis ja piim on külmkapis.",
+            "en": "The kitchen is here. The coffee is in the cupboard and the milk is in the fridge."
+          },
+          {
+            "who": "Sam",
+            "et": "Ja kus on vannituba?",
+            "en": "And where is the bathroom?"
+          },
+          {
+            "who": "Liis",
+            "et": "Vannituba on köögi kõrval.",
+            "en": "The bathroom is next to the kitchen."
+          },
+          {
+            "who": "Sam",
+            "et": "Kus ma magan?",
+            "en": "Where do I sleep?"
+          },
+          {
+            "who": "Liis",
+            "et": "Sa magad elutoas. Diivan on suur ja pehme.",
+            "en": "You sleep in the living room. The sofa is big and soft."
+          },
+          {
+            "who": "Sam",
+            "et": "Väga hea. Kas siin lähedal on pood?",
+            "en": "Very good. Is there a shop near here?"
+          },
+          {
+            "who": "Liis",
+            "et": "Jah. Pood on nurga taga, apteegi kõrval.",
+            "en": "Yes. The shop is around the corner, next to the pharmacy."
+          },
+          {
+            "who": "Sam",
+            "et": "Ma lähen kohe poodi. Kas sa tahad midagi?",
+            "en": "I'll go to the shop right now. Do you want anything?"
+          },
+          {
+            "who": "Liis",
+            "et": "Jah, palun, leiba ja piima. Võtmed on laua peal.",
+            "en": "Yes, please, bread and milk. The keys are on the table."
+          },
+          {
+            "who": "Sam",
+            "et": "Hästi. Ma tulen varsti tagasi!",
+            "en": "Fine. I'll be back soon!"
+          }
+        ],
+        "questions": [
+          {
+            "q": "Whose flat is it?",
+            "options": [
+              "Liis's",
+              "Liis's mother's",
+              "Sam's friend's"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Where is the milk?",
+            "options": [
+              "In the cupboard",
+              "In the fridge",
+              "On the table"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Where does Sam sleep?",
+            "options": [
+              "In the kitchen",
+              "In the bedroom",
+              "In the living room"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Where is the shop?",
+            "options": [
+              "Around the corner, next to the pharmacy",
+              "Behind the school",
+              "In the city centre"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "What does Liis want from the shop?",
+            "options": [
+              "Coffee and milk",
+              "Bread and milk",
+              "Nothing"
+            ],
+            "answer": 1
+          }
+        ]
+      }
     }
   ],
   "tags": {
@@ -3513,19 +7310,33 @@ export const content = {
 } as const satisfies DeepReadonly<Content>;
 
 export const audio = {
+  "Aed on maja taga.": "/audio/0d43822d7983.m4a",
   "Aitäh!": "/audio/a532d540d097.m4a",
+  "Apteek on panga kõrval.": "/audio/93c5f67175cd.m4a",
+  "Arve, palun.": "/audio/da763b0b78c0.m4a",
+  "Auto on maja ees.": "/audio/107fd82c067a.m4a",
+  "Bussipeatus on kooli ees.": "/audio/fd76f13923ec.m4a",
   "Ei, aitäh.": "/audio/c5cd4639ee1f.m4a",
   "Ei, ma ei ole eestlane.": "/audio/a0c60f3756ec.m4a",
   "Ei, ma olen hispaanlane.": "/audio/e3bd85248efb.m4a",
+  "Ei, see on ilma lihata.": "/audio/46021b087a15.m4a",
   "Ei, see on vale.": "/audio/8aa1ae501fec.m4a",
   "Ei, vabandust.": "/audio/eb415d0b7caa.m4a",
   "Ei.": "/audio/6fefdce0b55f.m4a",
   "Eksam on homme.": "/audio/16a609f5cd20.m4a",
+  "Ema on köögis ja lapsed on elutoas.": "/audio/310552187f51.m4a",
+  "Ema on köögis.": "/audio/71ff10f5362c.m4a",
+  "Hall või pruun?": "/audio/3cc31bdbed10.m4a",
+  "Hall või pruun? Ma lihtsalt vaatan.": "/audio/523c6d8c1d6b.m4a",
   "Head aega!": "/audio/3d7e9bbd0d06.m4a",
+  "Head isu!": "/audio/4eb20b5cdeec.m4a",
   "Head ööd!": "/audio/c96db4a88773.m4a",
   "Head ööd! Nägemist!": "/audio/eb23247a30ee.m4a",
+  "Hetk, palun.": "/audio/fcdecc46cd59.m4a",
   "Homme on eksam.": "/audio/bf0eb98e1782.m4a",
   "Hästi, aitäh!": "/audio/cd1b63e7159b.m4a",
+  "Ilma suhkruta, palun.": "/audio/0ebf1c18e3e4.m4a",
+  "Ilusad lilled!": "/audio/5b9337a95871.m4a",
   "Ja sina?": "/audio/e0e5f482a011.m4a",
   "Ja teie?": "/audio/92485e94a2d7.m4a",
   "Jah, muidugi.": "/audio/8840d0b46293.m4a",
@@ -3536,89 +7347,196 @@ export const audio = {
   "Jah, palun. Ei, aitäh.": "/audio/4e104c9e58f9.m4a",
   "Jah, see on minu kott.": "/audio/48c4dd9b2f76.m4a",
   "Jah.": "/audio/4f39463082b7.m4a",
+  "Kaasa, palun.": "/audio/225627995d40.m4a",
+  "Kahjuks mitte.": "/audio/537999343a62.m4a",
+  "Kaks kohvi, palun.": "/audio/194aea598389.m4a",
   "Kas kõik on selge?": "/audio/37c5880ea596.m4a",
   "Kas kõik on selge? Jah, kõik on selge.": "/audio/f232f366a295.m4a",
+  "Kas ma pean kohe maksma?": "/audio/cf05fcedc367.m4a",
+  "Kas ma saaksin menüü?": "/audio/a30bd55f55e8.m4a",
+  "Kas ma saan aidata?": "/audio/62267f6b12a0.m4a",
+  "Kas ma saan kaardiga maksta?": "/audio/df17c5aa0b34.m4a",
+  "Kas ma võin siin istuda?": "/audio/9404ae483868.m4a",
+  "Kas need on sinu raamatud?": "/audio/93b7b09b238c.m4a",
   "Kas sa oled eestlane?": "/audio/b9b72aaa97b2.m4a",
   "Kas sa oled eestlane? Ei, ma olen hispaanlane.": "/audio/6f859d7e5e1b.m4a",
+  "Kas sa oskad süüa teha?": "/audio/4bae52cf814a.m4a",
+  "Kas sa saad hiljem helistada?": "/audio/32e6d11286c8.m4a",
+  "Kas sa tahad filmi vaadata?": "/audio/b80212aaa004.m4a",
   "Kas sa tuled ka?": "/audio/7afac4f17384.m4a",
+  "Kas see buss läheb kesklinna?": "/audio/fd04715fe4ab.m4a",
   "Kas see on kaugel?": "/audio/83145443e5f8.m4a",
+  "Kas see on lihaga?": "/audio/ec337ba8c682.m4a",
   "Kas see on sinu telefon?": "/audio/2d7972955d3d.m4a",
   "Kas see on teie kott?": "/audio/f6495afc56e2.m4a",
   "Kas see on teie kott? Jah, see on minu kott.": "/audio/9d1cf337fc77.m4a",
+  "Kas see on värske?": "/audio/67cdb958a9b6.m4a",
+  "Kas see on võimalik?": "/audio/0bdfa673f42a.m4a",
   "Kas see on õige?": "/audio/5ddbc9b15467.m4a",
+  "Kas see raamat on uus?": "/audio/96627d10ff2e.m4a",
   "Kas siin on vaba?": "/audio/c59db91294e4.m4a",
   "Kas siin on vaba? Jah, on.": "/audio/5e221cbb64c7.m4a",
   "Kas te elate siin?": "/audio/ce9a4273c20e.m4a",
   "Kas te olete tudeng?": "/audio/2b3256318e80.m4a",
   "Kas te räägite inglise keelt?": "/audio/143e1734641a.m4a",
+  "Kas te saaksite aeglasemalt rääkida?": "/audio/4f0a74cd51a7.m4a",
+  "Kas te saaksite natuke oodata?": "/audio/e480a0455f3e.m4a",
+  "Kas täna on vaba laud?": "/audio/aaeddd7bab42.m4a",
+  "Kass on laua all.": "/audio/475fad21234b.m4a",
+  "Kelle kott see on?": "/audio/093dad39f788.m4a",
+  "Kelle kott see on? See on minu oma.": "/audio/d911830c88e6.m4a",
   "Kes see on?": "/audio/31a849b12453.m4a",
   "Kes see on? See on minu kolleeg Ahmed.": "/audio/2c80dacbdac6.m4a",
+  "Kilo suhkrut, palun.": "/audio/7e07121ead62.m4a",
+  "Kohv piimaga, ilma suhkruta.": "/audio/f9c59f7aae33.m4a",
+  "Kohv piimaga.": "/audio/91602c3e66cb.m4a",
+  "Kokku kaheksa eurot viiskümmend.": "/audio/d424495c3701.m4a",
+  "Kollased mütsid on odavad.": "/audio/47f67cc9fbc3.m4a",
+  "Kolm teed, palun.": "/audio/0e26caf2bebd.m4a",
+  "Kotid on seal.": "/audio/116c437f8bbd.m4a",
+  "Kotid on suured ja rasked.": "/audio/981011efa3b9.m4a",
+  "Kott on tooli kõrval.": "/audio/c8177921cab5.m4a",
   "Kuhu sa lähed?": "/audio/770ae13d67dc.m4a",
   "Kuhu sa lähed? Ma lähen koju.": "/audio/3914b5dba535.m4a",
+  "Kui palju see maksab?": "/audio/e0bd2516e6e2.m4a",
+  "Kui palju see maksab? See maksab kaks eurot.": "/audio/d5d8f4876d1e.m4a",
   "Kui vana sa oled?": "/audio/5baf06edde78.m4a",
   "Kui vana ta on? Ta on kuus aastat vana.": "/audio/a33cb2b77fe9.m4a",
   "Kuidas läheb?": "/audio/948c205a9587.m4a",
   "Kuidas läheb? Hästi, aitäh!": "/audio/9340995e9e97.m4a",
   "Kuidas see eesti keeles on?": "/audio/f2253ef60585.m4a",
   "Kuidas, palun?": "/audio/e0afbaf6dae4.m4a",
+  "Kus on bussipeatus?": "/audio/a16693fc2e35.m4a",
+  "Kus on köök?": "/audio/94d9e0ca9d6e.m4a",
   "Kus on tualett?": "/audio/52f7447850fd.m4a",
   "Kus on tualett? Tualett on seal.": "/audio/706afdc46ea5.m4a",
+  "Kus on võtmed?": "/audio/b8f4ae8bafbf.m4a",
+  "Kus on võtmed? Võtmed on laua peal.": "/audio/ecaf0ae12818.m4a",
+  "Kus on võtmed? Võtmed on siin.": "/audio/181a801d656f.m4a",
   "Kus sa elad?": "/audio/af1433240d27.m4a",
   "Kus sa elad? Ma elan siin.": "/audio/a54e91c75b05.m4a",
   "Kus sa oled?": "/audio/767832236a5c.m4a",
   "Kust sa pärit oled?": "/audio/9a33ef31929f.m4a",
   "Kust sa pärit oled? Ma olen pärit Austraaliast.": "/audio/98a69c750a56.m4a",
+  "Kust sa tuled?": "/audio/3bedd7a5e418.m4a",
+  "Kust sa tuled? Ma tulen ülikoolist.": "/audio/54f670683d95.m4a",
   "Kuulake, palun.": "/audio/05e1c6a4e440.m4a",
+  "Lapsed lähevad kooli.": "/audio/3065717034a6.m4a",
+  "Lapsed on elutoas.": "/audio/d0e1e4f086e9.m4a",
+  "Lapsed on kodus.": "/audio/f1ed7e6fb37e.m4a",
+  "Ma ei joo kohvi.": "/audio/ef0eda040700.m4a",
+  "Ma ei joo kohvi. Ma joon teed.": "/audio/900d6858999c.m4a",
+  "Ma ei oska tantsida.": "/audio/cf858bbf13b9.m4a",
   "Ma ei saa aru.": "/audio/8d6608aeb861.m4a",
+  "Ma ei saa praegu rääkida.": "/audio/978b0862642a.m4a",
+  "Ma ei saa praegu rääkida. Ma pean töötama.": "/audio/98038b4b6009.m4a",
+  "Ma ei saa täna tulla.": "/audio/95456763165c.m4a",
+  "Ma ei söö liha.": "/audio/f8406eadc045.m4a",
+  "Ma ei taha täna süüa teha.": "/audio/6f6aaa64a2fa.m4a",
   "Ma ei tea.": "/audio/b07e95de333e.m4a",
   "Ma ei tööta täna.": "/audio/a1442a807ddb.m4a",
   "Ma ei tööta täna. Me läheme välja.": "/audio/e86a2cb2e31f.m4a",
+  "Ma elan Tartus.": "/audio/9953b8603429.m4a",
+  "Ma elan koos sõbraga.": "/audio/2459ebf396f1.m4a",
   "Ma elan siin.": "/audio/dd61e17d9f14.m4a",
+  "Ma joon kohvi.": "/audio/ad3a067fb436.m4a",
+  "Ma lihtsalt vaatan.": "/audio/6cbc56fd451a.m4a",
   "Ma lähen koju.": "/audio/d54a523509ab.m4a",
+  "Ma lähen magama.": "/audio/1d5d6a60cf5f.m4a",
+  "Ma lähen poodi.": "/audio/2539a1a3e9fc.m4a",
+  "Ma lähen poodi. Kas sa tuled ka?": "/audio/cedb15eb20b2.m4a",
+  "Ma lähen ülikooli.": "/audio/4e8e61c1151f.m4a",
+  "Ma maksan kaardiga.": "/audio/4ce67bad285a.m4a",
   "Ma olen arst.": "/audio/5d7230882247.m4a",
+  "Ma olen kakskümmend kaks aastat vana.": "/audio/d7ec9e15e74e.m4a",
   "Ma olen kanadalane.": "/audio/6401a786b4fd.m4a",
   "Ma olen kodus.": "/audio/5d5d7b7b7f66.m4a",
+  "Ma olen poes.": "/audio/236018f6a39b.m4a",
   "Ma olen pärit Austraaliast.": "/audio/f4e60bd321ef.m4a",
   "Ma olen pärit Indiast, aga ma elan siin.": "/audio/a401155a17f9.m4a",
   "Ma olen teie õpetaja.": "/audio/3026c559ccb3.m4a",
   "Ma olen tudeng.": "/audio/259977fb78cc.m4a",
   "Ma olen tudeng. Ta on õpetaja.": "/audio/e4ea8c8c5580.m4a",
   "Ma ootan siin.": "/audio/e27cd66eafb2.m4a",
+  "Ma ootan ukse juures.": "/audio/39af76e3f51d.m4a",
+  "Ma oskan ujuda, aga ma ei oska tantsida.": "/audio/dc324ddc7370.m4a",
+  "Ma oskan ujuda.": "/audio/275fc94f5560.m4a",
+  "Ma otsin juustu.": "/audio/0dfe149272c1.m4a",
+  "Ma pean täna töötama.": "/audio/c73ba277377b.m4a",
+  "Ma pean õppima.": "/audio/6a039ae21b36.m4a",
   "Ma räägin natuke eesti keelt.": "/audio/a71d2eacfac0.m4a",
+  "Ma sooviksin vett.": "/audio/358c91a49117.m4a",
   "Ma söön kodus.": "/audio/878182454761.m4a",
+  "Ma söön leiba ja juustu.": "/audio/3cd6df1e1fef.m4a",
+  "Ma tahaksin kohvi.": "/audio/46317430c837.m4a",
+  "Ma tahaksin kohvi. Kas ma saaksin menüü?": "/audio/07a9df4b0369.m4a",
+  "Ma tahaksin maksta.": "/audio/021710b0ac54.m4a",
+  "Ma tahaksin midagi juua.": "/audio/a3dfbdfe1472.m4a",
+  "Ma tahan kohvi.": "/audio/ea9cae0ba5df.m4a",
+  "Ma tahan lugeda.": "/audio/19347699b3a2.m4a",
+  "Ma tahan täna välja minna.": "/audio/42aabe4c9914.m4a",
   "Ma tulen kohe.": "/audio/4d5ce9958bbc.m4a",
+  "Ma tulen poest.": "/audio/e897fe1a93b3.m4a",
   "Ma ärkan vara ja söön kodus.": "/audio/504dd2741ffb.m4a",
   "Ma ärkan vara.": "/audio/b36266b7b22b.m4a",
+  "Ma õpin Tartu Ülikoolis.": "/audio/89763fcd4bcb.m4a",
   "Ma õpin eesti keelt.": "/audio/ccd4156e0d85.m4a",
+  "Me läheme kinno.": "/audio/a9abff50b8ed.m4a",
+  "Me läheme kohvikusse.": "/audio/a249d094c522.m4a",
+  "Me läheme ujuma.": "/audio/f130a76ad732.m4a",
+  "Me läheme ujuma. Tule ka!": "/audio/214d269c0faa.m4a",
   "Me läheme välja.": "/audio/557b8963a0f0.m4a",
+  "Me maksame eraldi.": "/audio/76c980eddb64.m4a",
   "Me oleme tudengid.": "/audio/ba2bca97f4f5.m4a",
   "Me oleme tudengid. Nad on eestlased.": "/audio/0af5b3f5a802.m4a",
   "Me oleme valmis.": "/audio/2f713b73c871.m4a",
+  "Me peame süüa tegema.": "/audio/b03ad660c08a.m4a",
+  "Me tahame jalgpalli mängida.": "/audio/86496b25b36c.m4a",
   "Me töötame koos.": "/audio/e8d24b78f9a0.m4a",
   "Meeldiv tutvuda!": "/audio/94d219cd950f.m4a",
   "Meeldiv tutvuda! Ja sina?": "/audio/2eca2204cc4a.m4a",
   "Meie õpetaja on eestlane.": "/audio/a6093e8edaec.m4a",
+  "Mida sa tahad teha?": "/audio/089d8bbb34ff.m4a",
+  "Mida sa tahad teha? Ma tahan lugeda.": "/audio/8fb0d5f5ae6b.m4a",
   "Mida sa teed?": "/audio/c40751efa907.m4a",
   "Mida sa teed? Ma õpin eesti keelt.": "/audio/eb743f7d80c1.m4a",
   "Mida see tähendab?": "/audio/e1a4455b11ea.m4a",
+  "Mida te soovitate?": "/audio/f3ffcd14e5f6.m4a",
+  "Mida te soovite?": "/audio/ea1eff213c80.m4a",
+  "Mida te soovite? Üks klaas vett, palun.": "/audio/15b7da372360.m4a",
   "Mida te õpite?": "/audio/ef053266459e.m4a",
   "Millal on eksam?": "/audio/10125d3d220b.m4a",
   "Millal on eksam? Homme on eksam.": "/audio/b0e41d5dea51.m4a",
   "Mina olen Tom ja tema on Kai.": "/audio/c01203b237e9.m4a",
   "Mina olen inglane, aga tema on šotlane.": "/audio/71233c7e946e.m4a",
   "Mine koju ja puhka!": "/audio/0f6514678286.m4a",
+  "Minu ema on õpetaja.": "/audio/47ef77089a4e.m4a",
+  "Minu kingad on mustad.": "/audio/3886bc26e93e.m4a",
   "Minu nimi on Anna.": "/audio/69a37f5fcb22.m4a",
   "Minu number on viis kaks null kuus üheksa kolm neli.": "/audio/9712165516c6.m4a",
+  "Minu telefon on vana.": "/audio/7faaa55ede74.m4a",
+  "Minu venna nimi on Jaan.": "/audio/958313366a82.m4a",
+  "Minu õe tuba on väike.": "/audio/02013ee6d4ee.m4a",
+  "Mis need on?": "/audio/62ae1a0c00a1.m4a",
   "Mis see on?": "/audio/a70eab550ad0.m4a",
   "Mis sinu nimi on?": "/audio/77c4787a1da0.m4a",
   "Mis su telefoninumber on?": "/audio/d5468f239f92.m4a",
   "Mis su telefoninumber on? Viis kaks null kuus.": "/audio/87fd0d98550f.m4a",
   "Mis teie nimi on?": "/audio/edbd202c58c0.m4a",
   "Mis teie nimi on? Minu nimi on Priya.": "/audio/701041f0f1da.m4a",
+  "Mis värvi see on?": "/audio/aa5df1556fba.m4a",
+  "Mis värvi see on? See on sinine.": "/audio/d1f0c791bb82.m4a",
+  "Mitu inimest?": "/audio/e3f5ce9849e4.m4a",
+  "Nad on Soomest.": "/audio/c3f6d401e8be.m4a",
   "Nad on eestlased.": "/audio/e10e7f966cc3.m4a",
   "Nad on siin.": "/audio/155f2e7528b7.m4a",
+  "Nad tahavad muusikat kuulata.": "/audio/f47ca87f94c3.m4a",
   "Nad tulevad homme.": "/audio/5307e0f5bbd7.m4a",
   "Nad tulevad homme. Kas sa tuled ka?": "/audio/18a20132e2a3.m4a",
+  "Need on raamatud.": "/audio/7d9b727b4255.m4a",
+  "Need raamatud on uued.": "/audio/1cd681e41851.m4a",
+  "Need raamatud on uued. See on liiga kallis.": "/audio/21746816ecd0.m4a",
+  "Need sokid on rohelised.": "/audio/cb92482ec062.m4a",
   "Nägemist!": "/audio/53421cdbf694.m4a",
   "Oled sa valmis?": "/audio/729a595c58ea.m4a",
   "Oota natuke!": "/audio/5c1873c915fd.m4a",
@@ -3630,26 +7548,61 @@ export const audio = {
   "Palun rääkige aeglasemalt.": "/audio/49aeb6c2c5c1.m4a",
   "Palun väga!": "/audio/d188f44a7055.m4a",
   "Palun!": "/audio/baff9b55b4d5.m4a",
+  "Pane piim külmkappi.": "/audio/e3d3b286d1a5.m4a",
+  "Piim on külmkapis.": "/audio/cd029635cdc7.m4a",
+  "Piima pole.": "/audio/14154055ca7c.m4a",
+  "Poed on täna kinni.": "/audio/9c9d9d2381ad.m4a",
   "Pole probleemi.": "/audio/1cdcd135e34f.m4a",
+  "Pood ei ole kaugel.": "/audio/9922df7127c8.m4a",
+  "Pood on nurga taga.": "/audio/e10d234af4a5.m4a",
+  "Pood on nurga taga. See ei ole kaugel.": "/audio/61f6f6dfce73.m4a",
+  "Punane kleit on väga ilus.": "/audio/0a82306df52d.m4a",
+  "Rong Tallinnasse.": "/audio/43e62673a9cf.m4a",
   "Räägi aeglasemalt, palun.": "/audio/ba99f583891d.m4a",
+  "Sa ei pea ootama.": "/audio/119a8451fb04.m4a",
   "Sa oled väga tubli!": "/audio/0328fa218bc5.m4a",
   "Sa räägid hästi eesti keelt.": "/audio/7e6ab4a4ea52.m4a",
+  "See jope on soe.": "/audio/59ae19d9a220.m4a",
+  "See kott maksab kolmkümmend eurot.": "/audio/44f3f37cee30.m4a",
+  "See kott on väga suur.": "/audio/778f6d0b6047.m4a",
+  "See maksab kaks eurot.": "/audio/e19e9832bd23.m4a",
   "See on Kai.": "/audio/942671afdb03.m4a",
+  "See on Omari kott.": "/audio/f4951e5b77a8.m4a",
+  "See on kott. Need on kotid.": "/audio/e2076db4b43c.m4a",
+  "See on liiga kallis.": "/audio/14fefd9ba1ec.m4a",
   "See on minu kolleeg Ahmed.": "/audio/9972b42e7200.m4a",
+  "See on minu oma.": "/audio/48d9b95953c2.m4a",
+  "See on minu raamat.": "/audio/f05bcba3d2ae.m4a",
+  "See on minu sõbra korter.": "/audio/6675980d757e.m4a",
   "See on minu õpetaja.": "/audio/e043eee1f52e.m4a",
+  "See on odav, ainult üks euro.": "/audio/d6b524336797.m4a",
+  "See on odav.": "/audio/ee91f9072055.m4a",
+  "See on siin lähedal.": "/audio/6440e4c903d4.m4a",
+  "See on sinine.": "/audio/e917a9aa4687.m4a",
   "See on sõnaraamat.": "/audio/76f8c66bb137.m4a",
+  "See on väike, aga hea.": "/audio/d0a2e297d43c.m4a",
+  "Siin või kaasa?": "/audio/9ec84657052d.m4a",
+  "Siin või kaasa? Kaasa, palun.": "/audio/0f7ed0db840f.m4a",
   "Suur aitäh!": "/audio/f96b68f50f86.m4a",
   "Suur aitäh! Palun väga!": "/audio/58a037b2092c.m4a",
   "Ta ei räägi inglise keelt.": "/audio/bc2cbc685c8b.m4a",
+  "Ta elab Tallinnas.": "/audio/e25eab35ff56.m4a",
+  "Ta istub minu kõrval.": "/audio/302bc7f1a9e4.m4a",
   "Ta on ameeriklane.": "/audio/c2c88a37c167.m4a",
   "Ta on kuus aastat vana.": "/audio/d9544a899422.m4a",
   "Ta on minu sõber.": "/audio/e3c1f05b9de4.m4a",
+  "Ta on noor.": "/audio/382a1a613c28.m4a",
+  "Ta on pikk.": "/audio/0846ae915776.m4a",
   "Ta on pärit Iirimaalt.": "/audio/d70dab4c6ddb.m4a",
   "Ta on õpetaja.": "/audio/7462849caf76.m4a",
+  "Ta oskab hästi laulda.": "/audio/6ea550b184ac.m4a",
+  "Ta oskab natuke eesti keelt.": "/audio/480c7167eb8a.m4a",
   "Ta pole kodus.": "/audio/c2392abad158.m4a",
+  "Ta tuleb vannitoast.": "/audio/8cb73c5bd319.m4a",
   "Ta töötab kodus.": "/audio/627bf51d57d7.m4a",
   "Te olete väga lahke.": "/audio/44953f4f9cc4.m4a",
   "Te olete väga lahke. Aitäh!": "/audio/20c57df6ba26.m4a",
+  "Tee sidruniga.": "/audio/6926d1a0ac8d.m4a",
   "Tema nimi on Omar.": "/audio/3c357abbb09d.m4a",
   "Tema nimi on Omar. Ta on minu sõber.": "/audio/f1fd2f26b23e.m4a",
   "Tere hommikust!": "/audio/d0404e8003e3.m4a",
@@ -3658,9 +7611,15 @@ export const audio = {
   "Tere õhtust!": "/audio/c18d19a65808.m4a",
   "Tere õhtust! Minu nimi on Anna.": "/audio/221491d66809.m4a",
   "Tere!": "/audio/161546eb2ce5.m4a",
+  "Tere, kas ma saaksin Mariga rääkida?": "/audio/84aa7337724d.m4a",
+  "Tere, kas ma saaksin Mariga rääkida? Hetk, palun.": "/audio/8488d7040dcf.m4a",
   "Tualett on seal.": "/audio/ec041d8751d6.m4a",
+  "Tule minuga!": "/audio/4b8396e2428a.m4a",
   "Tule siia!": "/audio/797f7b83a920.m4a",
   "Tule siia! Ma tulen kohe.": "/audio/e4d2adaef880.m4a",
+  "Tule sööma!": "/audio/76e5bda98d11.m4a",
+  "Tule tuppa!": "/audio/eb1e68b53c62.m4a",
+  "Tule tuppa! Pane piim külmkappi.": "/audio/f7f984c1a7c7.m4a",
   "Tulge sisse!": "/audio/3faa771f7337.m4a",
   "Tulge sisse! Palun istuge.": "/audio/63778013b5e0.m4a",
   "Tänan!": "/audio/8af4f18912a7.m4a",
@@ -3669,32 +7628,58 @@ export const audio = {
   "Vabandust!": "/audio/4ab7e48c327c.m4a",
   "Vabandust! Pole probleemi.": "/audio/1e158e8a2a17.m4a",
   "Vabandust, ma ei saa aru. Palun korrake.": "/audio/fefd8473ba6b.m4a",
+  "Valge särk on liiga väike.": "/audio/2533839cb08f.m4a",
   "Veel kord, palun.": "/audio/08977b04da46.m4a",
   "Väga meeldiv!": "/audio/a2f888c95586.m4a",
+  "Võtmed on laua peal.": "/audio/a411307ab915.m4a",
+  "Võtmed on siin.": "/audio/8fb669b2d79d.m4a",
+  "ala": "/audio/fe91a59bca42.m4a",
+  "all": "/audio/f8daaff6c620.m4a",
+  "hall": "/audio/95e5093c28c8.m4a",
+  "häll": "/audio/c984b328f077.m4a",
   "jalg": "/audio/274767ff868b.m4a",
+  "just": "/audio/e08f6a3dd205.m4a",
+  "juust": "/audio/d146baec91a5.m4a",
   "jälg": "/audio/5ac18bbcdbe2.m4a",
   "kabi": "/audio/fa3e5d45d39f.m4a",
   "kade": "/audio/87c158a80175.m4a",
+  "kakskümmend": "/audio/e51e67c41280.m4a",
+  "kakskümmend viis": "/audio/7c0933924d31.m4a",
+  "kakskümmend viis, kolmkümmend, sada": "/audio/65118b8009ff.m4a",
   "kala": "/audio/05947beaad55.m4a",
   "kali": "/audio/76dc9223f6b8.m4a",
   "kalla": "/audio/643f8b52b023.m4a",
+  "kana": "/audio/d0f1f1dca7f6.m4a",
+  "kanna": "/audio/55f2acfa86f5.m4a",
   "kapi": "/audio/868fb09ba13e.m4a",
   "kari": "/audio/82debc5a2a8e.m4a",
+  "karu": "/audio/60df7ef69d1c.m4a",
   "kas": "/audio/4366acd372ca.m4a",
   "kass": "/audio/7ee0c82d050c.m4a",
   "kate": "/audio/0659ab180277.m4a",
   "kogu": "/audio/78ecd8db43c7.m4a",
+  "koht": "/audio/3e6d898bda8e.m4a",
   "kokku": "/audio/2f1a759bfc4f.m4a",
   "koli": "/audio/07714e621c0d.m4a",
+  "kolmkümmend, nelikümmend, viiskümmend": "/audio/58857351f307.m4a",
+  "kolmteist, neliteist, viisteist": "/audio/dd5d63410e49.m4a",
+  "koogi": "/audio/b38d9621393e.m4a",
   "kook": "/audio/6a62f031c75b.m4a",
+  "kooki": "/audio/23fa7c07caa2.m4a",
   "kooli": "/audio/abc4c33ab64e.m4a",
   "korv": "/audio/a3e741444bb8.m4a",
+  "kuld": "/audio/c2b53c39732e.m4a",
   "kulm": "/audio/fcc6b9ad54d9.m4a",
+  "kult": "/audio/e884b55d192f.m4a",
   "kus": "/audio/3b0a8c8175d0.m4a",
   "kuus": "/audio/c5b5cf4b9047.m4a",
+  "käru": "/audio/6d9ea53444c1.m4a",
+  "kõht": "/audio/091b8365e0b2.m4a",
   "kõrv": "/audio/81e517e2446c.m4a",
   "köök": "/audio/b710bc8aab65.m4a",
   "külm": "/audio/fd7897308a46.m4a",
+  "laud": "/audio/13728c3e56d8.m4a",
+  "laut": "/audio/62c841a332c6.m4a",
   "lina": "/audio/ff0e93e00b2f.m4a",
   "linna": "/audio/4721aa162fa3.m4a",
   "lohe": "/audio/c7d231f68420.m4a",
@@ -3703,42 +7688,75 @@ export const audio = {
   "ma": "/audio/0e238388ea82.m4a",
   "ma olen": "/audio/b3b9ed8c71f3.m4a",
   "maa": "/audio/12a5482a026f.m4a",
+  "maja": "/audio/c2f8136fbc82.m4a",
+  "majja": "/audio/cc8fbc9c5955.m4a",
   "me": "/audio/aec9c93f0724.m4a",
   "me oleme": "/audio/ef53a378a213.m4a",
   "mee": "/audio/06df1f5c0a92.m4a",
+  "mina": "/audio/062b2f5bdafa.m4a",
+  "minna": "/audio/735a7566ddd5.m4a",
   "mure": "/audio/b49ad23320d8.m4a",
   "murre": "/audio/d4eb5ab3f161.m4a",
   "nad on": "/audio/30d70f8917ff.m4a",
   "neli, viis, kuus": "/audio/88b372f8b615.m4a",
+  "raud": "/audio/670ff7190017.m4a",
   "roll": "/audio/8445cf7749e0.m4a",
   "sa": "/audio/12f2b5f551df.m4a",
   "sa oled": "/audio/29d6cee1c35f.m4a",
   "saa": "/audio/7ae46c49ee4d.m4a",
   "saada": "/audio/b60f89b1bd42.m4a",
+  "saal": "/audio/20bb9302eac8.m4a",
   "saar": "/audio/80fe280b71e3.m4a",
-  "sada": "/audio/d82050501201.m4a",
+  "sada": "/audio/80e878649306.m4a",
   "seitse, kaheksa": "/audio/a24e41bed09f.m4a",
+  "sild": "/audio/169d05971f13.m4a",
+  "silt": "/audio/b447a1173ca3.m4a",
+  "sina": "/audio/bf389ef623c1.m4a",
+  "sinna": "/audio/5225dbce203b.m4a",
+  "soo": "/audio/a61a3bb0f311.m4a",
+  "supi": "/audio/72fffbbdfb6d.m4a",
+  "suppi": "/audio/9ce973cd67d7.m4a",
   "suu": "/audio/de615f7092be.m4a",
   "säär": "/audio/4f1cb836334e.m4a",
+  "sõbra": "/audio/dedcd45ddbde.m4a",
+  "sõpra": "/audio/46c4c68cd063.m4a",
+  "söö": "/audio/eb3ca89b3e56.m4a",
   "süü": "/audio/e11fcd38d6d8.m4a",
   "ta on": "/audio/c71fc1f43a7e.m4a",
+  "tahtis": "/audio/11b1535e6ce1.m4a",
   "te": "/audio/6e878ac541ac.m4a",
   "te olete": "/audio/a622ce24ac7e.m4a",
   "tee": "/audio/744bf5852db3.m4a",
+  "too": "/audio/362298463fd9.m4a",
   "toru": "/audio/c48e187ea38d.m4a",
+  "tuba": "/audio/c8c249bcbee6.m4a",
   "tule": "/audio/0f15546f749f.m4a",
   "tuli": "/audio/56034000b325.m4a",
   "tulle": "/audio/8268268591ae.m4a",
+  "tuppa": "/audio/eea0936203a0.m4a",
+  "tähtis": "/audio/ebdfbe728b18.m4a",
   "tõru": "/audio/127f6a4c38d8.m4a",
+  "töö": "/audio/643c1f4f3054.m4a",
   "tüli": "/audio/fedeb7cb40b3.m4a",
   "uks": "/audio/194e1d3bf9e0.m4a",
   "vahe": "/audio/773a5bba25b0.m4a",
   "vali": "/audio/7f990c01c31b.m4a",
+  "vana": "/audio/2af500807ad4.m4a",
+  "vanna": "/audio/7adf6b821080.m4a",
+  "vari": "/audio/812134253b5b.m4a",
+  "viiskümmend senti": "/audio/df4b4bea2aa2.m4a",
   "vähe": "/audio/5307d5207af1.m4a",
   "väli": "/audio/8ad2537cf160.m4a",
+  "võid": "/audio/30bd61fa3ed6.m4a",
+  "võit": "/audio/c4ab02798423.m4a",
+  "Õunad ja banaanid.": "/audio/7255359a97a9.m4a",
+  "Üks klaas vett, palun.": "/audio/b52c3847c81b.m4a",
+  "Üks kohv ilma piimata.": "/audio/99156585b55f.m4a",
+  "Üks kohv, palun.": "/audio/47087b3887fe.m4a",
   "üheksa, kümme": "/audio/e9ff821454c9.m4a",
   "üks": "/audio/cd44b0728ff8.m4a",
-  "üks, kaks, kolm": "/audio/c8be41a83c6f.m4a"
+  "üks, kaks, kolm": "/audio/c8be41a83c6f.m4a",
+  "üksteist, kaksteist": "/audio/393e2519b395.m4a"
 } as const satisfies Readonly<Record<string, string>>;
 
 export const dialogueAudio = {
@@ -3798,6 +7816,64 @@ export const dialogueAudio = {
     "/audio/3b7ac86080c1.m4a",
     "/audio/22ec31cd2e89.m4a",
     "/audio/526da07bc182.m4a"
+  ],
+  "u05-dialogue": [
+    "/audio/f5eb80b7ef20.m4a",
+    "/audio/34aa82e89213.m4a",
+    "/audio/ce5b470939fb.m4a",
+    "/audio/8571f771ce03.m4a",
+    "/audio/2eb2d19c9022.m4a",
+    "/audio/67b484688c89.m4a",
+    "/audio/834155120bbb.m4a",
+    "/audio/62c870ac24e5.m4a",
+    "/audio/42849a011e72.m4a",
+    "/audio/ae55ec34ef72.m4a",
+    "/audio/0e757dd0dbe1.m4a",
+    "/audio/6bbe39893b8b.m4a"
+  ],
+  "u06-dialogue": [
+    "/audio/536e607ddb18.m4a",
+    "/audio/3e052898142b.m4a",
+    "/audio/6403115b9f5a.m4a",
+    "/audio/481680d922b2.m4a",
+    "/audio/c58cf20ec207.m4a",
+    "/audio/58f195bd8da3.m4a",
+    "/audio/f3d4b8c51d97.m4a",
+    "/audio/9bb19fe85266.m4a",
+    "/audio/6b4182f8a393.m4a",
+    "/audio/eeb8f3bc11a5.m4a",
+    "/audio/900c072ddd9d.m4a",
+    "/audio/8f4234ae5460.m4a"
+  ],
+  "u07-dialogue": [
+    "/audio/ff661e1d8800.m4a",
+    "/audio/917011f1d6dd.m4a",
+    "/audio/d3a76e47f3c2.m4a",
+    "/audio/1abec7f2e656.m4a",
+    "/audio/d952a69e46ee.m4a",
+    "/audio/7999fbdbe33f.m4a",
+    "/audio/559687ff67bf.m4a",
+    "/audio/4b6349ba02a6.m4a",
+    "/audio/4b958ccc5503.m4a",
+    "/audio/39c5e0de5108.m4a",
+    "/audio/04099cbda272.m4a",
+    "/audio/19411d24f2f9.m4a"
+  ],
+  "u08-dialogue": [
+    "/audio/89c92ecc9c50.m4a",
+    "/audio/a76762b4b07d.m4a",
+    "/audio/7ebf1f714fae.m4a",
+    "/audio/28c09e8e96c9.m4a",
+    "/audio/80bef87c5bba.m4a",
+    "/audio/d9924a137d75.m4a",
+    "/audio/17be1540549c.m4a",
+    "/audio/54762d6984b0.m4a",
+    "/audio/48fdcfdb11f7.m4a",
+    "/audio/8f9a9d63fecf.m4a",
+    "/audio/0e778ffdfd6f.m4a",
+    "/audio/fe323ce00120.m4a",
+    "/audio/c0ac742bcbbc.m4a",
+    "/audio/20a29ca6bca3.m4a"
   ]
 } as const satisfies Readonly<
   Record<string, readonly string[]>

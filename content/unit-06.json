@@ -1,0 +1,565 @@
+{
+  "unit": 6,
+  "title": "Numbers, prices and food",
+  "goal": "You can count, ask a price, order food and drink with the right partitive forms, and say with or without.",
+  "lessons": [
+    {
+      "id": "u06-1",
+      "title": "Eleven to a hundred: numbers and prices",
+      "situation": "You are at a Saturday market with a few euros in your pocket. You ask what things cost and listen for the numbers in the answer.",
+      "grammar": "<p>You know <i>üks</i> to <i>kümme</i>. Every number up to a hundred is built from those ten words and two endings.</p><p><b>11 to 19</b>: add <b>-teist</b> to the small number. There are no special words like English <i>eleven</i> and <i>twelve</i>.</p><table><tr><td><i>üks<b>teist</b></i></td><td>11</td><td><i>kuus<b>teist</b></i></td><td>16</td></tr><tr><td><i>kaks<b>teist</b></i></td><td>12</td><td><i>seitse<b>teist</b></i></td><td>17</td></tr><tr><td><i>kolm<b>teist</b></i></td><td>13</td><td><i>kaheksa<b>teist</b></i></td><td>18</td></tr><tr><td><i>neli<b>teist</b></i></td><td>14</td><td><i>üheksa<b>teist</b></i></td><td>19</td></tr><tr><td><i>viis<b>teist</b></i></td><td>15</td><td></td><td></td></tr></table><p><b>Tens</b>: add <b>-kümmend</b>. <i>kaks<b>kümmend</b></i> (20), <i>kolm<b>kümmend</b></i> (30), <i>neli<b>kümmend</b></i> (40), <i>viis<b>kümmend</b></i> (50), up to <i>üheksa<b>kümmend</b></i> (90). Mind the spelling: on its own, ten is <i>kümme</i>; as part of a bigger number it is <i>-kümmend</i>.</p><p><b>In between</b>: say the ten, then the small number, as two words. <i>kakskümmend viis</i> is 25, <i>nelikümmend kaks</i> is 42. A hundred is <b>sada</b>.</p><p><b>Prices.</b> The money words are <i>euro</i> and <i>sent</i> (cent). After <i>üks</i> nothing changes: <i>üks euro</i>. After any number from two up, the word changes its ending: <i>kaks euro<b>t</b></i>, <i>viiskümmend sen<b>ti</b></i>. This form is the <b>partitive</b>, and lesson 2 is all about it. You have already met it in <i>kuus aasta<b>t</b> vana</i>.</p><p>To ask a price, say <b>Kui palju see maksab?</b>, how much does it cost. <i>maksma</i> means both to cost and to pay: <i>see maksab</i>, it costs; <i>ma maksan</i>, I pay. In speech the word for cents is often dropped: <i>kaheksa eurot viiskümmend</i>, eight fifty. In writing, Estonian uses a comma: 8,50 €.</p>",
+      "sound": {
+        "note": "<p>Stress stays on the very first syllable, however long the number gets: <i>KAKS-küm-mend</i>, <i>Ü-hek-sa-teist</i>. Say the rest lightly and quickly. <i>euro</i> starts with <i>e</i> gliding into <i>u</i>, <i>EU-ro</i>, not English <i>yoo-ro</i>.</p><p><b>ö</b> is an <i>e</i> said with rounded lips, close to the vowel in British <i>bird</i>. Let the tongue slide back and you get <b>o</b>, and a different word. That is the first pair. The second pair differs only in length: <i>juust</i> (cheese) has a long <i>uu</i>, <i>just</i> (exactly) a short <i>u</i>.</p>",
+        "pairs": [
+          {
+            "tag": "s:umlaut",
+            "words": [
+              { "et": "töö", "en": "work" },
+              { "et": "too", "en": "bring!" }
+            ]
+          },
+          {
+            "tag": "s:length",
+            "words": [
+              { "et": "juust", "en": "cheese" },
+              { "et": "just", "en": "exactly, just" }
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "u05-2-01",
+          "et": "üksteist, kaksteist",
+          "en": "11, 12",
+          "note": "üks + teist, kaks + teist.",
+          "tags": ["g:numbers-cardinal", "t:numbers-prices"],
+          "words": ["üksteist", "kaksteist"]
+        },
+        {
+          "id": "c06-1-01",
+          "et": "kolmteist, neliteist, viisteist",
+          "en": "13, 14, 15",
+          "tags": ["g:numbers-cardinal", "t:numbers-prices"],
+          "words": ["kolmteist", "neliteist", "viisteist"]
+        },
+        {
+          "id": "u05-2-02",
+          "et": "kakskümmend",
+          "en": "20",
+          "note": "kaks + kümmend. Alone, ten is kümme.",
+          "tags": ["g:numbers-cardinal", "t:numbers-prices"],
+          "words": ["kakskümmend"]
+        },
+        {
+          "id": "u05-2-03",
+          "et": "kakskümmend viis",
+          "en": "25",
+          "note": "The ten first, then the small number, as two words.",
+          "cloze": "viis",
+          "hint": "five",
+          "tags": ["g:numbers-cardinal", "t:numbers-prices"],
+          "words": ["kakskümmend", "viis"]
+        },
+        {
+          "id": "c06-1-02",
+          "et": "kolmkümmend, nelikümmend, viiskümmend",
+          "en": "30, 40, 50",
+          "tags": ["g:numbers-cardinal", "t:numbers-prices"],
+          "words": ["kolmkümmend", "nelikümmend", "viiskümmend"]
+        },
+        {
+          "id": "u05-2-04",
+          "et": "sada",
+          "en": "100",
+          "tags": ["g:numbers-cardinal", "t:numbers-prices"],
+          "words": ["sada"]
+        },
+        {
+          "id": "u05-2-06",
+          "et": "Ma olen kakskümmend kaks aastat vana.",
+          "en": "I'm 22 years old.",
+          "note": "The aastat vana chunk from unit 3, now with a bigger number.",
+          "cloze": "kakskümmend",
+          "hint": "twenty",
+          "tags": ["g:numbers-cardinal", "t:personal-data"],
+          "words": ["mina", "olema", "kakskümmend", "kaks", "aasta", "vana"]
+        },
+        {
+          "id": "d02-07",
+          "et": "Kui palju see maksab?",
+          "en": "How much does it cost?",
+          "note": "kui palju = how much. maksma means to cost and to pay.",
+          "cloze": "maksab",
+          "hint": "costs",
+          "tags": ["g:questions", "t:numbers-prices"],
+          "words": ["kui", "palju", "see", "maksma"]
+        },
+        {
+          "id": "u05-3-01",
+          "et": "See maksab kaks eurot.",
+          "en": "It costs two euros.",
+          "note": "After kaks, euro becomes eurot. Lesson 2 explains why.",
+          "cloze": "eurot",
+          "hint": "euros",
+          "strict": true,
+          "tags": ["g:numbers-cardinal", "g:partitive-uses", "t:numbers-prices"],
+          "words": ["see", "maksma", "kaks", "euro"]
+        },
+        {
+          "id": "c06-1-03",
+          "et": "See on odav, ainult üks euro.",
+          "en": "It's cheap, only one euro.",
+          "note": "After üks, euro does not change. ainult = only.",
+          "cloze": "euro",
+          "hint": "euro",
+          "strict": true,
+          "tags": ["g:numbers-cardinal", "t:numbers-prices"],
+          "words": ["see", "olema", "odav", "ainult", "üks", "euro"]
+        },
+        {
+          "id": "u05-2-05",
+          "et": "viiskümmend senti",
+          "en": "50 cents",
+          "note": "sent (cent) becomes senti after a number from two up.",
+          "cloze": "senti",
+          "hint": "cents",
+          "strict": true,
+          "tags": ["g:numbers-cardinal", "g:partitive-uses", "t:numbers-prices"],
+          "words": ["viiskümmend", "sent"]
+        },
+        {
+          "id": "c06-1-04",
+          "et": "See kott maksab kolmkümmend eurot.",
+          "en": "This bag costs thirty euros.",
+          "cloze": "kolmkümmend",
+          "hint": "thirty",
+          "tags": ["g:numbers-cardinal", "t:shopping"],
+          "words": ["see", "kott", "maksma", "kolmkümmend", "euro"]
+        },
+        {
+          "id": "u05-3-04",
+          "et": "Kokku kaheksa eurot viiskümmend.",
+          "en": "Eight fifty in total.",
+          "note": "kokku = in total, all together. The word for cents is left out, as in English.",
+          "cloze": "Kokku",
+          "hint": "in total",
+          "tags": ["g:numbers-cardinal", "t:numbers-prices"],
+          "words": ["kokku", "kaheksa", "euro", "viiskümmend"]
+        }
+      ],
+      "shadow": [
+        "Kui palju see maksab? See maksab kaks eurot.",
+        "Kokku kaheksa eurot viiskümmend.",
+        "kakskümmend viis, kolmkümmend, sada"
+      ]
+    },
+    {
+      "id": "u06-2",
+      "title": "Two coffees, please: the partitive",
+      "situation": "You stop at a small cafe on the way to work, order for yourself and a colleague, and say what you do and don't eat.",
+      "grammar": "<p>In lesson 1 <i>euro</i> became <i>eurot</i> after a number. That form is the <b>partitive</b>. Its name says what it is for: a <b>part</b> of something, an amount you don't count out exactly. English has nothing like it; the closest is <i>some</i>, as in <i>some coffee</i>.</p><p>Each noun has its own partitive. Sometimes it looks like the stem form from unit 5, sometimes it adds <b>-t</b> or <b>-d</b>, and a few words change more. Learn it as the third form of every noun:</p><table><tr><td><i>kohv</i></td><td><i>kohvi</i></td><td><i>kohvi</i></td><td>coffee</td></tr><tr><td><i>piim</i></td><td><i>piima</i></td><td><i>piima</i></td><td>milk</td></tr><tr><td><i>tee</i></td><td><i>tee</i></td><td><i>tee<b>d</b></i></td><td>tea</td></tr><tr><td><i>õlu</i></td><td><i>õlle</i></td><td><i>õlu<b>t</b></i></td><td>beer</td></tr><tr><td><i>leib</i></td><td><i>leiva</i></td><td><i>leiba</i></td><td>(dark) bread</td></tr><tr><td><i>juust</i></td><td><i>juustu</i></td><td><i>juustu</i></td><td>cheese</td></tr><tr><td><i>vesi</i></td><td><i>vee</i></td><td><i>vett</i></td><td>water</td></tr><tr><td><i>inimene</i></td><td><i>inimese</i></td><td><i>inimes<b>t</b></i></td><td>person</td></tr></table><p>For now, use the partitive in three places.</p><p><b>1. After a number from two up</b>, and after <b>mitu</b> (how many). The noun stays singular: <i>kaks kohvi</i>, two coffees; <i>kolm teed</i>, three teas; <i>Mitu inimest?</i>, how many people? Measure words work the same way: <i>klaas vett</i>, a glass of water; <i>kilo suhkrut</i>, a kilo of sugar.</p><p><b>2. For what you eat, drink or look for.</b> <i>Ma joon kohvi.</i> I drink coffee. <i>Ma otsin juustu.</i> I'm looking for cheese. <i>mida</i>, which you know from <i>Mida sa teed?</i>, is the partitive of <i>mis</i>. <i>jooma</i> (to drink) changes its stem: <i>ma joon, sa jood, ta joob</i>.</p><p><b>3. After ei.</b> <i>Ma ei joo kohvi.</i> I don't drink coffee. <i>Piima pole.</i> There's no milk.</p><p>When you simply name a thing, it stays in the base form: <i>Üks kohv, palun.</i> One coffee, please.</p>",
+      "sound": {
+        "note": "<p>The partitive often sounds like the stem form with a heavier middle. <i>supp</i> (soup) has the stem form <i>supi</i> and the partitive <i>suppi</i>. <i>kook</i> (cake) has <i>koogi</i> and <i>kooki</i>. The only difference is the consonant in the middle: short and soft in the stem form, long and firm in the partitive. <i>vesi</i> works the same way: hold the <b>tt</b> in <i>vett</i>.</p><p>Each pair below differs only in that middle consonant. Listen for it; it tells you which form you are hearing.</p>",
+        "pairs": [
+          {
+            "tag": "s:length",
+            "words": [
+              { "et": "supi", "en": "soup (stem form)" },
+              { "et": "suppi", "en": "soup (partitive)" }
+            ]
+          },
+          {
+            "tag": "s:stops",
+            "words": [
+              { "et": "koogi", "en": "cake (stem form)" },
+              { "et": "kooki", "en": "cake (partitive)" }
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "d02-01",
+          "et": "Üks kohv, palun.",
+          "en": "One coffee, please.",
+          "note": "After üks, the base form.",
+          "cloze": "kohv",
+          "hint": "coffee",
+          "strict": true,
+          "tags": ["g:numbers-cardinal", "t:food-drink"],
+          "words": ["üks", "kohv", "palun"]
+        },
+        {
+          "id": "d02-02",
+          "et": "Kaks kohvi, palun.",
+          "en": "Two coffees, please.",
+          "note": "After kaks, the partitive: kohvi. The noun stays singular.",
+          "cloze": "kohvi",
+          "hint": "coffees",
+          "strict": true,
+          "tags": ["g:partitive-uses", "g:numbers-cardinal", "t:food-drink"],
+          "words": ["kaks", "kohv", "palun"]
+        },
+        {
+          "id": "u02-4-01",
+          "et": "Kolm teed, palun.",
+          "en": "Three teas, please.",
+          "note": "tee, tee, teed.",
+          "cloze": "teed",
+          "hint": "teas",
+          "strict": true,
+          "tags": ["g:partitive-uses", "g:numbers-cardinal", "t:food-drink"],
+          "words": ["kolm", "tee", "palun"]
+        },
+        {
+          "id": "u05-2-07",
+          "et": "Mitu inimest?",
+          "en": "How many people?",
+          "note": "What staff ask at the door. mitu takes the partitive: inimene, inimest.",
+          "cloze": "inimest",
+          "hint": "people",
+          "strict": true,
+          "tags": ["g:partitive-uses", "g:questions", "t:food-drink"],
+          "words": ["mitu", "inimene"]
+        },
+        {
+          "id": "c06-2-01",
+          "et": "Mida te soovite?",
+          "en": "What would you like? (staff, polite)",
+          "note": "mida is the partitive of mis. soovima = to wish, to want.",
+          "cloze": "Mida",
+          "hint": "what",
+          "tags": ["g:partitive-uses", "g:questions", "t:food-drink"],
+          "words": ["mis", "teie", "soovima"]
+        },
+        {
+          "id": "u03-4-07",
+          "et": "Ma joon kohvi.",
+          "en": "I'm drinking coffee.",
+          "note": "jooma: ma joon, sa jood. What you drink takes the partitive.",
+          "cloze": "joon",
+          "hint": "drink",
+          "tags": ["g:partitive-uses", "g:irregular-verb-forms", "t:food-drink"],
+          "words": ["mina", "jooma", "kohv"]
+        },
+        {
+          "id": "u07-1-01",
+          "et": "Ma söön leiba ja juustu.",
+          "en": "I'm eating bread and cheese.",
+          "note": "leib, leiva, leiba · juust, juustu, juustu.",
+          "cloze": "leiba",
+          "hint": "bread",
+          "strict": true,
+          "tags": ["g:partitive-uses", "t:food-drink"],
+          "words": ["mina", "sööma", "leib", "ja", "juust"]
+        },
+        {
+          "id": "u02-5-01",
+          "et": "Ma otsin juustu.",
+          "en": "I'm looking for cheese.",
+          "note": "otsima (to look for) always takes the partitive.",
+          "cloze": "juustu",
+          "hint": "cheese",
+          "strict": true,
+          "tags": ["g:partitive-uses", "t:shopping"],
+          "words": ["mina", "otsima", "juust"]
+        },
+        {
+          "id": "u02-4-05",
+          "et": "Ma ei joo kohvi.",
+          "en": "I don't drink coffee.",
+          "cloze": "joo",
+          "hint": "drink",
+          "tags": ["g:partitive-uses", "g:negation", "t:food-drink"],
+          "words": ["mina", "ei", "jooma", "kohv"]
+        },
+        {
+          "id": "u07-1-04",
+          "et": "Ma ei söö liha.",
+          "en": "I don't eat meat.",
+          "note": "liha, liha, liha: all three forms are the same.",
+          "cloze": "söö",
+          "hint": "eat",
+          "tags": ["g:partitive-uses", "g:negation", "t:food-drink"],
+          "words": ["mina", "ei", "sööma", "liha"]
+        },
+        {
+          "id": "c06-2-02",
+          "et": "Piima pole.",
+          "en": "There's no milk.",
+          "note": "What is missing takes the partitive: piim, piima.",
+          "cloze": "Piima",
+          "hint": "milk",
+          "strict": true,
+          "tags": ["g:partitive-uses", "g:negation", "t:food-drink"],
+          "words": ["piim", "pole"]
+        },
+        {
+          "id": "u02-3-04",
+          "et": "Üks klaas vett, palun.",
+          "en": "A glass of water, please.",
+          "note": "vesi, vee, vett. After klaas (glass), the partitive.",
+          "cloze": "vett",
+          "hint": "water",
+          "strict": true,
+          "tags": ["g:partitive-uses", "t:food-drink"],
+          "words": ["üks", "klaas", "vesi", "palun"]
+        },
+        {
+          "id": "c06-2-03",
+          "et": "Kilo suhkrut, palun.",
+          "en": "A kilo of sugar, please.",
+          "note": "suhkur, suhkru, suhkrut.",
+          "cloze": "suhkrut",
+          "hint": "sugar",
+          "strict": true,
+          "tags": ["g:partitive-uses", "t:shopping"],
+          "words": ["kilo", "suhkur", "palun"]
+        }
+      ],
+      "shadow": [
+        "Kaks kohvi, palun.",
+        "Ma ei joo kohvi. Ma joon teed.",
+        "Mida te soovite? Üks klaas vett, palun."
+      ]
+    },
+    {
+      "id": "u06-3",
+      "title": "With milk, without sugar: -ga and -ta",
+      "situation": "At the counter of a busy coffee bar you say how you want your drink, ask what is in the food, and pay.",
+      "grammar": "<p>English puts <i>with</i> and <i>without</i> in front of a word. Estonian adds an ending to the <b>stem form</b> you learned in unit 5.</p><p><b>-ga</b> means <b>with</b>. <b>-ta</b> means <b>without</b>.</p><table><tr><td><i>piim</i></td><td><i>piima</i></td><td><i>piima<b>ga</b></i></td><td><i>piima<b>ta</b></i></td><td>milk</td></tr><tr><td><i>suhkur</i></td><td><i>suhkru</i></td><td><i>suhkru<b>ga</b></i></td><td><i>suhkru<b>ta</b></i></td><td>sugar</td></tr><tr><td><i>liha</i></td><td><i>liha</i></td><td><i>liha<b>ga</b></i></td><td><i>liha<b>ta</b></i></td><td>meat</td></tr><tr><td><i>sõber</i></td><td><i>sõbra</i></td><td><i>sõbra<b>ga</b></i></td><td></td><td>friend</td></tr><tr><td><i>kaart</i></td><td><i>kaardi</i></td><td><i>kaardi<b>ga</b></i></td><td></td><td>card</td></tr></table><p><i>Kohv piimaga.</i> Coffee with milk. <i>Tee sidruniga.</i> Tea with lemon.</p><p>With <i>-ta</i>, people usually put <b>ilma</b> in front as well. It adds nothing new, it just makes the <i>without</i> easier to hear: <i>ilma suhkruta</i>, without sugar.</p><p><i>-ga</i> also means <b>by</b> or <b>using</b>: <i>Ma maksan kaardiga.</i> I'll pay by card. And it works on pronouns, on the <i>minu</i> and <i>sinu</i> forms you know: <i>minuga</i>, with me; <i>sinuga</i>, with you. <i>Tule minuga!</i> Come with me!</p><p>To say that you do something together with a person, you can add <i>koos</i>: <i>Ma elan koos sõbraga.</i> I live with a friend.</p>",
+      "sound": {
+        "note": "<p>The <b>g</b> in <i>-ga</i> is the Estonian <b>g</b>: no buzz of the voice and no puff of air. It is softer and shorter than <b>k</b>, so <i>piimaga</i> never turns into <i>piimaka</i>. At the end of a word the same holds for <b>d</b> and <b>t</b>. That is the first pair.</p><p><b>õ</b>, as in <i>sõbraga</i> and <i>õlu</i>, has no English match. Say <i>o</i>, then spread your lips as for a smile and keep the tongue where it is. The second pair differs only in <b>õ</b> against <b>o</b>.</p>",
+        "pairs": [
+          {
+            "tag": "s:stops",
+            "words": [
+              { "et": "sild", "en": "bridge" },
+              { "et": "silt", "en": "sign, label" }
+            ]
+          },
+          {
+            "tag": "s:o-tilde",
+            "words": [
+              { "et": "kõht", "en": "stomach" },
+              { "et": "koht", "en": "place, seat" }
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "d02-03",
+          "et": "Kohv piimaga.",
+          "en": "Coffee with milk.",
+          "note": "piim, piima, piimaga.",
+          "cloze": "piimaga",
+          "hint": "with milk",
+          "strict": true,
+          "tags": ["g:comitative-abessive", "t:food-drink"],
+          "words": ["kohv", "piim"]
+        },
+        {
+          "id": "u02-4-07",
+          "et": "Tee sidruniga.",
+          "en": "Tea with lemon.",
+          "note": "sidrun, sidruni, sidruniga.",
+          "cloze": "sidruniga",
+          "hint": "with lemon",
+          "strict": true,
+          "tags": ["g:comitative-abessive", "t:food-drink"],
+          "words": ["tee", "sidrun"]
+        },
+        {
+          "id": "u02-3-03",
+          "et": "Ilma suhkruta, palun.",
+          "en": "Without sugar, please.",
+          "note": "suhkur, suhkru, suhkruta. ilma in front is optional but usual.",
+          "cloze": "suhkruta",
+          "hint": "without sugar",
+          "strict": true,
+          "tags": ["g:comitative-abessive", "t:food-drink"],
+          "words": ["ilma", "suhkur", "palun"]
+        },
+        {
+          "id": "c06-3-01",
+          "et": "Üks kohv ilma piimata.",
+          "en": "One coffee without milk.",
+          "cloze": "piimata",
+          "hint": "without milk",
+          "strict": true,
+          "tags": ["g:comitative-abessive", "t:food-drink"],
+          "words": ["üks", "kohv", "ilma", "piim"]
+        },
+        {
+          "id": "c06-3-02",
+          "et": "Kas see on lihaga?",
+          "en": "Does this have meat in it?",
+          "note": "Literally: is this with meat?",
+          "cloze": "lihaga",
+          "hint": "with meat",
+          "strict": true,
+          "tags": ["g:comitative-abessive", "g:questions", "t:food-drink"],
+          "words": ["kas", "see", "olema", "liha"]
+        },
+        {
+          "id": "c06-3-03",
+          "et": "Ei, see on ilma lihata.",
+          "en": "No, it's without meat.",
+          "cloze": "lihata",
+          "hint": "without meat",
+          "strict": true,
+          "tags": ["g:comitative-abessive", "t:food-drink"],
+          "words": ["ei", "see", "olema", "ilma", "liha"]
+        },
+        {
+          "id": "u02-4-08",
+          "et": "Ma maksan kaardiga.",
+          "en": "I'll pay by card.",
+          "note": "kaart, kaardi, kaardiga. -ga also means by, using.",
+          "cloze": "kaardiga",
+          "hint": "by card",
+          "strict": true,
+          "tags": ["g:comitative-abessive", "t:numbers-prices"],
+          "words": ["mina", "maksma", "kaart"]
+        },
+        {
+          "id": "u07-2-07",
+          "et": "Me maksame eraldi.",
+          "en": "We'll pay separately.",
+          "cloze": "eraldi",
+          "hint": "separately",
+          "tags": ["g:verb-present-regular", "t:numbers-prices"],
+          "words": ["meie", "maksma", "eraldi"]
+        },
+        {
+          "id": "d02-04",
+          "et": "Siin või kaasa?",
+          "en": "For here or to go?",
+          "note": "A chunk. kaasa means along, with you.",
+          "cloze": "kaasa",
+          "hint": "to go",
+          "tags": ["g:questions", "t:food-drink"],
+          "words": ["siin", "või", "kaasa"]
+        },
+        {
+          "id": "d02-05",
+          "et": "Kaasa, palun.",
+          "en": "To go, please.",
+          "tags": ["t:food-drink"],
+          "words": ["kaasa", "palun"]
+        },
+        {
+          "id": "c06-3-04",
+          "et": "Tule minuga!",
+          "en": "Come with me! (to a friend)",
+          "note": "minu + ga.",
+          "cloze": "minuga",
+          "hint": "with me",
+          "strict": true,
+          "tags": ["g:comitative-abessive", "g:imperative"],
+          "words": ["tulema", "mina"]
+        },
+        {
+          "id": "c06-3-05",
+          "et": "Ma elan koos sõbraga.",
+          "en": "I live with a friend.",
+          "note": "sõber, sõbra, sõbraga. koos = together.",
+          "cloze": "sõbraga",
+          "hint": "with a friend",
+          "strict": true,
+          "tags": ["g:comitative-abessive", "t:family-people"],
+          "words": ["mina", "elama", "koos", "sõber"]
+        },
+        {
+          "id": "u02-3-07",
+          "et": "Arve, palun.",
+          "en": "The bill, please.",
+          "cloze": "Arve",
+          "hint": "bill",
+          "tags": ["t:food-drink", "t:numbers-prices"],
+          "words": ["arve", "palun"]
+        },
+        {
+          "id": "u07-2-08",
+          "et": "Head isu!",
+          "en": "Enjoy your meal!",
+          "note": "A fixed wish, said before eating. head is the partitive of hea (good).",
+          "tags": ["g:partitive-uses", "t:food-drink"],
+          "words": ["hea", "isu"]
+        }
+      ],
+      "shadow": [
+        "Kohv piimaga, ilma suhkruta.",
+        "Siin või kaasa? Kaasa, palun.",
+        "Ma maksan kaardiga."
+      ]
+    }
+  ],
+  "dialogue": {
+    "id": "u06-dialogue",
+    "title": "Two coffees at the counter",
+    "lines": [
+      { "who": "Liis", "et": "Tere! Mida te soovite?", "en": "Hello! What would you like?" },
+      { "who": "Omar", "et": "Tere! Kaks kohvi, palun.", "en": "Hello! Two coffees, please." },
+      { "who": "Liis", "et": "Piimaga või ilma?", "en": "With milk or without?" },
+      {
+        "who": "Omar",
+        "et": "Üks piimaga ja üks ilma.",
+        "en": "One with milk and one without."
+      },
+      { "who": "Liis", "et": "Suhkruga?", "en": "With sugar?" },
+      {
+        "who": "Omar",
+        "et": "Ei, aitäh. Ilma suhkruta.",
+        "en": "No, thanks. Without sugar."
+      },
+      { "who": "Liis", "et": "Siin või kaasa?", "en": "For here or to go?" },
+      {
+        "who": "Omar",
+        "et": "Kaasa, palun. Kui palju see maksab?",
+        "en": "To go, please. How much is it?"
+      },
+      {
+        "who": "Liis",
+        "et": "Kokku kuus eurot kakskümmend.",
+        "en": "Six twenty in total."
+      },
+      { "who": "Omar", "et": "Ma maksan kaardiga.", "en": "I'll pay by card." },
+      {
+        "who": "Liis",
+        "et": "Aitäh! Kohvid on kohe valmis.",
+        "en": "Thank you! The coffees will be ready in a moment."
+      },
+      { "who": "Omar", "et": "Suur aitäh!", "en": "Thanks a lot!" }
+    ],
+    "questions": [
+      {
+        "q": "How many coffees does Omar order?",
+        "options": ["One", "Two", "Three"],
+        "answer": 1
+      },
+      {
+        "q": "How does he want them?",
+        "options": ["Both with milk", "Both without milk", "One with milk and one without"],
+        "answer": 2
+      },
+      {
+        "q": "What about sugar?",
+        "options": ["No sugar in either", "Sugar in one", "Sugar in both"],
+        "answer": 0
+      },
+      {
+        "q": "How much does he pay?",
+        "options": ["€2.60", "€16.20", "€6.20"],
+        "answer": 2
+      },
+      {
+        "q": "How does he pay?",
+        "options": ["By card", "In cash", "His friend pays"],
+        "answer": 0
+      }
+    ]
+  }
+}
