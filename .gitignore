@@ -28,6 +28,9 @@ content/_internal/
 # personal Claude Code settings
 .claude/settings.local.json
 
+# plan worktrees (E10), each a full checkout of its own branch
+.claude/worktrees/
+
 # os and editor
 .DS_Store
 *.log

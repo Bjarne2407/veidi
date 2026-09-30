@@ -37,5 +37,5 @@ Two commits (the 3–8 rule doesn't apply to the dry run).
 
 - The PR merged through `scripts/merge-when-green.sh` with the four
   review lenses posted as comments.
-- The worktree `../veidi-wt/99-dry-run` and its database are removed.
+- The worktree `.claude/worktrees/99-dry-run` and its database are removed.
 - `docs/plans/status.md` has the log lines for start, PR, review, merge.

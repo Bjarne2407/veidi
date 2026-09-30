@@ -33,7 +33,7 @@ Updated: 2026-09-30 23:40
 | 01 | running | pr/01-srs | | lead01 | 0 | |
 
 ## Log
-- 23:40 01 started (worktree ../veidi-wt/01-srs, agent lead01)
+- 23:40 01 started (worktree .claude/worktrees/01-srs, agent lead01)
 ```
 
 States: `waiting` (deps not merged) · `ready` · `running` · `review` ·
@@ -56,7 +56,7 @@ lower number. If the night runs short, skip 17 first (cut order in
 ## 3. Start a plan
 
 ```
-slug=<NN-slug from the plan file name>; wt=../veidi-wt/$slug
+slug=<NN-slug from the plan file name>; wt=.claude/worktrees/$slug
 git fetch -q origin && git worktree add "$wt" -b "pr/$slug" origin/main
 (cd "$wt" && pnpm install --frozen-lockfile && bash scripts/dev-db.sh)
 herdr tab create --cwd "$(cd "$wt" && pwd)" --label "$slug" --no-focus   # → .result.root_pane.pane_id
@@ -119,7 +119,7 @@ push --force-with-lease, then continue."` Re-evaluate step 2.
 
 ```
 herdr agent send-keys lead<NN> ctrl+c ctrl+c ; herdr tab close <tab_id>
-git worktree remove ../veidi-wt/<slug> 2>/dev/null || git worktree prune   # merged plans only
+git worktree remove .claude/worktrees/<slug> 2>/dev/null || git worktree prune   # merged plans only
 docker compose exec -T postgres psql -U veidi -d veidi -c 'drop database if exists "veidi_<slug with _>"'
 git branch -D pr/<slug> 2>/dev/null ; git pull --ff-only
 ```
