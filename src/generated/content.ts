@@ -12705,3 +12705,29 @@ export const dialogueAudio = {
 } as const satisfies Readonly<
   Record<string, readonly string[]>
 >;
+
+// Feedback lines for the sound drill, per sound tag (content/sound-notes.json).
+export const soundNotes = {
+  "s:length": {
+    "right": "Length alone changes the word here. A double letter is held clearly longer than a single one.",
+    "wrong": "Both words have the same sounds, so listen for the one that is held longer. Hear them once more and compare how long each sound lasts."
+  },
+  "s:o-tilde": {
+    "right": "õ sits between o and u, with the lips spread instead of rounded.",
+    "wrong": "For õ the lips stay spread, for o they round. Play both again and listen for it."
+  },
+  "s:r-sound": {
+    "right": "The Estonian r is a quick tap or roll of the tongue tip. For l the tongue stays up and the air goes round its sides.",
+    "wrong": "Listen for the quick tap of the tongue tip that makes r; l is smooth and steady. Give the pair another listen."
+  },
+  "s:stops": {
+    "right": "Estonian b, d and g have no buzz of the voice, so what sets p, t and k apart is length: they are held longer and firmer.",
+    "wrong": "The difference is length, not voice: b, d and g are short and soft, p, t and k are held a moment longer. Try the pair again with that in mind."
+  },
+  "s:umlaut": {
+    "right": "ä, ö and ü are made further forward in the mouth than a, o and u.",
+    "wrong": "For ä, ö and ü the tongue stays forward. Let it slide back and you hear a, o or u instead, so listen for where the vowel sits."
+  }
+} as const satisfies Readonly<
+  Record<string, { readonly right: string; readonly wrong: string }>
+>;

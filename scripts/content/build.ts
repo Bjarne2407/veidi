@@ -13,7 +13,7 @@ import { nextLock } from "./ids";
 import { CONTENT_DIR, loadContent } from "./load";
 import { reportErrors, verifyContent } from "./verify";
 
-const { units, lock, errors } = verifyContent();
+const { units, lock, soundNotes, errors } = verifyContent();
 if (errors.length > 0) reportErrors(errors);
 
 const lockFile = path.join(CONTENT_DIR, "ids.lock.json");
@@ -28,7 +28,7 @@ if (!existsSync(lockFile) || readFileSync(lockFile, "utf8") !== nextText) {
 }
 
 const generatedFile = path.resolve(import.meta.dirname, "../../src/generated/content.ts");
-const rendered = renderContent(units, tagLabelsSchema.parse(loadContent().tags));
+const rendered = renderContent(units, tagLabelsSchema.parse(loadContent().tags), soundNotes);
 if (!existsSync(generatedFile) || readFileSync(generatedFile, "utf8") !== rendered) {
   mkdirSync(path.dirname(generatedFile), { recursive: true });
   writeFileSync(generatedFile, rendered);

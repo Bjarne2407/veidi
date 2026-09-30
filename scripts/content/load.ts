@@ -1,4 +1,4 @@
-// Thin loader: reads content/unit-NN.json (sorted) and content/tags.json.
+// Thin loader: reads content/unit-NN.json (sorted), tags.json and sound-notes.json.
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -11,7 +11,11 @@ function readJson(file: string): unknown {
   return parsed;
 }
 
-export function loadContent(dir: string = CONTENT_DIR): { units: RawUnit[]; tags: unknown } {
+export function loadContent(dir: string = CONTENT_DIR): {
+  units: RawUnit[];
+  tags: unknown;
+  soundNotes: unknown;
+} {
   const files = readdirSync(dir)
     .filter((f) => /^unit-.*\.json$/.test(f))
     .sort();
@@ -19,5 +23,9 @@ export function loadContent(dir: string = CONTENT_DIR): { units: RawUnit[]; tags
     name: f.replace(/\.json$/, ""),
     data: readJson(path.join(dir, f)),
   }));
-  return { units, tags: readJson(path.join(dir, "tags.json")) };
+  return {
+    units,
+    tags: readJson(path.join(dir, "tags.json")),
+    soundNotes: readJson(path.join(dir, "sound-notes.json")),
+  };
 }
