@@ -61,7 +61,7 @@ export function AnswerBox({
           e.preventDefault();
           onEnter();
         }}
-        className="text-ink placeholder:text-ink-3 caret-brand read-only:caret-transparent block h-[2.5em] w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-center text-xl leading-tight font-semibold tracking-tight outline-none"
+        className="text-ink placeholder:text-ink-3 caret-brand read-only:caret-transparent block h-[2.5em] w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-center text-2xl leading-tight font-semibold tracking-tight outline-none"
       />
     </div>
   );

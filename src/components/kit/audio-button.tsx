@@ -14,6 +14,8 @@ interface AudioButtonProps {
   slowSrc?: string;
   /** `large` is the 72 px brand button for listening exercises. */
   size?: "normal" | "large";
+  /** `false` drops the slow button. Defaults to `true`. */
+  slow?: boolean;
   className?: string;
 }
 
@@ -38,7 +40,7 @@ const ROUND =
   "transition-colors duration-(--dur-fast) ease-(--ease-out) " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-export function AudioButton({ src, slowSrc, size = "normal", className }: AudioButtonProps) {
+function useClip(src: string, slowSrc: string | undefined) {
   const [playing, setPlaying] = useState<Mode | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -64,10 +66,20 @@ export function AudioButton({ src, slowSrc, size = "normal", className }: AudioB
     setPlaying(mode);
     audio.play().catch(idle);
   };
+  return { playing, play };
+}
 
+export function AudioButton({
+  src,
+  slowSrc,
+  size = "normal",
+  slow = true,
+  className,
+}: AudioButtonProps) {
+  const { playing, play } = useClip(src, slowSrc);
   const large = size === "large";
   const main = playing === "normal";
-  const slow = playing === "slow";
+  const slowing = playing === "slow";
   return (
     <span className={cn("inline-flex items-center", large ? "gap-3" : "gap-1.5", className)}>
       <button
@@ -85,17 +97,23 @@ export function AudioButton({ src, slowSrc, size = "normal", className }: AudioB
       >
         <Speaker className={large ? "size-[30px]" : "size-5"} playing={main} />
       </button>
-      <button
-        type="button"
-        aria-label="Play slowly"
-        data-state={slow ? "playing" : "idle"}
-        onClick={() => {
-          play("slow");
-        }}
-        className={cn(ROUND, "size-11", slow ? "bg-brand text-brand-ink" : "bg-paper text-brand")}
-      >
-        slow
-      </button>
+      {slow ? (
+        <button
+          type="button"
+          aria-label="Play slowly"
+          data-state={slowing ? "playing" : "idle"}
+          onClick={() => {
+            play("slow");
+          }}
+          className={cn(
+            ROUND,
+            "size-11",
+            slowing ? "bg-brand text-brand-ink" : "bg-paper text-brand",
+          )}
+        >
+          slow
+        </button>
+      ) : null}
     </span>
   );
 }

@@ -42,6 +42,13 @@ const tap = (word: string) => {
 const check = () => screen.getByRole<HTMLButtonElement>("button", { name: "Check" });
 
 describe("word tiles card", () => {
+  it("sets the word tiles at the 2xl size", () => {
+    setup();
+    expect(screen.getByRole("button", { name: TILES_FIXTURE.words[0] }).className).toContain(
+      "text-2xl",
+    );
+  });
+
   it("passes the built sentence to onAnswer when checked", () => {
     const { onAnswer } = setup();
     for (const w of ["Ma", "ei", "saa", "aru"]) tap(w);
@@ -141,5 +148,15 @@ describe("word tiles card", () => {
   it("keeps the body from shrinking under the spacer", () => {
     setup();
     expect(screen.getByTestId("tiles-body").className).toContain("flex-[1_0_auto]");
+  });
+
+  it("sets the tray to wrong when the check comes back wrong", () => {
+    setup(
+      { state: "wrong", answer: TILES_FIXTURE.answer, translation: TILES_FIXTURE.translation },
+      [2],
+    );
+    expect(screen.getByRole("group", { name: "Your sentence" }).getAttribute("data-state")).toBe(
+      "wrong",
+    );
   });
 });

@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { useEffect, useRef } from "react";
 
+import { useReducedMotion } from "@/components/kit/use-reduced-motion";
 import { WordTile } from "@/components/kit/word-tile";
 
 interface TileTrayProps {
@@ -13,6 +14,8 @@ interface TileTrayProps {
   onChange: (next: number[]) => void;
   /** Ignore taps, e.g. after checking. */
   disabled?: boolean;
+  /** The graded result. Colours the sentence box; wrong also nudges. */
+  state?: "correct" | "wrong" | undefined;
   className?: string;
 }
 
@@ -49,8 +52,56 @@ function useFocusHandoff() {
   };
 }
 
+const BOX =
+  "border-rule rounded-md flex min-h-30 flex-wrap content-start justify-center gap-2 border-2 border-dashed p-3 transition-colors duration-(--dur)";
+
+function boxClass(state: TileTrayProps["state"], reduced: boolean): string {
+  return cn(
+    BOX,
+    state === "correct" && "border-brand",
+    state === "wrong" && "border-wrong",
+    state === "wrong" && !reduced && "animate-nudge",
+  );
+}
+
+interface BankTileProps {
+  id: number;
+  word: string;
+  /** Already placed in the sentence: only a blank of the same size stays. */
+  held: boolean;
+  disabled: boolean;
+  onPlace: () => void;
+}
+
+function BankTile({ id, word, held, disabled, onPlace }: BankTileProps) {
+  if (held) {
+    // Same size as the tile it holds, so the bank does not reflow.
+    return (
+      <span
+        aria-hidden="true"
+        className="bg-paper-2 rounded-tile min-h-11 px-4 py-2 text-2xl font-semibold text-transparent"
+      >
+        {word}
+      </span>
+    );
+  }
+  return (
+    <WordTile data-tile={`bank-${String(id)}`} disabled={disabled} onClick={onPlace}>
+      {word}
+    </WordTile>
+  );
+}
+
 /** The answer line and the bank. Tap a bank tile to place it, tap a placed tile to take it back. */
-export function TileTray({ words, value, onChange, disabled = false, className }: TileTrayProps) {
+export function TileTray({
+  words,
+  value,
+  onChange,
+  disabled = false,
+  state,
+  className,
+}: TileTrayProps) {
+  const reduced = useReducedMotion();
   const placed = new Set(value);
   const { rootRef, focusNext } = useFocusHandoff();
   // Tiles are identified by their index in `words`, not by their text.
@@ -60,7 +111,8 @@ export function TileTray({ words, value, onChange, disabled = false, className }
       <div
         role="group"
         aria-label="Your sentence"
-        className="border-rule rounded-md flex min-h-30 flex-wrap content-start justify-center gap-2 border-2 border-dashed p-3"
+        data-state={state}
+        className={boxClass(state, reduced)}
       >
         {value.length === 0 && <span className="text-ink-3 m-auto">Tap the words in order</span>}
         {value.map((wordIndex) => (
@@ -79,30 +131,19 @@ export function TileTray({ words, value, onChange, disabled = false, className }
         ))}
       </div>
       <div className="flex flex-wrap justify-center gap-2.5 px-2">
-        {tiles.map(({ word, id }) =>
-          placed.has(id) ? (
-            // Same size as the tile it holds, so the bank does not reflow.
-            <span
-              key={id}
-              aria-hidden="true"
-              className="bg-paper-2 rounded-tile min-h-11 px-4 py-2 text-lg font-semibold text-transparent"
-            >
-              {word}
-            </span>
-          ) : (
-            <WordTile
-              key={id}
-              data-tile={`bank-${String(id)}`}
-              disabled={disabled}
-              onClick={() => {
-                focusNext(focusAfterPlace(id, words.length, value));
-                onChange([...value, id]);
-              }}
-            >
-              {word}
-            </WordTile>
-          ),
-        )}
+        {tiles.map(({ word, id }) => (
+          <BankTile
+            key={id}
+            id={id}
+            word={word}
+            held={placed.has(id)}
+            disabled={disabled}
+            onPlace={() => {
+              focusNext(focusAfterPlace(id, words.length, value));
+              onChange([...value, id]);
+            }}
+          />
+        ))}
       </div>
     </div>
   );

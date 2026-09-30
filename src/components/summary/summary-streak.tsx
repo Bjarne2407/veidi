@@ -29,7 +29,7 @@ export function SummaryStreak({
     ? "Here comes today's petal."
     : left > 0
       ? `Today's petal. ${String(left)} more for a full week.`
-      : "Today's petal.";
+      : "Täis nädal! A whole week, a whole flower.";
   return (
     <div className="flex items-center justify-center gap-3">
       <span ref={flowerRef} className="inline-flex">

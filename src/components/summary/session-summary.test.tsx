@@ -50,10 +50,16 @@ describe("SessionSummary", () => {
     expect(screen.getByText("Today's petal. 6 more for a full week.")).toBeTruthy();
   });
 
-  it("drops the count of petals left on a full week", () => {
+  it("keeps the count of petals left on petal 6", () => {
+    mockMotion(true);
+    render(<SessionSummary {...props} petalsThisWeek={6} />);
+    expect(screen.getByText("Today's petal. 1 more for a full week.")).toBeTruthy();
+  });
+
+  it("celebrates the full week on petal 7", () => {
     mockMotion(true);
     render(<SessionSummary {...props} petalsThisWeek={7} />);
-    expect(screen.getByText("Today's petal.")).toBeTruthy();
+    expect(screen.getByText("Täis nädal! A whole week, a whole flower.")).toBeTruthy();
   });
 
   it("counts six petals to go from a first petal of zero", () => {
@@ -65,7 +71,7 @@ describe("SessionSummary", () => {
   it("clamps petals above seven to a full week", () => {
     mockMotion(true);
     render(<SessionSummary {...props} petalsThisWeek={9} />);
-    expect(screen.getByText("Today's petal.")).toBeTruthy();
+    expect(screen.getByText("Täis nädal! A whole week, a whole flower.")).toBeTruthy();
   });
 
   it("calls the handlers for Done and Keep going", () => {

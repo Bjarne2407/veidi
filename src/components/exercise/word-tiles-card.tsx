@@ -132,6 +132,7 @@ export function WordTilesCard({
             look();
           }}
           disabled={locked}
+          state={result?.state}
         />
       </div>
       <div className="grow md:hidden" />

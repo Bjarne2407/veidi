@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { InstallSheet } from "./install-sheet";
@@ -40,5 +40,17 @@ describe("InstallSheet", () => {
     expect(onGotIt).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole("button", { name: "Not now" }));
     expect(onNotNow).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens and closes as the parent flips open", async () => {
+    const props = { onGotIt: vi.fn(), onNotNow: vi.fn() };
+    const { rerender } = render(<InstallSheet open={false} {...props} />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    rerender(<InstallSheet open {...props} />);
+    expect(await screen.findByRole("dialog")).toBeTruthy();
+    rerender(<InstallSheet open={false} {...props} />);
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
   });
 });

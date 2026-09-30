@@ -16,7 +16,7 @@ export function WordOfTheDay({ et, en, unit, audioSrc }: WordOfTheDayData) {
         <b className="text-lg font-bold tracking-[-0.01em]">{et}</b>
         <span className="text-ink-2 ml-1.5 text-sm">{en}</span>
       </p>
-      {audioSrc ? <AudioButton src={audioSrc} /> : null}
+      {audioSrc ? <AudioButton src={audioSrc} slow={false} /> : null}
     </div>
   );
 }

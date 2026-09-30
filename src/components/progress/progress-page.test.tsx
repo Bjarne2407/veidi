@@ -101,7 +101,7 @@ describe("ProgressPage on day one", () => {
     render(<ProgressPage {...dayOne} />);
     expect(screen.getByText("Your first petal")).toBeTruthy();
     expect(
-      screen.getByText("Practise today and it grows. One petal a day, seven make a flower."),
+      screen.getByText("Practice today and it grows. One petal a day, seven make a flower."),
     ).toBeTruthy();
     expect(screen.queryByRole("group", { name: "Last four weeks" })).toBeNull();
     expect(screen.getByRole("img", { name: "0 of 7 petals" })).toBeTruthy();

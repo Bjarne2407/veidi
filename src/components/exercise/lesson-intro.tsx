@@ -8,7 +8,7 @@ interface LessonIntroProps {
   lesson: Lesson;
   /** Audio paths keyed by Estonian text. */
   audio: Readonly<Record<string, string>>;
-  /** "Practise these": moves on to the lesson's phrases as exercises (the recall step). */
+  /** "Practice these": moves on to the lesson's phrases as exercises (the recall step). */
   onPractise: () => void;
 }
 
@@ -64,7 +64,7 @@ export function LessonIntro({ lesson, audio, onPractise }: LessonIntroProps) {
       </div>
       <div className="pt-2 lg:self-end">
         <Button variant="accent" full onClick={onPractise} className="lg:w-auto">
-          Practise these
+          Practice these
         </Button>
       </div>
     </div>
