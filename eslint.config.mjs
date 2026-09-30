@@ -50,6 +50,7 @@ export default defineConfig([
     "drizzle/**",
     "next-env.d.ts",
     "src/generated/**",
+    "**/.venv/**",
   ]),
 
   // ---------- TypeScript at maximum (D4) ----------
