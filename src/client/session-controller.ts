@@ -67,6 +67,8 @@ export interface SessionController {
   isDone: () => boolean;
   session: () => Session;
   progress: () => ProgressState;
+  /** The events this session recorded so far, oldest first (for the summary's totals). */
+  events: () => readonly ProgressEvent[];
   /** Grades a typed or built answer to the current card, records it. Call next() to move on. */
   answerCard: (answer: string) => CardOutcome;
   /** Records one pick of the current sound drill. */
@@ -97,6 +99,7 @@ class Controller implements SessionController {
   private sess: Session;
   private act: Activity | null = null;
   private over = false;
+  private readonly logged: ProgressEvent[] = [];
   // Start of the open time slice, and of the prompt on screen.
   private sliceStartMs: number;
   private shownAtMs: number;
@@ -114,12 +117,14 @@ class Controller implements SessionController {
   isDone = (): boolean => this.over;
   session = (): Session => this.sess;
   progress = (): ProgressState => this.state;
+  events = (): readonly ProgressEvent[] => this.logged;
   next = (): void => {
     this.advance();
   };
 
   private log(input: EventInput): void {
     const event = this.o.record(input);
+    this.logged.push(event);
     this.state = apply(this.state, event, this.o.content);
   }
 

@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SessionController } from "@/client/session-controller";
 import type { SoundActivity } from "@/contracts/activity";
 import { newSession } from "@/domain/planner";
+import { emptyState } from "@/domain/reducer";
 
 import { CONTENT, SOUND_NOTES } from "../_learner/content";
 import type { Run } from "./run";
@@ -28,7 +29,8 @@ const ACTIVITY: SoundActivity = {
 };
 
 function fakeRun(patch: Partial<SessionController>): Run {
-  return { controller: patch as SessionController, refresh: vi.fn() };
+  const controller = { progress: emptyState, events: () => [], ...patch } as SessionController;
+  return { controller, refresh: vi.fn() };
 }
 
 beforeEach(() => {
@@ -79,20 +81,21 @@ describe("session end", () => {
     if (!lesson) throw new Error("no lesson");
     const session = { ...newSession(0, 10), lessons: [lesson.id] };
     const onFinish = vi.fn();
-    render(<SessionEnd run={fakeRun({ session: () => session })} onFinish={onFinish} />);
+    const run = fakeRun({ session: () => session });
+    render(<SessionEnd run={run} onFinish={onFinish} onKeepGoing={vi.fn()} />);
     const lines = lesson.shadow.slice(0, 2);
     for (const line of lines) {
       expect(screen.getByText(line)).toBeTruthy();
       fireEvent.click(screen.getByRole("button", { name: "Done" }));
     }
-    expect(screen.getByRole("heading", { name: "Session complete" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByRole("heading", { name: "Homseni!" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
     expect(onFinish).toHaveBeenCalledTimes(1);
   });
 
   it("goes straight to the summary when there is nothing to shadow", () => {
     const run = fakeRun({ session: () => newSession(0, 10) });
-    render(<SessionEnd run={run} onFinish={vi.fn()} />);
-    expect(screen.getByRole("heading", { name: "Session complete" })).toBeTruthy();
+    render(<SessionEnd run={run} onFinish={vi.fn()} onKeepGoing={vi.fn()} />);
+    expect(screen.getByRole("heading", { name: "Homseni!" })).toBeTruthy();
   });
 });

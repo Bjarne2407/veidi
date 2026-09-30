@@ -6,6 +6,7 @@ import { useCallback, useMemo, useState } from "react";
 import { createSessionController } from "@/client/session-controller";
 import type { UseProgress } from "@/client/use-progress";
 import type { Minutes } from "@/components/home/minutes-picker";
+import type { ProgressState } from "@/contracts/progress";
 
 import { afterSessionHref } from "../_learner/after-session";
 import { CONTENT } from "../_learner/content";
@@ -26,16 +27,22 @@ interface SessionLoopProps {
   isGuest: boolean;
 }
 
+interface RoundProps extends SessionLoopProps {
+  /** The progress this round plans from: the loaded state, or where the last round ended. */
+  start: ProgressState;
+  onKeepGoing: (ended: ProgressState) => void;
+}
+
 /**
- * Runs one session. The controller is a mutable object held for the whole visit; `tick` (with the
+ * Runs one session. The controller is a mutable object held for the whole round; `tick` (with the
  * time of the last move) re-renders after each activity change.
  */
-export function SessionLoop({ progress, minutes, isGuest }: SessionLoopProps) {
+function SessionRound({ progress, start, minutes, isGuest, onKeepGoing }: RoundProps) {
   const router = useRouter();
   const [controller] = useState(() =>
     createSessionController({
       content: CONTENT,
-      progress: progress.state,
+      progress: start,
       minutes: fromMinutes(minutes),
       record: progress.record,
       now: Date.now,
@@ -70,8 +77,26 @@ export function SessionLoop({ progress, minutes, isGuest }: SessionLoopProps) {
           onFinish={() => {
             router.push(afterSessionHref(isGuest));
           }}
+          onKeepGoing={() => {
+            onKeepGoing(controller.progress());
+          }}
         />
       )}
     </SessionShell>
+  );
+}
+
+/** Runs sessions back to back: "keep going" starts a fresh round from where the last one ended. */
+export function SessionLoop(props: SessionLoopProps) {
+  const [round, setRound] = useState({ n: 0, start: props.progress.state });
+  return (
+    <SessionRound
+      key={round.n}
+      {...props}
+      start={round.start}
+      onKeepGoing={(ended) => {
+        setRound((r) => ({ n: r.n + 1, start: ended }));
+      }}
+    />
   );
 }

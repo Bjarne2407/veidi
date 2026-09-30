@@ -120,6 +120,13 @@ describe("session controller, first session from empty progress (10 minutes)", (
     expect(answers.every((a) => a.ms === ANSWER_MS)).toBe(true);
   });
 
+  it("lists exactly the events it recorded, in order", () => {
+    const r = rig(10, afterLessonOne());
+    play(r);
+    expect(r.controller.events()).toEqual(r.events);
+    expect(r.events.length).toBeGreaterThan(0);
+  });
+
   it("plans from the state that includes the last event", () => {
     const r = rig(10);
     r.clock.ms += LESSON_MS;

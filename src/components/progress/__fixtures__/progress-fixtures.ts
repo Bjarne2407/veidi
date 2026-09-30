@@ -4,7 +4,6 @@ const hrefs = {
   backHref: "#",
   todayHref: "#",
   progressHref: "#",
-  reportHref: "#",
   privacyHref: "#",
   deleteHref: "#",
 };

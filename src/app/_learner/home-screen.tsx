@@ -7,10 +7,11 @@ import type { UseProgress } from "@/client/use-progress";
 import { Home } from "@/components/home/home";
 import { lessonStatus, streak } from "@/domain/stats";
 
-import { CONTENT } from "./content";
+import { AUDIO, CONTENT } from "./content";
 import { dueCount, petalsThisWeek } from "./home-stats";
 import { deviceOffsetMin } from "./save-gate";
 import { useMinutes } from "./use-minutes";
+import { wordOfTheDay } from "./word-of-the-day";
 
 /** Home for a signed-in learner, wired to progress and the saved session length. */
 export function HomeScreen({ progress }: { progress: UseProgress }) {
@@ -20,6 +21,7 @@ export function HomeScreen({ progress }: { progress: UseProgress }) {
   const [now] = useState(() => Date.now());
   const offset = deviceOffsetMin(now);
   const { state } = progress;
+  const word = wordOfTheDay(CONTENT, state, AUDIO, now, offset);
   return (
     <Home
       streakDays={streak(state, now, offset)}
@@ -28,6 +30,7 @@ export function HomeScreen({ progress }: { progress: UseProgress }) {
       hasNewLesson={lessonStatus(CONTENT, state, now, offset).ok}
       minutes={minutes}
       onMinutesChange={setMinutes}
+      {...(word ? { wordOfTheDay: word } : {})}
       onStart={() => {
         router.push("/session");
       }}

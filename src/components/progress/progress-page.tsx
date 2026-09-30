@@ -9,6 +9,7 @@ import type {
 import { StreakPanel } from "@/components/progress/streak-panel";
 import { UnitRow } from "@/components/progress/unit-row";
 import { WeakSkills } from "@/components/progress/weak-skills";
+import { FeedbackLink } from "@/components/report/feedback-link";
 
 export interface ProgressPageProps extends ProgressHrefs {
   streak: StreakView;
@@ -56,9 +57,7 @@ export function ProgressPage(props: ProgressPageProps) {
         </div>
         <footer className="grid gap-2 lg:col-span-full">
           <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-3.5 pt-3">
-            <a href={props.reportHref} className={FOOTER_LINK}>
-              Report a mistake
-            </a>
+            <FeedbackLink />
             <a href={props.privacyHref} className={FOOTER_LINK}>
               Privacy
             </a>

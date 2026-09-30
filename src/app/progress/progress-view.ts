@@ -1,0 +1,143 @@
+import type { ProgressPageProps } from "@/components/progress/progress-page";
+import type { StreakView, UnitView, WeakSkill } from "@/components/progress/progress-types";
+import type { Content } from "@/contracts/content";
+import type { ProgressState } from "@/contracts/progress";
+import { addDaysKey, dayKey, dayNumber } from "@/domain/days";
+import { streak, tagStats, unitStatus, weakest } from "@/domain/stats";
+
+import { petalsThisWeek } from "../_learner/home-stats";
+
+const MINUTE_MS = 60_000;
+const DAYS_A_WEEK = 7;
+const PETALS = 7;
+const WEEKS_SHOWN = 4;
+const WEAK_SKILLS_SHOWN = 3;
+const EXAMPLES_SHOWN = 2;
+const PERCENT = 100;
+// 1970-01-01 was a Thursday: (day number + 3) % 7 counts from Monday = 0.
+const EPOCH_WEEKDAY_SHIFT = 3;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+type ProgressData = Omit<
+  ProgressPageProps,
+  "backHref" | "todayHref" | "progressHref" | "privacyHref" | "deleteHref"
+>;
+
+const mondayOf = (today: string): string =>
+  addDaysKey(today, -((dayNumber(today) + EPOCH_WEEKDAY_SHIFT) % DAYS_A_WEEK));
+
+const practised = (progress: ProgressState, key: string): number =>
+  progress.days[key]?.practiceMs ?? 0;
+
+// Practised days in the week that starts on `monday`, 0 to 7.
+function weekPetals(progress: ProgressState, monday: string): number {
+  let n = 0;
+  for (let i = 0; i < DAYS_A_WEEK; i++) if (practised(progress, addDaysKey(monday, i))) n++;
+  return n;
+}
+
+// The longest run of consecutive practised days on record.
+function longestStreak(progress: ProgressState): number {
+  const numbers = Object.keys(progress.days)
+    .filter((k) => practised(progress, k))
+    .map(dayNumber)
+    .sort((a, b) => a - b);
+  let best = 0;
+  let run = 0;
+  numbers.forEach((n, i) => {
+    run = i > 0 && n === (numbers[i - 1] ?? 0) + 1 ? run + 1 : 1;
+    best = Math.max(best, run);
+  });
+  return best;
+}
+
+const weekLabel = (monday: string): string =>
+  `${MONTHS[Number(monday.slice(5, 7)) - 1] ?? ""} ${String(Number(monday.slice(8, 10)))}`;
+
+function streakView(progress: ProgressState, nowMs: number, offsetMin: number): StreakView {
+  const today = dayKey(nowMs, offsetMin);
+  const monday = mondayOf(today);
+  const longest = longestStreak(progress);
+  // A learner with no practice yet gets the empty state, which has no weeks.
+  const weeks = longest
+    ? Array.from({ length: WEEKS_SHOWN }, (_, i) => {
+        const start = addDaysKey(monday, -DAYS_A_WEEK * (WEEKS_SHOWN - 1 - i));
+        const isNow = i === WEEKS_SHOWN - 1;
+        return {
+          label: isNow ? "This week" : weekLabel(start),
+          petals: weekPetals(progress, start),
+        };
+      })
+    : [];
+  return {
+    days: streak(progress, nowMs, offsetMin),
+    longest,
+    petalsThisWeek: petalsThisWeek(progress, nowMs, offsetMin),
+    weeks,
+  };
+}
+
+function weakSkills(
+  content: Content,
+  progress: ProgressState,
+  nowMs: number,
+  offsetMin: number,
+): WeakSkill[] {
+  const stats = weakest(tagStats(content, progress, nowMs, offsetMin)).slice(0, WEAK_SKILLS_SHOWN);
+  const items = content.units.flatMap((u) => u.lessons.flatMap((l) => l.items));
+  return stats.map((s) => ({
+    name: s.label,
+    examples: items
+      .filter((i) => !i.removed && i.tags.includes(s.tag) && progress.cards[i.id])
+      .slice(0, EXAMPLES_SHOWN)
+      .map((i) => i.et)
+      .join(", "),
+    strength: s.accuracy,
+  }));
+}
+
+// Done units first; the first unit that is not solid is active, the rest are locked behind it.
+function unitViews(content: Content, progress: ProgressState): UnitView[] {
+  let active: number | null = null;
+  return content.units.map((u) => {
+    const status = unitStatus(content, progress, u.unit);
+    if (status.solid) return { number: u.unit, name: u.title, state: "done" };
+    if (active === null) {
+      active = u.unit;
+      const pct = status.items ? (status.ready / status.items) * PERCENT : 0;
+      const petals = Math.min(PETALS, Math.max(1, Math.round((pct / PERCENT) * PETALS)));
+      return { number: u.unit, name: u.title, state: "active", steadyPct: pct, petals };
+    }
+    const hint =
+      u.unit === active + 1
+        ? `Opens when unit ${String(active)} is 70% steady`
+        : `Opens after unit ${String(u.unit - 1)}`;
+    return { number: u.unit, name: u.title, state: "locked", unlockHint: hint };
+  });
+}
+
+/** Everything the progress page shows, from the replayed state. */
+export function progressView(
+  content: Content,
+  progress: ProgressState,
+  nowMs: number,
+  offsetMin: number,
+): ProgressData {
+  const units = unitViews(content, progress);
+  const monday = mondayOf(dayKey(nowMs, offsetMin));
+  let weekMs = 0;
+  for (let i = 0; i < DAYS_A_WEEK; i++) weekMs += practised(progress, addDaysKey(monday, i));
+  const live = new Set(
+    content.units.flatMap((u) =>
+      u.lessons.flatMap((l) => l.items.filter((i) => !i.removed).map((i) => i.id)),
+    ),
+  );
+  return {
+    streak: streakView(progress, nowMs, offsetMin),
+    phrasesLearned: Object.keys(progress.cards).filter((id) => live.has(id)).length,
+    unitsDone: units.filter((u) => u.state === "done").length,
+    minutesThisWeek: Math.round(weekMs / MINUTE_MS),
+    weakSkills: weakSkills(content, progress, nowMs, offsetMin),
+    units,
+  };
+}
