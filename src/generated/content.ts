@@ -7193,6 +7193,4518 @@ export const content = {
           }
         ]
       }
+    },
+    {
+      "unit": 9,
+      "title": "Places, people and what I have",
+      "goal": "You can say where you are on or at, tell what someone has, and use me, you and them as objects.",
+      "lessons": [
+        {
+          "id": "u09-1",
+          "title": "On, onto, off: -l, -le, -lt",
+          "situation": "A busy day. You are at work, a friend is at the market, and everyone wants to know who is coming to the party. At home you put things on the table and take them off again.",
+          "grammar": "<p>In unit 8 you learned the <b>inner</b> place endings: <i>-s</i> (in), <i>-sse</i> (into), <i>-st</i> (out of). Estonian has a second set of three, the <b>outer</b> endings. They go on the same stem form and answer the same three questions.</p><table><tr><td></td><td><b>kus?</b> where?</td><td><b>kuhu?</b> where to?</td><td><b>kust?</b> where from?</td></tr><tr><td>inner</td><td><i>-s</i> in</td><td><i>-sse</i> into</td><td><i>-st</i> out of</td></tr><tr><td>outer</td><td><i>-l</i> on, at</td><td><i>-le</i> onto, to</td><td><i>-lt</i> off, from</td></tr></table><p>The first use is the English <i>on</i>: on a surface. In unit 8 you said <i>laua peal</i>, on top of the table. With the ending it is one word, <i>laual</i>, and that is the usual way to say it.</p><table><tr><td><i>laud</i></td><td><i>laua</i></td><td><i>laua<b>l</b></i></td><td><i>laua<b>le</b></i></td><td><i>laua<b>lt</b></i></td><td>table</td></tr><tr><td><i>sein</i></td><td><i>seina</i></td><td><i>seina<b>l</b></i></td><td><i>seina<b>le</b></i></td><td><i>seina<b>lt</b></i></td><td>wall</td></tr><tr><td><i>töö</i></td><td><i>töö</i></td><td><i>töö<b>l</b></i></td><td><i>töö<b>le</b></i></td><td><i>töö<b>lt</b></i></td><td>work</td></tr><tr><td><i>turg</i></td><td><i>turu</i></td><td><i>turu<b>l</b></i></td><td><i>turu<b>le</b></i></td><td><i>turu<b>lt</b></i></td><td>market</td></tr><tr><td><i>pidu</i></td><td><i>peo</i></td><td><i>peo<b>l</b></i></td><td><i>peo<b>le</b></i></td><td><i>peo<b>lt</b></i></td><td>party</td></tr></table><p>The second use is the English <i>at</i>. Open places and events take the outer set: <i>tööl</i> (at work), <i>turul</i> (at the market), <i>peol</i> (at a party), <i>kontserdil</i> (at a concert), <i>koosolekul</i> (in a meeting). Buildings, rooms and towns take the inner set, as in unit 8. There are exceptions, so learn the set with the word. Islands take the outer set too: <i>Saaremaal</i>, on Saaremaa. You met one outer form in unit 2 already: <i>Ta on pärit Iirimaalt</i>, from Ireland.</p><p>The verb decides the question, exactly as in unit 8. <i>olema</i> stays put, so <i>tööl</i>. <i>minema</i> and <i>panema</i> move towards, so <i>tööle</i>, <i>lauale</i>. <i>tulema</i> and <i>võtma</i> (to take) move away, so <i>töölt</i>, <i>laualt</i>.</p>",
+          "sound": {
+            "note": "<p><i>töö</i> (work) has <b>ö</b>. Say the vowel of British <i>bird</i> and round your lips as if for <i>o</i>. <i>too</i> (bring it!) has a plain long <b>o</b>, like <i>law</i> with rounder lips. That is the first pair.</p><p><i>sada</i> (a hundred) has a short <b>a</b> in the first syllable. <i>saada</i> (to get) holds that <b>a</b> for twice as long. Everything else stays the same. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "töö",
+                    "en": "work"
+                  },
+                  {
+                    "et": "too",
+                    "en": "bring (it)!"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "sada",
+                    "en": "a hundred"
+                  },
+                  {
+                    "et": "saada",
+                    "en": "to get"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c09-1-01",
+              "et": "Raamat on laual.",
+              "en": "The book is on the table.",
+              "note": "laud, laua, laual. The same as laua peal, in one word.",
+              "strict": true,
+              "cloze": "laual",
+              "hint": "on the table",
+              "tags": [
+                "g:outer-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "raamat",
+                "olema",
+                "laud"
+              ]
+            },
+            {
+              "id": "c09-1-02",
+              "et": "Pane tass lauale.",
+              "en": "Put the cup on the table. (to a friend)",
+              "note": "panema moves a thing, so it takes the onto form -le.",
+              "strict": true,
+              "cloze": "lauale",
+              "hint": "onto the table",
+              "tags": [
+                "g:outer-place-cases",
+                "g:imperative",
+                "t:home"
+              ],
+              "words": [
+                "panema",
+                "tass",
+                "laud"
+              ]
+            },
+            {
+              "id": "c09-1-03",
+              "et": "Võta võtmed laualt.",
+              "en": "Take the keys off the table. (to a friend)",
+              "note": "võtma = to take. Off: -lt.",
+              "strict": true,
+              "cloze": "laualt",
+              "hint": "off the table",
+              "tags": [
+                "g:outer-place-cases",
+                "g:imperative",
+                "t:home"
+              ],
+              "words": [
+                "võtma",
+                "võti",
+                "laud"
+              ]
+            },
+            {
+              "id": "c09-1-04",
+              "et": "Pilt on seinal.",
+              "en": "The picture is on the wall.",
+              "note": "sein, seina, seinal.",
+              "strict": true,
+              "cloze": "seinal",
+              "hint": "on the wall",
+              "tags": [
+                "g:outer-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "pilt",
+                "olema",
+                "sein"
+              ]
+            },
+            {
+              "id": "c09-1-05",
+              "et": "Ma olen praegu tööl.",
+              "en": "I'm at work right now.",
+              "note": "töö takes the outer set: tööl, at work.",
+              "strict": true,
+              "cloze": "tööl",
+              "hint": "at work",
+              "tags": [
+                "g:outer-place-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "praegu",
+                "töö"
+              ]
+            },
+            {
+              "id": "c09-1-06",
+              "et": "Ma lähen tööle.",
+              "en": "I'm going to work.",
+              "strict": true,
+              "cloze": "tööle",
+              "hint": "to work",
+              "tags": [
+                "g:outer-place-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "minema",
+                "töö"
+              ]
+            },
+            {
+              "id": "c09-1-07",
+              "et": "Ta tuleb töölt.",
+              "en": "He / She is coming from work.",
+              "strict": true,
+              "cloze": "töölt",
+              "hint": "from work",
+              "tags": [
+                "g:outer-place-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "tema",
+                "tulema",
+                "töö"
+              ]
+            },
+            {
+              "id": "c09-1-08",
+              "et": "Ema on turul.",
+              "en": "Mum is at the market.",
+              "note": "turg, turu, turul.",
+              "strict": true,
+              "cloze": "turul",
+              "hint": "at the market",
+              "tags": [
+                "g:outer-place-cases",
+                "t:family-people",
+                "t:shopping"
+              ],
+              "words": [
+                "ema",
+                "olema",
+                "turg"
+              ]
+            },
+            {
+              "id": "c09-1-09",
+              "et": "Me läheme turule.",
+              "en": "We're going to the market.",
+              "strict": true,
+              "cloze": "turule",
+              "hint": "to the market",
+              "tags": [
+                "g:outer-place-cases",
+                "t:shopping"
+              ],
+              "words": [
+                "meie",
+                "minema",
+                "turg"
+              ]
+            },
+            {
+              "id": "c09-1-10",
+              "et": "Kas sa tuled peole?",
+              "en": "Are you coming to the party? (to a friend)",
+              "note": "pidu, peo, peole.",
+              "strict": true,
+              "cloze": "peole",
+              "hint": "to the party",
+              "tags": [
+                "g:outer-place-cases",
+                "g:questions",
+                "t:free-time"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "tulema",
+                "pidu"
+              ]
+            },
+            {
+              "id": "c09-1-11",
+              "et": "Nad on kontserdil.",
+              "en": "They're at a concert.",
+              "note": "kontsert, kontserdi, kontserdil.",
+              "strict": true,
+              "cloze": "kontserdil",
+              "hint": "at a concert",
+              "tags": [
+                "g:outer-place-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "nemad",
+                "olema",
+                "kontsert"
+              ]
+            },
+            {
+              "id": "c09-1-12",
+              "et": "Ta on koosolekul.",
+              "en": "He / She is in a meeting.",
+              "note": "koosolek, koosoleku, koosolekul. English says in, Estonian says at.",
+              "strict": true,
+              "cloze": "koosolekul",
+              "hint": "in a meeting",
+              "tags": [
+                "g:outer-place-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "tema",
+                "olema",
+                "koosolek"
+              ]
+            },
+            {
+              "id": "c09-1-13",
+              "et": "Minu sõber elab Saaremaal.",
+              "en": "My friend lives on Saaremaa.",
+              "note": "Saaremaa is an island, so it takes the outer set.",
+              "strict": true,
+              "cloze": "Saaremaal",
+              "hint": "on Saaremaa",
+              "tags": [
+                "g:outer-place-cases",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "sõber",
+                "elama",
+                "Saaremaa"
+              ]
+            }
+          ],
+          "shadow": [
+            "Ma olen praegu tööl. Ema on turul.",
+            "Pane tass lauale, palun.",
+            "Kas sa tuled peole?"
+          ]
+        },
+        {
+          "id": "u09-2",
+          "title": "I have: mul on",
+          "situation": "A new colleague asks about your family and pets, and you ask about theirs. Then someone needs a pencil and nobody can find the key.",
+          "grammar": "<p>Estonian has no verb for <i>have</i>. It says <i>on me is</i> instead: the owner takes the <b>-l</b> ending from lesson 1, then comes <i>on</i>, then the thing. <i>Mul on koer.</i> I have a dog, literally on me is a dog.</p><p>For the pronouns, the short forms are the everyday ones. The long forms are for stress, as with <i>ma</i> and <i>mina</i>.</p><table><tr><td><i>mul</i> (<i>minul</i>)</td><td>I have</td></tr><tr><td><i>sul</i> (<i>sinul</i>)</td><td>you have (a friend)</td></tr><tr><td><i>tal</i> (<i>temal</i>)</td><td>he / she has</td></tr><tr><td><i>meil</i></td><td>we have</td></tr><tr><td><i>teil</i></td><td>you have (several, or polite)</td></tr><tr><td><i>neil</i></td><td>they have</td></tr></table><p>For a noun, add <b>-l</b> to the stem form: <i>Anna</i>, <i>Annal on suur pere</i>. <i>õde, õe</i>, <i>Minu õel on uus auto</i>, my sister has a new car. To ask who has something, use <b>kellel</b>, from <i>kes</i>: <i>Kellel on võti?</i></p><p>The verb is always <i>on</i>, even for several things. After a number the thing goes into the partitive, as in unit 6: <i>Mul on kaks last</i>, I have two children (<i>laps, last</i>).</p><p>To say you do <b>not</b> have something, use <i>ei ole</i> or <i>pole</i> and put the thing into the partitive, the same way you said <i>Piima pole</i> in unit 6. <i>Mul ei ole autot.</i> I don't have a car. <i>Mul pole aega.</i> I don't have time. To answer a yes or no question, repeat the verb: <i>Kas sul on pliiats?</i> <i>Jah, on.</i> or <i>Ei ole.</i></p>",
+          "sound": {
+            "note": "<p><i>mul</i> (I have) has a short <b>u</b>, like the vowel in <i>put</i>. <i>muul</i> (a mule) holds the <b>u</b> long, like <i>pool</i>. That is the first pair.</p><p><i>kõrv</i> (an ear) has <b>õ</b>. Keep your lips flat and spread and say something between the vowels of <i>but</i> and <i>bird</i>, with the tongue pulled back. <i>korv</i> (a basket) has a plain <b>o</b> with round lips. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "mul",
+                    "en": "I have (on me)"
+                  },
+                  {
+                    "et": "muul",
+                    "en": "mule"
+                  }
+                ]
+              },
+              {
+                "tag": "s:o-tilde",
+                "words": [
+                  {
+                    "et": "kõrv",
+                    "en": "ear"
+                  },
+                  {
+                    "et": "korv",
+                    "en": "basket"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c09-2-01",
+              "et": "Mul on koer.",
+              "en": "I have a dog.",
+              "note": "Literally: on me is a dog.",
+              "strict": true,
+              "cloze": "Mul",
+              "hint": "I (have)",
+              "tags": [
+                "g:having-adessive",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "koer"
+              ]
+            },
+            {
+              "id": "c09-2-02",
+              "et": "Kas sul on lemmikloom?",
+              "en": "Do you have a pet? (to a friend)",
+              "strict": true,
+              "cloze": "sul",
+              "hint": "you (have)",
+              "tags": [
+                "g:having-adessive",
+                "g:questions",
+                "t:family-people"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "olema",
+                "lemmikloom"
+              ]
+            },
+            {
+              "id": "c09-2-03",
+              "et": "Tal on kaks kassi.",
+              "en": "He / She has two cats.",
+              "note": "After a number: partitive. kass, kassi.",
+              "strict": true,
+              "cloze": "Tal",
+              "hint": "he / she (has)",
+              "tags": [
+                "g:having-adessive",
+                "g:partitive-uses",
+                "t:family-people"
+              ],
+              "words": [
+                "tema",
+                "olema",
+                "kaks",
+                "kass"
+              ]
+            },
+            {
+              "id": "c09-2-04",
+              "et": "Meil on väike korter.",
+              "en": "We have a small flat.",
+              "strict": true,
+              "cloze": "Meil",
+              "hint": "we (have)",
+              "tags": [
+                "g:having-adessive",
+                "t:home"
+              ],
+              "words": [
+                "meie",
+                "olema",
+                "väike",
+                "korter"
+              ]
+            },
+            {
+              "id": "c09-2-05",
+              "et": "Mul on vend ja õde.",
+              "en": "I have a brother and a sister.",
+              "cloze": "õde",
+              "hint": "sister",
+              "tags": [
+                "g:having-adessive",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "vend",
+                "ja",
+                "õde"
+              ]
+            },
+            {
+              "id": "c09-2-06",
+              "et": "Mul on kaks last.",
+              "en": "I have two children.",
+              "note": "laps, last. The verb stays on.",
+              "strict": true,
+              "cloze": "last",
+              "hint": "children (after a number)",
+              "tags": [
+                "g:having-adessive",
+                "g:partitive-uses",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "kaks",
+                "laps"
+              ]
+            },
+            {
+              "id": "c09-2-07",
+              "et": "Minu õel on uus auto.",
+              "en": "My sister has a new car.",
+              "note": "õde, õe, õel.",
+              "strict": true,
+              "cloze": "õel",
+              "hint": "sister (has)",
+              "tags": [
+                "g:having-adessive",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "õde",
+                "olema",
+                "uus",
+                "auto"
+              ]
+            },
+            {
+              "id": "c09-2-08",
+              "et": "Annal on suur pere.",
+              "en": "Anna has a big family.",
+              "note": "A name takes -l like any noun.",
+              "strict": true,
+              "cloze": "Annal",
+              "hint": "Anna (has)",
+              "tags": [
+                "g:having-adessive",
+                "t:family-people"
+              ],
+              "words": [
+                "olema",
+                "suur",
+                "pere"
+              ]
+            },
+            {
+              "id": "c09-2-09",
+              "et": "Neil on maja maal.",
+              "en": "They have a house in the countryside.",
+              "note": "maa, maal = in the countryside. The outer set again.",
+              "strict": true,
+              "cloze": "Neil",
+              "hint": "they (have)",
+              "tags": [
+                "g:having-adessive",
+                "g:outer-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "nemad",
+                "olema",
+                "maja",
+                "maa"
+              ]
+            },
+            {
+              "id": "c09-2-10",
+              "et": "Mul ei ole autot.",
+              "en": "I don't have a car.",
+              "note": "Not having: the thing goes into the partitive. auto, autot.",
+              "alt": [
+                "Mul pole autot."
+              ],
+              "strict": true,
+              "cloze": "autot",
+              "hint": "car (after ei ole)",
+              "tags": [
+                "g:having-adessive",
+                "g:negation",
+                "g:partitive-uses"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "olema",
+                "auto"
+              ]
+            },
+            {
+              "id": "c09-2-11",
+              "et": "Mul pole aega.",
+              "en": "I don't have time.",
+              "note": "aeg, aega.",
+              "alt": [
+                "Mul ei ole aega."
+              ],
+              "strict": true,
+              "cloze": "aega",
+              "hint": "time",
+              "tags": [
+                "g:having-adessive",
+                "g:negation",
+                "g:partitive-uses",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "pole",
+                "aeg"
+              ]
+            },
+            {
+              "id": "c09-2-12",
+              "et": "Kas sul on pliiats?",
+              "en": "Do you have a pencil? (to a friend)",
+              "cloze": "pliiats",
+              "hint": "pencil",
+              "tags": [
+                "g:having-adessive",
+                "g:questions",
+                "t:work-study"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "olema",
+                "pliiats"
+              ]
+            },
+            {
+              "id": "c09-2-13",
+              "et": "Kellel on võti?",
+              "en": "Who has the key?",
+              "note": "kellel, from kes: on whom.",
+              "strict": true,
+              "cloze": "Kellel",
+              "hint": "who (has)",
+              "tags": [
+                "g:having-adessive",
+                "g:questions"
+              ],
+              "words": [
+                "kes",
+                "olema",
+                "võti"
+              ]
+            },
+            {
+              "id": "c09-2-14",
+              "et": "Mul on küsimus.",
+              "en": "I have a question.",
+              "cloze": "küsimus",
+              "hint": "question",
+              "tags": [
+                "g:having-adessive",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "küsimus"
+              ]
+            }
+          ],
+          "shadow": [
+            "Mul on koer. Kas sul on lemmikloom?",
+            "Mul on vend ja õde.",
+            "Vabandust, mul pole aega."
+          ]
+        },
+        {
+          "id": "u09-3",
+          "title": "Me and you as objects: mind, sind, mulle",
+          "situation": "You wait for a friend, ask a neighbour for help, and pass things around. You promise to call, and send your greetings to someone who isn't there.",
+          "grammar": "<p>English changes <i>I</i> to <i>me</i> and <i>they</i> to <i>them</i> when the person is the object. Estonian does the same. Many common verbs take their object in the <b>partitive</b>, as you saw in unit 6 with <i>Ma joon kohvi</i>. These are the partitive forms of the pronouns:</p><table><tr><td><i>mina</i></td><td><i>mind</i></td><td>me</td></tr><tr><td><i>sina</i></td><td><i>sind</i></td><td>you (a friend)</td></tr><tr><td><i>tema</i></td><td><i>teda</i></td><td>him, her</td></tr><tr><td><i>meie</i></td><td><i>meid</i></td><td>us</td></tr><tr><td><i>teie</i></td><td><i>teid</i></td><td>you (several, or polite)</td></tr><tr><td><i>nemad</i></td><td><i>neid</i></td><td>them</td></tr></table><p>Verbs that always work this way include <i>ootama</i> (to wait for), <i>aitama</i> (to help), <i>armastama</i> (to love), <i>kuulama</i> (to listen to) and <i>tundma</i> (to know a person: <i>tunnen, tunned, tunneb</i>). English often needs a small word like <i>for</i> or <i>to</i>. Estonian does not: <i>Ma ootan sind</i>, I'm waiting for you.</p><p>For <b>to me</b>, <b>to you</b>, Estonian uses the <b>-le</b> ending from lesson 1. The pronouns have short forms here too:</p><table><tr><td><i>mulle</i></td><td>to me</td></tr><tr><td><i>sulle</i></td><td>to you (a friend)</td></tr><tr><td><i>talle</i></td><td>to him, to her</td></tr><tr><td><i>meile</i></td><td>to us</td></tr><tr><td><i>teile</i></td><td>to you (several, or polite)</td></tr><tr><td><i>neile</i></td><td>to them</td></tr></table><p>You need them with verbs of giving and telling: <i>andma</i> (to give), <i>näitama</i> (to show), <i>ütlema</i> (to say, to tell), <i>kirjutama</i> (to write). <i>helistama</i> (to phone) also takes <i>-le</i>, where English has no <i>to</i>: <i>Helista mulle!</i> Call me! Nouns work the same way with the stem form: <i>Helista emale</i>, <i>Anna see Omarile</i>.</p>",
+          "sound": {
+            "note": "<p><i>sulle</i> (to you) has a long <b>ll</b>. Hold the <b>l</b> for a moment so that it belongs to both syllables: <i>sul-le</i>. <i>sule</i> (a feather's) has a single, quick <b>l</b>. That is the first pair.</p><p><i>lugu</i> (a story) has a <b>g</b>, which in Estonian is a short, soft <i>k</i> without any buzz of the voice. <i>luku</i> (a lock's) has a real <b>k</b>, a little longer and firmer. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "sulle",
+                    "en": "to you"
+                  },
+                  {
+                    "et": "sule",
+                    "en": "feather's"
+                  }
+                ]
+              },
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "lugu",
+                    "en": "story"
+                  },
+                  {
+                    "et": "luku",
+                    "en": "lock's"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c09-3-01",
+              "et": "Ma ootan sind.",
+              "en": "I'm waiting for you. (to a friend)",
+              "note": "ootama takes the partitive: sind.",
+              "strict": true,
+              "cloze": "sind",
+              "hint": "you (object)",
+              "tags": [
+                "g:pronoun-object-allative",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "ootama",
+                "sina"
+              ]
+            },
+            {
+              "id": "c09-3-02",
+              "et": "Kas sa saad mind aidata?",
+              "en": "Can you help me? (to a friend)",
+              "strict": true,
+              "cloze": "mind",
+              "hint": "me",
+              "tags": [
+                "g:pronoun-object-allative",
+                "g:modal-verbs",
+                "g:questions"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "saama",
+                "mina",
+                "aitama"
+              ]
+            },
+            {
+              "id": "c09-3-03",
+              "et": "Kas sa tunned teda?",
+              "en": "Do you know him / her? (to a friend)",
+              "note": "tundma = to know a person. tema, teda.",
+              "strict": true,
+              "cloze": "teda",
+              "hint": "him / her",
+              "tags": [
+                "g:pronoun-object-allative",
+                "g:questions",
+                "t:family-people"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "tundma",
+                "tema"
+              ]
+            },
+            {
+              "id": "c09-3-04",
+              "et": "Ma armastan sind.",
+              "en": "I love you.",
+              "strict": true,
+              "cloze": "sind",
+              "hint": "you (object)",
+              "tags": [
+                "g:pronoun-object-allative",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "armastama",
+                "sina"
+              ]
+            },
+            {
+              "id": "c09-3-05",
+              "et": "Kuula mind!",
+              "en": "Listen to me! (to a friend)",
+              "strict": true,
+              "cloze": "mind",
+              "hint": "me",
+              "tags": [
+                "g:pronoun-object-allative",
+                "g:imperative"
+              ],
+              "words": [
+                "kuulama",
+                "mina"
+              ]
+            },
+            {
+              "id": "c09-3-06",
+              "et": "Me ootame teid.",
+              "en": "We're waiting for you. (several people, or polite)",
+              "strict": true,
+              "cloze": "teid",
+              "hint": "you (object, several)",
+              "tags": [
+                "g:pronoun-object-allative",
+                "g:formal-informal-address"
+              ],
+              "words": [
+                "meie",
+                "ootama",
+                "teie"
+              ]
+            },
+            {
+              "id": "c09-3-07",
+              "et": "Anna mulle see raamat, palun.",
+              "en": "Give me that book, please. (to a friend)",
+              "note": "andma = to give. mulle = to me.",
+              "strict": true,
+              "cloze": "mulle",
+              "hint": "to me",
+              "tags": [
+                "g:pronoun-object-allative",
+                "g:imperative"
+              ],
+              "words": [
+                "andma",
+                "mina",
+                "see",
+                "raamat",
+                "palun"
+              ]
+            },
+            {
+              "id": "c09-3-08",
+              "et": "Helista mulle!",
+              "en": "Call me! (to a friend)",
+              "note": "helistama takes -le: you phone to someone.",
+              "strict": true,
+              "cloze": "mulle",
+              "hint": "me (to me)",
+              "tags": [
+                "g:pronoun-object-allative",
+                "g:imperative",
+                "t:phone-messages"
+              ],
+              "words": [
+                "helistama",
+                "mina"
+              ]
+            },
+            {
+              "id": "c09-3-09",
+              "et": "Ma helistan sulle hiljem.",
+              "en": "I'll call you later. (to a friend)",
+              "strict": true,
+              "cloze": "sulle",
+              "hint": "you (to you)",
+              "tags": [
+                "g:pronoun-object-allative",
+                "t:phone-messages"
+              ],
+              "words": [
+                "mina",
+                "helistama",
+                "sina",
+                "hiljem"
+              ]
+            },
+            {
+              "id": "c09-3-10",
+              "et": "Kas ma võin teile helistada?",
+              "en": "May I call you? (polite)",
+              "strict": true,
+              "cloze": "teile",
+              "hint": "you (to you, polite)",
+              "tags": [
+                "g:pronoun-object-allative",
+                "g:modal-verbs",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kas",
+                "mina",
+                "võima",
+                "teie",
+                "helistama"
+              ]
+            },
+            {
+              "id": "c09-3-11",
+              "et": "Kirjuta mulle!",
+              "en": "Write to me! (to a friend)",
+              "cloze": "Kirjuta",
+              "hint": "write",
+              "tags": [
+                "g:pronoun-object-allative",
+                "g:imperative",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kirjutama",
+                "mina"
+              ]
+            },
+            {
+              "id": "c09-3-12",
+              "et": "Ütle talle tervist!",
+              "en": "Say hello to him / her from me! (to a friend)",
+              "note": "A set phrase: literally, say health to him / her.",
+              "strict": true,
+              "cloze": "talle",
+              "hint": "to him / her",
+              "tags": [
+                "g:pronoun-object-allative",
+                "g:imperative",
+                "t:social"
+              ],
+              "words": [
+                "ütlema",
+                "tema",
+                "tervis"
+              ]
+            },
+            {
+              "id": "c09-3-13",
+              "et": "Helista emale!",
+              "en": "Call your mum! (to a friend)",
+              "note": "Nouns take -le too: ema, emale.",
+              "strict": true,
+              "cloze": "emale",
+              "hint": "mum (to mum)",
+              "tags": [
+                "g:outer-place-cases",
+                "g:imperative",
+                "t:family-people"
+              ],
+              "words": [
+                "helistama",
+                "ema"
+              ]
+            },
+            {
+              "id": "c09-3-14",
+              "et": "Anna see Omarile.",
+              "en": "Give this to Omar. (to a friend)",
+              "note": "Omar, Omari, Omarile.",
+              "strict": true,
+              "cloze": "Omarile",
+              "hint": "to Omar",
+              "tags": [
+                "g:outer-place-cases",
+                "g:imperative"
+              ],
+              "words": [
+                "andma",
+                "see"
+              ]
+            }
+          ],
+          "shadow": [
+            "Ma ootan sind. Kas sa tuled?",
+            "Kas sa saad mind aidata?",
+            "Ma helistan sulle hiljem. Ütle talle tervist!"
+          ]
+        }
+      ],
+      "dialogue": {
+        "id": "u09-dialogue",
+        "title": "Coffee with a colleague",
+        "lines": [
+          {
+            "who": "Kadri",
+            "et": "Tere, Daniel! Kuidas läheb?",
+            "en": "Hi, Daniel! How's it going?"
+          },
+          {
+            "who": "Daniel",
+            "et": "Hästi, aitäh. Aga mul on täna kaks koosolekut.",
+            "en": "Fine, thanks. But I have two meetings today."
+          },
+          {
+            "who": "Kadri",
+            "et": "Kas sa tuled täna peole?",
+            "en": "Are you coming to the party today?"
+          },
+          {
+            "who": "Daniel",
+            "et": "Kahjuks mitte. Ma pean koju minema. Mul on koer ja ta ootab mind.",
+            "en": "Sadly not. I have to go home. I have a dog and he's waiting for me."
+          },
+          {
+            "who": "Kadri",
+            "et": "Sul on koer? Mis tema nimi on?",
+            "en": "You have a dog? What's his name?"
+          },
+          {
+            "who": "Daniel",
+            "et": "Tema nimi on Pontu. Ta on väike ja valge.",
+            "en": "His name is Pontu. He's small and white."
+          },
+          {
+            "who": "Kadri",
+            "et": "Meil on kaks kassi. Aga minu poeg tahab ka koera.",
+            "en": "We have two cats. But my son wants a dog too."
+          },
+          {
+            "who": "Daniel",
+            "et": "Kui vana sinu poeg on?",
+            "en": "How old is your son?"
+          },
+          {
+            "who": "Kadri",
+            "et": "Ta on kaheksa aastat vana. Aga sinu pere? Kas nad elavad Iirimaal?",
+            "en": "He's eight. And your family? Do they live in Ireland?"
+          },
+          {
+            "who": "Daniel",
+            "et": "Minu ema ja isa elavad Iirimaal, aga minu õde elab siin Tartus. Tal on väike tütar.",
+            "en": "My mum and dad live in Ireland, but my sister lives here in Tartu. She has a little daughter."
+          },
+          {
+            "who": "Kadri",
+            "et": "Väga tore!",
+            "en": "That's lovely!"
+          },
+          {
+            "who": "Daniel",
+            "et": "Homme lähen ma talle külla.",
+            "en": "Tomorrow I'm going to visit her."
+          },
+          {
+            "who": "Kadri",
+            "et": "Ütle talle tervist! Kas sul on Pontu pilt telefonis?",
+            "en": "Say hello to her from me! Do you have a picture of Pontu on your phone?"
+          },
+          {
+            "who": "Daniel",
+            "et": "Jah, vaata!",
+            "en": "Yes, look!"
+          },
+          {
+            "who": "Kadri",
+            "et": "Väga armas koer! Nüüd pean ma koosolekule minema. Tšau!",
+            "en": "What a sweet dog! Now I have to go to a meeting. Bye!"
+          },
+          {
+            "who": "Daniel",
+            "et": "Tšau! Ma helistan sulle hiljem.",
+            "en": "Bye! I'll call you later."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Why isn't Daniel coming to the party?",
+            "options": [
+              "He has a meeting in the evening",
+              "His dog is waiting for him at home",
+              "He is visiting his sister"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "What pets does Kadri have?",
+            "options": [
+              "Two cats",
+              "A dog",
+              "No pets"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "How old is Kadri's son?",
+            "options": [
+              "Six",
+              "Eight",
+              "Ten"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Where do Daniel's parents live?",
+            "options": [
+              "In Tartu",
+              "In Ireland",
+              "On Saaremaa"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Who is Daniel visiting tomorrow?",
+            "options": [
+              "His sister",
+              "His mother",
+              "Kadri"
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    },
+    {
+      "unit": 10,
+      "title": "Likes, feelings and the weather",
+      "goal": "You can say what you like, how you feel and what the weather is like.",
+      "lessons": [
+        {
+          "id": "u10-1",
+          "title": "I like it: mulle meeldib",
+          "situation": "A new friend wants to know what you like: food, music, sport, things to do at the weekend. You say what you love and what you don't like, and ask them back.",
+          "grammar": "<p>English says <i>I like coffee</i>. The person who likes is the subject, and the coffee is the object. Estonian turns this around. The thing you like is the subject, and it <b>pleases</b> you. The verb is <b>meeldima</b>, to please, and the person gets the <b>-le</b> ending from unit 9: <i>mulle</i>, to me.</p><p><i>Mulle meeldib kohv.</i> I like coffee, literally to me pleases coffee.</p><table><tr><td><i>mulle meeldib</i></td><td>I like</td></tr><tr><td><i>sulle meeldib</i></td><td>you like (a friend)</td></tr><tr><td><i>talle meeldib</i></td><td>he / she likes</td></tr><tr><td><i>meile meeldib</i></td><td>we like</td></tr><tr><td><i>teile meeldib</i></td><td>you like (several, or polite)</td></tr><tr><td><i>neile meeldib</i></td><td>they like</td></tr></table><p>For a noun, add <b>-le</b> to the stem form, as with <i>Helista emale</i>: <i>õde, õe</i>, <i>Minu õele meeldivad kassid</i>, my sister likes cats.</p><p>Because the thing is the subject, the verb agrees with the thing, not with the person. One thing: <b>meeldib</b>. Several things: <b>meeldivad</b>. <i>Mulle meeldib koer</i>, but <i>Mulle meeldivad koerad</i>. The thing stays in its base form, never the partitive.</p><p>To say you like <b>doing</b> something, put the da-infinitive from unit 7 after <i>meeldib</i>: <i>Mulle meeldib ujuda</i>, I like swimming. Here it is always <i>meeldib</i>, even with two activities: <i>Mulle meeldib lugeda ja muusikat kuulata.</i></p><p>For <b>don't like</b>, use <i>ei meeldi</i>, the same for one thing or several: <i>Mulle ei meeldi kala. Mulle ei meeldi koerad.</i> To ask, start with <i>kas</i>: <i>Kas sulle meeldib tee?</i> The short answers repeat the verb: <i>Jah, meeldib.</i> or <i>Ei meeldi.</i></p><p>Word order is free, as long as the verb stays second. <i>See film meeldib mulle väga</i> puts the film first and means I really like this film. For something you really love, <i>armastama</i> from unit 9 works too, with the partitive: <i>Ma armastan šokolaadi.</i></p>",
+          "sound": {
+            "note": "<p><i>käpp</i> (a paw) has <b>ä</b>, the vowel of English <i>cat</i>, with the mouth quite open. <i>kapp</i> (a cupboard) has a plain <b>a</b>, the vowel of <i>father</i> but short. That is the first pair.</p><p><i>rind</i> (a chest) starts with a rolled <b>r</b>: tap the tip of your tongue quickly against the ridge behind your top teeth, as in a Scottish <i>r</i>. <i>lind</i> (a bird) starts with a clear <b>l</b>, as in <i>leaf</i>. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "käpp",
+                    "en": "paw"
+                  },
+                  {
+                    "et": "kapp",
+                    "en": "cupboard"
+                  }
+                ]
+              },
+              {
+                "tag": "s:r-sound",
+                "words": [
+                  {
+                    "et": "rind",
+                    "en": "chest"
+                  },
+                  {
+                    "et": "lind",
+                    "en": "bird"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c10-1-01",
+              "et": "Mulle meeldib kohv.",
+              "en": "I like coffee.",
+              "note": "Literally: to me pleases coffee.",
+              "strict": true,
+              "cloze": "Mulle",
+              "hint": "to me (I like)",
+              "tags": [
+                "g:liking",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "meeldima",
+                "kohv"
+              ]
+            },
+            {
+              "id": "c10-1-02",
+              "et": "Kas sulle meeldib tee?",
+              "en": "Do you like tea? (to a friend)",
+              "strict": true,
+              "cloze": "sulle",
+              "hint": "to you (you like)",
+              "tags": [
+                "g:liking",
+                "g:questions",
+                "t:food-drink"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "meeldima",
+                "tee"
+              ]
+            },
+            {
+              "id": "c10-1-03",
+              "et": "Talle meeldib jalgpall.",
+              "en": "He / She likes football.",
+              "strict": true,
+              "cloze": "Talle",
+              "hint": "to him / her",
+              "tags": [
+                "g:liking",
+                "t:free-time"
+              ],
+              "words": [
+                "tema",
+                "meeldima",
+                "jalgpall"
+              ]
+            },
+            {
+              "id": "c10-1-04",
+              "et": "Mulle meeldivad koerad.",
+              "en": "I like dogs.",
+              "note": "Several things, so the verb takes -vad.",
+              "strict": true,
+              "cloze": "meeldivad",
+              "hint": "like (several things)",
+              "tags": [
+                "g:liking",
+                "g:plural-nominative",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "meeldima",
+                "koer"
+              ]
+            },
+            {
+              "id": "c10-1-05",
+              "et": "Minu õele meeldivad kassid.",
+              "en": "My sister likes cats.",
+              "note": "õde, õe, õele.",
+              "strict": true,
+              "cloze": "õele",
+              "hint": "to my sister",
+              "tags": [
+                "g:liking",
+                "g:plural-nominative",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "õde",
+                "meeldima",
+                "kass"
+              ]
+            },
+            {
+              "id": "c10-1-06",
+              "et": "Mulle meeldib ujuda.",
+              "en": "I like swimming.",
+              "note": "An activity: meeldib plus the da-infinitive.",
+              "strict": true,
+              "cloze": "ujuda",
+              "hint": "to swim",
+              "tags": [
+                "g:liking",
+                "g:infinitives",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "meeldima",
+                "ujuma"
+              ]
+            },
+            {
+              "id": "c10-1-07",
+              "et": "Mulle meeldib lugeda ja muusikat kuulata.",
+              "en": "I like reading and listening to music.",
+              "strict": true,
+              "cloze": "lugeda",
+              "hint": "to read",
+              "tags": [
+                "g:liking",
+                "g:infinitives",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "meeldima",
+                "lugema",
+                "ja",
+                "muusika",
+                "kuulama"
+              ]
+            },
+            {
+              "id": "c10-1-08",
+              "et": "Meile meeldib koos süüa teha.",
+              "en": "We like cooking together.",
+              "strict": true,
+              "cloze": "Meile",
+              "hint": "to us (we like)",
+              "tags": [
+                "g:liking",
+                "g:infinitives",
+                "t:food-drink"
+              ],
+              "words": [
+                "meie",
+                "meeldima",
+                "koos",
+                "sööma",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c10-1-09",
+              "et": "Mida sulle meeldib teha?",
+              "en": "What do you like doing? (to a friend)",
+              "strict": true,
+              "cloze": "teha",
+              "hint": "to do",
+              "tags": [
+                "g:liking",
+                "g:questions",
+                "t:free-time"
+              ],
+              "words": [
+                "mis",
+                "sina",
+                "meeldima",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c10-1-10",
+              "et": "Mulle ei meeldi kala.",
+              "en": "I don't like fish.",
+              "note": "ei meeldi. The fish stays in its base form.",
+              "strict": true,
+              "cloze": "meeldi",
+              "hint": "like (after ei)",
+              "tags": [
+                "g:liking",
+                "g:negation",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "meeldima",
+                "kala"
+              ]
+            },
+            {
+              "id": "c10-1-11",
+              "et": "Talle ei meeldi tantsida.",
+              "en": "He / She doesn't like dancing.",
+              "strict": true,
+              "cloze": "tantsida",
+              "hint": "to dance",
+              "tags": [
+                "g:liking",
+                "g:negation",
+                "g:infinitives",
+                "t:free-time"
+              ],
+              "words": [
+                "tema",
+                "ei",
+                "meeldima",
+                "tantsima"
+              ]
+            },
+            {
+              "id": "c10-1-12",
+              "et": "Kas teile meeldib Eesti?",
+              "en": "Do you like Estonia? (polite)",
+              "strict": true,
+              "cloze": "teile",
+              "hint": "to you (polite)",
+              "tags": [
+                "g:liking",
+                "g:questions",
+                "g:formal-informal-address"
+              ],
+              "words": [
+                "kas",
+                "teie",
+                "meeldima",
+                "Eesti"
+              ]
+            },
+            {
+              "id": "c10-1-13",
+              "et": "Jah, meeldib.",
+              "en": "Yes, I do. (I like it)",
+              "note": "The short answer repeats the verb, as with Jah, on.",
+              "cloze": "meeldib",
+              "hint": "like(s)",
+              "tags": [
+                "g:liking"
+              ],
+              "words": [
+                "jah",
+                "meeldima"
+              ]
+            },
+            {
+              "id": "c10-1-14",
+              "et": "See film meeldib mulle väga.",
+              "en": "I really like this film.",
+              "note": "The film comes first here. The verb still stays second.",
+              "strict": true,
+              "cloze": "mulle",
+              "hint": "to me",
+              "tags": [
+                "g:liking",
+                "g:word-order-v2",
+                "t:free-time"
+              ],
+              "words": [
+                "see",
+                "film",
+                "meeldima",
+                "mina",
+                "väga"
+              ]
+            },
+            {
+              "id": "c10-1-15",
+              "et": "Ma armastan šokolaadi!",
+              "en": "I love chocolate!",
+              "note": "armastama takes the partitive: šokolaad, šokolaadi.",
+              "strict": true,
+              "cloze": "šokolaadi",
+              "hint": "chocolate",
+              "tags": [
+                "g:partitive-uses",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "armastama",
+                "šokolaad"
+              ]
+            }
+          ],
+          "shadow": [
+            "Mulle meeldib kohv. Kas sulle meeldib tee?",
+            "Mulle meeldib lugeda ja muusikat kuulata.",
+            "Mulle ei meeldi kala."
+          ]
+        },
+        {
+          "id": "u10-2",
+          "title": "How I feel: mul on külm",
+          "situation": "A friend looks pale and says they feel unwell. You ask what is wrong, say you are sorry and tell them to rest. Later you are cold, hungry and a little bored yourself.",
+          "grammar": "<p>English uses <i>be</i> for most feelings: <i>I am cold</i>, <i>I am bored</i>. Estonian uses the having pattern from unit 9 for many of them. <i>Mul on külm</i> is literally on me is cold.</p><table><tr><td><i>Mul on külm.</i></td><td>I'm cold.</td></tr><tr><td><i>Mul on palav.</i></td><td>I'm hot.</td></tr><tr><td><i>Mul on igav.</i></td><td>I'm bored.</td></tr><tr><td><i>Mul on nälg.</i></td><td>I'm hungry.</td></tr><tr><td><i>Mul on hea meel.</i></td><td>I'm glad.</td></tr><tr><td><i>Mul on kahju.</i></td><td>I'm sorry (to hear that).</td></tr><tr><td><i>Mul on paha olla.</i></td><td>I feel sick, I feel unwell.</td></tr></table><p>The person changes exactly as for having: <i>Kas sul on külm?</i> Are you cold? <i>Tal on igav.</i> He or she is bored. <i>Kahju</i> is for sympathy. For your own mistake, say <i>Vabandust</i> from unit 1.</p><p>Some states work as in English, with <b>olema</b> and an adjective: <i>Ma olen väsinud</i>, I'm tired. <i>Ta on haige</i>, he or she is ill.</p><p>For pain, Estonian has a verb: <b>valutama</b>, to ache. The sore body part is the subject, and the person takes <b>-l</b> again: <i>Mul valutab pea</i>, I have a headache, literally on me aches the head. Some body parts: <i>pea</i> (head), <i>kõht</i> (stomach), <i>kurk</i> (throat), <i>selg</i> (back), <i>jalg</i> (leg, foot). If several parts hurt, the verb takes <b>-vad</b>: <i>Mul valutavad jalad</i>.</p><p>Illnesses are things you have: <i>Mul on palavik</i>, I have a temperature. <i>Mul on nohu</i>, I have a cold. To ask what is wrong, say <i>Mis sul viga on?</i> To wish someone well, say <i>Paranemist!</i></p>",
+          "sound": {
+            "note": "<p><i>õnn</i> (happiness, luck) has <b>õ</b>. Keep your lips flat and spread, pull the tongue back and say something between the vowels of <i>but</i> and <i>bird</i>. <i>onn</i> (a hut) has a plain <b>o</b> with round lips. Both hold the <b>nn</b> long. That is the first pair.</p><p><i>kurk</i> (a throat) ends in a firm <b>k</b>, a little longer than the English one. <i>kurg</i> (a crane, the bird) ends in <b>g</b>, which in Estonian is a short, soft <i>k</i> with no buzz of the voice. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:o-tilde",
+                "words": [
+                  {
+                    "et": "õnn",
+                    "en": "happiness"
+                  },
+                  {
+                    "et": "onn",
+                    "en": "hut"
+                  }
+                ]
+              },
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "kurk",
+                    "en": "throat"
+                  },
+                  {
+                    "et": "kurg",
+                    "en": "crane (bird)"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c10-2-01",
+              "et": "Mul on külm.",
+              "en": "I'm cold.",
+              "note": "Literally: on me is cold.",
+              "cloze": "külm",
+              "hint": "cold",
+              "tags": [
+                "g:feelings-states",
+                "g:having-adessive",
+                "t:weather"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "külm"
+              ]
+            },
+            {
+              "id": "c10-2-02",
+              "et": "Kas sul on palav?",
+              "en": "Are you hot? (to a friend)",
+              "cloze": "palav",
+              "hint": "hot",
+              "tags": [
+                "g:feelings-states",
+                "g:questions",
+                "t:weather"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "olema",
+                "palav"
+              ]
+            },
+            {
+              "id": "c10-2-03",
+              "et": "Mul on igav.",
+              "en": "I'm bored.",
+              "cloze": "igav",
+              "hint": "bored",
+              "tags": [
+                "g:feelings-states",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "igav"
+              ]
+            },
+            {
+              "id": "c10-2-04",
+              "et": "Mul on nälg.",
+              "en": "I'm hungry.",
+              "note": "nälg = hunger.",
+              "cloze": "nälg",
+              "hint": "hunger",
+              "tags": [
+                "g:feelings-states",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "nälg"
+              ]
+            },
+            {
+              "id": "c10-2-05",
+              "et": "Mul on hea meel!",
+              "en": "I'm glad!",
+              "note": "A set phrase: literally, on me is a good mind.",
+              "cloze": "meel",
+              "hint": "mind (glad)",
+              "tags": [
+                "g:feelings-states"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "hea",
+                "meel"
+              ]
+            },
+            {
+              "id": "c10-2-06",
+              "et": "Ma olen väga väsinud.",
+              "en": "I'm very tired.",
+              "note": "Some states take olema, as in English.",
+              "cloze": "väsinud",
+              "hint": "tired",
+              "tags": [
+                "g:feelings-states",
+                "g:olema-present",
+                "t:health"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "väga",
+                "väsinud"
+              ]
+            },
+            {
+              "id": "c10-2-07",
+              "et": "Ta on täna haige.",
+              "en": "He / She is ill today.",
+              "cloze": "haige",
+              "hint": "ill",
+              "tags": [
+                "g:feelings-states",
+                "g:olema-present",
+                "t:health"
+              ],
+              "words": [
+                "tema",
+                "olema",
+                "täna",
+                "haige"
+              ]
+            },
+            {
+              "id": "c10-2-08",
+              "et": "Mis sul viga on?",
+              "en": "What's wrong? (to a friend)",
+              "note": "viga = a fault. Literally: what fault is on you?",
+              "cloze": "viga",
+              "hint": "fault (what's wrong)",
+              "tags": [
+                "g:feelings-states",
+                "g:questions",
+                "t:health"
+              ],
+              "words": [
+                "mis",
+                "sina",
+                "viga",
+                "olema"
+              ]
+            },
+            {
+              "id": "c10-2-09",
+              "et": "Mul valutab pea.",
+              "en": "I have a headache.",
+              "note": "valutama = to ache. Literally: on me aches the head.",
+              "strict": true,
+              "cloze": "valutab",
+              "hint": "aches",
+              "tags": [
+                "g:feelings-states",
+                "t:health"
+              ],
+              "words": [
+                "mina",
+                "valutama",
+                "pea"
+              ]
+            },
+            {
+              "id": "c10-2-10",
+              "et": "Mul valutab kõht.",
+              "en": "I have a stomach ache.",
+              "cloze": "kõht",
+              "hint": "stomach",
+              "tags": [
+                "g:feelings-states",
+                "t:health"
+              ],
+              "words": [
+                "mina",
+                "valutama",
+                "kõht"
+              ]
+            },
+            {
+              "id": "c10-2-11",
+              "et": "Mul valutavad jalad.",
+              "en": "My legs hurt.",
+              "note": "Several body parts, so the verb takes -vad. jalg, jalad.",
+              "strict": true,
+              "cloze": "valutavad",
+              "hint": "ache (several)",
+              "tags": [
+                "g:feelings-states",
+                "g:plural-nominative",
+                "t:health"
+              ],
+              "words": [
+                "mina",
+                "valutama",
+                "jalg"
+              ]
+            },
+            {
+              "id": "c10-2-12",
+              "et": "Mul on palavik.",
+              "en": "I have a temperature.",
+              "cloze": "palavik",
+              "hint": "temperature, fever",
+              "tags": [
+                "g:having-adessive",
+                "t:health"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "palavik"
+              ]
+            },
+            {
+              "id": "c10-2-13",
+              "et": "Mul on paha olla.",
+              "en": "I feel sick. / I feel unwell.",
+              "note": "A set phrase: literally, on me it is bad to be.",
+              "cloze": "paha",
+              "hint": "bad",
+              "tags": [
+                "g:feelings-states",
+                "t:health"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "paha"
+              ]
+            },
+            {
+              "id": "c10-2-14",
+              "et": "Mul on väga kahju.",
+              "en": "I'm very sorry. (to hear that)",
+              "note": "For sympathy. For your own mistake, say Vabandust.",
+              "cloze": "kahju",
+              "hint": "sorry (sympathy)",
+              "tags": [
+                "g:feelings-states",
+                "t:social"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "väga",
+                "kahju"
+              ]
+            },
+            {
+              "id": "c10-2-15",
+              "et": "Paranemist!",
+              "en": "Get well soon!",
+              "tags": [
+                "t:health",
+                "t:social"
+              ],
+              "words": [
+                "paranemine"
+              ]
+            }
+          ],
+          "shadow": [
+            "Mis sul viga on? Mul valutab pea.",
+            "Mul on väga kahju. Paranemist!",
+            "Mul on külm ja mul on nälg."
+          ]
+        },
+        {
+          "id": "u10-3",
+          "title": "What's the weather like?",
+          "situation": "Winter in Tartu. A friend from abroad asks about the weather, you look out of the window, and you both talk about the seasons you like.",
+          "grammar": "<p>English weather sentences need an empty <i>it</i>: <i>it's cold</i>, <i>it's raining</i>. Estonian has no such word. You just leave it out. Usually a word for when or where comes first, and the verb stays second, as in unit 3: <i>Täna on külm</i>, it's cold today. <i>Väljas on soe</i>, it's warm outside.</p><p>Rain and snow <b>fall</b>. The verb is <b>sadama</b>, and the rain or snow comes after it in the partitive, like some of it: <i>Sajab vihma</i>, it's raining (<i>vihm, vihma</i>). <i>Sajab lund</i>, it's snowing (<i>lumi, lund</i>). The sun shines: <i>Päike paistab</i>. For wind, the easy word is <i>tuuline</i>, windy: <i>Täna on tuuline</i>.</p><table><tr><td><i>Mis ilm täna on?</i></td><td>What's the weather like today?</td></tr><tr><td><i>ilus ilm</i></td><td>lovely weather</td></tr><tr><td><i>külm, soe, palav</i></td><td>cold, warm, hot</td></tr><tr><td><i>vihmane, tuuline</i></td><td>rainy, windy</td></tr></table><p>For the temperature, Estonians rarely say plus or minus. They count <b>degrees of warmth</b> or <b>degrees of cold</b>. After the number, both words go into the partitive, as in unit 6: <i>viis kraadi külma</i>, minus five. <i>kakskümmend kraadi sooja</i>, twenty degrees.</p><p>The four seasons are <i>kevad</i> (spring), <i>suvi</i> (summer), <i>sügis</i> (autumn) and <i>talv</i> (winter). Here you use them as things: <i>Talv on pikk</i>, <i>Mulle meeldib suvi</i>. How to say <i>in</i> summer comes in unit 11.</p>",
+          "sound": {
+            "note": "<p><i>tule</i> (come!) has a short <b>u</b>, like the vowel in <i>put</i>. <i>tuule</i> (the wind's) holds the <b>u</b> long, like <i>pool</i>. That is the first pair.</p><p><i>lume</i> (the snow's) has a single, quick <b>m</b>. <i>lumme</i> (into the snow) holds the <b>m</b> so that it belongs to both syllables: <i>lum-me</i>. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "tule",
+                    "en": "come!"
+                  },
+                  {
+                    "et": "tuule",
+                    "en": "wind's"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "lume",
+                    "en": "snow's"
+                  },
+                  {
+                    "et": "lumme",
+                    "en": "into the snow"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c10-3-01",
+              "et": "Mis ilm täna on?",
+              "en": "What's the weather like today?",
+              "cloze": "ilm",
+              "hint": "weather",
+              "tags": [
+                "g:questions",
+                "t:weather"
+              ],
+              "words": [
+                "mis",
+                "ilm",
+                "täna",
+                "olema"
+              ]
+            },
+            {
+              "id": "c10-3-02",
+              "et": "Täna on ilus ilm.",
+              "en": "The weather is lovely today.",
+              "cloze": "ilus",
+              "hint": "lovely",
+              "tags": [
+                "g:word-order-v2",
+                "t:weather"
+              ],
+              "words": [
+                "täna",
+                "olema",
+                "ilus",
+                "ilm"
+              ]
+            },
+            {
+              "id": "c10-3-03",
+              "et": "Väljas on külm.",
+              "en": "It's cold outside.",
+              "note": "No word for it. väljas = outside.",
+              "cloze": "Väljas",
+              "hint": "outside",
+              "tags": [
+                "g:word-order-v2",
+                "g:feelings-states",
+                "t:weather"
+              ],
+              "words": [
+                "väljas",
+                "olema",
+                "külm"
+              ]
+            },
+            {
+              "id": "c10-3-04",
+              "et": "Täna on soe.",
+              "en": "It's warm today.",
+              "cloze": "soe",
+              "hint": "warm",
+              "tags": [
+                "g:word-order-v2",
+                "g:feelings-states",
+                "t:weather"
+              ],
+              "words": [
+                "täna",
+                "olema",
+                "soe"
+              ]
+            },
+            {
+              "id": "c10-3-05",
+              "et": "Sajab vihma.",
+              "en": "It's raining.",
+              "note": "Literally: falls rain. vihm, vihma.",
+              "strict": true,
+              "cloze": "vihma",
+              "hint": "rain",
+              "tags": [
+                "g:partitive-uses",
+                "t:weather"
+              ],
+              "words": [
+                "sadama",
+                "vihm"
+              ]
+            },
+            {
+              "id": "c10-3-06",
+              "et": "Sajab lund.",
+              "en": "It's snowing.",
+              "note": "lumi, lund.",
+              "strict": true,
+              "cloze": "lund",
+              "hint": "snow",
+              "tags": [
+                "g:partitive-uses",
+                "t:weather"
+              ],
+              "words": [
+                "sadama",
+                "lumi"
+              ]
+            },
+            {
+              "id": "c10-3-07",
+              "et": "Päike paistab.",
+              "en": "The sun is shining.",
+              "cloze": "Päike",
+              "hint": "sun",
+              "tags": [
+                "g:verb-present-regular",
+                "t:weather"
+              ],
+              "words": [
+                "päike",
+                "paistma"
+              ]
+            },
+            {
+              "id": "c10-3-08",
+              "et": "Täna on väga tuuline.",
+              "en": "It's very windy today.",
+              "note": "tuul = wind, tuuline = windy.",
+              "cloze": "tuuline",
+              "hint": "windy",
+              "tags": [
+                "g:word-order-v2",
+                "t:weather"
+              ],
+              "words": [
+                "täna",
+                "olema",
+                "väga",
+                "tuuline"
+              ]
+            },
+            {
+              "id": "c10-3-09",
+              "et": "Väljas on viis kraadi külma.",
+              "en": "It's minus five outside.",
+              "note": "Literally: five degrees of cold. kraad, kraadi.",
+              "strict": true,
+              "cloze": "külma",
+              "hint": "of cold (minus)",
+              "tags": [
+                "g:numbers-cardinal",
+                "g:partitive-uses",
+                "t:weather"
+              ],
+              "words": [
+                "väljas",
+                "olema",
+                "viis",
+                "kraad",
+                "külm"
+              ]
+            },
+            {
+              "id": "c10-3-10",
+              "et": "Täna on kakskümmend kraadi sooja.",
+              "en": "It's twenty degrees today.",
+              "note": "Literally: twenty degrees of warmth. soe, sooja.",
+              "strict": true,
+              "cloze": "sooja",
+              "hint": "of warmth (plus)",
+              "tags": [
+                "g:numbers-cardinal",
+                "g:partitive-uses",
+                "t:weather"
+              ],
+              "words": [
+                "täna",
+                "olema",
+                "kakskümmend",
+                "kraad",
+                "soe"
+              ]
+            },
+            {
+              "id": "c10-3-11",
+              "et": "Mulle meeldib suvi.",
+              "en": "I like summer.",
+              "cloze": "suvi",
+              "hint": "summer",
+              "tags": [
+                "g:liking",
+                "t:weather"
+              ],
+              "words": [
+                "mina",
+                "meeldima",
+                "suvi"
+              ]
+            },
+            {
+              "id": "c10-3-12",
+              "et": "Talv on siin pikk ja pime.",
+              "en": "Winter here is long and dark.",
+              "cloze": "Talv",
+              "hint": "winter",
+              "tags": [
+                "g:adjectives-basic",
+                "t:weather"
+              ],
+              "words": [
+                "talv",
+                "olema",
+                "siin",
+                "pikk",
+                "ja",
+                "pime"
+              ]
+            },
+            {
+              "id": "c10-3-13",
+              "et": "Sügis on ilus, aga vihmane.",
+              "en": "Autumn is beautiful, but rainy.",
+              "cloze": "Sügis",
+              "hint": "autumn",
+              "tags": [
+                "g:adjectives-basic",
+                "t:weather"
+              ],
+              "words": [
+                "sügis",
+                "olema",
+                "ilus",
+                "aga",
+                "vihmane"
+              ]
+            },
+            {
+              "id": "c10-3-14",
+              "et": "Kanadas on talv väga külm.",
+              "en": "In Canada the winter is very cold.",
+              "strict": true,
+              "cloze": "Kanadas",
+              "hint": "in Canada",
+              "tags": [
+                "g:inner-place-cases",
+                "t:weather"
+              ],
+              "words": [
+                "Kanada",
+                "olema",
+                "talv",
+                "väga",
+                "külm"
+              ]
+            },
+            {
+              "id": "c10-3-15",
+              "et": "Pane müts pähe!",
+              "en": "Put your hat on! (to a friend)",
+              "note": "pea, pähe: onto the head. The short into form from unit 8.",
+              "strict": true,
+              "cloze": "pähe",
+              "hint": "onto (your) head",
+              "tags": [
+                "g:short-illative",
+                "g:imperative",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "panema",
+                "müts",
+                "pea"
+              ]
+            }
+          ],
+          "shadow": [
+            "Mis ilm täna on? Sajab lund.",
+            "Väljas on viis kraadi külma. Pane müts pähe!",
+            "Mulle meeldib suvi, aga talv on siin pikk ja pime."
+          ]
+        }
+      ],
+      "dialogue": {
+        "id": "u10-dialogue",
+        "title": "Mateo is ill",
+        "lines": [
+          {
+            "who": "Kertu",
+            "et": "Tere, Mateo! Kuidas läheb?",
+            "en": "Hi, Mateo! How's it going?"
+          },
+          {
+            "who": "Mateo",
+            "et": "Tere, Kertu. Mitte eriti hästi. Mul on paha olla.",
+            "en": "Hi, Kertu. Not very well. I feel unwell."
+          },
+          {
+            "who": "Kertu",
+            "et": "Oi, mul on kahju! Mis sul viga on?",
+            "en": "Oh, I'm sorry! What's wrong?"
+          },
+          {
+            "who": "Mateo",
+            "et": "Mul valutab pea ja mul on palavik.",
+            "en": "I've got a headache and a temperature."
+          },
+          {
+            "who": "Kertu",
+            "et": "Sa pead puhkama. Ja joo palju teed!",
+            "en": "You need to rest. And drink lots of tea!"
+          },
+          {
+            "who": "Mateo",
+            "et": "Jah, ma joon. Aga mul on nii igav. Ja väljas on nii ilus ilm!",
+            "en": "Yes, I am. But I'm so bored. And the weather outside is so lovely!"
+          },
+          {
+            "who": "Kertu",
+            "et": "Jah, päike paistab. Aga väljas on külm, kolm kraadi külma.",
+            "en": "Yes, the sun is shining. But it's cold outside, minus three."
+          },
+          {
+            "who": "Mateo",
+            "et": "Kolm kraadi külma? Mehhikos on praegu palav.",
+            "en": "Minus three? It's hot in Mexico right now."
+          },
+          {
+            "who": "Kertu",
+            "et": "Kas sulle meeldib Eesti talv?",
+            "en": "Do you like the Estonian winter?"
+          },
+          {
+            "who": "Mateo",
+            "et": "Lumi meeldib mulle väga. Aga talv on siin pikk ja pime.",
+            "en": "I really like the snow. But winter here is long and dark."
+          },
+          {
+            "who": "Kertu",
+            "et": "Kas sulle meeldib suusatada?",
+            "en": "Do you like skiing?"
+          },
+          {
+            "who": "Mateo",
+            "et": "Ma ei oska suusatada. Aga mulle meeldib jalutada.",
+            "en": "I can't ski. But I like going for walks."
+          },
+          {
+            "who": "Kertu",
+            "et": "Siis me võime koos jalutama minna. Aga praegu puhka!",
+            "en": "Then we can go for a walk together. But rest for now!"
+          },
+          {
+            "who": "Mateo",
+            "et": "Hea mõte. Aitäh, Kertu!",
+            "en": "Good idea. Thanks, Kertu!"
+          },
+          {
+            "who": "Kertu",
+            "et": "Paranemist! Tšau!",
+            "en": "Get well soon! Bye!"
+          }
+        ],
+        "questions": [
+          {
+            "q": "How is Mateo?",
+            "options": [
+              "He has a headache and a temperature",
+              "He is fine but tired",
+              "He has a stomach ache"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "What does Kertu tell him to do?",
+            "options": [
+              "Go to work",
+              "Rest and drink lots of tea",
+              "Go skiing"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "What is the weather like outside?",
+            "options": [
+              "Rainy and windy",
+              "Sunny and warm",
+              "Sunny but cold"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "What doesn't Mateo like about the winter here?",
+            "options": [
+              "The snow",
+              "It is long and dark",
+              "The wind"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "What does Mateo like doing?",
+            "options": [
+              "Skiing",
+              "Swimming",
+              "Going for walks"
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    },
+    {
+      "unit": 11,
+      "title": "Time, days and dates",
+      "goal": "You can tell the time, name days and months, and say when something happens.",
+      "lessons": [
+        {
+          "id": "u11-1",
+          "title": "What time is it? Clock and days",
+          "situation": "Your phone is dead and a classmate has no watch either. You ask a stranger the time, then work out with your classmate what day it is and how long until the weekend.",
+          "grammar": "<p>To ask the time, say <i>Mis kell on?</i> <b>kell</b> means a clock or a watch, and it is also the word for <i>o'clock</i>. The answer is literally <i>the clock is three</i>: <i>Kell on kolm.</i> The numbers are the ones from unit 6, from <i>üks</i> to <i>kaksteist</i>.</p><p>Half hours work differently from English. Estonian counts <b>towards</b> the next hour. <i>pool kolm</i> is half of the way to three, so <b>2:30</b>. If you know British English, be careful: <i>half three</i> there means 3:30, but <i>pool kolm</i> is 2:30. Quarters follow the same idea:</p><table><tr><td><i>Kell on kaks.</i></td><td>2:00</td></tr><tr><td><i>Kell on veerand kolm.</i></td><td>2:15, a quarter of the way to three</td></tr><tr><td><i>Kell on pool kolm.</i></td><td>2:30, half of the way to three</td></tr><tr><td><i>Kell on kolmveerand kolm.</i></td><td>2:45, three quarters of the way to three</td></tr><tr><td><i>Kell on täpselt kolm.</i></td><td>exactly 3:00</td></tr></table><p>Timetables, shops and tickets use the 24-hour clock, written with a dot: <i>18.00</i>. You say it as a plain number, <i>kell kaheksateist</i>.</p><p>The days of the week all end in <b>päev</b>, day, except Friday. The first four simply count: Monday is the first day, Tuesday the second, and so on.</p><table><tr><td><i>esmaspäev</i></td><td>Monday (the first day)</td></tr><tr><td><i>teisipäev</i></td><td>Tuesday (the second day)</td></tr><tr><td><i>kolmapäev</i></td><td>Wednesday (the third day)</td></tr><tr><td><i>neljapäev</i></td><td>Thursday (the fourth day)</td></tr><tr><td><i>reede</i></td><td>Friday</td></tr><tr><td><i>laupäev</i></td><td>Saturday</td></tr><tr><td><i>pühapäev</i></td><td>Sunday (the holy day)</td></tr></table><p>Days and months are written with a small letter, unlike English. To ask the day, say <i>Mis päev täna on?</i> Answer with <i>täna</i> (today), <i>homme</i> (tomorrow) or <i>ülehomme</i> (the day after tomorrow): <i>Täna on reede.</i> Saturday and Sunday together are <i>nädalavahetus</i>, the weekend, literally the change of the week.</p>",
+          "sound": {
+            "note": "<p><i>tema</i> (he, she) has a short <b>e</b>, like the vowel in <i>bed</i>. <i>teema</i> (a topic) holds the <b>e</b> long, twice as long, with the mouth in the same place. It never slides into an English <i>ay</i>. That is the first pair.</p><p><i>varu</i> (a spare, a supply) has a rolled <b>r</b>, one quick tap of the tongue tip behind the top teeth. You hear the same tap in <i>reede</i>, Friday. <i>valu</i> (pain) has a clear <b>l</b>, as in <i>lamp</i>. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "tema",
+                    "en": "he / she"
+                  },
+                  {
+                    "et": "teema",
+                    "en": "topic"
+                  }
+                ]
+              },
+              {
+                "tag": "s:r-sound",
+                "words": [
+                  {
+                    "et": "varu",
+                    "en": "supply"
+                  },
+                  {
+                    "et": "valu",
+                    "en": "pain"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c11-1-01",
+              "et": "Mis kell on?",
+              "en": "What time is it?",
+              "note": "kell = a clock, a watch, and o'clock.",
+              "cloze": "kell",
+              "hint": "clock (time)",
+              "tags": [
+                "g:clock-days-months",
+                "g:questions",
+                "t:time-calendar"
+              ],
+              "words": [
+                "mis",
+                "kell",
+                "olema"
+              ]
+            },
+            {
+              "id": "c11-1-02",
+              "et": "Kell on kolm.",
+              "en": "It's three o'clock.",
+              "note": "Literally: the clock is three.",
+              "cloze": "kolm",
+              "hint": "three",
+              "tags": [
+                "g:clock-days-months",
+                "g:numbers-cardinal",
+                "t:time-calendar"
+              ],
+              "words": [
+                "kell",
+                "olema",
+                "kolm"
+              ]
+            },
+            {
+              "id": "c11-1-03",
+              "et": "Kell on pool kolm.",
+              "en": "It's half past two.",
+              "note": "Half of the way to three: 2:30, not 3:30.",
+              "strict": true,
+              "cloze": "pool",
+              "hint": "half",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "kell",
+                "olema",
+                "pool",
+                "kolm"
+              ]
+            },
+            {
+              "id": "c11-1-04",
+              "et": "Kell on veerand kaheksa.",
+              "en": "It's a quarter past seven.",
+              "note": "A quarter of the way to eight: 7:15.",
+              "strict": true,
+              "cloze": "veerand",
+              "hint": "a quarter",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "kell",
+                "olema",
+                "veerand",
+                "kaheksa"
+              ]
+            },
+            {
+              "id": "c11-1-05",
+              "et": "Kell on kolmveerand kümme.",
+              "en": "It's a quarter to ten.",
+              "note": "Three quarters of the way to ten: 9:45.",
+              "strict": true,
+              "cloze": "kolmveerand",
+              "hint": "three quarters",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "kell",
+                "olema",
+                "kolmveerand",
+                "kümme"
+              ]
+            },
+            {
+              "id": "c11-1-06",
+              "et": "Kell on täpselt kaksteist.",
+              "en": "It's exactly twelve o'clock.",
+              "cloze": "täpselt",
+              "hint": "exactly",
+              "tags": [
+                "g:clock-days-months",
+                "g:numbers-cardinal",
+                "t:time-calendar"
+              ],
+              "words": [
+                "kell",
+                "olema",
+                "täpselt",
+                "kaksteist"
+              ]
+            },
+            {
+              "id": "c11-1-07",
+              "et": "Kell on juba pool üksteist!",
+              "en": "It's already half past ten!",
+              "cloze": "üksteist",
+              "hint": "eleven",
+              "tags": [
+                "g:clock-days-months",
+                "g:numbers-cardinal",
+                "t:time-calendar"
+              ],
+              "words": [
+                "kell",
+                "olema",
+                "juba",
+                "pool",
+                "üksteist"
+              ]
+            },
+            {
+              "id": "c11-1-08",
+              "et": "Mul ei ole kella.",
+              "en": "I don't have a watch.",
+              "note": "After ei ole, the thing goes into the partitive: kell, kella.",
+              "strict": true,
+              "cloze": "kella",
+              "hint": "watch (after ei ole)",
+              "tags": [
+                "g:having-adessive",
+                "g:partitive-uses",
+                "t:time-calendar"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "olema",
+                "kell"
+              ]
+            },
+            {
+              "id": "c11-1-09",
+              "et": "Mis päev täna on?",
+              "en": "What day is it today?",
+              "cloze": "päev",
+              "hint": "day",
+              "tags": [
+                "g:clock-days-months",
+                "g:questions",
+                "t:time-calendar"
+              ],
+              "words": [
+                "mis",
+                "päev",
+                "täna",
+                "olema"
+              ]
+            },
+            {
+              "id": "c11-1-10",
+              "et": "Täna on esmaspäev.",
+              "en": "Today is Monday.",
+              "note": "Days are written with a small letter.",
+              "cloze": "esmaspäev",
+              "hint": "Monday",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "täna",
+                "olema",
+                "esmaspäev"
+              ]
+            },
+            {
+              "id": "c11-1-11",
+              "et": "Homme on teisipäev.",
+              "en": "Tomorrow is Tuesday.",
+              "cloze": "teisipäev",
+              "hint": "Tuesday",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "homme",
+                "olema",
+                "teisipäev"
+              ]
+            },
+            {
+              "id": "c11-1-12",
+              "et": "Täna on neljapäev, homme on reede.",
+              "en": "Today is Thursday, tomorrow is Friday.",
+              "cloze": "reede",
+              "hint": "Friday",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "täna",
+                "olema",
+                "neljapäev",
+                "homme",
+                "reede"
+              ]
+            },
+            {
+              "id": "c11-1-13",
+              "et": "Laupäev ja pühapäev on vabad päevad.",
+              "en": "Saturday and Sunday are days off.",
+              "cloze": "pühapäev",
+              "hint": "Sunday",
+              "tags": [
+                "g:clock-days-months",
+                "g:plural-nominative",
+                "t:time-calendar"
+              ],
+              "words": [
+                "laupäev",
+                "ja",
+                "pühapäev",
+                "olema",
+                "vaba",
+                "päev"
+              ]
+            },
+            {
+              "id": "c11-1-14",
+              "et": "Ülehomme on nädalavahetus!",
+              "en": "The day after tomorrow is the weekend!",
+              "cloze": "nädalavahetus",
+              "hint": "weekend",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar",
+                "t:free-time"
+              ],
+              "words": [
+                "ülehomme",
+                "olema",
+                "nädalavahetus"
+              ]
+            },
+            {
+              "id": "c11-1-15",
+              "et": "Nädalas on seitse päeva.",
+              "en": "There are seven days in a week.",
+              "note": "After a number, the partitive: päev, päeva.",
+              "strict": true,
+              "cloze": "päeva",
+              "hint": "days (after a number)",
+              "tags": [
+                "g:numbers-cardinal",
+                "g:partitive-uses",
+                "t:time-calendar"
+              ],
+              "words": [
+                "nädal",
+                "olema",
+                "seitse",
+                "päev"
+              ]
+            }
+          ],
+          "shadow": [
+            "Mis kell on? Kell on pool kolm.",
+            "Mis päev täna on? Täna on neljapäev, homme on reede.",
+            "Ülehomme on nädalavahetus!"
+          ]
+        },
+        {
+          "id": "u11-2",
+          "title": "When? On Monday, in May, in the evening",
+          "situation": "You and a new flatmate compare your weeks: when you work, when the language course starts, when the shops are busy. Then you tell them what the seasons are like here and back home.",
+          "grammar": "<p>English uses three small words for time: <i>at</i> five, <i>on</i> Monday, <i>in</i> May. Estonian uses no small word at all. It uses endings you already know from the place cases.</p><p><b>Clock times</b> need nothing: put <b>kell</b> before the number. <i>kell viis</i> is at five. <i>Kontsert algab kell seitse</i>, the concert starts at seven. To ask, say <i>Mis kell?</i> (at what time?) or <i>Millal?</i> (when?).</p><p><b>Days</b>, <b>parts of the day</b> and <b>seasons</b> take the <b>-l</b> ending from unit 9, the one for <i>on</i> and <i>at</i>. It goes on the stem form, as always:</p><table><tr><td><i>esmaspäev</i></td><td><i>esmaspäeval</i></td><td>on Monday</td></tr><tr><td><i>reede</i></td><td><i>reedel</i></td><td>on Friday</td></tr><tr><td><i>nädalavahetus</i></td><td><i>nädalavahetusel</i></td><td>at the weekend</td></tr><tr><td><i>hommik</i></td><td><i>hommikul</i></td><td>in the morning</td></tr><tr><td><i>päev</i></td><td><i>päeval</i></td><td>in the daytime</td></tr><tr><td><i>õhtu</i></td><td><i>õhtul</i></td><td>in the evening</td></tr><tr><td><i>öö</i></td><td><i>öösel</i></td><td>at night (a one-off form)</td></tr><tr><td><i>kevad, suvi</i></td><td><i>kevadel, suvel</i></td><td>in spring, in summer</td></tr><tr><td><i>sügis, talv</i></td><td><i>sügisel, talvel</i></td><td>in autumn, in winter</td></tr></table><p>You can combine them: <i>kell seitse hommikul</i> is 7 a.m., <i>kell üheksa õhtul</i> is 9 p.m.</p><p><b>Months</b> are different. They take <b>-s</b>, the <i>in</i> ending from unit 8, as if a month were a room you are inside: <i>mais</i>, in May. The months are <i>jaanuar, veebruar, märts, aprill, mai, juuni, juuli, august, september, oktoober, november, detsember</i>, all with a small letter. Most just add <b>-s</b>: <i>jaanuaris, märtsis, juulis</i>. The last four lose an <b>e</b> first: <i>septembris, oktoobris, novembris, detsembris</i>.</p><p>Some time words never change: <i>täna</i>, <i>homme</i>, <i>praegu</i> (now), <i>iga päev</i> (every day). A time word often starts the sentence. The verb then stays second and the person comes after it: <i>Laupäeval lähen ma turule.</i></p>",
+          "sound": {
+            "note": "<p><i>lõik</i> (a slice, a section) has <b>õ</b>: lips flat and spread, tongue pulled back, a sound between the vowels of <i>but</i> and <i>bird</i>. <i>loik</i> (a puddle) has a plain round <b>o</b>, as in <i>lot</i>. That is the first pair.</p><p><i>säde</i> (a spark) has <b>ä</b>, the vowel of <i>cat</i>, with the mouth open. <i>sade</i> (rain or snow, what falls from the sky) has <b>a</b>, like a short <i>father</i>. The same <b>ä</b> is in <i>päev</i>, and you hear it in every day of the week. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:o-tilde",
+                "words": [
+                  {
+                    "et": "lõik",
+                    "en": "slice"
+                  },
+                  {
+                    "et": "loik",
+                    "en": "puddle"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "säde",
+                    "en": "spark"
+                  },
+                  {
+                    "et": "sade",
+                    "en": "rain or snow"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c11-2-01",
+              "et": "Millal kontsert algab?",
+              "en": "When does the concert start?",
+              "note": "algama = to start, to begin.",
+              "cloze": "Millal",
+              "hint": "when",
+              "tags": [
+                "g:questions",
+                "g:time-expressions-cases",
+                "t:culture-events"
+              ],
+              "words": [
+                "millal",
+                "kontsert",
+                "algama"
+              ]
+            },
+            {
+              "id": "c11-2-02",
+              "et": "Kontsert algab kell seitse.",
+              "en": "The concert starts at seven.",
+              "note": "At seven: just kell and the number.",
+              "cloze": "kell",
+              "hint": "at (o'clock)",
+              "tags": [
+                "g:time-expressions-cases",
+                "g:clock-days-months",
+                "t:culture-events"
+              ],
+              "words": [
+                "kontsert",
+                "algama",
+                "kell",
+                "seitse"
+              ]
+            },
+            {
+              "id": "c11-2-03",
+              "et": "Mis kell film algab?",
+              "en": "What time does the film start?",
+              "cloze": "algab",
+              "hint": "starts",
+              "tags": [
+                "g:questions",
+                "g:time-expressions-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "mis",
+                "kell",
+                "film",
+                "algama"
+              ]
+            },
+            {
+              "id": "c11-2-04",
+              "et": "Tund lõpeb kell pool kaks.",
+              "en": "The lesson ends at half past one.",
+              "note": "lõppema = to end: lõpeb. tund = a lesson, and also an hour.",
+              "strict": true,
+              "cloze": "lõpeb",
+              "hint": "ends",
+              "tags": [
+                "g:time-expressions-cases",
+                "g:clock-days-months",
+                "t:work-study"
+              ],
+              "words": [
+                "tund",
+                "lõppema",
+                "kell",
+                "pool",
+                "kaks"
+              ]
+            },
+            {
+              "id": "c11-2-05",
+              "et": "Ma töötan esmaspäeval ja teisipäeval.",
+              "en": "I work on Monday and Tuesday.",
+              "note": "esmaspäev, esmaspäeval: the -l ending means on.",
+              "strict": true,
+              "cloze": "esmaspäeval",
+              "hint": "on Monday",
+              "tags": [
+                "g:time-expressions-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "töötama",
+                "esmaspäev",
+                "ja",
+                "teisipäev"
+              ]
+            },
+            {
+              "id": "c11-2-06",
+              "et": "Reedel on meil pidu.",
+              "en": "We're having a party on Friday.",
+              "note": "reede, reedel.",
+              "strict": true,
+              "cloze": "Reedel",
+              "hint": "on Friday",
+              "tags": [
+                "g:time-expressions-cases",
+                "g:having-adessive",
+                "t:free-time"
+              ],
+              "words": [
+                "reede",
+                "olema",
+                "meie",
+                "pidu"
+              ]
+            },
+            {
+              "id": "c11-2-07",
+              "et": "Laupäeval lähen ma turule.",
+              "en": "On Saturday I'm going to the market.",
+              "note": "The time word comes first, so the verb comes before ma.",
+              "strict": true,
+              "cloze": "Laupäeval",
+              "hint": "on Saturday",
+              "tags": [
+                "g:time-expressions-cases",
+                "g:word-order-v2",
+                "g:outer-place-cases"
+              ],
+              "words": [
+                "laupäev",
+                "minema",
+                "mina",
+                "turg"
+              ]
+            },
+            {
+              "id": "c11-2-08",
+              "et": "Ma joon hommikul kohvi.",
+              "en": "I drink coffee in the morning.",
+              "strict": true,
+              "cloze": "hommikul",
+              "hint": "in the morning",
+              "tags": [
+                "g:time-expressions-cases",
+                "t:daily-routine"
+              ],
+              "words": [
+                "mina",
+                "jooma",
+                "hommik",
+                "kohv"
+              ]
+            },
+            {
+              "id": "c11-2-09",
+              "et": "Ma ärkan kell seitse hommikul.",
+              "en": "I wake up at seven in the morning.",
+              "cloze": "seitse",
+              "hint": "seven",
+              "tags": [
+                "g:time-expressions-cases",
+                "g:clock-days-months",
+                "t:daily-routine"
+              ],
+              "words": [
+                "mina",
+                "ärkama",
+                "kell",
+                "seitse",
+                "hommik"
+              ]
+            },
+            {
+              "id": "c11-2-10",
+              "et": "Õhtul olen ma kodus.",
+              "en": "In the evening I'm at home.",
+              "note": "õhtu, õhtul.",
+              "strict": true,
+              "cloze": "Õhtul",
+              "hint": "in the evening",
+              "tags": [
+                "g:time-expressions-cases",
+                "g:word-order-v2",
+                "t:daily-routine"
+              ],
+              "words": [
+                "õhtu",
+                "olema",
+                "mina",
+                "kodu"
+              ]
+            },
+            {
+              "id": "c11-2-11",
+              "et": "Öösel on väga külm.",
+              "en": "It's very cold at night.",
+              "note": "öö, öösel: a one-off form, learn it as it is.",
+              "strict": true,
+              "cloze": "Öösel",
+              "hint": "at night",
+              "tags": [
+                "g:time-expressions-cases",
+                "t:weather"
+              ],
+              "words": [
+                "öö",
+                "olema",
+                "väga",
+                "külm"
+              ]
+            },
+            {
+              "id": "c11-2-12",
+              "et": "Suvel on siin väga ilus.",
+              "en": "It's very beautiful here in summer.",
+              "note": "suvi, suvel. Seasons take -l, like days.",
+              "strict": true,
+              "cloze": "Suvel",
+              "hint": "in summer",
+              "tags": [
+                "g:time-expressions-cases",
+                "t:weather"
+              ],
+              "words": [
+                "suvi",
+                "olema",
+                "siin",
+                "väga",
+                "ilus"
+              ]
+            },
+            {
+              "id": "c11-2-13",
+              "et": "Talvel sajab palju lund.",
+              "en": "It snows a lot in winter.",
+              "strict": true,
+              "cloze": "Talvel",
+              "hint": "in winter",
+              "tags": [
+                "g:time-expressions-cases",
+                "t:weather"
+              ],
+              "words": [
+                "talv",
+                "sadama",
+                "palju",
+                "lumi"
+              ]
+            },
+            {
+              "id": "c11-2-14",
+              "et": "Mais on juba soe.",
+              "en": "It's already warm in May.",
+              "note": "Months take -s, the in ending: mai, mais.",
+              "strict": true,
+              "cloze": "Mais",
+              "hint": "in May",
+              "tags": [
+                "g:time-expressions-cases",
+                "t:weather"
+              ],
+              "words": [
+                "mai",
+                "olema",
+                "juba",
+                "soe"
+              ]
+            },
+            {
+              "id": "c11-2-15",
+              "et": "Brasiilias on detsembris suvi.",
+              "en": "In Brazil it's summer in December.",
+              "note": "detsember, detsembris: the e drops out.",
+              "strict": true,
+              "cloze": "detsembris",
+              "hint": "in December",
+              "tags": [
+                "g:time-expressions-cases",
+                "g:inner-place-cases",
+                "t:weather"
+              ],
+              "words": [
+                "Brasiilia",
+                "olema",
+                "detsember",
+                "suvi"
+              ]
+            },
+            {
+              "id": "c11-2-16",
+              "et": "Ma õpin iga päev eesti keelt.",
+              "en": "I study Estonian every day.",
+              "note": "iga päev needs no ending.",
+              "cloze": "iga",
+              "hint": "every",
+              "tags": [
+                "g:time-expressions-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "õppima",
+                "iga",
+                "päev",
+                "eesti",
+                "keel"
+              ]
+            }
+          ],
+          "shadow": [
+            "Millal kontsert algab? Kontsert algab kell seitse.",
+            "Ma ärkan kell seitse hommikul.",
+            "Suvel on siin väga ilus, aga talvel sajab palju lund."
+          ]
+        },
+        {
+          "id": "u11-3",
+          "title": "The fifth of May: dates and birthdays",
+          "situation": "A friend asks when your birthday is, and you tell them the date. Then they tell you about the Estonian holidays: Independence Day in February, Midsummer in June and Christmas in December.",
+          "grammar": "<p>Ordinal numbers say which one in a row: <i>first</i>, <i>second</i>, <i>fifth</i>. The first three are their own words. From four on, most end in <b>-s</b>:</p><table><tr><td><i>esimene</i></td><td>first</td><td><i>esimesel</i></td></tr><tr><td><i>teine</i></td><td>second</td><td><i>teisel</i></td></tr><tr><td><i>kolmas</i></td><td>third</td><td><i>kolmandal</i></td></tr><tr><td><i>neljas</i></td><td>fourth</td><td><i>neljandal</i></td></tr><tr><td><i>viies</i></td><td>fifth</td><td><i>viiendal</i></td></tr><tr><td><i>kuues</i></td><td>sixth</td><td><i>kuuendal</i></td></tr><tr><td><i>seitsmes</i></td><td>seventh</td><td><i>seitsmendal</i></td></tr><tr><td><i>kaheksas</i></td><td>eighth</td><td><i>kaheksandal</i></td></tr><tr><td><i>üheksas</i></td><td>ninth</td><td><i>üheksandal</i></td></tr><tr><td><i>kümnes</i></td><td>tenth</td><td><i>kümnendal</i></td></tr><tr><td><i>kaheteistkümnes</i></td><td>twelfth</td><td><i>kaheteistkümnendal</i></td></tr><tr><td><i>kahekümnes</i></td><td>twentieth</td><td><i>kahekümnendal</i></td></tr><tr><td><i>kahekümne neljas</i></td><td>24th</td><td><i>kahekümne neljandal</i></td></tr></table><p>In a long ordinal like <i>kahekümne neljas</i>, only the last word acts as the ordinal. The first word stays as it is.</p><p><b>Saying the date.</b> Ask <i>Mis kuupäev täna on?</i> (what's the date today?). The answer is the ordinal plus the month, both in the base form: <i>Täna on viies mai.</i> In writing, a dot after the number makes it an ordinal: <i>5. mai</i>. The day comes first, as in British English.</p><p><b>On a date.</b> To say when something happens, both words take <b>-l</b>, the ending for days from lesson 2. The ordinal adds <b>-ndal</b> in place of its <b>-s</b>: <i>viies, viiendal</i>. <i>esimene</i> and <i>teine</i> just take <b>-l</b> on their stem form: <i>esimesel, teisel</i>. The third column of the table shows these forms. So <i>on the fifth of May</i> is <i>viiendal mail</i>, and <i>on the third of March</i> is <i>kolmandal märtsil</i>. To ask, use <i>Millal?</i> or, for the exact date, <i>Mitmendal?</i>, on which one?</p><p>The same forms work for anything in a row: <i>teisel korrusel</i>, on the second floor.</p><p>Some holiday wishes are set phrases. Learn them whole: <i>Palju õnne!</i> (happy birthday, congratulations), <i>Häid jõule!</i> (merry Christmas), <i>Head uut aastat!</i> (happy New Year). <i>jõulud</i>, Christmas, is always plural in Estonian.</p>",
+          "sound": {
+            "note": "<p><i>pank</i> (a bank) ends in a firm <b>k</b>, held a moment longer than the English one. <i>pang</i> (a bucket) ends in <b>g</b>, which in Estonian is a short, soft <i>k</i> with no buzz of the voice. That is the first pair.</p><p><i>tuba</i> (a room) has a short <b>u</b>, like <i>put</i>. <i>tuuba</i> (a tuba, the instrument) holds the <b>u</b> long, like <i>pool</i>. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "pank",
+                    "en": "bank"
+                  },
+                  {
+                    "et": "pang",
+                    "en": "bucket"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "tuba",
+                    "en": "room"
+                  },
+                  {
+                    "et": "tuuba",
+                    "en": "tuba"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c11-3-01",
+              "et": "Mis kuupäev täna on?",
+              "en": "What's the date today?",
+              "note": "kuupäev = a date, literally a month day.",
+              "cloze": "kuupäev",
+              "hint": "date",
+              "tags": [
+                "g:ordinals-dates",
+                "g:questions",
+                "t:time-calendar"
+              ],
+              "words": [
+                "mis",
+                "kuupäev",
+                "täna",
+                "olema"
+              ]
+            },
+            {
+              "id": "c11-3-02",
+              "et": "Täna on viies mai.",
+              "en": "Today is the fifth of May.",
+              "note": "Written: 5. mai. The dot makes the number an ordinal.",
+              "strict": true,
+              "cloze": "viies",
+              "hint": "fifth",
+              "tags": [
+                "g:ordinals-dates",
+                "t:time-calendar"
+              ],
+              "words": [
+                "täna",
+                "olema",
+                "viies",
+                "mai"
+              ]
+            },
+            {
+              "id": "c11-3-03",
+              "et": "Homme on esimene juuni.",
+              "en": "Tomorrow is the first of June.",
+              "cloze": "juuni",
+              "hint": "June",
+              "tags": [
+                "g:ordinals-dates",
+                "t:time-calendar"
+              ],
+              "words": [
+                "homme",
+                "olema",
+                "esimene",
+                "juuni"
+              ]
+            },
+            {
+              "id": "c11-3-04",
+              "et": "Täna on kolmas oktoober.",
+              "en": "Today is the third of October.",
+              "strict": true,
+              "cloze": "kolmas",
+              "hint": "third",
+              "tags": [
+                "g:ordinals-dates",
+                "t:time-calendar"
+              ],
+              "words": [
+                "täna",
+                "olema",
+                "kolmas",
+                "oktoober"
+              ]
+            },
+            {
+              "id": "c11-3-05",
+              "et": "Millal su sünnipäev on?",
+              "en": "When is your birthday? (to a friend)",
+              "note": "su is the short form of sinu.",
+              "cloze": "sünnipäev",
+              "hint": "birthday",
+              "tags": [
+                "g:questions",
+                "g:ordinals-dates",
+                "t:holidays"
+              ],
+              "words": [
+                "millal",
+                "sina",
+                "sünnipäev",
+                "olema"
+              ]
+            },
+            {
+              "id": "c11-3-06",
+              "et": "Minu sünnipäev on kolmandal märtsil.",
+              "en": "My birthday is on the third of March.",
+              "note": "kolmas, kolmandal. The month takes -l too: märts, märtsil.",
+              "strict": true,
+              "cloze": "kolmandal",
+              "hint": "on the third",
+              "tags": [
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "mina",
+                "sünnipäev",
+                "olema",
+                "kolmas",
+                "märts"
+              ]
+            },
+            {
+              "id": "c11-3-07",
+              "et": "Minu õe sünnipäev on kahekümnendal juulil.",
+              "en": "My sister's birthday is on the twentieth of July.",
+              "strict": true,
+              "cloze": "kahekümnendal",
+              "hint": "on the twentieth",
+              "tags": [
+                "g:ordinals-dates",
+                "g:genitive-possession",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "õde",
+                "sünnipäev",
+                "olema",
+                "kahekümnes",
+                "juuli"
+              ]
+            },
+            {
+              "id": "c11-3-08",
+              "et": "Mitmendal mail kontsert on?",
+              "en": "What date in May is the concert?",
+              "note": "Mitmendal? On which one? Asks for the exact date.",
+              "strict": true,
+              "cloze": "Mitmendal",
+              "hint": "on which (date)",
+              "tags": [
+                "g:ordinals-dates",
+                "g:questions",
+                "t:culture-events"
+              ],
+              "words": [
+                "mitmes",
+                "mai",
+                "kontsert",
+                "olema"
+              ]
+            },
+            {
+              "id": "c11-3-09",
+              "et": "Kontsert on üheksandal mail.",
+              "en": "The concert is on the ninth of May.",
+              "strict": true,
+              "cloze": "üheksandal",
+              "hint": "on the ninth",
+              "tags": [
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:culture-events"
+              ],
+              "words": [
+                "kontsert",
+                "olema",
+                "üheksas",
+                "mai"
+              ]
+            },
+            {
+              "id": "c11-3-10",
+              "et": "Palju õnne!",
+              "en": "Happy birthday! / Congratulations!",
+              "note": "Literally: a lot of luck.",
+              "cloze": "õnne",
+              "hint": "luck",
+              "tags": [
+                "t:holidays",
+                "t:social"
+              ],
+              "words": [
+                "palju",
+                "õnn"
+              ]
+            },
+            {
+              "id": "c11-3-11",
+              "et": "Eesti Vabariigi aastapäev on kahekümne neljandal veebruaril.",
+              "en": "Estonia's Independence Day is on the twenty-fourth of February.",
+              "note": "Literally: the anniversary of the Republic of Estonia.",
+              "strict": true,
+              "cloze": "veebruaril",
+              "hint": "(of) February, on a date",
+              "tags": [
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "Eesti",
+                "vabariik",
+                "aastapäev",
+                "olema",
+                "kakskümmend",
+                "neljas",
+                "veebruar"
+              ]
+            },
+            {
+              "id": "c11-3-12",
+              "et": "Jaanipäev on kahekümne neljandal juunil.",
+              "en": "Midsummer Day is on the twenty-fourth of June.",
+              "note": "Only the last word takes -ndal. kahekümne stays as it is.",
+              "strict": true,
+              "cloze": "neljandal",
+              "hint": "on the fourth (24th)",
+              "tags": [
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "jaanipäev",
+                "olema",
+                "kakskümmend",
+                "neljas",
+                "juuni"
+              ]
+            },
+            {
+              "id": "c11-3-13",
+              "et": "Jõulud on detsembris.",
+              "en": "Christmas is in December.",
+              "note": "jõulud is always plural, so the verb is on, as for they.",
+              "cloze": "Jõulud",
+              "hint": "Christmas",
+              "tags": [
+                "g:time-expressions-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "jõulud",
+                "olema",
+                "detsember"
+              ]
+            },
+            {
+              "id": "c11-3-14",
+              "et": "Häid jõule!",
+              "en": "Merry Christmas!",
+              "note": "A set phrase. Learn it whole.",
+              "tags": [
+                "t:holidays",
+                "t:social"
+              ],
+              "words": [
+                "hea",
+                "jõulud"
+              ]
+            },
+            {
+              "id": "c11-3-15",
+              "et": "Head uut aastat!",
+              "en": "Happy New Year!",
+              "note": "A set phrase. Learn it whole.",
+              "cloze": "aastat",
+              "hint": "year",
+              "tags": [
+                "t:holidays",
+                "t:social"
+              ],
+              "words": [
+                "hea",
+                "uus",
+                "aasta"
+              ]
+            },
+            {
+              "id": "c11-3-16",
+              "et": "Minu korter on teisel korrusel.",
+              "en": "My flat is on the second floor.",
+              "note": "teine, teisel. korrus = a floor, a storey.",
+              "strict": true,
+              "cloze": "teisel",
+              "hint": "on the second",
+              "tags": [
+                "g:ordinals-dates",
+                "g:outer-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "mina",
+                "korter",
+                "olema",
+                "teine",
+                "korrus"
+              ]
+            },
+            {
+              "id": "c11-3-17",
+              "et": "See on minu esimene talv Eestis.",
+              "en": "This is my first winter in Estonia.",
+              "strict": true,
+              "cloze": "esimene",
+              "hint": "first",
+              "tags": [
+                "g:ordinals-dates",
+                "t:weather"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "mina",
+                "esimene",
+                "talv",
+                "Eesti"
+              ]
+            }
+          ],
+          "shadow": [
+            "Mis kuupäev täna on? Täna on viies mai.",
+            "Minu sünnipäev on kolmandal märtsil.",
+            "Jaanipäev on kahekümne neljandal juunil."
+          ]
+        }
+      ],
+      "dialogue": {
+        "id": "u11-dialogue",
+        "title": "A film on Saturday",
+        "lines": [
+          {
+            "who": "Siim",
+            "et": "Tere, Priya! Kas sul on reedel aega?",
+            "en": "Hi, Priya! Do you have time on Friday?"
+          },
+          {
+            "who": "Priya",
+            "et": "Tere, Siim! Reedel? Mis kell?",
+            "en": "Hi, Siim! On Friday? What time?"
+          },
+          {
+            "who": "Siim",
+            "et": "Õhtul. Kinos on uus eesti film.",
+            "en": "In the evening. There's a new Estonian film at the cinema."
+          },
+          {
+            "who": "Priya",
+            "et": "Kahjuks töötan ma reedel õhtul.",
+            "en": "Unfortunately I work on Friday evening."
+          },
+          {
+            "who": "Siim",
+            "et": "Aga laupäeval? Film algab laupäeval kell pool kaheksa.",
+            "en": "What about Saturday? On Saturday the film starts at half past seven."
+          },
+          {
+            "who": "Priya",
+            "et": "Laupäev sobib hästi. Kus me kohtume?",
+            "en": "Saturday suits me fine. Where shall we meet?"
+          },
+          {
+            "who": "Siim",
+            "et": "Kohtume kino ees, kell veerand kaheksa.",
+            "en": "Let's meet in front of the cinema, at a quarter past seven."
+          },
+          {
+            "who": "Priya",
+            "et": "Tore! Muide, laupäeval on minu sünnipäev.",
+            "en": "Great! By the way, Saturday is my birthday."
+          },
+          {
+            "who": "Siim",
+            "et": "Tõesti? Mis kuupäev laupäeval on?",
+            "en": "Really? What's the date on Saturday?"
+          },
+          {
+            "who": "Priya",
+            "et": "Kaheteistkümnes aprill.",
+            "en": "The twelfth of April."
+          },
+          {
+            "who": "Siim",
+            "et": "Siis on kino minu kingitus!",
+            "en": "Then the cinema is my present!"
+          },
+          {
+            "who": "Priya",
+            "et": "Aitäh, sa oled väga lahke! Indias on aprillis juba palav, aga siin on veel külm.",
+            "en": "Thanks, you're very kind! In India it's already hot in April, but here it's still cold."
+          },
+          {
+            "who": "Siim",
+            "et": "Jah, aga mais on juba soe.",
+            "en": "Yes, but in May it's already warm."
+          },
+          {
+            "who": "Priya",
+            "et": "Hästi. Näeme laupäeval!",
+            "en": "Good. See you on Saturday!"
+          },
+          {
+            "who": "Siim",
+            "et": "Näeme! Kell veerand kaheksa kino ees.",
+            "en": "See you! A quarter past seven in front of the cinema."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Why can't Priya go on Friday?",
+            "options": [
+              "She is ill",
+              "She works in the evening",
+              "She is in India"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "When does the film start on Saturday?",
+            "options": [
+              "At a quarter past seven",
+              "At half past eight",
+              "At half past seven"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Where do they meet?",
+            "options": [
+              "In front of the cinema",
+              "At Priya's flat",
+              "At the market"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "What is special about Saturday?",
+            "options": [
+              "It is a holiday",
+              "It is Priya's birthday",
+              "It is Siim's birthday"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "What is the date of Priya's birthday?",
+            "options": [
+              "The second of April",
+              "The twelfth of May",
+              "The twelfth of April"
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    },
+    {
+      "unit": 12,
+      "title": "Plans and what happened",
+      "goal": "You can talk about plans with the present tense and tell a short story about the past.",
+      "lessons": [
+        {
+          "id": "u12-1",
+          "title": "Tomorrow and next week: plans",
+          "situation": "A friend asks what you are up to. You tell them about tomorrow, the weekend and a trip you have planned for the summer, and ask if they want to come along.",
+          "grammar": "<p>Estonian has no future tense and no word for <i>will</i>. The present tense from unit 4 covers the future as well. A time word tells you when. <i>Ma sõidan Tartusse</i> can mean I'm going to Tartu right now, or I'll go to Tartu. Add <i>homme</i> and it is clearly tomorrow: <i>Homme sõidan ma Tartusse.</i></p><p>So one Estonian form does the work of several English ones. <i>Ma kirjutan sulle homme</i> is I'll write to you tomorrow, I'm writing to you tomorrow and I'm going to write to you tomorrow, all at once.</p><p>These time words point forward:</p><table><tr><td><i>homme</i></td><td>tomorrow</td></tr><tr><td><i>ülehomme</i></td><td>the day after tomorrow</td></tr><tr><td><i>täna õhtul</i></td><td>this evening, tonight</td></tr><tr><td><i>nädalavahetusel</i></td><td>at the weekend</td></tr><tr><td><i>järgmisel nädalal</i></td><td>next week</td></tr><tr><td><i>järgmisel aastal</i></td><td>next year</td></tr><tr><td><i>suvel</i></td><td>in summer</td></tr><tr><td><i>varsti</i></td><td>soon</td></tr><tr><td><i>hiljem</i></td><td>later</td></tr></table><p><i>järgmine</i> means next. Like the ordinals in unit 11, it takes <b>-l</b> together with its noun: <i>järgmisel nädalal</i>, just as <i>teisel korrusel</i>. Learn these as whole chunks for now.</p><p>Remember the word order rule from unit 3: the verb comes second. When the time word starts the sentence, <i>ma</i> moves behind the verb: <i>Suvel lähen ma Pärnusse.</i> You can also leave out the pronoun, because the ending already says who, <b>-n</b> for I and <b>-me</b> for we: <i>Homme sõidame rongiga Tallinnasse.</i></p><p>Two useful verbs for trips. <b>sõitma</b> is to travel by car, bus, train or bike, anything that is not on foot: <i>ma sõidan, ta sõidab</i>. <b>minema</b>, to go, is the general word and works for walking too. To say you plan to do something, use <b>kavatsema</b> with the da-infinitive from unit 7: <i>Ma kavatsen reisida</i>, I plan to travel.</p>",
+          "sound": {
+            "note": "<p><i>jama</i> (nonsense) has a short <b>a</b>. <i>jaama</i> (to the station) holds the <b>a</b> twice as long, with the mouth in the same place. In Estonian that length alone changes the word, so take your time on the double letter. That is the first pair.</p><p><i>säng</i> (a bed) has <b>ä</b>, the vowel of English <i>cat</i>, with the mouth quite open. <i>sang</i> (a handle) has a plain <b>a</b>, the vowel of <i>father</i> but short. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "jama",
+                    "en": "nonsense"
+                  },
+                  {
+                    "et": "jaama",
+                    "en": "to the station"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "säng",
+                    "en": "bed"
+                  },
+                  {
+                    "et": "sang",
+                    "en": "handle"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c12-1-01",
+              "et": "Mida sa homme teed?",
+              "en": "What are you doing tomorrow? (to a friend)",
+              "note": "No future tense: the present with a time word.",
+              "cloze": "homme",
+              "hint": "tomorrow",
+              "tags": [
+                "g:future-with-present",
+                "g:questions",
+                "t:free-time"
+              ],
+              "words": [
+                "mis",
+                "sina",
+                "homme",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c12-1-02",
+              "et": "Homme sõidan ma Tartusse.",
+              "en": "Tomorrow I'm going to Tartu.",
+              "note": "sõitma = to go by car, bus or train. The time word comes first, so the verb comes before ma.",
+              "strict": true,
+              "cloze": "sõidan",
+              "hint": "I travel (by bus, train...)",
+              "tags": [
+                "g:future-with-present",
+                "g:word-order-v2",
+                "t:holidays"
+              ],
+              "words": [
+                "homme",
+                "sõitma",
+                "mina",
+                "Tartu"
+              ]
+            },
+            {
+              "id": "c12-1-03",
+              "et": "Täna õhtul lähen ma kinno.",
+              "en": "I'm going to the cinema this evening.",
+              "strict": true,
+              "cloze": "õhtul",
+              "hint": "in the evening",
+              "tags": [
+                "g:future-with-present",
+                "g:time-expressions-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "täna",
+                "õhtu",
+                "minema",
+                "mina",
+                "kino"
+              ]
+            },
+            {
+              "id": "c12-1-04",
+              "et": "Nädalavahetusel lähen ma matkama.",
+              "en": "At the weekend I'm going hiking.",
+              "note": "minema + the ma-infinitive, as in Me läheme ujuma.",
+              "strict": true,
+              "cloze": "matkama",
+              "hint": "hiking (to hike)",
+              "tags": [
+                "g:future-with-present",
+                "g:infinitives",
+                "t:free-time"
+              ],
+              "words": [
+                "nädalavahetus",
+                "minema",
+                "mina",
+                "matkama"
+              ]
+            },
+            {
+              "id": "c12-1-05",
+              "et": "Kas sa tuled ka?",
+              "en": "Are you coming too? (to a friend)",
+              "cloze": "ka",
+              "hint": "too, also",
+              "tags": [
+                "g:future-with-present",
+                "g:questions",
+                "t:free-time"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "tulema",
+                "ka"
+              ]
+            },
+            {
+              "id": "c12-1-06",
+              "et": "Järgmisel nädalal on mul puhkus.",
+              "en": "I'm on holiday next week.",
+              "note": "Literally: next week I have a holiday. puhkus = time off work.",
+              "strict": true,
+              "cloze": "Järgmisel",
+              "hint": "next (with -l)",
+              "tags": [
+                "g:future-with-present",
+                "g:time-expressions-cases",
+                "g:having-adessive",
+                "t:holidays"
+              ],
+              "words": [
+                "järgmine",
+                "nädal",
+                "olema",
+                "mina",
+                "puhkus"
+              ]
+            },
+            {
+              "id": "c12-1-07",
+              "et": "Suvel lähen ma Pärnusse.",
+              "en": "In summer I'm going to Pärnu.",
+              "strict": true,
+              "cloze": "Pärnusse",
+              "hint": "to Pärnu",
+              "tags": [
+                "g:future-with-present",
+                "g:inner-place-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "suvi",
+                "minema",
+                "mina",
+                "Pärnu"
+              ]
+            },
+            {
+              "id": "c12-1-08",
+              "et": "Homme sõidame rongiga Tallinnasse.",
+              "en": "Tomorrow we're going to Tallinn by train.",
+              "note": "No me needed: the ending -me already says we.",
+              "strict": true,
+              "cloze": "rongiga",
+              "hint": "by train",
+              "tags": [
+                "g:future-with-present",
+                "g:comitative-abessive",
+                "t:holidays"
+              ],
+              "words": [
+                "homme",
+                "sõitma",
+                "rong",
+                "Tallinn"
+              ]
+            },
+            {
+              "id": "c12-1-09",
+              "et": "Ma kirjutan sulle homme.",
+              "en": "I'll write to you tomorrow. (to a friend)",
+              "strict": true,
+              "cloze": "kirjutan",
+              "hint": "I'll write",
+              "tags": [
+                "g:future-with-present",
+                "g:pronoun-object-allative",
+                "t:writing"
+              ],
+              "words": [
+                "mina",
+                "kirjutama",
+                "sina",
+                "homme"
+              ]
+            },
+            {
+              "id": "c12-1-10",
+              "et": "Minu sõber tuleb ülehomme Nigeeriast külla.",
+              "en": "My friend is coming from Nigeria to visit the day after tomorrow.",
+              "note": "külla tulema = to come to visit.",
+              "strict": true,
+              "cloze": "külla",
+              "hint": "to visit",
+              "tags": [
+                "g:future-with-present",
+                "g:inner-place-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "mina",
+                "sõber",
+                "tulema",
+                "ülehomme",
+                "Nigeeria",
+                "külla"
+              ]
+            },
+            {
+              "id": "c12-1-11",
+              "et": "Ma jään nädalavahetusel koju.",
+              "en": "I'm staying at home at the weekend.",
+              "note": "jääma koju = to stay at home. Estonian uses the into form here: koju.",
+              "strict": true,
+              "cloze": "jään",
+              "hint": "I stay",
+              "tags": [
+                "g:future-with-present",
+                "g:short-illative",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "jääma",
+                "nädalavahetus",
+                "kodu"
+              ]
+            },
+            {
+              "id": "c12-1-12",
+              "et": "Järgmisel aastal elan ma Tallinnas.",
+              "en": "Next year I'll live in Tallinn.",
+              "strict": true,
+              "cloze": "aastal",
+              "hint": "year (next ...)",
+              "tags": [
+                "g:future-with-present",
+                "g:time-expressions-cases",
+                "g:word-order-v2"
+              ],
+              "words": [
+                "järgmine",
+                "aasta",
+                "elama",
+                "mina",
+                "Tallinn"
+              ]
+            },
+            {
+              "id": "c12-1-13",
+              "et": "Suvel kavatsen ma Eestis reisida.",
+              "en": "In summer I plan to travel in Estonia.",
+              "note": "kavatsema + the da-infinitive: to plan to do.",
+              "strict": true,
+              "cloze": "kavatsen",
+              "hint": "I plan",
+              "tags": [
+                "g:future-with-present",
+                "g:infinitives",
+                "t:holidays"
+              ],
+              "words": [
+                "suvi",
+                "kavatsema",
+                "mina",
+                "Eesti",
+                "reisima"
+              ]
+            },
+            {
+              "id": "c12-1-14",
+              "et": "Mis kell buss homme läheb?",
+              "en": "What time does the bus leave tomorrow?",
+              "note": "minema also means to leave, for buses and trains.",
+              "cloze": "buss",
+              "hint": "bus",
+              "tags": [
+                "g:future-with-present",
+                "g:questions",
+                "t:holidays"
+              ],
+              "words": [
+                "mis",
+                "kell",
+                "buss",
+                "homme",
+                "minema"
+              ]
+            },
+            {
+              "id": "c12-1-15",
+              "et": "Varsti on suvi!",
+              "en": "Summer is coming soon!",
+              "note": "Literally: soon is summer.",
+              "cloze": "Varsti",
+              "hint": "soon",
+              "tags": [
+                "g:future-with-present",
+                "g:word-order-v2",
+                "t:holidays"
+              ],
+              "words": [
+                "varsti",
+                "olema",
+                "suvi"
+              ]
+            },
+            {
+              "id": "c12-1-16",
+              "et": "Näeme järgmisel nädalal!",
+              "en": "See you next week!",
+              "cloze": "Näeme",
+              "hint": "see you (we'll see)",
+              "tags": [
+                "g:future-with-present",
+                "g:time-expressions-cases",
+                "t:greetings"
+              ],
+              "words": [
+                "nägema",
+                "järgmine",
+                "nädal"
+              ]
+            }
+          ],
+          "shadow": [
+            "Homme sõidan ma rongiga Tartusse.",
+            "Nädalavahetusel lähen ma matkama. Kas sa tuled ka?",
+            "Järgmisel nädalal on mul puhkus. Näeme!"
+          ]
+        },
+        {
+          "id": "u12-2",
+          "title": "Yesterday: the past with -si-",
+          "situation": "It is Monday morning and a colleague asks about your week. You tell them what you did yesterday and last week, and ask whether they slept well.",
+          "grammar": "<p>For the past, most Estonian verbs add <b>-si-</b>. English has <i>worked, watched, lived</i>. Estonian has <i>töötasin, vaatasin, elasin</i>.</p><p>Start from the ma-infinitive you learned in unit 7, for example <i>elama</i>, to live. Take off <b>-ma</b> and you have <i>ela-</i>. Then add the past endings:</p><table><tr><td><i>ma elasin</i></td><td>I lived</td></tr><tr><td><i>sa elasid</i></td><td>you lived (a friend)</td></tr><tr><td><i>ta elas</i></td><td>he / she lived</td></tr><tr><td><i>me elasime</i></td><td>we lived</td></tr><tr><td><i>te elasite</i></td><td>you lived (several, or polite)</td></tr><tr><td><i>nad elasid</i></td><td>they lived</td></tr></table><p>Look at <i>ta elas</i>: the he / she form has only <b>-s</b>, with no <b>i</b>. And <i>sa elasid</i> and <i>nad elasid</i> are the same word, so the pronoun or the context tells you who. After <b>-si-</b>, the endings are the present ones you already know: <b>-n, -d, -me, -te, -d</b>.</p><p>The same pattern works for many verbs you know:</p><table><tr><td><i>töötama</i></td><td><i>töötasin</i></td><td>I worked</td></tr><tr><td><i>vaatama</i></td><td><i>vaatasin</i></td><td>I watched</td></tr><tr><td><i>õppima</i></td><td><i>õppisin</i></td><td>I studied</td></tr><tr><td><i>helistama</i></td><td><i>helistasin</i></td><td>I called</td></tr><tr><td><i>ootama</i></td><td><i>ootasin</i></td><td>I waited</td></tr><tr><td><i>rääkima</i></td><td><i>rääkisin</i></td><td>I talked, I told</td></tr><tr><td><i>käima</i></td><td><i>käisin</i></td><td>I went (and came back)</td></tr></table><p>One Estonian past covers several English ones. <i>Ma töötasin</i> is I worked, I was working and I did work. <i>käima</i> with an <i>in</i> or <i>at</i> place means you went somewhere and came back: <i>Eile käisin ma kinos</i>, I went to the cinema yesterday.</p><p>Time words for the past:</p><table><tr><td><i>eile</i></td><td>yesterday</td></tr><tr><td><i>üleeile</i></td><td>the day before yesterday</td></tr><tr><td><i>eile õhtul</i></td><td>yesterday evening, last night</td></tr><tr><td><i>täna hommikul</i></td><td>this morning</td></tr><tr><td><i>eelmisel nädalal</i></td><td>last week</td></tr><tr><td><i>eelmisel aastal</i></td><td>last year</td></tr></table><p><i>eelmine</i>, last or previous, works like <i>järgmine</i> in lesson 1. Saying that you did <b>not</b> do something uses a different form. It comes later in the course, so for now talk about what did happen.</p>",
+          "sound": {
+            "note": "<p><i>kõrts</i> (an old country inn) has <b>õ</b>. Say the <b>e</b> of <i>bed</i>, then pull your tongue back without rounding your lips. It sits somewhere near the vowel in English <i>but</i>, but further back in the mouth. <i>korts</i> (a wrinkle) has a plain rounded <b>o</b>, as in <i>hot</i>. That is the first pair.</p><p><i>riik</i> (a state, a country) starts with a rolled <b>r</b>, one quick tap of the tongue tip behind the top teeth. <i>liik</i> (a kind, a species) starts with a clear <b>l</b>, as in <i>leaf</i>. Both have a long <b>ii</b>. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:o-tilde",
+                "words": [
+                  {
+                    "et": "kõrts",
+                    "en": "inn"
+                  },
+                  {
+                    "et": "korts",
+                    "en": "wrinkle"
+                  }
+                ]
+              },
+              {
+                "tag": "s:r-sound",
+                "words": [
+                  {
+                    "et": "riik",
+                    "en": "state, country"
+                  },
+                  {
+                    "et": "liik",
+                    "en": "kind, species"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c12-2-01",
+              "et": "Eile töötasin ma kodus.",
+              "en": "Yesterday I worked from home.",
+              "note": "töötama, tööta-, töötasin.",
+              "strict": true,
+              "cloze": "töötasin",
+              "hint": "I worked",
+              "tags": [
+                "g:simple-past",
+                "g:word-order-v2",
+                "t:work-study"
+              ],
+              "words": [
+                "eile",
+                "töötama",
+                "mina",
+                "kodu"
+              ]
+            },
+            {
+              "id": "c12-2-02",
+              "et": "Eile õhtul vaatasime filmi.",
+              "en": "Last night we watched a film.",
+              "strict": true,
+              "cloze": "vaatasime",
+              "hint": "we watched",
+              "tags": [
+                "g:simple-past",
+                "g:time-expressions-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "eile",
+                "õhtu",
+                "vaatama",
+                "film"
+              ]
+            },
+            {
+              "id": "c12-2-03",
+              "et": "Ta helistas mulle eile.",
+              "en": "He / She called me yesterday.",
+              "note": "The he / she form ends in -s, with no i.",
+              "strict": true,
+              "cloze": "helistas",
+              "hint": "he / she called",
+              "tags": [
+                "g:simple-past",
+                "g:pronoun-object-allative",
+                "t:phone-messages"
+              ],
+              "words": [
+                "tema",
+                "helistama",
+                "mina",
+                "eile"
+              ]
+            },
+            {
+              "id": "c12-2-04",
+              "et": "Nad elasid kaks aastat Soomes.",
+              "en": "They lived in Finland for two years.",
+              "note": "A length of time is in the partitive after the number: kaks aastat.",
+              "strict": true,
+              "cloze": "elasid",
+              "hint": "they lived",
+              "tags": [
+                "g:simple-past",
+                "g:partitive-uses",
+                "g:inner-place-cases"
+              ],
+              "words": [
+                "nemad",
+                "elama",
+                "kaks",
+                "aasta",
+                "Soome"
+              ]
+            },
+            {
+              "id": "c12-2-05",
+              "et": "Eelmisel nädalal õppisin ma palju.",
+              "en": "I studied a lot last week.",
+              "strict": true,
+              "cloze": "Eelmisel",
+              "hint": "last (with -l)",
+              "tags": [
+                "g:simple-past",
+                "g:time-expressions-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "eelmine",
+                "nädal",
+                "õppima",
+                "mina",
+                "palju"
+              ]
+            },
+            {
+              "id": "c12-2-06",
+              "et": "Kas sa magasid hästi?",
+              "en": "Did you sleep well? (to a friend)",
+              "strict": true,
+              "cloze": "magasid",
+              "hint": "you slept",
+              "tags": [
+                "g:simple-past",
+                "g:questions",
+                "t:daily-routine"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "magama",
+                "hästi"
+              ]
+            },
+            {
+              "id": "c12-2-07",
+              "et": "Täna hommikul ärkasin ma kell kuus.",
+              "en": "This morning I woke up at six.",
+              "strict": true,
+              "cloze": "ärkasin",
+              "hint": "I woke up",
+              "tags": [
+                "g:simple-past",
+                "g:clock-days-months",
+                "t:daily-routine"
+              ],
+              "words": [
+                "täna",
+                "hommik",
+                "ärkama",
+                "mina",
+                "kell",
+                "kuus"
+              ]
+            },
+            {
+              "id": "c12-2-08",
+              "et": "Kontsert algas kell seitse.",
+              "en": "The concert started at seven.",
+              "strict": true,
+              "cloze": "algas",
+              "hint": "(it) started",
+              "tags": [
+                "g:simple-past",
+                "g:clock-days-months",
+                "t:free-time"
+              ],
+              "words": [
+                "kontsert",
+                "algama",
+                "kell",
+                "seitse"
+              ]
+            },
+            {
+              "id": "c12-2-09",
+              "et": "Ma ootasin sind pool tundi.",
+              "en": "I waited for you for half an hour. (to a friend)",
+              "strict": true,
+              "cloze": "ootasin",
+              "hint": "I waited",
+              "tags": [
+                "g:simple-past",
+                "g:pronoun-object-allative",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "ootama",
+                "sina",
+                "pool",
+                "tund"
+              ]
+            },
+            {
+              "id": "c12-2-10",
+              "et": "Lapsed mängisid õues.",
+              "en": "The children played outside.",
+              "strict": true,
+              "cloze": "mängisid",
+              "hint": "they played",
+              "tags": [
+                "g:simple-past",
+                "g:plural-nominative",
+                "t:family-people"
+              ],
+              "words": [
+                "laps",
+                "mängima",
+                "õu"
+              ]
+            },
+            {
+              "id": "c12-2-11",
+              "et": "Me jalutasime pargis.",
+              "en": "We went for a walk in the park.",
+              "strict": true,
+              "cloze": "jalutasime",
+              "hint": "we walked",
+              "tags": [
+                "g:simple-past",
+                "g:inner-place-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "meie",
+                "jalutama",
+                "park"
+              ]
+            },
+            {
+              "id": "c12-2-12",
+              "et": "Üleeile käisin ma kinos.",
+              "en": "The day before yesterday I went to the cinema.",
+              "note": "käima + an in form: I went there and came back.",
+              "strict": true,
+              "cloze": "käisin",
+              "hint": "I went (and came back)",
+              "tags": [
+                "g:simple-past",
+                "g:inner-place-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "üleeile",
+                "käima",
+                "mina",
+                "kino"
+              ]
+            },
+            {
+              "id": "c12-2-13",
+              "et": "Ta rääkis mulle Jaapanist.",
+              "en": "He / She told me about Japan.",
+              "note": "rääkima + -st: to talk about something.",
+              "strict": true,
+              "cloze": "rääkis",
+              "hint": "he / she told",
+              "tags": [
+                "g:simple-past",
+                "g:inner-place-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "tema",
+                "rääkima",
+                "mina",
+                "Jaapan"
+              ]
+            },
+            {
+              "id": "c12-2-14",
+              "et": "Ma kirjutasin emale kirja.",
+              "en": "I wrote a letter to my mum.",
+              "strict": true,
+              "cloze": "kirjutasin",
+              "hint": "I wrote",
+              "tags": [
+                "g:simple-past",
+                "g:outer-place-cases",
+                "t:writing"
+              ],
+              "words": [
+                "mina",
+                "kirjutama",
+                "ema",
+                "kiri"
+              ]
+            },
+            {
+              "id": "c12-2-15",
+              "et": "Eelmisel aastal elasin ma Mehhikos.",
+              "en": "Last year I lived in Mexico.",
+              "strict": true,
+              "cloze": "elasin",
+              "hint": "I lived",
+              "tags": [
+                "g:simple-past",
+                "g:time-expressions-cases",
+                "t:personal-data"
+              ],
+              "words": [
+                "eelmine",
+                "aasta",
+                "elama",
+                "mina",
+                "Mehhiko"
+              ]
+            }
+          ],
+          "shadow": [
+            "Eile töötasin ma kodus ja õhtul vaatasime filmi.",
+            "Kas sa magasid hästi?",
+            "Eelmisel aastal elasin ma Mehhikos."
+          ]
+        },
+        {
+          "id": "u12-3",
+          "title": "What did you do? A postcard from a trip",
+          "situation": "You are on a trip in Estonia and write a postcard to a friend at home: where you were, what you ate and saw, and where you are going next.",
+          "grammar": "<p>A few very common verbs do not add <b>-si-</b> in the past. They add only <b>-i-</b>, and some change their stem as well. They are everyday verbs, so you will need them often. Learn them as pairs, I form and he / she form:</p><table><tr><td><i>olema</i></td><td><i>olin, oli</i></td><td>was</td></tr><tr><td><i>tulema</i></td><td><i>tulin, tuli</i></td><td>came</td></tr><tr><td><i>minema</i></td><td><i>läksin, läks</i></td><td>went</td></tr><tr><td><i>tegema</i></td><td><i>tegin, tegi</i></td><td>did, made</td></tr><tr><td><i>nägema</i></td><td><i>nägin, nägi</i></td><td>saw</td></tr><tr><td><i>saama</i></td><td><i>sain, sai</i></td><td>got</td></tr><tr><td><i>sööma</i></td><td><i>sõin, sõi</i></td><td>ate</td></tr><tr><td><i>jooma</i></td><td><i>jõin, jõi</i></td><td>drank</td></tr></table><p>The other persons follow the I form: <i>olin, olid, oli, olime, olite, olid</i>. Note how <i>sööma</i> and <i>jooma</i> turn into <b>õi</b>: <i>me sõime, nad jõid</i>. <i>minema</i> uses a new stem, <i>läks-</i>: <i>me läksime</i>.</p><p>Some verbs have a ma-infinitive with a consonant just before <b>-ma</b>, like <i>ostma</i> (to buy) and <i>sõitma</i>. They add <b>-si-</b> as usual, but the he / she form ends in <b>-is</b>: <i>ma ostsin</i>, but <i>ta ostis</i>. <i>ma sõitsin</i>, but <i>ta sõitis</i>.</p><p><b>Writing a postcard.</b> Estonian letters and cards to friends often start with <i>Kallis</i> and the name, followed by an exclamation mark: <i>Kallis Liis!</i> (<i>kallis</i> means dear here, and expensive in a shop.) A card from a trip often opens with <i>Tervitused</i> and the place with <b>-st</b>: <i>Tervitused Pärnust!</i>, greetings from Pärnu. A good friendly ending is <i>Kohtumiseni!</i>, until we meet, and then your name.</p><p>A postcard mixes the tenses freely: the past for what happened, the present for what is happening now and for what comes next. <i>Eile olime Saaremaal. Siin on soe. Homme sõidame edasi Viljandisse.</i></p>",
+          "sound": {
+            "note": "<p><i>sõi</i> (he / she ate) has <b>õ</b>, the unrounded vowel from lesson 2, gliding into <b>i</b>. <i>sai</i> (he / she got) has a plain <b>a</b>, close to English <i>sigh</i>. Both are past forms from this lesson. That is the first pair.</p><p><i>tegi</i> (he / she did) has a soft <b>g</b>: short and relaxed, with no voice buzz, so to English ears it sounds close to a gentle <i>k</i>. <i>teki</i> (of the blanket) has a firmer, tense <b>k</b>. Neither has the puff of air that English puts after <i>k</i>. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:o-tilde",
+                "words": [
+                  {
+                    "et": "sõi",
+                    "en": "he / she ate"
+                  },
+                  {
+                    "et": "sai",
+                    "en": "he / she got"
+                  }
+                ]
+              },
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "tegi",
+                    "en": "he / she did"
+                  },
+                  {
+                    "et": "teki",
+                    "en": "of the blanket"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c12-3-01",
+              "et": "Mida sa eile tegid?",
+              "en": "What did you do yesterday? (to a friend)",
+              "note": "tegema, tegin, tegid.",
+              "strict": true,
+              "cloze": "tegid",
+              "hint": "you did",
+              "tags": [
+                "g:simple-past",
+                "g:questions",
+                "t:free-time"
+              ],
+              "words": [
+                "mis",
+                "sina",
+                "eile",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c12-3-02",
+              "et": "Eile olin ma haige.",
+              "en": "I was ill yesterday.",
+              "note": "olema, olin, oli.",
+              "strict": true,
+              "cloze": "olin",
+              "hint": "I was",
+              "tags": [
+                "g:simple-past",
+                "g:irregular-verb-forms",
+                "t:health"
+              ],
+              "words": [
+                "eile",
+                "olema",
+                "mina",
+                "haige"
+              ]
+            },
+            {
+              "id": "c12-3-03",
+              "et": "Ilm oli väga ilus.",
+              "en": "The weather was lovely.",
+              "strict": true,
+              "cloze": "oli",
+              "hint": "was",
+              "tags": [
+                "g:simple-past",
+                "g:irregular-verb-forms",
+                "t:weather"
+              ],
+              "words": [
+                "ilm",
+                "olema",
+                "väga",
+                "ilus"
+              ]
+            },
+            {
+              "id": "c12-3-04",
+              "et": "Me olime nädal aega Saaremaal.",
+              "en": "We were on Saaremaa for a week.",
+              "note": "nädal aega = for a week.",
+              "strict": true,
+              "cloze": "olime",
+              "hint": "we were",
+              "tags": [
+                "g:simple-past",
+                "g:outer-place-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "meie",
+                "olema",
+                "nädal",
+                "aeg",
+                "Saaremaa"
+              ]
+            },
+            {
+              "id": "c12-3-05",
+              "et": "Laupäeval läksime me randa.",
+              "en": "On Saturday we went to the beach.",
+              "note": "minema, läksin, läks. rand, randa: the short into form.",
+              "strict": true,
+              "cloze": "läksime",
+              "hint": "we went",
+              "tags": [
+                "g:simple-past",
+                "g:irregular-verb-forms",
+                "g:short-illative",
+                "t:holidays"
+              ],
+              "words": [
+                "laupäev",
+                "minema",
+                "meie",
+                "rand"
+              ]
+            },
+            {
+              "id": "c12-3-06",
+              "et": "Minu vend tuli eile Kanadast.",
+              "en": "My brother came back from Canada yesterday.",
+              "strict": true,
+              "cloze": "tuli",
+              "hint": "came",
+              "tags": [
+                "g:simple-past",
+                "g:irregular-verb-forms",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "vend",
+                "tulema",
+                "eile",
+                "Kanada"
+              ]
+            },
+            {
+              "id": "c12-3-07",
+              "et": "Me sõime restoranis kala.",
+              "en": "We ate fish at a restaurant.",
+              "note": "sööma, sõin, sõi.",
+              "strict": true,
+              "cloze": "sõime",
+              "hint": "we ate",
+              "tags": [
+                "g:simple-past",
+                "g:partitive-uses",
+                "t:food-drink"
+              ],
+              "words": [
+                "meie",
+                "sööma",
+                "restoran",
+                "kala"
+              ]
+            },
+            {
+              "id": "c12-3-08",
+              "et": "Täna hommikul jõin ma kaks tassi kohvi.",
+              "en": "This morning I drank two cups of coffee.",
+              "note": "jooma, jõin, jõi.",
+              "strict": true,
+              "cloze": "jõin",
+              "hint": "I drank",
+              "tags": [
+                "g:simple-past",
+                "g:partitive-uses",
+                "t:food-drink"
+              ],
+              "words": [
+                "täna",
+                "hommik",
+                "jooma",
+                "mina",
+                "kaks",
+                "tass",
+                "kohv"
+              ]
+            },
+            {
+              "id": "c12-3-09",
+              "et": "Me nägime metsas põtra.",
+              "en": "We saw a moose in the forest.",
+              "note": "nägema, nägin, nägi. põder, põtra: a moose (an elk in British English).",
+              "strict": true,
+              "cloze": "nägime",
+              "hint": "we saw",
+              "tags": [
+                "g:simple-past",
+                "g:irregular-verb-forms",
+                "t:holidays"
+              ],
+              "words": [
+                "meie",
+                "nägema",
+                "mets",
+                "põder"
+              ]
+            },
+            {
+              "id": "c12-3-10",
+              "et": "Ma sain sõbralt kirja.",
+              "en": "I got a letter from a friend.",
+              "note": "saama, sain, sai. sõber, sõbralt: from a friend.",
+              "strict": true,
+              "cloze": "sain",
+              "hint": "I got",
+              "tags": [
+                "g:simple-past",
+                "g:outer-place-cases",
+                "t:writing"
+              ],
+              "words": [
+                "mina",
+                "saama",
+                "sõber",
+                "kiri"
+              ]
+            },
+            {
+              "id": "c12-3-11",
+              "et": "Ta ostis poest leiba.",
+              "en": "He / She bought some bread at the shop.",
+              "note": "ostma, ostsin, but ta ostis.",
+              "strict": true,
+              "cloze": "ostis",
+              "hint": "he / she bought",
+              "tags": [
+                "g:simple-past",
+                "g:partitive-uses",
+                "t:shopping"
+              ],
+              "words": [
+                "tema",
+                "ostma",
+                "pood",
+                "leib"
+              ]
+            },
+            {
+              "id": "c12-3-12",
+              "et": "Kuidas reis oli?",
+              "en": "How was the trip?",
+              "cloze": "reis",
+              "hint": "trip",
+              "tags": [
+                "g:simple-past",
+                "g:questions",
+                "t:holidays"
+              ],
+              "words": [
+                "kuidas",
+                "reis",
+                "olema"
+              ]
+            },
+            {
+              "id": "c12-3-13",
+              "et": "Reis oli väga tore.",
+              "en": "The trip was great.",
+              "cloze": "tore",
+              "hint": "great, nice",
+              "tags": [
+                "g:simple-past",
+                "g:irregular-verb-forms",
+                "t:holidays"
+              ],
+              "words": [
+                "reis",
+                "olema",
+                "väga",
+                "tore"
+              ]
+            },
+            {
+              "id": "c12-3-14",
+              "et": "Kallis Liis!",
+              "en": "Dear Liis,",
+              "note": "How a card or letter to a friend starts. An exclamation mark is usual here.",
+              "cloze": "Kallis",
+              "hint": "dear",
+              "tags": [
+                "t:writing"
+              ],
+              "words": [
+                "kallis",
+                "Liis"
+              ]
+            },
+            {
+              "id": "c12-3-15",
+              "et": "Tervitused Pärnust!",
+              "en": "Greetings from Pärnu!",
+              "note": "The place takes -st, from.",
+              "cloze": "Tervitused",
+              "hint": "greetings",
+              "tags": [
+                "g:inner-place-cases",
+                "t:writing",
+                "t:holidays"
+              ],
+              "words": [
+                "tervitus",
+                "Pärnu"
+              ]
+            },
+            {
+              "id": "c12-3-16",
+              "et": "Siin on soe ja päike paistab.",
+              "en": "It's warm here and the sun is shining.",
+              "cloze": "soe",
+              "hint": "warm",
+              "tags": [
+                "g:olema-present",
+                "t:weather",
+                "t:writing"
+              ],
+              "words": [
+                "siin",
+                "olema",
+                "soe",
+                "ja",
+                "päike",
+                "paistma"
+              ]
+            },
+            {
+              "id": "c12-3-17",
+              "et": "Homme sõidame edasi Viljandisse.",
+              "en": "Tomorrow we're going on to Viljandi.",
+              "note": "edasi = on, further.",
+              "cloze": "edasi",
+              "hint": "on, further",
+              "tags": [
+                "g:future-with-present",
+                "g:inner-place-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "homme",
+                "sõitma",
+                "edasi",
+                "Viljandi"
+              ]
+            },
+            {
+              "id": "c12-3-18",
+              "et": "Kohtumiseni!",
+              "en": "See you soon!",
+              "note": "Literally: until we meet. A friendly way to end a card or message.",
+              "cloze": "Kohtumiseni",
+              "hint": "see you (until we meet)",
+              "tags": [
+                "t:writing",
+                "t:greetings"
+              ],
+              "words": [
+                "kohtumine"
+              ]
+            }
+          ],
+          "shadow": [
+            "Kallis Liis! Tervitused Pärnust!",
+            "Eile olime rannas ja sõime restoranis kala.",
+            "Homme sõidame edasi Viljandisse. Kohtumiseni!"
+          ]
+        }
+      ],
+      "dialogue": {
+        "id": "u12-dialogue",
+        "title": "A weekend on Saaremaa",
+        "lines": [
+          {
+            "who": "Mart",
+            "et": "Tere, Hana! Kuidas nädalavahetus oli?",
+            "en": "Hi, Hana! How was the weekend?"
+          },
+          {
+            "who": "Hana",
+            "et": "Väga tore! Ma olin Saaremaal.",
+            "en": "Really nice! I was on Saaremaa."
+          },
+          {
+            "who": "Mart",
+            "et": "Tõesti? Kuidas sa sinna sõitsid?",
+            "en": "Really? How did you get there?"
+          },
+          {
+            "who": "Hana",
+            "et": "Bussiga. Me sõitsime reede õhtul.",
+            "en": "By bus. We went on Friday evening."
+          },
+          {
+            "who": "Mart",
+            "et": "Mida te seal tegite?",
+            "en": "What did you do there?"
+          },
+          {
+            "who": "Hana",
+            "et": "Laupäeval olime rannas. Ilm oli soe ja päike paistis.",
+            "en": "On Saturday we were at the beach. It was warm and the sun was shining."
+          },
+          {
+            "who": "Hana",
+            "et": "Õhtul sõime restoranis kala.",
+            "en": "In the evening we ate fish at a restaurant."
+          },
+          {
+            "who": "Mart",
+            "et": "Kas te käisite ka Kuressaares?",
+            "en": "Did you go to Kuressaare too?"
+          },
+          {
+            "who": "Hana",
+            "et": "Jah, pühapäeval. See on väga ilus väike linn. Ja sina? Mida sina tegid?",
+            "en": "Yes, on Sunday. It's a very pretty little town. And you? What did you do?"
+          },
+          {
+            "who": "Mart",
+            "et": "Mina olin kodus. Laupäeval koristasin ja pühapäeval lugesin.",
+            "en": "I was at home. On Saturday I cleaned, and on Sunday I read."
+          },
+          {
+            "who": "Mart",
+            "et": "Aga järgmisel nädalavahetusel sõidan ma Tartusse.",
+            "en": "But next weekend I'm going to Tartu."
+          },
+          {
+            "who": "Hana",
+            "et": "Mida sa seal teed?",
+            "en": "What will you do there?"
+          },
+          {
+            "who": "Mart",
+            "et": "Minu õel on laupäeval sünnipäev.",
+            "en": "My sister has her birthday on Saturday."
+          },
+          {
+            "who": "Hana",
+            "et": "Ütle talle palju õnne!",
+            "en": "Wish her a happy birthday from me!"
+          },
+          {
+            "who": "Mart",
+            "et": "Aitäh, ütlen! Ja sina? Kas sa jääd siia?",
+            "en": "Thanks, I will! And you? Are you staying here?"
+          },
+          {
+            "who": "Hana",
+            "et": "Jah. Järgmisel nädalal tulevad minu vanemad Jaapanist külla.",
+            "en": "Yes. Next week my parents are coming from Japan to visit."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Where was Hana at the weekend?",
+            "options": [
+              "In Tartu",
+              "On Saaremaa",
+              "At home"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "How did Hana travel?",
+            "options": [
+              "By train",
+              "By car",
+              "By bus"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "What did Mart do on Sunday?",
+            "options": [
+              "He cleaned",
+              "He read",
+              "He went to Tartu"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Why is Mart going to Tartu next weekend?",
+            "options": [
+              "It is his sister's birthday",
+              "He has work there",
+              "He is going to a concert"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Who is coming to visit Hana next week?",
+            "options": [
+              "Her sister",
+              "Her parents",
+              "A friend from Tartu"
+            ],
+            "answer": 1
+          }
+        ]
+      }
     }
   ],
   "tags": {
@@ -7312,10 +11824,17 @@ export const content = {
 export const audio = {
   "Aed on maja taga.": "/audio/0d43822d7983.m4a",
   "Aitäh!": "/audio/a532d540d097.m4a",
+  "Anna mulle see raamat, palun.": "/audio/a317ac2cee94.m4a",
+  "Anna see Omarile.": "/audio/a463834042ed.m4a",
+  "Annal on suur pere.": "/audio/a8074a1df0c3.m4a",
   "Apteek on panga kõrval.": "/audio/93c5f67175cd.m4a",
   "Arve, palun.": "/audio/da763b0b78c0.m4a",
   "Auto on maja ees.": "/audio/107fd82c067a.m4a",
+  "Brasiilias on detsembris suvi.": "/audio/a30a2da7493c.m4a",
   "Bussipeatus on kooli ees.": "/audio/fd76f13923ec.m4a",
+  "Eelmisel aastal elasin ma Mehhikos.": "/audio/a833cffe8e16.m4a",
+  "Eelmisel nädalal õppisin ma palju.": "/audio/7f77201e2009.m4a",
+  "Eesti Vabariigi aastapäev on kahekümne neljandal veebruaril.": "/audio/539d842bdfe6.m4a",
   "Ei, aitäh.": "/audio/c5cd4639ee1f.m4a",
   "Ei, ma ei ole eestlane.": "/audio/a0c60f3756ec.m4a",
   "Ei, ma olen hispaanlane.": "/audio/e3bd85248efb.m4a",
@@ -7323,22 +11842,42 @@ export const audio = {
   "Ei, see on vale.": "/audio/8aa1ae501fec.m4a",
   "Ei, vabandust.": "/audio/eb415d0b7caa.m4a",
   "Ei.": "/audio/6fefdce0b55f.m4a",
+  "Eile olime rannas ja sõime restoranis kala.": "/audio/64eb606eeafd.m4a",
+  "Eile olin ma haige.": "/audio/733289609e24.m4a",
+  "Eile töötasin ma kodus ja õhtul vaatasime filmi.": "/audio/23e8181bf822.m4a",
+  "Eile töötasin ma kodus.": "/audio/b0d3e7a92414.m4a",
+  "Eile õhtul vaatasime filmi.": "/audio/e72989991501.m4a",
   "Eksam on homme.": "/audio/16a609f5cd20.m4a",
   "Ema on köögis ja lapsed on elutoas.": "/audio/310552187f51.m4a",
   "Ema on köögis.": "/audio/71ff10f5362c.m4a",
+  "Ema on turul.": "/audio/6ae946c2825d.m4a",
   "Hall või pruun?": "/audio/3cc31bdbed10.m4a",
   "Hall või pruun? Ma lihtsalt vaatan.": "/audio/523c6d8c1d6b.m4a",
   "Head aega!": "/audio/3d7e9bbd0d06.m4a",
   "Head isu!": "/audio/4eb20b5cdeec.m4a",
+  "Head uut aastat!": "/audio/6d3efbc1142c.m4a",
   "Head ööd!": "/audio/c96db4a88773.m4a",
   "Head ööd! Nägemist!": "/audio/eb23247a30ee.m4a",
+  "Helista emale!": "/audio/9b8bdf79d075.m4a",
+  "Helista mulle!": "/audio/fe39c211bb0c.m4a",
   "Hetk, palun.": "/audio/fcdecc46cd59.m4a",
   "Homme on eksam.": "/audio/bf0eb98e1782.m4a",
+  "Homme on esimene juuni.": "/audio/8b6067d3740d.m4a",
+  "Homme on teisipäev.": "/audio/6b178e87f99e.m4a",
+  "Homme sõidame edasi Viljandisse.": "/audio/708d15fe4f38.m4a",
+  "Homme sõidame edasi Viljandisse. Kohtumiseni!": "/audio/5e0642ff2bd8.m4a",
+  "Homme sõidame rongiga Tallinnasse.": "/audio/369475c14c0a.m4a",
+  "Homme sõidan ma Tartusse.": "/audio/93054ac60567.m4a",
+  "Homme sõidan ma rongiga Tartusse.": "/audio/bd839abb8c52.m4a",
+  "Häid jõule!": "/audio/4e1d6d4563bb.m4a",
   "Hästi, aitäh!": "/audio/cd1b63e7159b.m4a",
+  "Ilm oli väga ilus.": "/audio/c018d847e299.m4a",
   "Ilma suhkruta, palun.": "/audio/0ebf1c18e3e4.m4a",
   "Ilusad lilled!": "/audio/5b9337a95871.m4a",
   "Ja sina?": "/audio/e0e5f482a011.m4a",
   "Ja teie?": "/audio/92485e94a2d7.m4a",
+  "Jaanipäev on kahekümne neljandal juunil.": "/audio/5e2aca6356c0.m4a",
+  "Jah, meeldib.": "/audio/73f35aff1270.m4a",
   "Jah, muidugi.": "/audio/8840d0b46293.m4a",
   "Jah, natuke.": "/audio/38b5a15c8bb9.m4a",
   "Jah, olen.": "/audio/5540cdbd24a8.m4a",
@@ -7347,9 +11886,16 @@ export const audio = {
   "Jah, palun. Ei, aitäh.": "/audio/4e104c9e58f9.m4a",
   "Jah, see on minu kott.": "/audio/48c4dd9b2f76.m4a",
   "Jah.": "/audio/4f39463082b7.m4a",
+  "Järgmisel aastal elan ma Tallinnas.": "/audio/cda7d569e752.m4a",
+  "Järgmisel nädalal on mul puhkus.": "/audio/36edc771baad.m4a",
+  "Järgmisel nädalal on mul puhkus. Näeme!": "/audio/ec2aa08d5cb3.m4a",
+  "Jõulud on detsembris.": "/audio/85f850024137.m4a",
   "Kaasa, palun.": "/audio/225627995d40.m4a",
   "Kahjuks mitte.": "/audio/537999343a62.m4a",
   "Kaks kohvi, palun.": "/audio/194aea598389.m4a",
+  "Kallis Liis!": "/audio/25b765c55e5c.m4a",
+  "Kallis Liis! Tervitused Pärnust!": "/audio/1365f0218691.m4a",
+  "Kanadas on talv väga külm.": "/audio/5d1862792e21.m4a",
   "Kas kõik on selge?": "/audio/37c5880ea596.m4a",
   "Kas kõik on selge? Jah, kõik on selge.": "/audio/f232f366a295.m4a",
   "Kas ma pean kohe maksma?": "/audio/cf05fcedc367.m4a",
@@ -7357,13 +11903,18 @@ export const audio = {
   "Kas ma saan aidata?": "/audio/62267f6b12a0.m4a",
   "Kas ma saan kaardiga maksta?": "/audio/df17c5aa0b34.m4a",
   "Kas ma võin siin istuda?": "/audio/9404ae483868.m4a",
+  "Kas ma võin teile helistada?": "/audio/454cf4cf69b0.m4a",
   "Kas need on sinu raamatud?": "/audio/93b7b09b238c.m4a",
+  "Kas sa magasid hästi?": "/audio/edd818c079c8.m4a",
   "Kas sa oled eestlane?": "/audio/b9b72aaa97b2.m4a",
   "Kas sa oled eestlane? Ei, ma olen hispaanlane.": "/audio/6f859d7e5e1b.m4a",
   "Kas sa oskad süüa teha?": "/audio/4bae52cf814a.m4a",
   "Kas sa saad hiljem helistada?": "/audio/32e6d11286c8.m4a",
+  "Kas sa saad mind aidata?": "/audio/8201f2dd29cd.m4a",
   "Kas sa tahad filmi vaadata?": "/audio/b80212aaa004.m4a",
   "Kas sa tuled ka?": "/audio/7afac4f17384.m4a",
+  "Kas sa tuled peole?": "/audio/03ed43564e5a.m4a",
+  "Kas sa tunned teda?": "/audio/fc2dcd589986.m4a",
   "Kas see buss läheb kesklinna?": "/audio/fd04715fe4ab.m4a",
   "Kas see on kaugel?": "/audio/83145443e5f8.m4a",
   "Kas see on lihaga?": "/audio/ec337ba8c682.m4a",
@@ -7376,23 +11927,40 @@ export const audio = {
   "Kas see raamat on uus?": "/audio/96627d10ff2e.m4a",
   "Kas siin on vaba?": "/audio/c59db91294e4.m4a",
   "Kas siin on vaba? Jah, on.": "/audio/5e221cbb64c7.m4a",
+  "Kas sul on lemmikloom?": "/audio/c808077f804a.m4a",
+  "Kas sul on palav?": "/audio/22f47791ee16.m4a",
+  "Kas sul on pliiats?": "/audio/5ac75a299c5e.m4a",
+  "Kas sulle meeldib tee?": "/audio/98f9a3762ced.m4a",
   "Kas te elate siin?": "/audio/ce9a4273c20e.m4a",
   "Kas te olete tudeng?": "/audio/2b3256318e80.m4a",
   "Kas te räägite inglise keelt?": "/audio/143e1734641a.m4a",
   "Kas te saaksite aeglasemalt rääkida?": "/audio/4f0a74cd51a7.m4a",
   "Kas te saaksite natuke oodata?": "/audio/e480a0455f3e.m4a",
+  "Kas teile meeldib Eesti?": "/audio/a7f86d10cdc2.m4a",
   "Kas täna on vaba laud?": "/audio/aaeddd7bab42.m4a",
   "Kass on laua all.": "/audio/475fad21234b.m4a",
+  "Kell on juba pool üksteist!": "/audio/ba2d7f9bc34d.m4a",
+  "Kell on kolm.": "/audio/6f8dcdda4c3c.m4a",
+  "Kell on kolmveerand kümme.": "/audio/f46d6a4f10ae.m4a",
+  "Kell on pool kolm.": "/audio/bd26d535084f.m4a",
+  "Kell on täpselt kaksteist.": "/audio/4599d675fdca.m4a",
+  "Kell on veerand kaheksa.": "/audio/d03b953e77c4.m4a",
   "Kelle kott see on?": "/audio/093dad39f788.m4a",
   "Kelle kott see on? See on minu oma.": "/audio/d911830c88e6.m4a",
+  "Kellel on võti?": "/audio/8bb63939b078.m4a",
   "Kes see on?": "/audio/31a849b12453.m4a",
   "Kes see on? See on minu kolleeg Ahmed.": "/audio/2c80dacbdac6.m4a",
   "Kilo suhkrut, palun.": "/audio/7e07121ead62.m4a",
+  "Kirjuta mulle!": "/audio/5bc7d5cb91ea.m4a",
+  "Kohtumiseni!": "/audio/c9380a406e13.m4a",
   "Kohv piimaga, ilma suhkruta.": "/audio/f9c59f7aae33.m4a",
   "Kohv piimaga.": "/audio/91602c3e66cb.m4a",
   "Kokku kaheksa eurot viiskümmend.": "/audio/d424495c3701.m4a",
   "Kollased mütsid on odavad.": "/audio/47f67cc9fbc3.m4a",
   "Kolm teed, palun.": "/audio/0e26caf2bebd.m4a",
+  "Kontsert algab kell seitse.": "/audio/003b5ae57bbc.m4a",
+  "Kontsert algas kell seitse.": "/audio/150b5c9d3b35.m4a",
+  "Kontsert on üheksandal mail.": "/audio/a146ddb61083.m4a",
   "Kotid on seal.": "/audio/116c437f8bbd.m4a",
   "Kotid on suured ja rasked.": "/audio/981011efa3b9.m4a",
   "Kott on tooli kõrval.": "/audio/c8177921cab5.m4a",
@@ -7404,6 +11972,7 @@ export const audio = {
   "Kui vana ta on? Ta on kuus aastat vana.": "/audio/a33cb2b77fe9.m4a",
   "Kuidas läheb?": "/audio/948c205a9587.m4a",
   "Kuidas läheb? Hästi, aitäh!": "/audio/9340995e9e97.m4a",
+  "Kuidas reis oli?": "/audio/fcc90e8224d0.m4a",
   "Kuidas see eesti keeles on?": "/audio/f2253ef60585.m4a",
   "Kuidas, palun?": "/audio/e0afbaf6dae4.m4a",
   "Kus on bussipeatus?": "/audio/a16693fc2e35.m4a",
@@ -7420,10 +11989,17 @@ export const audio = {
   "Kust sa pärit oled? Ma olen pärit Austraaliast.": "/audio/98a69c750a56.m4a",
   "Kust sa tuled?": "/audio/3bedd7a5e418.m4a",
   "Kust sa tuled? Ma tulen ülikoolist.": "/audio/54f670683d95.m4a",
+  "Kuula mind!": "/audio/9312d5d372f1.m4a",
   "Kuulake, palun.": "/audio/05e1c6a4e440.m4a",
   "Lapsed lähevad kooli.": "/audio/3065717034a6.m4a",
+  "Lapsed mängisid õues.": "/audio/29d076b6bb45.m4a",
   "Lapsed on elutoas.": "/audio/d0e1e4f086e9.m4a",
   "Lapsed on kodus.": "/audio/f1ed7e6fb37e.m4a",
+  "Laupäev ja pühapäev on vabad päevad.": "/audio/1b00f69ebb5d.m4a",
+  "Laupäeval lähen ma turule.": "/audio/bd113e58ccf6.m4a",
+  "Laupäeval läksime me randa.": "/audio/b9d5ee8f1f66.m4a",
+  "Ma armastan sind.": "/audio/4f24c0c6212c.m4a",
+  "Ma armastan šokolaadi!": "/audio/696244740715.m4a",
   "Ma ei joo kohvi.": "/audio/ef0eda040700.m4a",
   "Ma ei joo kohvi. Ma joon teed.": "/audio/900d6858999c.m4a",
   "Ma ei oska tantsida.": "/audio/cf858bbf13b9.m4a",
@@ -7439,12 +12015,19 @@ export const audio = {
   "Ma elan Tartus.": "/audio/9953b8603429.m4a",
   "Ma elan koos sõbraga.": "/audio/2459ebf396f1.m4a",
   "Ma elan siin.": "/audio/dd61e17d9f14.m4a",
+  "Ma helistan sulle hiljem.": "/audio/a0c02c58f249.m4a",
+  "Ma helistan sulle hiljem. Ütle talle tervist!": "/audio/a456cc9a18f2.m4a",
+  "Ma joon hommikul kohvi.": "/audio/f323a79b3e3c.m4a",
   "Ma joon kohvi.": "/audio/ad3a067fb436.m4a",
+  "Ma jään nädalavahetusel koju.": "/audio/34b8eb1da81a.m4a",
+  "Ma kirjutan sulle homme.": "/audio/8bca8ea89b7f.m4a",
+  "Ma kirjutasin emale kirja.": "/audio/c056209ad1ea.m4a",
   "Ma lihtsalt vaatan.": "/audio/6cbc56fd451a.m4a",
   "Ma lähen koju.": "/audio/d54a523509ab.m4a",
   "Ma lähen magama.": "/audio/1d5d6a60cf5f.m4a",
   "Ma lähen poodi.": "/audio/2539a1a3e9fc.m4a",
   "Ma lähen poodi. Kas sa tuled ka?": "/audio/cedb15eb20b2.m4a",
+  "Ma lähen tööle.": "/audio/f2da78d28db1.m4a",
   "Ma lähen ülikooli.": "/audio/4e8e61c1151f.m4a",
   "Ma maksan kaardiga.": "/audio/4ce67bad285a.m4a",
   "Ma olen arst.": "/audio/5d7230882247.m4a",
@@ -7452,19 +12035,26 @@ export const audio = {
   "Ma olen kanadalane.": "/audio/6401a786b4fd.m4a",
   "Ma olen kodus.": "/audio/5d5d7b7b7f66.m4a",
   "Ma olen poes.": "/audio/236018f6a39b.m4a",
+  "Ma olen praegu tööl.": "/audio/ddd0b8db6f1d.m4a",
+  "Ma olen praegu tööl. Ema on turul.": "/audio/410c6b62d213.m4a",
   "Ma olen pärit Austraaliast.": "/audio/f4e60bd321ef.m4a",
   "Ma olen pärit Indiast, aga ma elan siin.": "/audio/a401155a17f9.m4a",
   "Ma olen teie õpetaja.": "/audio/3026c559ccb3.m4a",
   "Ma olen tudeng.": "/audio/259977fb78cc.m4a",
   "Ma olen tudeng. Ta on õpetaja.": "/audio/e4ea8c8c5580.m4a",
+  "Ma olen väga väsinud.": "/audio/3a73bf803c29.m4a",
   "Ma ootan siin.": "/audio/e27cd66eafb2.m4a",
+  "Ma ootan sind.": "/audio/dba1e4568fc8.m4a",
+  "Ma ootan sind. Kas sa tuled?": "/audio/00f98811d315.m4a",
   "Ma ootan ukse juures.": "/audio/39af76e3f51d.m4a",
+  "Ma ootasin sind pool tundi.": "/audio/b1fb6ca0f5ac.m4a",
   "Ma oskan ujuda, aga ma ei oska tantsida.": "/audio/dc324ddc7370.m4a",
   "Ma oskan ujuda.": "/audio/275fc94f5560.m4a",
   "Ma otsin juustu.": "/audio/0dfe149272c1.m4a",
   "Ma pean täna töötama.": "/audio/c73ba277377b.m4a",
   "Ma pean õppima.": "/audio/6a039ae21b36.m4a",
   "Ma räägin natuke eesti keelt.": "/audio/a71d2eacfac0.m4a",
+  "Ma sain sõbralt kirja.": "/audio/cbb2f37834e3.m4a",
   "Ma sooviksin vett.": "/audio/358c91a49117.m4a",
   "Ma söön kodus.": "/audio/878182454761.m4a",
   "Ma söön leiba ja juustu.": "/audio/3cd6df1e1fef.m4a",
@@ -7477,58 +12067,127 @@ export const audio = {
   "Ma tahan täna välja minna.": "/audio/42aabe4c9914.m4a",
   "Ma tulen kohe.": "/audio/4d5ce9958bbc.m4a",
   "Ma tulen poest.": "/audio/e897fe1a93b3.m4a",
+  "Ma töötan esmaspäeval ja teisipäeval.": "/audio/72f6e9a28cec.m4a",
+  "Ma ärkan kell seitse hommikul.": "/audio/0c3014bebe47.m4a",
   "Ma ärkan vara ja söön kodus.": "/audio/504dd2741ffb.m4a",
   "Ma ärkan vara.": "/audio/b36266b7b22b.m4a",
   "Ma õpin Tartu Ülikoolis.": "/audio/89763fcd4bcb.m4a",
   "Ma õpin eesti keelt.": "/audio/ccd4156e0d85.m4a",
+  "Ma õpin iga päev eesti keelt.": "/audio/d463a860ef53.m4a",
+  "Mais on juba soe.": "/audio/71ce32d5967c.m4a",
+  "Me jalutasime pargis.": "/audio/8c23e69b706e.m4a",
   "Me läheme kinno.": "/audio/a9abff50b8ed.m4a",
   "Me läheme kohvikusse.": "/audio/a249d094c522.m4a",
+  "Me läheme turule.": "/audio/b4e9e5b47fa6.m4a",
   "Me läheme ujuma.": "/audio/f130a76ad732.m4a",
   "Me läheme ujuma. Tule ka!": "/audio/214d269c0faa.m4a",
   "Me läheme välja.": "/audio/557b8963a0f0.m4a",
   "Me maksame eraldi.": "/audio/76c980eddb64.m4a",
+  "Me nägime metsas põtra.": "/audio/94a8961ddc62.m4a",
   "Me oleme tudengid.": "/audio/ba2bca97f4f5.m4a",
   "Me oleme tudengid. Nad on eestlased.": "/audio/0af5b3f5a802.m4a",
   "Me oleme valmis.": "/audio/2f713b73c871.m4a",
+  "Me olime nädal aega Saaremaal.": "/audio/3645ae29e411.m4a",
+  "Me ootame teid.": "/audio/caeee085e539.m4a",
   "Me peame süüa tegema.": "/audio/b03ad660c08a.m4a",
+  "Me sõime restoranis kala.": "/audio/a51ccf8d4c32.m4a",
   "Me tahame jalgpalli mängida.": "/audio/86496b25b36c.m4a",
   "Me töötame koos.": "/audio/e8d24b78f9a0.m4a",
   "Meeldiv tutvuda!": "/audio/94d219cd950f.m4a",
   "Meeldiv tutvuda! Ja sina?": "/audio/2eca2204cc4a.m4a",
   "Meie õpetaja on eestlane.": "/audio/a6093e8edaec.m4a",
+  "Meil on väike korter.": "/audio/43b38db8d6f8.m4a",
+  "Meile meeldib koos süüa teha.": "/audio/e80aff9989df.m4a",
+  "Mida sa eile tegid?": "/audio/bf6aa9827254.m4a",
+  "Mida sa homme teed?": "/audio/3a058804ae60.m4a",
   "Mida sa tahad teha?": "/audio/089d8bbb34ff.m4a",
   "Mida sa tahad teha? Ma tahan lugeda.": "/audio/8fb0d5f5ae6b.m4a",
   "Mida sa teed?": "/audio/c40751efa907.m4a",
   "Mida sa teed? Ma õpin eesti keelt.": "/audio/eb743f7d80c1.m4a",
   "Mida see tähendab?": "/audio/e1a4455b11ea.m4a",
+  "Mida sulle meeldib teha?": "/audio/8fcab7fbf0f7.m4a",
   "Mida te soovitate?": "/audio/f3ffcd14e5f6.m4a",
   "Mida te soovite?": "/audio/ea1eff213c80.m4a",
   "Mida te soovite? Üks klaas vett, palun.": "/audio/15b7da372360.m4a",
   "Mida te õpite?": "/audio/ef053266459e.m4a",
+  "Millal kontsert algab?": "/audio/5670f4e2cad8.m4a",
+  "Millal kontsert algab? Kontsert algab kell seitse.": "/audio/2f166e853a2c.m4a",
   "Millal on eksam?": "/audio/10125d3d220b.m4a",
   "Millal on eksam? Homme on eksam.": "/audio/b0e41d5dea51.m4a",
+  "Millal su sünnipäev on?": "/audio/ee59ac3e6434.m4a",
   "Mina olen Tom ja tema on Kai.": "/audio/c01203b237e9.m4a",
   "Mina olen inglane, aga tema on šotlane.": "/audio/71233c7e946e.m4a",
   "Mine koju ja puhka!": "/audio/0f6514678286.m4a",
   "Minu ema on õpetaja.": "/audio/47ef77089a4e.m4a",
   "Minu kingad on mustad.": "/audio/3886bc26e93e.m4a",
+  "Minu korter on teisel korrusel.": "/audio/942d16fd68e7.m4a",
   "Minu nimi on Anna.": "/audio/69a37f5fcb22.m4a",
   "Minu number on viis kaks null kuus üheksa kolm neli.": "/audio/9712165516c6.m4a",
+  "Minu sõber elab Saaremaal.": "/audio/887b18d31279.m4a",
+  "Minu sõber tuleb ülehomme Nigeeriast külla.": "/audio/4d7aa894affd.m4a",
+  "Minu sünnipäev on kolmandal märtsil.": "/audio/639d1ea07372.m4a",
   "Minu telefon on vana.": "/audio/7faaa55ede74.m4a",
+  "Minu vend tuli eile Kanadast.": "/audio/da1692d15ffd.m4a",
   "Minu venna nimi on Jaan.": "/audio/958313366a82.m4a",
+  "Minu õe sünnipäev on kahekümnendal juulil.": "/audio/fd192bfefa08.m4a",
   "Minu õe tuba on väike.": "/audio/02013ee6d4ee.m4a",
+  "Minu õel on uus auto.": "/audio/da4a956d559f.m4a",
+  "Minu õele meeldivad kassid.": "/audio/64565cd75f68.m4a",
+  "Mis ilm täna on?": "/audio/6bba7113f726.m4a",
+  "Mis ilm täna on? Sajab lund.": "/audio/f98de5418ea7.m4a",
+  "Mis kell buss homme läheb?": "/audio/d4488f253c47.m4a",
+  "Mis kell film algab?": "/audio/4c14d060e83e.m4a",
+  "Mis kell on?": "/audio/ed9a86aa5182.m4a",
+  "Mis kell on? Kell on pool kolm.": "/audio/2f8d961b6525.m4a",
+  "Mis kuupäev täna on?": "/audio/5e7e807fc006.m4a",
+  "Mis kuupäev täna on? Täna on viies mai.": "/audio/a0ed5c52811c.m4a",
   "Mis need on?": "/audio/62ae1a0c00a1.m4a",
+  "Mis päev täna on?": "/audio/3ee8b55b1ece.m4a",
+  "Mis päev täna on? Täna on neljapäev, homme on reede.": "/audio/c8cdad5269c8.m4a",
   "Mis see on?": "/audio/a70eab550ad0.m4a",
   "Mis sinu nimi on?": "/audio/77c4787a1da0.m4a",
   "Mis su telefoninumber on?": "/audio/d5468f239f92.m4a",
   "Mis su telefoninumber on? Viis kaks null kuus.": "/audio/87fd0d98550f.m4a",
+  "Mis sul viga on?": "/audio/dec185fb4c28.m4a",
+  "Mis sul viga on? Mul valutab pea.": "/audio/345fe628a0dd.m4a",
   "Mis teie nimi on?": "/audio/edbd202c58c0.m4a",
   "Mis teie nimi on? Minu nimi on Priya.": "/audio/701041f0f1da.m4a",
   "Mis värvi see on?": "/audio/aa5df1556fba.m4a",
   "Mis värvi see on? See on sinine.": "/audio/d1f0c791bb82.m4a",
+  "Mitmendal mail kontsert on?": "/audio/e4db41a32c44.m4a",
   "Mitu inimest?": "/audio/e3f5ce9849e4.m4a",
+  "Mul ei ole autot.": "/audio/e3f42c5bb876.m4a",
+  "Mul ei ole kella.": "/audio/b38c8117a310.m4a",
+  "Mul on hea meel!": "/audio/301f8c2ef45a.m4a",
+  "Mul on igav.": "/audio/889dbf1964fa.m4a",
+  "Mul on kaks last.": "/audio/12122a7b2dfb.m4a",
+  "Mul on koer.": "/audio/8e203ff440f7.m4a",
+  "Mul on koer. Kas sul on lemmikloom?": "/audio/5131eb2ca689.m4a",
+  "Mul on külm ja mul on nälg.": "/audio/a3401eccb2da.m4a",
+  "Mul on külm.": "/audio/ab7dcc49be64.m4a",
+  "Mul on küsimus.": "/audio/c651600520e5.m4a",
+  "Mul on nälg.": "/audio/73e5e9e124a4.m4a",
+  "Mul on paha olla.": "/audio/0b211c2ba2dc.m4a",
+  "Mul on palavik.": "/audio/f2c8c088446b.m4a",
+  "Mul on vend ja õde.": "/audio/27e2282138ba.m4a",
+  "Mul on väga kahju.": "/audio/b60a28d1d571.m4a",
+  "Mul on väga kahju. Paranemist!": "/audio/329d420be99a.m4a",
+  "Mul pole aega.": "/audio/ac367f2fd6ac.m4a",
+  "Mul valutab kõht.": "/audio/be6c5fcfde09.m4a",
+  "Mul valutab pea.": "/audio/71ca9ec2fb75.m4a",
+  "Mul valutavad jalad.": "/audio/cafa2d5540a6.m4a",
+  "Mulle ei meeldi kala.": "/audio/7af4bffef853.m4a",
+  "Mulle meeldib kohv.": "/audio/7b229c1eb46f.m4a",
+  "Mulle meeldib kohv. Kas sulle meeldib tee?": "/audio/dbb9caa3c374.m4a",
+  "Mulle meeldib lugeda ja muusikat kuulata.": "/audio/1dabe9aaae63.m4a",
+  "Mulle meeldib suvi, aga talv on siin pikk ja pime.": "/audio/ff4f5b4aada8.m4a",
+  "Mulle meeldib suvi.": "/audio/1c6aea57bf76.m4a",
+  "Mulle meeldib ujuda.": "/audio/c799517fc259.m4a",
+  "Mulle meeldivad koerad.": "/audio/5542265f66d8.m4a",
+  "Nad elasid kaks aastat Soomes.": "/audio/b82465060997.m4a",
   "Nad on Soomest.": "/audio/c3f6d401e8be.m4a",
   "Nad on eestlased.": "/audio/e10e7f966cc3.m4a",
+  "Nad on kontserdil.": "/audio/f57e4e941f13.m4a",
   "Nad on siin.": "/audio/155f2e7528b7.m4a",
   "Nad tahavad muusikat kuulata.": "/audio/f47ca87f94c3.m4a",
   "Nad tulevad homme.": "/audio/5307e0f5bbd7.m4a",
@@ -7537,10 +12196,16 @@ export const audio = {
   "Need raamatud on uued.": "/audio/1cd681e41851.m4a",
   "Need raamatud on uued. See on liiga kallis.": "/audio/21746816ecd0.m4a",
   "Need sokid on rohelised.": "/audio/cb92482ec062.m4a",
+  "Neil on maja maal.": "/audio/8794191ef007.m4a",
+  "Nädalas on seitse päeva.": "/audio/2cea48de7ba5.m4a",
+  "Nädalavahetusel lähen ma matkama.": "/audio/65ae06560c8e.m4a",
+  "Nädalavahetusel lähen ma matkama. Kas sa tuled ka?": "/audio/2a09a34b7089.m4a",
+  "Näeme järgmisel nädalal!": "/audio/0c43add6896f.m4a",
   "Nägemist!": "/audio/53421cdbf694.m4a",
   "Oled sa valmis?": "/audio/729a595c58ea.m4a",
   "Oota natuke!": "/audio/5c1873c915fd.m4a",
   "Oota natuke! Vaata, buss tuleb!": "/audio/7ff3c0250970.m4a",
+  "Palju õnne!": "/audio/7f7acaadc67f.m4a",
   "Palun aeglasemalt.": "/audio/cb445a2370ea.m4a",
   "Palun istuge.": "/audio/fef9ee892f8b.m4a",
   "Palun korrake.": "/audio/a7b44895121f.m4a",
@@ -7548,20 +12213,32 @@ export const audio = {
   "Palun rääkige aeglasemalt.": "/audio/49aeb6c2c5c1.m4a",
   "Palun väga!": "/audio/d188f44a7055.m4a",
   "Palun!": "/audio/baff9b55b4d5.m4a",
+  "Pane müts pähe!": "/audio/f626f7b9375b.m4a",
   "Pane piim külmkappi.": "/audio/e3d3b286d1a5.m4a",
+  "Pane tass lauale, palun.": "/audio/56f1771591c0.m4a",
+  "Pane tass lauale.": "/audio/32b90441ea49.m4a",
+  "Paranemist!": "/audio/c6ba695d36de.m4a",
   "Piim on külmkapis.": "/audio/cd029635cdc7.m4a",
   "Piima pole.": "/audio/14154055ca7c.m4a",
+  "Pilt on seinal.": "/audio/3c46765fa0ab.m4a",
   "Poed on täna kinni.": "/audio/9c9d9d2381ad.m4a",
   "Pole probleemi.": "/audio/1cdcd135e34f.m4a",
   "Pood ei ole kaugel.": "/audio/9922df7127c8.m4a",
   "Pood on nurga taga.": "/audio/e10d234af4a5.m4a",
   "Pood on nurga taga. See ei ole kaugel.": "/audio/61f6f6dfce73.m4a",
   "Punane kleit on väga ilus.": "/audio/0a82306df52d.m4a",
+  "Päike paistab.": "/audio/953ba08e3ff1.m4a",
+  "Raamat on laual.": "/audio/38cd25b727a1.m4a",
+  "Reedel on meil pidu.": "/audio/f274a0bcf1ab.m4a",
+  "Reis oli väga tore.": "/audio/97efca5bba64.m4a",
   "Rong Tallinnasse.": "/audio/43e62673a9cf.m4a",
   "Räägi aeglasemalt, palun.": "/audio/ba99f583891d.m4a",
   "Sa ei pea ootama.": "/audio/119a8451fb04.m4a",
   "Sa oled väga tubli!": "/audio/0328fa218bc5.m4a",
   "Sa räägid hästi eesti keelt.": "/audio/7e6ab4a4ea52.m4a",
+  "Sajab lund.": "/audio/a9c1b36f8d19.m4a",
+  "Sajab vihma.": "/audio/e8e0276be558.m4a",
+  "See film meeldib mulle väga.": "/audio/b5ad5206079f.m4a",
   "See jope on soe.": "/audio/59ae19d9a220.m4a",
   "See kott maksab kolmkümmend eurot.": "/audio/44f3f37cee30.m4a",
   "See kott on väga suur.": "/audio/778f6d0b6047.m4a",
@@ -7570,6 +12247,7 @@ export const audio = {
   "See on Omari kott.": "/audio/f4951e5b77a8.m4a",
   "See on kott. Need on kotid.": "/audio/e2076db4b43c.m4a",
   "See on liiga kallis.": "/audio/14fefd9ba1ec.m4a",
+  "See on minu esimene talv Eestis.": "/audio/5a84ea484690.m4a",
   "See on minu kolleeg Ahmed.": "/audio/9972b42e7200.m4a",
   "See on minu oma.": "/audio/48d9b95953c2.m4a",
   "See on minu raamat.": "/audio/f05bcba3d2ae.m4a",
@@ -7581,25 +12259,42 @@ export const audio = {
   "See on sinine.": "/audio/e917a9aa4687.m4a",
   "See on sõnaraamat.": "/audio/76f8c66bb137.m4a",
   "See on väike, aga hea.": "/audio/d0a2e297d43c.m4a",
+  "Siin on soe ja päike paistab.": "/audio/c57e3dd58f34.m4a",
   "Siin või kaasa?": "/audio/9ec84657052d.m4a",
   "Siin või kaasa? Kaasa, palun.": "/audio/0f7ed0db840f.m4a",
   "Suur aitäh!": "/audio/f96b68f50f86.m4a",
   "Suur aitäh! Palun väga!": "/audio/58a037b2092c.m4a",
+  "Suvel kavatsen ma Eestis reisida.": "/audio/810c0ac8f173.m4a",
+  "Suvel lähen ma Pärnusse.": "/audio/be320851252b.m4a",
+  "Suvel on siin väga ilus, aga talvel sajab palju lund.": "/audio/3a34627823cf.m4a",
+  "Suvel on siin väga ilus.": "/audio/757414b90fe9.m4a",
+  "Sügis on ilus, aga vihmane.": "/audio/e4f3dfeef1ae.m4a",
   "Ta ei räägi inglise keelt.": "/audio/bc2cbc685c8b.m4a",
   "Ta elab Tallinnas.": "/audio/e25eab35ff56.m4a",
+  "Ta helistas mulle eile.": "/audio/23aea23a123a.m4a",
   "Ta istub minu kõrval.": "/audio/302bc7f1a9e4.m4a",
   "Ta on ameeriklane.": "/audio/c2c88a37c167.m4a",
+  "Ta on koosolekul.": "/audio/c4be1d959e6f.m4a",
   "Ta on kuus aastat vana.": "/audio/d9544a899422.m4a",
   "Ta on minu sõber.": "/audio/e3c1f05b9de4.m4a",
   "Ta on noor.": "/audio/382a1a613c28.m4a",
   "Ta on pikk.": "/audio/0846ae915776.m4a",
   "Ta on pärit Iirimaalt.": "/audio/d70dab4c6ddb.m4a",
+  "Ta on täna haige.": "/audio/cdafec32aeab.m4a",
   "Ta on õpetaja.": "/audio/7462849caf76.m4a",
   "Ta oskab hästi laulda.": "/audio/6ea550b184ac.m4a",
   "Ta oskab natuke eesti keelt.": "/audio/480c7167eb8a.m4a",
+  "Ta ostis poest leiba.": "/audio/25d831c24f5e.m4a",
   "Ta pole kodus.": "/audio/c2392abad158.m4a",
+  "Ta rääkis mulle Jaapanist.": "/audio/3599575ebde5.m4a",
+  "Ta tuleb töölt.": "/audio/6098338ab5fc.m4a",
   "Ta tuleb vannitoast.": "/audio/8cb73c5bd319.m4a",
   "Ta töötab kodus.": "/audio/627bf51d57d7.m4a",
+  "Tal on kaks kassi.": "/audio/1230bb30643a.m4a",
+  "Talle ei meeldi tantsida.": "/audio/decb6bb674b9.m4a",
+  "Talle meeldib jalgpall.": "/audio/2b4effb7e0c5.m4a",
+  "Talv on siin pikk ja pime.": "/audio/d84bf7e36c94.m4a",
+  "Talvel sajab palju lund.": "/audio/343fdb2c32a4.m4a",
   "Te olete väga lahke.": "/audio/44953f4f9cc4.m4a",
   "Te olete väga lahke. Aitäh!": "/audio/20c57df6ba26.m4a",
   "Tee sidruniga.": "/audio/6926d1a0ac8d.m4a",
@@ -7613,6 +12308,7 @@ export const audio = {
   "Tere!": "/audio/161546eb2ce5.m4a",
   "Tere, kas ma saaksin Mariga rääkida?": "/audio/84aa7337724d.m4a",
   "Tere, kas ma saaksin Mariga rääkida? Hetk, palun.": "/audio/8488d7040dcf.m4a",
+  "Tervitused Pärnust!": "/audio/3b25149f7305.m4a",
   "Tualett on seal.": "/audio/ec041d8751d6.m4a",
   "Tule minuga!": "/audio/4b8396e2428a.m4a",
   "Tule siia!": "/audio/797f7b83a920.m4a",
@@ -7622,22 +12318,42 @@ export const audio = {
   "Tule tuppa! Pane piim külmkappi.": "/audio/f7f984c1a7c7.m4a",
   "Tulge sisse!": "/audio/3faa771f7337.m4a",
   "Tulge sisse! Palun istuge.": "/audio/63778013b5e0.m4a",
+  "Tund lõpeb kell pool kaks.": "/audio/8b9fac783c82.m4a",
+  "Täna hommikul jõin ma kaks tassi kohvi.": "/audio/d1b1398ef642.m4a",
+  "Täna hommikul ärkasin ma kell kuus.": "/audio/c7024cd5a161.m4a",
+  "Täna on esmaspäev.": "/audio/c247fb5fc6a3.m4a",
+  "Täna on ilus ilm.": "/audio/4cfd3b3765f5.m4a",
+  "Täna on kakskümmend kraadi sooja.": "/audio/ed8043f82423.m4a",
+  "Täna on kolmas oktoober.": "/audio/e675f82df005.m4a",
+  "Täna on neljapäev, homme on reede.": "/audio/51462b01bf02.m4a",
+  "Täna on soe.": "/audio/b0840d17ac81.m4a",
+  "Täna on viies mai.": "/audio/f5a4db39c412.m4a",
+  "Täna on väga tuuline.": "/audio/edd9ddc999f4.m4a",
+  "Täna õhtul lähen ma kinno.": "/audio/b01f9402bbf3.m4a",
   "Tänan!": "/audio/8af4f18912a7.m4a",
   "Tšau!": "/audio/0c6cdaacc839.m4a",
   "Vaata, buss tuleb!": "/audio/56f00411f53b.m4a",
   "Vabandust!": "/audio/4ab7e48c327c.m4a",
   "Vabandust! Pole probleemi.": "/audio/1e158e8a2a17.m4a",
   "Vabandust, ma ei saa aru. Palun korrake.": "/audio/fefd8473ba6b.m4a",
+  "Vabandust, mul pole aega.": "/audio/d7a4702a9847.m4a",
   "Valge särk on liiga väike.": "/audio/2533839cb08f.m4a",
+  "Varsti on suvi!": "/audio/6c45b301e684.m4a",
   "Veel kord, palun.": "/audio/08977b04da46.m4a",
   "Väga meeldiv!": "/audio/a2f888c95586.m4a",
+  "Väljas on külm.": "/audio/cde03c81e1c8.m4a",
+  "Väljas on viis kraadi külma.": "/audio/a78f82f1266b.m4a",
+  "Väljas on viis kraadi külma. Pane müts pähe!": "/audio/f288bdeb3c66.m4a",
+  "Võta võtmed laualt.": "/audio/42d9a3820cd8.m4a",
   "Võtmed on laua peal.": "/audio/a411307ab915.m4a",
   "Võtmed on siin.": "/audio/8fb669b2d79d.m4a",
   "ala": "/audio/fe91a59bca42.m4a",
   "all": "/audio/f8daaff6c620.m4a",
   "hall": "/audio/95e5093c28c8.m4a",
   "häll": "/audio/c984b328f077.m4a",
+  "jaama": "/audio/c67a2941adc8.m4a",
   "jalg": "/audio/274767ff868b.m4a",
+  "jama": "/audio/066a94ed3389.m4a",
   "just": "/audio/e08f6a3dd205.m4a",
   "juust": "/audio/d146baec91a5.m4a",
   "jälg": "/audio/5ac18bbcdbe2.m4a",
@@ -7652,6 +12368,7 @@ export const audio = {
   "kana": "/audio/d0f1f1dca7f6.m4a",
   "kanna": "/audio/55f2acfa86f5.m4a",
   "kapi": "/audio/868fb09ba13e.m4a",
+  "kapp": "/audio/5211af6cc5ed.m4a",
   "kari": "/audio/82debc5a2a8e.m4a",
   "karu": "/audio/60df7ef69d1c.m4a",
   "kas": "/audio/4366acd372ca.m4a",
@@ -7667,24 +12384,37 @@ export const audio = {
   "kook": "/audio/6a62f031c75b.m4a",
   "kooki": "/audio/23fa7c07caa2.m4a",
   "kooli": "/audio/abc4c33ab64e.m4a",
+  "korts": "/audio/254c50576571.m4a",
   "korv": "/audio/a3e741444bb8.m4a",
   "kuld": "/audio/c2b53c39732e.m4a",
   "kulm": "/audio/fcc6b9ad54d9.m4a",
   "kult": "/audio/e884b55d192f.m4a",
+  "kurg": "/audio/13fc9683483c.m4a",
+  "kurk": "/audio/3708c901b27d.m4a",
   "kus": "/audio/3b0a8c8175d0.m4a",
   "kuus": "/audio/c5b5cf4b9047.m4a",
+  "käpp": "/audio/8719a8772694.m4a",
   "käru": "/audio/6d9ea53444c1.m4a",
   "kõht": "/audio/091b8365e0b2.m4a",
+  "kõrts": "/audio/664f3c67a00a.m4a",
   "kõrv": "/audio/81e517e2446c.m4a",
   "köök": "/audio/b710bc8aab65.m4a",
   "külm": "/audio/fd7897308a46.m4a",
   "laud": "/audio/13728c3e56d8.m4a",
   "laut": "/audio/62c841a332c6.m4a",
+  "liik": "/audio/013a3f67516e.m4a",
   "lina": "/audio/ff0e93e00b2f.m4a",
+  "lind": "/audio/cc1430481903.m4a",
   "linna": "/audio/4721aa162fa3.m4a",
   "lohe": "/audio/c7d231f68420.m4a",
+  "loik": "/audio/bd68c02e695b.m4a",
   "loll": "/audio/18e97f8166b5.m4a",
+  "lugu": "/audio/a8563a18f66c.m4a",
+  "luku": "/audio/a82c57931948.m4a",
+  "lume": "/audio/a294b970296b.m4a",
+  "lumme": "/audio/ac46b4c01627.m4a",
   "lõhe": "/audio/431d6e6f8c43.m4a",
+  "lõik": "/audio/ee88a2737ca0.m4a",
   "ma": "/audio/0e238388ea82.m4a",
   "ma olen": "/audio/b3b9ed8c71f3.m4a",
   "maa": "/audio/12a5482a026f.m4a",
@@ -7695,11 +12425,18 @@ export const audio = {
   "mee": "/audio/06df1f5c0a92.m4a",
   "mina": "/audio/062b2f5bdafa.m4a",
   "minna": "/audio/735a7566ddd5.m4a",
+  "mul": "/audio/10ded2ef2ff3.m4a",
   "mure": "/audio/b49ad23320d8.m4a",
   "murre": "/audio/d4eb5ab3f161.m4a",
+  "muul": "/audio/77b650e7ab0a.m4a",
   "nad on": "/audio/30d70f8917ff.m4a",
   "neli, viis, kuus": "/audio/88b372f8b615.m4a",
+  "onn": "/audio/add06c5caa8c.m4a",
+  "pang": "/audio/9ebbdc09cac7.m4a",
+  "pank": "/audio/355c635ab49a.m4a",
   "raud": "/audio/670ff7190017.m4a",
+  "riik": "/audio/756485ea169d.m4a",
+  "rind": "/audio/a2ff7c227684.m4a",
   "roll": "/audio/8445cf7749e0.m4a",
   "sa": "/audio/12f2b5f551df.m4a",
   "sa oled": "/audio/29d6cee1c35f.m4a",
@@ -7708,17 +12445,25 @@ export const audio = {
   "saal": "/audio/20bb9302eac8.m4a",
   "saar": "/audio/80fe280b71e3.m4a",
   "sada": "/audio/80e878649306.m4a",
+  "sade": "/audio/4f27f1d4a4ad.m4a",
+  "sai": "/audio/8f4eb3c6d635.m4a",
+  "sang": "/audio/679252eb3168.m4a",
   "seitse, kaheksa": "/audio/a24e41bed09f.m4a",
   "sild": "/audio/169d05971f13.m4a",
   "silt": "/audio/b447a1173ca3.m4a",
   "sina": "/audio/bf389ef623c1.m4a",
   "sinna": "/audio/5225dbce203b.m4a",
   "soo": "/audio/a61a3bb0f311.m4a",
+  "sule": "/audio/ed74c8a938b7.m4a",
+  "sulle": "/audio/1a2910d70478.m4a",
   "supi": "/audio/72fffbbdfb6d.m4a",
   "suppi": "/audio/9ce973cd67d7.m4a",
   "suu": "/audio/de615f7092be.m4a",
+  "säde": "/audio/cdba271b9168.m4a",
+  "säng": "/audio/67a34c34da95.m4a",
   "säär": "/audio/4f1cb836334e.m4a",
   "sõbra": "/audio/dedcd45ddbde.m4a",
+  "sõi": "/audio/f95d55ac69c5.m4a",
   "sõpra": "/audio/46c4c68cd063.m4a",
   "söö": "/audio/eb3ca89b3e56.m4a",
   "süü": "/audio/e11fcd38d6d8.m4a",
@@ -7727,6 +12472,10 @@ export const audio = {
   "te": "/audio/6e878ac541ac.m4a",
   "te olete": "/audio/a622ce24ac7e.m4a",
   "tee": "/audio/744bf5852db3.m4a",
+  "teema": "/audio/93231ba7bc19.m4a",
+  "tegi": "/audio/4dda9822889d.m4a",
+  "teki": "/audio/4dc1e250bd42.m4a",
+  "tema": "/audio/550d830901d0.m4a",
   "too": "/audio/362298463fd9.m4a",
   "toru": "/audio/c48e187ea38d.m4a",
   "tuba": "/audio/c8c249bcbee6.m4a",
@@ -7734,6 +12483,8 @@ export const audio = {
   "tuli": "/audio/56034000b325.m4a",
   "tulle": "/audio/8268268591ae.m4a",
   "tuppa": "/audio/eea0936203a0.m4a",
+  "tuuba": "/audio/9a3396ea5cd5.m4a",
+  "tuule": "/audio/e32e45649837.m4a",
   "tähtis": "/audio/ebdfbe728b18.m4a",
   "tõru": "/audio/127f6a4c38d8.m4a",
   "töö": "/audio/643c1f4f3054.m4a",
@@ -7741,18 +12492,26 @@ export const audio = {
   "uks": "/audio/194e1d3bf9e0.m4a",
   "vahe": "/audio/773a5bba25b0.m4a",
   "vali": "/audio/7f990c01c31b.m4a",
+  "valu": "/audio/f6334c8d45c3.m4a",
   "vana": "/audio/2af500807ad4.m4a",
   "vanna": "/audio/7adf6b821080.m4a",
   "vari": "/audio/812134253b5b.m4a",
+  "varu": "/audio/90900c70a09b.m4a",
   "viiskümmend senti": "/audio/df4b4bea2aa2.m4a",
   "vähe": "/audio/5307d5207af1.m4a",
   "väli": "/audio/8ad2537cf160.m4a",
   "võid": "/audio/30bd61fa3ed6.m4a",
   "võit": "/audio/c4ab02798423.m4a",
+  "Õhtul olen ma kodus.": "/audio/a0ba0764f107.m4a",
   "Õunad ja banaanid.": "/audio/7255359a97a9.m4a",
+  "Öösel on väga külm.": "/audio/9ab83a6c0d32.m4a",
   "Üks klaas vett, palun.": "/audio/b52c3847c81b.m4a",
   "Üks kohv ilma piimata.": "/audio/99156585b55f.m4a",
   "Üks kohv, palun.": "/audio/47087b3887fe.m4a",
+  "Üleeile käisin ma kinos.": "/audio/3831a5bbf87d.m4a",
+  "Ülehomme on nädalavahetus!": "/audio/d21d5884088f.m4a",
+  "Ütle talle tervist!": "/audio/35f55b753725.m4a",
+  "õnn": "/audio/33987b9aab64.m4a",
   "üheksa, kümme": "/audio/e9ff821454c9.m4a",
   "üks": "/audio/cd44b0728ff8.m4a",
   "üks, kaks, kolm": "/audio/c8be41a83c6f.m4a",
@@ -7874,6 +12633,76 @@ export const dialogueAudio = {
     "/audio/fe323ce00120.m4a",
     "/audio/c0ac742bcbbc.m4a",
     "/audio/20a29ca6bca3.m4a"
+  ],
+  "u09-dialogue": [
+    "/audio/4c1ecaf61f87.m4a",
+    "/audio/c30e38a27a74.m4a",
+    "/audio/2a92660ed276.m4a",
+    "/audio/334395dfc724.m4a",
+    "/audio/49502ded0e5f.m4a",
+    "/audio/affbb1705960.m4a",
+    "/audio/4e868a6d871e.m4a",
+    "/audio/54c29afb3024.m4a",
+    "/audio/184c3467821d.m4a",
+    "/audio/2a074e6ae1dc.m4a",
+    "/audio/4bd1eb7b47c2.m4a",
+    "/audio/22af8d222f2a.m4a",
+    "/audio/a058288d5420.m4a",
+    "/audio/46ba2f8fdfe1.m4a",
+    "/audio/07508ea06ae5.m4a",
+    "/audio/315373a38f67.m4a"
+  ],
+  "u10-dialogue": [
+    "/audio/3203a5d4b41c.m4a",
+    "/audio/2a43a7495cbd.m4a",
+    "/audio/091a9bc3c3b8.m4a",
+    "/audio/4acf21c1d01c.m4a",
+    "/audio/b9cc1e273a87.m4a",
+    "/audio/712e33f13ac6.m4a",
+    "/audio/4ce6347822b6.m4a",
+    "/audio/2138ab44cf8d.m4a",
+    "/audio/e5890b54c7cd.m4a",
+    "/audio/3048edd6e193.m4a",
+    "/audio/c86ebd0539f3.m4a",
+    "/audio/77639acf4a3d.m4a",
+    "/audio/96f273a0bcc4.m4a",
+    "/audio/e1b3ce224991.m4a",
+    "/audio/0ee18c3beb79.m4a"
+  ],
+  "u11-dialogue": [
+    "/audio/c62dd0f44e7e.m4a",
+    "/audio/82d0fc7da6c7.m4a",
+    "/audio/8f8ad90dc2b6.m4a",
+    "/audio/51ef5fa1bbd5.m4a",
+    "/audio/bf2a07e48c90.m4a",
+    "/audio/075750593ade.m4a",
+    "/audio/7cb9c4b9faea.m4a",
+    "/audio/4de93e7a8ed5.m4a",
+    "/audio/e5eb67b5a75f.m4a",
+    "/audio/4cc8cb57273a.m4a",
+    "/audio/0a7c71c095d6.m4a",
+    "/audio/7638a29b55cb.m4a",
+    "/audio/30f3f94591af.m4a",
+    "/audio/39c66d8d72c4.m4a",
+    "/audio/b66eb402846d.m4a"
+  ],
+  "u12-dialogue": [
+    "/audio/7545087edbb1.m4a",
+    "/audio/d59f4f0f5208.m4a",
+    "/audio/425b4337ba29.m4a",
+    "/audio/2ff78a0fa85b.m4a",
+    "/audio/32a70d42a1c9.m4a",
+    "/audio/11abdf0350ff.m4a",
+    "/audio/34a8d1789395.m4a",
+    "/audio/b2ed40b710b6.m4a",
+    "/audio/95642c7e39c1.m4a",
+    "/audio/cdee1ce2712a.m4a",
+    "/audio/97202b9a99a2.m4a",
+    "/audio/190f3c160a53.m4a",
+    "/audio/1c2d63533238.m4a",
+    "/audio/831418c3f05b.m4a",
+    "/audio/469687529bb1.m4a",
+    "/audio/0c5e9e4dfeac.m4a"
   ]
 } as const satisfies Readonly<
   Record<string, readonly string[]>
