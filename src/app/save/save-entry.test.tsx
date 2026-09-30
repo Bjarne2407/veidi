@@ -58,6 +58,13 @@ describe("save entry", () => {
     expect(screen.getByText(/^Your first 2 phrases/)).toBeTruthy();
   });
 
+  it("does not count a card for a removed item", () => {
+    session({ isAnonymous: true });
+    learned([...LIVE_IDS.slice(0, 2), "d01-02"]);
+    render(<SaveEntry login={false} />);
+    expect(screen.getByText(/^Your first 2 phrases/)).toBeTruthy();
+  });
+
   it.each([0, 1])("falls back to the no-count sentence for a guest with %i", (n) => {
     session({ isAnonymous: true });
     learned(LIVE_IDS.slice(0, n));
@@ -76,6 +83,29 @@ describe("save entry", () => {
     session(null);
     render(<SaveEntry login />);
     expect(screen.getByRole("heading", { name: "Log in" })).toBeTruthy();
+    expect(useProgress).not.toHaveBeenCalled();
+  });
+
+  it("renders nothing while the session is pending", () => {
+    vi.mocked(authClient.useSession).mockReturnValue({
+      data: null,
+      isPending: true,
+    } as unknown as ReturnType<typeof authClient.useSession>);
+    const { container } = render(<SaveEntry login={false} />);
+    expect(container.innerHTML).toBe("");
+  });
+
+  it("shows the no-count screen and loads no progress for a signed-out visitor", () => {
+    session(null);
+    render(<SaveEntry login={false} />);
+    expect(screen.getByText(new RegExp(`^${NO_COUNT}`))).toBeTruthy();
+    expect(useProgress).not.toHaveBeenCalled();
+  });
+
+  it("shows the no-count screen and loads no progress for a saved account", () => {
+    session({ isAnonymous: false });
+    render(<SaveEntry login={false} />);
+    expect(screen.getByText(new RegExp(`^${NO_COUNT}`))).toBeTruthy();
     expect(useProgress).not.toHaveBeenCalled();
   });
 

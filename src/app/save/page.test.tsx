@@ -1,6 +1,9 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { authClient } from "@/client/auth-client";
+import { SAVE_COPY } from "@/components/save-progress/copy";
 
 import SavePage, { generateMetadata } from "./page";
 
@@ -9,6 +12,15 @@ vi.mock("@/components/save-progress/auth-actions", () => ({
   sendCode: vi.fn(),
   verifyCode: vi.fn(),
 }));
+
+vi.mock("@/client/auth-client", () => ({ authClient: { useSession: vi.fn() } }));
+
+beforeEach(() => {
+  vi.mocked(authClient.useSession).mockReturnValue({
+    data: null,
+    isPending: false,
+  } as unknown as ReturnType<typeof authClient.useSession>);
+});
 
 afterEach(cleanup);
 
@@ -28,5 +40,11 @@ describe("save page", () => {
     render(await SavePage(login));
     expect(screen.getByRole("heading", { name: "Log in" })).toBeTruthy();
     expect(screen.queryByText("Not now")).toBeNull();
+  });
+
+  it("shows the Keep your progress heading and Not now in plain mode", async () => {
+    render(await SavePage(plain));
+    expect(screen.getByRole("heading", { name: SAVE_COPY.emailTitle })).toBeTruthy();
+    expect(screen.getByText(SAVE_COPY.notNow)).toBeTruthy();
   });
 });

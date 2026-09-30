@@ -152,5 +152,16 @@ describe("email OTP", () => {
       const users = await db.select().from(user);
       expect(users.map((u) => u.email)).toEqual([EMAIL]);
     });
+
+    it("answers a wrong code for an unknown email with 400 INVALID_OTP, not signup_closed", async () => {
+      await requestFor(UNKNOWN);
+      const code = codeMailedTo(UNKNOWN);
+      const wrong = code === "000000" ? "111111" : "000000";
+      const res = await post("sign-in/email-otp", { email: UNKNOWN, otp: wrong });
+      expect(res.status).toBe(400);
+      expect(((await res.json()) as { code: string }).code).toBe("INVALID_OTP");
+      const users = await db.select().from(user);
+      expect(users.map((u) => u.email)).toEqual([EMAIL]);
+    });
   });
 });
