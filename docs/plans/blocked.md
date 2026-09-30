@@ -9,3 +9,45 @@ Options: …
 Recommendation: …
 State: plan paused | worked around (how)
 ```
+
+## 04 ui-kit · 2026-09-30 03:50
+Question: The font (step 2) has to be applied on `<html>` in `src/app/layout.tsx`, which 04 doesn't own (15 owns the root metadata there).
+Options: a) 04 adds the import and `className` on `<html>` only; b) leave the font unapplied until 15.
+Recommendation: a. Two lines, no overlap with the metadata 15 owns.
+State: worked around (a); 15 should keep the `className` when it edits the file.
+
+## 04 ui-kit · 2026-09-30 04:10
+Question: `--ink-3` (hints, placeholders, labels, footer links) is below WCAG AA 4.5:1 for normal text: light #7C8599 is 3.41 on `--paper`, 3.17 on `--paper-2`; dark #737E95 is 4.26 and 3.80. Axe flags every `--ink-3` text on `/dev/kit` (first: the word-tile hint "Tap the words in order").
+Options: a) keep the spec values and accept the axe findings; b) darken/lighten `--ink-3` to the nearest same-hue value that passes on both paper and paper-2: light #616C83 (4.87 / 4.52), dark #818BA0 (5.06 / 4.52); c) use `--ink-2` for text and keep `--ink-3` for non-text only.
+Recommendation: b. One token change, the look barely moves, and every screen passes AA.
+State: worked around: 04 builds with the spec's `--ink-3`; the kit's axe report lists only these contrast findings until this is decided. Changing it later is one line per theme in `src/app/globals.css`.
+
+## 04 ui-kit · 2026-09-30 05:00
+Question: The living penguin is a button when tappable and needs an accessible name. The mockups have none (the penguin is unnamed, see spec "Still open").
+Options: a) "Penguin"; b) something that says what a tap does, e.g. "Penguin, tap for a word"; c) wait for the beta group's name.
+Recommendation: a for now; switch to the name once the beta group picks one. It's one default prop in `src/components/kit/live-penguin.tsx` (callers can pass `title`).
+State: worked around (a).
+
+## 04 ui-kit · 2026-09-30 05:40
+Question: "Done when" asks `/dev/kit` to show every component in the spec's Components table (26), but the steps list only the shared primitives, and most of the rest are screen parts that plans 08, 11, 12, 13 and 15 build (top bar, answer box, feedback sheet, code input, chips, stats row, footer links…).
+Options: a) 04 builds all 26 in `src/components/kit` (takes steps from 08/11/12/13/15); b) 04 builds the steps' primitives plus the small shared ones nobody owns (Wordmark, Streak badge, Key badge); the kit page lists the rest with the plan that builds them.
+Recommendation: b. No plan's work moves, and each screen plan still composes from the kit.
+State: worked around (b).
+
+## 04 ui-kit · 2026-09-30 06:40
+Question: Spec and round 5 differ on three small sizes: the key badge (`.key`) uses 11 px text and a 6 px radius, and the audio button's "slow" label (`.round`) uses 11 px text. The spec's smallest type step is 0.75rem (12 px) and smallest radius `--r-sm` 12 px.
+Options: a) keep the mockup's 11 px / 6 px (HTML wins) and add them to the spec; b) round to the spec scale (12 px text, 12 px radius).
+Recommendation: a; they're tiny labels on key caps where 12 px looks heavy. The spec gets a line for them.
+State: worked around (a, built from the HTML).
+
+## 04 ui-kit · 2026-09-30 06:40
+Question: The kannel's pure note logic is in `src/client/kannel-notes.ts`, next to `src/client/sound.ts` (the only `src/client` path 04 owns), to keep both under the 300-line limit and testable without Web Audio.
+Options: a) keep the sibling file; b) fold it back into `sound.ts`.
+Recommendation: a. No other plan owns it; plan 14 imports from `sound.ts`.
+State: worked around (a).
+
+## 04 ui-kit · 2026-09-30 06:40
+Question: `/dev/kit` 404s only when the Worker runs with `DEPLOY_ENV=production`. `src/server/env.ts` defaults it to "local", and nothing sets it for the deployed Worker yet (`wrangler.jsonc` has no such var). Without it, the (static, noindex, data-free) kit page would be public.
+Options: a) plan 19 sets `DEPLOY_ENV=production` in the Worker's vars and curls `/dev/kit` for a 404 as part of its deploy check; b) also exclude `src/app/dev/**` from production builds.
+Recommendation: a (plan 19 already needs the var for env validation to require the production secrets).
+State: open for plan 19; 04 has a unit test for the guard.
