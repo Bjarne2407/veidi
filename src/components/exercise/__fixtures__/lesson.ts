@@ -1,0 +1,65 @@
+import type { Lesson } from "@/contracts/content";
+
+export const LESSON_FIXTURE: Lesson = {
+  id: "kas-questions",
+  title: "Asking yes-or-no questions",
+  situation: "Checking whether someone speaks your language.",
+  grammar:
+    "<p>Put <b>kas</b> in front. Nothing else moves.</p>" +
+    '<span class="et">Sa räägid eesti keelt.</span>' +
+    '<span class="arrow" aria-hidden="true">↓</span>' +
+    '<span class="et"><span class="chip">Kas</span> sa räägid eesti keelt?</span>',
+  sound: {
+    note: "<p>The letter <b>õ</b> sits between o and u, with the lips spread.</p>",
+    pairs: [
+      {
+        tag: "s:o-õ",
+        words: [
+          { et: "kore", en: "nice" },
+          { et: "kõre", en: "hoarse" },
+        ],
+      },
+    ],
+  },
+  items: [
+    {
+      id: "kas-sa-raagid-inglise-keelt",
+      et: "Kas sa räägid inglise keelt?",
+      en: "Do you speak English?",
+      tags: ["g:kas-questions"],
+      words: ["kas", "rääkima", "inglise", "keel"],
+    },
+    {
+      id: "jah-natuke",
+      et: "Jah, natuke.",
+      en: "Yes, a little.",
+      tags: ["t:basics"],
+      words: ["jah", "natuke"],
+    },
+    {
+      id: "ma-ei-saa-aru",
+      et: "Ma ei saa aru.",
+      en: "I don't understand.",
+      tags: ["t:basics"],
+      words: ["ma", "ei", "saama", "aru"],
+    },
+    {
+      id: "palun-korda",
+      et: "Palun korda.",
+      en: "Please say that again.",
+      tags: ["t:basics"],
+      words: ["palun", "kordama"],
+    },
+  ],
+  shadow: ["Kas sa räägid inglise keelt?"],
+};
+
+/** Audio paths keyed by Estonian text, the shape of `audio` in src/generated/content.ts. */
+export const AUDIO_FIXTURE: Readonly<Record<string, string>> = {
+  "Kas sa räägid inglise keelt?": "/audio/fixture-kas.m4a",
+  "Jah, natuke.": "/audio/fixture-jah.m4a",
+  "Ma ei saa aru.": "/audio/fixture-aru.m4a",
+  "Palun korda.": "/audio/fixture-korda.m4a",
+  kore: "/audio/fixture-kore.m4a",
+  kõre: "/audio/fixture-kore-o.m4a",
+};
