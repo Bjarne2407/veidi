@@ -128,15 +128,18 @@ Run `/review-pr <n>` yourself, in the background. Then:
 
 ## 6. Merge
 
-`bash scripts/merge-when-green.sh <n>` is the only way to merge. If it
-refuses because CI is red, prompt the lead: "CI is red on #<n>: fix it,
-push, reply FIXED: #<n>", then retry. Twice red → escalate. Then check
-`gh pr view <n> --json state --jq .state` is `MERGED` before step 7; if
-it isn't, the plan stays in `merging` and nothing is cleaned up.
+`bash scripts/merge-when-green.sh <n>` is the only way to merge. Then
+check `gh pr view <n> --json state --jq .state` is `MERGED` before step 7.
+If it isn't, nothing is cleaned up and the plan goes back to `fixing`:
+CI red → prompt the lead "CI is red on #<n>: fix it, push, reply FIXED: #<n>"; any other refusal (a merge conflict, a blocking label) → send the
+implement-plan Rebase request. When it replies, run step 6 again. The
+second failure on the same PR → escalate. A plan never waits in
+`merging`.
 
 After a merge: state `merged`, log it, `git pull --ff-only`, then step 7.
 Ask a running lead to rebase only when its PR is `CONFLICTING`
-(`gh pr view <m> --json mergeable`), or when the merged PR changed
+(`gh pr view <m> --json mergeable`; `UNKNOWN` means GitHub hasn't
+computed it yet, so check again a minute later), or when the merged PR changed
 `package.json`, `src/contracts/`, `src/server/db/schema.ts` or a lint or
 test config: `herdr agent prompt lead<mm> "main moved (#<n> merged).
 Follow implement-plan's Rebase request."` Re-evaluate step 2.
