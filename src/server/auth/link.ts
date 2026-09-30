@@ -21,7 +21,7 @@ export async function onLinkAccount({ anonymousUser, newUser }: LinkedUsers): Pr
   if (from === to) return;
 
   await db.transaction(async (tx) => {
-    // event.id is the global primary key, so an event can never sit with two users.
+    // event.id is the global primary key, so moving the guest's rows is the union by id.
     await tx.update(event).set({ userId: to }).where(eq(event.userId, from));
     // Settings: the guest's row moves only when the account has none. If the
     // account already has settings they stay, and the guest's row goes with the cascade.

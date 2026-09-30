@@ -1,4 +1,4 @@
-import { eq, inArray } from "drizzle-orm";
+import { asc, eq, inArray } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { auth } from "@/server/auth";
@@ -66,18 +66,43 @@ async function accountId(): Promise<string> {
   return row?.id ?? "";
 }
 
-async function addEvents(userId: string, count: number): Promise<string[]> {
-  const rows = Array.from({ length: count }, (_, i) => ({
+type EventRow = typeof event.$inferSelect;
+
+// One "time" event per entry, at the given instant and device offset.
+async function insertEvents(
+  userId: string,
+  specs: readonly { at: Date; offsetMin: number }[],
+): Promise<string[]> {
+  const rows = specs.map(({ at, offsetMin }, i) => ({
     id: crypto.randomUUID(),
     userId,
-    at: new Date(Date.UTC(2026, 8, 1, 12, i)),
-    offsetMin: 180,
+    at,
+    offsetMin,
     kind: "time" as const,
     ref: "session",
     data: { ms: 60_000 + i },
   }));
   await db.insert(event).values(rows);
   return rows.map((r) => r.id);
+}
+
+function addEvents(userId: string, count: number): Promise<string[]> {
+  return insertEvents(
+    userId,
+    Array.from({ length: count }, (_, i) => ({
+      at: new Date(Date.UTC(2026, 8, 1, 12, i)),
+      offsetMin: 180,
+    })),
+  );
+}
+
+// Every column but the owner, sorted by id, to compare rows across a move.
+function withoutOwner(rows: readonly EventRow[]) {
+  return rows.map(({ userId: _userId, ...rest }) => rest).sort((a, b) => a.id.localeCompare(b.id));
+}
+
+function byId(rows: readonly EventRow[]) {
+  return [...rows].sort((a, b) => a.id.localeCompare(b.id));
 }
 
 async function eventsOf(userId: string) {
@@ -108,10 +133,7 @@ describe("linking a guest to an account", () => {
     const after = await db.select().from(event).where(inArray(event.id, ids));
     expect(after).toHaveLength(GUEST_EVENTS);
     expect(after.every((e) => e.userId === accountUserId)).toBe(true);
-    const strip = ({ userId: _userId, ...rest }: (typeof before)[number]) => rest;
-    expect(after.map(strip).sort((a, b) => a.id.localeCompare(b.id))).toEqual(
-      before.map(strip).sort((a, b) => a.id.localeCompare(b.id)),
-    );
+    expect(withoutOwner(after)).toEqual(withoutOwner(before));
     expect(await eventsOf(accountUserId)).toHaveLength(GUEST_EVENTS);
   });
 
@@ -154,5 +176,100 @@ describe("linking a guest to an account", () => {
     expect(await db.select().from(user).where(eq(user.id, guest.id))).toHaveLength(1);
     expect(await eventsOf(guest.id)).toHaveLength(GUEST_EVENTS);
     expect(await db.select().from(event).where(inArray(event.id, ids))).toHaveLength(GUEST_EVENTS);
+  });
+});
+
+describe("linking a guest into an account that already has events", () => {
+  beforeEach(async () => {
+    await resetDatabase();
+    await setSignupMode("public");
+    vi.restoreAllMocks();
+  });
+
+  // Signs in once with email so the account exists, then gives it events.
+  async function accountWith(specs: readonly { at: Date; offsetMin: number }[]) {
+    expect((await signInWithEmail()).status).toBe(200);
+    const id = await accountId();
+    await insertEvents(id, specs);
+    return { id, rows: await eventsOf(id) };
+  }
+
+  // Links the guest and checks the union: every id once, the account's rows
+  // untouched, the guest's rows moved unchanged. Returns the account's events.
+  async function linkAndCheckUnion(
+    account: { id: string; rows: EventRow[] },
+    guest: { id: string; cookie: string; rows: EventRow[] },
+  ): Promise<EventRow[]> {
+    expect((await signInWithEmail(guest.cookie)).status).toBe(200);
+    expect(await db.select().from(user).where(eq(user.id, guest.id))).toHaveLength(0);
+
+    const after = await eventsOf(account.id);
+    const ids = after.map((e) => e.id);
+    expect(ids).toHaveLength(account.rows.length + guest.rows.length);
+    expect(new Set(ids).size).toBe(ids.length);
+
+    const accountIds = new Set(account.rows.map((e) => e.id));
+    expect(byId(after.filter((e) => accountIds.has(e.id)))).toEqual(byId(account.rows));
+    expect(withoutOwner(after.filter((e) => !accountIds.has(e.id)))).toEqual(
+      withoutOwner(guest.rows),
+    );
+    return after;
+  }
+
+  it("unions a guest history that starts after the account's", async () => {
+    const account = await accountWith(
+      Array.from({ length: 3 }, (_, i) => ({
+        at: new Date(Date.UTC(2026, 7, 20, 18, i)),
+        offsetMin: 180,
+      })),
+    );
+    const guest = await signInGuest();
+    await addEvents(guest.id, GUEST_EVENTS);
+    const guestRows = await eventsOf(guest.id);
+
+    await linkAndCheckUnion(account, { ...guest, rows: guestRows });
+  });
+
+  it("unions histories that interleave in time and keeps replay order by at", async () => {
+    const day = Date.UTC(2026, 8, 1, 8, 0);
+    const minute = 60_000;
+    // Account on even minutes from a Tallinn device, guest on odd minutes from Berlin.
+    const account = await accountWith(
+      Array.from({ length: 4 }, (_, i) => ({ at: new Date(day + 2 * i * minute), offsetMin: 180 })),
+    );
+    const guest = await signInGuest();
+    await insertEvents(
+      guest.id,
+      Array.from({ length: 4 }, (_, i) => ({
+        at: new Date(day + (2 * i + 1) * minute),
+        offsetMin: 120,
+      })),
+    );
+    const guestRows = await eventsOf(guest.id);
+
+    await linkAndCheckUnion(account, { ...guest, rows: guestRows });
+
+    const replay = await db
+      .select()
+      .from(event)
+      .where(eq(event.userId, account.id))
+      .orderBy(asc(event.at));
+    expect(replay.map((e) => e.at.getTime())).toEqual(
+      Array.from({ length: 8 }, (_, i) => day + i * minute),
+    );
+    expect(replay.map((e) => e.offsetMin)).toEqual([180, 120, 180, 120, 180, 120, 180, 120]);
+  });
+
+  it("leaves the account's events untouched when the guest has none", async () => {
+    const account = await accountWith(
+      Array.from({ length: 3 }, (_, i) => ({
+        at: new Date(Date.UTC(2026, 7, 20, 18, i)),
+        offsetMin: 180,
+      })),
+    );
+    const guest = await signInGuest();
+
+    await linkAndCheckUnion(account, { ...guest, rows: [] });
+    expect(await db.select().from(event)).toHaveLength(account.rows.length);
   });
 });
