@@ -190,6 +190,17 @@
   --radius-md: var(--r-md);
   --radius-lg: var(--r-lg);
   --radius-pill: var(--r-pill);
+
+  /* audio button waves, round 5 */
+  --animate-pulse-w: pulse-w 0.7s ease-in-out infinite alternate;
+  @keyframes pulse-w {
+    from {
+      opacity: 0.25;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
 body {
