@@ -20,15 +20,11 @@ Severity:
 
 ## Open items
 
-C7 is not complete until both of these are cleared. Both are tracked in
-`docs/plans/blocked.md` ("C7 coverage-open").
+The rerun of 2026-09-30 (blocked.md "C7 coverage-open 09:10") ran coverage, the open-web verbatim layer and a new cast check.
 
-- **Coverage, all 12 units**: not run. The EKI lists were not available in
-  this worktree. Run it from a checkout that has `content/_internal/`, put
-  the numbers only in the gitignored `content/_internal/coverage.md`, and
-  replace the `open` line in each unit's Coverage section with findings.
-- **Verbatim, open-web layer for units 03, 06, 08, 09, 11, 12**: not run or
-  only partly run (search cap). The offline layer covered all 12 units.
+- **Coverage, all 12 units**: done. Numbers and missing A1 words are only in the gitignored `content/_internal/coverage.md`. Adding vocabulary is a later content decision.
+- **Cast**: done, no match (see Across units).
+- **Verbatim, open-web layer**: run on units 01, 03–09, 11 and 12, but still partial. Unit 09 got a live search of nearly every string. For the others, most English note sentences and some items were checked only against fetched pages, because the search budget ran out. Each unit's Verbatim section lists what was searched. To finish: one fresh session per unit with a fresh search budget, notes first.
 
 How each check ran, one fresh session each:
 
@@ -37,7 +33,7 @@ How each check ran, one fresh session each:
   sorted real errors from false alarms.
 - **Sequencing**: every Estonian string compared with the grammar
   `curriculum.md` places in that unit or earlier.
-- **Coverage**: open, see Open items.
+- **Coverage**: `scripts/content/coverage.ts` helpers (`parseLemmas`, `loadKnownLemmas`) against the EKI A1 list, exact lemma match on each item's `words`, removed items skipped. Per unit: A1 lemmas used, new ones, cumulative; plus the list of A1 lemmas no unit uses. All of it only in the gitignored `content/_internal/coverage.md`.
 - **English-speaker fit**: the grep from `docs/content.md`, leftovers from the old course, grammar notes from zero,
   sound comparisons, names and countries, English wording, `alt` and
   `strict`.
@@ -51,25 +47,25 @@ wording of the check that found it.
 
 ## Summary
 
-Findings per unit, all checks together (blocking / minor / judgement).
+Findings per unit, all checks together (blocking / minor / judgement). The counts include the rerun of 2026-09-30 (one new blocking, four new minor). The first five blocking findings were fixed in #35, #37, #39 and #40; their rows stay as the record of what C7 found.
 
 | Unit                               | Blocking | Minor   | Judgement |
 | ---------------------------------- | -------- | ------- | --------- |
-| 01 Hello and how Estonian sounds   | 0        | 12      | 1         |
+| 01 Hello and how Estonian sounds   | 0        | 13      | 1         |
 | 02 Who I am and who you are        | 0        | 10      | 4         |
-| 03 Asking and answering            | 0        | 3       | 0         |
+| 03 Asking and answering            | 0        | 4       | 0         |
 | 04 What I do every day             | 0        | 9       | 2         |
 | 05 Things, plurals and describing  | 0        | 4       | 2         |
 | 06 Numbers, prices and food        | 0        | 8       | 1         |
-| 07 Wanting, being able, having to  | 1        | 12      | 2         |
+| 07 Wanting, being able, having to  | 1        | 13      | 2         |
 | 08 My home and my town             | 2        | 9       | 0         |
-| 09 Places, people and what I have  | 1        | 10      | 1         |
+| 09 Places, people and what I have  | 1        | 11      | 1         |
 | 10 Likes, feelings and the weather | 0        | 7       | 1         |
 | 11 Time, days and dates            | 1        | 11      | 4         |
-| 12 Plans and what happened         | 0        | 11      | 1         |
-| **All**                            | **5**    | **106** | **19**    |
+| 12 Plans and what happened         | 1        | 11      | 1         |
+| **All**                            | **6**    | **110** | **19**    |
 
-Checks in this file: Morphology, Sequencing, Coverage, English-speaker fit, Back-translation, Verbatim.
+Checks in this file: Morphology, Sequencing, Coverage, English-speaker fit, Back-translation, Verbatim, Cast (across units only).
 
 ## Across units
 
@@ -114,6 +110,17 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 - Unreachable sources: Keeleklikk and Speakly (login), Quizlet (403), the EU Academy course (login), printed textbooks, EKI example corpora other than Sõnaveeb Learn.
 - Dismissed as stock phrases or collocations: on Tatoeba "Kust sa pärit oled?", "Kui palju see maksab?", "See on minu oma.", "Kas sa tahad midagi?", "Kas sul on lemmikloom?", "Mis sul viga on?", "Kell on pool kolm."; on Sõnaveeb "Kas kõik on selge?", "Mul on väga kahju!"; in the notes "stress is always on the first syllable" and the month names. Two web hits are not teaching sources (a film titled "Tere! Mina olen Tom", an auto-translation page with "Kas sa oskad süüa teha?").
 - To finish: rerun the open-web layer for units 03, 06, 08, 09, 11, 12 in a fresh session.
+- Rerun 2026-09-30, units 01, 03–09, 11, 12 (the unfinished ones and every unit changed since C7), one fresh session per unit, then a gap pass per unit. The session's WebSearch budget (200) ran out during the gap passes and Brave, DuckDuckGo, Mojeek, Startpage and Bing then blocked or degraded scripted queries, so most note sentences got only the fetched-page check. Each unit's Verbatim section says what went through a live search.
+- New source in the rerun: the 50languages / Goethe-Verlag "book2" EN–ET phrasebook. A separate session fetched all 100 lessons (1,800 pairs) and matched every item, alt, shadow and dialogue line of all 12 units against it: one copied pair (`c12-2-09`, blocking), one 5-word stock question (unit 03), no shared 6-word run anywhere.
+- Content after the rerun: #58 (American English) changed only English fields, so the Estonian results hold on current `main`.
+
+### Cast: against other courses
+
+Added in the rerun of 2026-09-30. One fresh session listed our recurring characters from the unit JSON (name, origin, role, relations) and compared them with the casts of Keeleklikk, Keeletee, "E nagu Eesti" and "Tere!". A matching cast is blocking.
+
+- none · no shared cast. The only overlaps are common Estonian first names (Mari, Anna, Mart, Liis, Katrin, Toomas) and the surname Tamm, none with a shared origin, role or relation. E nagu Eesti has one recurring family (Robert Roosipuu, Lilli, Aunt Erika, Rain, Rita, Ilmar, Tõnis) and otherwise one-off pairs; Keeleklikk and Keeletee use one-off names per skit plus the grammar-video host Pille-Riin; Tere! exercises reuse Pille and Inge Kotkas. Nothing like our Priya, Tom, Kadri and Daniel Okafor, Liis and Sam, Siim or Mart.
+- Sources: https://www.keeleklikk.ee/en/A/coursemap/list/1 , https://www.keeleklikk.ee/en/B1/coursemap/list/1 , https://eestielu.ca/learn-estonian-the-fun-way-with-keeleklikk/ , https://enagueesti.ee/en/1-5/ , https://enagueesti.ee/en/6-10/ , https://enagueesti.ee/en/11-15/ , https://kirjatark.ee/portfolio/digiharjutused-tere/
+- Coverage: Keeleklikk and Keeletee through their full public lesson outlines (lesson text is behind a login); E nagu Eesti through the publisher's English translations of units 1–15 (16–20 not seen); Tere! only through its 88 public digital exercises, since the textbook dialogues are not online. Solid for the first three, partial for Tere!.
 
 ## Unit 01 · Hello and how Estonian sounds
 
@@ -129,7 +136,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
+- run 2026-09-30 · EKI A1 coverage checked from the main checkout. The numbers and the missing A1 words for this unit are only in the gitignored `content/_internal/coverage.md` (L7). Missing words are recorded, not findings: adding vocabulary is a later content decision.
 
 ### English-speaker fit
 
@@ -148,6 +155,8 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 - minor · `d01-05` · "Kas te räägite inglise keelt?" verbatim in several phrasebooks; a 5-word stock question, one word over the exception · https://www.omniglot.com/language/phrases/estonian.php , https://en.wikibooks.org/wiki/Estonian/Common_phrases , https://lingvist.com/course/learn-estonian-online/resources/basic-estonian-words-and-phrases/
 - minor · `u01-dialogue` line 6 · "Kas te räägite eesti keelt?" verbatim on Omniglot and Tatoeba #12029919; same stock pattern · https://www.omniglot.com/language/phrases/estonian.php , https://tatoeba.org/en/sentences/show/12029919
+- minor · `d01-04` · "Ma räägin natuke eesti keelt." verbatim as a phrasebook entry; a 5-word stock sentence · https://www.phrasen.org/ee/ma-raeaegin-natuke-eesti-keelt , https://speaklanguages.com/estonian/phrases/basic-phrases
+- rerun 2026-09-30 · open web: 5 of 6 dialogue lines and 4 of 4 items of 5+ words searched; line 9 is two stock phrases. Note sentences: 2 of 56 searched on the open web, all 56 checked for 6-word runs against 20 fetched pages (Preply, Wikivoyage, Omniglot, Wikipedia phonology, Wikibooks, Speakly, Lingvist and others). The other note searches were cut off by the search budget.
 
 ## Unit 02 · Who I am and who you are
 
@@ -163,7 +172,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
+- run 2026-09-30 · EKI A1 coverage checked from the main checkout. The numbers and the missing A1 words for this unit are only in the gitignored `content/_internal/coverage.md` (L7). Missing words are recorded, not findings: adding vocabulary is a later content decision.
 
 ### English-speaker fit
 
@@ -198,7 +207,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
+- run 2026-09-30 · EKI A1 coverage checked from the main checkout. The numbers and the missing A1 words for this unit are only in the gitignored `content/_internal/coverage.md` (L7). Missing words are recorded, not findings: adding vocabulary is a later content decision.
 
 ### English-speaker fit
 
@@ -212,7 +221,8 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 ### Verbatim
 
 - minor · `u03-3` shadow 1 · "Kui vana ta on? Ta on kuus aastat vana." Tatoeba #13945576 has "Kui vana ta on? – Ta on viiskümmend aastat vana." inside a longer mini-dialogue; only the number differs, both halves are stock A1 patterns · https://tatoeba.org/en/sentences/show/13945576
-- not fully run · no open-web search; checked against Tatoeba, Sõnaveeb Learn and downloaded pages only.
+- minor · `u06-4-06`, `u03-1` shadow 2 · "Kas see on teie kott?" verbatim in the 50languages / Goethe-Verlag phrasebook, lesson 35 (their English: "Is that your bag?"); a 5-word stock question · https://www.goethe-verlag.com/book2/EN/ENET/ENET037.HTM
+- rerun 2026-09-30 · open web: 6 of 14 dialogue lines, 10 of 17 items and shadows, 3 of 41 note sentences searched. The rest (53 strings) checked for word runs against fetched Keeleklikk course pages, the E nagu Eesti site, Wikibooks, Omniglot, Wikivoyage, Wiktionary, 50languages, Loecsen, Talkpal, eesti.pl and the veebipark A1 workbook PDF; longest overlap 4 words, all stock. No live search for those.
 
 ## Unit 04 · What I do every day
 
@@ -226,7 +236,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
+- run 2026-09-30 · EKI A1 coverage checked from the main checkout. The numbers and the missing A1 words for this unit are only in the gitignored `content/_internal/coverage.md` (L7). Missing words are recorded, not findings: adding vocabulary is a later content decision.
 
 ### English-speaker fit
 
@@ -246,6 +256,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 ### Verbatim
 
 - none
+- rerun 2026-09-30 · open web: 8 of 9 dialogue lines and 10 of 11 items and shadows searched. The note sentences (36 of 8+ words) and the last two strings were checked only through Marginalia search and 6-word runs against fetched Wikipedia, Wikibooks, Omniglot, Keeleklikk, Keeletee, Lingvist, Speakly and other pages. No live search for the notes.
 
 ## Unit 05 · Things, plurals and describing
 
@@ -259,7 +270,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
+- run 2026-09-30 · EKI A1 coverage checked from the main checkout. The numbers and the missing A1 words for this unit are only in the gitignored `content/_internal/coverage.md` (L7). Missing words are recorded, not findings: adding vocabulary is a later content decision.
 
 ### English-speaker fit
 
@@ -276,6 +287,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 ### Verbatim
 
 - none
+- rerun 2026-09-30 · open web: 8 of 10 dialogue lines and 11 of 12 items and shadows searched. Lines 11 and 12, the shadow "Mis värvi see on? See on sinine." and all 40 note sentences were checked only against fetched Wikibooks and Omniglot pages. No live search for those.
 
 ## Unit 06 · Numbers, prices and food
 
@@ -289,7 +301,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
+- run 2026-09-30 · EKI A1 coverage checked from the main checkout. The numbers and the missing A1 words for this unit are only in the gitignored `content/_internal/coverage.md` (L7). Missing words are recorded, not findings: adding vocabulary is a later content decision.
 
 ### English-speaker fit
 
@@ -308,7 +320,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 ### Verbatim
 
 - none
-- not fully run · no open-web search; checked against Tatoeba, Sõnaveeb Learn and downloaded pages only.
+- rerun 2026-09-30 · open web: 7 of 7 dialogue lines of 4+ words and 8 of 9 items and shadows searched (c06-3-03 not). The 50 note sentences were checked only for 6-word runs against fetched Omniglot, Wikibooks, Wikipedia, Wikivoyage, Lingvist, Sõnaveeb, Keeleklikk, E nagu Eesti and Harno pages. The E nagu Eesti flipbook on FlipHTML5 was unreadable (Cloudflare, encrypted reader).
 
 ## Unit 07 · Wanting, being able, having to
 
@@ -326,7 +338,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
+- run 2026-09-30 · EKI A1 coverage checked from the main checkout. The numbers and the missing A1 words for this unit are only in the gitignored `content/_internal/coverage.md` (L7). Missing words are recorded, not findings: adding vocabulary is a later content decision.
 
 ### English-speaker fit
 
@@ -345,6 +357,8 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 - minor · `d02-08`, `u07-dialogue` line 7 · "Kas ma saan kaardiga maksta?" verbatim in the EKI Sõnaveeb learner phrase list and Tatoeba #2979207; a 5-word stock question · https://sonaveeb.ee/learn , https://tatoeba.org/en/sentences/show/2979207
 - minor · `c07-2-08`, `u07-2` shadow 1 · "Ma ei saa praegu rääkida." is the first clause of Sõnaveeb's "Ma ei saa praegu rääkida, ma helistan tagasi."; ours ends there (followed by "Ma pean töötama." in the shadow line) · https://sonaveeb.ee/learn
+- minor · `c07-2-06` · "Ma ei saa täna tulla." is a clause inside "Asi on selles, et ma ei saa täna tulla." in a LearningApps phone-call exercise; a 5-word stock clause · https://learningapps.org/watch?v=pe7gxqn1517
+- rerun 2026-09-30 · open web: 6 of 10 dialogue lines and 9 of 24 items searched. The other 20 strings and all 49 note sentences were checked for exact matches and 6-word runs against 421 fetched source files (Wikibooks, Omniglot, Wikivoyage, Keeleklikk A and B1 indexes, E nagu Eesti site, 116 LearningApps exercises, Harno A2, Lingvist, Speakly, Loecsen, eesti.pl). No live search for those.
 
 ## Unit 08 · My home and my town
 
@@ -359,7 +373,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
+- run 2026-09-30 · EKI A1 coverage checked from the main checkout. The numbers and the missing A1 words for this unit are only in the gitignored `content/_internal/coverage.md` (L7). Missing words are recorded, not findings: adding vocabulary is a later content decision.
 
 ### English-speaker fit
 
@@ -379,7 +393,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 ### Verbatim
 
 - none
-- partly run · open-web search covered 7 of 12 dialogue lines (5 only in part) and no 5–6 word items or note sentences; the rest checked offline only.
+- rerun 2026-09-30 · open web: 12 of 12 dialogue lines and 9 of 12 items and shadows searched. The last 3 shadows and 51 of 52 note sentences went only through exact-phrase search on Wikibooks and Wiktionary plus word-run checks against fetched Wikibooks, Omniglot and Wikipedia pages. The Scribd A2 workbook was unreadable.
 
 ## Unit 09 · Places, people and what I have
 
@@ -395,7 +409,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
+- run 2026-09-30 · EKI A1 coverage checked from the main checkout. The numbers and the missing A1 words for this unit are only in the gitignored `content/_internal/coverage.md` (L7). Missing words are recorded, not findings: adding vocabulary is a later content decision.
 
 ### English-speaker fit
 
@@ -413,8 +427,9 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Verbatim
 
-- minor · `c09-3-02` · "Kas sa saad mind aidata?" verbatim on Tatoeba #4681094; a 5-word stock request · https://tatoeba.org/en/sentences/show/4681094
-- not fully run · no open-web search; checked against Tatoeba, Sõnaveeb Learn and downloaded pages only.
+- minor · `c09-3-02` · "Kas sa saad mind aidata?" verbatim on Tatoeba #4681094 and in phrasebooks; a 5-word stock request · https://tatoeba.org/en/sentences/show/4681094 , https://www.phrasen.org/ee/kas-sa-saad-mind-aidata
+- minor · `c09-3-07` · "Anna mulle see raamat, palun." verbatim (with "!") as a phrasebook entry; 5 words · https://www.phrasen.org/ee/anna-mulle-see-raamat-palun
+- rerun 2026-09-30 · open web: all dialogue lines, items and shadows of 5+ words, and 42 quoted queries covering the 56 note sentences, most via DuckDuckGo lite. About 14 note sentences that are mostly Estonian examples were checked offline only (Omniglot, Wikibooks, eesti.pl, 50languages). eesti.pl lesson 4 fetched: no match to line 10.
 
 ## Unit 10 · Likes, feelings and the weather
 
@@ -431,7 +446,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
+- run 2026-09-30 · EKI A1 coverage checked from the main checkout. The numbers and the missing A1 words for this unit are only in the gitignored `content/_internal/coverage.md` (L7). Missing words are recorded, not findings: adding vocabulary is a later content decision.
 
 ### English-speaker fit
 
@@ -462,7 +477,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
+- run 2026-09-30 · EKI A1 coverage checked from the main checkout. The numbers and the missing A1 words for this unit are only in the gitignored `content/_internal/coverage.md` (L7). Missing words are recorded, not findings: adding vocabulary is a later content decision.
 
 ### English-speaker fit
 
@@ -485,7 +500,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 ### Verbatim
 
 - none
-- partly run · open-web search covered 9 of 13 dialogue lines and no items of 7+ words or note sentences; the rest checked offline only.
+- rerun 2026-09-30 · open web: 9 of 13 dialogue lines searched. The other 4 lines, all 22 items and shadows and every note sentence were checked only against 33 fetched pages (Wikibooks, Omniglot, E nagu Eesti site, Lingvist, Keeleklikk and Keeletee outlines, Harno A2). No live search for those.
 
 ## Unit 12 · Plans and what happened
 
@@ -501,7 +516,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Coverage
 
-- open · not run: the EKI lists were not available in this worktree. This unit is not validated for coverage until it runs (see Open items); the numbers go to the gitignored `content/_internal/coverage.md` only.
+- run 2026-09-30 · EKI A1 coverage checked from the main checkout. The numbers and the missing A1 words for this unit are only in the gitignored `content/_internal/coverage.md` (L7). Missing words are recorded, not findings: adding vocabulary is a later content decision.
 
 ### English-speaker fit
 
@@ -519,5 +534,5 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 
 ### Verbatim
 
-- none
-- not fully run · no open-web search; checked against Tatoeba, Sõnaveeb Learn and downloaded pages only.
+- blocking · `c12-2-09` · "Ma ootasin sind pool tundi." / "I waited for you for half an hour." · both the Estonian and the English match the 50languages / Goethe-Verlag phrasebook, lesson 24, word for word. A copied item pair from a teaching source, not a stock phrase. · https://www.goethe-verlag.com/book2/EN/ENET/ENET026.HTM , https://www.goethe-verlag.com/book2/ET/ETPL/ETPL026.HTM
+- rerun 2026-09-30 · open web: all dialogue lines and items of 5+ words searched, plus 16 of 50 note sentences (Bing, loose with quotes). All strings also checked for 5-word runs against all 100 50languages EN–ET lessons, Wikibooks, Omniglot, Wikipedia and Lingvist. 34 note sentences had no live search.
