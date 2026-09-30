@@ -57,10 +57,17 @@ describe("SettingsPage", () => {
     expect(screen.getByRole("heading", { name: "Settings" })).toBeTruthy();
   });
 
-  it("calls onSoundsChange(false) when Sounds is switched off", () => {
+  it.each([
+    ["Sounds", "onSoundsChange"],
+    ["Play phrases automatically", "onAutoPlayChange"],
+    ["Vibration", "onVibrationChange"],
+  ] as const)("switching %s off calls only %s, with false", (label, handler) => {
     const p = setup();
-    fireEvent.click(screen.getByRole("switch", { name: /^Sounds/ }));
-    expect(p.onSoundsChange).toHaveBeenCalledExactlyOnceWith(false);
+    fireEvent.click(screen.getByRole("switch", { name: new RegExp(`^${label}`) }));
+    expect(p[handler]).toHaveBeenCalledExactlyOnceWith(false);
+    for (const other of ["onSoundsChange", "onAutoPlayChange", "onVibrationChange"] as const) {
+      if (other !== handler) expect(p[other]).not.toHaveBeenCalled();
+    }
   });
 
   it("calls onThemeChange with dark when Dark is picked", () => {
@@ -77,7 +84,7 @@ describe("SettingsPage", () => {
 
   it("calls onMinutesChange from the Usual length picker", () => {
     const p = setup();
-    fireEvent.click(screen.getByRole("radio", { name: /^15/ }));
+    fireEvent.click(screen.getByRole("radio", { name: "15 minutes" }));
     expect(p.onMinutesChange).toHaveBeenCalledExactlyOnceWith(15);
   });
 

@@ -23,6 +23,15 @@ describe("InstallSheet", () => {
     expect(steps[2]?.textContent).toBe("Tap Add. The penguin is on your home screen.");
   });
 
+  it("calls onNotNow once and never onGotIt when Escape is pressed", () => {
+    const onGotIt = vi.fn();
+    const onNotNow = vi.fn();
+    render(<InstallSheet open onGotIt={onGotIt} onNotNow={onNotNow} />);
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(onNotNow).toHaveBeenCalledTimes(1);
+    expect(onGotIt).not.toHaveBeenCalled();
+  });
+
   it("fires Got it and Not now", () => {
     const onGotIt = vi.fn();
     const onNotNow = vi.fn();

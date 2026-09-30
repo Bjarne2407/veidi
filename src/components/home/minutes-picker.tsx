@@ -10,11 +10,11 @@ export type Minutes = 5 | 10 | 15 | "open";
 /** What a new learner gets. The caller applies it; the picker is controlled. */
 export const DEFAULT_MINUTES: Minutes = 10;
 
-const OPTIONS: readonly { value: Minutes; big: string; small: string }[] = [
-  { value: 5, big: "5", small: "min" },
-  { value: 10, big: "10", small: "min" },
-  { value: 15, big: "15", small: "min" },
-  { value: "open", big: "Open", small: "no limit" },
+const OPTIONS: readonly { value: Minutes; big: string; small: string; name: string }[] = [
+  { value: 5, big: "5", small: "min", name: "5 minutes" },
+  { value: 10, big: "10", small: "min", name: "10 minutes" },
+  { value: 15, big: "15", small: "min", name: "15 minutes" },
+  { value: "open", big: "Open", small: "no limit", name: "Open, no limit" },
 ];
 
 export interface MinutesPickerProps {
@@ -66,6 +66,7 @@ export function MinutesPicker({
             }}
             big={o.big}
             small={o.small}
+            name={o.name}
             checked={o.value === value}
             onSelect={() => {
               onChange(o.value);

@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Home, type HomeProps } from "./home";
+import { DEFAULT_MINUTES } from "./minutes-picker";
 
 beforeEach(() => {
   vi.stubGlobal("matchMedia", () => ({
@@ -35,6 +36,13 @@ const props: HomeProps = {
 };
 
 describe("Home", () => {
+  it("starts on the default 10 minutes", () => {
+    render(<Home {...props} minutes={DEFAULT_MINUTES} />);
+    const checked = screen.getAllByRole("radio").filter((r) => r.ariaChecked === "true");
+    expect(checked.map((r) => r.getAttribute("aria-label"))).toEqual(["10 minutes"]);
+    expect(screen.getByRole("button", { name: "Start 10 minutes" })).toBeTruthy();
+  });
+
   it("greets with the due count and lesson", () => {
     render(<Home {...props} />);
     expect(screen.getByRole("heading", { level: 1, name: "Tere tagasi!" })).toBeTruthy();

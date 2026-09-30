@@ -6,6 +6,8 @@ import type { KeyboardEvent, Ref } from "react";
 export interface MinutesOptionProps {
   big: string;
   small?: string;
+  /** Accessible name when the visible parts read badly together, e.g. "10 minutes". */
+  name?: string;
   checked: boolean;
   onSelect: () => void;
   onKeyDown: (e: KeyboardEvent) => void;
@@ -16,6 +18,7 @@ export interface MinutesOptionProps {
 export function MinutesOption({
   big,
   small,
+  name,
   checked,
   onSelect,
   onKeyDown,
@@ -27,6 +30,7 @@ export function MinutesOption({
       type="button"
       role="radio"
       aria-checked={checked}
+      aria-label={name}
       tabIndex={checked ? 0 : -1}
       onClick={onSelect}
       onKeyDown={onKeyDown}
