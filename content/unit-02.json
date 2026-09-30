@@ -1,0 +1,500 @@
+{
+  "unit": 2,
+  "title": "Who I am and who you are",
+  "goal": "You can say who you are, where you come from and address one person or several politely.",
+  "lessons": [
+    {
+      "id": "u02-1",
+      "title": "I, you, he, she",
+      "situation": "First day of a language course. You sit down next to a new classmate and say who you are.",
+      "grammar": "<p>Estonian pronouns come in two versions, a short one and a long one. The short ones are what you hear most. The long ones add weight, the way English speakers stress a word: <i>MINA olen Tom</i>, <i>I</i> am Tom (and somebody else is not).</p><table><tr><td><b>ma</b></td><td><b>mina</b></td><td>I</td></tr><tr><td><b>sa</b></td><td><b>sina</b></td><td>you (one person you know well)</td></tr><tr><td><b>ta</b></td><td><b>tema</b></td><td>he, she</td></tr><tr><td><b>me</b></td><td><b>meie</b></td><td>we</td></tr><tr><td><b>te</b></td><td><b>teie</b></td><td>you (several people, or one person politely)</td></tr><tr><td><b>nad</b></td><td><b>nemad</b></td><td>they</td></tr></table><p><b>ta means both he and she.</b> Estonian has no gender, so one word is enough. The name or the situation tells you who is meant.</p><p>The verb <b>olema</b> (to be) changes with the person, just as English has am, are and is. This lesson has the singular: <i>ma olen</i> (I am), <i>sa oled</i> (you are), <i>ta on</i> (he or she is).</p><p>After the verb, a job or a nationality stays in its dictionary form, and there is no word for a or an: <i>Ma olen tudeng</i> is I'm a student. Nationalities are written with a small letter, and many end in <b>-lane</b>: <i>eestlane</i> (an Estonian), <i>kanadalane</i> (a Canadian), <i>ameeriklane</i> (an American).</p><p>You know <i>Minu nimi on …</i> from unit 1. The same works for anyone: <i>Tema nimi on Omar</i>, his name is Omar.</p>",
+      "sound": {
+        "note": "<p>The short pronouns <i>ma</i>, <i>sa</i>, <i>me</i> and <i>te</i> have short vowels. Keep them short: stretch the vowel and you say a different word. Each pair below differs only in length.</p>",
+        "pairs": [
+          {
+            "tag": "s:length",
+            "words": [
+              { "et": "me", "en": "we" },
+              { "et": "mee", "en": "of honey" }
+            ]
+          },
+          {
+            "tag": "s:length",
+            "words": [
+              { "et": "kas", "en": "question word for yes/no questions" },
+              { "et": "kass", "en": "cat" }
+            ]
+          },
+          {
+            "tag": "s:length",
+            "words": [
+              { "et": "sada", "en": "hundred" },
+              { "et": "saada", "en": "to get" }
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "u01-6-01",
+          "et": "ma olen",
+          "en": "I am",
+          "alt": ["mina olen"],
+          "strict": true,
+          "tags": ["g:olema-present", "g:pronouns"],
+          "words": ["mina", "olema"]
+        },
+        {
+          "id": "u01-6-02",
+          "et": "sa oled",
+          "en": "you are (one friend)",
+          "alt": ["sina oled"],
+          "strict": true,
+          "tags": ["g:olema-present", "g:pronouns"],
+          "words": ["sina", "olema"]
+        },
+        {
+          "id": "u01-6-03",
+          "et": "ta on",
+          "en": "he / she is",
+          "alt": ["tema on"],
+          "note": "One word for he and she.",
+          "strict": true,
+          "tags": ["g:olema-present", "g:pronouns"],
+          "words": ["tema", "olema"]
+        },
+        {
+          "id": "d01-03",
+          "et": "Ma olen tudeng.",
+          "en": "I'm a student.",
+          "note": "No word for a: tudeng is a student.",
+          "cloze": "olen",
+          "hint": "am",
+          "strict": true,
+          "tags": ["t:personal-data", "g:olema-present"],
+          "words": ["mina", "olema", "tudeng"]
+        },
+        {
+          "id": "c02-1-01",
+          "et": "Ma olen kanadalane.",
+          "en": "I'm Canadian.",
+          "note": "Nationalities are written with a small letter.",
+          "cloze": "kanadalane",
+          "hint": "a Canadian",
+          "tags": ["t:personal-data", "g:olema-present"],
+          "words": ["mina", "olema", "kanadalane"]
+        },
+        {
+          "id": "c02-1-02",
+          "et": "Ta on ameeriklane.",
+          "en": "He / She is American.",
+          "cloze": "ameeriklane",
+          "hint": "an American",
+          "strict": true,
+          "tags": ["t:personal-data", "g:pronouns"],
+          "words": ["tema", "olema", "ameeriklane"]
+        },
+        {
+          "id": "c02-1-03",
+          "et": "Ma olen arst.",
+          "en": "I'm a doctor.",
+          "cloze": "arst",
+          "hint": "doctor",
+          "tags": ["t:personal-data", "g:olema-present"],
+          "words": ["mina", "olema", "arst"]
+        },
+        {
+          "id": "u01-4-02",
+          "et": "Ta on õpetaja.",
+          "en": "He / She is a teacher.",
+          "cloze": "on",
+          "hint": "is",
+          "strict": true,
+          "tags": ["t:personal-data", "g:olema-present"],
+          "words": ["tema", "olema", "õpetaja"]
+        },
+        {
+          "id": "u01-3-01",
+          "et": "Ta on minu sõber.",
+          "en": "He / She is my friend.",
+          "note": "minu = my, as in Minu nimi on …",
+          "cloze": "sõber",
+          "hint": "friend",
+          "strict": true,
+          "tags": ["t:personal-data", "g:pronouns"],
+          "words": ["tema", "olema", "mina", "sõber"]
+        },
+        {
+          "id": "c02-1-04",
+          "et": "See on Kai.",
+          "en": "This is Kai.",
+          "note": "The easy way to introduce someone. see = this, that.",
+          "tags": ["t:greetings", "g:olema-present"],
+          "words": ["see", "olema"]
+        },
+        {
+          "id": "c02-1-05",
+          "et": "Tema nimi on Omar.",
+          "en": "His name is Omar.",
+          "note": "Built like Minu nimi on …; tema nimi is his or her name.",
+          "cloze": "Tema",
+          "hint": "his / her",
+          "tags": ["t:personal-data", "g:pronouns"],
+          "words": ["tema", "nimi", "olema"]
+        },
+        {
+          "id": "c02-1-06",
+          "et": "Mina olen Tom ja tema on Kai.",
+          "en": "I'm Tom and she's Kai.",
+          "note": "The long forms mina and tema set the two people against each other.",
+          "cloze": "tema",
+          "hint": "she (long form)",
+          "tags": ["t:greetings", "g:pronouns"],
+          "words": ["mina", "olema", "ja", "tema"]
+        }
+      ],
+      "shadow": [
+        "Mina olen Tom ja tema on Kai.",
+        "Ma olen tudeng. Ta on õpetaja.",
+        "Tema nimi on Omar. Ta on minu sõber."
+      ]
+    },
+    {
+      "id": "u02-2",
+      "title": "Sina or teie",
+      "situation": "The teacher walks in. You greet her, tell her your name and hear how she speaks to the class.",
+      "grammar": "<p>English has one <i>you</i>. Estonian has two, and the choice says something about how well you know the person.</p><p><b>sina</b> (short <b>sa</b>) is for one person you are on first-name terms with: a friend, a classmate, a child, your family.</p><p><b>teie</b> (short <b>te</b>) does two jobs. It is the you for <b>several people</b>, and it is the polite you for <b>one person</b> you do not know well: a stranger, an official, an older person, a teacher you have just met. When in doubt, start with <i>teie</i>. People will tell you when <i>sina</i> is fine.</p><p>The verb follows the pronoun: <i>sa oled</i> but <i>te olete</i>. The ending matters, because it tells the listener whom you mean.</p><p>When <i>te</i> means one person, the word after the verb stays singular: <i>Te olete väga lahke</i>, you are very kind, said to one person.</p><p>Asking a name works the same way: <i>Mis sinu nimi on?</i> to a classmate, <i>Mis teie nimi on?</i> to the teacher. <i>sinu</i> and <i>teie</i> here mean your. Learn both questions as chunks; questions get their own unit next. To send a question back, say <i>Ja sina?</i> or <i>Ja teie?</i>, and you?</p>",
+      "sound": {
+        "note": "<p><i>õpetaja</i> (teacher) starts with <b>õ</b>. Say a short <i>o</i>, keep your tongue where it is and flatten your lips. Each pair below differs only in <b>õ</b> against <b>o</b>.</p><p>In <i>teie</i> both vowel groups are spoken: <i>tei-e</i>, close to English <i>tay-yeh</i>.</p>",
+        "pairs": [
+          {
+            "tag": "s:o-tilde",
+            "words": [
+              { "et": "tõru", "en": "acorn" },
+              { "et": "toru", "en": "pipe" }
+            ]
+          },
+          {
+            "tag": "s:o-tilde",
+            "words": [
+              { "et": "lõhe", "en": "salmon" },
+              { "et": "lohe", "en": "dragon" }
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "u01-6-05",
+          "et": "te olete",
+          "en": "you are (several, or polite)",
+          "alt": ["teie olete"],
+          "strict": true,
+          "tags": ["g:olema-present", "g:formal-informal-address"],
+          "words": ["teie", "olema"]
+        },
+        {
+          "id": "c02-2-01",
+          "et": "Mis sinu nimi on?",
+          "en": "What's your name? (to a friend)",
+          "alt": ["Mis su nimi on?"],
+          "note": "A chunk. In speech you often hear the short su for sinu.",
+          "cloze": "sinu",
+          "hint": "your (one friend)",
+          "tags": ["t:personal-data", "g:formal-informal-address"],
+          "words": ["mis", "sina", "nimi", "olema"]
+        },
+        {
+          "id": "c02-2-02",
+          "et": "Mis teie nimi on?",
+          "en": "What's your name? (polite)",
+          "note": "A chunk. Use it with a stranger, or to ask a group.",
+          "cloze": "teie",
+          "hint": "your (polite)",
+          "tags": ["t:personal-data", "g:formal-informal-address"],
+          "words": ["mis", "teie", "nimi", "olema"]
+        },
+        {
+          "id": "c02-2-03",
+          "et": "Ja sina?",
+          "en": "And you? (to a friend)",
+          "tags": ["t:greetings", "g:formal-informal-address"],
+          "words": ["ja", "sina"]
+        },
+        {
+          "id": "c02-2-04",
+          "et": "Ja teie?",
+          "en": "And you? (polite)",
+          "tags": ["t:greetings", "g:formal-informal-address"],
+          "words": ["ja", "teie"]
+        },
+        {
+          "id": "c02-2-05",
+          "et": "Meeldiv tutvuda!",
+          "en": "Nice to meet you!",
+          "alt": ["Väga meeldiv!"],
+          "note": "A fixed phrase. Literally: pleasant to get acquainted.",
+          "cloze": "tutvuda",
+          "hint": "to get acquainted",
+          "tags": ["t:greetings", "t:social"],
+          "words": ["meeldiv", "tutvuma"]
+        },
+        {
+          "id": "u01-4-01",
+          "et": "Sa oled väga tubli!",
+          "en": "You're doing great!",
+          "note": "tubli praises effort: good, hard-working, well done.",
+          "cloze": "oled",
+          "hint": "are (one friend)",
+          "strict": true,
+          "tags": ["t:social", "g:formal-informal-address"],
+          "words": ["sina", "olema", "väga", "tubli"]
+        },
+        {
+          "id": "u01-3-09",
+          "et": "Te olete väga lahke.",
+          "en": "You're very kind. (polite)",
+          "note": "Said to one person, so lahke stays singular.",
+          "cloze": "olete",
+          "hint": "are (polite)",
+          "strict": true,
+          "tags": ["t:social", "g:formal-informal-address"],
+          "words": ["teie", "olema", "väga", "lahke"]
+        },
+        {
+          "id": "u01-3-08",
+          "et": "See on minu õpetaja.",
+          "en": "This is my teacher.",
+          "alt": ["That is my teacher."],
+          "cloze": "õpetaja",
+          "hint": "teacher",
+          "tags": ["t:personal-data", "g:olema-present"],
+          "words": ["see", "olema", "mina", "õpetaja"]
+        },
+        {
+          "id": "c02-2-06",
+          "et": "Ma olen teie õpetaja.",
+          "en": "I'm your teacher.",
+          "note": "Said to a class, so teie is your for several people.",
+          "cloze": "teie",
+          "hint": "your (several)",
+          "tags": ["t:personal-data", "g:formal-informal-address"],
+          "words": ["mina", "olema", "teie", "õpetaja"]
+        }
+      ],
+      "shadow": [
+        "Mis teie nimi on? Minu nimi on Priya.",
+        "Meeldiv tutvuda! Ja sina?",
+        "Te olete väga lahke. Aitäh!"
+      ]
+    },
+    {
+      "id": "u02-3",
+      "title": "We, they and where we are from",
+      "situation": "The class goes round the room: who everyone is and which country they come from.",
+      "grammar": "<p>Here is the whole of <b>olema</b> in the present:</p><table><tr><td><i>ma olen</i></td><td>I am</td><td><i>me oleme</i></td><td>we are</td></tr><tr><td><i>sa oled</i></td><td>you are</td><td><i>te olete</i></td><td>you are</td></tr><tr><td><i>ta on</i></td><td>he, she is</td><td><i>nad on</i></td><td>they are</td></tr></table><p><i>ta on</i> and <i>nad on</i> share one form. The other four have their own ending: <b>-n</b> for I, <b>-d</b> for you, <b>-me</b> for we, <b>-te</b> for you plural. Almost every Estonian verb uses these endings, so this table pays off in unit 4.</p><p>Because the ending already shows the person, you may leave out the pronoun: <i>Olen tudeng</i> is also correct. That does not work with <i>on</i>, which could be anyone.</p><p>With <i>me</i>, <i>te</i> and <i>nad</i>, a noun after the verb usually takes the plural ending <b>-d</b>: <i>Me oleme tudengid</i>, we are students. Plurals come in unit 5; for now learn the two plural sentences here as chunks. Some words never change, such as <i>valmis</i> (ready): <i>Me oleme valmis</i>.</p><p>To say where you come from, use <b>pärit</b> (originally from) and add <b>-st</b> to the country: <i>Ma olen pärit Austraaliast</i>. Country names ending in <b>-maa</b> take <b>-lt</b> instead: <i>Iirimaalt</i>, <i>Inglismaalt</i>. Learn your own country as a chunk; these endings are explained later. The question is <i>Kust sa pärit oled?</i>, or politely <i>Kust te pärit olete?</i></p>",
+      "sound": {
+        "note": "<p>The Estonian <b>r</b> is a short roll with the tip of the tongue, as in <i>pärit</i>, <i>sõber</i> and <i>iirlane</i>. Keep it apart from <b>l</b>: in the first two pairs, r against l is the only difference.</p><p>The last pair is <b>ä</b> against <b>a</b>, the vowel in <i>pärit</i>. For <i>ä</i>, open your mouth as for English <i>cat</i>.</p>",
+        "pairs": [
+          {
+            "tag": "s:r-sound",
+            "words": [
+              { "et": "roll", "en": "role" },
+              { "et": "loll", "en": "silly" }
+            ]
+          },
+          {
+            "tag": "s:r-sound",
+            "words": [
+              { "et": "kari", "en": "herd" },
+              { "et": "kali", "en": "kvass" }
+            ]
+          },
+          {
+            "tag": "s:umlaut",
+            "words": [
+              { "et": "säär", "en": "shin" },
+              { "et": "saar", "en": "island" }
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "u01-6-04",
+          "et": "me oleme",
+          "en": "we are",
+          "alt": ["meie oleme"],
+          "strict": true,
+          "tags": ["g:olema-present", "g:pronouns"],
+          "words": ["meie", "olema"]
+        },
+        {
+          "id": "u01-6-06",
+          "et": "nad on",
+          "en": "they are",
+          "alt": ["nemad on"],
+          "strict": true,
+          "tags": ["g:olema-present", "g:pronouns"],
+          "words": ["nemad", "olema"]
+        },
+        {
+          "id": "c02-3-01",
+          "et": "Me oleme valmis.",
+          "en": "We're ready.",
+          "note": "valmis never changes its form.",
+          "cloze": "oleme",
+          "hint": "are (we)",
+          "strict": true,
+          "tags": ["g:olema-present", "g:pronouns"],
+          "words": ["meie", "olema", "valmis"]
+        },
+        {
+          "id": "c02-3-02",
+          "et": "Nad on siin.",
+          "en": "They're here.",
+          "cloze": "siin",
+          "hint": "here",
+          "tags": ["g:olema-present", "g:pronouns"],
+          "words": ["nemad", "olema", "siin"]
+        },
+        {
+          "id": "u01-4-03",
+          "et": "Me oleme tudengid.",
+          "en": "We're students.",
+          "note": "A chunk. tudengid is the plural of tudeng; plurals come in unit 5.",
+          "cloze": "oleme",
+          "hint": "are (we)",
+          "strict": true,
+          "tags": ["t:personal-data", "g:olema-present"],
+          "words": ["meie", "olema", "tudeng"]
+        },
+        {
+          "id": "u01-3-05",
+          "et": "Nad on eestlased.",
+          "en": "They're Estonians.",
+          "note": "A chunk. eestlased is the plural of eestlane.",
+          "cloze": "eestlased",
+          "hint": "Estonians",
+          "tags": ["t:personal-data", "g:olema-present"],
+          "words": ["nemad", "olema", "eestlane"]
+        },
+        {
+          "id": "c02-3-03",
+          "et": "Meie õpetaja on eestlane.",
+          "en": "Our teacher is Estonian.",
+          "cloze": "Meie",
+          "hint": "our",
+          "tags": ["t:personal-data", "g:pronouns"],
+          "words": ["meie", "õpetaja", "olema", "eestlane"]
+        },
+        {
+          "id": "d05-06",
+          "et": "Kust sa pärit oled?",
+          "en": "Where are you from? (to a friend)",
+          "note": "A chunk. Politely: Kust te pärit olete?",
+          "cloze": "pärit",
+          "hint": "originally from",
+          "tags": ["t:personal-data", "g:formal-informal-address"],
+          "words": ["kust", "sina", "pärit", "olema"]
+        },
+        {
+          "id": "c02-3-04",
+          "et": "Ma olen pärit Austraaliast.",
+          "en": "I'm from Australia.",
+          "note": "A chunk. Put your own country in and add -st.",
+          "cloze": "pärit",
+          "hint": "originally from",
+          "tags": ["t:personal-data", "g:olema-present"],
+          "words": ["mina", "olema", "pärit", "Austraalia"]
+        },
+        {
+          "id": "c02-3-05",
+          "et": "Ta on pärit Iirimaalt.",
+          "en": "He / She is from Ireland.",
+          "note": "A chunk. Countries ending in -maa take -lt, not -st.",
+          "cloze": "Iirimaalt",
+          "hint": "from Ireland",
+          "strict": true,
+          "tags": ["t:personal-data", "g:olema-present"],
+          "words": ["tema", "olema", "pärit", "Iirimaa"]
+        },
+        {
+          "id": "c02-3-06",
+          "et": "Mina olen inglane, aga tema on šotlane.",
+          "en": "I'm English, but he's Scottish.",
+          "alt": ["I'm English, but she's Scottish."],
+          "note": "aga = but. The long forms mina and tema carry the contrast.",
+          "cloze": "šotlane",
+          "hint": "a Scot",
+          "tags": ["t:personal-data", "g:pronouns"],
+          "words": ["mina", "olema", "inglane", "aga", "tema", "šotlane"]
+        }
+      ],
+      "shadow": [
+        "Kust sa pärit oled? Ma olen pärit Austraaliast.",
+        "Me oleme tudengid. Nad on eestlased.",
+        "Mina olen inglane, aga tema on šotlane."
+      ]
+    }
+  ],
+  "dialogue": {
+    "id": "u02-dialogue",
+    "title": "First day of the course",
+    "lines": [
+      { "who": "Tom", "et": "Tere! Mina olen Tom.", "en": "Hi! I'm Tom." },
+      {
+        "who": "Priya",
+        "et": "Tere, Tom! Minu nimi on Priya.",
+        "en": "Hi, Tom! My name is Priya."
+      },
+      {
+        "who": "Tom",
+        "et": "Meeldiv tutvuda! Kust sa pärit oled?",
+        "en": "Nice to meet you! Where are you from?"
+      },
+      { "who": "Priya", "et": "Ma olen pärit Indiast. Ja sina?", "en": "I'm from India. And you?" },
+      {
+        "who": "Tom",
+        "et": "Ma olen šotlane. Ma olen tudeng.",
+        "en": "I'm Scottish. I'm a student."
+      },
+      { "who": "Priya", "et": "Mina olen arst.", "en": "I'm a doctor." },
+      {
+        "who": "Mari",
+        "et": "Tere hommikust! Mina olen Mari Tamm, teie õpetaja.",
+        "en": "Good morning! I'm Mari Tamm, your teacher."
+      },
+      { "who": "Priya", "et": "Tere hommikust!", "en": "Good morning!" },
+      { "who": "Mari", "et": "Mis teie nimi on?", "en": "What's your name?" },
+      { "who": "Tom", "et": "Minu nimi on Tom.", "en": "My name is Tom." },
+      {
+        "who": "Mari",
+        "et": "Väga meeldiv! Me oleme valmis.",
+        "en": "Nice to meet you! We're ready."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Where is Priya from?",
+        "options": ["Scotland", "India", "Estonia"],
+        "answer": 1
+      },
+      {
+        "q": "What does Tom do?",
+        "options": ["He's a doctor", "He's a teacher", "He's a student"],
+        "answer": 2
+      },
+      {
+        "q": "Who is Mari Tamm?",
+        "options": ["The teacher", "A student", "Priya's friend"],
+        "answer": 0
+      },
+      {
+        "q": "Which you does Mari use when she asks Tom's name?",
+        "options": ["sina, as with a friend", "teie, the polite form"],
+        "answer": 1
+      }
+    ]
+  }
+}
