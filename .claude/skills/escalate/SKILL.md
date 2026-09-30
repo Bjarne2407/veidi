@@ -1,6 +1,6 @@
 ---
 name: escalate
-description: Stop a Veidi plan on a question it must not decide (product, copy, legal, design, contract change, new dependency, another plan's path, review still blocking after 2 rounds) and record it in docs/plans/blocked.md for Bjarne.
+description: Stop a Veidi plan on a question it must not decide (product, copy, legal, design, contract change, new dependency, another plan's path, review still blocking after the fix rounds E9 allows) and record it in docs/plans/blocked.md for Bjarne.
 argument-hint: "<one-line question>"
 ---
 
