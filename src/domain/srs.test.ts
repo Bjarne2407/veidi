@@ -258,6 +258,14 @@ describe("retention", () => {
     expect(daysUntilDue(low)).toBeGreaterThan(daysUntilDue(high));
     expect(daysUntilDue(review(graduated.card, 3, at, SEED, 0.8))).toBe(daysUntilDue(low));
   });
+
+  it("gives the same result after many different retentions pass through", () => {
+    const at = T0 + DAY;
+    const before = review(graduated.card, 3, at, SEED, 0.8);
+    for (const retention of [0.81, 0.82, 0.83, 0.84, 0.85])
+      review(graduated.card, 3, at, SEED, retention);
+    expect(review(graduated.card, 3, at, SEED, 0.8)).toEqual(before);
+  });
 });
 
 describe("retrievability", () => {

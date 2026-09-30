@@ -3,7 +3,10 @@
 //
 // Settings match the old app's fsrs.mjs: its 21 weights, learning steps 1 and
 // 10 min, relearning 10 min, maximum interval 36500 days. Known differences
-// from the old scheduler are pinned in srs.test.ts.
+// from the old scheduler, all ts-fsrs by design and pinned in the tests: Hard
+// on learning step 0 is 6 min (old 5.5), Hard on step 1 is 6 min (old 10), and
+// review intervals keep Good >= Hard + 1 and Easy >= Good + 1 days (a same-day
+// Good gives 3 days where the old app gave 2).
 //
 // Fuzz is on and seeded from the answer event id, so replaying the log gives
 // the same intervals every time. ts-fsrs only fuzzes day intervals of 2.5 days
@@ -58,6 +61,9 @@ const GRADES: Record<Rating, Grade> = {
 };
 
 // Replay calls review thousands of times, so build one instance per retention.
+// Retention is a free float setting, so the cache is dropped when it grows past
+// a handful of values instead of keeping every one ever seen.
+const MAX_CACHED_SCHEDULERS = 4;
 const schedulers = new Map<number, FSRS>();
 
 // The seed rides on the input card, so one cached instance serves every call.
@@ -77,6 +83,7 @@ function scheduler(retention: number): FSRS {
       learning_steps: LEARNING_STEPS,
       relearning_steps: RELEARNING_STEPS,
     }).useStrategy(StrategyMode.SEED, GenSeedStrategyWithCardId(SEED_FIELD));
+    if (schedulers.size >= MAX_CACHED_SCHEDULERS) schedulers.clear();
     schedulers.set(retention, instance);
   }
   return instance;
