@@ -8,40 +8,47 @@ export function PurposesSection() {
         Your account
       </h3>
       <p>
-        We store your email address and the settings you choose so you can sign in and keep your
-        progress. Legal basis: Art. 6(1)(b) GDPR, providing the service you asked for.
+        We store your email address, your settings, when you joined and which invite link you used,
+        so you can sign in and keep your progress. Legal basis: Art. 6(1)(b) GDPR, providing the
+        service you asked for.
       </p>
       <h3 id="purpose-login-codes" className="mt-2 font-semibold text-ink">
         Login codes by email
       </h3>
       <p>
-        We email you a one-time code to sign in. There are no passwords. Legal basis: Art. 6(1)(b)
-        GDPR.
+        We email you a six-digit code to sign in, valid for 10 minutes. We only store it scrambled
+        (hashed). There are no passwords. Legal basis: Art. 6(1)(b) GDPR.
       </p>
       <h3 id="purpose-learning" className="mt-2 font-semibold text-ink">
         Learning events
       </h3>
       <p>
-        Every answer you give is saved as an event, including what you typed, so the app can show
-        you the right phrases at the right time and sync your progress between devices. Legal basis:
-        Art. 6(1)(b) GDPR.
+        Every exercise you do is saved as an event: when it happened, your device&apos;s time zone
+        offset (which is a rough hint of where you are), what you practiced, what you typed, whether
+        it was right and how long you took. We use this to schedule your reviews, count your days
+        and streak correctly, and sync your progress between devices. Legal basis: Art. 6(1)(b)
+        GDPR.
       </p>
       <h3 id="purpose-security" className="mt-2 font-semibold text-ink">
         Security logs and abuse prevention
       </h3>
       <p>
-        We keep technical logs and limit how often login codes can be requested, to keep the service
-        safe and stop abuse. Legal basis: Art. 6(1)(f) GDPR, our legitimate interest in a secure
-        service.
+        To stop abuse, we count requests per IP address and per email address, for example how often
+        login codes are asked for. These counters are deleted after about an hour. Our host
+        Cloudflare keeps technical request logs for 3 days so we can find and fix errors. Legal
+        basis: Art. 6(1)(f) GDPR, our legitimate interest in a secure, working service.
       </p>
       <h3 id="purpose-admin" className="mt-2 font-semibold text-ink">
         Admin statistics and content reports
       </h3>
       <p>
-        We look at usage statistics to see what works, and we read the reports you send about wrong
-        or odd content. A report includes the phrase, what you typed and the page you were on. Legal
-        basis: Art. 6(1)(f) GDPR, our legitimate interest in improving the content. You can object
-        at any time (see your rights below).
+        When you report a phrase, we store your note, the phrase, the exercise, what you typed, the
+        page and the app version, linked to your account. We get a short email that a new report
+        arrived, without its content. We also look at statistics computed from the stored progress
+        (for example how many people finish a lesson) and a list of learners with their activity.
+        There is no extra tracking for this. Legal basis: Art. 6(1)(f) GDPR, our legitimate interest
+        in improving the content. You can object at any time (see{" "}
+        <a href="#objection">&quot;Your right to object&quot;</a>).
       </p>
     </PrivacySection>
   );
