@@ -1,5 +1,6 @@
 // Progress events, shared by client and server. The event log is append-only
-// (decision A8); the reducer in src/domain replays it. Frozen after plan 00.
+// (decision A8); the reducer in src/domain replays it. Frozen after plan 00;
+// offsetMin was added later under decision A15.
 import { z } from "zod";
 
 import {
@@ -13,6 +14,14 @@ export const eventIdSchema = z.uuid({ version: "v7" });
 
 // Milliseconds since the epoch, set on the client when the event happened.
 export const atMsSchema = z.int().nonnegative();
+
+// The device's UTC offset in minutes when the event happened, positive east of
+// UTC: 180 in Tallinn in summer (EEST), 60 in Berlin in winter. The opposite
+// sign of Date#getTimezoneOffset. Day keys come from at + offsetMin, so a
+// replay gives the same days on every device (decision A15). UTC-12 to UTC+14.
+export const MIN_OFFSET_MIN = -720;
+export const MAX_OFFSET_MIN = 840;
+export const offsetMinSchema = z.int().min(MIN_OFFSET_MIN).max(MAX_OFFSET_MIN);
 
 export const answerModeSchema = z.enum(["tiles", "produce", "cloze", "dictate"]);
 export type AnswerMode = z.infer<typeof answerModeSchema>;
@@ -31,6 +40,7 @@ export const MAX_TYPED_ANSWER_LENGTH = 500;
 const answerEventSchema = z.strictObject({
   id: eventIdSchema,
   at: atMsSchema,
+  offsetMin: offsetMinSchema,
   kind: z.literal("answer"),
   ref: itemIdSchema,
   data: z.strictObject({
@@ -48,6 +58,7 @@ const answerEventSchema = z.strictObject({
 const soundEventSchema = z.strictObject({
   id: eventIdSchema,
   at: atMsSchema,
+  offsetMin: offsetMinSchema,
   kind: z.literal("sound"),
   ref: soundTagSchema,
   data: z.strictObject({ isCorrect: z.boolean() }),
@@ -57,6 +68,7 @@ const soundEventSchema = z.strictObject({
 const dialogueEventSchema = z.strictObject({
   id: eventIdSchema,
   at: atMsSchema,
+  offsetMin: offsetMinSchema,
   kind: z.literal("dialogue"),
   ref: dialogueIdSchema,
   data: z
@@ -68,6 +80,7 @@ const dialogueEventSchema = z.strictObject({
 const lessonEventSchema = z.strictObject({
   id: eventIdSchema,
   at: atMsSchema,
+  offsetMin: offsetMinSchema,
   kind: z.literal("lesson"),
   ref: lessonIdSchema,
   data: z.strictObject({}),
@@ -77,6 +90,7 @@ const lessonEventSchema = z.strictObject({
 const timeEventSchema = z.strictObject({
   id: eventIdSchema,
   at: atMsSchema,
+  offsetMin: offsetMinSchema,
   kind: z.literal("time"),
   ref: z.literal("session"),
   data: z.strictObject({ ms: z.int().positive() }),

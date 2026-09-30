@@ -4,11 +4,13 @@ import { describe, expect, it } from "vitest";
 import { eventSchema, type ProgressEvent, RATING } from "@/contracts/events";
 
 const at = 1_790_000_000_000;
+const offsetMin = 180;
 
 const samples: ProgressEvent[] = [
   {
     id: uuidv7(),
     at,
+    offsetMin,
     kind: "answer",
     ref: "u01-2-03",
     data: {
@@ -22,14 +24,15 @@ const samples: ProgressEvent[] = [
   {
     id: uuidv7(),
     at,
+    offsetMin,
     kind: "answer",
     ref: "d01-06",
     data: { mode: "tiles", result: "ok", rating: RATING.good, ms: 3100 },
   },
-  { id: uuidv7(), at, kind: "sound", ref: "s:length", data: { isCorrect: false } },
-  { id: uuidv7(), at, kind: "dialogue", ref: "u01-dialogue", data: { score: 2, of: 3 } },
-  { id: uuidv7(), at, kind: "lesson", ref: "u01-1", data: {} },
-  { id: uuidv7(), at, kind: "time", ref: "session", data: { ms: 600_000 } },
+  { id: uuidv7(), at, offsetMin, kind: "sound", ref: "s:length", data: { isCorrect: false } },
+  { id: uuidv7(), at, offsetMin, kind: "dialogue", ref: "u01-dialogue", data: { score: 2, of: 3 } },
+  { id: uuidv7(), at, offsetMin, kind: "lesson", ref: "u01-1", data: {} },
+  { id: uuidv7(), at, offsetMin, kind: "time", ref: "session", data: { ms: 600_000 } },
 ];
 
 const roundTrip = (value: unknown) => eventSchema.parse(JSON.parse(JSON.stringify(value)));
@@ -67,5 +70,22 @@ describe("event schema", () => {
 
   it("rejects fractional milliseconds", () => {
     expect(() => roundTrip({ ...samples[5], at: at + 0.5 })).toThrow();
+  });
+
+  it("rejects an event without a UTC offset", () => {
+    const { offsetMin: _offsetMin, ...withoutOffset } = samples[5]!;
+    expect(() => roundTrip(withoutOffset)).toThrow();
+  });
+
+  it("accepts offsets from UTC-12 to UTC+14, west of UTC negative", () => {
+    for (const offset of [-720, -300, 0, 60, 180, 330, 840]) {
+      expect(roundTrip({ ...samples[5], offsetMin: offset }).offsetMin).toBe(offset);
+    }
+  });
+
+  it("rejects offsets outside UTC-12 to UTC+14 and fractional minutes", () => {
+    for (const offset of [-721, 841, 180.5]) {
+      expect(() => roundTrip({ ...samples[5], offsetMin: offset })).toThrow();
+    }
   });
 });

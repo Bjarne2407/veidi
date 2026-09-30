@@ -26,6 +26,7 @@ import type { ProgressEvent } from "@/contracts/events";
 const event: ProgressEvent = {
   id: uuidv7(),
   at: 1_790_000_000_000,
+  offsetMin: 180,
   kind: "lesson",
   ref: "u01-1",
   data: {},

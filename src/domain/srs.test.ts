@@ -1,4 +1,4 @@
-import { afterAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import type { Rating } from "@/contracts/events";
 import { type SrsCard, srsCardSchema } from "@/contracts/progress";
@@ -38,14 +38,13 @@ const T0 = Date.parse("2026-01-12T08:00:00Z");
 // scheduler's (fuzz off). Another seed would move intervals of 2.5+ days.
 const SEED = "answer-1";
 
-// daysBetween reads the runtime's local zone; the old app ran in Tallinn.
-// Stubbed at load time because the shared cards below are built then.
-vi.stubEnv("TZ", "Europe/Tallinn");
-afterAll(() => {
-  vi.unstubAllEnvs();
+// Every time here is in winter, read at Tallinn's winter offset (minutes east
+// of UTC, as on events); the old app ran in Tallinn.
+const EET = 120;
+const old = oldFsrs.scheduler({
+  fuzz: false,
+  elapsedDays: (fromMs, toMs) => daysBetween(fromMs, EET, toMs, EET),
 });
-
-const old = oldFsrs.scheduler({ fuzz: false, elapsedDays: daysBetween });
 
 // A card reviewed through both schedulers with the same ratings and times.
 interface Pair {
@@ -55,7 +54,7 @@ interface Pair {
 const start: Pair = { card: newCard(), oldCard: oldFsrs.newCard() };
 function both(pair: Pair, rating: Rating, atMs: number): Pair {
   return {
-    card: review(pair.card, rating, atMs, SEED),
+    card: review(pair.card, rating, atMs, EET, SEED),
     oldCard: old.review(pair.oldCard, rating, atMs),
   };
 }
@@ -253,30 +252,30 @@ describe("same-day review", () => {
 describe("retention", () => {
   it("a lower target retention gives a longer interval", () => {
     const at = T0 + DAY;
-    const low = review(graduated.card, 3, at, SEED, 0.8);
-    const high = review(graduated.card, 3, at, SEED, 0.95);
+    const low = review(graduated.card, 3, at, EET, SEED, 0.8);
+    const high = review(graduated.card, 3, at, EET, SEED, 0.95);
     expect(daysUntilDue(low)).toBeGreaterThan(daysUntilDue(high));
-    expect(daysUntilDue(review(graduated.card, 3, at, SEED, 0.8))).toBe(daysUntilDue(low));
+    expect(daysUntilDue(review(graduated.card, 3, at, EET, SEED, 0.8))).toBe(daysUntilDue(low));
   });
 
   it("gives the same result after many different retentions pass through", () => {
     const at = T0 + DAY;
-    const before = review(graduated.card, 3, at, SEED, 0.8);
+    const before = review(graduated.card, 3, at, EET, SEED, 0.8);
     for (const retention of [0.81, 0.82, 0.83, 0.84, 0.85])
-      review(graduated.card, 3, at, SEED, retention);
-    expect(review(graduated.card, 3, at, SEED, 0.8)).toEqual(before);
+      review(graduated.card, 3, at, EET, SEED, retention);
+    expect(review(graduated.card, 3, at, EET, SEED, 0.8)).toEqual(before);
   });
 });
 
 describe("retrievability", () => {
   it("is 0 for a card never reviewed", () => {
-    expect(retrievability(newCard(), T0)).toBe(0);
+    expect(retrievability(newCard(), T0, EET)).toBe(0);
   });
 
   it("is 1 right after a review and falls day by day", () => {
     const card = graduated.card;
     const at = card.lastReviewAtMs!;
-    const values = [0, 1, 3, 10].map((days) => retrievability(card, at + days * DAY));
+    const values = [0, 1, 3, 10].map((days) => retrievability(card, at + days * DAY, EET));
     expect(values[0]).toBe(1);
     for (let i = 1; i < values.length; i++) expect(values[i]!).toBeLessThan(values[i - 1]!);
     for (const [i, days] of [0, 1, 3, 10].entries()) {
@@ -286,12 +285,12 @@ describe("retrievability", () => {
 
   it("counts whole calendar days, not fractions", () => {
     const at = graduated.card.lastReviewAtMs!;
-    expect(retrievability(graduated.card, at + 10 * 60 * MIN)).toBe(1);
+    expect(retrievability(graduated.card, at + 10 * 60 * MIN, EET)).toBe(1);
   });
 
   it("treats a time before the last review as no time elapsed", () => {
     const at = graduated.card.lastReviewAtMs!;
-    expect(retrievability(graduated.card, at - 2 * DAY)).toBe(1);
+    expect(retrievability(graduated.card, at - 2 * DAY, EET)).toBe(1);
   });
 });
 
@@ -302,7 +301,7 @@ describe("output", () => {
     for (const card of starts) {
       for (const rating of ratings) {
         for (const atMs of [T0 + DAY + 20 * MIN, T0 + 4 * DAY]) {
-          expect(() => srsCardSchema.parse(review(card, rating, atMs, SEED))).not.toThrow();
+          expect(() => srsCardSchema.parse(review(card, rating, atMs, EET, SEED))).not.toThrow();
         }
       }
     }
@@ -319,7 +318,9 @@ describe("fuzz", () => {
   it("gives the same card for the same card, rating, time and seed", () => {
     for (const card of [newCard(), onStep1.card, graduated.card, lapsed.card, mature.card]) {
       for (const rating of [1, 2, 3, 4] as const) {
-        expect(review(card, rating, at, "answer-7")).toEqual(review(card, rating, at, "answer-7"));
+        expect(review(card, rating, at, EET, "answer-7")).toEqual(
+          review(card, rating, at, EET, "answer-7"),
+        );
       }
     }
   });
@@ -328,7 +329,7 @@ describe("fuzz", () => {
     const offDays = (old.review(mature.oldCard, 3, at).due! - at) / DAY;
     expect(offDays).toBeGreaterThan(20);
     const [min, max] = fuzzRange(offDays, 40);
-    const cards = seeds.map((seed) => review(mature.card, 3, at, seed));
+    const cards = seeds.map((seed) => review(mature.card, 3, at, EET, seed));
     expect(new Set(cards.map(daysUntilDue)).size).toBeGreaterThan(1);
     for (const card of cards) {
       expect(daysUntilDue(card)).toBeGreaterThanOrEqual(min);
@@ -347,11 +348,13 @@ describe("fuzz", () => {
       [graduated.card, 2, T0 + 60 * MIN],
     ] as const;
     for (const [card, rating, atMs] of cases) {
-      expect(new Set(seeds.map((seed) => review(card, rating, atMs, seed).dueAtMs)).size).toBe(1);
+      expect(new Set(seeds.map((seed) => review(card, rating, atMs, EET, seed).dueAtMs)).size).toBe(
+        1,
+      );
     }
   });
 
   it("rejects an empty seed", () => {
-    expect(() => review(mature.card, 3, at, "")).toThrow("event id");
+    expect(() => review(mature.card, 3, at, EET, "")).toThrow("event id");
   });
 });

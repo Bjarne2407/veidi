@@ -17,17 +17,20 @@
 // Elapsed days are local calendar days with a 4 am rollover (daysBetween), as
 // in the old app: a review at 21:00 and one at 08:00 the next morning are a
 // day apart, and one at 01:30 still counts as the previous day. "Local" is the
-// runtime's time zone, so devices in different zones can replay the same log
-// to different days near 4 am (open question in docs/plans/blocked.md). ts-fsrs only
-// counts UTC calendar days (dateDiffInDays in its init) and takes no elapsed-
-// day function, so the wrapper hands it day-aligned times instead of real
-// ones: noon UTC on the date of the review's local 4 am day. The UTC day
-// difference of two such times is exactly daysBetween. The due time ts-fsrs
-// returns is then shifted back onto the real review time, so learning steps
-// stay exact minutes and day intervals exact multiples of 24 h from the real
-// review, like the old app's `now + ms`. A review whose day is before the last
-// review's (never happens in a sorted replay) counts as same day, as in the
-// old app.
+// UTC offset passed in (decision A15), never the runtime's zone, so every
+// device replays a log to the same days. The card keeps no offset, so the last
+// review is read at the current call's offset too: the answer's own offset in
+// review, the device's current one in retrievability. The two only differ
+// after a DST switch or a trip, by at most a day for a review near 4 am.
+// ts-fsrs only counts UTC calendar days (dateDiffInDays in its init) and takes
+// no elapsed-day function, so the wrapper hands it day-aligned times instead
+// of real ones: noon UTC on the date of the review's local 4 am day. The UTC
+// day difference of two such times is exactly daysBetween. The due time
+// ts-fsrs returns is then shifted back onto the real review time, so learning
+// steps stay exact minutes and day intervals exact multiples of 24 h from the
+// real review, like the old app's `now + ms`. A review whose day is before the
+// last review's (never happens in a sorted replay) counts as same day, as in
+// the old app.
 import {
   type Card,
   type FSRS,
@@ -93,8 +96,9 @@ const DAY_MS = 86_400_000;
 const NOON_MS = DAY_MS / 2;
 
 // The one place ms become Dates: noon UTC on the date of atMs's local 4 am
-// day, so ts-fsrs's UTC day count equals daysBetween (see the header).
-const toFsrsTime = (atMs: number): Date => new Date(dayNumber(dayKey(atMs)) * DAY_MS + NOON_MS);
+// day at offsetMin, so ts-fsrs's UTC day count equals daysBetween (see the header).
+const toFsrsTime = (atMs: number, offsetMin: number): Date =>
+  new Date(dayNumber(dayKey(atMs, offsetMin)) * DAY_MS + NOON_MS);
 
 const FSRS_STATE = {
   learning: State.Learning,
@@ -106,11 +110,11 @@ const FSRS_STATE = {
 // log. The review log is unused and the seed strategy above relies on reps
 // being fixed, so zeros are right. A last review after atMs is clamped to atMs,
 // so ts-fsrs sees no time elapsed instead of throwing on a negative day count.
-function toFsrsCard(card: SrsCard, atMs: number): Card {
+function toFsrsCard(card: SrsCard, atMs: number, offsetMin: number): Card {
   const hasMemory = card.stabilityDays !== null && card.difficulty !== null;
   const lastReviewMs = card.lastReviewAtMs === null ? null : Math.min(card.lastReviewAtMs, atMs);
   return {
-    due: toFsrsTime(card.dueAtMs ?? atMs),
+    due: toFsrsTime(card.dueAtMs ?? atMs, offsetMin),
     stability: card.stabilityDays ?? 0,
     difficulty: card.difficulty ?? 0,
     elapsed_days: 0,
@@ -119,13 +123,13 @@ function toFsrsCard(card: SrsCard, atMs: number): Card {
     reps: 0,
     lapses: 0,
     state: hasMemory ? FSRS_STATE[card.state] : State.New,
-    ...(lastReviewMs !== null && { last_review: toFsrsTime(lastReviewMs) }),
+    ...(lastReviewMs !== null && { last_review: toFsrsTime(lastReviewMs, offsetMin) }),
   };
 }
 
-function fromFsrsCard(card: Card, atMs: number): SrsCard {
-  // ts-fsrs schedules from the aligned time; keep the offset, drop the alignment.
-  const dueAtMs = atMs + (card.due.getTime() - toFsrsTime(atMs).getTime());
+function fromFsrsCard(card: Card, atMs: number, offsetMin: number): SrsCard {
+  // ts-fsrs schedules from the aligned time; keep the difference, drop the alignment.
+  const dueAtMs = atMs + (card.due.getTime() - toFsrsTime(atMs, offsetMin).getTime());
   switch (card.state) {
     case State.Learning:
     case State.Relearning: {
@@ -166,28 +170,34 @@ export function newCard(): SrsCard {
   };
 }
 
-// The card after a review at atMs. seed (the answer event id) makes fuzz
-// deterministic, so replaying the log always gives the same intervals.
+// The card after a review at atMs, offsetMin being the answer event's UTC
+// offset. seed (the answer event id) makes fuzz deterministic, so replaying the
+// log always gives the same intervals.
 export function review(
   card: SrsCard,
   rating: Rating,
   atMs: number,
+  offsetMin: number,
   seed: string,
   retention: number = DEFAULT_RETENTION,
 ): SrsCard {
   // Event ids are never empty; an empty seed would make every answer fuzz alike.
   if (seed === "") throw new Error("review needs the answer event id as seed");
-  const input: Card & { [SEED_FIELD]: string } = { ...toFsrsCard(card, atMs), [SEED_FIELD]: seed };
-  const next = scheduler(retention).next(input, toFsrsTime(atMs), GRADES[rating]);
-  return fromFsrsCard(next.card, atMs);
+  const input: Card & { [SEED_FIELD]: string } = {
+    ...toFsrsCard(card, atMs, offsetMin),
+    [SEED_FIELD]: seed,
+  };
+  const next = scheduler(retention).next(input, toFsrsTime(atMs, offsetMin), GRADES[rating]);
+  return fromFsrsCard(next.card, atMs, offsetMin);
 }
 
-// Probability of recall at atMs, 0 for a card never reviewed. Uses the same
-// elapsed-day rule and forgetting curve as review, so the two agree.
-export function retrievability(card: SrsCard, atMs: number): number {
+// Probability of recall at atMs, 0 for a card never reviewed. offsetMin is the
+// device's current UTC offset. Uses the same elapsed-day rule and forgetting
+// curve as review, so the two agree.
+export function retrievability(card: SrsCard, atMs: number, offsetMin: number): number {
   if (card.stabilityDays === null || card.lastReviewAtMs === null) return 0;
   return scheduler(DEFAULT_RETENTION).forgetting_curve(
-    Math.max(0, daysBetween(card.lastReviewAtMs, atMs)),
+    Math.max(0, daysBetween(card.lastReviewAtMs, offsetMin, atMs, offsetMin)),
     card.stabilityDays,
   );
 }
