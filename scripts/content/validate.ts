@@ -47,6 +47,7 @@ function describeIssue(name: string, data: unknown, issue: z.core.$ZodIssue): st
 interface Seen {
   lessons: Set<string>;
   items: Set<string>;
+  dialogues: Set<string>;
 }
 
 type Err = (where: string, msg: string) => void;
@@ -69,6 +70,10 @@ function checkUnit(name: string, unit: Unit, tags: Set<string>, seen: Seen): str
   const errors: string[] = [];
   const err = (where: string, msg: string) => errors.push(`${name} / ${where}: ${msg}`);
 
+  if (unit.dialogue) {
+    if (seen.dialogues.has(unit.dialogue.id)) err(unit.dialogue.id, "duplicate dialogue id");
+    seen.dialogues.add(unit.dialogue.id);
+  }
   for (const lesson of unit.lessons) {
     if (seen.lessons.has(lesson.id)) err(lesson.id, "duplicate lesson id");
     seen.lessons.add(lesson.id);
@@ -90,7 +95,7 @@ export function validateContent(units: RawUnit[], rawTags: unknown): string[] {
     }
   }
   const tags = new Set(tagResult.success ? Object.keys(tagResult.data) : []);
-  const seen: Seen = { lessons: new Set(), items: new Set() };
+  const seen: Seen = { lessons: new Set(), items: new Set(), dialogues: new Set() };
 
   units.forEach(({ name, data }, index) => {
     const expected = index + 1;

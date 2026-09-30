@@ -10,8 +10,9 @@ function item(id: string, extra: Obj = {}): Obj {
   return { id, et: "Ma olen siin", en: "I am here", tags: ["g:olema"], words: ["olema"], ...extra };
 }
 
-function unit(n: number, lessonId: string, items: Obj[], extra: Obj = {}): Obj {
+function unit(n: number, lessonId: string, items: Obj[], extra: Obj = {}, dialogue?: Obj): Obj {
   return {
+    ...(dialogue ? { dialogue } : {}),
     unit: n,
     title: "T",
     goal: "G",
@@ -67,6 +68,18 @@ describe("validateContent", () => {
     expect(run([unit(1, "one", [item("a")]), unit(2, "two", [item("a")])])).toEqual([
       "unit-02 / a: duplicate item id",
     ]);
+  });
+
+  it("reports a duplicate dialogue id across units", () => {
+    const dialogue = {
+      id: "d1",
+      title: "D",
+      lines: [{ who: "A", et: "Tere", en: "Hi" }],
+      questions: [],
+    };
+    expect(
+      run([unit(1, "one", [item("a")], {}, dialogue), unit(2, "two", [item("b")], {}, dialogue)]),
+    ).toEqual(["unit-02 / d1: duplicate dialogue id"]);
   });
 
   it("reports a sound pair with a tag that is not in tags.json", () => {
