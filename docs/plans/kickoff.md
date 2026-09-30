@@ -36,24 +36,30 @@ including the dry run merging without you touching anything.
 
 **Before you go to sleep**
 
-- [ ] Dry run from session 1 merged, `main` green in CI.
+- [x] Dry run from session 1 merged, `main` green in CI.
 - [ ] Laptop on power, and a herdr pane running `caffeinate -dimsu` so
       macOS doesn't sleep.
-- [ ] Docker running; `scripts/dev-db.sh` works for a new worktree.
-- [ ] Still on a network with port 22, `gh` still active as Bjarne2407.
-- [ ] 1Password unlocked, auto-lock off for the night, and the SSH key
-      approved for this session (do one `git push` right before bed).
-      A lock or Touch ID prompt stalls the first push at night.
+- [x] Docker running; `scripts/dev-db.sh` works for a new worktree.
+- [x] GitHub reachable over SSH (`git ls-remote origin`), `gh` still active
+      as Bjarne2407. Port 22 is blocked on some networks; this repo goes
+      over `ssh.github.com:443` (`git config core.sshCommand`, repo only).
+- [x] 1Password unlocked, auto-lock off for the night. Settings →
+      Developer → SSH agent: "Ask approval for each new" = application
+      (not terminal session), "Remember key approval" = until 1Password
+      quits. Every commit is signed and every push uses the key, and each
+      herdr tab is a new terminal session, so without these settings each
+      plan lead waits for Touch ID. Check: approve once, then a signed
+      commit and push in a brand-new herdr tab must finish without a prompt.
 - [ ] Enough Claude usage left for a night: Opus orchestrator, up to 4
       Opus plan leads with Sonnet coders, Opus reviewers. The orchestrator
       waits and resumes on rate limits instead of stopping.
-- [ ] `docs/plans/blocked.md` empty, `docs/plans/status.md` absent or
-      reset.
-- [ ] EKI lists copied: `content/_internal/eki-a1.tsv` and `eki-a2.tsv`
+- [x] `docs/plans/blocked.md` empty, `docs/plans/status.md` absent or
+      reset (it is gitignored; move an old one away).
+- [x] EKI lists copied: `content/_internal/eki-a1.tsv` and `eki-a2.tsv`
       from `~/Nordakademie/5-semester-tartu/learn-estonian/data/`.
 
 **Start** a new herdr pane at the repo root, Claude Code on Opus in auto
-mode (`claude --model opus`), then:
+mode (`claude --model opus --permission-mode auto`), then:
 
 ```
 /orchestrate
@@ -62,7 +68,9 @@ mode (`claude --model opus`), then:
 The `orchestrate` skill built in 00 holds the whole procedure: read the
 graph in `docs/plans/README.md`, keep 4 plan leads busy in their own
 worktrees and herdr panes, critical path first, have each PR reviewed by
-four fresh Opus lenses, auto-merge on green, rebase dependents, write
+four fresh Opus lenses, merge on green through
+`scripts/merge-when-green.sh` (branch protection needs GitHub Pro),
+rebase dependents, write
 blocked questions to `docs/plans/blocked.md`, keep `docs/plans/status.md`
 current so a crash or restart resumes where it stopped, and finish with a
 morning report in `status.md`.
