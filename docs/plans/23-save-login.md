@@ -17,7 +17,7 @@ and /save never links while guest events are still unsent (blocked.md
 `src/app/_learner/after-session.ts`, `src/app/_learner/learner.tsx` (gate
 scope only), `src/app/closed/page.tsx` and
 `src/components/home/first-visit.tsx` (their log-in links only), their
-tests.
+tests, and `src/server/auth/email-otp.int.test.ts` (step 3's test only).
 
 ## Read first
 
