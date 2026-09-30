@@ -13,7 +13,9 @@
 //
 // Elapsed days are local calendar days with a 4 am rollover (daysBetween), as
 // in the old app: a review at 21:00 and one at 08:00 the next morning are a
-// day apart, and one at 01:30 still counts as the previous day. ts-fsrs only
+// day apart, and one at 01:30 still counts as the previous day. "Local" is the
+// runtime's time zone, so devices in different zones can replay the same log
+// to different days near 4 am (open question in docs/plans/blocked.md). ts-fsrs only
 // counts UTC calendar days (dateDiffInDays in its init) and takes no elapsed-
 // day function, so the wrapper hands it day-aligned times instead of real
 // ones: noon UTC on the date of the review's local 4 am day. The UTC day

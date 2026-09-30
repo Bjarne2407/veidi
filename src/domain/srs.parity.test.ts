@@ -41,6 +41,8 @@ const reviewLogSchema = z.array(
 );
 
 describe("fixtures", () => {
+  // progress.json has 127 log entries; 6 are sound-drill results with no
+  // rating, so only the 121 answers were kept.
   it("loads the old review log as 121 answers in time order", () => {
     const log = reviewLogSchema.parse(reviewLogJson);
     expect(log).toHaveLength(121);
