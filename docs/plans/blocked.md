@@ -57,3 +57,9 @@ Question: The unit 1 dialogue has Liis repeat slowly as "Kuidas … läheb?" / "
 Options: keep it; write the line plainly ("Kuidas läheb?") and put "slowly" in the English; drop the line.
 Recommendation: write it plainly; the ellipsis reads oddly and TTS may pause strangely.
 State: worked around (kept as written; C7 reviews it)
+
+## C4 unit-04-dialogue-jump · 2026-09-30
+Question: In the unit 4 dialogue Katrin says "Ma lähen nüüd välja" and "Tšau!", then two lines later she is back in the flat introducing Maria, with no line marking the time jump. Is that acceptable, or does it read as a contradiction?
+Options: a) split into two short scenes; b) cut the goodbye and have Maria arrive while Katrin is still there; c) keep it.
+Recommendation: b, the smallest change; it needs a naturalness check by a native reader.
+State: worked around (kept as written; C7 reviews it)
