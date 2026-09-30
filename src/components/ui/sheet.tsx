@@ -25,7 +25,7 @@ export function Sheet({ trigger, title, description, children, theme }: SheetPro
         />
         <Dialog.Popup
           data-theme={theme}
-          className="bg-paper text-ink fixed inset-x-0 bottom-0 mx-auto flex w-full flex-col gap-3 rounded-t-lg px-6 pt-6 pb-[34px] transition-[transform,opacity] duration-(--dur) ease-(--ease-out) data-ending-style:translate-y-[40%] data-ending-style:opacity-40 data-starting-style:translate-y-[40%] data-starting-style:opacity-40 md:max-w-(--w-tablet) md:pb-8 lg:inset-auto lg:top-1/2 lg:left-1/2 lg:w-[min(480px,calc(100%-48px))] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rounded-lg lg:p-8 lg:data-ending-style:-translate-y-[46%] lg:data-ending-style:opacity-0 lg:data-starting-style:-translate-y-[46%] lg:data-starting-style:opacity-0"
+          className="bg-paper text-ink fixed inset-x-0 bottom-0 mx-auto flex max-h-[calc(100dvh-24px)] w-full flex-col gap-3 overflow-y-auto rounded-t-lg px-6 pt-6 pb-[34px] transition-[transform,opacity] duration-(--dur) ease-(--ease-out) data-ending-style:translate-y-[40%] data-ending-style:opacity-40 data-starting-style:translate-y-[40%] data-starting-style:opacity-40 md:max-w-(--w-tablet) md:pb-8 lg:inset-auto lg:top-1/2 lg:left-1/2 lg:w-[min(480px,calc(100%-48px))] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rounded-lg lg:p-8 lg:data-ending-style:-translate-y-[46%] lg:data-ending-style:opacity-0 lg:data-starting-style:-translate-y-[46%] lg:data-starting-style:opacity-0"
         >
           <div
             aria-hidden

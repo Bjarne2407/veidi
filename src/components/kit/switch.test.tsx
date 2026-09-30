@@ -38,6 +38,18 @@ describe("Switch", () => {
     expect(sw().getAttribute("aria-checked")).toBe("true");
   });
 
+  it("toggles when the label text is clicked", () => {
+    const onChange = vi.fn();
+    render(
+      <Switch label="Sounds" onChange={onChange}>
+        Sounds row text
+      </Switch>,
+    );
+    fireEvent.click(screen.getByText("Sounds row text"));
+    expect(screen.getByRole("switch").getAttribute("aria-checked")).toBe("true");
+    expect(onChange).toHaveBeenCalledWith(true);
+  });
+
   it("ignores clicks when disabled", () => {
     const onChange = vi.fn();
     render(<Switch label="Sounds" disabled onChange={onChange} />);

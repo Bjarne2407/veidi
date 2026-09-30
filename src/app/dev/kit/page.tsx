@@ -79,7 +79,7 @@ function ThemedSection({
       <div className="grid gap-0 md:grid-cols-2">
         {THEMES.map((theme) => (
           <div key={theme} data-theme={theme} className="bg-paper text-ink p-4">
-            <h3 className="mb-3 font-semibold">{theme}</h3>
+            <h3 className="mb-3 font-semibold capitalize">{theme}</h3>
             {children}
           </div>
         ))}
@@ -122,22 +122,18 @@ function SettingsRow({ children, small }: { children: ReactNode; small: string }
 function SwitchSet() {
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-3">
+      <Switch label="Sounds" defaultChecked>
         <SettingsRow small="A soft chime for right answers">Sounds</SettingsRow>
-        <Switch label="Sounds" defaultChecked />
-      </div>
-      <div className="flex items-center justify-between gap-3">
+      </Switch>
+      <Switch label="Vibration">
         <SettingsRow small="On Android phones">Vibration</SettingsRow>
-        <Switch label="Vibration" />
-      </div>
-      <div className="flex items-center justify-between gap-3">
+      </Switch>
+      <Switch label="Sounds, disabled" defaultChecked disabled>
         <SettingsRow small="Disabled, on">Sounds</SettingsRow>
-        <Switch label="Sounds, disabled" defaultChecked disabled />
-      </div>
-      <div className="flex items-center justify-between gap-3">
+      </Switch>
+      <Switch label="Vibration, disabled" disabled>
         <SettingsRow small="Disabled, off">Vibration</SettingsRow>
-        <Switch label="Vibration, disabled" disabled />
-      </div>
+      </Switch>
     </div>
   );
 }

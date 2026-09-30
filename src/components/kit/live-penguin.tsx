@@ -29,7 +29,7 @@ export interface LivePenguinProps extends Omit<PenguinArtProps, "ref"> {
 const BOING = { a: "pg-boing-a", b: "pg-boing-b" };
 const BUBBLE =
   "bg-ink text-paper pointer-events-none absolute bottom-[calc(100%-4px)] left-1/2 z-10 " +
-  "-translate-x-1/2 rounded-md px-3.5 pt-2 pb-2 text-center text-xl leading-tight " +
+  "-translate-x-1/2 rounded-md px-3.5 pt-2 pb-2 text-center text-lg leading-tight " +
   "font-bold whitespace-nowrap after:absolute after:top-full after:left-1/2 after:-ml-[7px] " +
   "after:border-[7px] after:border-transparent after:border-t-ink after:content-['']";
 
@@ -69,12 +69,18 @@ export function LivePenguin(props: LivePenguinProps) {
       ) : (
         drawing
       )}
-      {taps.bubble && (
-        <span role="status" className={cn(BUBBLE, !reduced && "pg-say")}>
-          {taps.bubble.et}
-          <small className="block text-xs font-normal opacity-75">{taps.bubble.en}</small>
-        </span>
-      )}
+      {/* Always mounted so screen readers announce the text when it arrives. */}
+      <span
+        role="status"
+        className={taps.bubble ? cn(BUBBLE, !reduced && "pg-say") : "absolute bottom-full left-1/2"}
+      >
+        {taps.bubble && (
+          <>
+            {taps.bubble.et}
+            <small className="block text-xs font-normal opacity-75">{taps.bubble.en}</small>
+          </>
+        )}
+      </span>
     </span>
   );
 }

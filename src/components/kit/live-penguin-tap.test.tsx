@@ -54,9 +54,9 @@ describe("tap", () => {
     expect(screen.getByRole("status").textContent).toBe("Tere!Hello!");
     expect(onTap).toHaveBeenCalledWith(words[0]);
     advance(1999);
-    expect(screen.queryByRole("status")).not.toBeNull();
+    expect(screen.getByRole("status").textContent).not.toBe("");
     advance(1);
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe("");
     tapPenguin();
     expect(screen.getByRole("status").textContent).toBe("Aitäh!Thank you!");
   });
@@ -117,7 +117,7 @@ describe("tap", () => {
     render(<Penguin pose="neutral" size={96} alive words={words} onTap={onTap} quiet />);
     fireEvent.click(svg());
     expect(onTap).not.toHaveBeenCalled();
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe("");
   });
 
   it("speaks the word only when an Estonian voice exists", () => {

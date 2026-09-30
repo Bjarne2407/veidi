@@ -40,12 +40,13 @@ export function FlowerMeter({ progress, className }: FlowerMeterProps) {
       aria-valuemin={0}
       aria-valuemax={1}
       aria-valuenow={p}
+      aria-valuetext={label}
       className={cn("mx-auto flex w-full max-w-160 min-w-0 flex-1 items-center gap-1", className)}
     >
       <div className="bg-paper-3 h-[5px] flex-1 overflow-hidden rounded-full">
         <span
           data-stem=""
-          className="bg-brand block h-full rounded-[inherit] transition-[width] duration-600 ease-[var(--ease-out)]"
+          className="bg-brand block h-full rounded-[inherit] transition-[width] duration-(--dur-slow) ease-(--ease-out)"
           style={{ width: `${String(p * 100)}%` }}
         />
       </div>
