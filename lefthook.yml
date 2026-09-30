@@ -8,7 +8,7 @@ pre-commit:
       stage_fixed: true
     - name: eslint
       glob: "*.{ts,tsx,mjs,js}"
-      run: pnpm exec eslint --fix --max-warnings=0 {staged_files}
+      run: pnpm exec eslint --fix --no-warn-ignored --max-warnings=0 {staged_files}
       stage_fixed: true
     - name: typecheck
       glob: "*.{ts,tsx}"
