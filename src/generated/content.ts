@@ -806,8 +806,8 @@ export const content = {
           },
           {
             "who": "Liis",
-            "et": "Kuidas … läheb?",
-            "en": "How's … it going?"
+            "et": "Kuidas läheb?",
+            "en": "(slowly) How's it going?"
           },
           {
             "who": "Sam",
@@ -12522,7 +12522,7 @@ export const dialogueAudio = {
     "/audio/779dfe6fae9f.m4a",
     "/audio/de75066e9f01.m4a",
     "/audio/39a152ec748e.m4a",
-    "/audio/18246ee7f01a.m4a",
+    "/audio/5827d6950164.m4a",
     "/audio/5e36b99ae58d.m4a",
     "/audio/5349459e089c.m4a",
     "/audio/f7eb89877a34.m4a",

@@ -474,7 +474,7 @@
         "et": "Vabandust, ma ei saa aru. Palun rääkige aeglasemalt.",
         "en": "Sorry, I don't understand. Please speak more slowly."
       },
-      { "who": "Liis", "et": "Kuidas … läheb?", "en": "How's … it going?" },
+      { "who": "Liis", "et": "Kuidas läheb?", "en": "(slowly) How's it going?" },
       { "who": "Sam", "et": "Hästi, aitäh!", "en": "Fine, thanks!" },
       { "who": "Liis", "et": "Kas te räägite eesti keelt?", "en": "Do you speak Estonian?" },
       { "who": "Sam", "et": "Jah, natuke.", "en": "Yes, a little." },
