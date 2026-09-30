@@ -6,6 +6,8 @@ import { AnswerBox } from "@/components/exercise/answer-box";
 import { type AnswerResult, AnswerResultSheet } from "@/components/exercise/answer-result-sheet";
 import { CheckBar } from "@/components/exercise/check-bar";
 import { PromptPanel } from "@/components/exercise/prompt-panel";
+import { useResultFeedback } from "@/components/exercise/use-result-feedback";
+import type { FeedbackState } from "@/components/kit/feedback-badge";
 
 export type TypingResult = AnswerResult;
 
@@ -21,6 +23,8 @@ interface TypingCardProps {
   onContinue: () => void;
   /** Text already typed, for showing a state. */
   initialValue?: string;
+  /** Called once when a result arrives, so the app can play the kannel note. */
+  onFeedback?: (state: FeedbackState) => void;
 }
 
 export function TypingCard({
@@ -30,9 +34,11 @@ export function TypingCard({
   onAnswer,
   onContinue,
   initialValue = "",
+  onFeedback,
 }: TypingCardProps) {
   const [value, setValue] = useState(initialValue);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  useResultFeedback(result?.state, onFeedback);
   const checked = result !== undefined;
   const empty = value.trim() === "";
 
@@ -42,9 +48,11 @@ export function TypingCard({
   };
 
   return (
-    <div className="relative flex min-h-[640px] w-full flex-col">
+    <div className="relative flex w-full flex-1 flex-col">
       <div className="flex flex-col gap-4 px-4 py-3 lg:px-0">
-        <PromptPanel label={label}>{prompt}</PromptPanel>
+        <PromptPanel label={label} state={result?.state} caretRef={inputRef}>
+          {prompt}
+        </PromptPanel>
         <AnswerBox
           value={value}
           onChange={(next) => {

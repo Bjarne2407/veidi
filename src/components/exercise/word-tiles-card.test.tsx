@@ -20,6 +20,7 @@ afterEach(() => {
 
 function setup(result?: WordTilesResult, initialValue?: number[]) {
   const onAnswer = vi.fn();
+  const onFeedback = vi.fn();
   const onContinue = vi.fn();
   render(
     <WordTilesCard
@@ -28,10 +29,11 @@ function setup(result?: WordTilesResult, initialValue?: number[]) {
       result={result}
       onAnswer={onAnswer}
       onContinue={onContinue}
+      onFeedback={onFeedback}
       {...(initialValue ? { initialValue } : {})}
     />,
   );
-  return { onAnswer, onContinue };
+  return { onAnswer, onContinue, onFeedback };
 }
 
 const tap = (word: string) => {
@@ -95,6 +97,11 @@ describe("word tiles card", () => {
   it("locks the tiles once a result is showing", () => {
     setup({ state: "correct", answer: "x", translation: "y" }, [2]);
     expect(screen.getByRole<HTMLButtonElement>("button", { name: "Ma" }).disabled).toBe(true);
+  });
+
+  it("reports the result to onFeedback once", () => {
+    const { onFeedback } = setup({ state: "wrong", answer: "x", translation: "y" }, [2]);
+    expect(onFeedback).toHaveBeenCalledExactlyOnceWith("wrong");
   });
 
   it("keeps the body from shrinking under the spacer", () => {

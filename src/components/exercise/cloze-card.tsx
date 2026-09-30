@@ -6,6 +6,8 @@ import { type AnswerResult, AnswerResultSheet } from "@/components/exercise/answ
 import { CheckBar } from "@/components/exercise/check-bar";
 import { GapInput } from "@/components/exercise/gap-input";
 import { PromptPanel } from "@/components/exercise/prompt-panel";
+import { useResultFeedback } from "@/components/exercise/use-result-feedback";
+import type { FeedbackState } from "@/components/kit/feedback-badge";
 
 interface ClozeCardProps {
   /** The English sentence. */
@@ -22,6 +24,8 @@ interface ClozeCardProps {
   onAnswer: (typed: string) => void;
   onContinue: () => void;
   initialValue?: string;
+  /** Called once when a result arrives, so the app can play the kannel note. */
+  onFeedback?: (state: FeedbackState) => void;
 }
 
 export function ClozeCard({
@@ -33,9 +37,11 @@ export function ClozeCard({
   onAnswer,
   onContinue,
   initialValue = "",
+  onFeedback,
 }: ClozeCardProps) {
   const [value, setValue] = useState(initialValue);
   const inputRef = useRef<HTMLInputElement>(null);
+  useResultFeedback(result?.state, onFeedback);
   const checked = result !== undefined;
   const empty = value.trim() === "";
 
@@ -45,9 +51,11 @@ export function ClozeCard({
   };
 
   return (
-    <div className="relative flex min-h-[640px] w-full flex-col">
-      <div className="flex flex-col gap-4 px-4 py-3 lg:px-0">
-        <PromptPanel label="Fill the gap">{prompt}</PromptPanel>
+    <div className="relative flex w-full flex-1 flex-col">
+      <div className="flex flex-col gap-4 text-center px-4 py-3 lg:px-0">
+        <PromptPanel label="Fill the gap" state={result?.state} caretRef={inputRef}>
+          {prompt}
+        </PromptPanel>
         <p className="text-xl leading-[1.7] font-semibold tracking-tight">
           {before}{" "}
           <GapInput

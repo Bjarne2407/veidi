@@ -39,6 +39,7 @@ export function FeedbackSheet({ state, title, answer, sub, onContinue }: Feedbac
   return (
     <div
       role="status"
+      aria-label="Feedback"
       data-state={state}
       className={cn(
         "absolute inset-x-0 bottom-0 z-10 mx-auto flex min-h-70 w-full flex-col gap-1.5 rounded-t-lg px-5 pt-5 pb-[34px] text-left",

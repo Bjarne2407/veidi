@@ -74,19 +74,21 @@ describe("dictation card", () => {
 
   it("shows the correct sheet", () => {
     setup({ state: "correct", answer: F.answer }, F.answer);
-    expect(within(screen.getByRole("status")).getByText("Õige! Correct.")).toBeTruthy();
+    expect(
+      within(screen.getByRole("status", { name: "Feedback" })).getByText("Õige! Correct."),
+    ).toBeTruthy();
   });
 
   it("shows the almost sheet with the wrong letters marked", () => {
     setup({ state: "almost", answer: F.answer, marked: [...F.almostMarked] }, F.almostTyped);
-    const sheet = screen.getByRole("status");
+    const sheet = screen.getByRole("status", { name: "Feedback" });
     expect(within(sheet).getByText("Almost")).toBeTruthy();
     expect(within(sheet).getByText("aa").tagName).toBe("MARK");
   });
 
   it("shows the answer and what was written in the wrong sheet", () => {
     setup({ state: "wrong", answer: F.answer }, F.wrongTyped);
-    const sheet = screen.getByRole("status");
+    const sheet = screen.getByRole("status", { name: "Feedback" });
     expect(within(sheet).getByText(F.answer)).toBeTruthy();
     expect(within(sheet).getByText(`You wrote: ${F.wrongTyped}`)).toBeTruthy();
   });

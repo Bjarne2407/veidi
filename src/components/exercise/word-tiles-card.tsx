@@ -4,6 +4,9 @@ import { useState } from "react";
 
 import { FeedbackSheet } from "@/components/exercise/feedback-sheet";
 import { PromptPanel } from "@/components/exercise/prompt-panel";
+import { useGlance } from "@/components/exercise/use-glance";
+import { useResultFeedback } from "@/components/exercise/use-result-feedback";
+import type { FeedbackState } from "@/components/kit/feedback-badge";
 import { KeyBadge } from "@/components/kit/key-badge";
 import { TileTray } from "@/components/kit/tile-tray";
 import { Button } from "@/components/ui/button";
@@ -28,6 +31,46 @@ interface WordTilesCardProps {
   onContinue: () => void;
   /** Tiles already placed (indices into `words`), for showing a state. */
   initialValue?: number[];
+  /** Called once when a result arrives, so the app can play the kannel note. */
+  onFeedback?: (state: FeedbackState) => void;
+}
+
+function TilesSheet({
+  result,
+  built,
+  onContinue,
+}: {
+  result: WordTilesResult;
+  built: string;
+  onContinue: () => void;
+}) {
+  return (
+    <FeedbackSheet
+      state={result.state}
+      answer={result.state === "wrong" ? result.answer : undefined}
+      sub={
+        result.state === "correct"
+          ? `${result.answer} ${result.translation}`
+          : `You built: ${built}`
+      }
+      onContinue={onContinue}
+    />
+  );
+}
+
+function TilesFooter({ disabled, onCheck }: { disabled: boolean; onCheck: () => void }) {
+  return (
+    <>
+      <div className="px-4 pt-3 pb-5 lg:px-0">
+        <Button variant="accent" full disabled={disabled} onClick={onCheck}>
+          Check
+        </Button>
+      </div>
+      <p className="text-ink-3 hidden px-4 text-xs lg:block lg:px-0">
+        <KeyBadge>Enter</KeyBadge> checks and continues
+      </p>
+    </>
+  );
 }
 
 export function WordTilesCard({
@@ -37,9 +80,12 @@ export function WordTilesCard({
   onAnswer,
   onContinue,
   initialValue = [],
+  onFeedback,
 }: WordTilesCardProps) {
   const [value, setValue] = useState(initialValue);
   const sentence = value.map((i) => words[i]).join(" ");
+  useResultFeedback(result?.state, onFeedback);
+  const { rootRef, glance, look } = useGlance('[aria-label="Your sentence"]');
   const checked = result !== undefined;
 
   const act = () => {
@@ -51,8 +97,9 @@ export function WordTilesCard({
     // Enter checks and continues, as in the mockup. It bubbles up from the focused tile or button.
     // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions
     <div
+      ref={rootRef}
       tabIndex={-1}
-      className="relative flex min-h-[640px] w-full flex-col"
+      className="relative flex w-full flex-1 flex-col"
       onKeyDown={(e) => {
         if (e.key !== "Enter") return;
         e.preventDefault();
@@ -65,31 +112,24 @@ export function WordTilesCard({
           data-testid="tiles-body"
           className="flex flex-[1_0_auto] flex-col gap-4 px-4 py-3 lg:flex-none lg:px-0"
         >
-          <PromptPanel label="Build it in Estonian">{prompt}</PromptPanel>
-          <TileTray words={words} value={value} onChange={setValue} disabled={checked} />
+          <PromptPanel label="Build it in Estonian" state={result?.state} glance={glance}>
+            {prompt}
+          </PromptPanel>
+          <TileTray
+            words={words}
+            value={value}
+            onChange={(next) => {
+              setValue(next);
+              // The sentence line stays put while tiles come and go.
+              look();
+            }}
+            disabled={checked}
+          />
         </div>
         <div className="grow lg:hidden" />
-        <div className="px-4 pt-3 pb-5 lg:px-0">
-          <Button variant="accent" full disabled={value.length === 0 || checked} onClick={act}>
-            Check
-          </Button>
-        </div>
-        <p className="text-ink-3 hidden px-4 text-xs lg:block lg:px-0">
-          <KeyBadge>Enter</KeyBadge> checks and continues
-        </p>
+        <TilesFooter disabled={value.length === 0 || checked} onCheck={act} />
       </div>
-      {result ? (
-        <FeedbackSheet
-          state={result.state}
-          answer={result.state === "wrong" ? result.answer : undefined}
-          sub={
-            result.state === "correct"
-              ? `${result.answer} ${result.translation}`
-              : `You built: ${sentence}`
-          }
-          onContinue={onContinue}
-        />
-      ) : null}
+      {result ? <TilesSheet result={result} built={sentence} onContinue={onContinue} /> : null}
     </div>
   );
 }

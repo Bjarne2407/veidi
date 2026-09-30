@@ -20,6 +20,7 @@ afterEach(() => {
 
 function setup(picked?: 0 | 1) {
   const onPick = vi.fn();
+  const onFeedback = vi.fn();
   const onContinue = vi.fn();
   render(
     <SoundDrillCard
@@ -30,9 +31,10 @@ function setup(picked?: 0 | 1) {
       notes={F.notes}
       onPick={onPick}
       onContinue={onContinue}
+      onFeedback={onFeedback}
     />,
   );
-  return { onPick, onContinue };
+  return { onPick, onContinue, onFeedback };
 }
 
 const option = (word: string) => screen.getByRole("button", { name: new RegExp(word) });
@@ -49,7 +51,7 @@ describe("sound drill card", () => {
     setup();
     expect(within(option("korv")).getByText("basket")).toBeTruthy();
     expect(within(option("kõrv")).getByText("ear")).toBeTruthy();
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByRole("status", { name: "Feedback" })).toBeNull();
   });
 
   it("calls onPick with the index of the tapped word", () => {
@@ -71,7 +73,7 @@ describe("sound drill card", () => {
   it("fills the right pick and shows the correct sheet", () => {
     setup(1);
     expect(option("kõrv").getAttribute("data-state")).toBe("right");
-    const sheet = screen.getByRole("status");
+    const sheet = screen.getByRole("status", { name: "Feedback" });
     expect(within(sheet).getByText("Õige! You heard kõrv.")).toBeTruthy();
     expect(within(sheet).getByText(F.notes.right)).toBeTruthy();
   });
@@ -80,9 +82,15 @@ describe("sound drill card", () => {
     setup(0);
     expect(option("korv").getAttribute("data-state")).toBe("miss");
     expect(option("kõrv").getAttribute("data-state")).toBe("reveal");
-    const sheet = screen.getByRole("status");
+    const sheet = screen.getByRole("status", { name: "Feedback" });
     expect(within(sheet).getByText("That was kõrv")).toBeTruthy();
     expect(within(sheet).getByText(`You picked korv. ${F.notes.wrong}`)).toBeTruthy();
+  });
+
+  it("reports the result to onFeedback: correct for the right word, wrong otherwise", () => {
+    expect(setup(1).onFeedback).toHaveBeenCalledExactlyOnceWith("correct");
+    cleanup();
+    expect(setup(0).onFeedback).toHaveBeenCalledExactlyOnceWith("wrong");
   });
 
   it("ignores picks once answered and continues on Enter and Continue", () => {

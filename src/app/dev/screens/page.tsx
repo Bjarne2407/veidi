@@ -7,6 +7,7 @@ import { ClozeCardDemo } from "@/components/exercise/cloze-card-demo";
 import { DialogueCardDemo } from "@/components/exercise/dialogue-card-demo";
 import { DialogueLine } from "@/components/exercise/dialogue-line";
 import { DictationCardDemo } from "@/components/exercise/dictation-card-demo";
+import { ExerciseScreenDemo } from "@/components/exercise/exercise-screen-demo";
 import { LeaveSessionSheetDemo } from "@/components/exercise/leave-session-sheet-demo";
 import { LessonIntroDemo } from "@/components/exercise/lesson-intro-demo";
 import { SoundDrillCardDemo } from "@/components/exercise/sound-drill-card-demo";
@@ -33,7 +34,7 @@ function ScreenState({
   children: ReactNode | ((theme: Theme) => ReactNode);
 }) {
   return (
-    <section aria-labelledby={id}>
+    <section aria-labelledby={id} data-screen={id}>
       <h2 id={id} className="text-ink px-4 pt-4 text-xl font-bold">
         {title}
       </h2>
@@ -69,16 +70,24 @@ function WordTilesStates() {
   return (
     <>
       <ScreenState id="word-tiles-empty" title="Word tiles, empty">
-        <WordTilesCardDemo />
+        <ExerciseScreenDemo progress={0.34}>
+          <WordTilesCardDemo />
+        </ExerciseScreenDemo>
       </ScreenState>
       <ScreenState id="word-tiles-building" title="Word tiles, partly built">
-        <WordTilesCardDemo placed={[2, 5]} />
+        <ExerciseScreenDemo progress={0.34}>
+          <WordTilesCardDemo placed={[2, 5]} />
+        </ExerciseScreenDemo>
       </ScreenState>
       <ScreenState id="word-tiles-correct" title="Word tiles, right">
-        <WordTilesCardDemo placed={[2, 5, 0, 3]} state="correct" />
+        <ExerciseScreenDemo progress={0.34}>
+          <WordTilesCardDemo placed={[2, 5, 0, 3]} state="correct" />
+        </ExerciseScreenDemo>
       </ScreenState>
       <ScreenState id="word-tiles-wrong" title="Word tiles, wrong">
-        <WordTilesCardDemo placed={[2, 1, 0, 3]} state="wrong" />
+        <ExerciseScreenDemo progress={0.34}>
+          <WordTilesCardDemo placed={[2, 1, 0, 3]} state="wrong" />
+        </ExerciseScreenDemo>
       </ScreenState>
     </>
   );
@@ -95,7 +104,9 @@ const TYPING_STATES = [
 function TypingStates() {
   return TYPING_STATES.map(([state, title]) => (
     <ScreenState key={state} id={`typing-${state}`} title={title}>
-      <TypingCardDemo state={state} />
+      <ExerciseScreenDemo progress={0.42}>
+        <TypingCardDemo state={state} />
+      </ExerciseScreenDemo>
     </ScreenState>
   ));
 }
@@ -113,7 +124,9 @@ function ClozeAndDictationStates() {
     <>
       {GAP_STATES.map(([state, title]) => (
         <ScreenState key={`cloze-${state}`} id={`cloze-${state}`} title={`Fill the gap, ${title}`}>
-          <ClozeCardDemo state={state} />
+          <ExerciseScreenDemo progress={0.5}>
+            <ClozeCardDemo state={state} />
+          </ExerciseScreenDemo>
         </ScreenState>
       ))}
       {GAP_STATES.map(([state, title]) => (
@@ -122,7 +135,9 @@ function ClozeAndDictationStates() {
           id={`dictation-${state}`}
           title={`Dictation, ${title}`}
         >
-          <DictationCardDemo state={state} />
+          <ExerciseScreenDemo progress={0.58}>
+            <DictationCardDemo state={state} />
+          </ExerciseScreenDemo>
         </ScreenState>
       ))}
     </>
@@ -133,13 +148,19 @@ function SoundDrillStates() {
   return (
     <>
       <ScreenState id="sound-drill-before" title="Sound drill, before the pick">
-        <SoundDrillCardDemo />
+        <ExerciseScreenDemo progress={0.66}>
+          <SoundDrillCardDemo />
+        </ExerciseScreenDemo>
       </ScreenState>
       <ScreenState id="sound-drill-right" title="Sound drill, right pick">
-        <SoundDrillCardDemo picked={1} />
+        <ExerciseScreenDemo progress={0.66}>
+          <SoundDrillCardDemo picked={1} />
+        </ExerciseScreenDemo>
       </ScreenState>
       <ScreenState id="sound-drill-wrong" title="Sound drill, wrong pick">
-        <SoundDrillCardDemo picked={0} />
+        <ExerciseScreenDemo progress={0.66}>
+          <SoundDrillCardDemo picked={0} />
+        </ExerciseScreenDemo>
       </ScreenState>
     </>
   );
@@ -178,6 +199,19 @@ function DialogueStates() {
   );
 }
 
+function TopBarStates() {
+  return (
+    <>
+      <ScreenState id="top-bar" title="Exercise top bar, 3 of 7 petals">
+        <ExerciseScreenDemo progress={3 / 7} />
+      </ScreenState>
+      <ScreenState id="top-bar-offline" title="Exercise top bar, offline">
+        <ExerciseScreenDemo progress={0.46} offline />
+      </ScreenState>
+    </>
+  );
+}
+
 function LeaveSessionStates() {
   return (
     <ScreenState id="leave-session" title="Leave-session sheet (open it with the button)">
@@ -199,6 +233,7 @@ export default async function ScreensPage() {
       <ClozeAndDictationStates />
       <SoundDrillStates />
       <DialogueStates />
+      <TopBarStates />
       <LeaveSessionStates />
     </main>
   );

@@ -3,7 +3,9 @@
 import { FeedbackSheet } from "@/components/exercise/feedback-sheet";
 import { PromptPanel } from "@/components/exercise/prompt-panel";
 import { SoundOption } from "@/components/exercise/sound-option";
+import { useResultFeedback } from "@/components/exercise/use-result-feedback";
 import { AudioButton } from "@/components/kit/audio-button";
+import type { FeedbackState } from "@/components/kit/feedback-badge";
 import { KeyBadge } from "@/components/kit/key-badge";
 import type { SoundPair } from "@/contracts/content";
 
@@ -22,6 +24,8 @@ interface SoundDrillCardProps {
   notes: { right: string; wrong: string };
   onPick: (index: Index) => void;
   onContinue: () => void;
+  /** Called once when a result arrives, so the app can play the kannel note. */
+  onFeedback?: (state: FeedbackState) => void;
 }
 
 const INDEXES: Index[] = [0, 1];
@@ -72,6 +76,8 @@ function DrillSheet({
   picked: string;
   notes: SoundDrillCardProps["notes"];
   onContinue: () => void;
+  /** Called once when a result arrives, so the app can play the kannel note. */
+  onFeedback?: (state: FeedbackState) => void;
 }) {
   return (
     <FeedbackSheet
@@ -91,9 +97,11 @@ export function SoundDrillCard({
   notes,
   onPick,
   onContinue,
+  onFeedback,
 }: SoundDrillCardProps) {
   const answered = picked !== undefined;
   const right = picked === target;
+  useResultFeedback(answered ? (right ? "correct" : "wrong") : undefined, onFeedback);
 
   const pick = (index: Index) => {
     if (!answered) onPick(index);
@@ -104,7 +112,7 @@ export function SoundDrillCard({
     // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions
     <div
       tabIndex={-1}
-      className="relative flex min-h-[640px] w-full flex-col"
+      className="relative flex w-full flex-1 flex-col"
       onKeyDown={(e) => {
         if (e.key === "1" || e.key === "2") pick(e.key === "1" ? 0 : 1);
         else if (e.key === "Enter" && answered) {
@@ -114,7 +122,10 @@ export function SoundDrillCard({
       }}
     >
       <div className="flex flex-col gap-4 px-4 py-3 lg:px-0">
-        <PromptPanel label="Which word did you hear?">
+        <PromptPanel
+          label="Which word did you hear?"
+          state={answered ? (right ? "correct" : "wrong") : undefined}
+        >
           <AudioButton src={audioSrc} size="large" className="mt-3" />
         </PromptPanel>
         <DrillOptions pair={pair} target={target} picked={picked} onPick={pick} />

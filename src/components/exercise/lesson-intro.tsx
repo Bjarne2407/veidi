@@ -62,7 +62,7 @@ export function LessonIntro({ lesson, audio, onPractise }: LessonIntroProps) {
           ))}
         </ul>
       </div>
-      <div className="sticky bottom-0 pt-2 lg:justify-self-end">
+      <div className="pt-2 lg:justify-self-end">
         <Button variant="accent" full onClick={onPractise} className="lg:w-auto">
           Practise these
         </Button>

@@ -44,7 +44,7 @@ describe("typing card", () => {
     setup();
     expect(box().value).toBe("");
     expect(check().disabled).toBe(true);
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByRole("status", { name: "Feedback" })).toBeNull();
   });
 
   it("enables Check once something is typed and passes the text to onAnswer", () => {
@@ -70,7 +70,7 @@ describe("typing card", () => {
 
   it("shows the correct sheet with the answer", () => {
     setup({ state: "correct", answer: F.answer }, F.answer);
-    const sheet = screen.getByRole("status");
+    const sheet = screen.getByRole("status", { name: "Feedback" });
     expect(within(sheet).getByText("Õige! Correct.")).toBeTruthy();
     expect(within(sheet).getByText(F.answer)).toBeTruthy();
   });
@@ -84,7 +84,7 @@ describe("typing card", () => {
 
   it("shows the answer and what was written in the wrong sheet", () => {
     setup({ state: "wrong", answer: F.answer }, F.wrongTyped);
-    const sheet = screen.getByRole("status");
+    const sheet = screen.getByRole("status", { name: "Feedback" });
     expect(within(sheet).getByText("Not quite. The answer is")).toBeTruthy();
     expect(within(sheet).getByText(F.answer)).toBeTruthy();
     expect(screen.getByText(`You wrote: ${F.wrongTyped}`)).toBeTruthy();
@@ -95,6 +95,17 @@ describe("typing card", () => {
     fireEvent.keyDown(box(), { key: "Enter" });
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     expect(onContinue).toHaveBeenCalledTimes(2);
+  });
+
+  it("reports the result once to onFeedback and the penguin reacts", () => {
+    const onFeedback = vi.fn();
+    const props = { prompt: F.prompt, onAnswer: vi.fn(), onContinue: vi.fn(), onFeedback };
+    const { rerender, container } = render(<TypingCard {...props} />);
+    expect(container.querySelector("svg[data-pose]")?.getAttribute("data-pose")).toBe("neutral");
+    rerender(<TypingCard {...props} result={{ state: "almost", answer: F.answer }} />);
+    rerender(<TypingCard {...props} result={{ state: "almost", answer: F.answer }} />);
+    expect(onFeedback).toHaveBeenCalledExactlyOnceWith("almost");
+    expect(container.querySelector("svg[data-pose]")?.getAttribute("data-pose")).toBe("encourage");
   });
 
   it("locks the text after a result", () => {
