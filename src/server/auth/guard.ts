@@ -18,8 +18,7 @@ export function isAdmin(user: Pick<SessionUser, "id" | "role">): boolean {
   return (user.role ?? "").split(",").includes("admin");
 }
 
-// Drops the refreshed Set-Cookie when Better Auth rolls the session (updateAge), so the
-// browser cookie only rolls when the client calls /api/auth/get-session (getSession/useSession on app load).
+// The refreshed session cookie (updateAge) is forwarded by nextCookies() in route handlers.
 export async function requireSession(req: Request): Promise<SessionUser | Response> {
   const session = await auth.api.getSession({ headers: req.headers });
   return session?.user ?? deny(401, { error: "unauthorized" });

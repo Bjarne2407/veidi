@@ -4,6 +4,7 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
+import { nextCookies } from "better-auth/next-js";
 import { admin, anonymous, emailOTP } from "better-auth/plugins";
 import * as z from "zod";
 
@@ -80,6 +81,9 @@ export const auth = betterAuth({
         await sendMail({ to: email, ...otpEmail(otp) });
       },
     }),
+    // Last, as Better Auth requires. Forwards the refreshed session cookie of
+    // auth.api.* calls made in Route Handlers (requireSession) to the response.
+    nextCookies(),
   ],
   advanced: {
     // The one header Cloudflare sets and clients cannot forge.
