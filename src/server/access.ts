@@ -8,6 +8,10 @@ import { appSettings, invite } from "@/server/db/schema";
 // The db or a transaction on it.
 export type Executor = Pick<typeof db, "select" | "update">;
 
+// The invite cookie the /invite/[code] route sets and the sign-up hook reads.
+export const INVITE_COOKIE = "veidi_invite";
+export const INVITE_COOKIE_MAX_AGE = 7 * 24 * 60 * 60; // seconds
+
 export type SignupMode = "invite" | "public";
 
 // Closed beta by default: a missing or unknown row means invite. Never cached,
@@ -28,5 +32,15 @@ export async function consumeInvite(executor: Executor, code: string): Promise<b
     .set({ uses: sql`${invite.uses} + 1` })
     .where(and(eq(invite.code, code), isNull(invite.revokedAt), lt(invite.uses, invite.maxUses)))
     .returning({ code: invite.code });
+  return rows.length === 1;
+}
+
+// Read-only check for the /invite/[code] route. It does not consume; that
+// happens at user creation.
+export async function isInviteUsable(executor: Executor, code: string): Promise<boolean> {
+  const rows = await executor
+    .select({ code: invite.code })
+    .from(invite)
+    .where(and(eq(invite.code, code), isNull(invite.revokedAt), lt(invite.uses, invite.maxUses)));
   return rows.length === 1;
 }

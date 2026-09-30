@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { consumeInvite, getSignupMode } from "@/server/access";
+import { consumeInvite, getSignupMode, isInviteUsable } from "@/server/access";
 import { db } from "@/server/db/client";
 import { appSettings, invite } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
@@ -83,5 +83,29 @@ describe("consumeInvite", () => {
       }),
     ).rejects.toThrow("user insert failed");
     expect(await usesOf("rb")).toBe(0);
+  });
+});
+
+describe("isInviteUsable", () => {
+  beforeEach(resetDatabase);
+
+  it("accepts a valid invite without consuming it", async () => {
+    await db.insert(invite).values({ code: "ok", label: "test" });
+    expect(await isInviteUsable(db, "ok")).toBe(true);
+    expect(await usesOf("ok")).toBe(0);
+  });
+
+  it("refuses an unknown code", async () => {
+    expect(await isInviteUsable(db, "nope")).toBe(false);
+  });
+
+  it("refuses a revoked invite", async () => {
+    await db.insert(invite).values({ code: "revoked", label: "test", revokedAt: new Date() });
+    expect(await isInviteUsable(db, "revoked")).toBe(false);
+  });
+
+  it("refuses a used-up invite", async () => {
+    await db.insert(invite).values({ code: "spent", label: "test", maxUses: 1, uses: 1 });
+    expect(await isInviteUsable(db, "spent")).toBe(false);
   });
 });
