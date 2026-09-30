@@ -49,7 +49,8 @@ export function verifyCode(email: string, otp: string): Promise<SaveResult> {
 
 /**
  * Sends what is left in a guest's outbox, so linking cannot strand answers that
- * only exist on this device. True when nothing is left to send.
+ * only exist on this device. True only when the queue reads back empty; an
+ * unreadable queue counts as not flushed.
  */
 export async function flushGuestOutbox(
   guestId: string,
@@ -57,11 +58,13 @@ export async function flushGuestOutbox(
 ): Promise<boolean> {
   try {
     // One-shot engine: never started, so no retry timer outlives the call.
-    const sync = createSync({ queue: queueFor(guestId), userId: guestId, ...options });
+    const queue = queueFor(guestId);
+    const sync = createSync({ queue, userId: guestId, ...options });
     await sync.flush();
-    const { state, pending } = sync.status();
     sync.stop();
-    return state === "idle" && pending === 0;
+    // Re-read the queue itself: the engine falls back to an empty snapshot when
+    // the read fails, which would look like "nothing left". A failed read throws here.
+    return (await queue.pending()).length === 0;
   } catch (error) {
     console.warn("Guest outbox flush failed", error);
     return false;

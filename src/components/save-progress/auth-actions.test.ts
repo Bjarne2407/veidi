@@ -27,7 +27,8 @@ const fakeQueue: EventQueue = {
   },
   close: () => undefined,
 };
-vi.mock("@/client/queue", () => ({ queueFor: () => fakeQueue }));
+const queueFor = vi.hoisted(() => vi.fn());
+vi.mock("@/client/queue", () => ({ queueFor }));
 
 const send = vi.mocked(authClient.emailOtp.sendVerificationOtp);
 const signIn = vi.mocked(authClient.signIn.emailOtp);
@@ -37,6 +38,7 @@ function fail(status: number, code?: string) {
 }
 
 beforeEach(() => {
+  queueFor.mockReset().mockReturnValue(fakeQueue);
   send.mockReset();
   signIn.mockReset();
   vi.spyOn(console, "warn").mockImplementation(() => undefined);
@@ -153,5 +155,32 @@ describe("flushGuestOutbox", () => {
     const fetchMock = vi.fn<typeof fetch>().mockRejectedValue(new TypeError("Failed to fetch"));
     await expect(flushGuestOutbox("guest-1", { fetch: fetchMock })).resolves.toBe(false);
     expect(outbox).toHaveLength(2);
+  });
+
+  it.each([500, 409])("is false with the outbox intact on a %i response", async (status) => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(new Response(JSON.stringify({ error: "x" }), { status }));
+    await expect(flushGuestOutbox("guest-1", { fetch: fetchMock })).resolves.toBe(false);
+    expect(outbox).toHaveLength(2);
+  });
+
+  it("is false when the queue cannot be read, even though the engine looks idle", async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(ok());
+    queueFor.mockReturnValue({
+      ...fakeQueue,
+      pending: () => Promise.reject(new Error("connection lost")),
+    });
+    await expect(flushGuestOutbox("guest-1", { fetch: fetchMock })).resolves.toBe(false);
+    expect(console.warn).toHaveBeenCalledWith("Guest outbox flush failed", expect.any(Error));
+    expect(outbox).toHaveLength(2);
+  });
+
+  it("is false and logs when the queue cannot be opened", async () => {
+    queueFor.mockImplementation(() => {
+      throw new Error("no IndexedDB");
+    });
+    await expect(flushGuestOutbox("guest-1")).resolves.toBe(false);
+    expect(console.warn).toHaveBeenCalledWith("Guest outbox flush failed", expect.any(Error));
   });
 });
