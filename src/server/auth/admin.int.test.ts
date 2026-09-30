@@ -1,7 +1,10 @@
 import { makeSignature } from "better-auth/crypto";
+import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { auth } from "@/server/auth";
+import { db } from "@/server/db/client";
+import { user } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
 
 const ADMIN_ID = "admin-user-id";
@@ -49,6 +52,7 @@ describe("admin plugin", () => {
 
     expect((await check(admin.user.id)).success).toBe(true);
     expect((await check(other.user.id)).success).toBe(false);
-    expect(admin.user.role).toBe("user");
+    const [row] = await db.select().from(user).where(eq(user.id, ADMIN_ID));
+    expect(row?.role).toBe("user");
   });
 });

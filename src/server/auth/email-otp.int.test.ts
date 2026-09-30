@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { auth } from "@/server/auth";
@@ -63,6 +64,19 @@ describe("email OTP", () => {
     expect(users).toHaveLength(1);
     expect(users[0]?.email).toBe(EMAIL);
     expect(users[0]?.emailVerified).toBe(true);
+  });
+
+  it("rejects an expired code and creates no user", async () => {
+    const code = await requestCode();
+    await db
+      .update(verification)
+      .set({ expiresAt: new Date(Date.now() - 1000) })
+      .where(eq(verification.identifier, `sign-in-otp-${EMAIL}`));
+
+    const res = await signIn(code);
+    expect(res.status).toBe(400);
+    expect(((await res.json()) as { code: string }).code).toBe("OTP_EXPIRED");
+    expect(await db.select().from(user)).toHaveLength(0);
   });
 
   it("burns the code after three wrong attempts", async () => {

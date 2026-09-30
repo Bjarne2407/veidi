@@ -11,11 +11,15 @@ function deny(status: 401 | 403, body: ErrorResponse): Response {
 }
 
 // Same rule as the Better Auth admin plugin: listed id, or "admin" among the roles.
+// The only admin check to use (with requireAdmin). Never `user.role === "admin"`:
+// users in ADMIN_USER_IDS keep role "user". Plan 16 must go through this.
 export function isAdmin(user: Pick<SessionUser, "id" | "role">): boolean {
   if (env.ADMIN_USER_IDS.includes(user.id)) return true;
   return (user.role ?? "").split(",").includes("admin");
 }
 
+// Drops the refreshed Set-Cookie when Better Auth rolls the session (updateAge), so the
+// browser cookie only rolls when the client calls /api/auth/get-session (getSession/useSession on app load).
 export async function requireSession(req: Request): Promise<SessionUser | Response> {
   const session = await auth.api.getSession({ headers: req.headers });
   return session?.user ?? deny(401, { error: "unauthorized" });

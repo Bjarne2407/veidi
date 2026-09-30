@@ -35,7 +35,7 @@ describe("code send rate limits", () => {
     vi.mocked(sendMail).mockClear();
   });
 
-  it("rejects the sixth send from one IP to one email, and sends no mail for it", async () => {
+  it("rejects the sixth send when both the IP and the email limit apply, and sends no mail for it", async () => {
     const sends = Array.from({ length: 6 }, (): [string, string] => ["a@example.com", "1.1.1.1"]);
     expect(await statuses(sends)).toEqual([...OK5, 429]);
     expect(sendMail).toHaveBeenCalledTimes(5);
