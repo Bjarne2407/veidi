@@ -6,7 +6,8 @@
     "src/client/env.ts",
     "src/test/**/*.ts",
     "eslint/**/*.mjs",
-    "scripts/content/*.ts"
+    "scripts/content/*.ts",
+    "src/generated/**/*.ts"
   ],
   "project": ["src/**/*.{ts,tsx}", "eslint/**/*.{ts,mjs}", "scripts/**/*.ts"],
   "ignoreDependencies": [

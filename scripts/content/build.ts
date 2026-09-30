@@ -1,11 +1,14 @@
 // pnpm content:build: validate, lock ids, fetch missing audio.
-// Step 5 adds emitting src/generated/content.ts after the audio sync.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+// Then emits src/generated/content.ts (only when its text changed).
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+import { tagLabelsSchema } from "@/contracts/content";
+
 import { AUDIO_DIR, planAudio, syncAudio } from "./audio";
+import { renderContent } from "./emit";
 import { nextLock } from "./ids";
-import { CONTENT_DIR } from "./load";
+import { CONTENT_DIR, loadContent } from "./load";
 import { reportErrors, verifyContent } from "./verify";
 
 const { units, lock, errors } = verifyContent();
@@ -16,6 +19,14 @@ const nextText = `${JSON.stringify(nextLock(lock, units), null, 2)}\n`;
 if (!existsSync(lockFile) || readFileSync(lockFile, "utf8") !== nextText) {
   writeFileSync(lockFile, nextText);
   console.log("ids.lock.json updated");
+}
+
+const generatedFile = path.resolve(import.meta.dirname, "../../src/generated/content.ts");
+const rendered = renderContent(units, tagLabelsSchema.parse(loadContent().tags));
+if (!existsSync(generatedFile) || readFileSync(generatedFile, "utf8") !== rendered) {
+  mkdirSync(path.dirname(generatedFile), { recursive: true });
+  writeFileSync(generatedFile, rendered);
+  console.log("src/generated/content.ts updated");
 }
 
 const clips = planAudio(units);

@@ -42,13 +42,19 @@ function sha1(s: string): Buffer {
   return createHash("sha1").update(s, "utf8").digest();
 }
 
-function itemVoice(text: string): string {
+export function itemVoice(text: string): string {
   return VOICES[(sha1(text)[0] ?? 0) % VOICES.length] ?? PAIR_VOICE;
 }
 
 export function clipFile(speaker: string, text: string): string {
   return `${sha1(`${speaker}:${text}`).toString("hex").slice(0, 12)}.m4a`;
 }
+
+export function dialogueVoice(who: string): string {
+  return SPEAKER_VOICES[who] ?? DEFAULT_SPEAKER_VOICE;
+}
+
+export const PAIR_SPEAKER = PAIR_VOICE;
 
 function lessonClips(l: Lesson): [string, string, ClipKind][] {
   const out: [string, string, ClipKind][] = [];
@@ -68,7 +74,7 @@ export function planAudio(units: Unit[]): Clip[] {
   for (const u of units) {
     for (const l of u.lessons) wanted.push(...lessonClips(l));
     for (const line of u.dialogue?.lines ?? []) {
-      wanted.push([line.et, SPEAKER_VOICES[line.who] ?? DEFAULT_SPEAKER_VOICE, "dialogue"]);
+      wanted.push([line.et, dialogueVoice(line.who), "dialogue"]);
     }
   }
   const clips = new Map<string, Clip>();
