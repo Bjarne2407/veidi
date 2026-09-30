@@ -1,1 +1,199 @@
 @import "tailwindcss";
+
+/* Design tokens, docs/design/spec.md. Values are the round 5 mockup's, with
+   brand named --brand (UX6). Blocks apply to :root and to any [data-theme]
+   element so the kit page can show both themes side by side. */
+
+:root {
+  /* type: Schibsted Grotesk, scale 12 14 16 20 24 32 40 48 */
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.5rem;
+  --t-2xl: 2rem;
+  --t-3xl: 2.5rem;
+  --t-4xl: 3rem;
+
+  /* spacing, 4-pt grid */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  /* radii: tile < field/card < panel < sheet */
+  --r-sm: 12px;
+  --r-tile: 14px;
+  --r-btn: 18px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  /* layout widths */
+  --w-exercise: 560px;
+  --w-tablet: 600px;
+  --w-reading: 640px;
+  --w-page: 1040px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-slow: 600ms;
+
+  /* shadcn */
+  --radius: 20px;
+}
+
+:root,
+[data-theme="light"] {
+  --paper: #f5f6f2;
+  --paper-2: #eceee9;
+  --paper-3: #e2e5e1;
+  --ink: #1c2b4a;
+  --ink-2: #4a5670;
+  --ink-3: #7c8599;
+  --rule: #d6dae0;
+  --brand: #4568cf;
+  --brand-ink: #ffffff;
+  --brand-soft: #e1e8fa;
+  --almost: #8f610e;
+  --almost-soft: #f5ecd9;
+  --wrong: #a93847;
+  --wrong-soft: #f6e1e3;
+  --scrim: rgba(28, 43, 74, 0.38);
+  --pg-body: #1c2b4a;
+  --pg-belly: #fbfbf8;
+  --pg-beak: #e0a43a;
+  --pg-eye: #1c2b4a;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121a2b;
+    --paper-2: #1a2439;
+    --paper-3: #222e47;
+    --ink: #e6e9ef;
+    --ink-2: #a9b2c4;
+    --ink-3: #737e95;
+    --rule: #2a3550;
+    --brand: #8da6f2;
+    --brand-ink: #0f1626;
+    --brand-soft: #223262;
+    --almost: #e4b660;
+    --almost-soft: #3a2f1a;
+    --wrong: #f0909b;
+    --wrong-soft: #40212a;
+    --scrim: rgba(5, 9, 18, 0.6);
+    --pg-body: #3a5189;
+    --pg-belly: #e9ecf2;
+    --pg-beak: #e8b557;
+    --pg-eye: #121a2b;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  --paper: #121a2b;
+  --paper-2: #1a2439;
+  --paper-3: #222e47;
+  --ink: #e6e9ef;
+  --ink-2: #a9b2c4;
+  --ink-3: #737e95;
+  --rule: #2a3550;
+  --brand: #8da6f2;
+  --brand-ink: #0f1626;
+  --brand-soft: #223262;
+  --almost: #e4b660;
+  --almost-soft: #3a2f1a;
+  --wrong: #f0909b;
+  --wrong-soft: #40212a;
+  --scrim: rgba(5, 9, 18, 0.6);
+  --pg-body: #3a5189;
+  --pg-belly: #e9ecf2;
+  --pg-beak: #e8b557;
+  --pg-eye: #121a2b;
+  color-scheme: dark;
+}
+
+/* shadcn variables, declared per theme element so var() resolves against
+   that element's own tokens. */
+:root,
+[data-theme] {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-2);
+  --card-foreground: var(--ink);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--ink-2);
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --accent: var(--brand-soft);
+  --accent-foreground: var(--ink);
+  --destructive: var(--wrong);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--brand);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-almost: var(--almost);
+  --color-almost-soft: var(--almost-soft);
+  --color-wrong: var(--wrong);
+  --color-wrong-soft: var(--wrong-soft);
+  --color-scrim: var(--scrim);
+  --color-pg-body: var(--pg-body);
+  --color-pg-belly: var(--pg-belly);
+  --color-pg-beak: var(--pg-beak);
+  --color-pg-eye: var(--pg-eye);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* step 2 wires --font-schibsted through next/font */
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+
+  --radius-sm: var(--r-sm);
+  --radius-tile: var(--r-tile);
+  --radius-btn: var(--r-btn);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-pill: var(--r-pill);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
