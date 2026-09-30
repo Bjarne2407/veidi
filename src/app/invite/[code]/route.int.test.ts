@@ -34,22 +34,20 @@ describe("GET /invite/[code]", () => {
     expect(cookie).toContain("Path=/");
   });
 
-  it("redirects home without a cookie for an unknown code", async () => {
-    const res = await call("nope");
-    expectRedirectHome(res);
-    expect(res.headers.get("set-cookie")).toBeNull();
-  });
-
-  it("sets no cookie for a revoked or used-up code", async () => {
+  it("answers every code the same way, whether it exists, is revoked, used up or unknown", async () => {
     await db.insert(invite).values([
+      { code: "good", label: "test" },
       { code: "revoked", label: "test", revokedAt: new Date() },
       { code: "spent", label: "test", uses: 1 },
     ]);
-    for (const code of ["revoked", "spent"]) {
+    const shapes = [];
+    for (const code of ["good", "revoked", "spent", "nope"]) {
       const res = await call(code);
       expectRedirectHome(res);
-      expect(res.headers.get("set-cookie")).toBeNull();
+      shapes.push((res.headers.get("set-cookie") ?? "").replace(`=${code};`, "=<code>;"));
     }
+    expect(new Set(shapes).size).toBe(1);
+    expect(shapes[0]).toContain("veidi_invite=<code>;");
   });
 
   it("sets no cookie for an over-long code", async () => {
