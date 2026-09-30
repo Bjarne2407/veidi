@@ -21,9 +21,9 @@ bit more?") on the summary's keep-going button.
 Tagline: "A little Estonian, every day." Wordmark: "Veidi" in Schibsted
 Grotesk 800, sentence case.
 
-Domain: veidi.app, registered at Cloudflare (DNS at Cloudflare). The app
+Domain: veidi.app, to be registered at Cloudflare Registrar (DNS at Cloudflare; plan 19). The app
 runs on Cloudflare Workers with veidi.app as the Worker's custom domain;
-the only extra records are Brevo's email records (SPF, DKIM, DMARC). veidi.ee (free on 2026-09-29) is
+the other records are for email: mailbox.org's (MX, SPF, DKIM) and Brevo's (DKIM), one shared SPF record and DMARC (A6). veidi.ee (free on 2026-09-29) is
 left for later, if the app takes off.
 
 Checks on 2026-09-29 (not legal advice):
