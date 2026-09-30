@@ -7,6 +7,8 @@ import { rateLimit, user } from "@/server/db/schema";
 import { sendMail } from "@/server/mail";
 import { resetDatabase } from "@/test/db";
 
+import { setSignupMode } from "./test-helpers";
+
 vi.mock("@/server/mail", () => ({ sendMail: vi.fn().mockResolvedValue(undefined) }));
 
 const ORIGIN = "http://localhost:3000";
@@ -32,6 +34,7 @@ const OK5 = [200, 200, 200, 200, 200];
 describe("code send rate limits", () => {
   beforeEach(async () => {
     await resetDatabase();
+    await setSignupMode("public");
     vi.mocked(sendMail).mockClear();
   });
 

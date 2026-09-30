@@ -5,6 +5,8 @@ import { db } from "@/server/db/client";
 import { session, user } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
 
+import { setSignupMode } from "./test-helpers";
+
 const ORIGIN = "http://localhost:3000";
 
 function signInAnonymously() {
@@ -26,7 +28,10 @@ function sessionCookie(res: Response): string {
 }
 
 describe("anonymous sign-in", () => {
-  beforeEach(resetDatabase);
+  beforeEach(async () => {
+    await resetDatabase();
+    await setSignupMode("public");
+  });
 
   it("creates one anonymous user and one session and sets a hardened cookie", async () => {
     const res = await signInAnonymously();
