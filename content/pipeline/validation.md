@@ -42,21 +42,21 @@ Findings per unit, all checks together (blocking / minor / judgement).
 
 | Unit                               | Blocking | Minor  | Judgement |
 | ---------------------------------- | -------- | ------ | --------- |
-| 01 Hello and how Estonian sounds   | 0        | 4      | 0         |
-| 02 Who I am and who you are        | 0        | 2      | 1         |
-| 03 Asking and answering            | 0        | 0      | 0         |
-| 04 What I do every day             | 0        | 2      | 0         |
-| 05 Things, plurals and describing  | 0        | 0      | 0         |
-| 06 Numbers, prices and food        | 0        | 1      | 0         |
-| 07 Wanting, being able, having to  | 1        | 4      | 1         |
-| 08 My home and my town             | 0        | 2      | 0         |
-| 09 Places, people and what I have  | 0        | 3      | 0         |
-| 10 Likes, feelings and the weather | 0        | 4      | 0         |
-| 11 Time, days and dates            | 0        | 2      | 2         |
-| 12 Plans and what happened         | 0        | 4      | 0         |
-| **All**                            | **1**    | **28** | **4**     |
+| 01 Hello and how Estonian sounds   | 0        | 9      | 1         |
+| 02 Who I am and who you are        | 0        | 7      | 3         |
+| 03 Asking and answering            | 0        | 2      | 0         |
+| 04 What I do every day             | 0        | 7      | 1         |
+| 05 Things, plurals and describing  | 0        | 4      | 1         |
+| 06 Numbers, prices and food        | 0        | 6      | 1         |
+| 07 Wanting, being able, having to  | 1        | 10     | 1         |
+| 08 My home and my town             | 2        | 6      | 0         |
+| 09 Places, people and what I have  | 0        | 8      | 1         |
+| 10 Likes, feelings and the weather | 0        | 7      | 1         |
+| 11 Time, days and dates            | 0        | 8      | 3         |
+| 12 Plans and what happened         | 0        | 10     | 1         |
+| **All**                            | **3**    | **84** | **14**    |
 
-Checks in this file: Morphology, Sequencing, Coverage.
+Checks in this file: Morphology, Sequencing, Coverage, English-speaker fit.
 
 ## Across units
 
@@ -76,6 +76,22 @@ Checks in this file: Morphology, Sequencing, Coverage.
 - ja / aga joining clauses (unit 24) is used from unit 2; flagged once, in unit 02.
 - Every grammar note covers what curriculum.md gives its unit, and every forward pointer in the notes matches curriculum.md.
 
+### English-speaker fit: across units
+
+- `alt` is missing where the notes teach an alternative a learner will type: pronoun drop, fronting with the verb second, `laual` = `laua peal`, optional `ilma`, `pole` = `ei ole`. Units 5–8 and 10–12 have no `alt` at all, unit 9 has two.
+- `strict` is uneven: many one-letter-swap items (ma/sa/ta/te, mul/sul, mulle/sulle, olen/oled) are not strict while their neighbours are.
+- Both were rated from the contract comments only; if the answer checker already normalises pronoun drop or word order, some `alt` findings fall away.
+
+### English-speaker fit: grep
+
+```
+$ grep -ri "bjarne\|german\|saksa\|hamburg" content/
+$ echo $?
+1
+```
+
+Empty. No German-speaker traces beyond the grep either: sound comparisons use English words only (a few flagged as British or Scottish). Names rotate across 22 names and home countries across 13; "Minu nimi on …" is kept as the learner's pattern (`d01-01`).
+
 ## Unit 01 · Hello and how Estonian sounds
 
 ### Morphology
@@ -91,6 +107,15 @@ Checks in this file: Morphology, Sequencing, Coverage.
 ### Coverage
 
 - not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+
+### English-speaker fit
+
+- minor · `u01-2 grammar` · b, d, g are "without voice": voicing is never explained (unit 3 then says "not voiced"). Unit 5's "no buzz of the voice" would do at first use.
+- minor · `u01-1 grammar` (õ row) · "no English match", but from unit 9 on the course compares õ to English (between _but_ and _bird_); the first explanation should carry it.
+- minor · `u01-2 grammar`, pair te/tee · `te` glossed only "you (several)"; from unit 2 on it is "(several, or polite)", and the learner first meets it in the polite `Kas te räägite inglise keelt?`.
+- minor · `d01-06` · cloze hint "aru saama = understand" contains the gap word `aru`.
+- minor · `d01-05` · not strict (te/ta); unit 1 has no strict items.
+- judgement · `u01-2-03` · note "see means this, that or it; there is no separate word for it" can read as "no word for this at all". Wording call.
 
 ## Unit 02 · Who I am and who you are
 
@@ -108,6 +133,16 @@ Checks in this file: Morphology, Sequencing, Coverage.
 
 - not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
 
+### English-speaker fit
+
+- minor · `c02-1-01`, `c02-1-03`, `c02-2-06`, `c02-3-04`, `d05-06` · Ma olen … / Kust sa pärit oled? not strict, while `d01-03` and `u01-6-01` are, in the unit that teaches olen/oled/on.
+- minor · `u02-3 grammar` vs `d01-03`, `c02-1-03` · the note says "Olen tudeng is also correct" and teaches mina/tema, but no sentence item accepts `Olen tudeng.` or `Mina olen tudeng.`.
+- minor · `c02-3-03` · meie = "our" appears only in the cloze hint; the note explains my, your, his/her but not our.
+- minor · `c02-2-01` · no `alt` for `Mis on sinu nimi?`.
+- minor · `u02-dialogue` Q4 · expects "teie, the polite form"; Mari greets two students and `c02-2-02` says `Mis teie nimi on?` also asks a group, so the plural reading is defensible.
+- judgement · sound pair kari/kali · `kali` glossed "kvass", which many English speakers won't know.
+- judgement · `u02-dialogue` · the teacher's "Nice to meet you! We're ready." reads oddly as a class opener.
+
 ## Unit 03 · Asking and answering
 
 ### Morphology
@@ -121,6 +156,11 @@ Checks in this file: Morphology, Sequencing, Coverage.
 ### Coverage
 
 - not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+
+### English-speaker fit
+
+- minor · `u03-1 sound` · "voiced" unexplained (see unit 01).
+- minor · `u01-3-02`, `u06-3-07`, `c03-1-03`, `c03-2-06` · sa/ma + oled/olen not strict, while `c03-2-05`, `c03-1-06` are.
 
 ## Unit 04 · What I do every day
 
@@ -136,6 +176,15 @@ Checks in this file: Morphology, Sequencing, Coverage.
 
 - not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
 
+### English-speaker fit
+
+- minor · `u03-4-05` · note says mida is the what from Mida see tähendab? but not why mida and not mis (explained only in unit 6).
+- minor · `c04-1-03` · hint "live (polite)" drops the "several" reading the `en` gives.
+- minor · `c04-2-02`, `d04-06`, `u03-5-01` · not strict (e.g. `Ta pole kodus.`), while 29 other items in the unit are.
+- minor · `c04-1-01` … `c04-1-07` · the note teaches "Elan siin" (pronoun dropped), no item accepts it.
+- minor · `u04-1` vs `u05-1` · "stem" is the verb minus -ma here, "stem form" is the noun genitive in unit 5; never set apart.
+- judgement · `u04-dialogue` · Katrin says she's going out, both say "Bye!", next line she introduces Maria at the flat. Scene continuity unclear.
+
 ## Unit 05 · Things, plurals and describing
 
 ### Morphology
@@ -150,6 +199,14 @@ Checks in this file: Morphology, Sequencing, Coverage.
 
 - not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
 
+### English-speaker fit
+
+- minor · `u05-2 grammar` · "the adjective follows the noun too" means "takes the same ending" but reads as word order, contradicting "before the noun" on the same page.
+- minor · `u05-3 grammar` · "a pair of black shoes is mustad kingad"; it just means "black shoes".
+- minor · `u06-3-01`, `u06-3-04` · `Ta on pikk.`, `Ta on noor.` not strict.
+- minor · whole unit · no `alt` anywhere, e.g. `c05-1-08 Poed on täna kinni.` does not accept `Täna on poed kinni.`.
+- judgement · `u05-3 sound` · "The English r … can sound like l to Estonian ears" is dubious and needs a native check.
+
 ## Unit 06 · Numbers, prices and food
 
 ### Morphology
@@ -163,6 +220,15 @@ Checks in this file: Morphology, Sequencing, Coverage.
 ### Coverage
 
 - not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+
+### English-speaker fit
+
+- minor · `c06-2-02` · `Piima pole.` has no `alt` `Piima ei ole.` (`c04-2-02` accepts the equivalent).
+- minor · `u02-3-03`, `c06-3-01` · the note says ilma is optional, yet `Suhkruta, palun.` and `Üks kohv piimata.` are not accepted.
+- minor · `c06-1-03` · the hint "euro" is the gap word itself.
+- minor · `c06-2-01` · `Mida te soovite?` not strict.
+- minor · `u06-2 sound` · "vesi works the same way" as supi/suppi is not accurate: the stem `vee` has no middle consonant.
+- judgement · `d02-04`, `d02-05`, dialogue · "For here or to go?" is American; the course is otherwise British (flat, mum, colour, bill, "take away" in u07).
 
 ## Unit 07 · Wanting, being able, having to
 
@@ -182,6 +248,15 @@ Checks in this file: Morphology, Sequencing, Coverage.
 
 - not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
 
+### English-speaker fit
+
+- minor · `u07-3 grammar` vs `u07-2-02` · "Put a noun after them in the partitive", then `Kas ma saaksin menüü?` which is not partitive; never explained.
+- minor · `u07-1` title · says "da-infinitive", body says "da-form"/"ma-form"; units 10, 12 and the tag label use "infinitive". Terms never tied together.
+- minor · `u07-2-01`, `u07-2-03` · tahaksin and sooviksin both taught as "I'd like", neither accepts the other.
+- minor · `c07-2-02`, `u07-3-03`, `c07-1-11`, `d04-03` · not strict (e.g. `Sa ei pea ootama.`).
+- minor · `u07-dialogue` line 1 · "Café Kuu" accented, while situation, title and Q1 say "cafe" and unit 8 "café". Inconsistent spelling.
+- minor · `u07-dialogue` Q1 · "take away" (British) against unit 6's "to go".
+
 ## Unit 08 · My home and my town
 
 ### Morphology
@@ -196,6 +271,15 @@ Checks in this file: Morphology, Sequencing, Coverage.
 ### Coverage
 
 - not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+
+### English-speaker fit
+
+- blocking · `u08-1 grammar` · "That stem form is also a case of its own, the genitive." First use of "case" with no explanation of what a case is or that Estonian has many; unit 11 ("place cases") and the tag labels build on it. docs/content.md: "explain cases from zero".
+- blocking · `u08-2 grammar` · "You met -st in unit 1 already: Ma olen Kanadast." That item (`d01-02`) is removed; the learner met -st in unit 2 (`Ma olen pärit Austraaliast`).
+- minor · `u08-2 grammar` · sõitma used without a gloss (explained only in u12-1).
+- minor · `u08-3 sound` · "let the pitch fall": pitch unexplained.
+- minor · `c08-2-02` · "café" accented, units 6 and 7 use "cafe".
+- minor · `c08-2-01` · `Kust sa tuled?` not strict.
 
 ## Unit 09 · Places, people and what I have
 
@@ -212,6 +296,15 @@ Checks in this file: Morphology, Sequencing, Coverage.
 ### Coverage
 
 - not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+
+### English-speaker fit
+
+- minor · `u09-2 grammar` · "Estonian has no verb for have" is overstated (omama exists).
+- minor · `c09-3-14`, `c09-3-07` vs `c09-2-08` · Anna is a name in lesson 2 (`Annal on suur pere`) and the command "give!" in lesson 3 (`Anna see Omarile`). Confusing on the same page.
+- minor · `c09-2-05`, `c09-2-12`, `c09-2-14`, `c09-3-11` · mul/sul, mulle/sulle not strict, exactly what the unit teaches; the other 37 items are strict.
+- minor · `c09-1-01` · `Raamat on laual.` has no `alt` `Raamat on laua peal.`, though the note says they are the same.
+- minor · `u09-3 grammar` · "object" used before unit 10 defines subject and object.
+- judgement · `u09-dialogue` · Kadri and Daniel reappear; in unit 3 Daniel is a doctor from Nigeria joining Kadri's club, here they are colleagues and his parents live in Ireland. Should recurring names keep their backstory?
 
 ## Unit 10 · Likes, feelings and the weather
 
@@ -230,6 +323,13 @@ Checks in this file: Morphology, Sequencing, Coverage.
 
 - not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
 
+### English-speaker fit
+
+- minor · `c10-2-01` … `c10-2-14` (except `c10-2-09`, `c10-2-11`), `c10-3-11` · Mul/sul/Mulle items not strict.
+- minor · `c10-1-01`, `c10-3-05`, `c10-3-06` · the note says "Word order is free", yet `Kohv meeldib mulle.`, `Vihma sajab.`, `Lund sajab.` are not accepted.
+- minor · `u10-1 grammar` · "the da-infinitive from unit 7", which unit 7 called the "da-form".
+- judgement · `u10-3 grammar` · "Estonians rarely say plus or minus" needs a native check ("miinus viis" is common).
+
 ## Unit 11 · Time, days and dates
 
 ### Morphology
@@ -246,6 +346,16 @@ Checks in this file: Morphology, Sequencing, Coverage.
 
 - not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
 
+### English-speaker fit
+
+- minor · `u11-2 grammar` · "place cases" depends on the unexplained "case" from unit 8.
+- minor · `c11-3-16` · teisel korrusel = "on the second floor"; Estonian teine korrus is British "first floor" (see back-translation, where this is rated blocking).
+- minor · `u11-2 sound` · "round o, as in lot" only works for British accents.
+- minor · `c11-3-11` · hint "(of) February, on a date" is hard to parse.
+- minor · `c11-2-09`, `c11-2-16` · not strict, while most items around them are.
+- minor · `c11-2-07`, `c11-2-10` · the unit teaches verb-second reordering, yet `Ma lähen laupäeval turule.` and `Laupäeval lähen turule.` are not accepted.
+- judgement · `u11-dialogue` · "Then the cinema is my present!" is not natural English.
+
 ## Unit 12 · Plans and what happened
 
 ### Morphology
@@ -261,3 +371,13 @@ Checks in this file: Morphology, Sequencing, Coverage.
 ### Coverage
 
 - not run · the EKI lists were not available in this worktree. Run it from a checkout that has `content/_internal/`; the numbers go to the gitignored `content/_internal/coverage.md` only.
+
+### English-speaker fit
+
+- minor · `c12-3-06` · tuli = "came back"; "back" is not in the Estonian.
+- minor · `u12-2 sound` · "rounded o, as in hot" only works for British accents.
+- minor · `u12-2 sound` vs u01/u02/u06/u09–u11 · õ gets three recipes (o with flat lips; between but and bird; bed with the tongue pulled back). Make them consistent.
+- minor · `c12-1-02`, `c12-2-01`, `c12-1-07` … · no `alt` although the unit teaches pronoun drop and reordering; "Tomorrow I'm going to Tartu" does not accept `Ma sõidan homme Tartusse.`, `Homme sõidan Tartusse.` or `Homme lähen ma Tartusse.` (and "going" invites minema).
+- minor · `c12-1-01`, `c12-1-05` · not strict.
+- minor · `c12-1-04`, `u12-2 grammar` · "ma-infinitive" here, "ma-form" in unit 7.
+- judgement · `u12-dialogue` · "My sister has her birthday on Saturday." would more naturally be "It's my sister's birthday on Saturday."
