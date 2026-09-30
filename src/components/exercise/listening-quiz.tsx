@@ -15,7 +15,11 @@ interface ListeningQuizProps {
   audio: Readonly<Record<string, string>>;
   /** Play the conversation when the listen screen opens. */
   autoplay?: boolean;
-  /** Called on Continue after the transcript; the caller records the `dialogue` event. */
+  /**
+   * Called on Continue after the transcript; the caller records the `dialogue` event.
+   * `of` is 0 when the dialogue has no questions; then there is nothing to record
+   * (the `dialogue` event needs `of >= 1`).
+   */
   onDone: (result: { score: number; of: number }) => void;
 }
 
@@ -33,7 +37,7 @@ export function ListeningQuiz({
   const total = dialogue.questions.length;
   const score = picks.filter((pick, i) => pick === dialogue.questions[i]?.answer).length;
 
-  if (step < 0 || total === 0) {
+  if (step < 0) {
     return (
       <ListenScreen
         dialogue={dialogue}

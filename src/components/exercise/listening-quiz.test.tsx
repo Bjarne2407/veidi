@@ -2,6 +2,8 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from "vitest";
 
+import type { Dialogue } from "@/contracts/content";
+
 import { DIALOGUE_AUDIO_FIXTURE } from "./__fixtures__/lesson";
 import { QUIZ_DIALOGUE_FIXTURE } from "./__fixtures__/quiz";
 import { ListeningQuiz } from "./listening-quiz";
@@ -25,11 +27,11 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function setup(autoplay?: boolean) {
+function setup(autoplay?: boolean, dialogue: Dialogue = QUIZ_DIALOGUE_FIXTURE) {
   const onDone = vi.fn();
   render(
     <ListeningQuiz
-      dialogue={QUIZ_DIALOGUE_FIXTURE}
+      dialogue={dialogue}
       learner="Sina"
       audio={DIALOGUE_AUDIO_FIXTURE}
       onDone={onDone}
@@ -95,7 +97,7 @@ describe("listening quiz", () => {
   });
 
   it("ignores a second pick", () => {
-    setup(false);
+    const { onDone } = setup(false);
     click("To the questions");
     fireEvent.click(option("Tea"));
     fireEvent.click(option("Coffee"));
@@ -103,7 +105,23 @@ describe("listening quiz", () => {
     click("Next");
     fireEvent.click(option("Two euros"));
     fireEvent.click(option("Three euros"));
+    expect(option("Two euros").getAttribute("data-state")).toBe("right");
+    expect(option("Three euros").getAttribute("data-state")).toBeNull();
     click("Next");
+    expect(screen.getByText("1 of 2 right")).toBeTruthy();
+    click("Continue");
+    expect(onDone).toHaveBeenCalledExactlyOnceWith({ score: 1, of: 2 });
+  });
+
+  it("goes straight to the transcript without a score when there are no questions", () => {
+    const { onDone } = setup(false, { ...QUIZ_DIALOGUE_FIXTURE, questions: [] });
+    click("To the questions");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Kohvikus");
+    expect(screen.getByRole("list", { name: "Dialogue" })).toBeTruthy();
+    expect(screen.queryByText(/right/)).toBeNull();
+    expect(onDone).not.toHaveBeenCalled();
+    click("Continue");
+    expect(onDone).toHaveBeenCalledExactlyOnceWith({ score: 0, of: 0 });
   });
 
   it("replays the whole conversation from Hear it again", () => {

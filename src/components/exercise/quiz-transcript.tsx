@@ -35,9 +35,11 @@ export function QuizTranscript({
           <h1 className="text-2xl leading-tight font-bold tracking-tight md:text-3xl">
             {dialogue.title}
           </h1>
-          <p className="text-ink-2">
-            {score} of {dialogue.questions.length} right
-          </p>
+          {dialogue.questions.length > 0 && (
+            <p className="text-ink-2">
+              {score} of {dialogue.questions.length} right
+            </p>
+          )}
         </header>
         <TranscriptControls
           playing={player.index !== null}
