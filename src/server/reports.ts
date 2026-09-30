@@ -1,8 +1,23 @@
+import { and, count, eq, gte } from "drizzle-orm";
+
 import type { PostReportRequest } from "@/contracts/api";
 import { db } from "@/server/db/client";
 import { report } from "@/server/db/schema";
 import { env } from "@/server/env";
 import { sendMail } from "@/server/mail";
+
+export const MAX_REPORTS_PER_DAY = 20;
+
+// Rolling 24 hours. Count-then-insert: a concurrent burst may slip a report or two past the
+// limit, which is fine for an abuse limit.
+export async function isOverReportLimit(userId: string, now: Date): Promise<boolean> {
+  const since = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+  const [row] = await db
+    .select({ n: count() })
+    .from(report)
+    .where(and(eq(report.userId, userId), gte(report.createdAt, since)));
+  return (row?.n ?? 0) >= MAX_REPORTS_PER_DAY;
+}
 
 // One statement. userId comes from the session, never from the body.
 export async function insertReport(userId: string, body: PostReportRequest): Promise<string> {

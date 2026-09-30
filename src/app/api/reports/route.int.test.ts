@@ -9,6 +9,7 @@ import { db } from "@/server/db/client";
 import { report } from "@/server/db/schema";
 import { env } from "@/server/env";
 import { sendMail } from "@/server/mail";
+import { MAX_REPORTS_PER_DAY } from "@/server/reports";
 import { resetDatabase } from "@/test/db";
 
 import { POST } from "./route";
@@ -163,5 +164,42 @@ describe("POST /api/reports", () => {
     expect(info).toHaveBeenCalled();
     info.mockRestore();
     expect(await db.select().from(report)).toHaveLength(1);
+  });
+
+  describe("rate limit", () => {
+    const row = (userId: string, createdAt: Date) => ({
+      userId,
+      category: "bug",
+      note: "n",
+      context: { path: "/", appVersion: "1" },
+      createdAt,
+    });
+    const rows = (userId: string, hoursAgo: number) =>
+      Array.from({ length: MAX_REPORTS_PER_DAY }, () =>
+        row(userId, new Date(Date.now() - hoursAgo * 3600_000)),
+      );
+
+    it("answers 429 on the 21st report within 24 hours and stores nothing", async () => {
+      const { cookie } = await userWithCookie("u1", "u1@example.com");
+      await db.insert(report).values(rows("u1", 1));
+      const res = await post(cookie, valid());
+      expect(res.status).toBe(429);
+      expect(await res.json()).toEqual({ error: "rate_limited" });
+      expect(await db.select().from(report)).toHaveLength(MAX_REPORTS_PER_DAY);
+      expect(sendMail).not.toHaveBeenCalled();
+    });
+
+    it("does not count reports older than 24 hours", async () => {
+      const { cookie } = await userWithCookie("u1", "u1@example.com");
+      await db.insert(report).values(rows("u1", 25));
+      expect((await post(cookie, valid())).status).toBe(200);
+    });
+
+    it("counts per user", async () => {
+      await userWithCookie("u2", "u2@example.com");
+      const { cookie } = await userWithCookie("u1", "u1@example.com");
+      await db.insert(report).values(rows("u2", 1));
+      expect((await post(cookie, valid())).status).toBe(200);
+    });
   });
 });

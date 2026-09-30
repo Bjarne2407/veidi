@@ -1,7 +1,7 @@
 import { postReportRequestSchema, type PostReportResponse } from "@/contracts/api";
 import { requireSession } from "@/server/auth/guard";
 import { errorResponse } from "@/server/events";
-import { insertReport, sendReportMail } from "@/server/reports";
+import { insertReport, isOverReportLimit, sendReportMail } from "@/server/reports";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +17,8 @@ export async function POST(req: Request): Promise<Response> {
   }
   const parsed = postReportRequestSchema.safeParse(body);
   if (!parsed.success) return errorResponse(400, "bad_request");
+
+  if (await isOverReportLimit(user.id, new Date())) return errorResponse(429, "rate_limited");
 
   const id = await insertReport(user.id, parsed.data);
   // The report is stored; a mail failure must not make the user retry.
