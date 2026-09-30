@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import { FeedbackSheet } from "@/components/exercise/feedback-sheet";
 
 /** A piece of the right answer; `wrong` pieces are marked when the answer was almost right. */
-export interface AnswerSegment {
+interface AnswerSegment {
   text: string;
   wrong?: boolean;
 }
