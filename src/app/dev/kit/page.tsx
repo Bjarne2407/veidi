@@ -6,14 +6,17 @@ import type { ReactNode } from "react";
 import { AudioLettersDemo } from "@/components/kit/audio-letters-demo";
 import { BaseDemo } from "@/components/kit/base-demo";
 import { FlowerMeterDemo } from "@/components/kit/flower-meter-demo";
+import { KeyBadge } from "@/components/kit/key-badge";
 import { LivePenguinDemo } from "@/components/kit/live-penguin-demo";
 import { MotionDemo } from "@/components/kit/motion-demo";
 import { Panel } from "@/components/kit/panel";
 import { Penguin, type PenguinPose } from "@/components/kit/penguin";
 import { SoundDemo } from "@/components/kit/sound-demo";
+import { StreakBadge } from "@/components/kit/streak-badge";
 import { StreakFlower } from "@/components/kit/streak-flower";
 import { Switch } from "@/components/kit/switch";
 import { TileTrayDemo } from "@/components/kit/tile-tray-demo";
+import { Wordmark } from "@/components/kit/wordmark";
 import { env } from "@/server/env";
 
 export const metadata: Metadata = {
@@ -232,6 +235,80 @@ function ComponentSections() {
           <p className="text-xl font-semibold">I don&apos;t understand.</p>
         </Panel>
       </ThemedSection>
+      <BadgeSections />
+      <OtherPlans />
     </>
+  );
+}
+
+const STREAKS = [
+  { days: 1, petals: 1 },
+  { days: 4, petals: 4 },
+  { days: 9, petals: 2 },
+  { days: 30, petals: 7 },
+];
+
+function BadgeSections() {
+  return (
+    <>
+      <ThemedSection id="wordmark" title="Wordmark">
+        <Wordmark />
+      </ThemedSection>
+      <ThemedSection id="streak-badge" title="Streak badge">
+        <div className="flex flex-wrap items-center gap-3">
+          {STREAKS.map(({ days, petals }) => (
+            <StreakBadge key={days} days={days} petals={petals} />
+          ))}
+        </div>
+      </ThemedSection>
+      <ThemedSection id="key-badge" title="Key badge">
+        <div className="flex flex-wrap items-center gap-2">
+          {["1", "2", "Enter"].map((key) => (
+            <KeyBadge key={key}>{key}</KeyBadge>
+          ))}
+        </div>
+      </ThemedSection>
+    </>
+  );
+}
+
+const OTHER_PLANS: [string, string[]][] = [
+  [
+    "Plan 11, exercise screens",
+    [
+      "Top bar",
+      "Prompt panel",
+      "Answer box",
+      "Gap input",
+      "Feedback sheet",
+      "Sound-drill option",
+      "Phrase row",
+      "Grammar note",
+      "Dialogue line",
+    ],
+  ],
+  [
+    "Plan 13, home, progress, summary, settings",
+    ["App bar", "Segmented control", "Stats row", "Unit row", "Skill meter"],
+  ],
+  ["Plan 08, save progress", ["Code input"]],
+  ["Plan 12, report a mistake", ["Chips"]],
+  ["Plan 15, footer", ["Footer links"]],
+];
+
+function OtherPlans() {
+  return (
+    <section aria-labelledby="other-plans" className="bg-paper text-ink p-4">
+      <h2 id="other-plans" className="text-xl font-bold">
+        Built by other plans
+      </h2>
+      <ul className="text-ink-2 mt-3 grid gap-1 text-sm">
+        {OTHER_PLANS.map(([plan, names]) => (
+          <li key={plan}>
+            {names.join(", ")}: {plan}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

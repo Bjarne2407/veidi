@@ -27,3 +27,9 @@ Question: The living penguin is a button when tappable and needs an accessible n
 Options: a) "Penguin"; b) something that says what a tap does, e.g. "Penguin, tap for a word"; c) wait for the beta group's name.
 Recommendation: a for now; switch to the name once the beta group picks one. It's one default prop in `src/components/kit/live-penguin.tsx` (callers can pass `title`).
 State: worked around (a).
+
+## 04 ui-kit · 2026-09-30 05:40
+Question: "Done when" asks `/dev/kit` to show every component in the spec's Components table (26), but the steps list only the shared primitives, and most of the rest are screen parts that plans 08, 11, 12, 13 and 15 build (top bar, answer box, feedback sheet, code input, chips, stats row, footer links…).
+Options: a) 04 builds all 26 in `src/components/kit` (takes steps from 08/11/12/13/15); b) 04 builds the steps' primitives plus the small shared ones nobody owns (Wordmark, Streak badge, Key badge); the kit page lists the rest with the plan that builds them.
+Recommendation: b. No plan's work moves, and each screen plan still composes from the kit.
+State: worked around (b).
