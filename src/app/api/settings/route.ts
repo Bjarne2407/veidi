@@ -1,0 +1,31 @@
+import { settingsSchema } from "@/contracts/api";
+import { requireSession } from "@/server/auth/guard";
+import { errorResponse } from "@/server/events";
+import { getSettings, putSettings } from "@/server/settings";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(req: Request): Promise<Response> {
+  const user = await requireSession(req);
+  if (user instanceof Response) return user;
+
+  return Response.json(await getSettings(user.id), { headers: { "Cache-Control": "no-store" } });
+}
+
+export async function PUT(req: Request): Promise<Response> {
+  const user = await requireSession(req);
+  if (user instanceof Response) return user;
+
+  let body: unknown;
+  try {
+    body = JSON.parse(await req.text());
+  } catch {
+    return errorResponse(400, "bad_request");
+  }
+  const parsed = settingsSchema.safeParse(body);
+  if (!parsed.success) return errorResponse(400, "bad_request");
+
+  return Response.json(await putSettings(user.id, parsed.data), {
+    headers: { "Cache-Control": "no-store" },
+  });
+}
