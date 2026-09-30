@@ -14,12 +14,15 @@ export interface SaveProgressWithAuthProps {
   gateTitle?: string;
   /** Start in log-in mode: title "Log in", no "Not now", no secondary action. */
   login?: boolean;
+  /** Phrases learned so far; the sub-line names them when given. */
+  phraseCount?: number | undefined;
 }
 
 /** The save-progress flow on the real Better Auth client. */
 export function SaveProgressWithAuth({
   gateTitle,
   login: startInLogin = false,
+  phraseCount,
 }: SaveProgressWithAuthProps = {}) {
   const router = useRouter();
   // The same email-code flow serves new and existing accounts; only the words change.
@@ -44,6 +47,7 @@ export function SaveProgressWithAuth({
         // Replace, so Back from home does not land on a used code.
         router.replace("/");
       }}
+      phraseCount={phraseCount}
       notNowHref="/"
       privacyHref="/privacy"
       {...((gateTitle !== undefined || startInLogin) && {
