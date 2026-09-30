@@ -81,6 +81,17 @@ describe("AudioButton", () => {
     expect(played[0]!.playbackRate).toBe(0.65);
   });
 
+  it("renders the slow button by default", () => {
+    render(<AudioButton src="/a.mp3" />);
+    expect(screen.queryByRole("button", { name: "Play slowly" })).not.toBeNull();
+  });
+
+  it("renders no slow button with slow={false}", () => {
+    render(<AudioButton src="/a.mp3" slow={false} />);
+    expect(screen.queryByRole("button", { name: "Play slowly" })).toBeNull();
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+  });
+
   it("stops the audio when it unmounts", () => {
     const view = render(<AudioButton src="/a.mp3" />);
     fireEvent.click(play());
