@@ -5,7 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { authClient } from "@/client/auth-client";
 import { DEVICE_SETTINGS_KEY } from "@/client/device-settings";
 import * as sound from "@/client/sound";
+import type { ProgressState } from "@/contracts/progress";
+import { addDaysKey, dayKey } from "@/domain/days";
+import { emptyState } from "@/domain/reducer";
 
+import { deviceOffsetMin, GATE_TITLE, isGateDue } from "../_learner/save-gate";
 import { SettingsEntry } from "./settings-entry";
 
 const replace = vi.fn();
@@ -95,6 +99,32 @@ describe("settings route", () => {
     expect(screen.getByRole("link", { name: /Save your progress/ }).getAttribute("href")).toBe(
       "/save",
     );
+  });
+
+  it("lets a day-two guest reach settings and download their data", () => {
+    // Progress whose first event was yesterday: home, session and progress gate this guest (A4).
+    const now = Date.now();
+    const offset = deviceOffsetMin(now);
+    const yesterday = addDaysKey(dayKey(now, offset), -1);
+    const dayTwo: ProgressState = {
+      ...emptyState(),
+      days: { [yesterday]: { practiceMs: 0, reviews: 1, correct: 1, fresh: 0 } },
+    };
+    expect(isGateDue(dayTwo, now, offset)).toBe(true);
+
+    const click = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => undefined);
+    signedIn({ isAnonymous: true, email: "guest@x.y" });
+    render(<SettingsEntry />);
+    expect(screen.queryByText(GATE_TITLE)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Download my data/ }));
+    expect(click).toHaveBeenCalledTimes(1);
+    const link = click.mock.contexts[0] as HTMLAnchorElement;
+    expect(link.getAttribute("href")).toBe("/api/export");
+
+    fireEvent.click(screen.getByRole("button", { name: /Delete my account/ }));
+    expect(screen.getByText("Delete your account?")).toBeTruthy();
   });
 
   it("goes home when nobody is signed in", () => {
