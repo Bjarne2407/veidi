@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import type { ReactNode } from "react";
 
 import { AudioLettersDemo } from "@/components/kit/audio-letters-demo";
 import { BaseDemo } from "@/components/kit/base-demo";
+import { TileTrayDemo } from "@/components/kit/tile-tray-demo";
 import { env } from "@/server/env";
 
 export const metadata: Metadata = {
@@ -46,6 +48,32 @@ function ColourSwatches() {
         </li>
       ))}
     </ul>
+  );
+}
+
+function ThemedSection({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id} className="text-ink px-4 pt-4 text-xl font-bold">
+        {title}
+      </h2>
+      <div className="grid gap-0 md:grid-cols-2">
+        {THEMES.map((theme) => (
+          <div key={theme} data-theme={theme} className="bg-paper text-ink p-4">
+            <h3 className="mb-3 font-semibold">{theme}</h3>
+            {children}
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -95,6 +123,9 @@ export default async function KitPage() {
           ))}
         </div>
       </section>
+      <ThemedSection id="tiles" title="Word tiles">
+        <TileTrayDemo />
+      </ThemedSection>
     </main>
   );
 }
