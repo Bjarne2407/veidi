@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { v7 as uuidv7 } from "uuid";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -6,7 +7,7 @@ import { type ProgressEvent, RATING } from "@/contracts/events";
 import { auth } from "@/server/auth";
 import { setSignupMode } from "@/server/auth/test-helpers";
 import { db } from "@/server/db/client";
-import { event, userSettings } from "@/server/db/schema";
+import { event, invite, report, session, user, userSettings } from "@/server/db/schema";
 import { sendMail } from "@/server/mail";
 import { resetDatabase } from "@/test/db";
 
@@ -109,6 +110,24 @@ async function insert(userId: string, events: ProgressEvent[]): Promise<void> {
   await db.insert(event).values(events.map((e) => ({ ...e, userId, at: new Date(e.at) })));
 }
 
+const SECRET_TOKEN = "seeded-session-token-must-not-leak";
+const SECRET_IP = "203.0.113.77";
+const SECRET_UA = "SeededAgent/1.0 must-not-leak";
+
+// A second session on another device, older than the one the sign-in just created.
+async function seedSecondSession(userId: string): Promise<void> {
+  await db.insert(session).values({
+    id: crypto.randomUUID(),
+    userId,
+    token: SECRET_TOKEN,
+    ipAddress: SECRET_IP,
+    userAgent: SECRET_UA,
+    createdAt: new Date(T0),
+    updatedAt: new Date(T0 + 60_000),
+    expiresAt: new Date(T0 + 7 * 24 * 60 * 60 * 1000),
+  });
+}
+
 function exportFor(cookie?: string) {
   return GET(new Request(`${ORIGIN}/api/export`, { headers: cookie ? { cookie } : {} }));
 }
@@ -168,15 +187,112 @@ describe("GET /api/export", () => {
     expect(body.user).toMatchObject({ id: guest.id, email: null, isGuest: true });
     expect(body.settings).toEqual({ minutes: null, retention: 0.9 });
     expect(body.events).toHaveLength(5);
+    expect(body.invite).toBeNull();
+    expect(body.reports).toEqual([]);
+    // The guest's own session, and nothing else.
+    expect(body.sessions).toHaveLength(1);
   });
 
-  it("exports null settings and no events for a new user", async () => {
+  it("exports the invite, reports and sessions of a saved account, never a session secret", async () => {
+    const me = await signInWithEmail(EMAIL);
+    const other = await signInWithEmail("other@example.com");
+    await db.insert(invite).values({ code: "friends-2026", label: "Friends" });
+    await db.update(user).set({ inviteCode: "friends-2026" }).where(eq(user.id, me.id));
+    await seedSecondSession(me.id);
+    const [newer, older] = [crypto.randomUUID(), crypto.randomUUID()];
+    await db.insert(report).values([
+      {
+        id: newer,
+        userId: me.id,
+        itemId: "u01-2-03",
+        category: "estonian",
+        note: "wrong vowel length",
+        context: {
+          itemId: "u01-2-03",
+          mode: "produce",
+          answer: "Tere",
+          path: "/learn",
+          appVersion: "1",
+        },
+        createdAt: new Date(T0 + 5000),
+        resolvedAt: new Date(T0 + 9000),
+      },
+      {
+        id: older,
+        userId: me.id,
+        itemId: null,
+        category: "bug",
+        note: "",
+        context: { path: "/settings", appVersion: "1" },
+        createdAt: new Date(T0),
+      },
+      {
+        userId: other.id,
+        itemId: null,
+        category: "other",
+        note: "not mine",
+        context: { path: "/", appVersion: "1" },
+      },
+    ]);
+
+    const res = await exportFor(me.cookie);
+    expect(res.status).toBe(200);
+    const text = await res.text();
+    for (const secret of [SECRET_TOKEN, SECRET_IP, SECRET_UA, me.cookie.split("=")[1] ?? ""]) {
+      expect(text).not.toContain(secret);
+    }
+    const body = exportResponseSchema.parse(JSON.parse(text));
+
+    expect(body.invite).toEqual({ code: "friends-2026", label: "Friends" });
+    // Oldest first.
+    expect(body.reports).toEqual([
+      {
+        id: older,
+        itemId: null,
+        category: "bug",
+        note: "",
+        context: { path: "/settings", appVersion: "1" },
+        createdAt: new Date(T0).toISOString(),
+        resolvedAt: null,
+      },
+      {
+        id: newer,
+        itemId: "u01-2-03",
+        category: "estonian",
+        note: "wrong vowel length",
+        context: {
+          itemId: "u01-2-03",
+          mode: "produce",
+          answer: "Tere",
+          path: "/learn",
+          appVersion: "1",
+        },
+        createdAt: new Date(T0 + 5000).toISOString(),
+        resolvedAt: new Date(T0 + 9000).toISOString(),
+      },
+    ]);
+    expect(body.sessions).toHaveLength(2);
+    expect(body.sessions[0]).toEqual({
+      createdAt: new Date(T0).toISOString(),
+      lastUsedAt: new Date(T0 + 60_000).toISOString(),
+      expiresAt: new Date(T0 + 7 * 24 * 60 * 60 * 1000).toISOString(),
+    });
+  });
+
+  it("exports null settings, no invite and no events or reports for a new user", async () => {
     const me = await signInWithEmail(EMAIL);
     const other = await signInWithEmail("other@example.com");
     await insert(other.id, eventsOfEveryKind());
 
+    await db.insert(invite).values({ code: "theirs", label: "Not mine" });
+    await db.update(user).set({ inviteCode: "theirs" }).where(eq(user.id, other.id));
+    await seedSecondSession(other.id);
+
     const body = exportResponseSchema.parse(await (await exportFor(me.cookie)).json());
     expect(body.settings).toBeNull();
     expect(body.events).toEqual([]);
+    expect(body.invite).toBeNull();
+    expect(body.reports).toEqual([]);
+    expect(body.sessions).toHaveLength(1);
   });
 });
