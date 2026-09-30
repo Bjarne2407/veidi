@@ -36,4 +36,20 @@ describe("SaveProgressWithAuth", () => {
     expect(verifyCode).toHaveBeenCalledWith("alex@example.com", "481516");
     expect(replace).toHaveBeenCalledWith("/");
   });
+
+  it("in log-in mode titles the screen Log in, hides Not now and lands on home", async () => {
+    replace.mockClear();
+    render(<SaveProgressWithAuth login />);
+    expect(screen.getByRole("heading", { name: "Log in" })).toBeTruthy();
+    expect(screen.queryByText("Not now")).toBeNull();
+    expect(screen.queryByText("I already have an account")).toBeNull();
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "alex@example.com" } });
+    await settled(() => {
+      fireEvent.click(screen.getByRole("button", { name: "Send code" }));
+    });
+    await settled(() => {
+      fireEvent.change(screen.getByLabelText("6-digit code"), { target: { value: "481516" } });
+    });
+    expect(replace).toHaveBeenCalledWith("/");
+  });
 });

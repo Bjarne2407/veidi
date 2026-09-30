@@ -41,7 +41,7 @@ export function StartScreen() {
         void start();
       }}
       onHaveProgress={() => {
-        router.push("/save");
+        router.push("/save?mode=login");
       }}
     />
   );
