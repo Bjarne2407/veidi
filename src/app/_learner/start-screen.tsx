@@ -35,20 +35,14 @@ export function StartScreen() {
   };
 
   return (
-    <>
-      <FirstVisit
-        onStart={() => {
-          void start();
-        }}
-        onHaveProgress={() => {
-          router.push("/save");
-        }}
-      />
-      {failed && (
-        <p role="alert" className="text-wrong bg-paper m-0 px-5 pb-4 text-center text-sm">
-          {ERROR_COPY.unknown}
-        </p>
-      )}
-    </>
+    <FirstVisit
+      error={failed ? ERROR_COPY.unknown : undefined}
+      onStart={() => {
+        void start();
+      }}
+      onHaveProgress={() => {
+        router.push("/save");
+      }}
+    />
   );
 }

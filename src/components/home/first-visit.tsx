@@ -5,10 +5,12 @@ import { Button } from "@/components/ui/button";
 export interface FirstVisitProps {
   onStart: () => void;
   onHaveProgress: () => void;
+  /** Shown just above Start, so it stays on screen on a phone. */
+  error?: string | undefined;
 }
 
 /** Round 5 screen 1: welcome, one main action, a quiet way back in, the disclaimer. */
-export function FirstVisit({ onStart, onHaveProgress }: FirstVisitProps) {
+export function FirstVisit({ onStart, onHaveProgress, error }: FirstVisitProps) {
   return (
     <div className="bg-paper text-ink flex min-h-dvh flex-col">
       <header className="py-2 pr-3 pl-4 md:px-5 md:py-4 lg:px-6">
@@ -28,6 +30,11 @@ export function FirstVisit({ onStart, onHaveProgress }: FirstVisitProps) {
             starting with your first words right now.
           </p>
           <div className="mt-auto grid gap-1 md:mt-8 lg:max-w-80">
+            {error && (
+              <p role="alert" className="text-wrong m-0 text-sm">
+                {error}
+              </p>
+            )}
             <Button variant="accent" full onClick={onStart}>
               Start
             </Button>
