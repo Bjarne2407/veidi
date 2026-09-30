@@ -1,17 +1,19 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 
 import { FirstVisit } from "@/components/home/first-visit";
 import { Home } from "@/components/home/home";
 import { InstallSheet } from "@/components/home/install-sheet";
 import { DEFAULT_MINUTES, type Minutes } from "@/components/home/minutes-picker";
 import { NotFound } from "@/components/home/not-found";
+import { FlowerMeter } from "@/components/kit/flower-meter";
 import { dayOne, returningLearner } from "@/components/progress/__fixtures__/progress-fixtures";
 import { ProgressPage } from "@/components/progress/progress-page";
 import { LoadingSkeleton } from "@/components/settings/loading-skeleton";
 import { SettingsPage } from "@/components/settings/settings-page";
 import type { Theme } from "@/components/settings/theme-picker";
+import type { FlightRect } from "@/components/summary/bud-flight";
 import { SessionSummary } from "@/components/summary/session-summary";
 import { Button } from "@/components/ui/button";
 
@@ -55,6 +57,39 @@ function SettingsDemo() {
       impressumHref="#"
       version="0.1 (a1b2c3d)"
     />
+  );
+}
+
+function FlightDemo() {
+  const meterRef = useRef<HTMLDivElement>(null);
+  const [run, setRun] = useState(0);
+  const [flightFrom, setFlightFrom] = useState<FlightRect | undefined>();
+  const replay = () => {
+    const bud = meterRef.current?.querySelector("svg");
+    if (bud) {
+      const { left, top, width, height } = bud.getBoundingClientRect();
+      setFlightFrom({ left, top, width, height });
+    }
+    setRun((n) => n + 1);
+  };
+  return (
+    <>
+      <div ref={meterRef} className="flex items-center gap-3 p-4">
+        <FlowerMeter progress={1} />
+        <Button onClick={replay}>Replay</Button>
+      </div>
+      <SessionSummary
+        key={run}
+        streakDays={4}
+        petalsThisWeek={4}
+        minutes={10}
+        reviews={18}
+        newPhrases={4}
+        onDone={noop}
+        onKeepGoing={noop}
+        {...(flightFrom ? { flightFrom } : {})}
+      />
+    </>
   );
 }
 
@@ -119,6 +154,9 @@ export function HomeScreens() {
       </Section>
       <Section label="Progress, day one">
         <ProgressPage {...dayOne} />
+      </Section>
+      <Section label="Summary flight">
+        <FlightDemo />
       </Section>
       <Section label="Settings">
         <SettingsDemo />
