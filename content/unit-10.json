@@ -1,0 +1,652 @@
+{
+  "unit": 10,
+  "title": "Likes, feelings and the weather",
+  "goal": "You can say what you like, how you feel and what the weather is like.",
+  "lessons": [
+    {
+      "id": "u10-1",
+      "title": "I like it: mulle meeldib",
+      "situation": "A new friend wants to know what you like: food, music, sport, things to do at the weekend. You say what you love and what you don't like, and ask them back.",
+      "grammar": "<p>English says <i>I like coffee</i>. The person who likes is the subject, and the coffee is the object. Estonian turns this around. The thing you like is the subject, and it <b>pleases</b> you. The verb is <b>meeldima</b>, to please, and the person gets the <b>-le</b> ending from unit 9: <i>mulle</i>, to me.</p><p><i>Mulle meeldib kohv.</i> I like coffee, literally to me pleases coffee.</p><table><tr><td><i>mulle meeldib</i></td><td>I like</td></tr><tr><td><i>sulle meeldib</i></td><td>you like (a friend)</td></tr><tr><td><i>talle meeldib</i></td><td>he / she likes</td></tr><tr><td><i>meile meeldib</i></td><td>we like</td></tr><tr><td><i>teile meeldib</i></td><td>you like (several, or polite)</td></tr><tr><td><i>neile meeldib</i></td><td>they like</td></tr></table><p>For a noun, add <b>-le</b> to the stem form, as with <i>Helista emale</i>: <i>õde, õe</i>, <i>Minu õele meeldivad kassid</i>, my sister likes cats.</p><p>Because the thing is the subject, the verb agrees with the thing, not with the person. One thing: <b>meeldib</b>. Several things: <b>meeldivad</b>. <i>Mulle meeldib koer</i>, but <i>Mulle meeldivad koerad</i>. The thing stays in its base form, never the partitive.</p><p>To say you like <b>doing</b> something, put the da-infinitive from unit 7 after <i>meeldib</i>: <i>Mulle meeldib ujuda</i>, I like swimming. Here it is always <i>meeldib</i>, even with two activities: <i>Mulle meeldib lugeda ja muusikat kuulata.</i></p><p>For <b>don't like</b>, use <i>ei meeldi</i>, the same for one thing or several: <i>Mulle ei meeldi kala. Mulle ei meeldi koerad.</i> To ask, start with <i>kas</i>: <i>Kas sulle meeldib tee?</i> The short answers repeat the verb: <i>Jah, meeldib.</i> or <i>Ei meeldi.</i></p><p>Word order is free, as long as the verb stays second. <i>See film meeldib mulle väga</i> puts the film first and means I really like this film. For something you really love, <i>armastama</i> from unit 9 works too, with the partitive: <i>Ma armastan šokolaadi.</i></p>",
+      "sound": {
+        "note": "<p><i>käpp</i> (a paw) has <b>ä</b>, the vowel of English <i>cat</i>, with the mouth quite open. <i>kapp</i> (a cupboard) has a plain <b>a</b>, the vowel of <i>father</i> but short. That is the first pair.</p><p><i>rind</i> (a chest) starts with a rolled <b>r</b>: tap the tip of your tongue quickly against the ridge behind your top teeth, as in a Scottish <i>r</i>. <i>lind</i> (a bird) starts with a clear <b>l</b>, as in <i>leaf</i>. That is the second pair.</p>",
+        "pairs": [
+          {
+            "tag": "s:umlaut",
+            "words": [
+              { "et": "käpp", "en": "paw" },
+              { "et": "kapp", "en": "cupboard" }
+            ]
+          },
+          {
+            "tag": "s:r-sound",
+            "words": [
+              { "et": "rind", "en": "chest" },
+              { "et": "lind", "en": "bird" }
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "c10-1-01",
+          "et": "Mulle meeldib kohv.",
+          "en": "I like coffee.",
+          "note": "Literally: to me pleases coffee.",
+          "cloze": "Mulle",
+          "hint": "to me (I like)",
+          "strict": true,
+          "tags": ["g:liking", "t:food-drink"],
+          "words": ["mina", "meeldima", "kohv"]
+        },
+        {
+          "id": "c10-1-02",
+          "et": "Kas sulle meeldib tee?",
+          "en": "Do you like tea? (to a friend)",
+          "cloze": "sulle",
+          "hint": "to you (you like)",
+          "strict": true,
+          "tags": ["g:liking", "g:questions", "t:food-drink"],
+          "words": ["kas", "sina", "meeldima", "tee"]
+        },
+        {
+          "id": "c10-1-03",
+          "et": "Talle meeldib jalgpall.",
+          "en": "He / She likes football.",
+          "cloze": "Talle",
+          "hint": "to him / her",
+          "strict": true,
+          "tags": ["g:liking", "t:free-time"],
+          "words": ["tema", "meeldima", "jalgpall"]
+        },
+        {
+          "id": "c10-1-04",
+          "et": "Mulle meeldivad koerad.",
+          "en": "I like dogs.",
+          "note": "Several things, so the verb takes -vad.",
+          "cloze": "meeldivad",
+          "hint": "like (several things)",
+          "strict": true,
+          "tags": ["g:liking", "g:plural-nominative", "t:family-people"],
+          "words": ["mina", "meeldima", "koer"]
+        },
+        {
+          "id": "c10-1-05",
+          "et": "Minu õele meeldivad kassid.",
+          "en": "My sister likes cats.",
+          "note": "õde, õe, õele.",
+          "cloze": "õele",
+          "hint": "to my sister",
+          "strict": true,
+          "tags": ["g:liking", "g:plural-nominative", "t:family-people"],
+          "words": ["mina", "õde", "meeldima", "kass"]
+        },
+        {
+          "id": "c10-1-06",
+          "et": "Mulle meeldib ujuda.",
+          "en": "I like swimming.",
+          "note": "An activity: meeldib plus the da-infinitive.",
+          "cloze": "ujuda",
+          "hint": "to swim",
+          "strict": true,
+          "tags": ["g:liking", "g:infinitives", "t:free-time"],
+          "words": ["mina", "meeldima", "ujuma"]
+        },
+        {
+          "id": "c10-1-07",
+          "et": "Mulle meeldib lugeda ja muusikat kuulata.",
+          "en": "I like reading and listening to music.",
+          "cloze": "lugeda",
+          "hint": "to read",
+          "strict": true,
+          "tags": ["g:liking", "g:infinitives", "t:free-time"],
+          "words": ["mina", "meeldima", "lugema", "ja", "muusika", "kuulama"]
+        },
+        {
+          "id": "c10-1-08",
+          "et": "Meile meeldib koos süüa teha.",
+          "en": "We like cooking together.",
+          "cloze": "Meile",
+          "hint": "to us (we like)",
+          "strict": true,
+          "tags": ["g:liking", "g:infinitives", "t:food-drink"],
+          "words": ["meie", "meeldima", "koos", "sööma", "tegema"]
+        },
+        {
+          "id": "c10-1-09",
+          "et": "Mida sulle meeldib teha?",
+          "en": "What do you like doing? (to a friend)",
+          "cloze": "teha",
+          "hint": "to do",
+          "strict": true,
+          "tags": ["g:liking", "g:questions", "t:free-time"],
+          "words": ["mis", "sina", "meeldima", "tegema"]
+        },
+        {
+          "id": "c10-1-10",
+          "et": "Mulle ei meeldi kala.",
+          "en": "I don't like fish.",
+          "note": "ei meeldi. The fish stays in its base form.",
+          "cloze": "meeldi",
+          "hint": "like (after ei)",
+          "strict": true,
+          "tags": ["g:liking", "g:negation", "t:food-drink"],
+          "words": ["mina", "ei", "meeldima", "kala"]
+        },
+        {
+          "id": "c10-1-11",
+          "et": "Talle ei meeldi tantsida.",
+          "en": "He / She doesn't like dancing.",
+          "cloze": "tantsida",
+          "hint": "to dance",
+          "strict": true,
+          "tags": ["g:liking", "g:negation", "g:infinitives", "t:free-time"],
+          "words": ["tema", "ei", "meeldima", "tantsima"]
+        },
+        {
+          "id": "c10-1-12",
+          "et": "Kas teile meeldib Eesti?",
+          "en": "Do you like Estonia? (polite)",
+          "cloze": "teile",
+          "hint": "to you (polite)",
+          "strict": true,
+          "tags": ["g:liking", "g:questions", "g:formal-informal-address"],
+          "words": ["kas", "teie", "meeldima", "Eesti"]
+        },
+        {
+          "id": "c10-1-13",
+          "et": "Jah, meeldib.",
+          "en": "Yes, I do. (I like it)",
+          "note": "The short answer repeats the verb, as with Jah, on.",
+          "cloze": "meeldib",
+          "hint": "like(s)",
+          "tags": ["g:liking"],
+          "words": ["jah", "meeldima"]
+        },
+        {
+          "id": "c10-1-14",
+          "et": "See film meeldib mulle väga.",
+          "en": "I really like this film.",
+          "note": "The film comes first here. The verb still stays second.",
+          "cloze": "mulle",
+          "hint": "to me",
+          "strict": true,
+          "tags": ["g:liking", "g:word-order-v2", "t:free-time"],
+          "words": ["see", "film", "meeldima", "mina", "väga"]
+        },
+        {
+          "id": "c10-1-15",
+          "et": "Ma armastan šokolaadi!",
+          "en": "I love chocolate!",
+          "note": "armastama takes the partitive: šokolaad, šokolaadi.",
+          "cloze": "šokolaadi",
+          "hint": "chocolate",
+          "strict": true,
+          "tags": ["g:partitive-uses", "t:food-drink"],
+          "words": ["mina", "armastama", "šokolaad"]
+        }
+      ],
+      "shadow": [
+        "Mulle meeldib kohv. Kas sulle meeldib tee?",
+        "Mulle meeldib lugeda ja muusikat kuulata.",
+        "Mulle ei meeldi kala."
+      ]
+    },
+    {
+      "id": "u10-2",
+      "title": "How I feel: mul on külm",
+      "situation": "A friend looks pale and says they feel unwell. You ask what is wrong, say you are sorry and tell them to rest. Later you are cold, hungry and a little bored yourself.",
+      "grammar": "<p>English uses <i>be</i> for most feelings: <i>I am cold</i>, <i>I am bored</i>. Estonian uses the having pattern from unit 9 for many of them. <i>Mul on külm</i> is literally on me is cold.</p><table><tr><td><i>Mul on külm.</i></td><td>I'm cold.</td></tr><tr><td><i>Mul on palav.</i></td><td>I'm hot.</td></tr><tr><td><i>Mul on igav.</i></td><td>I'm bored.</td></tr><tr><td><i>Mul on nälg.</i></td><td>I'm hungry.</td></tr><tr><td><i>Mul on hea meel.</i></td><td>I'm glad.</td></tr><tr><td><i>Mul on kahju.</i></td><td>I'm sorry (to hear that).</td></tr><tr><td><i>Mul on paha olla.</i></td><td>I feel sick, I feel unwell.</td></tr></table><p>The person changes exactly as for having: <i>Kas sul on külm?</i> Are you cold? <i>Tal on igav.</i> He or she is bored. <i>Kahju</i> is for sympathy. For your own mistake, say <i>Vabandust</i> from unit 1.</p><p>Some states work as in English, with <b>olema</b> and an adjective: <i>Ma olen väsinud</i>, I'm tired. <i>Ta on haige</i>, he or she is ill.</p><p>For pain, Estonian has a verb: <b>valutama</b>, to ache. The sore body part is the subject, and the person takes <b>-l</b> again: <i>Mul valutab pea</i>, I have a headache, literally on me aches the head. Some body parts: <i>pea</i> (head), <i>kõht</i> (stomach), <i>kurk</i> (throat), <i>selg</i> (back), <i>jalg</i> (leg, foot). If several parts hurt, the verb takes <b>-vad</b>: <i>Mul valutavad jalad</i>.</p><p>Illnesses are things you have: <i>Mul on palavik</i>, I have a temperature. <i>Mul on nohu</i>, I have a cold. To ask what is wrong, say <i>Mis sul viga on?</i> To wish someone well, say <i>Paranemist!</i></p>",
+      "sound": {
+        "note": "<p><i>õnn</i> (happiness, luck) has <b>õ</b>. Keep your lips flat and spread, pull the tongue back and say something between the vowels of <i>but</i> and <i>bird</i>. <i>onn</i> (a hut) has a plain <b>o</b> with round lips. Both hold the <b>nn</b> long. That is the first pair.</p><p><i>kurk</i> (a throat) ends in a firm <b>k</b>, a little longer than the English one. <i>kurg</i> (a crane, the bird) ends in <b>g</b>, which in Estonian is a short, soft <i>k</i> with no buzz of the voice. That is the second pair.</p>",
+        "pairs": [
+          {
+            "tag": "s:o-tilde",
+            "words": [
+              { "et": "õnn", "en": "happiness" },
+              { "et": "onn", "en": "hut" }
+            ]
+          },
+          {
+            "tag": "s:stops",
+            "words": [
+              { "et": "kurk", "en": "throat" },
+              { "et": "kurg", "en": "crane (bird)" }
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "c10-2-01",
+          "et": "Mul on külm.",
+          "en": "I'm cold.",
+          "note": "Literally: on me is cold.",
+          "cloze": "külm",
+          "hint": "cold",
+          "tags": ["g:feelings-states", "g:having-adessive", "t:weather"],
+          "words": ["mina", "olema", "külm"]
+        },
+        {
+          "id": "c10-2-02",
+          "et": "Kas sul on palav?",
+          "en": "Are you hot? (to a friend)",
+          "cloze": "palav",
+          "hint": "hot",
+          "tags": ["g:feelings-states", "g:questions", "t:weather"],
+          "words": ["kas", "sina", "olema", "palav"]
+        },
+        {
+          "id": "c10-2-03",
+          "et": "Mul on igav.",
+          "en": "I'm bored.",
+          "cloze": "igav",
+          "hint": "bored",
+          "tags": ["g:feelings-states", "t:free-time"],
+          "words": ["mina", "olema", "igav"]
+        },
+        {
+          "id": "c10-2-04",
+          "et": "Mul on nälg.",
+          "en": "I'm hungry.",
+          "note": "nälg = hunger.",
+          "cloze": "nälg",
+          "hint": "hunger",
+          "tags": ["g:feelings-states", "t:food-drink"],
+          "words": ["mina", "olema", "nälg"]
+        },
+        {
+          "id": "c10-2-05",
+          "et": "Mul on hea meel!",
+          "en": "I'm glad!",
+          "note": "A set phrase: literally, on me is a good mind.",
+          "cloze": "meel",
+          "hint": "mind (glad)",
+          "tags": ["g:feelings-states"],
+          "words": ["mina", "olema", "hea", "meel"]
+        },
+        {
+          "id": "c10-2-06",
+          "et": "Ma olen väga väsinud.",
+          "en": "I'm very tired.",
+          "note": "Some states take olema, as in English.",
+          "cloze": "väsinud",
+          "hint": "tired",
+          "tags": ["g:feelings-states", "g:olema-present", "t:health"],
+          "words": ["mina", "olema", "väga", "väsinud"]
+        },
+        {
+          "id": "c10-2-07",
+          "et": "Ta on täna haige.",
+          "en": "He / She is ill today.",
+          "cloze": "haige",
+          "hint": "ill",
+          "tags": ["g:feelings-states", "g:olema-present", "t:health"],
+          "words": ["tema", "olema", "täna", "haige"]
+        },
+        {
+          "id": "c10-2-08",
+          "et": "Mis sul viga on?",
+          "en": "What's wrong? (to a friend)",
+          "note": "viga = a fault. Literally: what fault is on you?",
+          "cloze": "viga",
+          "hint": "fault (what's wrong)",
+          "tags": ["g:feelings-states", "g:questions", "t:health"],
+          "words": ["mis", "sina", "viga", "olema"]
+        },
+        {
+          "id": "c10-2-09",
+          "et": "Mul valutab pea.",
+          "en": "I have a headache.",
+          "note": "valutama = to ache. Literally: on me aches the head.",
+          "cloze": "valutab",
+          "hint": "aches",
+          "strict": true,
+          "tags": ["g:feelings-states", "t:health"],
+          "words": ["mina", "valutama", "pea"]
+        },
+        {
+          "id": "c10-2-10",
+          "et": "Mul valutab kõht.",
+          "en": "I have a stomach ache.",
+          "cloze": "kõht",
+          "hint": "stomach",
+          "tags": ["g:feelings-states", "t:health"],
+          "words": ["mina", "valutama", "kõht"]
+        },
+        {
+          "id": "c10-2-11",
+          "et": "Mul valutavad jalad.",
+          "en": "My legs hurt.",
+          "note": "Several body parts, so the verb takes -vad. jalg, jalad.",
+          "cloze": "valutavad",
+          "hint": "ache (several)",
+          "strict": true,
+          "tags": ["g:feelings-states", "g:plural-nominative", "t:health"],
+          "words": ["mina", "valutama", "jalg"]
+        },
+        {
+          "id": "c10-2-12",
+          "et": "Mul on palavik.",
+          "en": "I have a temperature.",
+          "cloze": "palavik",
+          "hint": "temperature, fever",
+          "tags": ["g:having-adessive", "t:health"],
+          "words": ["mina", "olema", "palavik"]
+        },
+        {
+          "id": "c10-2-13",
+          "et": "Mul on paha olla.",
+          "en": "I feel sick. / I feel unwell.",
+          "note": "A set phrase: literally, on me it is bad to be.",
+          "cloze": "paha",
+          "hint": "bad",
+          "tags": ["g:feelings-states", "t:health"],
+          "words": ["mina", "olema", "paha"]
+        },
+        {
+          "id": "c10-2-14",
+          "et": "Mul on väga kahju.",
+          "en": "I'm very sorry. (to hear that)",
+          "note": "For sympathy. For your own mistake, say Vabandust.",
+          "cloze": "kahju",
+          "hint": "sorry (sympathy)",
+          "tags": ["g:feelings-states", "t:social"],
+          "words": ["mina", "olema", "väga", "kahju"]
+        },
+        {
+          "id": "c10-2-15",
+          "et": "Paranemist!",
+          "en": "Get well soon!",
+          "tags": ["t:health", "t:social"],
+          "words": ["paranemine"]
+        }
+      ],
+      "shadow": [
+        "Mis sul viga on? Mul valutab pea.",
+        "Mul on väga kahju. Paranemist!",
+        "Mul on külm ja mul on nälg."
+      ]
+    },
+    {
+      "id": "u10-3",
+      "title": "What's the weather like?",
+      "situation": "Winter in Tartu. A friend from abroad asks about the weather, you look out of the window, and you both talk about the seasons you like.",
+      "grammar": "<p>English weather sentences need an empty <i>it</i>: <i>it's cold</i>, <i>it's raining</i>. Estonian has no such word. You just leave it out. Usually a word for when or where comes first, and the verb stays second, as in unit 3: <i>Täna on külm</i>, it's cold today. <i>Väljas on soe</i>, it's warm outside.</p><p>Rain and snow <b>fall</b>. The verb is <b>sadama</b>, and the rain or snow comes after it in the partitive, like some of it: <i>Sajab vihma</i>, it's raining (<i>vihm, vihma</i>). <i>Sajab lund</i>, it's snowing (<i>lumi, lund</i>). The sun shines: <i>Päike paistab</i>. For wind, the easy word is <i>tuuline</i>, windy: <i>Täna on tuuline</i>.</p><table><tr><td><i>Mis ilm täna on?</i></td><td>What's the weather like today?</td></tr><tr><td><i>ilus ilm</i></td><td>lovely weather</td></tr><tr><td><i>külm, soe, palav</i></td><td>cold, warm, hot</td></tr><tr><td><i>vihmane, tuuline</i></td><td>rainy, windy</td></tr></table><p>For the temperature, Estonians rarely say plus or minus. They count <b>degrees of warmth</b> or <b>degrees of cold</b>. After the number, both words go into the partitive, as in unit 6: <i>viis kraadi külma</i>, minus five. <i>kakskümmend kraadi sooja</i>, twenty degrees.</p><p>The four seasons are <i>kevad</i> (spring), <i>suvi</i> (summer), <i>sügis</i> (autumn) and <i>talv</i> (winter). Here you use them as things: <i>Talv on pikk</i>, <i>Mulle meeldib suvi</i>. How to say <i>in</i> summer comes in unit 11.</p>",
+      "sound": {
+        "note": "<p><i>tule</i> (come!) has a short <b>u</b>, like the vowel in <i>put</i>. <i>tuule</i> (the wind's) holds the <b>u</b> long, like <i>pool</i>. That is the first pair.</p><p><i>lume</i> (the snow's) has a single, quick <b>m</b>. <i>lumme</i> (into the snow) holds the <b>m</b> so that it belongs to both syllables: <i>lum-me</i>. That is the second pair.</p>",
+        "pairs": [
+          {
+            "tag": "s:length",
+            "words": [
+              { "et": "tule", "en": "come!" },
+              { "et": "tuule", "en": "wind's" }
+            ]
+          },
+          {
+            "tag": "s:length",
+            "words": [
+              { "et": "lume", "en": "snow's" },
+              { "et": "lumme", "en": "into the snow" }
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "c10-3-01",
+          "et": "Mis ilm täna on?",
+          "en": "What's the weather like today?",
+          "cloze": "ilm",
+          "hint": "weather",
+          "tags": ["g:questions", "t:weather"],
+          "words": ["mis", "ilm", "täna", "olema"]
+        },
+        {
+          "id": "c10-3-02",
+          "et": "Täna on ilus ilm.",
+          "en": "The weather is lovely today.",
+          "cloze": "ilus",
+          "hint": "lovely",
+          "tags": ["g:word-order-v2", "t:weather"],
+          "words": ["täna", "olema", "ilus", "ilm"]
+        },
+        {
+          "id": "c10-3-03",
+          "et": "Väljas on külm.",
+          "en": "It's cold outside.",
+          "note": "No word for it. väljas = outside.",
+          "cloze": "Väljas",
+          "hint": "outside",
+          "tags": ["g:word-order-v2", "g:feelings-states", "t:weather"],
+          "words": ["väljas", "olema", "külm"]
+        },
+        {
+          "id": "c10-3-04",
+          "et": "Täna on soe.",
+          "en": "It's warm today.",
+          "cloze": "soe",
+          "hint": "warm",
+          "tags": ["g:word-order-v2", "g:feelings-states", "t:weather"],
+          "words": ["täna", "olema", "soe"]
+        },
+        {
+          "id": "c10-3-05",
+          "et": "Sajab vihma.",
+          "en": "It's raining.",
+          "note": "Literally: falls rain. vihm, vihma.",
+          "cloze": "vihma",
+          "hint": "rain",
+          "strict": true,
+          "tags": ["g:partitive-uses", "t:weather"],
+          "words": ["sadama", "vihm"]
+        },
+        {
+          "id": "c10-3-06",
+          "et": "Sajab lund.",
+          "en": "It's snowing.",
+          "note": "lumi, lund.",
+          "cloze": "lund",
+          "hint": "snow",
+          "strict": true,
+          "tags": ["g:partitive-uses", "t:weather"],
+          "words": ["sadama", "lumi"]
+        },
+        {
+          "id": "c10-3-07",
+          "et": "Päike paistab.",
+          "en": "The sun is shining.",
+          "cloze": "Päike",
+          "hint": "sun",
+          "tags": ["g:verb-present-regular", "t:weather"],
+          "words": ["päike", "paistma"]
+        },
+        {
+          "id": "c10-3-08",
+          "et": "Täna on väga tuuline.",
+          "en": "It's very windy today.",
+          "note": "tuul = wind, tuuline = windy.",
+          "cloze": "tuuline",
+          "hint": "windy",
+          "tags": ["g:word-order-v2", "t:weather"],
+          "words": ["täna", "olema", "väga", "tuuline"]
+        },
+        {
+          "id": "c10-3-09",
+          "et": "Väljas on viis kraadi külma.",
+          "en": "It's minus five outside.",
+          "note": "Literally: five degrees of cold. kraad, kraadi.",
+          "cloze": "külma",
+          "hint": "of cold (minus)",
+          "strict": true,
+          "tags": ["g:numbers-cardinal", "g:partitive-uses", "t:weather"],
+          "words": ["väljas", "olema", "viis", "kraad", "külm"]
+        },
+        {
+          "id": "c10-3-10",
+          "et": "Täna on kakskümmend kraadi sooja.",
+          "en": "It's twenty degrees today.",
+          "note": "Literally: twenty degrees of warmth. soe, sooja.",
+          "cloze": "sooja",
+          "hint": "of warmth (plus)",
+          "strict": true,
+          "tags": ["g:numbers-cardinal", "g:partitive-uses", "t:weather"],
+          "words": ["täna", "olema", "kakskümmend", "kraad", "soe"]
+        },
+        {
+          "id": "c10-3-11",
+          "et": "Mulle meeldib suvi.",
+          "en": "I like summer.",
+          "cloze": "suvi",
+          "hint": "summer",
+          "tags": ["g:liking", "t:weather"],
+          "words": ["mina", "meeldima", "suvi"]
+        },
+        {
+          "id": "c10-3-12",
+          "et": "Talv on siin pikk ja pime.",
+          "en": "Winter here is long and dark.",
+          "cloze": "Talv",
+          "hint": "winter",
+          "tags": ["g:adjectives-basic", "t:weather"],
+          "words": ["talv", "olema", "siin", "pikk", "ja", "pime"]
+        },
+        {
+          "id": "c10-3-13",
+          "et": "Sügis on ilus, aga vihmane.",
+          "en": "Autumn is beautiful, but rainy.",
+          "cloze": "Sügis",
+          "hint": "autumn",
+          "tags": ["g:adjectives-basic", "t:weather"],
+          "words": ["sügis", "olema", "ilus", "aga", "vihmane"]
+        },
+        {
+          "id": "c10-3-14",
+          "et": "Kanadas on talv väga külm.",
+          "en": "In Canada the winter is very cold.",
+          "cloze": "Kanadas",
+          "hint": "in Canada",
+          "strict": true,
+          "tags": ["g:inner-place-cases", "t:weather"],
+          "words": ["Kanada", "olema", "talv", "väga", "külm"]
+        },
+        {
+          "id": "c10-3-15",
+          "et": "Pane müts pähe!",
+          "en": "Put your hat on! (to a friend)",
+          "note": "pea, pähe: onto the head. The short into form from unit 8.",
+          "cloze": "pähe",
+          "hint": "onto (your) head",
+          "strict": true,
+          "tags": ["g:short-illative", "g:imperative", "t:clothes-colours"],
+          "words": ["panema", "müts", "pea"]
+        }
+      ],
+      "shadow": [
+        "Mis ilm täna on? Sajab lund.",
+        "Väljas on viis kraadi külma. Pane müts pähe!",
+        "Mulle meeldib suvi, aga talv on siin pikk ja pime."
+      ]
+    }
+  ],
+  "dialogue": {
+    "id": "u10-dialogue",
+    "title": "Mateo is ill",
+    "lines": [
+      { "who": "Kertu", "et": "Tere, Mateo! Kuidas läheb?", "en": "Hi, Mateo! How's it going?" },
+      {
+        "who": "Mateo",
+        "et": "Tere, Kertu. Mitte eriti hästi. Mul on paha olla.",
+        "en": "Hi, Kertu. Not very well. I feel unwell."
+      },
+      {
+        "who": "Kertu",
+        "et": "Oi, mul on kahju! Mis sul viga on?",
+        "en": "Oh, I'm sorry! What's wrong?"
+      },
+      {
+        "who": "Mateo",
+        "et": "Mul valutab pea ja mul on palavik.",
+        "en": "I've got a headache and a temperature."
+      },
+      {
+        "who": "Kertu",
+        "et": "Sa pead puhkama. Ja joo palju teed!",
+        "en": "You need to rest. And drink lots of tea!"
+      },
+      {
+        "who": "Mateo",
+        "et": "Jah, ma joon. Aga mul on nii igav. Ja väljas on nii ilus ilm!",
+        "en": "Yes, I am. But I'm so bored. And the weather outside is so lovely!"
+      },
+      {
+        "who": "Kertu",
+        "et": "Jah, päike paistab. Aga väljas on külm, kolm kraadi külma.",
+        "en": "Yes, the sun is shining. But it's cold outside, minus three."
+      },
+      {
+        "who": "Mateo",
+        "et": "Kolm kraadi külma? Mehhikos on praegu palav.",
+        "en": "Minus three? It's hot in Mexico right now."
+      },
+      {
+        "who": "Kertu",
+        "et": "Kas sulle meeldib Eesti talv?",
+        "en": "Do you like the Estonian winter?"
+      },
+      {
+        "who": "Mateo",
+        "et": "Lumi meeldib mulle väga. Aga talv on siin pikk ja pime.",
+        "en": "I really like the snow. But winter here is long and dark."
+      },
+      {
+        "who": "Kertu",
+        "et": "Kas sulle meeldib suusatada?",
+        "en": "Do you like skiing?"
+      },
+      {
+        "who": "Mateo",
+        "et": "Ma ei oska suusatada. Aga mulle meeldib jalutada.",
+        "en": "I can't ski. But I like going for walks."
+      },
+      {
+        "who": "Kertu",
+        "et": "Siis me võime koos jalutama minna. Aga praegu puhka!",
+        "en": "Then we can go for a walk together. But rest for now!"
+      },
+      { "who": "Mateo", "et": "Hea mõte. Aitäh, Kertu!", "en": "Good idea. Thanks, Kertu!" },
+      { "who": "Kertu", "et": "Paranemist! Tšau!", "en": "Get well soon! Bye!" }
+    ],
+    "questions": [
+      {
+        "q": "How is Mateo?",
+        "options": [
+          "He has a headache and a temperature",
+          "He is fine but tired",
+          "He has a stomach ache"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "What does Kertu tell him to do?",
+        "options": ["Go to work", "Rest and drink lots of tea", "Go skiing"],
+        "answer": 1
+      },
+      {
+        "q": "What is the weather like outside?",
+        "options": ["Rainy and windy", "Sunny and warm", "Sunny but cold"],
+        "answer": 2
+      },
+      {
+        "q": "What doesn't Mateo like about the winter here?",
+        "options": ["The snow", "It is long and dark", "The wind"],
+        "answer": 1
+      },
+      {
+        "q": "What does Mateo like doing?",
+        "options": ["Skiing", "Swimming", "Going for walks"],
+        "answer": 2
+      }
+    ]
+  }
+}
