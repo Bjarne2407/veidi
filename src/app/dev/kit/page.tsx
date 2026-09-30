@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { AudioLettersDemo } from "@/components/kit/audio-letters-demo";
 import { BaseDemo } from "@/components/kit/base-demo";
+import { FlowerMeterDemo } from "@/components/kit/flower-meter-demo";
 import { LivePenguinDemo } from "@/components/kit/live-penguin-demo";
 import { MotionDemo } from "@/components/kit/motion-demo";
 import { Panel } from "@/components/kit/panel";
@@ -206,6 +207,9 @@ function ComponentSections() {
             <StreakFlower key={n} filled={n} size={64} />
           ))}
         </div>
+      </ThemedSection>
+      <ThemedSection id="flower-meter" title="Flower meter">
+        <FlowerMeterDemo />
       </ThemedSection>
       <ThemedSection id="switch" title="Switch">
         <SwitchSet />
