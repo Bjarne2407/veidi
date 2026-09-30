@@ -27,7 +27,9 @@ const FIRST_LESSON_FIT = 0.6;
 const LESSON_BASE_MS = 60_000;
 const LESSON_ITEM_MS = 15_000;
 const REVIEWS_TO_VARY = 5;
-const DICTATE_SHARE = 0.35;
+// Typed modes of a review card (P15); produce gets the rest, and the gap share without a gap.
+const CLOZE_SHARE = 0.4;
+const DICTATE_SHARE = 0.25;
 const SOUND_DRILL_EVERY = 6;
 const WEAK_TAGS = 3;
 // Cards this likely to be recalled are not worth an extra round.
@@ -177,7 +179,7 @@ export function planNext(
   const leftMs = session.budgetMs - elapsedMs;
   if (leftMs <= 0) return { activity: null, session };
   const all = entries(content, progress);
-  const cardPlan = (e: Entry): Plan => ({ activity: cardActivity(e, session), session });
+  const cardPlan = (e: Entry): Plan => ({ activity: cardActivity(e), session });
 
   const noteDrill = soundAfterNote(content, progress, session, nowMs, offsetMin);
   if (noteDrill) return { activity: noteDrill, session };
@@ -229,26 +231,28 @@ function planLast(
 const topicOf = (item: Item): string | null => item.tags.find((t) => t.startsWith("t:")) ?? null;
 
 // Tiles while the reducer has the card on tiles (docs/standards.md, also for
-// gap and dictation cards). Otherwise fill-the-gap if the item has a gap; a
-// review card is sometimes dictated instead of produced.
-function modeFor(e: Entry, session: Session): AnswerMode {
+// gap and dictation cards). A learning card fills the gap if the item has one,
+// else produces. A review card rotates gap fill, whole phrase and dictation
+// (decision P15), picked from the card and its review count.
+export function modeFor(e: Pick<Entry, "id" | "item" | "card">): AnswerMode {
   if (e.card.inputMode === "tiles") return "tiles";
-  if (e.item.cloze) return "cloze";
-  if (e.card.state === "review" && hashish(`${e.id}${session.startMs}`) < DICTATE_SHARE) {
-    return "dictate";
-  }
+  if (e.card.state !== "review") return e.item.cloze ? "cloze" : "produce";
+  const u = hashish(`${e.id}:${e.card.reps}`);
+  if (u < DICTATE_SHARE) return "dictate";
+  if (u < DICTATE_SHARE + CLOZE_SHARE && e.item.cloze) return "cloze";
   return "produce";
 }
 
-function cardActivity(e: Entry, session: Session, isExtra = false): CardActivity {
-  return { kind: "card", id: e.id, mode: modeFor(e, session), isExtra };
+function cardActivity(e: Entry, isExtra = false): CardActivity {
+  return { kind: "card", id: e.id, mode: modeFor(e), isExtra };
 }
 
-// Deterministic per session and card, so the mode doesn't flip on re-planning.
+// Deterministic per card and review count, so re-planning keeps the mode. FNV-1a,
+// then one mixing step so ids a digit apart (u01-w1:3, u01-w2:3) still spread.
 function hashish(s: string): number {
   let h = 2166136261;
   for (const ch of s) h = Math.imul(h ^ (ch.codePointAt(0) ?? 0), 16777619);
-  return (h >>> 0) / 4294967296;
+  return (Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0) / 4294967296;
 }
 
 // The first dialogue of a unit whose lessons are all introduced, not played yet.
@@ -283,11 +287,11 @@ function weakSpotCard(
   const pool = all.filter((e) => e.card.state === "review" && !session.seen.has(e.id));
   for (const s of [...weak.slice(0, WEAK_TAGS), null]) {
     const best = pool
-      .filter((e) => !s || e.item.tags.includes(s.tag) || `m:${modeFor(e, session)}` === s.tag)
+      .filter((e) => !s || e.item.tags.includes(s.tag) || `m:${modeFor(e)}` === s.tag)
       .map((e) => ({ e, recall: retrievability(e.card, nowMs, offsetMin) }))
       .filter(({ recall }) => recall < EXTRA_MAX_RECALL)
       .sort((a, b) => a.recall - b.recall)[0];
-    if (best) return { ...cardActivity(best.e, session, true), ...(s ? { focus: s.tag } : {}) };
+    if (best) return { ...cardActivity(best.e, true), ...(s ? { focus: s.tag } : {}) };
   }
   return null;
 }

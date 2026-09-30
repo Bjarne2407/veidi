@@ -86,9 +86,11 @@ describe("card mode: tiles before typing", () => {
     expect(["produce", "dictate"]).toContain(modeOf(state, "u01-w0"));
   });
 
-  it("gives a gap item on tiles tiles, and fill-the-gap once it is typed", () => {
+  it("gives a gap item on tiles tiles, and a typed mode once it is typed", () => {
     expect(modeOf(answered("u02-1", "u02-vesi", []), "u02-vesi")).toBe("tiles");
-    expect(modeOf(answered("u02-1", "u02-vesi", [TILE_OK, TILE_OK]), "u02-vesi")).toBe("cloze");
+    expect(["cloze", "produce", "dictate"]).toContain(
+      modeOf(answered("u02-1", "u02-vesi", [TILE_OK, TILE_OK]), "u02-vesi"),
+    );
   });
 
   it("can pick a weak-spot card for a weak tiles mode", () => {

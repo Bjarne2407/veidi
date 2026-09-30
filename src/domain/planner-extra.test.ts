@@ -11,6 +11,7 @@ import {
   PLANNER_CONTENT,
   progress,
   SOUND_PAIRS,
+  UNIT1_ITEMS,
 } from "@/domain/__fixtures__/planner-content";
 import { newSession, planNext, type Session, soundPairs } from "@/domain/planner";
 
@@ -237,24 +238,17 @@ describe("card mode", () => {
     expect(plan(state).activity).toMatchObject({ id: "u01-w0", mode: "produce" });
   });
 
-  it("dictates about a third of review cards and produces the rest, stable per session", () => {
-    const starts = Array.from({ length: 200 }, (_, n) => NOW - n * 1_000);
-    const modes = starts.map((start) => modeOf("u01-w0", start));
-    const dictated = modes.filter((mode) => mode === "dictate").length;
-    expect(modes.filter((mode) => mode === "produce")).toHaveLength(200 - dictated);
-    expect(dictated).toBeGreaterThan(40);
-    expect(dictated).toBeLessThan(100);
-    // Re-planned later in the same session, the card keeps its mode.
-    for (const start of starts.slice(0, 20)) {
-      const first = modeOf("u01-w0", start);
-      for (const later of [MIN, 3 * MIN, 5 * MIN]) {
-        expect(modeOf("u01-w0", start, NOW + later)).toBe(first);
-      }
+  it("keeps a review card's mode across sessions and re-planning until it is reviewed again", () => {
+    for (const id of ["u01-w0", "u02-vesi"]) {
+      const first = modeOf(id, NOW);
+      for (let n = 1; n < 20; n++) expect(modeOf(id, NOW - n * 1_000)).toBe(first);
+      for (const later of [MIN, 3 * MIN, 5 * MIN]) expect(modeOf(id, NOW, NOW + later)).toBe(first);
     }
   });
 
   it("varies the mode between cards in one session", () => {
-    const ids = ["u01-w0", "u01-w1", "u01-w2", "u01-w3", "u01-w4", "u01-w5", "u01-w6", "u01-w7"];
-    expect(new Set(ids.map((id) => modeOf(id, NOW)))).toEqual(new Set(["dictate", "produce"]));
+    expect(new Set(UNIT1_ITEMS.map((id) => modeOf(id, NOW)))).toEqual(
+      new Set(["dictate", "produce"]),
+    );
   });
 });
