@@ -147,7 +147,7 @@ export default async function KitPage() {
       <section aria-labelledby="colour">
         <h1 className="sr-only">Kit</h1>
         <h2 id="colour" className="text-ink px-4 pt-4 text-xl font-bold">
-          Colour
+          Color
         </h2>
         <div className="grid gap-0 md:grid-cols-2">
           {THEMES.map((theme) => (

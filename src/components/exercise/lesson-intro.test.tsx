@@ -44,9 +44,9 @@ describe("lesson intro", () => {
     expect(screen.queryByLabelText("Sound")).toBeNull();
   });
 
-  it("starts the recall exercises from Practise these", () => {
+  it("starts the recall exercises from Practice these", () => {
     const { onPractise } = setup();
-    fireEvent.click(screen.getByRole("button", { name: "Practise these" }));
+    fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
     expect(onPractise).toHaveBeenCalledOnce();
   });
 });

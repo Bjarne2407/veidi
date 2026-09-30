@@ -16,7 +16,7 @@ export function StreakPanel({ streak }: { streak: StreakView }) {
       <span className="text-ink-2 text-sm">
         {started
           ? `Longest so far: ${String(streak.longest)} days`
-          : "Practise today and it grows. One petal a day, seven make a flower."}
+          : "Practice today and it grows. One petal a day, seven make a flower."}
       </span>
       {started ? (
         <div role="group" aria-label="Last four weeks" className="mt-4 flex gap-3">
