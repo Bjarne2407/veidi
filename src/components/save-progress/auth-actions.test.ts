@@ -1,8 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { lesson, ok } from "@/client/__fixtures__/sync";
 import { authClient } from "@/client/auth-client";
+import type { EventQueue } from "@/client/queue";
+import type { ProgressEvent } from "@/contracts/events";
 
-import { deleteAccount, errorKind, sendCode, verifyCode } from "./auth-actions";
+import { deleteAccount, errorKind, flushGuestOutbox, sendCode, verifyCode } from "./auth-actions";
 
 vi.mock("@/client/auth-client", () => ({
   authClient: {
@@ -10,6 +13,21 @@ vi.mock("@/client/auth-client", () => ({
     signIn: { emailOtp: vi.fn() },
   },
 }));
+
+let outbox: ProgressEvent[] = [];
+const fakeQueue: EventQueue = {
+  enqueue: (event) => {
+    outbox.push(event);
+    return Promise.resolve();
+  },
+  pending: () => Promise.resolve([...outbox]),
+  ack: (ids) => {
+    outbox = outbox.filter((e) => !ids.includes(e.id));
+    return Promise.resolve();
+  },
+  close: () => undefined,
+};
+vi.mock("@/client/queue", () => ({ queueFor: () => fakeQueue }));
 
 const send = vi.mocked(authClient.emailOtp.sendVerificationOtp);
 const signIn = vi.mocked(authClient.signIn.emailOtp);
@@ -117,5 +135,23 @@ describe("deleteAccount", () => {
     fetchMock.mockRejectedValue(new TypeError("Failed to fetch"));
     await expect(deleteAccount()).resolves.toBe(false);
     expect(console.warn).toHaveBeenCalledWith("Account deletion failed", expect.any(TypeError));
+  });
+});
+
+describe("flushGuestOutbox", () => {
+  beforeEach(() => {
+    outbox = [lesson(1), lesson(2)];
+  });
+
+  it("is true once the server has taken every event", async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(ok());
+    await expect(flushGuestOutbox("guest-1", { fetch: fetchMock })).resolves.toBe(true);
+    expect(outbox).toEqual([]);
+  });
+
+  it("is false while events are still queued because fetch rejects", async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockRejectedValue(new TypeError("Failed to fetch"));
+    await expect(flushGuestOutbox("guest-1", { fetch: fetchMock })).resolves.toBe(false);
+    expect(outbox).toHaveLength(2);
   });
 });

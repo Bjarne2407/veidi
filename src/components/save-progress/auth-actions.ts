@@ -1,6 +1,8 @@
 // The account calls behind the save-progress and delete-account UI, turned into
 // plain results so the screens never see the auth client or fetch.
 import { authClient } from "@/client/auth-client";
+import { queueFor } from "@/client/queue";
+import { createSync } from "@/client/sync";
 import { deleteAccountResponseSchema } from "@/contracts/api";
 
 import type { SaveErrorKind, SaveResult } from "./copy";
@@ -43,6 +45,27 @@ export function sendCode(email: string): Promise<SaveResult> {
 /** Signs in with the code. The guest cookie goes along, so the server links the guest's progress. */
 export function verifyCode(email: string, otp: string): Promise<SaveResult> {
   return run(() => authClient.signIn.emailOtp({ email, otp }));
+}
+
+/**
+ * Sends what is left in a guest's outbox, so linking cannot strand answers that
+ * only exist on this device. True when nothing is left to send.
+ */
+export async function flushGuestOutbox(
+  guestId: string,
+  options: { fetch?: typeof fetch } = {},
+): Promise<boolean> {
+  try {
+    // One-shot engine: never started, so no retry timer outlives the call.
+    const sync = createSync({ queue: queueFor(guestId), userId: guestId, ...options });
+    await sync.flush();
+    const { state, pending } = sync.status();
+    sync.stop();
+    return state === "idle" && pending === 0;
+  } catch (error) {
+    console.warn("Guest outbox flush failed", error);
+    return false;
+  }
 }
 
 /**

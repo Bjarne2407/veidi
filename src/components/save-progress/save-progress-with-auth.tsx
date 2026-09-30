@@ -3,7 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { sendCode, verifyCode } from "./auth-actions";
+import { authClient } from "@/client/auth-client";
+
+import { flushGuestOutbox, sendCode, verifyCode } from "./auth-actions";
+import type { SaveResult } from "./copy";
 import { SaveProgress } from "./save-progress";
 
 export interface SaveProgressWithAuthProps {
@@ -21,10 +24,22 @@ export function SaveProgressWithAuth({
   const router = useRouter();
   // The same email-code flow serves new and existing accounts; only the words change.
   const [login, setLogin] = useState(startInLogin);
+  const { data } = authClient.useSession();
+  const guestId = data?.user.isAnonymous === true ? data.user.id : null;
+
+  // Linking happens at verify, and the guest's outbox is a separate local database
+  // the server cannot see: send it first, and do not link while that fails. The
+  // code is not used up, so the learner can type it again.
+  const verifyAndLink = async (email: string, otp: string): Promise<SaveResult> => {
+    if (guestId !== null && !(await flushGuestOutbox(guestId))) {
+      return { ok: false, error: "unknown" };
+    }
+    return verifyCode(email, otp);
+  };
   return (
     <SaveProgress
       sendCode={sendCode}
-      verifyCode={verifyCode}
+      verifyCode={verifyAndLink}
       onSaved={() => {
         // Replace, so Back from home does not land on a used code.
         router.replace("/");
