@@ -1,0 +1,161 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from "vitest";
+
+import { DIALOGUE_AUDIO_FIXTURE } from "./__fixtures__/lesson";
+import { QUIZ_DIALOGUE_FIXTURE } from "./__fixtures__/quiz";
+import { ListeningQuiz } from "./listening-quiz";
+
+const played: HTMLAudioElement[] = [];
+let pause: MockInstance<HTMLMediaElement["pause"]>;
+
+beforeEach(() => {
+  played.length = 0;
+  vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (
+    this: HTMLMediaElement,
+  ) {
+    played.push(this);
+    return Promise.resolve();
+  });
+  pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => undefined);
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+function setup(autoplay?: boolean) {
+  const onDone = vi.fn();
+  render(
+    <ListeningQuiz
+      dialogue={QUIZ_DIALOGUE_FIXTURE}
+      learner="Sina"
+      audio={DIALOGUE_AUDIO_FIXTURE}
+      onDone={onDone}
+      {...(autoplay === undefined ? {} : { autoplay })}
+    />,
+  );
+  return { onDone };
+}
+
+const click = (name: string) => {
+  fireEvent.click(screen.getByRole("button", { name }));
+};
+const next = () => screen.getByRole<HTMLButtonElement>("button", { name: "Next" });
+const option = (name: string) => screen.getByRole("button", { name });
+
+describe("listening quiz", () => {
+  it("plays the conversation when the listen screen opens", () => {
+    setup();
+    expect(screen.getByText(/Listen to the whole conversation/)).toBeTruthy();
+    expect(played).toHaveLength(1);
+    expect(played[0]?.getAttribute("src")).toBe("/audio/fixture-d1.m4a");
+    expect(screen.queryByText("Kohvikus")).toBeNull();
+  });
+
+  it("does not autoplay when autoplay is off, and Play conversation starts it", () => {
+    setup(false);
+    expect(played).toHaveLength(0);
+    click("Play conversation");
+    expect(played).toHaveLength(1);
+  });
+
+  it("stops the conversation when leaving the listen screen", () => {
+    setup();
+    pause.mockClear();
+    click("To the questions");
+    expect(pause).toHaveBeenCalled();
+    expect(screen.getByText("Question 1 of 2")).toBeTruthy();
+  });
+
+  it("keeps Next disabled until a pick, then enables and focuses it", () => {
+    setup(false);
+    click("To the questions");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "What does the customer order?",
+    );
+    expect(next().disabled).toBe(true);
+    fireEvent.click(option("Tea"));
+    expect(next().disabled).toBe(false);
+    expect(document.activeElement).toBe(next());
+  });
+
+  it("marks the right option, and a wrong pick as wrong", () => {
+    setup(false);
+    click("To the questions");
+    fireEvent.click(option("Tea"));
+    expect(option("Tea").getAttribute("data-state")).toBe("miss");
+    expect(option("Coffee").getAttribute("data-state")).toBe("right");
+    expect(option("Juice").getAttribute("data-state")).toBeNull();
+    click("Next");
+    fireEvent.click(option("Two euros"));
+    expect(option("Two euros").getAttribute("data-state")).toBe("right");
+    expect(option("Three euros").getAttribute("data-state")).toBeNull();
+  });
+
+  it("ignores a second pick", () => {
+    setup(false);
+    click("To the questions");
+    fireEvent.click(option("Tea"));
+    fireEvent.click(option("Coffee"));
+    expect(option("Tea").getAttribute("data-state")).toBe("miss");
+    click("Next");
+    fireEvent.click(option("Two euros"));
+    fireEvent.click(option("Three euros"));
+    click("Next");
+  });
+
+  it("replays the whole conversation from Hear it again", () => {
+    setup(false);
+    click("To the questions");
+    click("Hear it again");
+    expect(played).toHaveLength(1);
+    expect(played[0]?.getAttribute("src")).toBe("/audio/fixture-d1.m4a");
+  });
+
+  it("shows the transcript with the score and passes it to onDone on Continue", () => {
+    const { onDone } = setup(false);
+    click("To the questions");
+    fireEvent.click(option("Coffee"));
+    click("Next");
+    fireEvent.click(option("Three euros"));
+    click("Next");
+    expect(screen.getByText("1 of 2 right")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Kohvikus");
+    const lines = within(screen.getByRole("list", { name: "Dialogue" }));
+    expect(lines.getByText("Kaks eurot.")).toBeTruthy();
+    expect(onDone).not.toHaveBeenCalled();
+    click("Continue");
+    expect(onDone).toHaveBeenCalledExactlyOnceWith({ score: 1, of: 2 });
+  });
+
+  it("scores every question right", () => {
+    const { onDone } = setup(false);
+    click("To the questions");
+    fireEvent.click(option("Coffee"));
+    click("Next");
+    fireEvent.click(option("Two euros"));
+    click("Next");
+    expect(screen.getByText("2 of 2 right")).toBeTruthy();
+    click("Continue");
+    expect(onDone).toHaveBeenCalledWith({ score: 2, of: 2 });
+  });
+
+  it("gives every audio button an accessible name", () => {
+    setup(false);
+    for (const b of screen.getAllByRole("button"))
+      expect(b.textContent || b.ariaLabel).toBeTruthy();
+    click("To the questions");
+    expect(screen.getByRole("button", { name: "Hear it again" })).toBeTruthy();
+    fireEvent.click(option("Coffee"));
+    click("Next");
+    fireEvent.click(option("Two euros"));
+    click("Next");
+    for (let i = 1; i <= QUIZ_DIALOGUE_FIXTURE.lines.length; i++) {
+      const group = screen.getByRole("group", { name: `Line ${String(i)}` });
+      expect(within(group).getByRole("button", { name: "Play" })).toBeTruthy();
+      expect(within(group).getByRole("button", { name: "Play slowly" })).toBeTruthy();
+    }
+  });
+});
