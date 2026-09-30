@@ -1,7 +1,14 @@
 // The progress hook: replays the loaded event log into state, records new
 // events optimistically (state first, then the outbox, then a sync nudge) and
-// reports the sync status. Options are read once, on mount.
-import { useCallback, useEffect, useRef, useState } from "react";
+// reports the sync status. Options are read once, on mount, except content and userId.
+import {
+  type Dispatch,
+  type SetStateAction,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { v7 as uuidv7 } from "uuid";
 
 import type { Content } from "@/contracts/content";
@@ -9,7 +16,7 @@ import { eventSchema, type ProgressEvent } from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
 import { apply, emptyState, replay } from "@/domain/reducer";
 
-import { type EventQueue, queue as sharedQueue } from "./queue";
+import { type EventQueue, queueFor } from "./queue";
 import {
   createSync,
   loadProgress,
@@ -26,6 +33,8 @@ export type ProgressEventInput = DistributiveOmit<ProgressEvent, "id" | "at" | "
 
 export interface UseProgressOptions {
   content: Content;
+  /** The signed-in user. A new id restarts the hook with that user's own outbox. */
+  userId: string;
   queue?: EventQueue;
   fetch?: typeof fetch;
   target?: SyncTarget;
@@ -69,23 +78,38 @@ function enqueueAndNotify(queue: EventQueue, sync: Sync | undefined, event: Prog
   sync?.notify(event);
 }
 
+// A different user in the same tab: drop the previous user's state at once.
+function useResetOnUser(
+  userId: string,
+  setState: Dispatch<SetStateAction<ProgressState>>,
+  setIsLoaded: (v: boolean) => void,
+  setStatus: (s: SyncStatus) => void,
+): void {
+  const [seenUser, setSeenUser] = useState(userId);
+  if (seenUser === userId) return;
+  setSeenUser(userId);
+  setState(emptyState());
+  setIsLoaded(false);
+  setStatus(IDLE);
+}
+
 export function useProgress(options: UseProgressOptions): UseProgress {
-  const { content } = options;
+  const { content, userId } = options;
   const [initial] = useState(options);
   const [state, setState] = useState<ProgressState>(emptyState);
   const [isLoaded, setIsLoaded] = useState(false);
   const [status, setStatus] = useState<SyncStatus>(IDLE);
   // Every event known in this session, by id: loaded ones plus recorded ones.
   const events = useRef(new Map<string, ProgressEvent>());
+  useResetOnUser(userId, setState, setIsLoaded, setStatus);
   const engine = useRef<{ queue: EventQueue; sync: Sync } | undefined>(undefined);
 
   useEffect(() => {
-    const queue = initial.queue ?? sharedQueue();
+    events.current = new Map();
+    const queue = initial.queue ?? queueFor(userId);
     const target = initial.target ?? (typeof window === "undefined" ? undefined : window);
-    const io = {
-      ...(initial.fetch && { fetch: initial.fetch }),
-      ...(initial.target && { target: initial.target }),
-    };
+    const withFetch = initial.fetch && { fetch: initial.fetch };
+    const io = { ...withFetch, ...(initial.target && { target: initial.target }) };
     const sync = createSync({ ...initial.syncOptions, queue, ...io });
     engine.current = { queue, sync };
     let cancelled = false;
@@ -94,11 +118,7 @@ export function useProgress(options: UseProgressOptions): UseProgress {
       void load();
     };
     async function load(): Promise<void> {
-      const loaded = await loadProgress({
-        content,
-        queue,
-        ...(initial.fetch && { fetch: initial.fetch }),
-      });
+      const loaded = await loadProgress({ content, queue, ...withFetch });
       if (cancelled) return;
       // Events recorded while loading are in the map but maybe not in `loaded`.
       for (const e of loaded.events) events.current.set(e.id, e);
@@ -120,7 +140,7 @@ export function useProgress(options: UseProgressOptions): UseProgress {
       sync.stop();
       engine.current = undefined;
     };
-  }, [content, initial]);
+  }, [content, initial, userId]);
 
   const { now, queue } = initial;
   const record = useCallback(
@@ -128,11 +148,11 @@ export function useProgress(options: UseProgressOptions): UseProgress {
       const event = stamp(input, (now ?? Date.now)());
       events.current.set(event.id, event);
       setState((s) => apply(s, event, content));
-      // record runs in the browser only, so opening the shared queue here is safe.
-      enqueueAndNotify(queue ?? sharedQueue(), engine.current?.sync, event);
+      // record runs in the browser only, so opening the user's queue here is safe.
+      enqueueAndNotify(queue ?? queueFor(userId), engine.current?.sync, event);
       return event;
     },
-    [content, now, queue],
+    [content, now, queue, userId],
   );
 
   return { state, isLoaded, status, record };

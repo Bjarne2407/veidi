@@ -289,4 +289,41 @@ describe("event sync", () => {
     await vi.advanceTimersByTimeAsync(20_000);
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it("cancels an in-flight flush on stop without acking, reposting or retrying", async () => {
+    await fill(2);
+    const fetchMock = vi.fn<typeof fetch>().mockImplementation((_url, init) => {
+      return new Promise<Response>((_resolve, reject) => {
+        init?.signal?.addEventListener("abort", () => {
+          reject(new DOMException("Aborted", "AbortError"));
+        });
+      });
+    });
+    make(fetchMock);
+    sync?.start();
+    const flushing = sync?.flush();
+    await vi.waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledOnce();
+    });
+    sync?.stop();
+    await flushing;
+    expect(fetchMock.mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
+    expect(await queue.pending()).toHaveLength(2);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(console.warn).not.toHaveBeenCalled();
+    expect(sync?.status().state).toBe("idle");
+  });
+
+  it("flushes again after stop then start", async () => {
+    await fill(1);
+    const fetchMock = vi.fn<typeof fetch>().mockImplementation(() => Promise.resolve(ok()));
+    make(fetchMock);
+    sync?.start();
+    sync?.stop();
+    sync?.start();
+    await sync?.flush();
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(await queue.pending()).toEqual([]);
+  });
 });

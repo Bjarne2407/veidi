@@ -3,7 +3,7 @@ import "fake-indexeddb/auto";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { type EventQueue, openQueue } from "@/client/queue";
+import { type EventQueue, openQueue, queueFor } from "@/client/queue";
 import { useProgress, type UseProgressOptions } from "@/client/use-progress";
 import { eventSchema, type ProgressEvent } from "@/contracts/events";
 import { AT, CONTENT } from "@/domain/__fixtures__/reducer-content";
@@ -54,6 +54,7 @@ function mount(server: FakeServer, queue: EventQueue, extra: Partial<UseProgress
   const hook = renderHook(() =>
     useProgress({
       content: CONTENT,
+      userId: "user-a",
       queue,
       fetch: server.fetch,
       target,
@@ -228,5 +229,78 @@ describe("useProgress offline then online", () => {
       expect(third.result.current.isLoaded).toBe(true);
     });
     expect(third.result.current.state).toEqual(before);
+  });
+});
+
+describe("useProgress user switch", () => {
+  it("keeps the previous user's answers out of the next user's state and posts", async () => {
+    let session = "a";
+    const posts: { session: string; ids: string[] }[] = [];
+    const stored: Record<string, ProgressEvent[]> = { a: [], b: [] };
+    let online = false;
+    const fetchBySession: typeof fetch = (_input, init) => {
+      if (!online) return Promise.reject(new TypeError("Failed to fetch"));
+      const mine = stored[session] ?? [];
+      if (init?.method === "POST") {
+        const body = eventSchema
+          .array()
+          .parse((JSON.parse(init.body as string) as { events: unknown[] }).events);
+        posts.push({ session, ids: body.map((e) => e.id) });
+        mine.push(...body);
+        return Promise.resolve(Response.json({ accepted: body.length }));
+      }
+      return Promise.resolve(Response.json({ events: mine }));
+    };
+    const suffix = String(dbCount++);
+    const userA = `a-${suffix}`;
+    const userB = `b-${suffix}`;
+    const target = new EventTarget();
+    const { result, rerender } = renderHook(
+      ({ userId }) =>
+        useProgress({
+          content: CONTENT,
+          userId,
+          fetch: fetchBySession,
+          target,
+          syncOptions: FAST,
+        }),
+      { initialProps: { userId: userA } },
+    );
+    await waitFor(() => {
+      expect(result.current.isLoaded).toBe(true);
+    });
+    let aEvent!: ProgressEvent;
+    act(() => {
+      aEvent = result.current.record({ kind: "lesson", ref: "u01-1", data: {} });
+    });
+    expect(result.current.state.cards["u01-tere"]).toBeDefined();
+    await waitFor(async () => {
+      expect(await queueFor(userA).pending()).toHaveLength(1);
+    });
+
+    session = "b";
+    rerender({ userId: userB });
+    expect(result.current.state.cards["u01-tere"]).toBeUndefined();
+    online = true;
+    act(() => {
+      target.dispatchEvent(new Event("online"));
+    });
+    await waitFor(() => {
+      expect(result.current.isLoaded).toBe(true);
+    });
+    expect(result.current.state.cards["u01-tere"]).toBeUndefined();
+
+    await new Promise((r) => setTimeout(r, 50));
+    expect(posts).toEqual([]);
+    expect(await queueFor(userB).pending()).toEqual([]);
+    expect((await queueFor(userA).pending()).map((e) => e.id)).toEqual([aEvent.id]);
+
+    let bEvent!: ProgressEvent;
+    act(() => {
+      bEvent = result.current.record({ kind: "lesson", ref: "u01-2", data: {} });
+    });
+    await waitFor(() => {
+      expect(posts).toEqual([{ session: "b", ids: [bEvent.id] }]);
+    });
   });
 });

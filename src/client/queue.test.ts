@@ -3,7 +3,7 @@ import "fake-indexeddb/auto";
 import { openDB } from "idb";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { type EventQueue, openQueue } from "@/client/queue";
+import { type EventQueue, openQueue, queueFor } from "@/client/queue";
 import type { ProgressEvent } from "@/contracts/events";
 
 function id(n: number): string {
@@ -107,5 +107,20 @@ describe("event queue", () => {
     const bad = { ...lesson(1, 1000), offsetMin: undefined } as unknown as ProgressEvent;
     await expect(queue.enqueue(bad)).rejects.toThrow();
     expect(await queue.pending()).toEqual([]);
+  });
+
+  it("keeps one queue per user id and no events shared between users", async () => {
+    const a = queueFor("queue-test-user-a");
+    const b = queueFor("queue-test-user-b");
+    opened.push(a, b);
+    expect(queueFor("queue-test-user-a")).toBe(a);
+    expect(b).not.toBe(a);
+    await a.enqueue(lesson(1, 1000));
+    expect(await b.pending()).toEqual([]);
+    expect(await a.pending()).toHaveLength(1);
+  });
+
+  it("rejects an empty user id", () => {
+    expect(() => queueFor("")).toThrow();
   });
 });

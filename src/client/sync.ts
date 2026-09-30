@@ -12,7 +12,7 @@ import type { ProgressEvent } from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
 import { replay } from "@/domain/reducer";
 
-import { type EventQueue, queue as sharedQueue } from "./queue";
+import type { EventQueue } from "./queue";
 
 export type SyncState = "idle" | "syncing" | "retrying";
 
@@ -28,7 +28,7 @@ export interface SyncTarget {
 }
 
 export interface SyncOptions {
-  queue?: EventQueue;
+  queue: EventQueue;
   fetch?: typeof fetch;
   target?: SyncTarget;
   url?: string;
@@ -61,6 +61,11 @@ function byAtThenId(a: ProgressEvent, b: ProgressEvent): number {
   return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 }
 
+// A function, so TypeScript does not narrow `aborted` across awaits.
+function isStopped(signal: AbortSignal): boolean {
+  return signal.aborted;
+}
+
 function fitKeepalive(events: ProgressEvent[]): string | undefined {
   let batch = events.slice(0, MAX_EVENTS_PER_BATCH);
   let body = JSON.stringify({ events: batch } satisfies PostEventsRequest);
@@ -91,6 +96,8 @@ class SyncEngine implements Sync {
   private ackedDuringPrime: Set<string> | undefined;
   private failures = 0;
   private started = false;
+  // Aborted by stop(): in-flight flush requests are cancelled and a running drain quits.
+  private abort = new AbortController();
   private debounceTimer: ReturnType<typeof setTimeout> | undefined;
   private retryTimer: ReturnType<typeof setTimeout> | undefined;
   private intervalTimer: ReturnType<typeof setInterval> | undefined;
@@ -130,6 +137,7 @@ class SyncEngine implements Sync {
   start = (): void => {
     if (this.started) return;
     this.started = true;
+    if (this.abort.signal.aborted) this.abort = new AbortController();
     // Ids acked while this read is in flight must not be re-added from its stale result.
     const acked = new Set<string>();
     this.ackedDuringPrime = acked;
@@ -151,6 +159,7 @@ class SyncEngine implements Sync {
 
   stop = (): void => {
     this.started = false;
+    this.abort.abort();
     this.c.target?.removeEventListener("online", this.onOnline);
     this.c.target?.removeEventListener("pagehide", this.onHide);
     clearInterval(this.intervalTimer);
@@ -177,12 +186,13 @@ class SyncEngine implements Sync {
     });
   }
 
-  private async post(batch: ProgressEvent[]): Promise<void> {
+  private async post(batch: ProgressEvent[], signal: AbortSignal): Promise<void> {
     const body = JSON.stringify({ events: batch } satisfies PostEventsRequest);
     const res = await this.c.doFetch(this.c.url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body,
+      signal,
     });
     if (!res.ok) throw new Error(`POST ${this.c.url} failed with ${res.status}`);
   }
@@ -207,13 +217,13 @@ class SyncEngine implements Sync {
     return [...this.snapshot.values()].sort(byAtThenId);
   }
 
-  private async drain(): Promise<void> {
-    for (;;) {
+  private async drain(signal: AbortSignal): Promise<void> {
+    while (!isStopped(signal)) {
       const events = await this.unsent();
-      if (events.length === 0) return;
+      if (events.length === 0 || isStopped(signal)) return;
       const batch = events.slice(0, MAX_EVENTS_PER_BATCH);
       const ids = batch.map((e) => e.id);
-      await this.post(batch);
+      await this.post(batch, signal);
       ids.forEach((id) => {
         this.snapshot.delete(id);
         this.ackedDuringPrime?.add(id);
@@ -227,12 +237,22 @@ class SyncEngine implements Sync {
   // answer is worse than retrying. Every failure just backs off and tries again.
   private async run(): Promise<void> {
     clearTimeout(this.retryTimer);
+    const { signal } = this.abort;
     this.setStatus({ ...this.current, state: "syncing" });
     try {
-      await this.drain();
+      await this.drain(signal);
+      if (isStopped(signal)) {
+        this.setStatus({ ...this.current, state: "idle" });
+        return;
+      }
       this.failures = 0;
       this.setStatus({ state: "idle", pending: 0 });
     } catch (error) {
+      // stop() aborted the request: not a failure, so no warning and no retry.
+      if (isStopped(signal)) {
+        this.setStatus({ ...this.current, state: "idle" });
+        return;
+      }
       console.warn("Event sync failed, will retry", error);
       const pending = (await this.unsent()).length;
       this.setStatus({ state: "retrying", pending });
@@ -258,9 +278,9 @@ class SyncEngine implements Sync {
   }
 }
 
-export function createSync(options: SyncOptions = {}): Sync {
+export function createSync(options: SyncOptions): Sync {
   return new SyncEngine({
-    queue: options.queue ?? sharedQueue(),
+    queue: options.queue,
     doFetch: options.fetch ?? ((...args: Parameters<typeof fetch>) => fetch(...args)),
     target: options.target ?? (typeof window === "undefined" ? undefined : window),
     url: options.url ?? "/api/events",
@@ -273,7 +293,7 @@ export function createSync(options: SyncOptions = {}): Sync {
 
 export interface LoadOptions {
   content: Content;
-  queue?: EventQueue;
+  queue: EventQueue;
   fetch?: typeof fetch;
   url?: string;
 }
@@ -301,7 +321,7 @@ export async function loadProgress(options: LoadOptions): Promise<LoadedProgress
   const doFetch = options.fetch ?? ((...args: Parameters<typeof fetch>) => fetch(...args));
   let pending: ProgressEvent[] = [];
   try {
-    pending = await (options.queue ?? sharedQueue()).pending();
+    pending = await options.queue.pending();
   } catch (error) {
     console.warn("Could not read the outbox, using the server copy only", error);
   }

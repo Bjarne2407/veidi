@@ -5,7 +5,6 @@ import { type DBSchema, type IDBPDatabase, openDB } from "idb";
 
 import { eventSchema, type ProgressEvent } from "@/contracts/events";
 
-const DEFAULT_DB_NAME = "veidi-queue";
 const STORE = "outbox";
 
 interface QueueDb extends DBSchema {
@@ -32,8 +31,8 @@ function byAtThenId(a: ProgressEvent, b: ProgressEvent): number {
   return a.id < b.id ? -1 : 1;
 }
 
-/** Opens the queue database. Pass a name to get an isolated database (tests). */
-export function openQueue(name: string = DEFAULT_DB_NAME): EventQueue {
+/** Opens the queue database. One database per name. */
+export function openQueue(name: string): EventQueue {
   const dbPromise: Promise<IDBPDatabase<QueueDb>> = openDB<QueueDb>(name, 1, {
     upgrade(db) {
       db.createObjectStore(STORE, { keyPath: "id" });
@@ -76,10 +75,19 @@ export function openQueue(name: string = DEFAULT_DB_NAME): EventQueue {
   };
 }
 
-let shared: EventQueue | undefined;
+const perUser = new Map<string, EventQueue>();
 
-/** The app's one queue, opened on first use in the browser. */
-export function queue(): EventQueue {
-  shared ??= openQueue();
-  return shared;
+/**
+ * The signed-in user's queue, opened on first use in the browser. Rows are per
+ * user and stay until that user's session sends them, so another account on the
+ * same browser never posts them.
+ */
+export function queueFor(userId: string): EventQueue {
+  if (userId === "") throw new Error("queueFor needs a user id");
+  let q = perUser.get(userId);
+  if (!q) {
+    q = openQueue(`veidi-queue-${userId}`);
+    perUser.set(userId, q);
+  }
+  return q;
 }
