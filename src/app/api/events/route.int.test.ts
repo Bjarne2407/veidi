@@ -31,11 +31,18 @@ function lesson(overrides: Record<string, unknown> = {}) {
   };
 }
 
-function post(cookie: string | undefined, body: unknown) {
+function post(
+  cookie: string | undefined,
+  body: unknown,
+  contentType: string | null = "application/json",
+) {
   return POST(
     new Request("http://localhost:3000/api/events", {
       method: "POST",
-      headers: { "content-type": "application/json", ...(cookie ? { cookie } : {}) },
+      headers: {
+        ...(contentType ? { "content-type": contentType } : {}),
+        ...(cookie ? { cookie } : {}),
+      },
       body: typeof body === "string" ? body : JSON.stringify(body),
     }),
   );
@@ -141,5 +148,41 @@ describe("POST /api/events", () => {
     const rows = await db.select().from(event);
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ userId: "u1", offsetMin: 180 });
+  });
+
+  describe("keepalive flush sent as text/plain", () => {
+    const textPlain = "text/plain;charset=UTF-8";
+
+    it("stores the batch with offsetMin as sent", async () => {
+      const { cookie } = await userWithCookie("u1", "u1@example.com");
+      const ev = lesson({ offsetMin: -300 });
+      const res = await post(cookie, { events: [ev] }, textPlain);
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ inserted: 1 });
+      const rows = await db.select().from(event);
+      expect(rows).toHaveLength(1);
+      expect(rows[0]).toMatchObject({ id: ev.id, userId: "u1", offsetMin: -300 });
+    });
+
+    it("stores the batch when the request has no content-type", async () => {
+      const { cookie } = await userWithCookie("u1", "u1@example.com");
+      const res = await post(cookie, { events: [lesson()] }, null);
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ inserted: 1 });
+    });
+
+    it("answers 400 to a body that is not JSON", async () => {
+      const { cookie } = await userWithCookie("u1", "u1@example.com");
+      const res = await post(cookie, "not json", textPlain);
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ error: "bad_request" });
+      expect(await db.$count(event)).toBe(0);
+    });
+
+    it("answers 401 without a session", async () => {
+      const res = await post(undefined, { events: [lesson()] }, textPlain);
+      expect(res.status).toBe(401);
+      expect(await db.$count(event)).toBe(0);
+    });
   });
 });
