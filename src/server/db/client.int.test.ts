@@ -12,6 +12,7 @@ const lessonEvent = (userId: string) => ({
   id: uuidv7(),
   userId,
   at: new Date(),
+  offsetMin: 180,
   kind: "lesson" as const,
   ref: "u01-1",
   data: {},
@@ -39,5 +40,12 @@ describe("database", () => {
     await insertUser("u1");
     const bad = { ...lessonEvent("u1"), kind: "streak" } as unknown as typeof event.$inferInsert;
     await expect(db.insert(event).values(bad)).rejects.toThrow();
+  });
+
+  it("rejects an offset outside UTC-12 to UTC+14", async () => {
+    await insertUser("u1");
+    await expect(
+      db.insert(event).values({ ...lessonEvent("u1"), offsetMin: 841 }),
+    ).rejects.toThrow();
   });
 });

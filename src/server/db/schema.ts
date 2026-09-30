@@ -19,7 +19,7 @@ import {
 } from "drizzle-orm/pg-core";
 
 import type { ReportContext } from "@/contracts/api";
-import type { ProgressEvent } from "@/contracts/events";
+import { MAX_OFFSET_MIN, MIN_OFFSET_MIN, type ProgressEvent } from "@/contracts/events";
 
 // ---------- Better Auth (generated) ----------
 
@@ -122,6 +122,8 @@ export const event = pgTable(
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
     at: timestamp("at", { withTimezone: true, mode: "date" }).notNull(),
+    // Minutes east of UTC on the device when it happened (decision A15).
+    offsetMin: integer("offset_min").notNull(),
     kind: text("kind").$type<ProgressEvent["kind"]>().notNull(),
     ref: text("ref").notNull(),
     data: jsonb("data").$type<ProgressEvent["data"]>().notNull(),
@@ -131,6 +133,10 @@ export const event = pgTable(
     check(
       "event_kind_check",
       sql`${table.kind} in ('answer', 'sound', 'dialogue', 'lesson', 'time')`,
+    ),
+    check(
+      "event_offset_min_check",
+      sql`${table.offsetMin} between ${sql.raw(String(MIN_OFFSET_MIN))} and ${sql.raw(String(MAX_OFFSET_MIN))}`,
     ),
   ],
 );

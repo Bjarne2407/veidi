@@ -1,11 +1,11 @@
-import { afterAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
 import type { Rating } from "@/contracts/events";
 import type { SrsCard } from "@/contracts/progress";
 import * as oldFsrsUntyped from "@/domain/__fixtures__/old-fsrs.mjs";
 import reviewLogJson from "@/domain/__fixtures__/review-log.json";
-import { dayKey, daysBetween } from "@/domain/days";
+import { addDaysKey, dayKey, daysBetween } from "@/domain/days";
 import { newCard, retrievability, review } from "@/domain/srs";
 
 // The old scheduler is untyped JS; this is the part the tests use.
@@ -64,12 +64,22 @@ describe("fixtures", () => {
 const MIN = 60_000;
 const DAY = 86_400_000;
 
-// daysBetween reads the runtime's local zone; the old app ran in Tallinn.
-// Stubbed at load time because the replay below runs then.
-vi.stubEnv("TZ", "Europe/Tallinn");
-afterAll(() => {
-  vi.unstubAllEnvs();
+// The old app ran in Tallinn and read the runtime's zone. The log has no
+// offsets, so each answer gets the offset Tallinn had at that instant, in
+// minutes east of UTC like on events: 120 in winter (EET), 180 in summer (EEST).
+const tallinnZone = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Europe/Tallinn",
+  timeZoneName: "longOffset",
 });
+function tallinnOffset(atMs: number): number {
+  const name = tallinnZone.formatToParts(atMs).find((part) => part.type === "timeZoneName")!.value;
+  const [, sign, hours, minutes] = /^GMT([+-])(\d{2}):(\d{2})$/.exec(name)!;
+  return (sign === "-" ? -1 : 1) * (Number(hours) * 60 + Number(minutes));
+}
+const tallinnDayKey = (atMs: number): string => dayKey(atMs, tallinnOffset(atMs));
+// The old app's rule: each time at its own local offset.
+const tallinnDaysBetween = (fromMs: number, toMs: number): number =>
+  daysBetween(fromMs, tallinnOffset(fromMs), toMs, tallinnOffset(toMs));
 
 // ts-fsrs's fuzz window (get_fuzz_range), rewritten here because tests may not
 // import ts-fsrs. Same as in srs.test.ts; test files can't share helpers.
@@ -98,12 +108,12 @@ interface Row {
 }
 
 function replay(): Row[] {
-  const old = oldFsrs.scheduler({ fuzz: false, elapsedDays: daysBetween });
+  const old = oldFsrs.scheduler({ fuzz: false, elapsedDays: tallinnDaysBetween });
   const cards = new Map<string, { card: SrsCard; oldCard: OldCard }>();
   return reviewLogSchema.parse(reviewLogJson).map(({ t, id, g }, index) => {
     const prev = cards.get(id) ?? { card: newCard(), oldCard: oldFsrs.newCard() };
     const next = {
-      card: review(prev.card, g as Rating, t, `${id}@${t}`),
+      card: review(prev.card, g as Rating, t, tallinnOffset(t), `${id}@${t}`),
       oldCard: old.review(prev.oldCard, g, t),
     };
     cards.set(id, next);
@@ -180,7 +190,7 @@ describe("replay of the old review log", () => {
     expect(fuzzed.length).toBeGreaterThan(0);
     for (const { atMs, lastMs, card, oldCard } of fuzzed) {
       const newDays = (card.dueAtMs! - atMs) / DAY;
-      const elapsed = lastMs === null ? 0 : daysBetween(lastMs, atMs);
+      const elapsed = lastMs === null ? 0 : tallinnDaysBetween(lastMs, atMs);
       const [min, max] = fuzzRange((oldCard.due! - atMs) / DAY, elapsed);
       expect(Number.isInteger(newDays)).toBe(true);
       expect(newDays).toBeGreaterThanOrEqual(min);
@@ -192,7 +202,7 @@ describe("replay of the old review log", () => {
 // Synthetic reviews at times where ts-fsrs's UTC days and the old app's local
 // 4 am days disagree. The wrapper must follow the old app (daysBetween).
 describe("elapsed days are local calendar days with a 4 am rollover", () => {
-  const old = oldFsrs.scheduler({ fuzz: false, elapsedDays: daysBetween });
+  const old = oldFsrs.scheduler({ fuzz: false, elapsedDays: tallinnDaysBetween });
   // What the old app would do with ts-fsrs's own rule, to show the times matter.
   const oldUtc = oldFsrs.scheduler({
     fuzz: false,
@@ -207,7 +217,7 @@ describe("elapsed days are local calendar days with a 4 am rollover", () => {
     oldCard: OldCard;
   }
   const both = (pair: Pair, rating: Rating, atMs: number): Pair => ({
-    card: review(pair.card, rating, atMs, seed),
+    card: review(pair.card, rating, atMs, tallinnOffset(atMs), seed),
     oldCard: old.review(pair.oldCard, rating, atMs),
   });
   // Good twice, 10 minutes apart: a review card last reviewed at atMs.
@@ -228,7 +238,7 @@ describe("elapsed days are local calendar days with a 4 am rollover", () => {
 
   it("treats 22:00 and 03:30 the next night as the same day", () => {
     expect(utcDate(night)).not.toBe(utcDate(evening));
-    expect(daysBetween(evening, night)).toBe(0);
+    expect(tallinnDaysBetween(evening, night)).toBe(0);
     const graduated = graduatedAt(evening);
     const pair = both(graduated, 1, night);
     const [w17, w18, w19] = [oldFsrs.W[17]!, oldFsrs.W[18]!, oldFsrs.W[19]!];
@@ -245,7 +255,7 @@ describe("elapsed days are local calendar days with a 4 am rollover", () => {
     const early = night;
     const late = utc("2026-01-13T18:00:00");
     expect(utcDate(late)).toBe(utcDate(early));
-    expect(daysBetween(early, late)).toBe(1);
+    expect(tallinnDaysBetween(early, late)).toBe(1);
     const graduated = graduatedAt(early);
     const pair = both(graduated, 3, late);
     expectMatchesOld(pair);
@@ -260,21 +270,58 @@ describe("elapsed days are local calendar days with a 4 am rollover", () => {
     const before = utc("2026-03-28T08:00:00");
     const after = utc("2026-03-30T07:00:00");
     expect(Math.floor((after - before) / DAY)).toBe(1);
-    expect(daysBetween(before, after)).toBe(2);
+    expect(tallinnDaysBetween(before, after)).toBe(2);
     const graduated = graduatedAt(before);
     const intervalDays = (graduated.card.dueAtMs! - before) / DAY;
-    expect(daysBetween(before, graduated.card.dueAtMs!)).toBe(intervalDays);
+    expect(tallinnDaysBetween(before, graduated.card.dueAtMs!)).toBe(intervalDays);
     const pair = both(graduated, 3, after);
     expectMatchesOld(pair);
     const nextIntervalDays = (pair.card.dueAtMs! - after) / DAY;
-    expect(daysBetween(after, pair.card.dueAtMs!)).toBe(nextIntervalDays);
+    expect(tallinnDaysBetween(after, pair.card.dueAtMs!)).toBe(nextIntervalDays);
+  });
+
+  it("reads each answer at its own offset across the autumn DST change (25 October 2026)", () => {
+    // 10:00 EEST (180) on 24 October, then 10:00 EET (120) on 26 October.
+    const before = utc("2026-10-24T07:00:00");
+    const after = utc("2026-10-26T08:00:00");
+    expect([tallinnOffset(before), tallinnOffset(after)]).toEqual([180, 120]);
+    expect(daysBetween(before, 180, after, 120)).toBe(2);
+    const graduated = graduatedAt(before);
+    expectMatchesOld(graduated);
+    expect(dayKey(graduated.card.dueAtMs!, 120)).toBe(
+      addDaysKey("2026-10-24", (graduated.card.dueAtMs! - before) / DAY),
+    );
+    const pair = both(graduated, 3, after);
+    expectMatchesOld(pair);
+    expect(dayKey(pair.card.dueAtMs!, 120)).toBe(
+      addDaysKey("2026-10-26", (pair.card.dueAtMs! - after) / DAY),
+    );
+  });
+
+  // The card keeps no offset, so review reads the last review at the new
+  // answer's offset. Only a last review between 04:00 and 05:00 EEST, answered
+  // again after the switch, lands a day earlier than the old app counted.
+  it("reads the last review at the new answer's offset", () => {
+    const last = utc("2026-10-24T01:30:00"); // 04:30 EEST, 03:30 read as EET
+    const next = utc("2026-10-25T08:00:00"); // 10:00 EET
+    expect(daysBetween(last, 180, next, 120)).toBe(1);
+    expect(daysBetween(last, 120, next, 120)).toBe(2);
+    const oldAtNewOffset = oldFsrs.scheduler({
+      fuzz: false,
+      elapsedDays: (fromMs, toMs) => daysBetween(fromMs, 120, toMs, 120),
+    });
+    const graduated = graduatedAt(last);
+    const card = review(graduated.card, 3, next, 120, seed);
+    const expected = oldAtNewOffset.review(graduated.oldCard, 3, next);
+    expect(card.stabilityDays).toBeCloseTo(expected.S!, 6);
+    expect(card.stabilityDays).not.toBeCloseTo(old.review(graduated.oldCard, 3, next).S!, 3);
   });
 
   it("keeps learning steps in exact minutes across the 4 am rollover", () => {
     const at = utc("2026-01-13T01:55:00"); // 03:55 local
     const step = both({ card: newCard(), oldCard: oldFsrs.newCard() }, 3, at);
     expect((step.card.dueAtMs! - at) / MIN).toBe(10);
-    expect(dayKey(step.card.dueAtMs!)).not.toBe(dayKey(at));
+    expect(tallinnDayKey(step.card.dueAtMs!)).not.toBe(tallinnDayKey(at));
     expectMatchesOld(step);
     const again = both(step, 1, at + 5 * MIN);
     expect((again.card.dueAtMs! - (at + 5 * MIN)) / MIN).toBe(1);
@@ -282,14 +329,17 @@ describe("elapsed days are local calendar days with a 4 am rollover", () => {
     expectMatchesOld(both(step, 3, step.card.dueAtMs!));
   });
 
+  const tallinnRetrievability = (card: SrsCard, atMs: number): number =>
+    retrievability(card, atMs, tallinnOffset(atMs));
+
   it("gives retrievability 1 at 03:30 the night after a 22:00 review", () => {
     const { card, oldCard } = graduatedAt(evening);
-    expect(retrievability(card, night)).toBe(1);
-    expect(retrievability(card, night)).toBe(retrievability(card, evening));
-    expect(retrievability(card, night)).toBeCloseTo(old.retrievability(oldCard, night), 7);
+    expect(tallinnRetrievability(card, night)).toBe(1);
+    expect(tallinnRetrievability(card, night)).toBe(tallinnRetrievability(card, evening));
+    expect(tallinnRetrievability(card, night)).toBeCloseTo(old.retrievability(oldCard, night), 7);
     const nextEvening = evening + DAY;
-    expect(retrievability(card, nextEvening)).toBeLessThan(1);
-    expect(retrievability(card, nextEvening)).toBeCloseTo(
+    expect(tallinnRetrievability(card, nextEvening)).toBeLessThan(1);
+    expect(tallinnRetrievability(card, nextEvening)).toBeCloseTo(
       old.retrievability(oldCard, nextEvening),
       7,
     );
