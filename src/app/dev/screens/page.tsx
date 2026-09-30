@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
 
+import { ClozeCardDemo } from "@/components/exercise/cloze-card-demo";
+import { DictationCardDemo } from "@/components/exercise/dictation-card-demo";
 import { LessonIntroDemo } from "@/components/exercise/lesson-intro-demo";
 import { TypingCardDemo } from "@/components/exercise/typing-card-demo";
 import { WordTilesCardDemo } from "@/components/exercise/word-tiles-card-demo";
@@ -83,6 +85,35 @@ function TypingStates() {
   ));
 }
 
+const GAP_STATES = [
+  ["empty", "empty"],
+  ["typing", "typing"],
+  ["correct", "right"],
+  ["almost", "almost"],
+  ["wrong", "wrong"],
+] as const;
+
+function ClozeAndDictationStates() {
+  return (
+    <>
+      {GAP_STATES.map(([state, title]) => (
+        <ScreenState key={`cloze-${state}`} id={`cloze-${state}`} title={`Fill the gap, ${title}`}>
+          <ClozeCardDemo state={state} />
+        </ScreenState>
+      ))}
+      {GAP_STATES.map(([state, title]) => (
+        <ScreenState
+          key={`dictation-${state}`}
+          id={`dictation-${state}`}
+          title={`Dictation, ${title}`}
+        >
+          <DictationCardDemo state={state} />
+        </ScreenState>
+      ))}
+    </>
+  );
+}
+
 export default async function ScreensPage() {
   await connection();
   if (env.DEPLOY_ENV === "production") notFound();
@@ -93,6 +124,7 @@ export default async function ScreensPage() {
       <LessonIntroStates />
       <WordTilesStates />
       <TypingStates />
+      <ClozeAndDictationStates />
     </main>
   );
 }

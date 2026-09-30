@@ -81,3 +81,26 @@ export const TYPING_FIXTURE = {
   almostMarked: [{ text: "Kas sa r" }, { text: "ää", wrong: true }, { text: "gid inglise keelt?" }],
   wrongTyped: "Sa oled inglise",
 } as const;
+
+/** Fill the gap: "Ma {} eesti keelt." (round 5, exercise 6). */
+export const CLOZE_FIXTURE = {
+  prompt: "I speak Estonian.",
+  before: "Ma",
+  after: "eesti keelt.",
+  hint: "rääkima, to speak",
+  word: "räägin",
+  answer: "Ma räägin eesti keelt.",
+  translation: "I speak Estonian.",
+  almostTyped: "raagin",
+  almostMarked: [{ text: "Ma r" }, { text: "ää", wrong: true }, { text: "gin eesti keelt." }],
+  wrongTyped: "olen",
+} as const;
+
+/** Dictation of "Ma ei saa aru." */
+export const DICTATION_FIXTURE = {
+  audioSrc: "/audio/fixture-aru.m4a",
+  answer: "Ma ei saa aru.",
+  almostTyped: "Ma ei sa aru.",
+  almostMarked: [{ text: "Ma ei s" }, { text: "aa", wrong: true }, { text: " aru." }],
+  wrongTyped: "Ma ei tea",
+} as const;

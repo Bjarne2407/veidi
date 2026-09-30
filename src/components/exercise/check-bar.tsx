@@ -5,7 +5,7 @@ import { LetterBar } from "@/components/kit/letter-bar";
 import { Button } from "@/components/ui/button";
 
 interface CheckBarProps {
-  inputRef: RefObject<HTMLTextAreaElement | null>;
+  inputRef: RefObject<HTMLTextAreaElement | HTMLInputElement | null>;
   disabled: boolean;
   onCheck: () => void;
 }

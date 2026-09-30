@@ -1,0 +1,78 @@
+"use client";
+
+import { useRef, useState } from "react";
+
+import { type AnswerResult, AnswerResultSheet } from "@/components/exercise/answer-result-sheet";
+import { CheckBar } from "@/components/exercise/check-bar";
+import { GapInput } from "@/components/exercise/gap-input";
+import { PromptPanel } from "@/components/exercise/prompt-panel";
+
+interface ClozeCardProps {
+  /** The English sentence. */
+  prompt: string;
+  /** The Estonian sentence up to the gap, e.g. "Ma". */
+  before: string;
+  /** The Estonian sentence after the gap, e.g. "eesti keelt." */
+  after: string;
+  /** The item's hint, e.g. "rääkima, to speak". */
+  hint?: string | undefined;
+  /** Set by the caller once it has graded the typed word. `answer` is the whole sentence. */
+  result?: AnswerResult | undefined;
+  /** Called with the typed word when the learner checks. */
+  onAnswer: (typed: string) => void;
+  onContinue: () => void;
+  initialValue?: string;
+}
+
+export function ClozeCard({
+  prompt,
+  before,
+  after,
+  hint,
+  result,
+  onAnswer,
+  onContinue,
+  initialValue = "",
+}: ClozeCardProps) {
+  const [value, setValue] = useState(initialValue);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const checked = result !== undefined;
+  const empty = value.trim() === "";
+
+  const act = () => {
+    if (checked) onContinue();
+    else if (!empty) onAnswer(value);
+  };
+
+  return (
+    <div className="relative flex min-h-[640px] w-full flex-col">
+      <div className="flex flex-col gap-4 px-4 py-3 lg:px-0">
+        <PromptPanel label="Fill the gap">{prompt}</PromptPanel>
+        <p className="text-xl leading-[1.7] font-semibold tracking-tight">
+          {before}{" "}
+          <GapInput
+            value={value}
+            onChange={(next) => {
+              if (!checked) setValue(next);
+            }}
+            onEnter={act}
+            inputRef={inputRef}
+            state={result?.state}
+            readOnly={checked}
+          />{" "}
+          {after}
+        </p>
+        {hint ? (
+          <div>
+            <span className="bg-paper-2 text-ink-2 inline-block rounded-pill px-3 py-1 text-sm">
+              {hint}
+            </span>
+          </div>
+        ) : null}
+      </div>
+      <div className="grow" />
+      <CheckBar inputRef={inputRef} disabled={empty || checked} onCheck={act} />
+      {result ? <AnswerResultSheet result={result} typed={value} onContinue={onContinue} /> : null}
+    </div>
+  );
+}
