@@ -1,0 +1,95 @@
+"use client";
+
+import { useState } from "react";
+
+import { FeedbackSheet } from "@/components/exercise/feedback-sheet";
+import { PromptPanel } from "@/components/exercise/prompt-panel";
+import { KeyBadge } from "@/components/kit/key-badge";
+import { TileTray } from "@/components/kit/tile-tray";
+import { Button } from "@/components/ui/button";
+
+export interface WordTilesResult {
+  state: "correct" | "wrong";
+  /** The right sentence as it should be shown, e.g. "Ma ei saa aru." */
+  answer: string;
+  /** English for the correct sheet. */
+  translation: string;
+}
+
+interface WordTilesCardProps {
+  /** The English sentence to build in Estonian. */
+  prompt: string;
+  /** The bank, in the order shown. */
+  words: string[];
+  /** Set by the caller once it has graded the built sentence. Shows the sheet. */
+  result?: WordTilesResult | undefined;
+  /** Called with the built sentence when the learner checks. */
+  onAnswer: (sentence: string) => void;
+  onContinue: () => void;
+  /** Tiles already placed (indices into `words`), for showing a state. */
+  initialValue?: number[];
+}
+
+export function WordTilesCard({
+  prompt,
+  words,
+  result,
+  onAnswer,
+  onContinue,
+  initialValue = [],
+}: WordTilesCardProps) {
+  const [value, setValue] = useState(initialValue);
+  const sentence = value.map((i) => words[i]).join(" ");
+  const checked = result !== undefined;
+
+  const act = () => {
+    if (checked) onContinue();
+    else if (value.length > 0) onAnswer(sentence);
+  };
+
+  return (
+    // Enter checks and continues, as in the mockup. It bubbles up from the focused tile or button.
+    // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions
+    <div
+      tabIndex={-1}
+      className="relative flex min-h-[640px] w-full flex-col"
+      onKeyDown={(e) => {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        act();
+      }}
+    >
+      <div className="flex flex-col">
+        {/* flex: 1 0 auto, so the body never shrinks under the spacer and swallows taps. */}
+        <div
+          data-testid="tiles-body"
+          className="flex flex-[1_0_auto] flex-col gap-4 px-4 py-3 lg:flex-none lg:px-0"
+        >
+          <PromptPanel label="Build it in Estonian">{prompt}</PromptPanel>
+          <TileTray words={words} value={value} onChange={setValue} disabled={checked} />
+        </div>
+        <div className="grow lg:hidden" />
+        <div className="px-4 pt-3 pb-5 lg:px-0">
+          <Button variant="accent" full disabled={value.length === 0 || checked} onClick={act}>
+            Check
+          </Button>
+        </div>
+        <p className="text-ink-3 hidden px-4 text-xs lg:block lg:px-0">
+          <KeyBadge>Enter</KeyBadge> checks and continues
+        </p>
+      </div>
+      {result ? (
+        <FeedbackSheet
+          state={result.state}
+          answer={result.state === "wrong" ? result.answer : undefined}
+          sub={
+            result.state === "correct"
+              ? `${result.answer} ${result.translation}`
+              : `You built: ${sentence}`
+          }
+          onContinue={onContinue}
+        />
+      ) : null}
+    </div>
+  );
+}

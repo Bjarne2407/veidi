@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import type { ReactNode } from "react";
 
 import { LessonIntroDemo } from "@/components/exercise/lesson-intro-demo";
+import { WordTilesCardDemo } from "@/components/exercise/word-tiles-card-demo";
 import { env } from "@/server/env";
 
 export const metadata: Metadata = {
@@ -46,6 +47,25 @@ function LessonIntroStates() {
   );
 }
 
+function WordTilesStates() {
+  return (
+    <>
+      <ScreenState id="word-tiles-empty" title="Word tiles, empty">
+        <WordTilesCardDemo />
+      </ScreenState>
+      <ScreenState id="word-tiles-building" title="Word tiles, partly built">
+        <WordTilesCardDemo placed={[2, 5]} />
+      </ScreenState>
+      <ScreenState id="word-tiles-correct" title="Word tiles, right">
+        <WordTilesCardDemo placed={[2, 5, 0, 3]} state="correct" />
+      </ScreenState>
+      <ScreenState id="word-tiles-wrong" title="Word tiles, wrong">
+        <WordTilesCardDemo placed={[2, 1, 0, 3]} state="wrong" />
+      </ScreenState>
+    </>
+  );
+}
+
 export default async function ScreensPage() {
   await connection();
   if (env.DEPLOY_ENV === "production") notFound();
@@ -54,6 +74,7 @@ export default async function ScreensPage() {
     <main>
       <h1 className="sr-only">Screens</h1>
       <LessonIntroStates />
+      <WordTilesStates />
     </main>
   );
 }

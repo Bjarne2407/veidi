@@ -63,3 +63,11 @@ export const AUDIO_FIXTURE: Readonly<Record<string, string>> = {
   kore: "/audio/fixture-kore.m4a",
   kõre: "/audio/fixture-kore-o.m4a",
 };
+
+/** Word tiles card for "I don't understand." (round 5, exercise 4). */
+export const TILES_FIXTURE = {
+  prompt: "I don't understand.",
+  words: ["saa", "on", "Ma", "aru", "sa", "ei"],
+  answer: "Ma ei saa aru.",
+  translation: "I don't understand.",
+} as const;
