@@ -37,6 +37,15 @@ describe("TileTray", () => {
     expect(answerText()).toEqual(["C", "B", "A"]);
   });
 
+  it("sets bank, placed and placeholder tiles at the 2xl size", () => {
+    render(<Harness words={["A", "B"]} />);
+    fireEvent.click(bankTile("A"));
+    const bank = answer().nextElementSibling as HTMLElement;
+    expect(within(answer()).getByRole("button", { name: "A" }).className).toContain("text-2xl");
+    expect(within(bank).getByRole("button", { name: "B" }).className).toContain("text-2xl");
+    expect(bank.children[0]?.className).toContain("text-2xl");
+  });
+
   it("keeps an empty slot in the bank for a placed tile", () => {
     render(<Harness words={["A", "B", "C"]} />);
     const bank = answer().nextElementSibling as HTMLElement;

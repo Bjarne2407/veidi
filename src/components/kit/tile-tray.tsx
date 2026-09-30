@@ -85,7 +85,7 @@ export function TileTray({ words, value, onChange, disabled = false, className }
             <span
               key={id}
               aria-hidden="true"
-              className="bg-paper-2 rounded-tile min-h-11 px-4 py-2 text-lg font-semibold text-transparent"
+              className="bg-paper-2 rounded-tile min-h-11 px-4 py-2 text-2xl font-semibold text-transparent"
             >
               {word}
             </span>

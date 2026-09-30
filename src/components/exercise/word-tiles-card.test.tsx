@@ -42,6 +42,13 @@ const tap = (word: string) => {
 const check = () => screen.getByRole<HTMLButtonElement>("button", { name: "Check" });
 
 describe("word tiles card", () => {
+  it("sets the word tiles at the 2xl size", () => {
+    setup();
+    expect(screen.getByRole("button", { name: TILES_FIXTURE.words[0] }).className).toContain(
+      "text-2xl",
+    );
+  });
+
   it("passes the built sentence to onAnswer when checked", () => {
     const { onAnswer } = setup();
     for (const w of ["Ma", "ei", "saa", "aru"]) tap(w);

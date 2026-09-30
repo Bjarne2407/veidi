@@ -47,6 +47,11 @@ describe("typing card", () => {
     expect(screen.queryByRole("status", { name: "Feedback" })).toBeNull();
   });
 
+  it("sets the typed answer at the 2xl size", () => {
+    setup();
+    expect(box().className).toContain("text-2xl");
+  });
+
   it("enables Check once something is typed and passes the text to onAnswer", () => {
     const { onAnswer } = setup();
     type("Kas sa");
