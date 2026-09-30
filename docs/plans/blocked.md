@@ -63,3 +63,21 @@ Question: In the unit 4 dialogue Katrin says "Ma lähen nüüd välja" and "Tša
 Options: a) split into two short scenes; b) cut the goodbye and have Maria arrive while Katrin is still there; c) keep it.
 Recommendation: b, the smallest change; it needs a naturalness check by a native reader.
 State: worked around (kept as written; C7 reviews it)
+
+## 15 legal-pwa · 2026-09-30 05:10
+Question: The privacy policy and Impressum text are drafts written from `docs/legal.md`; no mockup has legal copy. Does the wording hold?
+Options: a) Bjarne reviews both pages before Friday; b) ship as is.
+Recommendation: a. `/privacy` has one section per item of the Legal checklist (ids listed in the PR body); `/impressum` shows `{{OPERATOR_NAME}}` etc. until the env values are set.
+State: worked around (draft shipped, Bjarne reviews in the morning).
+
+## 15 legal-pwa · 2026-09-30 05:10
+Question: Step 4 says noindex "while `signup_mode` is `invite`", but reading `app_settings` from the root layout doesn't work in the Worker yet. First OpenNext can't bundle `pg` ("Could not resolve pg-cloudflare", fixable with `serverExternalPackages` in `next.config.ts`). Then every second request hangs and is cancelled ("the Worker's code had hung"), because `src/server/db/client.ts` keeps one `pg` Pool across requests. Plan 19 swaps the driver. Plan 07's `src/server/access.ts` (reads `signup_mode`) isn't merged either.
+Options: a) noindex unconditionally for now (static `robots.ts` disallow + `robots` metadata), and tie it to `signup_mode` once 07 and 19 are in; b) read the DB per request now, breaking every page in the preview until 19; c) wait for 19.
+Recommendation: a. The app stays invite-only until after the beta, so the result is the same; pages stay static. Making it dynamic later: `robots.ts` and the root layout call 07's helper; keep the robots meta in `<head>` (render it in the layout, not via an async `generateMetadata`, which Next 16 streams into `<body>` for browsers and which also pushes the manifest link out of `<head>`).
+State: worked around (a). Before switching `signup_mode` to `public`, someone must do the follow-up above, or the site stays noindex.
+
+## 15 legal-pwa · 2026-09-30 05:10
+Question: The plan asks for icons and the preview image "exported with a script" but no script path is owned. 15 added `scripts/export-brand-images.ts` (Playwright's Chromium, already a devDependency) and a `brand:export` script in `package.json` so knip sees it as an entry. No dependency added.
+Options: a) keep it there; b) move it.
+Recommendation: a.
+State: worked around (a).
