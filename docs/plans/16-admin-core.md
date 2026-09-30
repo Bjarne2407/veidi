@@ -1,6 +1,6 @@
 # 16 admin-core
 
-Wave 7 · depends on 07, 12, 20 · lane `server + ui` · branch `pr/16-admin-core` · coder `sonnet`
+Wave 7 · depends on 07, 12, 20, 23 · lane `server + ui` · branch `pr/16-admin-core` · coder `sonnet`
 
 ## Goal
 
@@ -25,7 +25,8 @@ tests.
 1. Layout and guard: `requireAdmin` in the layout's server component and
    in every admin route handler. Shorter admin sessions (A5): an admin
    page or route needs a sign-in (the session's `createdAt`) from the last
-   12 hours; older sends the admin to the log-in screen for a fresh code →
+   12 hours. Older: pages redirect to plan 23's log-in screen for a fresh
+   code, `/api/admin/**` answers 401 with a reason →
    verify: tests for guest, user, admin, and an admin with a 13-hour-old
    sign-in.
 2. Access: invite-only ↔ public switch; create invite (label, max uses),

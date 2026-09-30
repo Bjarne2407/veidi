@@ -33,8 +33,9 @@ export's shape must change; then change nothing else in those files.
    `max: 1` created inside the request scope and closed after it), behind
    the same `db` export so callers don't change. Transactions (guest
    merge, invite consume) must keep one connection for their duration →
-   verify: `pnpm test:int` green; a new test proves two sequential
-   requests each get a working connection.
+   verify: `pnpm test:int` green, including an integration test that runs
+   the guest merge and an invite consume through the per-request client
+   and both commit. The real proof is step 3 (Node reuses a pool fine).
 3. Preview proof → verify: in `pnpm preview`, a guest gets in through an
    invite, finishes a 5-minute session, the events are in Postgres, and
    the email-code save works (code from the preview's log). Paste the

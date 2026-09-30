@@ -49,7 +49,7 @@ graph LR
   P16 --> P17[17 admin-analytics]
   P21[21 legal-export, then #53]
   P22[22 learning-pace] & P23[23 save-login] --> P24[24 ui-pass]
-  P23 --> P18
+  P23 --> P18 & P16
   P26[26 small-fixes]
   C8[C8 verbatim gaps]
 ```
@@ -86,7 +86,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 13 | [home-progress-screens](13-home-progress-screens.md) | 04 | ui |
 | 14 | [session-wiring](14-session-wiring.md) | 09, 10, 11, 13 | integration |
 | 15 | [legal-pwa](15-legal-pwa.md) | 04 | ui |
-| 16 | [admin-core](16-admin-core.md) | 07, 12, 20 | server + ui |
+| 16 | [admin-core](16-admin-core.md) | 07, 12, 20, 23 | server + ui |
 | 17 | [admin-analytics](17-admin-analytics.md) | 16 | server + ui |
 | 18 | [e2e](18-e2e.md) | 14, 08, 20, 23 | test |
 | 19 | [hosting](19-hosting.md) | 03, 06, accounts | with Bjarne |

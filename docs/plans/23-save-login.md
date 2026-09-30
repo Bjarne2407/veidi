@@ -35,11 +35,15 @@ tests.
    screen "Log in", has no "Not now", and after the code lands on home.
    `/closed` "Log in" and first visit's "I already have progress" link to
    it → verify: component tests for both entry points.
-3. Unknown email while invite-only: map Better Auth's `signup_closed`
-   (or the error the before-hook throws) to "There's no account with this
-   email yet. Veidi is invite-only for now, ask the person who shared it
-   for a link." Other errors keep "That didn't work" → verify: test with
-   the mapped error.
+3. Unknown email while invite-only: the code is mailed to any address
+   (the before hook answers the same whether or not the user exists), and
+   `signup_closed` only fires in `user.create.before`, when the code is
+   verified. So the message is shown only after a correct code, to the
+   address's owner, and never at code request. Map that error to "There's
+   no account with this email yet. Veidi is invite-only for now, ask the
+   person who shared it for a link." Other errors keep "That didn't work"
+   → verify: test with the mapped error; an integration test that
+   requesting a code answers the same for a known and an unknown email.
 4. /save flushes the guest outbox before linking and refuses to link
    while the flush fails, with the existing retry copy → verify: test
    where the flush rejects, then succeeds.

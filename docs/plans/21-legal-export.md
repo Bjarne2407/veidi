@@ -31,8 +31,10 @@ the JSON; if it needs a change, escalate (24 owns the components).
    `pnpm typecheck`; a schema test rejects a session with a token.
 2. `GET /api/export` fills them. Not the rate-limit counters (about an
    hour) or Cloudflare's logs → verify: integration tests for a guest and
-   a saved account with an invite, two reports and two sessions; the body
-   parses with the schema.
+   a saved account with an invite, two reports and two sessions, and a
+   user with no invite, reports or extra sessions (`invite: null`, empty
+   lists); the 401 without a session stays; the body parses with the
+   schema.
 3. Settings download still works → verify: `pnpm test` (the settings
    page tests stay green untouched).
 

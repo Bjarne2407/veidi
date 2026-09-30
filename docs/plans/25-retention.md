@@ -43,11 +43,15 @@ the warning mail template next to the code mail in `src/server/mail.ts`.
    Veidi account will be deleted in 2 weeks". Body: "You haven't practiced
    in almost a year, so we'll delete your account and progress on {date}.
    To keep it, just log in once before then. Nothing else to do. Head
-   aega!" → verify: mail test with the dev logger.
+   aega!" `{date}` is `retention_warned_at` + 14 days, the day the delete
+   rule fires → verify: mail test with the dev logger; running the job
+   twice on the same account sends one mail.
 5. Schedule: a daily Cron Trigger calls the job from the Worker's
    `scheduled` handler; locally `wrangler dev --test-scheduled` runs it →
    verify: `pnpm preview` plus a `curl` to `/__scheduled` deletes a seeded
-   stale guest (paste the output); `pnpm build:worker` green.
+   stale guest (paste the output); `pnpm build:worker` green; the custom
+   entry exposes no HTTP route that runs the job (`/__scheduled` exists
+   only under `wrangler dev`).
 
 ## Done when
 

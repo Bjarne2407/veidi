@@ -32,8 +32,11 @@ components, not the screens).
    `planNext` offers another lesson only when it would otherwise return
    no activity. Open sessions (`budgetMs === Infinity`) and a "keep
    going" round (a fresh session) are unaffected → verify: a test
-   replaying the fixture above shows lesson → the lesson's cards again
-   (learn-ahead) → extras, and no second lesson inside 10 minutes.
+   replaying the fixture above shows u01-1 → its sound drill (step 2;
+   until step 2 lands, the test expects learn-ahead there) → the lesson's
+   cards again (learn-ahead) → extras, and no second lesson inside 10
+   minutes; a second test shows an open session and a fresh "keep going"
+   round still get the next lesson.
 2. Sound drill right after the lesson's sound note: when a lesson with a
    sound note has just been introduced, the next activity is a sound
    drill on that note's tag (existing `soundDrillFor`); leftover drills
