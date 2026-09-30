@@ -5793,7 +5793,7 @@ export const content = {
           "situation": "You phone a cafe to ask about a table, then order and pay once you are there. You keep every request polite.",
           "grammar": "<p><i>Ma tahan</i> is fine with friends, but to a waiter it sounds as blunt as <i>I want</i> does in English. Estonian softens a verb with the ending <b>-ksin</b>, much as English turns <i>I want</i> into <i>I would like</i>. For now, learn four of these forms as fixed phrases. The full pattern comes later in the course.</p><table><tr><td><i>ma tahan</i></td><td><i>ma taha<b>ksin</b></i></td><td>I'd like</td></tr><tr><td><i>ma soovin</i></td><td><i>ma soovi<b>ksin</b></i></td><td>I'd like (a little more formal)</td></tr><tr><td><i>ma saan</i></td><td><i>kas ma saa<b>ksin</b> …?</i></td><td>could I (have) …?</td></tr><tr><td><i>te saate</i></td><td><i>kas te saa<b>ksite</b> …?</i></td><td>could you …?</td></tr></table><p>They work like the plain verbs from lessons 1 and 2. Put a noun after them in the partitive: <i>Ma tahaksin kohvi.</i> Or a da-form: <i>Ma tahaksin maksta.</i> I'd like to pay.</p><p><i>Kas ma saaksin …?</i> asks for a thing: <i>Kas ma saaksin menüü?</i> Could I have the menu? With a da-form it asks if you may do something: <i>Kas ma saaksin Mariga rääkida?</i> Could I speak to Mari? That is how you ask for someone on the phone.</p><p><i>Kas te saaksite …?</i> plus a da-form is the polite way to ask someone else to do something: <i>Kas te saaksite natuke oodata?</i> Could you wait a moment? No <i>palun</i> is needed, but adding it never hurts.</p>",
           "sound": {
-            "note": "<p>However long the word gets, the stress stays on the first syllable: <i>TA-hak-sin</i>, <i>SOO-vik-sin</i>, <i>SAAK-si-te</i>. Say the <b>ks</b> quickly and keep the ending light.</p><p><i>tähtis</i> (important) has <b>ä</b>, as in <i>cat</i>. <i>tahtis</i> (wanted) has the back <b>a</b> of <i>father</i>. That is the first pair. The second pair is about length again: <i>vana</i> (old) has a short <b>n</b>, <i>vanna</i> (into the bath) a long one.</p>",
+            "note": "<p>However long the word gets, the stress stays on the first syllable: <i>TA-hak-sin</i>, <i>SOO-vik-sin</i>, <i>SAAK-si-te</i>. Say the <b>ks</b> quickly and keep the ending light.</p><p><i>tähtis</i> (important) has <b>ä</b>, as in <i>cat</i>. <i>tahtis</i> (wanted) has the back <b>a</b> of <i>father</i>. That is the first pair. The second pair is about length again: <i>kana</i> (hen) has a short <b>n</b>, <i>kanna!</i> (carry!) a long one.</p>",
             "pairs": [
               {
                 "tag": "s:umlaut",
@@ -5812,12 +5812,12 @@ export const content = {
                 "tag": "s:length",
                 "words": [
                   {
-                    "et": "vana",
-                    "en": "old"
+                    "et": "kana",
+                    "en": "hen"
                   },
                   {
-                    "et": "vanna",
-                    "en": "into the bath"
+                    "et": "kanna",
+                    "en": "carry!"
                   }
                 ]
               }
@@ -12493,8 +12493,6 @@ export const audio = {
   "vahe": "/audio/773a5bba25b0.m4a",
   "vali": "/audio/7f990c01c31b.m4a",
   "valu": "/audio/f6334c8d45c3.m4a",
-  "vana": "/audio/2af500807ad4.m4a",
-  "vanna": "/audio/7adf6b821080.m4a",
   "vari": "/audio/812134253b5b.m4a",
   "varu": "/audio/90900c70a09b.m4a",
   "viiskümmend senti": "/audio/df4b4bea2aa2.m4a",
