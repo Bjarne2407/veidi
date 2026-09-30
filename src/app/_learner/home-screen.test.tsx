@@ -6,6 +6,7 @@ import type { UseProgress } from "@/client/use-progress";
 import { emptyState } from "@/domain/reducer";
 
 import { HomeScreen } from "./home-screen";
+import { resetLastChosenMinutes } from "./use-minutes";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
@@ -26,6 +27,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  resetLastChosenMinutes();
   vi.unstubAllGlobals();
   vi.clearAllMocks();
 });

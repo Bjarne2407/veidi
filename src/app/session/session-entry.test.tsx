@@ -1,14 +1,16 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { authClient } from "@/client/auth-client";
 import type * as SessionControllerModule from "@/client/session-controller";
 import { createSessionController } from "@/client/session-controller";
-import { useProgress } from "@/client/use-progress";
+import { type UseProgress, useProgress } from "@/client/use-progress";
 import { emptyState } from "@/domain/reducer";
 
 import { CONTENT } from "../_learner/content";
+import { HomeScreen } from "../_learner/home-screen";
+import { resetLastChosenMinutes } from "../_learner/use-minutes";
 import { SessionEntry } from "./session-entry";
 
 const push = vi.fn();
@@ -48,6 +50,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  resetLastChosenMinutes();
   vi.unstubAllGlobals();
   vi.clearAllMocks();
 });
@@ -71,6 +74,31 @@ describe("session route", () => {
       content: CONTENT,
     });
     expect(screen.getByRole("button", { name: "Practice these" })).toBeTruthy();
+  });
+
+  it("starts with the minutes picked on home even when saving them failed", async () => {
+    signedIn(false);
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((_url: string, init?: RequestInit) =>
+        init?.method === "PUT"
+          ? Promise.reject(new Error("offline"))
+          : Promise.resolve(Response.json({ minutes: 10, retention: 0.9 })),
+      ),
+    );
+    const home = render(
+      <HomeScreen progress={{ state: emptyState(), isLoaded: true } as UseProgress} />,
+    );
+    fireEvent.click(screen.getByRole("radio", { name: "5 minutes" }));
+    fireEvent.click(screen.getByRole("button", { name: /start/i }));
+    expect(push).toHaveBeenCalledWith("/session");
+    home.unmount();
+    render(<SessionEntry />);
+    await waitFor(() => {
+      expect(createSessionController).toHaveBeenCalledTimes(1);
+    });
+    expect(vi.mocked(createSessionController).mock.calls[0]?.[0].minutes).toBe(5);
   });
 
   it("starts with an open session when that is the saved choice", async () => {

@@ -23,6 +23,15 @@ async function loadSettings(): Promise<Settings> {
   return settingsSchema.parse(await res.json());
 }
 
+// The last length picked in this page life. It wins over a fetch, so the session route
+// starts with what home showed even when the save is still in flight or failed.
+let lastChosen: Minutes | null = null;
+
+/** Test only: forget the choice made in this page life. */
+export function resetLastChosenMinutes(): void {
+  lastChosen = null;
+}
+
 export interface UseMinutes {
   minutes: Minutes;
   /** True once the saved value has arrived (or failed to); until then `minutes` is the default. */
@@ -33,9 +42,9 @@ export interface UseMinutes {
 
 /** The learner's usual session length, kept in `/api/settings`. Shared by home, session and settings. */
 export function useMinutes(): UseMinutes {
-  const [minutes, setLocal] = useState<Minutes>(DEFAULT_SESSION_MINUTES);
-  const [isLoaded, setLoaded] = useState(false);
-  const chosen = useRef(false);
+  const [minutes, setLocal] = useState<Minutes>(lastChosen ?? DEFAULT_SESSION_MINUTES);
+  const [isLoaded, setLoaded] = useState(lastChosen !== null);
+  const chosen = useRef(lastChosen !== null);
   const settings = useRef<Promise<Settings> | null>(null);
 
   useEffect(() => {
@@ -56,6 +65,7 @@ export function useMinutes(): UseMinutes {
 
   const setMinutes = useCallback((next: Minutes) => {
     chosen.current = true;
+    lastChosen = next;
     setLocal(next);
     void (async () => {
       try {

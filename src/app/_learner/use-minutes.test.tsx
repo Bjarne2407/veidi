@@ -2,7 +2,7 @@
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { fromMinutes, toMinutes, useMinutes } from "./use-minutes";
+import { fromMinutes, resetLastChosenMinutes, toMinutes, useMinutes } from "./use-minutes";
 
 /** A fake /api/settings that remembers what was PUT, like the server does. */
 function fakeSettings(initial: { minutes: number | null; retention: number }) {
@@ -25,6 +25,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  resetLastChosenMinutes();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -64,11 +65,27 @@ describe("useMinutes", () => {
     });
 
     first.unmount();
+    resetLastChosenMinutes(); // a page reload forgets the in-memory choice
     const reloaded = renderHook(() => useMinutes());
     expect(reloaded.result.current.minutes).toBe(10);
     await waitFor(() => {
       expect(reloaded.result.current.minutes).toBe(5);
     });
+  });
+
+  it("shows a choice made earlier on this page at once, without waiting for the settings", async () => {
+    fakeSettings({ minutes: 10, retention: 0.9 });
+    const first = renderHook(() => useMinutes());
+    act(() => {
+      first.result.current.setMinutes(5);
+    });
+    first.unmount();
+    const next = renderHook(() => useMinutes());
+    expect(next.result.current).toMatchObject({ minutes: 5, isLoaded: true });
+    await waitFor(() => {
+      expect(fetch).toHaveBeenCalled();
+    });
+    expect(next.result.current.minutes).toBe(5);
   });
 
   it("saves 'open' as null", async () => {
