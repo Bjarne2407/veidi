@@ -455,18 +455,13 @@
         "en": "I'm not working today. I'm studying Estonian. There's an exam tomorrow."
       },
       { "who": "Lucas", "et": "Sa räägid juba hästi.", "en": "You already speak well." },
-      {
-        "who": "Katrin",
-        "et": "Aitäh! Ma lähen nüüd välja.",
-        "en": "Thanks! I'm going out now."
-      },
+      { "who": "Katrin", "et": "Aitäh!", "en": "Thanks!" },
       {
         "who": "Lucas",
         "et": "Oota! Kas see on sinu telefon?",
         "en": "Wait! Is this your phone?"
       },
-      { "who": "Katrin", "et": "Jah! Suur aitäh. Tšau!", "en": "Yes! Thanks a lot. Bye!" },
-      { "who": "Lucas", "et": "Tšau!", "en": "Bye!" },
+      { "who": "Katrin", "et": "Jah! Suur aitäh.", "en": "Yes! Thanks a lot." },
       {
         "who": "Katrin",
         "et": "Lucas, see on Maria. Me õpime koos.",
@@ -474,7 +469,7 @@
       },
       {
         "who": "Lucas",
-        "et": "Tere, Maria! Tulge sisse. Palun istuge.",
+        "et": "Tere, Maria! Tule sisse. Palun istuge.",
         "en": "Hello, Maria! Come in. Please sit down."
       },
       {
@@ -500,7 +495,7 @@
         "answer": 1
       },
       {
-        "q": "What does Katrin almost leave behind?",
+        "q": "What does Lucas find?",
         "options": ["Her bag", "Her dictionary", "Her phone"],
         "answer": 2
       },

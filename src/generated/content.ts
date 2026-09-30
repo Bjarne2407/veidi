@@ -806,8 +806,8 @@ export const content = {
           },
           {
             "who": "Liis",
-            "et": "Kuidas … läheb?",
-            "en": "How's … it going?"
+            "et": "Kuidas läheb?",
+            "en": "(slowly) How's it going?"
           },
           {
             "who": "Sam",
@@ -3318,8 +3318,8 @@ export const content = {
           },
           {
             "who": "Katrin",
-            "et": "Aitäh! Ma lähen nüüd välja.",
-            "en": "Thanks! I'm going out now."
+            "et": "Aitäh!",
+            "en": "Thanks!"
           },
           {
             "who": "Lucas",
@@ -3328,13 +3328,8 @@ export const content = {
           },
           {
             "who": "Katrin",
-            "et": "Jah! Suur aitäh. Tšau!",
-            "en": "Yes! Thanks a lot. Bye!"
-          },
-          {
-            "who": "Lucas",
-            "et": "Tšau!",
-            "en": "Bye!"
+            "et": "Jah! Suur aitäh.",
+            "en": "Yes! Thanks a lot."
           },
           {
             "who": "Katrin",
@@ -3343,7 +3338,7 @@ export const content = {
           },
           {
             "who": "Lucas",
-            "et": "Tere, Maria! Tulge sisse. Palun istuge.",
+            "et": "Tere, Maria! Tule sisse. Palun istuge.",
             "en": "Hello, Maria! Come in. Please sit down."
           },
           {
@@ -3377,7 +3372,7 @@ export const content = {
             "answer": 1
           },
           {
-            "q": "What does Katrin almost leave behind?",
+            "q": "What does Lucas find?",
             "options": [
               "Her bag",
               "Her dictionary",
@@ -3888,7 +3883,7 @@ export const content = {
           "situation": "At a clothes stall at the market you look through hats, scarves and shoes, ask about colours and say what fits and what doesn't.",
           "grammar": "<p>Colours are adjectives, so everything from lesson 2 applies: <i>Müts on punane.</i> The hat is red. <i>punane müts</i>, a red hat.</p><p>Many colours end in <b>-ne</b>. Their stem form ends in <b>-se</b>, and the plural in <b>-sed</b>:</p><table><tr><td><i>punane</i></td><td><i>punase</i></td><td><i>punased</i></td><td>red</td></tr><tr><td><i>sinine</i></td><td><i>sinise</i></td><td><i>sinised</i></td><td>blue</td></tr><tr><td><i>roheline</i></td><td><i>rohelise</i></td><td><i>rohelised</i></td><td>green</td></tr><tr><td><i>kollane</i></td><td><i>kollase</i></td><td><i>kollased</i></td><td>yellow</td></tr></table><p>The others you learn as pairs, like any word: <i>must, musta</i> (black), <i>valge, valge</i> (white), <i>hall, halli</i> (grey), <i>pruun, pruuni</i> (brown). Plural: <i>mustad</i>, <i>valged</i>, <i>hallid</i>, <i>pruunid</i>.</p><p>Clothes work the same way: <i>särk, särgi</i> (shirt), <i>kleit, kleidi</i> (dress), <i>müts, mütsi</i> (hat), <i>king, kinga</i> (shoe), <i>sokk, soki</i> (sock), <i>jope, jope</i> (jacket). So a pair of black shoes is <i>mustad kingad</i>.</p><p>To ask about a colour, say <b>Mis värvi see on?</b>, what colour is it. <i>värv</i> is colour; take <i>mis värvi</i> as a chunk for now. To offer a choice, put <b>või</b> (or) in between: <i>Hall või pruun?</i></p>",
           "sound": {
-            "note": "<p>Keep the Estonian <b>r</b> a quick tap or roll of the tongue tip, as in <i>roheline</i>, <i>pruun</i> and <i>särk</i>. The English r, with the tongue pulled back, can sound like <b>l</b> to Estonian ears. The first pair differs only in <b>r</b> against <b>l</b>.</p><p><i>hall</i> (grey) has a back <b>a</b>, as in <i>father</i>. Open the mouth wide and push the tongue forward, and you get <b>ä</b>, as in <i>cat</i>, and a different word. That is the second pair.</p>",
+            "note": "<p>Keep the Estonian <b>r</b> a quick tap or roll of the tongue tip, as in <i>roheline</i>, <i>pruun</i> and <i>särk</i>. The English r, with the tongue pulled back, can sound unclear to Estonian ears. The first pair differs only in <b>r</b> against <b>l</b>.</p><p><i>hall</i> (grey) has a back <b>a</b>, as in <i>father</i>. Open the mouth wide and push the tongue forward, and you get <b>ä</b>, as in <i>cat</i>, and a different word. That is the second pair.</p>",
             "pairs": [
               {
                 "tag": "s:r-sound",
@@ -6016,8 +6011,9 @@ export const content = {
             },
             {
               "id": "c07-3-07",
-              "et": "Kas täna on vaba laud?",
+              "et": "Kas teil on täna vaba laud?",
               "en": "Is there a free table today?",
+              "note": "A chunk. Literally: do you have a free table today? teil means at you (polite); unit 9 shows how Estonian says have.",
               "cloze": "laud",
               "hint": "table",
               "tags": [
@@ -6027,8 +6023,9 @@ export const content = {
               ],
               "words": [
                 "kas",
-                "täna",
+                "teie",
                 "olema",
+                "täna",
                 "vaba",
                 "laud"
               ]
@@ -6085,7 +6082,7 @@ export const content = {
           },
           {
             "who": "Aisha",
-            "et": "Tere! Kas täna on vaba laud?",
+            "et": "Tere! Kas teil on täna vaba laud?",
             "en": "Hello! Is there a free table today?"
           },
           {
@@ -10372,7 +10369,7 @@ export const content = {
           },
           {
             "who": "Priya",
-            "et": "Kahjuks töötan ma reedel õhtul.",
+            "et": "Kahjuks töötan ma reede õhtul.",
             "en": "Unfortunately I work on Friday evening."
           },
           {
@@ -10408,7 +10405,7 @@ export const content = {
           {
             "who": "Siim",
             "et": "Siis on kino minu kingitus!",
-            "en": "Then the cinema is my present!"
+            "en": "Then the movie's on me!"
           },
           {
             "who": "Priya",
@@ -11639,7 +11636,7 @@ export const content = {
           {
             "who": "Mart",
             "et": "Minu õel on laupäeval sünnipäev.",
-            "en": "My sister has her birthday on Saturday."
+            "en": "It's my sister's birthday on Saturday."
           },
           {
             "who": "Hana",
@@ -11936,8 +11933,8 @@ export const audio = {
   "Kas te räägite inglise keelt?": "/audio/143e1734641a.m4a",
   "Kas te saaksite aeglasemalt rääkida?": "/audio/4f0a74cd51a7.m4a",
   "Kas te saaksite natuke oodata?": "/audio/e480a0455f3e.m4a",
+  "Kas teil on täna vaba laud?": "/audio/01687736aaf7.m4a",
   "Kas teile meeldib Eesti?": "/audio/a7f86d10cdc2.m4a",
-  "Kas täna on vaba laud?": "/audio/aaeddd7bab42.m4a",
   "Kass on laua all.": "/audio/475fad21234b.m4a",
   "Kell on juba pool üksteist!": "/audio/ba2d7f9bc34d.m4a",
   "Kell on kolm.": "/audio/6f8dcdda4c3c.m4a",
@@ -12522,7 +12519,7 @@ export const dialogueAudio = {
     "/audio/779dfe6fae9f.m4a",
     "/audio/de75066e9f01.m4a",
     "/audio/39a152ec748e.m4a",
-    "/audio/18246ee7f01a.m4a",
+    "/audio/5827d6950164.m4a",
     "/audio/5e36b99ae58d.m4a",
     "/audio/5349459e089c.m4a",
     "/audio/f7eb89877a34.m4a",
@@ -12565,12 +12562,11 @@ export const dialogueAudio = {
     "/audio/612b03785b48.m4a",
     "/audio/22a8e091a021.m4a",
     "/audio/feaa573d7fba.m4a",
-    "/audio/69b642b70be6.m4a",
+    "/audio/4e076419dc92.m4a",
     "/audio/838fe72aeca6.m4a",
-    "/audio/f0527c6b432f.m4a",
-    "/audio/f70a1ff688e3.m4a",
+    "/audio/9976f877ab23.m4a",
     "/audio/25a6da012fee.m4a",
-    "/audio/3b7ac86080c1.m4a",
+    "/audio/27926b75c835.m4a",
     "/audio/22ec31cd2e89.m4a",
     "/audio/526da07bc182.m4a"
   ],
@@ -12604,7 +12600,7 @@ export const dialogueAudio = {
   ],
   "u07-dialogue": [
     "/audio/ff661e1d8800.m4a",
-    "/audio/917011f1d6dd.m4a",
+    "/audio/757ae5e7e046.m4a",
     "/audio/d3a76e47f3c2.m4a",
     "/audio/1abec7f2e656.m4a",
     "/audio/d952a69e46ee.m4a",
@@ -12671,7 +12667,7 @@ export const dialogueAudio = {
     "/audio/c62dd0f44e7e.m4a",
     "/audio/82d0fc7da6c7.m4a",
     "/audio/8f8ad90dc2b6.m4a",
-    "/audio/51ef5fa1bbd5.m4a",
+    "/audio/59f34b81fef2.m4a",
     "/audio/bf2a07e48c90.m4a",
     "/audio/075750593ade.m4a",
     "/audio/7cb9c4b9faea.m4a",

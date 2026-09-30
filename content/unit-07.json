@@ -483,12 +483,13 @@
         },
         {
           "id": "c07-3-07",
-          "et": "Kas täna on vaba laud?",
+          "et": "Kas teil on täna vaba laud?",
           "en": "Is there a free table today?",
+          "note": "A chunk. Literally: do you have a free table today? teil means at you (polite); unit 9 shows how Estonian says have.",
           "cloze": "laud",
           "hint": "table",
           "tags": ["g:questions", "t:food-drink", "t:phone-messages"],
-          "words": ["kas", "täna", "olema", "vaba", "laud"]
+          "words": ["kas", "teie", "olema", "täna", "vaba", "laud"]
         },
         {
           "id": "c07-3-08",
@@ -524,7 +525,7 @@
       { "who": "Mart", "et": "Kohvik Kuu, tere!", "en": "Café Kuu, hello!" },
       {
         "who": "Aisha",
-        "et": "Tere! Kas täna on vaba laud?",
+        "et": "Tere! Kas teil on täna vaba laud?",
         "en": "Hello! Is there a free table today?"
       },
       { "who": "Mart", "et": "Jah, on. Mitu inimest?", "en": "Yes, there is. How many people?" },
