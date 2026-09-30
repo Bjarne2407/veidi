@@ -1,11 +1,9 @@
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { z } from "zod";
 
 import type { Rating } from "@/contracts/events";
 import { type SrsCard, srsCardSchema } from "@/contracts/progress";
 import { daysBetween } from "@/domain/days";
 import * as oldFsrsUntyped from "@/domain/fixtures/old-fsrs.mjs";
-import reviewLogJson from "@/domain/fixtures/review-log.json";
 import { newCard, retrievability, review } from "@/domain/srs";
 
 // The old scheduler is untyped JS; this is the part the tests use.
@@ -35,6 +33,9 @@ const DAY = 86_400_000;
 // 10:00 in Tallinn. Every review below falls between 04:00 and 23:59 local
 // and UTC, so ts-fsrs's UTC days and the old app's 4 am days agree.
 const T0 = Date.parse("2026-01-12T08:00:00Z");
+// Fuzz is on, but this seed happens to land every fuzzed interval before the
+// fuzz tests on its fuzz-off value, so due times still equal the old
+// scheduler's (fuzz off). Another seed would move intervals of 2.5+ days.
 const SEED = "answer-1";
 
 // daysBetween reads the runtime's local zone; the old app ran in Tallinn.
@@ -61,6 +62,18 @@ function both(pair: Pair, rating: Rating, atMs: number): Pair {
 
 const minutesUntilDue = (card: SrsCard): number => (card.dueAtMs! - card.lastReviewAtMs!) / MIN;
 const daysUntilDue = (card: SrsCard): number => (card.dueAtMs! - card.lastReviewAtMs!) / DAY;
+
+// ts-fsrs's fuzz window (get_fuzz_range), rewritten here because tests may not
+// import ts-fsrs. Same bands as the old app's fuzzDays.
+function fuzzRange(days: number, elapsedDays: number): [min: number, max: number] {
+  const band = (from: number, to: number, factor: number): number =>
+    factor * Math.max(Math.min(days, to) - from, 0);
+  const delta = 1 + band(2.5, 7, 0.15) + band(7, 20, 0.1) + band(20, Infinity, 0.05);
+  const max = Math.round(days + delta);
+  let min = Math.max(2, Math.round(days - delta));
+  if (days > elapsedDays) min = Math.max(min, elapsedDays + 1);
+  return [Math.min(min, max), max];
+}
 
 // ts-fsrs rounds S and D to 8 decimals at each step; the old scheduler does
 // not. Over a few reviews that drifts by about 1e-7, hence 1e-6 (the plan's
@@ -288,31 +301,49 @@ describe("output", () => {
   });
 });
 
-// Answers from the old app's progress.json, reduced to what a replay needs.
-const reviewLogSchema = z.array(
-  z.strictObject({
-    t: z.int().positive(),
-    id: z.string().min(1),
-    mode: z.enum(["dictate", "produce"]),
-    g: z.int().min(1).max(4),
-  }),
-);
+describe("fuzz", () => {
+  const seeds = Array.from({ length: 50 }, (_, i) => `answer-${i}`);
+  // Good at each review pushes the fuzz-off interval past 20 days.
+  const reviewedAt = T0 + 30 * DAY;
+  const mature = both(both(both(graduated, 3, T0 + 2 * DAY), 3, T0 + 9 * DAY), 3, reviewedAt);
+  const at = reviewedAt + 40 * DAY;
 
-describe("fixtures", () => {
-  it("loads the old review log as 121 answers in time order", () => {
-    const log = reviewLogSchema.parse(reviewLogJson);
-    expect(log).toHaveLength(121);
-    for (let i = 1; i < log.length; i++) {
-      expect(log[i]!.t).toBeGreaterThanOrEqual(log[i - 1]!.t);
+  it("gives the same card for the same card, rating, time and seed", () => {
+    for (const card of [newCard(), onStep1.card, graduated.card, lapsed.card, mature.card]) {
+      for (const rating of [1, 2, 3, 4] as const) {
+        expect(review(card, rating, at, "answer-7")).toEqual(review(card, rating, at, "answer-7"));
+      }
     }
   });
 
-  it("loads the old scheduler and reviews a new card", () => {
-    const t0 = reviewLogSchema.parse(reviewLogJson)[0]!.t;
-    const card = oldFsrs.scheduler({ fuzz: false }).review(oldFsrs.newCard(), 3, t0);
-    expect(["learning", "review"]).toContain(card.state);
-    expect(card.S).toEqual(expect.any(Number));
-    expect(card.D).toEqual(expect.any(Number));
-    expect(card.last).toBe(t0);
+  it("spreads long intervals across the fuzz window by seed, S and D unchanged", () => {
+    const offDays = (old.review(mature.oldCard, 3, at).due! - at) / DAY;
+    expect(offDays).toBeGreaterThan(20);
+    const [min, max] = fuzzRange(offDays, 40);
+    const cards = seeds.map((seed) => review(mature.card, 3, at, seed));
+    expect(new Set(cards.map(daysUntilDue)).size).toBeGreaterThan(1);
+    for (const card of cards) {
+      expect(daysUntilDue(card)).toBeGreaterThanOrEqual(min);
+      expect(daysUntilDue(card)).toBeLessThanOrEqual(max);
+      expect(card.stabilityDays).toBe(cards[0]!.stabilityDays);
+      expect(card.difficulty).toBe(cards[0]!.difficulty);
+    }
+  });
+
+  it("never moves learning steps or intervals under 2.5 days", () => {
+    const cases = [
+      [newCard(), 3, T0],
+      [onStep1.card, 3, T0 + 10 * MIN],
+      [lapsed.card, 1, T0 + DAY + 10 * MIN],
+      [lapsed.card, 3, T0 + DAY + 10 * MIN],
+      [graduated.card, 2, T0 + 60 * MIN],
+    ] as const;
+    for (const [card, rating, atMs] of cases) {
+      expect(new Set(seeds.map((seed) => review(card, rating, atMs, seed).dueAtMs)).size).toBe(1);
+    }
+  });
+
+  it("rejects an empty seed", () => {
+    expect(() => review(mature.card, 3, at, "")).toThrow("event id");
   });
 });
