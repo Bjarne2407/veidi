@@ -1,9 +1,20 @@
 // pnpm content:check: validate content/ without network or writes.
+import { unitSchema } from "@/contracts/content";
+
+import { checkIds, countNewIds, loadLock } from "./ids";
 import { loadContent } from "./load";
 import { validateContent } from "./validate";
 
 const { units, tags } = loadContent();
 const errors = validateContent(units, tags);
+
+if (errors.length === 0) {
+  const parsed = units.map((u) => unitSchema.parse(u.data));
+  const lock = loadLock();
+  errors.push(...checkIds(lock, parsed));
+  const fresh = countNewIds(lock, parsed);
+  if (fresh > 0) console.log(`note: ${fresh} new id(s), run content:build to lock`);
+}
 
 if (errors.length > 0) {
   console.error(`${errors.length} error(s):`);
