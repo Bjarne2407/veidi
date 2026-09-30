@@ -30,7 +30,7 @@ export function LeaveSessionSheet({
     <Sheet
       trigger={trigger}
       title="End the session?"
-      description={`You're ${String(minutes)} minutes in. Everything you answered is saved, and today still counts for your streak.`}
+      description={`You're ${minutes === 1 ? "1 minute" : `${String(minutes)} minutes`} in. Everything you answered is saved, and today still counts for your streak.`}
       {...(theme ? { theme } : {})}
     >
       <div className="mt-3 flex flex-col gap-3">

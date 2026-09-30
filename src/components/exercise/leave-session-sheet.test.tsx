@@ -8,11 +8,16 @@ import { LeaveSessionSheet } from "./leave-session-sheet";
 
 afterEach(cleanup);
 
-async function openSheet() {
+async function openSheet(minutes = 6) {
   const onEnd = vi.fn();
   const onStay = vi.fn();
   render(
-    <LeaveSessionSheet trigger={<Button>Open</Button>} minutes={6} onEnd={onEnd} onStay={onStay} />,
+    <LeaveSessionSheet
+      trigger={<Button>Open</Button>}
+      minutes={minutes}
+      onEnd={onEnd}
+      onStay={onStay}
+    />,
   );
   expect(screen.queryByRole("dialog")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Open" }));
@@ -35,6 +40,15 @@ describe("leave session sheet", () => {
     ).toBeTruthy();
     expect(within(dialog).getByRole("button", { name: "Keep going" })).toBeTruthy();
     expect(within(dialog).getByRole("button", { name: "End session" })).toBeTruthy();
+  });
+
+  it("says 1 minute in the singular", async () => {
+    const { dialog } = await openSheet(1);
+    expect(
+      within(dialog).getByText(
+        "You're 1 minute in. Everything you answered is saved, and today still counts for your streak.",
+      ),
+    ).toBeTruthy();
   });
 
   it("closes and calls onStay from Keep going", async () => {
