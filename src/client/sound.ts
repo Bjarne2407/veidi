@@ -67,6 +67,8 @@ export interface Kannel {
   playTap: () => void;
   playFlowerDrop: () => void;
   playChord: () => void;
+  /** Start a new session: the next right answer plays D4 again. */
+  resetRun: () => void;
 }
 
 function defaultContext(): AudioContext | undefined {
@@ -137,6 +139,9 @@ export function createKannel(options: KannelOptions): Kannel {
   let taps = 0;
   return {
     unlock,
+    resetRun() {
+      run = 0;
+    },
     playAnswer(result) {
       const answer = nextAnswer(run, result);
       run = answer.run;

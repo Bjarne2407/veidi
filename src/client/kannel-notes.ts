@@ -31,7 +31,7 @@ export const FLOWER_DROP_INDICES = [5, 3, 1] as const;
 /** Scale indices of the four-note session-end chord, rolled. */
 export const CHORD_INDICES = [0, 2, 3, 5] as const;
 
-/** A tap on the penguin plays B, D5 or E5 in turn; `count` is taps so far, from 1. */
+/** A tap on the penguin plays D5, E5 or B in turn; `count` is taps so far, from 1. */
 export function tapNote(count: number): number {
   return SCALE[4 + (count % 3)] ?? SCALE[4];
 }

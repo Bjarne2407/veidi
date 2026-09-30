@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { nextAnswer, SCALE, WRONG_NOTE } from "@/client/kannel-notes";
+import { nextAnswer, SCALE, tapNote, WRONG_NOTE } from "@/client/kannel-notes";
 import { createKannel, renderString } from "@/client/sound";
 
 const SAMPLE_RATE = 8000;
@@ -126,6 +126,12 @@ describe("kannel note sequence", () => {
   });
 });
 
+describe("tap notes", () => {
+  it("cycles D5, E5, B from the first tap", () => {
+    expect([1, 2, 3, 4].map(tapNote)).toEqual([587.33, 659.25, 493.88, 587.33]);
+  });
+});
+
 describe("kannel playback", () => {
   it("plays the rising notes through the audio graph and resets on wrong", () => {
     const { kannel, started, pitch } = setup();
@@ -142,6 +148,23 @@ describe("kannel playback", () => {
     expect(started.length).toBe(12);
     // D4, E4, F sharp 4 and the thud: one buffer each.
     expect(createBuffer).toHaveBeenCalledTimes(4);
+  });
+
+  it("starts the climb again from D4 after resetRun", () => {
+    const { kannel, started, pitch } = setup();
+    kannel.playAnswer("right");
+    kannel.playAnswer("right");
+    kannel.resetRun();
+    kannel.playAnswer("right");
+    expect([0, 1, 2].map(pitch)).toEqual([293.66, 329.63, 293.66]);
+    expect(started).toHaveLength(3);
+  });
+
+  it("plays taps quietly, cycling D5, E5, B", () => {
+    const { kannel, started, pitch } = setup();
+    for (let i = 0; i < 4; i++) kannel.playTap();
+    expect(started.map((s) => s.gain)).toEqual([0.18, 0.18, 0.18, 0.18]);
+    expect([0, 1, 2, 3].map(pitch)).toEqual([587.33, 659.25, 493.88, 587.33]);
   });
 
   it("makes the wrong sound quieter than a right one", () => {
