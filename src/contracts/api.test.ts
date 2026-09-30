@@ -68,8 +68,43 @@ const samples: [string, z.ZodType, unknown][] = [
     {
       exportedAt: iso,
       user: { id: "usr_1", email: "learner@example.com", isGuest: false, createdAt: iso },
+      invite: { code: "k3x9", label: "Erasmus group" },
       settings: { minutes: 5, retention: 0.9 },
       events: [event],
+      reports: [
+        {
+          id: uuidv7(),
+          itemId: "u01-2-03",
+          category: "estonian",
+          note: "Sounds unnatural.",
+          context: { itemId: "u01-2-03", path: "/session", appVersion: "3a09fd4" },
+          createdAt: iso,
+          resolvedAt: null,
+        },
+        {
+          id: uuidv7(),
+          itemId: null,
+          category: "bug",
+          note: "",
+          context: { path: "/", appVersion: "3a09fd4" },
+          createdAt: iso,
+          resolvedAt: iso,
+        },
+      ],
+      sessions: [{ createdAt: iso, lastUsedAt: iso, expiresAt: iso }],
+    },
+  ],
+  [
+    "GET /api/export response, guest with nothing extra",
+    exportResponseSchema,
+    {
+      exportedAt: iso,
+      user: { id: "usr_2", email: null, isGuest: true, createdAt: iso },
+      invite: null,
+      settings: null,
+      events: [],
+      reports: [],
+      sessions: [],
     },
   ],
   ["DELETE /api/account response", deleteAccountResponseSchema, { isDeleted: true }],
@@ -123,6 +158,23 @@ describe("api schemas", () => {
       context: { path: "/", appVersion: "x" },
     };
     expect(() => postReportRequestSchema.parse(body)).toThrow();
+  });
+
+  it.each([
+    ["token", "tok_secret"],
+    ["ipAddress", "203.0.113.7"],
+    ["userAgent", "Mozilla/5.0"],
+  ])("rejects an exported session carrying %s", (key, value) => {
+    const body = {
+      exportedAt: iso,
+      user: { id: "usr_1", email: null, isGuest: true, createdAt: iso },
+      invite: null,
+      settings: null,
+      events: [],
+      reports: [],
+      sessions: [{ createdAt: iso, lastUsedAt: iso, expiresAt: iso, [key]: value }],
+    };
+    expect(() => exportResponseSchema.parse(body)).toThrow();
   });
 
   it("defaults a new invite to one use", () => {
