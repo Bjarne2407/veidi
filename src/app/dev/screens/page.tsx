@@ -7,6 +7,7 @@ import { ClozeCardDemo } from "@/components/exercise/cloze-card-demo";
 import { DialogueCardDemo } from "@/components/exercise/dialogue-card-demo";
 import { DialogueLine } from "@/components/exercise/dialogue-line";
 import { DictationCardDemo } from "@/components/exercise/dictation-card-demo";
+import { LeaveSessionSheetDemo } from "@/components/exercise/leave-session-sheet-demo";
 import { LessonIntroDemo } from "@/components/exercise/lesson-intro-demo";
 import { SoundDrillCardDemo } from "@/components/exercise/sound-drill-card-demo";
 import { TypingCardDemo } from "@/components/exercise/typing-card-demo";
@@ -19,9 +20,18 @@ export const metadata: Metadata = {
 };
 
 const THEMES = ["light", "dark"] as const;
+type Theme = (typeof THEMES)[number];
 
 /** One screen state, shown in a light and a dark wrapper at phone width. */
-function ScreenState({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function ScreenState({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode | ((theme: Theme) => ReactNode);
+}) {
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className="text-ink px-4 pt-4 text-xl font-bold">
@@ -31,7 +41,9 @@ function ScreenState({ id, title, children }: { id: string; title: string; child
         {THEMES.map((theme) => (
           <div key={theme} data-theme={theme} className="bg-paper text-ink p-4">
             <h3 className="mb-3 font-semibold capitalize">{theme}</h3>
-            <div className="mx-auto max-w-93.75">{children}</div>
+            <div className="mx-auto max-w-93.75">
+              {typeof children === "function" ? children(theme) : children}
+            </div>
           </div>
         ))}
       </div>
@@ -166,6 +178,14 @@ function DialogueStates() {
   );
 }
 
+function LeaveSessionStates() {
+  return (
+    <ScreenState id="leave-session" title="Leave-session sheet (open it with the button)">
+      {(theme) => <LeaveSessionSheetDemo theme={theme} />}
+    </ScreenState>
+  );
+}
+
 export default async function ScreensPage() {
   await connection();
   if (env.DEPLOY_ENV === "production") notFound();
@@ -179,6 +199,7 @@ export default async function ScreensPage() {
       <ClozeAndDictationStates />
       <SoundDrillStates />
       <DialogueStates />
+      <LeaveSessionStates />
     </main>
   );
 }
