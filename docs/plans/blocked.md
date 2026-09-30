@@ -68,7 +68,7 @@ State: decided: b, cut Katrin's goodbye so Maria arrives while she is there; Luc
 Question: The privacy policy and Impressum text are drafts written from `docs/legal.md`; no mockup has legal copy. Does the wording hold?
 Options: a) Bjarne reviews both pages before Friday; b) ship as is.
 Recommendation: a. `/privacy` has one section per item of the Legal checklist (ids listed in the PR body); `/impressum` shows `{{OPERATOR_NAME}}` etc. until the env values are set.
-State: open, left for Bjarne to review before Friday (decision session 2026-09-30). Add to the review: the privacy text on stored progress must mention the per-event UTC offset (A15). Impressum values are set as env vars at hosting (plan 19).
+State: decided: a, reviewed section by section in the legal review session; text changes handed to the orchestrator as pr/legal-review (scope `legal`). New or changed rows: P9, A2, A4, A6 (under review), L4, L8–L11. Impressum values given, set as env at hosting (plan 19), never committed. Only open part: the email provider, which the recipients and retention text depend on (entry below). (Bjarne, 2026-09-30)
 
 ## 15 legal-pwa · 2026-09-30 05:10
 Question: Step 4 says noindex "while `signup_mode` is `invite`", but reading `app_settings` from the root layout doesn't work in the Worker yet. First OpenNext can't bundle `pg` ("Could not resolve pg-cloudflare", fixable with `serverExternalPackages` in `next.config.ts`). Then every second request hangs and is cancelled ("the Worker's code had hung"), because `src/server/db/client.ts` keeps one `pg` Pool across requests. Plan 19 swaps the driver. Plan 07's `src/server/access.ts` (reads `signup_mode`) isn't merged either.
@@ -267,3 +267,9 @@ Question: PR #36 (A15): the frozen `SrsCard` has no field for the last review's 
 Options: accept (pinned in srs.ts header and the test "reads the last review at the new answer's offset"); add `lastReviewOffsetMin` to `srsCardSchema` (another contract change while 05 builds on it).
 Recommendation: accept.
 State: decided: accept, no further contract change. (Bjarne, 2026-09-30)
+
+## 15 legal-review email-provider · 2026-09-30 12:26
+Question: Bjarne wants a designed code email (HTML, with the penguin). Brevo adds an open-tracking pixel to HTML transactional mail that can't be switched off (only anonymised), which clashes with "no tracking" (German DPAs treat email pixels as needing consent). Separately, hello@veidi.app needs a real mailbox so Bjarne can reply as that address from Outlook or Apple Mail.
+Options: sending: a) Scaleway TEM (French, EU only, no tracking feature, 300/month free then €0.25 per 1,000); b) Lettermint (Dutch, EU, no tracking on free, €10/month above 300); c) Brevo with anonymous tracking, disclosed. Mailbox: a) mailbox.org Standard (German, €4/month, IMAP/SMTP); b) Migadu, Fastmail, Proton; c) Cloudflare Email Routing only (forward, can't send as hello@). Penguin embedded as an inline CID image, never loaded from a server.
+Recommendation: Scaleway TEM from a subdomain (e.g. mail.veidi.app) plus mailbox.org Standard. No US company then touches users' email addresses or reports; A6 and `src/server/mail.ts` change, and the privacy recipients and retention text name both.
+State: open, Bjarne deciding. Needed before plan 19's hosting session.

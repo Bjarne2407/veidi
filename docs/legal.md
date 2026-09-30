@@ -10,10 +10,10 @@ household exemption for an app used by others); the competent authority is
 the data protection authority of Bjarne's German Land.
 
 **Before Friday (friends phase):**
-- [ ] **Impressum** (§18 MStV, §5 DDG as a precaution): full name,
+- [ ] **Impressum** (§18 (1) MStV, §5 DDG as a precaution; no §18 (2) block, L10): full name,
       Bjarne's own flat in Germany (decided; safer than his parents' place
       since he may move within two years; update the page when he does),
-      email at veidi.app. No phone needed.
+      hello@veidi.app. No phone needed.
 - [ ] **Privacy policy** (GDPR Art. 13): controller and contact; per
       purpose and legal basis: account, login codes, learning events incl.
       typed answers (6(1)(b)), security logs and abuse prevention (6(1)(f)),
@@ -42,7 +42,10 @@ the data protection authority of Bjarne's German Land.
       legally permitted.
 - [ ] Breach runbook, one paragraph: 72 hours to the authority, when to
       tell users, keep a record.
-- [ ] Server logs kept 30 days at most.
+- [ ] Server logs kept 30 days at most (Workers Logs: 3 days, L9).
+- [ ] Backups: decide on Neon Launch with daily snapshots (A2).
+- [ ] Error monitoring with a free hosted tool (L9); name it in the privacy
+      policy before it goes live.
 
 **Not applicable now:** BFSG accessibility law (private, free, no consumer
 contracts). AI Act Art. 50 (pre-generated exercises aren't "matters of
