@@ -1,7 +1,7 @@
 // Shared by the stats and planner tests: a two-unit content fixture with ten
-// live items in unit 1 (so 70% is exactly 7), a fixed clock and builders for
-// hand-made progress states.
-import type { Content, Item } from "@/contracts/content";
+// live items in unit 1 (so 70% is exactly 7), a unit 1 dialogue, sound pairs,
+// a fixed clock and builders for hand-made progress states.
+import type { Content, Item, SoundPair } from "@/contracts/content";
 import type { CardState, DayState, ProgressState } from "@/contracts/progress";
 import { emptyState } from "@/domain/reducer";
 
@@ -14,14 +14,34 @@ const item = (id: string, fields: Partial<Item> = {}): Item => ({
   ...fields,
 });
 
-const lesson = (id: string, items: Item[]): Content["units"][number]["lessons"][number] => ({
+const lesson = (
+  id: string,
+  items: Item[],
+  pairs?: SoundPair[],
+): Content["units"][number]["lessons"][number] => ({
   id,
   title: `Lesson ${id}`,
   situation: "Somewhere",
   grammar: "<p>none</p>",
+  ...(pairs ? { sound: { note: "<p>Listen.</p>", pairs } } : {}),
   items,
   shadow: [],
 });
+
+const pair = (tag: string, a: string, b: string): SoundPair => ({
+  tag,
+  words: [
+    { et: a, en: `en ${a}` },
+    { et: b, en: `en ${b}` },
+  ],
+});
+
+// u01-1 has a vowel-length and a vowel pair; u01-2 repeats the length pair and adds one.
+export const SOUND_PAIRS = {
+  sada: pair("s:length", "sada", "saada"),
+  kala: pair("s:vowel", "kala", "kola"),
+  lina: pair("s:length", "lina", "linna"),
+};
 
 export const UNIT1_ITEMS = Array.from({ length: 10 }, (_, n) => `u01-w${n}`);
 
@@ -37,26 +57,46 @@ export const PLANNER_CONTENT: Content = {
           UNIT1_ITEMS.slice(0, 5).map((id) =>
             item(id, { tags: ["g:greeting", "t:people"], words: [id] }),
           ),
+          [SOUND_PAIRS.sada, SOUND_PAIRS.kala],
         ),
-        lesson("u01-2", [
-          ...UNIT1_ITEMS.slice(5).map((id) => item(id, { tags: ["g:case"], words: [id] })),
-          item("u01-gone", { removed: true, words: ["gone"] }),
-        ]),
+        lesson(
+          "u01-2",
+          [
+            ...UNIT1_ITEMS.slice(5, 9).map((id) => item(id, { tags: ["g:case"], words: [id] })),
+            item("u01-w9", { tags: ["g:case", "s:length"], words: ["u01-w9"] }),
+            item("u01-gone", { removed: true, words: ["gone"] }),
+          ],
+          [SOUND_PAIRS.sada, SOUND_PAIRS.lina],
+        ),
       ],
+      dialogue: {
+        id: "u01-dialogue",
+        title: "Meeting",
+        lines: [{ who: "A", et: "Tere!", en: "Hello!" }],
+        questions: [],
+      },
     },
     {
       unit: 2,
       title: "Unit 2",
       goal: "Order coffee",
       lessons: [
-        lesson(
-          "u02-1",
-          ["u02-kohv", "u02-tee", "u02-vesi"].map((id) => item(id, { tags: ["t:food"] })),
-        ),
+        lesson("u02-1", [
+          item("u02-kohv", { tags: ["t:food"] }),
+          item("u02-tee", { tags: ["t:food"] }),
+          item("u02-vesi", { tags: ["t:food"], cloze: "vesi", hint: "water" }),
+        ]),
       ],
     },
   ],
-  tags: { "g:greeting": "Greetings", "g:case": "Cases", "t:people": "People", "t:food": "Food" },
+  tags: {
+    "g:greeting": "Greetings",
+    "g:case": "Cases",
+    "t:people": "People",
+    "t:food": "Food",
+    "s:length": "Vowel length",
+    "s:vowel": "Vowels",
+  },
 };
 
 // 2026-09-30 12:00 UTC: 15:00 in Tallinn (+180), so today is 2026-09-30.
