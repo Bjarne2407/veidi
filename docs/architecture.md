@@ -93,7 +93,10 @@ the engineering rules are in `docs/standards.md`.
   both limits without code changes.
 - DB driver: Neon serverless driver (HTTP for single queries, WebSocket
   pool for transactions such as the guest merge).
-- Email: Brevo HTTP API via `fetch` (no SMTP from Workers).
+- Email: Brevo HTTP API via `fetch` (no SMTP from Workers), sender
+  hello@veidi.app, anonymous tracking, log retention 1 month. The inbox for
+  hello@ is mailbox.org; MX to mailbox.org, one SPF record naming both,
+  DKIM for each (A6).
 - Test locally with the OpenNext Workers preview, not only `next dev`;
   behaviour can differ. New Next.js security releases may reach OpenNext a
   few days later; check its release notes when bumping.

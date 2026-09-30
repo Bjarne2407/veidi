@@ -18,7 +18,7 @@ the data protection authority of Bjarne's German Land.
       purpose and legal basis: account, login codes, learning events incl.
       typed answers (6(1)(b)), security logs and abuse prevention (6(1)(f)),
       admin statistics and reports (6(1)(f)); recipients Cloudflare, Neon,
-      Brevo; US transfer only for the app host if it's a US company (EU-US
+      Brevo, mailbox.org (the hello@ inbox); US transfer only for the app host if it's a US company (EU-US
       Data Privacy Framework); retention
       (see `docs/architecture.md`, Retention); rights (Arts. 15–21, objection, complaint to an
       authority); email required for an account; no automated decisions;
