@@ -112,7 +112,12 @@ async function realFetchWav(text: string, speaker: string): Promise<Uint8Array> 
   if (!type.startsWith("audio/")) {
     throw new Error(`expected audio, got "${type}"; the API shape may have changed`);
   }
-  return new Uint8Array(await res.arrayBuffer());
+  const body = new Uint8Array(await res.arrayBuffer());
+  const magic = (from: number) => new TextDecoder().decode(body.subarray(from, from + 4));
+  if (magic(0) !== "RIFF" || magic(8) !== "WAVE") {
+    throw new Error("expected a WAV body; the API shape may have changed");
+  }
+  return body;
 }
 
 async function realConvert(wavPath: string, outPath: string): Promise<void> {
@@ -120,6 +125,10 @@ async function realConvert(wavPath: string, outPath: string): Promise<void> {
     "-y",
     "-loglevel",
     "error",
+    "-f",
+    "wav",
+    "-protocol_whitelist",
+    "file",
     "-i",
     wavPath,
     "-c:a",
@@ -160,7 +169,7 @@ export async function syncAudio(
   const wanted = new Set(clips.map((c) => c.file));
   let deleted = 0;
   for (const f of readdirSync(dir)) {
-    if (f.endsWith(".m4a") && !wanted.has(f)) {
+    if (f.endsWith(".m4a.part") || (f.endsWith(".m4a") && !wanted.has(f))) {
       unlinkSync(path.join(dir, f));
       deleted++;
     }

@@ -69,6 +69,23 @@ describe("planAudio", () => {
     for (const c of clips) expect(c.file).toMatch(/^[0-9a-f]{12}\.m4a$/);
   });
 
+  it("keeps the old app's file name for a known clip", () => {
+    const item = {
+      ...unit,
+      lessons: [
+        {
+          ...unit.lessons[0]!,
+          items: [{ id: "x", et: "Ma ei saa aru.", en: "x", tags: [], words: [] }],
+          shadow: [],
+        },
+      ],
+      dialogue: undefined,
+    } as unknown as Unit;
+    const [clip] = planAudio([item]);
+    expect(clip?.speaker).toBe("vesta");
+    expect(clip?.file).toBe("8d6608aeb861.m4a");
+  });
+
   it("skips removed items and dedupes repeated text", () => {
     const twice = planAudio([unit, unit]);
     expect(twice).toHaveLength(6);
