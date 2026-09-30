@@ -56,7 +56,6 @@ function SettingsDemo() {
       onDownloadData={noop}
       onDeleteAccount={noop}
       backHref="#"
-      reportHref="#"
       privacyHref="#"
       impressumHref="#"
       version="0.1 (a1b2c3d)"
@@ -153,7 +152,6 @@ export function HomeScreens() {
           todayHref="#"
           progressHref="#"
           settingsHref="#"
-          reportHref="#"
           privacyHref="#"
           impressumHref="#"
         />

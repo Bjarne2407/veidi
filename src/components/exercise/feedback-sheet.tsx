@@ -1,8 +1,9 @@
 "use client";
 
 import { cn } from "cn";
-import { type ReactNode, useEffect, useRef } from "react";
+import { type ReactNode, use, useEffect, useRef } from "react";
 
+import { AnswerReportContext } from "@/components/exercise/answer-report-context";
 import { FeedbackBadge, type FeedbackState } from "@/components/kit/feedback-badge";
 import { Button } from "@/components/ui/button";
 
@@ -43,6 +44,7 @@ const TITLE_COLOUR: Record<FeedbackState, string> = {
  */
 export function FeedbackSheet({ state, title, answer, sub, onContinue }: FeedbackSheetProps) {
   const continueRef = useRef<HTMLButtonElement>(null);
+  const report = use(AnswerReportContext);
   useEffect(() => {
     continueRef.current?.focus({ preventScroll: true });
   }, []);
@@ -64,6 +66,7 @@ export function FeedbackSheet({ state, title, answer, sub, onContinue }: Feedbac
           <span className={cn("text-lg font-bold", TITLE_COLOUR[state])}>
             {title ?? TITLES[state]}
           </span>
+          {report ? <span className="ml-auto">{report}</span> : null}
         </div>
         {answer ? (
           <span className="mt-1.5 text-xl leading-tight font-semibold">{answer}</span>

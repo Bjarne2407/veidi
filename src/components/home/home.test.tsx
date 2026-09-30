@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Home, type HomeProps } from "./home";
@@ -30,7 +30,6 @@ const props: HomeProps = {
   todayHref: "/",
   progressHref: "/progress",
   settingsHref: "/settings",
-  reportHref: "/report",
   privacyHref: "/privacy",
   impressumHref: "/impressum",
 };
@@ -41,6 +40,13 @@ describe("Home", () => {
     const checked = screen.getAllByRole("radio").filter((r) => r.ariaChecked === "true");
     expect(checked.map((r) => r.getAttribute("aria-label"))).toEqual(["10 minutes"]);
     expect(screen.getByRole("button", { name: "Start 10 minutes" })).toBeTruthy();
+  });
+
+  it("has the report sheet in the footer", () => {
+    render(<Home {...props} />);
+    const footer = screen.getByRole("navigation", { name: "Footer" });
+    fireEvent.click(within(footer).getByRole("button", { name: "Report a mistake" }));
+    expect(screen.getByRole("dialog", { name: "Report a mistake" })).toBeTruthy();
   });
 
   it("greets with the due count and lesson", () => {
@@ -73,7 +79,7 @@ describe("Home", () => {
     expect(screen.getByText("Word of the day, from unit 4")).toBeTruthy();
     expect(screen.getByText("pood")).toBeTruthy();
     expect(screen.getByText("shop")).toBeTruthy();
-    for (const name of ["Report a mistake", "Privacy", "Impressum"]) {
+    for (const name of ["Privacy", "Impressum"]) {
       expect(screen.getByRole("link", { name })).toBeTruthy();
     }
   });

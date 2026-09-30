@@ -35,7 +35,6 @@ export interface ProgressHrefs {
   backHref: string;
   todayHref: string;
   progressHref: string;
-  reportHref: string;
   privacyHref: string;
   deleteHref: string;
 }

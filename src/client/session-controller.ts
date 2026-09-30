@@ -1,0 +1,240 @@
+// The session controller: plain TS, no React. It holds the session value and a
+// local copy of the progress state, asks the planner for the next activity,
+// grades answers and records events. The UI (or a thin hook) calls one method
+// per user action and renders `current()`.
+//
+// Fresh state: useProgress applies a recorded event to React state
+// asynchronously, so the controller folds each event that `record` returns into
+// its own copy with the domain reducer. The next planNext therefore always sees
+// the answer just given. The copy starts from the state passed in (the loaded
+// progress) and is never re-read from React during a session.
+//
+// Time: practice time is logged as `time` events in slices. A slice runs from
+// the previous mark (session start, or the last advance) to the moment the
+// learner moves on, so slices tile the session with no gap and no overlap and
+// their sum is the elapsed time up to the last advance. Zero-length slices are
+// skipped (the contract needs ms > 0). `end()` flushes the open slice when the
+// learner quits early.
+import type { Kannel } from "@/client/sound";
+import type {
+  Activity,
+  CardActivity,
+  DialogueActivity,
+  LessonActivity,
+  SoundActivity,
+} from "@/contracts/activity";
+import type { Content, Item } from "@/contracts/content";
+import type { AnswerMode, AnswerResult, ProgressEvent, Rating } from "@/contracts/events";
+import type { ProgressState } from "@/contracts/progress";
+import { grade, msPerChar, ratingFor } from "@/domain/grading";
+import { newSession, planNext, type Session } from "@/domain/planner";
+import { apply } from "@/domain/reducer";
+
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+type EventInput = DistributiveOmit<ProgressEvent, "id" | "at" | "offsetMin">;
+type SessionMinutes = Parameters<typeof newSession>[1];
+
+/** What the learner sees feedback for; step 5 hangs sound and the penguin on it. */
+export interface AnswerFeedback {
+  kind: "card" | "sound";
+  isCorrect: boolean;
+}
+
+export interface SessionControllerOptions {
+  content: Content;
+  /** The loaded progress; the controller keeps its own copy from here on. */
+  progress: ProgressState;
+  /** Session length, or null for an open session. */
+  minutes: SessionMinutes;
+  /** useProgress().record: stamps and stores the event, returns it. */
+  record: (input: EventInput) => ProgressEvent;
+  now: () => number;
+  /** The device's UTC offset in minutes now: `0 - new Date(now()).getTimezoneOffset()` (A15). */
+  offsetMin: () => number;
+  onFeedback?: (feedback: AnswerFeedback) => void;
+  /** The kannel: each answer plays the next note up, a wrong one the low D and a reset. */
+  kannel?: Pick<Kannel, "playAnswer" | "resetRun">;
+}
+
+export interface CardOutcome {
+  result: AnswerResult;
+  rating: Rating;
+  ms: number;
+  /** The graded item, for the answer sheet. */
+  item: Item;
+}
+
+export interface SessionController {
+  /** The activity on screen; null once the session is over (summary). */
+  current: () => Activity | null;
+  isDone: () => boolean;
+  session: () => Session;
+  progress: () => ProgressState;
+  /** The events this session recorded so far, oldest first (for the summary's totals). */
+  events: () => readonly ProgressEvent[];
+  /** Grades a typed or built answer to the current card, records it. Call next() to move on. */
+  answerCard: (answer: string) => CardOutcome;
+  /** Records one pick of the current sound drill. */
+  pickSound: (isCorrect: boolean) => void;
+  /** Records the lesson event, so its items become cards, then moves on. */
+  completeLesson: () => void;
+  completeSound: () => void;
+  completeDialogue: (score: number) => void;
+  /** Moves on from the card just answered (or skips it). */
+  next: () => void;
+  /** Ends the session now, e.g. the learner quit: logs the open time slice. */
+  end: () => void;
+}
+
+function itemIndex(content: Content): Map<string, Item> {
+  const items = new Map<string, Item>();
+  for (const unit of content.units) {
+    for (const lesson of unit.lessons) for (const item of lesson.items) items.set(item.id, item);
+  }
+  return items;
+}
+
+const topicOf = (item: Item): string | null => item.tags.find((t) => t.startsWith("t:")) ?? null;
+
+class Controller implements SessionController {
+  private readonly items: Map<string, Item>;
+  private state: ProgressState;
+  private sess: Session;
+  private act: Activity | null = null;
+  private over = false;
+  private readonly logged: ProgressEvent[] = [];
+  // Start of the open time slice, and of the prompt on screen.
+  private sliceStartMs: number;
+  private shownAtMs: number;
+
+  constructor(private readonly o: SessionControllerOptions) {
+    this.items = itemIndex(o.content);
+    this.state = o.progress;
+    this.sess = newSession(o.now(), o.minutes);
+    this.sliceStartMs = this.sess.startMs;
+    this.shownAtMs = this.sess.startMs;
+    o.kannel?.resetRun();
+    this.plan();
+  }
+
+  current = (): Activity | null => this.act;
+  isDone = (): boolean => this.over;
+  session = (): Session => this.sess;
+  progress = (): ProgressState => this.state;
+  events = (): readonly ProgressEvent[] => this.logged;
+  next = (): void => {
+    this.advance();
+  };
+
+  private log(input: EventInput): void {
+    const event = this.o.record(input);
+    this.logged.push(event);
+    this.state = apply(this.state, event, this.o.content);
+  }
+
+  private flushTime(): void {
+    const at = this.o.now();
+    const ms = Math.round(at - this.sliceStartMs);
+    this.sliceStartMs = at;
+    if (ms > 0) this.log({ kind: "time", ref: "session", data: { ms } });
+  }
+
+  private plan(): void {
+    const at = this.o.now();
+    const next = planNext(this.o.content, this.state, this.sess, at, this.o.offsetMin());
+    this.sess = next.session;
+    this.act = next.activity;
+    this.over = next.activity === null;
+    this.shownAtMs = at;
+  }
+
+  // Slice closed, then the next activity.
+  private advance(): void {
+    if (this.over) return;
+    this.flushTime();
+    this.plan();
+  }
+
+  private patch(patch: Partial<Session>): void {
+    this.sess = { ...this.sess, ...patch };
+  }
+
+  private card(): CardActivity {
+    if (this.act?.kind === "card") return this.act;
+    throw new Error("no card on screen");
+  }
+
+  private lesson(): LessonActivity {
+    if (this.act?.kind === "lesson") return this.act;
+    throw new Error("no lesson on screen");
+  }
+
+  private sound(): SoundActivity {
+    if (this.act?.kind === "sound") return this.act;
+    throw new Error("no sound drill on screen");
+  }
+
+  private dialogue(): DialogueActivity {
+    if (this.act?.kind === "dialogue") return this.act;
+    throw new Error("no dialogue on screen");
+  }
+
+  answerCard(answer: string): CardOutcome {
+    const card = this.card();
+    const item = this.items.get(card.id);
+    const cardState = this.state.cards[card.id];
+    if (!item || !cardState) throw new Error(`answer to a card that is not introduced: ${card.id}`);
+    const mode: AnswerMode = card.mode;
+    const ms = Math.max(0, Math.round(this.o.now() - this.shownAtMs));
+    const result = grade(answer, item, mode);
+    const rating = ratingFor({
+      result,
+      mode,
+      card: cardState,
+      msPerChar: msPerChar(ms, answer),
+      speedMsPerChar: this.state.speedMsPerChar,
+    });
+    this.log({ kind: "answer", ref: card.id, data: { mode, result, rating, ms, answer } });
+    this.patch({ seen: new Set(this.sess.seen).add(card.id), lastTopic: topicOf(item) });
+    this.o.kannel?.playAnswer(result === "ok" ? "right" : result);
+    this.o.onFeedback?.({ kind: "card", isCorrect: result !== "wrong" });
+    return { result, rating, ms, item };
+  }
+
+  pickSound(isCorrect: boolean): void {
+    this.log({ kind: "sound", ref: this.sound().tag, data: { isCorrect } });
+    this.o.kannel?.playAnswer(isCorrect ? "right" : "wrong");
+    this.o.onFeedback?.({ kind: "sound", isCorrect });
+  }
+
+  completeLesson(): void {
+    const { lesson } = this.lesson();
+    this.log({ kind: "lesson", ref: lesson.id, data: {} });
+    this.patch({ lessons: [...this.sess.lessons, lesson.id] });
+    this.advance();
+  }
+
+  completeSound(): void {
+    this.patch({ soundDone: new Set(this.sess.soundDone).add(this.sound().tag) });
+    this.advance();
+  }
+
+  completeDialogue(score: number): void {
+    const { dialogue } = this.dialogue();
+    const of = dialogue.questions.length;
+    this.log({ kind: "dialogue", ref: dialogue.id, data: { score: Math.min(score, of), of } });
+    this.patch({ dialoguesDone: new Set(this.sess.dialoguesDone).add(dialogue.id) });
+    this.advance();
+  }
+
+  end(): void {
+    if (this.over) return;
+    this.flushTime();
+    this.act = null;
+    this.over = true;
+  }
+}
+
+export function createSessionController(options: SessionControllerOptions): SessionController {
+  return new Controller(options);
+}

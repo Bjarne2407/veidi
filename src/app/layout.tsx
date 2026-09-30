@@ -38,8 +38,9 @@ export const metadata: Metadata = {
   },
 };
 
-// --paper (light) in globals.css, matches the manifest theme_color
-export const viewport: Viewport = { themeColor: "#F5F6F2" };
+// --paper (light) in globals.css, matches the manifest theme_color.
+// resizes-content: the on-screen keyboard shrinks the layout, so the letter bar and Check stay above it.
+export const viewport: Viewport = { themeColor: "#F5F6F2", interactiveWidget: "resizes-content" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

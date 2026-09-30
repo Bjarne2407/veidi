@@ -73,7 +73,8 @@ describe("ProgressPage for a returning learner", () => {
       "page",
     );
     expect(screen.getByRole("img", { name: "4-day streak" })).toBeTruthy();
-    for (const n of ["Report a mistake", "Privacy", "Delete my data"]) {
+    expect(screen.getByRole("button", { name: "Report a mistake" })).toBeTruthy();
+    for (const n of ["Privacy", "Delete my data"]) {
       expect(screen.getByRole("link", { name: n })).toBeTruthy();
     }
     expect(screen.getByText(/Audio: Neurokõne/)).toBeTruthy();

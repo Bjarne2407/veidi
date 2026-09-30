@@ -20,10 +20,38 @@ export interface EmailStepProps {
   onSend: (email: string) => Promise<SaveErrorKind | null>;
   notNowHref: string;
   privacyHref: string;
+  /** Replaces the heading. */
+  title?: string | undefined;
+  /** Drops "Not now" (the gate). */
+  hideNotNow?: boolean | undefined;
+  /** A quiet action shown where "Not now" would be. */
+  secondaryAction?: { label: string; onClick: () => void } | undefined;
 }
 
 const LINK =
   "text-ink-3 decoration-rule mx-auto inline-flex min-h-11 items-center px-1 text-xs underline underline-offset-[3px]";
+
+interface AlternativesProps {
+  notNowHref: string | undefined;
+  secondaryAction: EmailStepProps["secondaryAction"];
+}
+
+function Alternatives({ notNowHref, secondaryAction }: AlternativesProps) {
+  return (
+    <>
+      {notNowHref !== undefined && (
+        <Link href={notNowHref} className={QUIET_LINK}>
+          {SAVE_COPY.notNow}
+        </Link>
+      )}
+      {secondaryAction && (
+        <Button variant="quiet" full onClick={secondaryAction.onClick}>
+          {secondaryAction.label}
+        </Button>
+      )}
+    </>
+  );
+}
 
 /** Round 5 screen 9, step 1: the email field and "Send code". */
 export function EmailStep({
@@ -32,6 +60,9 @@ export function EmailStep({
   onSend,
   notNowHref,
   privacyHref,
+  title,
+  hideNotNow,
+  secondaryAction,
 }: EmailStepProps) {
   const [email, setEmail] = useState(initialEmail);
   const [sending, setSending] = useState(false);
@@ -58,7 +89,7 @@ export function EmailStep({
       </header>
       <main className={COLUMN}>
         <Penguin pose="encourage" size={96} className="mx-auto size-24" />
-        <h1 className={TITLE}>{SAVE_COPY.emailTitle}</h1>
+        <h1 className={TITLE}>{title ?? SAVE_COPY.emailTitle}</h1>
         <p className={SUB}>{emailSubLine(phraseCount)}</p>
         <form noValidate className="contents" onSubmit={submit}>
           <EmailField value={email} onChange={setEmail} />
@@ -71,9 +102,10 @@ export function EmailStep({
             {SAVE_COPY.sendCode}
           </Button>
         </form>
-        <Link href={notNowHref} className={QUIET_LINK}>
-          {SAVE_COPY.notNow}
-        </Link>
+        <Alternatives
+          notNowHref={hideNotNow ? undefined : notNowHref}
+          secondaryAction={secondaryAction}
+        />
         <div className={GROW} />
         <Link href={privacyHref} className={LINK}>
           {SAVE_COPY.howWeUseEmail}

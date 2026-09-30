@@ -14,6 +14,9 @@ export interface SaveProgressProps {
   phraseCount?: number | undefined;
   notNowHref: string;
   privacyHref: string;
+  title?: string | undefined;
+  hideNotNow?: boolean | undefined;
+  secondaryAction?: { label: string; onClick: () => void } | undefined;
 }
 
 /** Round 5 screen 9: email, then the six-digit code. */
@@ -40,6 +43,9 @@ export function SaveProgress({ sendCode, verifyCode, onSaved, ...links }: SavePr
       phraseCount={links.phraseCount}
       notNowHref={links.notNowHref}
       privacyHref={links.privacyHref}
+      title={links.title}
+      hideNotNow={links.hideNotNow}
+      secondaryAction={links.secondaryAction}
       onSend={async (address) => {
         const result = await sendCode(address);
         if (!result.ok) return result.error;

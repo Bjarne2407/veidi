@@ -1,0 +1,66 @@
+"use client";
+
+import { useState } from "react";
+
+import { ExerciseScreen } from "@/components/exercise/exercise-screen";
+import { ReportSheet } from "@/components/report/report-sheet";
+import type { Activity } from "@/contracts/activity";
+import type { Item } from "@/contracts/content";
+
+import { CardStep } from "./card-step";
+import { DialogueStep } from "./dialogue-step";
+import { LessonStep } from "./lesson-step";
+import type { Run } from "./run";
+import { SoundStep } from "./sound-step";
+
+interface SessionStepProps {
+  activity: Activity;
+  /** The item of a card activity. */
+  item: Item | undefined;
+  run: Run;
+  /** Whole minutes into the session, for the leave sheet. */
+  minutes: number;
+  /** The flower meter's value, 0 to 1. */
+  progress: number;
+  onEnd: () => void;
+}
+
+function StepBody({ activity, item, run }: Pick<SessionStepProps, "activity" | "item" | "run">) {
+  switch (activity.kind) {
+    case "card":
+      return item ? <CardStep activity={activity} item={item} run={run} /> : null;
+    case "lesson":
+      return <LessonStep activity={activity} run={run} />;
+    case "sound":
+      return <SoundStep activity={activity} run={run} />;
+    case "dialogue":
+      return <DialogueStep activity={activity} run={run} />;
+  }
+}
+
+/** One activity under the top bar. */
+export function SessionStep({ activity, item, run, minutes, progress, onEnd }: SessionStepProps) {
+  const [reporting, setReporting] = useState(false);
+  return (
+    <>
+      <ExerciseScreen
+        progress={progress}
+        minutes={minutes}
+        onEnd={onEnd}
+        onReport={() => {
+          setReporting(true);
+        }}
+        className="min-h-full"
+      >
+        <StepBody activity={activity} item={item} run={run} />
+      </ExerciseScreen>
+      <ReportSheet
+        open={reporting}
+        onOpenChange={setReporting}
+        itemId={item?.id}
+        mode={activity.kind === "card" ? activity.mode : undefined}
+        phrase={item && { et: item.et, en: item.en }}
+      />
+    </>
+  );
+}

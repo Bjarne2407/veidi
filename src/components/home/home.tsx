@@ -3,6 +3,7 @@ import { dueCopy, startLabel } from "@/components/home/home-copy";
 import { type Minutes, MinutesPicker } from "@/components/home/minutes-picker";
 import { WordOfTheDay, type WordOfTheDayData } from "@/components/home/word-of-the-day";
 import { Penguin } from "@/components/kit/penguin";
+import { FeedbackLink } from "@/components/report/feedback-link";
 import { Button } from "@/components/ui/button";
 
 export interface HomeProps {
@@ -17,7 +18,6 @@ export interface HomeProps {
   todayHref: string;
   progressHref: string;
   settingsHref: string;
-  reportHref: string;
   privacyHref: string;
   impressumHref: string;
 }
@@ -67,9 +67,7 @@ export function Home(props: HomeProps) {
           aria-label="Footer"
           className="flex flex-wrap justify-center gap-x-3.5 pt-3 lg:col-span-full"
         >
-          <a href={props.reportHref} className={FOOTER_LINK}>
-            Report a mistake
-          </a>
+          <FeedbackLink />
           <a href={props.privacyHref} className={FOOTER_LINK}>
             Privacy
           </a>

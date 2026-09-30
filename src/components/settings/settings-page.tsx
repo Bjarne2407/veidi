@@ -1,4 +1,5 @@
 import type { Minutes } from "@/components/home/minutes-picker";
+import { ReportRow } from "@/components/settings/report-row";
 import { SessionsGroup } from "@/components/settings/sessions-group";
 import { SettingsGroup } from "@/components/settings/settings-group";
 import { SettingsRow } from "@/components/settings/settings-row";
@@ -25,7 +26,6 @@ export interface SettingsPageProps {
   onDownloadData: () => void;
   onDeleteAccount: () => void;
   backHref: string;
-  reportHref: string;
   privacyHref: string;
   impressumHref: string;
   /** e.g. "0.1 (a1b2c3d)". */
@@ -80,7 +80,7 @@ export function SettingsPage(props: SettingsPageProps) {
           />
         </SettingsGroup>
         <SettingsGroup title="About">
-          <SettingsTapRow label="Report a mistake" href={props.reportHref} />
+          <ReportRow />
           <SettingsTapRow label="Privacy" href={props.privacyHref} />
           <SettingsTapRow label="Impressum" href={props.impressumHref} />
         </SettingsGroup>

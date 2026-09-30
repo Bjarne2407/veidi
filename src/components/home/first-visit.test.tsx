@@ -56,4 +56,18 @@ describe("FirstVisit", () => {
     expect(accent).toHaveLength(1);
     expect(accent[0]?.textContent).toBe("Start");
   });
+
+  it("shows the error just above Start, inside the action block", () => {
+    render(<FirstVisit onStart={vi.fn()} onHaveProgress={vi.fn()} error="Try again" />);
+    const alert = screen.getByRole("alert");
+    const start = screen.getByRole("button", { name: "Start" });
+    expect(alert.textContent).toBe("Try again");
+    expect(alert.parentElement).toBe(start.parentElement);
+    expect(alert.compareDocumentPosition(start) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("shows no alert without an error", () => {
+    setup();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
 });

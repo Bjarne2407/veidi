@@ -24,7 +24,6 @@ function setup(over: Partial<SettingsPageProps> = {}) {
     onDownloadData: vi.fn(),
     onDeleteAccount: vi.fn(),
     backHref: "/",
-    reportHref: "/report",
     privacyHref: "/privacy",
     impressumHref: "/impressum",
     version: "0.1 (a1b2c3d)",
@@ -50,11 +49,22 @@ describe("SettingsPage", () => {
     expect(screen.getByText("On Android phones")).toBeTruthy();
     expect(screen.getByText("Everything you answered, as a file")).toBeTruthy();
     expect(screen.getByText("Removes all progress right away")).toBeTruthy();
-    for (const n of ["Report a mistake", "Privacy", "Impressum"]) {
+    expect(screen.getByRole("button", { name: "Report a mistake" })).toBeTruthy();
+    for (const n of ["Privacy", "Impressum"]) {
       expect(screen.getByRole("link", { name: n })).toBeTruthy();
     }
     expect(screen.getByRole("link", { name: "Back" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Settings" })).toBeTruthy();
+  });
+
+  it("shows Report a mistake as a tap row that opens the report sheet", () => {
+    setup();
+    const row = screen.getByRole("button", { name: "Report a mistake" });
+    expect(row.className).toContain("min-h-14");
+    expect(row.querySelector("svg")).toBeTruthy();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(row);
+    expect(screen.getByRole("dialog", { name: "Report a mistake" })).toBeTruthy();
   });
 
   it.each([
