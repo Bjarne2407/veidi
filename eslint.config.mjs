@@ -99,7 +99,7 @@ export default defineConfig([
       "import-x/no-default-export": "error",
       "unicorn/filename-case": [
         "error",
-        { case: "kebabCase", ignore: [/^\[.*\]$/, /^\[\[.*\]\]$/] },
+        { case: "kebabCase", ignore: [/^\[.*\]$/, /^\[\[.*\]\]$/, /^__fixtures__$/] },
       ],
       "max-lines": ["warn", { max: 300, skipBlankLines: true, skipComments: true }],
       "veidi/max-file-lines": "error",
