@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { DEFAULT_RETENTION, DEFAULT_SESSION_MINUTES, settingsSchema } from "@/contracts/api";
 import { auth } from "@/server/auth";
+import { setSignupMode } from "@/server/auth/test-helpers";
 import { db } from "@/server/db/client";
 import { userSettings } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
@@ -45,7 +46,11 @@ async function rows(userId: string) {
 }
 
 describe("GET /api/settings", () => {
-  beforeEach(resetDatabase);
+  beforeEach(async () => {
+    await resetDatabase();
+    // An empty app_settings means invite mode, which refuses these test users.
+    await setSignupMode("public");
+  });
 
   it("answers 401 without a session", async () => {
     const res = await get(undefined);
@@ -67,7 +72,11 @@ describe("GET /api/settings", () => {
 });
 
 describe("PUT /api/settings", () => {
-  beforeEach(resetDatabase);
+  beforeEach(async () => {
+    await resetDatabase();
+    // An empty app_settings means invite mode, which refuses these test users.
+    await setSignupMode("public");
+  });
 
   it("answers 401 without a session", async () => {
     const res = await put(undefined, { minutes: 5, retention: 0.9 });

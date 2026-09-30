@@ -8,6 +8,8 @@ import { rateLimit, verification } from "@/server/db/schema";
 import { sendMail } from "@/server/mail";
 import { resetDatabase } from "@/test/db";
 
+import { setSignupMode } from "./test-helpers";
+
 vi.mock("@/server/mail", () => ({ sendMail: vi.fn().mockResolvedValue(undefined) }));
 
 const ORIGIN = "http://localhost:3000";
@@ -25,6 +27,7 @@ function post(path: string, body: unknown, ip: string) {
 describe("closed OTP paths", () => {
   beforeEach(async () => {
     await resetDatabase();
+    await setSignupMode("public");
     vi.mocked(sendMail).mockClear();
   });
 

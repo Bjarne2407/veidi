@@ -13,6 +13,7 @@ import * as schema from "@/server/db/schema";
 import { env } from "@/server/env";
 import { sendMail } from "@/server/mail";
 
+import { consumeCookieInvite, gateUserCreate } from "./invite-gate";
 import { OTP_ALLOWED_ATTEMPTS, OTP_LENGTH, OTP_TTL_SECONDS, otpEmail } from "./otp-email";
 import {
   CLOSED_OTP_PATHS,
@@ -31,6 +32,10 @@ export const auth = betterAuth({
   secret: env.BETTER_AUTH_SECRET,
   baseURL: env.BETTER_AUTH_URL,
   database: drizzleAdapter(db, { provider: "pg", schema }),
+  user: {
+    // Set by the sign-up gate only; input: false keeps clients from writing it.
+    additionalFields: { inviteCode: { type: "string", required: false, input: false } },
+  },
   session: {
     expiresIn: 90 * DAY_SECONDS,
     // Rolling: a session used at least once a day is pushed out again.
@@ -69,6 +74,14 @@ export const auth = betterAuth({
         });
       }
     }),
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        before: async (_user, ctx) => gateUserCreate(ctx),
+        after: async (created, ctx) => consumeCookieInvite(created, ctx),
+      },
+    },
   },
   plugins: [
     anonymous(),

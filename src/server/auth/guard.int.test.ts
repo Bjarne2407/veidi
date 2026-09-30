@@ -8,6 +8,7 @@ import { session, user as userTable } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
 
 import { isAdmin, requireAdmin, requireSession } from "./guard";
+import { setSignupMode } from "./test-helpers";
 
 const ADMIN_ID = "admin-user-id";
 
@@ -44,7 +45,10 @@ async function expectDenied(res: SessionResponse, status: 401 | 403, error: stri
 type SessionResponse = Awaited<ReturnType<typeof requireSession>>;
 
 describe("route guards", () => {
-  beforeEach(resetDatabase);
+  beforeEach(async () => {
+    await resetDatabase();
+    await setSignupMode("public");
+  });
 
   it("answers 401 to both guards when there is no cookie", async () => {
     await expectDenied(await requireSession(reqWith()), 401, "unauthorized");

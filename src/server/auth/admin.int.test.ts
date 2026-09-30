@@ -7,6 +7,8 @@ import { db } from "@/server/db/client";
 import { user } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
 
+import { setSignupMode } from "./test-helpers";
+
 const ADMIN_ID = "admin-user-id";
 
 vi.mock("@/server/env", async (importActual) => {
@@ -34,7 +36,10 @@ function listUsers(cookie: string, ip: string) {
 }
 
 describe("admin plugin", () => {
-  beforeEach(resetDatabase);
+  beforeEach(async () => {
+    await resetDatabase();
+    await setSignupMode("public");
+  });
 
   it("lets a user in ADMIN_USER_IDS list users and refuses everyone else", async () => {
     const admin = await userWithCookie(ADMIN_ID, "admin@example.com");

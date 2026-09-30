@@ -10,6 +10,7 @@ import { session as sessionTable } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
 
 import { requireSession } from "./guard";
+import { setSignupMode } from "./test-helpers";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -58,6 +59,7 @@ describe("session cookie refresh in route handlers", () => {
   beforeEach(async () => {
     cookieSets.length = 0;
     await resetDatabase();
+    await setSignupMode("public");
   });
 
   it("forwards the rolled session cookie and extends the row", async () => {

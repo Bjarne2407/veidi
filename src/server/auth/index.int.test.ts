@@ -7,6 +7,8 @@ import { db } from "@/server/db/client";
 import { session as sessionTable } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
 
+import { setSignupMode } from "./test-helpers";
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 async function createUserWithSession() {
@@ -20,7 +22,10 @@ async function createUserWithSession() {
 }
 
 describe("auth instance", () => {
-  beforeEach(resetDatabase);
+  beforeEach(async () => {
+    await resetDatabase();
+    await setSignupMode("public");
+  });
 
   it("creates a session that expires in 90 days and reads it back from its signed cookie", async () => {
     const { ctx, user, session } = await createUserWithSession();
