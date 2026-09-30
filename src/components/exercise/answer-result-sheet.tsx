@@ -35,6 +35,7 @@ function Marked({ segments }: { segments: AnswerSegment[] }) {
     return (
       <Fragment key={key}>
         {s.wrong ? (
+          // round-5.html: mark { border-radius: 4px } (no token for it).
           <mark className="bg-almost text-paper rounded-[4px] px-0.5">{s.text}</mark>
         ) : (
           s.text

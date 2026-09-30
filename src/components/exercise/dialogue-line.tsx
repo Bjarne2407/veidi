@@ -17,7 +17,7 @@ export function DialogueLine({ who, et, en, mine, speaking, showEnglish }: Dialo
     <li
       data-speaking={speaking}
       className={cn(
-        "max-w-[84%] rounded-[20px] px-3.5 pt-2.5 pb-3 text-left transition-shadow duration-(--dur)",
+        "max-w-[84%] rounded-md px-3.5 pt-2.5 pb-3 text-left transition-shadow duration-(--dur)",
         mine
           ? "bg-brand-soft justify-self-end rounded-br-[6px]"
           : "bg-paper-2 justify-self-start rounded-bl-[6px]",

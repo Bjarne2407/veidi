@@ -34,7 +34,7 @@ export function PromptPanel({ label, children, state, caretRef, glance }: Prompt
           />
         </span>
         <p className="text-ink-3 mt-3 mb-1 text-sm">{label}</p>
-        <p className="text-xl leading-tight font-semibold tracking-tight">{children}</p>
+        <p className="text-xl leading-tight font-semibold tracking-tight md:text-2xl">{children}</p>
       </Panel>
     </div>
   );

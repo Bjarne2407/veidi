@@ -83,7 +83,6 @@ export function DialogueCard({
           </Button>
           <Button
             variant="quiet"
-            aria-pressed={!showEnglish}
             onClick={() => {
               setShowEnglish((shown) => !shown);
             }}

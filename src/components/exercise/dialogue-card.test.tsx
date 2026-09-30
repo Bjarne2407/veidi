@@ -50,14 +50,14 @@ describe("dialogue card", () => {
     expect(within(lines()[0]!).getByText("Mari")).toBeTruthy();
   });
 
-  it("hides and shows the English with a pressed toggle", () => {
+  it("hides and shows the English, the label saying what a press does", () => {
     setup();
     expect(screen.getByText("Two euros.")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Hide English" }));
     expect(screen.queryByText("Two euros.")).toBeNull();
     expect(screen.getByText("Kaks eurot.")).toBeTruthy();
     const toggle = screen.getByRole("button", { name: "Show English" });
-    expect(toggle.getAttribute("aria-pressed")).toBe("true");
+    expect(toggle.hasAttribute("aria-pressed")).toBe(false);
     fireEvent.click(toggle);
     expect(screen.getByText("Two euros.")).toBeTruthy();
   });
