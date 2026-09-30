@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { ClozeCardDemo } from "@/components/exercise/cloze-card-demo";
 import { DictationCardDemo } from "@/components/exercise/dictation-card-demo";
 import { LessonIntroDemo } from "@/components/exercise/lesson-intro-demo";
+import { SoundDrillCardDemo } from "@/components/exercise/sound-drill-card-demo";
 import { TypingCardDemo } from "@/components/exercise/typing-card-demo";
 import { WordTilesCardDemo } from "@/components/exercise/word-tiles-card-demo";
 import { env } from "@/server/env";
@@ -114,6 +115,22 @@ function ClozeAndDictationStates() {
   );
 }
 
+function SoundDrillStates() {
+  return (
+    <>
+      <ScreenState id="sound-drill-before" title="Sound drill, before the pick">
+        <SoundDrillCardDemo />
+      </ScreenState>
+      <ScreenState id="sound-drill-right" title="Sound drill, right pick">
+        <SoundDrillCardDemo picked={1} />
+      </ScreenState>
+      <ScreenState id="sound-drill-wrong" title="Sound drill, wrong pick">
+        <SoundDrillCardDemo picked={0} />
+      </ScreenState>
+    </>
+  );
+}
+
 export default async function ScreensPage() {
   await connection();
   if (env.DEPLOY_ENV === "production") notFound();
@@ -125,6 +142,7 @@ export default async function ScreensPage() {
       <WordTilesStates />
       <TypingStates />
       <ClozeAndDictationStates />
+      <SoundDrillStates />
     </main>
   );
 }

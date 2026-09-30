@@ -1,4 +1,4 @@
-import type { Lesson } from "@/contracts/content";
+import type { Lesson, SoundPair } from "@/contracts/content";
 
 export const LESSON_FIXTURE: Lesson = {
   id: "kas-questions",
@@ -104,3 +104,25 @@ export const DICTATION_FIXTURE = {
   almostMarked: [{ text: "Ma ei s" }, { text: "aa", wrong: true }, { text: " aru." }],
   wrongTyped: "Ma ei tea",
 } as const;
+
+/** Sound drill, õ against o (round 5, exercise 7). The word that plays is kõrv. */
+export const DRILL_FIXTURE: {
+  pair: SoundPair;
+  target: 0 | 1;
+  audioSrc: string;
+  notes: { right: string; wrong: string };
+} = {
+  pair: {
+    tag: "s:o-õ",
+    words: [
+      { et: "korv", en: "basket" },
+      { et: "kõrv", en: "ear" },
+    ],
+  },
+  target: 1,
+  audioSrc: "/audio/fixture-kore-o.m4a",
+  notes: {
+    right: "õ sits between o and u, with the lips spread instead of rounded.",
+    wrong: "For õ the lips stay spread, for o they round. Play both again and listen for it.",
+  },
+};

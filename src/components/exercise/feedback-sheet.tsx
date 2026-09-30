@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 interface FeedbackSheetProps {
   /** The grading result. Grading itself happens outside. */
   state: FeedbackState;
+  /** Replaces the default title for the state, e.g. "That was kõrv". */
+  title?: string;
   /** The right answer, shown large. */
   answer?: ReactNode;
   /** A smaller line under the title or answer. */
@@ -33,7 +35,7 @@ const TITLE_COLOUR: Record<FeedbackState, string> = {
 };
 
 /** Slides up over the bottom of the exercise screen (its parent must be `relative`). */
-export function FeedbackSheet({ state, answer, sub, onContinue }: FeedbackSheetProps) {
+export function FeedbackSheet({ state, title, answer, sub, onContinue }: FeedbackSheetProps) {
   return (
     <div
       role="status"
@@ -47,7 +49,9 @@ export function FeedbackSheet({ state, answer, sub, onContinue }: FeedbackSheetP
       <div className="grid gap-1">
         <div className="flex items-center gap-2.5">
           <FeedbackBadge state={state} />
-          <span className={cn("text-lg font-bold", TITLE_COLOUR[state])}>{TITLES[state]}</span>
+          <span className={cn("text-lg font-bold", TITLE_COLOUR[state])}>
+            {title ?? TITLES[state]}
+          </span>
         </div>
         {answer ? (
           <span className="mt-1.5 text-xl leading-tight font-semibold">{answer}</span>
