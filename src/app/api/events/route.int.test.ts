@@ -1,62 +1,14 @@
-import { makeSignature } from "better-auth/crypto";
 import { asc, eq } from "drizzle-orm";
 import { v7 as uuidv7 } from "uuid";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { getEventsResponseSchema } from "@/contracts/api";
-import { auth } from "@/server/auth";
 import { setSignupMode } from "@/server/auth/test-helpers";
 import { db } from "@/server/db/client";
 import { event } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
 
-import { GET, POST } from "./route";
-
-async function userWithCookie(id: string, email: string) {
-  const ctx = await auth.$context;
-  const user = await ctx.internalAdapter.createUser({ id, name: id, email }, { method: "admin" });
-  const created = await ctx.internalAdapter.createSession(user.id, false);
-  const signature = await makeSignature(created.token, ctx.secret);
-  const value = encodeURIComponent(`${created.token}.${signature}`);
-  return { user, cookie: `${ctx.authCookies.sessionToken.name}=${value}` };
-}
-
-function lesson(overrides: Record<string, unknown> = {}) {
-  return {
-    id: uuidv7(),
-    at: Date.now() - 1000,
-    offsetMin: 180,
-    kind: "lesson",
-    ref: "u01-l1",
-    data: {},
-    ...overrides,
-  };
-}
-
-function post(
-  cookie: string | undefined,
-  body: unknown,
-  contentType: string | null = "application/json",
-) {
-  return POST(
-    new Request("http://localhost:3000/api/events", {
-      method: "POST",
-      headers: {
-        ...(contentType ? { "content-type": contentType } : {}),
-        ...(cookie ? { cookie } : {}),
-      },
-      body: typeof body === "string" ? body : JSON.stringify(body),
-    }),
-  );
-}
-
-function get(cookie: string | undefined) {
-  return GET(
-    new Request("http://localhost:3000/api/events", {
-      headers: cookie ? { cookie } : {},
-    }),
-  );
-}
+import { get, lesson, post, userWithCookie } from "./route.fixture";
 
 describe("GET /api/events", () => {
   beforeEach(async () => {
