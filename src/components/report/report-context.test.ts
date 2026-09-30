@@ -1,8 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { reportContextSchema } from "@/contracts/api";
 
 import { buildReportContext } from "./report-context";
+
+// The build commit is set in CI (NEXT_PUBLIC_COMMIT), so pin it here.
+vi.mock("@/client/env", () => ({ clientEnv: { NEXT_PUBLIC_COMMIT: "test-commit" } }));
 
 describe("buildReportContext", () => {
   it("keeps a full context", () => {
@@ -52,7 +55,7 @@ describe("buildReportContext", () => {
     expect(reportContextSchema.parse(context)).toEqual(context);
   });
 
-  it("defaults appVersion to the build commit, dev when unset", () => {
-    expect(buildReportContext({ path: "/" }).appVersion).toBe("dev");
+  it("defaults appVersion to the build commit", () => {
+    expect(buildReportContext({ path: "/" }).appVersion).toBe("test-commit");
   });
 });

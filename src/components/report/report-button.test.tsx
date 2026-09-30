@@ -6,6 +6,8 @@ import { postReport } from "./post-report";
 import { ReportButton } from "./report-button";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/learn" }));
+// The build commit is set in CI (NEXT_PUBLIC_COMMIT), so pin it here.
+vi.mock("@/client/env", () => ({ clientEnv: { NEXT_PUBLIC_COMMIT: "test-commit" } }));
 vi.mock("./post-report", () => ({ postReport: vi.fn() }));
 
 beforeEach(() => {
@@ -55,7 +57,7 @@ describe("report button", () => {
         mode: "produce",
         answer: "kas sa",
         path: "/learn",
-        appVersion: "dev",
+        appVersion: "test-commit",
       },
     });
   });

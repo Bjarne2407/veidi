@@ -6,6 +6,8 @@ import { FeedbackLink } from "./feedback-link";
 import { postReport } from "./post-report";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/progress" }));
+// The build commit is set in CI (NEXT_PUBLIC_COMMIT), so pin it here.
+vi.mock("@/client/env", () => ({ clientEnv: { NEXT_PUBLIC_COMMIT: "test-commit" } }));
 vi.mock("./post-report", () => ({ postReport: vi.fn() }));
 
 beforeEach(() => {
@@ -43,7 +45,7 @@ describe("feedback link", () => {
       itemId: null,
       category: "bug",
       note: "",
-      context: { path: "/progress", appVersion: "dev" },
+      context: { path: "/progress", appVersion: "test-commit" },
     });
   });
 });
