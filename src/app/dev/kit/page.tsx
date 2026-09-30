@@ -10,6 +10,7 @@ import { LivePenguinDemo } from "@/components/kit/live-penguin-demo";
 import { MotionDemo } from "@/components/kit/motion-demo";
 import { Panel } from "@/components/kit/panel";
 import { Penguin, type PenguinPose } from "@/components/kit/penguin";
+import { SoundDemo } from "@/components/kit/sound-demo";
 import { StreakFlower } from "@/components/kit/streak-flower";
 import { Switch } from "@/components/kit/switch";
 import { TileTrayDemo } from "@/components/kit/tile-tray-demo";
@@ -214,6 +215,14 @@ function ComponentSections() {
       <ThemedSection id="switch" title="Switch">
         <SwitchSet />
       </ThemedSection>
+      <section aria-labelledby="sounds">
+        <h2 id="sounds" className="text-ink px-4 pt-4 text-xl font-bold">
+          Sounds
+        </h2>
+        <div data-theme="light" className="bg-paper text-ink p-4">
+          <SoundDemo />
+        </div>
+      </section>
       <ThemedSection id="motion" title="Motion">
         <MotionDemo />
       </ThemedSection>

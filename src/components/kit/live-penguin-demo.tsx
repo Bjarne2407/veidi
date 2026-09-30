@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import { kannel } from "@/client/sound";
 import { Penguin } from "@/components/kit/penguin";
 import type { GlanceRequest } from "@/components/kit/use-live-eyes";
 import type { PenguinWord } from "@/components/kit/use-penguin-taps";
@@ -17,6 +18,11 @@ const WORDS: PenguinWord[] = [
 ];
 const TILES = ["saa", "on", "Ma", "aru", "sa", "ei"];
 const quietBtn = "border-rule text-ink min-h-11 rounded-btn border-2 px-4 font-semibold";
+
+function tapSound() {
+  kannel.unlock();
+  kannel.playTap();
+}
 
 /** Kit-only demo: move the pointer, type in the box, tap a tile, tap the penguin. */
 export function LivePenguinDemo() {
@@ -35,7 +41,9 @@ export function LivePenguinDemo() {
           {...(glance ? { glance } : {})}
           words={WORDS}
           quiet={quiet}
+          onTap={tapSound}
           onFlowerDrop={() => {
+            kannel.playFlowerDrop();
             setDrops((n) => n + 1);
           }}
         />
