@@ -12,7 +12,7 @@ export interface MailInput {
 
 const BREVO_URL = "https://api.brevo.com/v3/smtp/email";
 
-// "Veidi <hallo@veidi.app>" or a bare address.
+// "Veidi <hello@veidi.app>" or a bare address.
 function parseSender(from: string): { name?: string; email: string } {
   const match = /^(.*)<([^<>]+)>\s*$/.exec(from);
   if (!match) return { email: from.trim() };
