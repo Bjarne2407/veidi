@@ -19,7 +19,7 @@ import { veidiPlugin } from "./eslint/veidi-plugin.mjs";
 const PUBLIC_ROUTES = ["src/app/api/auth/[...all]/route.ts", "src/app/api/health/route.ts"];
 
 const TESTS = ["**/*.test.ts", "**/*.test.tsx", "src/test/**"];
-const CONFIGS = ["*.config.{ts,mjs,js}", "eslint/**"];
+const CONFIGS = ["*.config.{ts,mjs,js}", "eslint/**", ".claude/hooks/**"];
 
 // D5: who may import whom. Anything not allowed here is an error.
 const ELEMENTS = [

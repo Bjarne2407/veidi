@@ -5,11 +5,20 @@
 set -euo pipefail
 pr=${1:?usage: scripts/merge-when-green.sh <pr-number>}
 
-# Wait for checks to settle; the verdict comes from the JSON below.
-gh pr checks "$pr" --watch --interval 15 >/dev/null 2>&1 || true
+# Poll until ci exists and nothing is pending. A queued run can take a while
+# to appear; `gh pr checks` exits 8 while checks are pending, so its exit
+# code is ignored and only the JSON counts.
+deadline=$((SECONDS + 1800))
+while :; do
+  checks=$(gh pr checks "$pr" --json name,bucket 2>/dev/null) || true
+  checks=${checks:-[]}
+  ci=$(jq -r '[.[] | select(.name == "ci")][0].bucket // "missing"' <<<"$checks")
+  pending=$(jq -r '[.[] | select(.bucket == "pending")] | length' <<<"$checks")
+  if [ "$ci" != "missing" ] && [ "$ci" != "pending" ] && [ "$pending" = "0" ]; then break; fi
+  if [ "$SECONDS" -ge "$deadline" ]; then break; fi
+  sleep 15
+done
 
-checks=$(gh pr checks "$pr" --json name,bucket 2>/dev/null || echo "[]")
-ci=$(jq -r '[.[] | select(.name == "ci")][0].bucket // "missing"' <<<"$checks")
 others=$(jq -r '[.[] | select(.bucket != "pass" and .bucket != "skipping") | "\(.name)=\(.bucket)"] | join(", ")' <<<"$checks")
 
 if [ "$ci" != "pass" ]; then
