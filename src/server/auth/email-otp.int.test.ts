@@ -1,0 +1,81 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { auth } from "@/server/auth";
+import { db } from "@/server/db/client";
+import { user, verification } from "@/server/db/schema";
+import { sendMail } from "@/server/mail";
+import { resetDatabase } from "@/test/db";
+
+vi.mock("@/server/mail", () => ({ sendMail: vi.fn().mockResolvedValue(undefined) }));
+
+const ORIGIN = "http://localhost:3000";
+const EMAIL = "learner@example.com";
+
+function post(path: string, body: unknown) {
+  return auth.handler(
+    new Request(`${ORIGIN}/api/auth/${path}`, {
+      method: "POST",
+      headers: { origin: ORIGIN, "content-type": "application/json" },
+      body: JSON.stringify(body),
+    }),
+  );
+}
+
+async function requestCode(): Promise<string> {
+  const res = await post("email-otp/send-verification-otp", { email: EMAIL, type: "sign-in" });
+  expect(res.status).toBe(200);
+  const calls = vi.mocked(sendMail).mock.calls;
+  expect(calls).toHaveLength(1);
+  const mail = calls[0]?.[0];
+  expect(mail?.to).toBe(EMAIL);
+  expect(mail?.text).toContain("10 minutes");
+  const code = /\b(\d{6})\b/.exec(mail?.text ?? "")?.[1] ?? "";
+  expect(code).toMatch(/^\d{6}$/);
+  return code;
+}
+
+function signIn(otp: string) {
+  return post("sign-in/email-otp", { email: EMAIL, otp });
+}
+
+describe("email OTP", () => {
+  beforeEach(async () => {
+    await resetDatabase();
+    vi.mocked(sendMail).mockClear();
+  });
+
+  it("signs in with the emailed code and verifies the user", async () => {
+    const code = await requestCode();
+    const res = await signIn(code);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("set-cookie") ?? "").toContain("__Secure-better-auth.session_token=");
+
+    const users = await db.select().from(user);
+    expect(users).toHaveLength(1);
+    expect(users[0]?.email).toBe(EMAIL);
+    expect(users[0]?.emailVerified).toBe(true);
+  });
+
+  it("burns the code after three wrong attempts", async () => {
+    const code = await requestCode();
+    const wrong = code === "000000" ? "111111" : "000000";
+    for (let i = 0; i < 3; i++) {
+      const res = await signIn(wrong);
+      expect(res.status).toBe(400);
+      expect(((await res.json()) as { code: string }).code).toBe("INVALID_OTP");
+    }
+    const fourth = await signIn(code);
+    expect(fourth.status).toBe(403);
+    expect(((await fourth.json()) as { code: string }).code).toBe("TOO_MANY_ATTEMPTS");
+    expect(await db.select().from(user)).toHaveLength(0);
+  });
+
+  it("expires the code about ten minutes out", async () => {
+    await requestCode();
+    const rows = await db.select().from(verification);
+    expect(rows).toHaveLength(1);
+    const ms = (rows[0]?.expiresAt.getTime() ?? 0) - Date.now();
+    expect(ms).toBeGreaterThan(9 * 60_000);
+    expect(ms).toBeLessThanOrEqual(10 * 60_000);
+  });
+});
