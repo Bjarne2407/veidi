@@ -2631,6 +2631,846 @@ export const content = {
           }
         ]
       }
+    },
+    {
+      "unit": 4,
+      "title": "What I do every day",
+      "goal": "You can say what you do and do not do, and tell someone to do something.",
+      "lessons": [
+        {
+          "id": "u04-1",
+          "title": "I live, you work: verb endings",
+          "situation": "You move into a shared flat. Over breakfast your new flatmate asks where you live, what you do and who is coming round.",
+          "grammar": "<p>An Estonian dictionary lists a verb in its <b>ma-form</b>: <i>elama</i> (to live), <i>töötama</i> (to work), <i>tulema</i> (to come). Take off <i>-ma</i> and you have the stem: <i>ela-</i>, <i>tööta-</i>, <i>tule-</i>.</p><p>English changes the verb only for he, she and it: <i>I live</i>, but <i>she lives</i>. Estonian adds an ending for every person. You already know the pattern from <i>olema</i>: <i>ma ole<b>n</b></i>, <i>sa ole<b>d</b></i>. Most verbs take the same endings:</p><table><tr><td><i>ma ela<b>n</b></i></td><td>I live</td></tr><tr><td><i>sa ela<b>d</b></i></td><td>you live (one friend)</td></tr><tr><td><i>ta ela<b>b</b></i></td><td>he / she lives</td></tr><tr><td><i>me ela<b>me</b></i></td><td>we live</td></tr><tr><td><i>te ela<b>te</b></i></td><td>you live (several, or polite)</td></tr><tr><td><i>nad ela<b>vad</b></i></td><td>they live</td></tr></table><p>The same endings go on <i>tööta-</i>: <i>ma töötan</i>, <i>ta töötab</i>, <i>nad töötavad</i>. Since the ending already shows who it is, people often leave out <i>ma</i> or <i>sa</i> in speech: <i>Elan siin.</i> Keeping the pronoun is always correct.</p><p>Estonian has one present form where English has two. <i>Ma töötan</i> is both <i>I work</i> and <i>I am working</i>. It also covers plans: <i>Nad tulevad homme</i>, they are coming tomorrow.</p><p>Questions work as in unit 3, with no extra <i>do</i>. The verb itself goes into the question: <i>Kas te elate siin?</i>, do you live here? <i>Kus sa elad?</i>, where do you live?</p>",
+          "sound": {
+            "note": "<p>Stress stays on the first syllable, however many endings follow: <i>E-la-vad</i>, <i>TÖÖ-ta-me</i>. Let the endings run on lightly after it.</p><p>The pronouns <i>ma</i>, <i>sa</i> and <i>ta</i> have a short vowel. Hold it longer and you get a different word. Each pair below differs only in length.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "sa",
+                    "en": "you (one friend)"
+                  },
+                  {
+                    "et": "saa",
+                    "en": "get!"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "sada",
+                    "en": "hundred"
+                  },
+                  {
+                    "et": "saada",
+                    "en": "send!"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c04-1-01",
+              "et": "Ma elan siin.",
+              "en": "I live here.",
+              "strict": true,
+              "cloze": "elan",
+              "hint": "live (I)",
+              "tags": [
+                "g:verb-present-regular",
+                "t:daily-routine"
+              ],
+              "words": [
+                "mina",
+                "elama",
+                "siin"
+              ]
+            },
+            {
+              "id": "c04-1-02",
+              "et": "Kus sa elad?",
+              "en": "Where do you live? (to a friend)",
+              "note": "No word for do. The verb itself goes into the question.",
+              "strict": true,
+              "cloze": "elad",
+              "hint": "live (one friend)",
+              "tags": [
+                "g:verb-present-regular",
+                "t:personal-data"
+              ],
+              "words": [
+                "kus",
+                "sina",
+                "elama"
+              ]
+            },
+            {
+              "id": "c04-1-03",
+              "et": "Kas te elate siin?",
+              "en": "Do you live here? (polite)",
+              "alt": [
+                "Do you live here? (several)"
+              ],
+              "strict": true,
+              "cloze": "elate",
+              "hint": "live (polite)",
+              "tags": [
+                "g:verb-present-regular",
+                "g:formal-informal-address"
+              ],
+              "words": [
+                "kas",
+                "teie",
+                "elama",
+                "siin"
+              ]
+            },
+            {
+              "id": "c04-1-04",
+              "et": "Ma olen pärit Indiast, aga ma elan siin.",
+              "en": "I'm from India, but I live here.",
+              "strict": true,
+              "cloze": "elan",
+              "hint": "live (I)",
+              "tags": [
+                "g:verb-present-regular",
+                "t:personal-data"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "pärit",
+                "India",
+                "aga",
+                "elama",
+                "siin"
+              ]
+            },
+            {
+              "id": "c04-1-05",
+              "et": "Ta töötab kodus.",
+              "en": "He / She works from home.",
+              "note": "kodus (at home) is the chunk from unit 3.",
+              "alt": [
+                "He / She works at home."
+              ],
+              "strict": true,
+              "cloze": "töötab",
+              "hint": "works (he / she)",
+              "tags": [
+                "g:verb-present-regular",
+                "t:work-study"
+              ],
+              "words": [
+                "tema",
+                "töötama",
+                "kodu"
+              ]
+            },
+            {
+              "id": "c04-1-06",
+              "et": "Me töötame koos.",
+              "en": "We work together.",
+              "strict": true,
+              "cloze": "töötame",
+              "hint": "work (we)",
+              "tags": [
+                "g:verb-present-regular",
+                "t:work-study"
+              ],
+              "words": [
+                "meie",
+                "töötama",
+                "koos"
+              ]
+            },
+            {
+              "id": "u03-5-01",
+              "et": "Ma ärkan vara.",
+              "en": "I wake up early.",
+              "cloze": "vara",
+              "hint": "early",
+              "tags": [
+                "g:verb-present-regular",
+                "t:daily-routine"
+              ],
+              "words": [
+                "mina",
+                "ärkama",
+                "vara"
+              ]
+            },
+            {
+              "id": "u03-5-04",
+              "et": "Ma söön kodus.",
+              "en": "I eat at home.",
+              "strict": true,
+              "cloze": "söön",
+              "hint": "eat (I)",
+              "tags": [
+                "g:verb-present-regular",
+                "t:daily-routine"
+              ],
+              "words": [
+                "mina",
+                "sööma",
+                "kodu"
+              ]
+            },
+            {
+              "id": "c04-1-07",
+              "et": "Ma ootan siin.",
+              "en": "I'll wait here.",
+              "note": "The present also covers what you are about to do.",
+              "alt": [
+                "I'm waiting here."
+              ],
+              "strict": true,
+              "cloze": "ootan",
+              "hint": "wait (I)",
+              "tags": [
+                "g:verb-present-regular",
+                "t:daily-routine"
+              ],
+              "words": [
+                "mina",
+                "ootama",
+                "siin"
+              ]
+            },
+            {
+              "id": "d04-08",
+              "et": "Kas sa tuled ka?",
+              "en": "Are you coming too? (to a friend)",
+              "strict": true,
+              "cloze": "tuled",
+              "hint": "come (one friend)",
+              "tags": [
+                "g:verb-present-regular",
+                "t:daily-routine"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "tulema",
+                "ka"
+              ]
+            },
+            {
+              "id": "u03-4-04",
+              "et": "Nad tulevad homme.",
+              "en": "They're coming tomorrow.",
+              "note": "nad takes -vad, the longest ending.",
+              "strict": true,
+              "cloze": "tulevad",
+              "hint": "come (they)",
+              "tags": [
+                "g:verb-present-regular",
+                "t:daily-routine"
+              ],
+              "words": [
+                "nemad",
+                "tulema",
+                "homme"
+              ]
+            }
+          ],
+          "shadow": [
+            "Kus sa elad? Ma elan siin.",
+            "Ma ärkan vara ja söön kodus.",
+            "Nad tulevad homme. Kas sa tuled ka?"
+          ]
+        },
+        {
+          "id": "u04-2",
+          "title": "Saying no, and verbs that change",
+          "situation": "It is your day off. Your flatmate asks what you are doing and where you are going, and you say what you are not doing today.",
+          "grammar": "<p><b>Saying no.</b> English adds <i>do not</i>: <i>I work</i>, <i>I do not work</i>. Estonian puts <b>ei</b> in front of the verb and drops the person ending. What is left is the same for everyone:</p><table><tr><td><i>ma töötan</i></td><td><i>ma <b>ei tööta</b></i></td><td>I don't work</td></tr><tr><td><i>sa töötad</i></td><td><i>sa <b>ei tööta</b></i></td><td>you don't work</td></tr><tr><td><i>nad töötavad</i></td><td><i>nad <b>ei tööta</b></i></td><td>they don't work</td></tr></table><p>A quick way to find the form: take the I-form and drop the <i>-n</i>. <i>tean</i> (I know) gives <i>ei tea</i>, <i>räägin</i> gives <i>ei räägi</i>, <i>olen</i> gives <i>ei ole</i>. You met this in unit 1 with <i>Ma ei saa aru</i>. In speech <i>ei ole</i> often shrinks to <b>pole</b>: <i>Ta pole kodus</i>, he or she isn't at home.</p><p><b>Verbs that change.</b> A few very common verbs do not keep the stem of their ma-form. The endings are the regular ones; only the stem moves.</p><table><tr><td><i>minema</i> (to go)</td><td><i>ma lähen, sa lähed, ta läheb, me läheme, te lähete, nad lähevad</i></td><td><i>ei lähe</i></td></tr><tr><td><i>tegema</i> (to do, make)</td><td><i>ma teen, sa teed, ta teeb, me teeme, te teete, nad teevad</i></td><td><i>ei tee</i></td></tr></table><p>Other verbs change one consonant inside: <i>rääkima</i> (to speak) gives <i>ma räägin</i>, <i>õppima</i> (to study, learn) gives <i>ma õpin</i>. So learn the I-form together with each new verb. It shows you the stem, and the stem gives you every other form.</p>",
+          "sound": {
+            "note": "<p>The <b>ä</b> in <i>lähen</i> and <i>räägin</i> is close to the <i>a</i> in English <i>cat</i>: mouth wide open, tongue forward. Estonian <b>a</b> is further back, as in <i>father</i>. Each pair below differs only in <b>ä</b> against <b>a</b>.</p>",
+            "pairs": [
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "jalg",
+                    "en": "leg, foot"
+                  },
+                  {
+                    "et": "jälg",
+                    "en": "footprint, track"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "vali",
+                    "en": "loud"
+                  },
+                  {
+                    "et": "väli",
+                    "en": "field"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "u01-4-06",
+              "et": "Ma ei tea.",
+              "en": "I don't know.",
+              "note": "tean (I know) minus the -n.",
+              "strict": true,
+              "cloze": "tea",
+              "hint": "know (after ei)",
+              "tags": [
+                "g:negation",
+                "t:not-understanding"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "teadma"
+              ]
+            },
+            {
+              "id": "c04-2-01",
+              "et": "Ma ei tööta täna.",
+              "en": "I'm not working today.",
+              "alt": [
+                "I don't work today."
+              ],
+              "strict": true,
+              "cloze": "tööta",
+              "hint": "work (after ei)",
+              "tags": [
+                "g:negation",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "töötama",
+                "täna"
+              ]
+            },
+            {
+              "id": "c04-2-02",
+              "et": "Ta pole kodus.",
+              "en": "He / She isn't at home.",
+              "note": "pole is the spoken short form of ei ole.",
+              "alt": [
+                "Ta ei ole kodus."
+              ],
+              "cloze": "pole",
+              "hint": "isn't",
+              "tags": [
+                "g:negation",
+                "t:daily-routine"
+              ],
+              "words": [
+                "tema",
+                "pole",
+                "kodu"
+              ]
+            },
+            {
+              "id": "c04-2-03",
+              "et": "Ta ei räägi inglise keelt.",
+              "en": "He / She doesn't speak English.",
+              "note": "inglise keelt is the chunk from unit 1, as in eesti keelt.",
+              "strict": true,
+              "cloze": "räägi",
+              "hint": "speak (after ei)",
+              "tags": [
+                "g:negation",
+                "g:irregular-verb-forms"
+              ],
+              "words": [
+                "tema",
+                "ei",
+                "rääkima",
+                "inglise",
+                "keel"
+              ]
+            },
+            {
+              "id": "u03-4-02",
+              "et": "Sa räägid hästi eesti keelt.",
+              "en": "You speak Estonian well. (to a friend)",
+              "note": "rääkima changes k to g: ma räägin, sa räägid.",
+              "strict": true,
+              "cloze": "räägid",
+              "hint": "speak (one friend)",
+              "tags": [
+                "g:irregular-verb-forms",
+                "t:not-understanding"
+              ],
+              "words": [
+                "sina",
+                "rääkima",
+                "hästi",
+                "eesti",
+                "keel"
+              ]
+            },
+            {
+              "id": "u03-4-05",
+              "et": "Mida te õpite?",
+              "en": "What are you studying? (polite)",
+              "note": "õppima loses one p: ma õpin, te õpite. mida is the what from Mida see tähendab?",
+              "alt": [
+                "What do you study? (polite)"
+              ],
+              "strict": true,
+              "cloze": "õpite",
+              "hint": "study (polite)",
+              "tags": [
+                "g:irregular-verb-forms",
+                "t:work-study"
+              ],
+              "words": [
+                "mis",
+                "teie",
+                "õppima"
+              ]
+            },
+            {
+              "id": "c04-2-04",
+              "et": "Ma õpin eesti keelt.",
+              "en": "I'm learning Estonian.",
+              "alt": [
+                "I'm studying Estonian."
+              ],
+              "strict": true,
+              "cloze": "õpin",
+              "hint": "study, learn (I)",
+              "tags": [
+                "g:irregular-verb-forms",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "õppima",
+                "eesti",
+                "keel"
+              ]
+            },
+            {
+              "id": "d04-04",
+              "et": "Mida sa teed?",
+              "en": "What are you doing? (to a friend)",
+              "note": "tegema becomes tee-: ma teen, sa teed.",
+              "strict": true,
+              "cloze": "teed",
+              "hint": "do (one friend)",
+              "tags": [
+                "g:irregular-verb-forms",
+                "t:daily-routine"
+              ],
+              "words": [
+                "mis",
+                "sina",
+                "tegema"
+              ]
+            },
+            {
+              "id": "d05-05",
+              "et": "Kuhu sa lähed?",
+              "en": "Where are you going? (to a friend)",
+              "note": "kuhu asks where to; kus asks where something is.",
+              "strict": true,
+              "cloze": "lähed",
+              "hint": "go (one friend)",
+              "tags": [
+                "g:irregular-verb-forms",
+                "g:questions"
+              ],
+              "words": [
+                "kuhu",
+                "sina",
+                "minema"
+              ]
+            },
+            {
+              "id": "d04-05",
+              "et": "Ma lähen koju.",
+              "en": "I'm going home.",
+              "note": "A chunk. koju is (to) home; kodus is at home.",
+              "strict": true,
+              "cloze": "lähen",
+              "hint": "go (I)",
+              "tags": [
+                "g:irregular-verb-forms",
+                "t:daily-routine"
+              ],
+              "words": [
+                "mina",
+                "minema",
+                "kodu"
+              ]
+            },
+            {
+              "id": "d04-07",
+              "et": "Me läheme välja.",
+              "en": "We're going out.",
+              "strict": true,
+              "cloze": "läheme",
+              "hint": "go (we)",
+              "tags": [
+                "g:irregular-verb-forms",
+                "t:daily-routine"
+              ],
+              "words": [
+                "meie",
+                "minema",
+                "välja"
+              ]
+            }
+          ],
+          "shadow": [
+            "Mida sa teed? Ma õpin eesti keelt.",
+            "Kuhu sa lähed? Ma lähen koju.",
+            "Ma ei tööta täna. Me läheme välja."
+          ]
+        },
+        {
+          "id": "u04-3",
+          "title": "Come, wait, look: commands",
+          "situation": "Friends come round to the flat. You call them in, ask them to sit down and hurry your flatmate along.",
+          "grammar": "<p>To tell <b>one friend</b> to do something, use the form you already know from <i>ei</i>: the I-form without <i>-n</i>.</p><table><tr><td><i>ma tulen</i></td><td><i><b>Tule!</b></i></td><td>Come!</td></tr><tr><td><i>ma ootan</i></td><td><i><b>Oota!</b></i></td><td>Wait!</td></tr><tr><td><i>ma vaatan</i></td><td><i><b>Vaata!</b></i></td><td>Look!</td></tr><tr><td><i>ma räägin</i></td><td><i><b>Räägi!</b></i></td><td>Speak!</td></tr></table><p>One common verb breaks the rule: <i>minema</i> (to go) gives <b>Mine!</b>, not <i>lähe</i>.</p><p>To a <b>stranger</b>, or to more than one person, the command ends in <b>-ge</b> or <b>-ke</b>: <i>Tulge!</i>, <i>Istuge!</i>, <i>Oodake!</i>, <i>Vaadake!</i>. The stem sometimes shifts, as in <i>oota</i> and <i>oodake</i>, so learn these forms whole. You know one from unit 1: <i>Palun korrake</i>.</p><p>Add <i>palun</i> to make any command a polite request: <i>Palun oodake siin.</i> English does the same with <i>please</i>. How to say <i>don't</i> comes later in the course.</p>",
+          "sound": {
+            "note": "<p>Commands are short and the stress falls on the first syllable: <i>TU-le</i>, <i>OO-ta</i>, <i>VAA-ta</i>. A single consonant between vowels is short; a double one is held. Each pair below differs only in that.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "tule",
+                    "en": "come!"
+                  },
+                  {
+                    "et": "tulle",
+                    "en": "into the fire"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "kala",
+                    "en": "fish"
+                  },
+                  {
+                    "et": "kalla",
+                    "en": "pour!"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "c04-3-01",
+              "et": "Tule siia!",
+              "en": "Come here! (to a friend)",
+              "note": "A chunk. siia is (to) here; siin is here, where you are.",
+              "strict": true,
+              "cloze": "Tule",
+              "hint": "come! (one friend)",
+              "tags": [
+                "g:imperative",
+                "t:daily-routine"
+              ],
+              "words": [
+                "tulema",
+                "siia"
+              ]
+            },
+            {
+              "id": "d04-06",
+              "et": "Ma tulen kohe.",
+              "en": "I'm coming right away.",
+              "alt": [
+                "I'm coming!",
+                "Just a moment!"
+              ],
+              "cloze": "kohe",
+              "hint": "right away",
+              "tags": [
+                "g:verb-present-regular",
+                "t:daily-routine"
+              ],
+              "words": [
+                "mina",
+                "tulema",
+                "kohe"
+              ]
+            },
+            {
+              "id": "c04-3-02",
+              "et": "Tulge sisse!",
+              "en": "Come in! (polite, or to several)",
+              "note": "A chunk. sisse means in, into.",
+              "strict": true,
+              "cloze": "Tulge",
+              "hint": "come! (polite)",
+              "tags": [
+                "g:imperative",
+                "t:social"
+              ],
+              "words": [
+                "tulema",
+                "sisse"
+              ]
+            },
+            {
+              "id": "c04-3-03",
+              "et": "Palun istuge.",
+              "en": "Please sit down. (polite)",
+              "alt": [
+                "Please take a seat."
+              ],
+              "strict": true,
+              "cloze": "istuge",
+              "hint": "sit! (polite)",
+              "tags": [
+                "g:imperative",
+                "t:social"
+              ],
+              "words": [
+                "palun",
+                "istuma"
+              ]
+            },
+            {
+              "id": "c04-3-04",
+              "et": "Oota natuke!",
+              "en": "Wait a moment! (to a friend)",
+              "alt": [
+                "Wait a bit!"
+              ],
+              "strict": true,
+              "cloze": "Oota",
+              "hint": "wait! (one friend)",
+              "tags": [
+                "g:imperative",
+                "t:daily-routine"
+              ],
+              "words": [
+                "ootama",
+                "natuke"
+              ]
+            },
+            {
+              "id": "c04-3-05",
+              "et": "Palun oodake siin.",
+              "en": "Please wait here. (polite)",
+              "note": "oota for a friend, oodake for a stranger: the t softens to d.",
+              "strict": true,
+              "cloze": "oodake",
+              "hint": "wait! (polite)",
+              "tags": [
+                "g:imperative",
+                "t:social"
+              ],
+              "words": [
+                "palun",
+                "ootama",
+                "siin"
+              ]
+            },
+            {
+              "id": "c04-3-06",
+              "et": "Vaata, buss tuleb!",
+              "en": "Look, the bus is coming! (to a friend)",
+              "strict": true,
+              "cloze": "Vaata",
+              "hint": "look! (one friend)",
+              "tags": [
+                "g:imperative",
+                "t:daily-routine"
+              ],
+              "words": [
+                "vaatama",
+                "buss",
+                "tulema"
+              ]
+            },
+            {
+              "id": "c04-3-07",
+              "et": "Kuulake, palun.",
+              "en": "Listen, please. (to several, or polite)",
+              "strict": true,
+              "cloze": "Kuulake",
+              "hint": "listen! (polite)",
+              "tags": [
+                "g:imperative",
+                "t:work-study"
+              ],
+              "words": [
+                "kuulama",
+                "palun"
+              ]
+            },
+            {
+              "id": "c04-3-08",
+              "et": "Räägi aeglasemalt, palun.",
+              "en": "Speak more slowly, please. (to a friend)",
+              "note": "The friend form of Palun rääkige aeglasemalt.",
+              "strict": true,
+              "cloze": "Räägi",
+              "hint": "speak! (one friend)",
+              "tags": [
+                "g:imperative",
+                "t:not-understanding"
+              ],
+              "words": [
+                "rääkima",
+                "aeglane",
+                "palun"
+              ]
+            },
+            {
+              "id": "c04-3-09",
+              "et": "Mine koju ja puhka!",
+              "en": "Go home and rest! (to a friend)",
+              "note": "minema gives Mine!, not lähe. koju is the chunk from lesson 2.",
+              "strict": true,
+              "cloze": "Mine",
+              "hint": "go! (one friend)",
+              "tags": [
+                "g:imperative",
+                "g:irregular-verb-forms"
+              ],
+              "words": [
+                "minema",
+                "kodu",
+                "ja",
+                "puhkama"
+              ]
+            }
+          ],
+          "shadow": [
+            "Tule siia! Ma tulen kohe.",
+            "Tulge sisse! Palun istuge.",
+            "Oota natuke! Vaata, buss tuleb!"
+          ]
+        }
+      ],
+      "dialogue": {
+        "id": "u04-dialogue",
+        "title": "A weekday in the flat",
+        "lines": [
+          {
+            "who": "Katrin",
+            "et": "Tere hommikust! Sa ärkad vara.",
+            "en": "Good morning! You're up early."
+          },
+          {
+            "who": "Lucas",
+            "et": "Jah, ma töötan täna kodus. Ja sina?",
+            "en": "Yes, I'm working from home today. And you?"
+          },
+          {
+            "who": "Katrin",
+            "et": "Ma ei tööta täna. Ma õpin eesti keelt. Homme on eksam.",
+            "en": "I'm not working today. I'm studying Estonian. There's an exam tomorrow."
+          },
+          {
+            "who": "Lucas",
+            "et": "Sa räägid juba hästi.",
+            "en": "You already speak well."
+          },
+          {
+            "who": "Katrin",
+            "et": "Aitäh! Ma lähen nüüd välja.",
+            "en": "Thanks! I'm going out now."
+          },
+          {
+            "who": "Lucas",
+            "et": "Oota! Kas see on sinu telefon?",
+            "en": "Wait! Is this your phone?"
+          },
+          {
+            "who": "Katrin",
+            "et": "Jah! Suur aitäh. Tšau!",
+            "en": "Yes! Thanks a lot. Bye!"
+          },
+          {
+            "who": "Lucas",
+            "et": "Tšau!",
+            "en": "Bye!"
+          },
+          {
+            "who": "Katrin",
+            "et": "Lucas, see on Maria. Me õpime koos.",
+            "en": "Lucas, this is Maria. We study together."
+          },
+          {
+            "who": "Lucas",
+            "et": "Tere, Maria! Tulge sisse. Palun istuge.",
+            "en": "Hello, Maria! Come in. Please sit down."
+          },
+          {
+            "who": "Maria",
+            "et": "Aitäh! Kas sa õpid ka eesti keelt?",
+            "en": "Thanks! Are you learning Estonian too?"
+          },
+          {
+            "who": "Lucas",
+            "et": "Natuke. Aga ma ei räägi hästi.",
+            "en": "A little. But I don't speak it well."
+          }
+        ],
+        "questions": [
+          {
+            "q": "What is Lucas doing today?",
+            "options": [
+              "Working from home",
+              "Studying for an exam",
+              "Going out"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Why is Katrin studying?",
+            "options": [
+              "She starts a new job",
+              "She has an exam tomorrow",
+              "Lucas asks her to"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "What does Katrin almost leave behind?",
+            "options": [
+              "Her bag",
+              "Her dictionary",
+              "Her phone"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Who is Maria?",
+            "options": [
+              "Katrin's teacher",
+              "Someone Katrin studies with",
+              "Lucas's colleague"
+            ],
+            "answer": 1
+          }
+        ]
+      }
     }
   ],
   "tags": {
@@ -2775,6 +3615,7 @@ export const audio = {
   "Kas kõik on selge? Jah, kõik on selge.": "/audio/f232f366a295.m4a",
   "Kas sa oled eestlane?": "/audio/b9b72aaa97b2.m4a",
   "Kas sa oled eestlane? Ei, ma olen hispaanlane.": "/audio/6f859d7e5e1b.m4a",
+  "Kas sa tuled ka?": "/audio/7afac4f17384.m4a",
   "Kas see on kaugel?": "/audio/83145443e5f8.m4a",
   "Kas see on sinu telefon?": "/audio/2d7972955d3d.m4a",
   "Kas see on teie kott?": "/audio/f6495afc56e2.m4a",
@@ -2782,10 +3623,13 @@ export const audio = {
   "Kas see on õige?": "/audio/5ddbc9b15467.m4a",
   "Kas siin on vaba?": "/audio/c59db91294e4.m4a",
   "Kas siin on vaba? Jah, on.": "/audio/5e221cbb64c7.m4a",
+  "Kas te elate siin?": "/audio/ce9a4273c20e.m4a",
   "Kas te olete tudeng?": "/audio/2b3256318e80.m4a",
   "Kas te räägite inglise keelt?": "/audio/143e1734641a.m4a",
   "Kes see on?": "/audio/31a849b12453.m4a",
   "Kes see on? See on minu kolleeg Ahmed.": "/audio/2c80dacbdac6.m4a",
+  "Kuhu sa lähed?": "/audio/770ae13d67dc.m4a",
+  "Kuhu sa lähed? Ma lähen koju.": "/audio/3914b5dba535.m4a",
   "Kui vana sa oled?": "/audio/5baf06edde78.m4a",
   "Kui vana ta on? Ta on kuus aastat vana.": "/audio/a33cb2b77fe9.m4a",
   "Kuidas läheb?": "/audio/948c205a9587.m4a",
@@ -2794,29 +3638,50 @@ export const audio = {
   "Kuidas, palun?": "/audio/e0afbaf6dae4.m4a",
   "Kus on tualett?": "/audio/52f7447850fd.m4a",
   "Kus on tualett? Tualett on seal.": "/audio/706afdc46ea5.m4a",
+  "Kus sa elad?": "/audio/af1433240d27.m4a",
+  "Kus sa elad? Ma elan siin.": "/audio/a54e91c75b05.m4a",
   "Kus sa oled?": "/audio/767832236a5c.m4a",
   "Kust sa pärit oled?": "/audio/9a33ef31929f.m4a",
   "Kust sa pärit oled? Ma olen pärit Austraaliast.": "/audio/98a69c750a56.m4a",
+  "Kuulake, palun.": "/audio/05e1c6a4e440.m4a",
   "Ma ei saa aru.": "/audio/8d6608aeb861.m4a",
+  "Ma ei tea.": "/audio/b07e95de333e.m4a",
+  "Ma ei tööta täna.": "/audio/a1442a807ddb.m4a",
+  "Ma ei tööta täna. Me läheme välja.": "/audio/e86a2cb2e31f.m4a",
+  "Ma elan siin.": "/audio/dd61e17d9f14.m4a",
+  "Ma lähen koju.": "/audio/d54a523509ab.m4a",
   "Ma olen arst.": "/audio/5d7230882247.m4a",
   "Ma olen kanadalane.": "/audio/6401a786b4fd.m4a",
   "Ma olen kodus.": "/audio/5d5d7b7b7f66.m4a",
   "Ma olen pärit Austraaliast.": "/audio/f4e60bd321ef.m4a",
+  "Ma olen pärit Indiast, aga ma elan siin.": "/audio/a401155a17f9.m4a",
   "Ma olen teie õpetaja.": "/audio/3026c559ccb3.m4a",
   "Ma olen tudeng.": "/audio/259977fb78cc.m4a",
   "Ma olen tudeng. Ta on õpetaja.": "/audio/e4ea8c8c5580.m4a",
+  "Ma ootan siin.": "/audio/e27cd66eafb2.m4a",
   "Ma räägin natuke eesti keelt.": "/audio/a71d2eacfac0.m4a",
+  "Ma söön kodus.": "/audio/878182454761.m4a",
+  "Ma tulen kohe.": "/audio/4d5ce9958bbc.m4a",
+  "Ma ärkan vara ja söön kodus.": "/audio/504dd2741ffb.m4a",
+  "Ma ärkan vara.": "/audio/b36266b7b22b.m4a",
+  "Ma õpin eesti keelt.": "/audio/ccd4156e0d85.m4a",
+  "Me läheme välja.": "/audio/557b8963a0f0.m4a",
   "Me oleme tudengid.": "/audio/ba2bca97f4f5.m4a",
   "Me oleme tudengid. Nad on eestlased.": "/audio/0af5b3f5a802.m4a",
   "Me oleme valmis.": "/audio/2f713b73c871.m4a",
+  "Me töötame koos.": "/audio/e8d24b78f9a0.m4a",
   "Meeldiv tutvuda!": "/audio/94d219cd950f.m4a",
   "Meeldiv tutvuda! Ja sina?": "/audio/2eca2204cc4a.m4a",
   "Meie õpetaja on eestlane.": "/audio/a6093e8edaec.m4a",
+  "Mida sa teed?": "/audio/c40751efa907.m4a",
+  "Mida sa teed? Ma õpin eesti keelt.": "/audio/eb743f7d80c1.m4a",
   "Mida see tähendab?": "/audio/e1a4455b11ea.m4a",
+  "Mida te õpite?": "/audio/ef053266459e.m4a",
   "Millal on eksam?": "/audio/10125d3d220b.m4a",
   "Millal on eksam? Homme on eksam.": "/audio/b0e41d5dea51.m4a",
   "Mina olen Tom ja tema on Kai.": "/audio/c01203b237e9.m4a",
   "Mina olen inglane, aga tema on šotlane.": "/audio/71233c7e946e.m4a",
+  "Mine koju ja puhka!": "/audio/0f6514678286.m4a",
   "Minu nimi on Anna.": "/audio/69a37f5fcb22.m4a",
   "Minu number on viis kaks null kuus üheksa kolm neli.": "/audio/9712165516c6.m4a",
   "Mis see on?": "/audio/a70eab550ad0.m4a",
@@ -2827,26 +3692,37 @@ export const audio = {
   "Mis teie nimi on? Minu nimi on Priya.": "/audio/701041f0f1da.m4a",
   "Nad on eestlased.": "/audio/e10e7f966cc3.m4a",
   "Nad on siin.": "/audio/155f2e7528b7.m4a",
+  "Nad tulevad homme.": "/audio/5307e0f5bbd7.m4a",
+  "Nad tulevad homme. Kas sa tuled ka?": "/audio/18a20132e2a3.m4a",
   "Nägemist!": "/audio/53421cdbf694.m4a",
   "Oled sa valmis?": "/audio/729a595c58ea.m4a",
+  "Oota natuke!": "/audio/5c1873c915fd.m4a",
+  "Oota natuke! Vaata, buss tuleb!": "/audio/7ff3c0250970.m4a",
   "Palun aeglasemalt.": "/audio/cb445a2370ea.m4a",
+  "Palun istuge.": "/audio/fef9ee892f8b.m4a",
   "Palun korrake.": "/audio/a7b44895121f.m4a",
+  "Palun oodake siin.": "/audio/c75f46ddaeed.m4a",
   "Palun rääkige aeglasemalt.": "/audio/49aeb6c2c5c1.m4a",
   "Palun väga!": "/audio/d188f44a7055.m4a",
   "Palun!": "/audio/baff9b55b4d5.m4a",
   "Pole probleemi.": "/audio/1cdcd135e34f.m4a",
+  "Räägi aeglasemalt, palun.": "/audio/ba99f583891d.m4a",
   "Sa oled väga tubli!": "/audio/0328fa218bc5.m4a",
+  "Sa räägid hästi eesti keelt.": "/audio/7e6ab4a4ea52.m4a",
   "See on Kai.": "/audio/942671afdb03.m4a",
   "See on minu kolleeg Ahmed.": "/audio/9972b42e7200.m4a",
   "See on minu õpetaja.": "/audio/e043eee1f52e.m4a",
   "See on sõnaraamat.": "/audio/76f8c66bb137.m4a",
   "Suur aitäh!": "/audio/f96b68f50f86.m4a",
   "Suur aitäh! Palun väga!": "/audio/58a037b2092c.m4a",
+  "Ta ei räägi inglise keelt.": "/audio/bc2cbc685c8b.m4a",
   "Ta on ameeriklane.": "/audio/c2c88a37c167.m4a",
   "Ta on kuus aastat vana.": "/audio/d9544a899422.m4a",
   "Ta on minu sõber.": "/audio/e3c1f05b9de4.m4a",
   "Ta on pärit Iirimaalt.": "/audio/d70dab4c6ddb.m4a",
   "Ta on õpetaja.": "/audio/7462849caf76.m4a",
+  "Ta pole kodus.": "/audio/c2392abad158.m4a",
+  "Ta töötab kodus.": "/audio/627bf51d57d7.m4a",
   "Te olete väga lahke.": "/audio/44953f4f9cc4.m4a",
   "Te olete väga lahke. Aitäh!": "/audio/20c57df6ba26.m4a",
   "Tema nimi on Omar.": "/audio/3c357abbb09d.m4a",
@@ -2858,16 +3734,25 @@ export const audio = {
   "Tere õhtust! Minu nimi on Anna.": "/audio/221491d66809.m4a",
   "Tere!": "/audio/161546eb2ce5.m4a",
   "Tualett on seal.": "/audio/ec041d8751d6.m4a",
+  "Tule siia!": "/audio/797f7b83a920.m4a",
+  "Tule siia! Ma tulen kohe.": "/audio/e4d2adaef880.m4a",
+  "Tulge sisse!": "/audio/3faa771f7337.m4a",
+  "Tulge sisse! Palun istuge.": "/audio/63778013b5e0.m4a",
   "Tänan!": "/audio/8af4f18912a7.m4a",
   "Tšau!": "/audio/0c6cdaacc839.m4a",
+  "Vaata, buss tuleb!": "/audio/56f00411f53b.m4a",
   "Vabandust!": "/audio/4ab7e48c327c.m4a",
   "Vabandust! Pole probleemi.": "/audio/1e158e8a2a17.m4a",
   "Vabandust, ma ei saa aru. Palun korrake.": "/audio/fefd8473ba6b.m4a",
   "Veel kord, palun.": "/audio/08977b04da46.m4a",
   "Väga meeldiv!": "/audio/a2f888c95586.m4a",
+  "jalg": "/audio/274767ff868b.m4a",
+  "jälg": "/audio/5ac18bbcdbe2.m4a",
   "kabi": "/audio/fa3e5d45d39f.m4a",
   "kade": "/audio/87c158a80175.m4a",
+  "kala": "/audio/05947beaad55.m4a",
   "kali": "/audio/76dc9223f6b8.m4a",
+  "kalla": "/audio/643f8b52b023.m4a",
   "kapi": "/audio/868fb09ba13e.m4a",
   "kari": "/audio/82debc5a2a8e.m4a",
   "kas": "/audio/4366acd372ca.m4a",
@@ -2901,7 +3786,9 @@ export const audio = {
   "nad on": "/audio/30d70f8917ff.m4a",
   "neli, viis, kuus": "/audio/88b372f8b615.m4a",
   "roll": "/audio/8445cf7749e0.m4a",
+  "sa": "/audio/12f2b5f551df.m4a",
   "sa oled": "/audio/29d6cee1c35f.m4a",
+  "saa": "/audio/7ae46c49ee4d.m4a",
   "saada": "/audio/b60f89b1bd42.m4a",
   "saar": "/audio/80fe280b71e3.m4a",
   "sada": "/audio/d82050501201.m4a",
@@ -2914,12 +3801,16 @@ export const audio = {
   "te olete": "/audio/a622ce24ac7e.m4a",
   "tee": "/audio/744bf5852db3.m4a",
   "toru": "/audio/c48e187ea38d.m4a",
+  "tule": "/audio/0f15546f749f.m4a",
   "tuli": "/audio/56034000b325.m4a",
+  "tulle": "/audio/8268268591ae.m4a",
   "tõru": "/audio/127f6a4c38d8.m4a",
   "tüli": "/audio/fedeb7cb40b3.m4a",
   "uks": "/audio/194e1d3bf9e0.m4a",
   "vahe": "/audio/773a5bba25b0.m4a",
+  "vali": "/audio/7f990c01c31b.m4a",
   "vähe": "/audio/5307d5207af1.m4a",
+  "väli": "/audio/8ad2537cf160.m4a",
   "üheksa, kümme": "/audio/e9ff821454c9.m4a",
   "üks": "/audio/cd44b0728ff8.m4a",
   "üks, kaks, kolm": "/audio/c8be41a83c6f.m4a"
@@ -2968,6 +3859,20 @@ export const dialogueAudio = {
     "/audio/76efacbcef29.m4a",
     "/audio/394f0525351c.m4a",
     "/audio/948d971b835c.m4a"
+  ],
+  "u04-dialogue": [
+    "/audio/d899fdda0b54.m4a",
+    "/audio/612b03785b48.m4a",
+    "/audio/22a8e091a021.m4a",
+    "/audio/feaa573d7fba.m4a",
+    "/audio/69b642b70be6.m4a",
+    "/audio/838fe72aeca6.m4a",
+    "/audio/f0527c6b432f.m4a",
+    "/audio/f70a1ff688e3.m4a",
+    "/audio/25a6da012fee.m4a",
+    "/audio/3b7ac86080c1.m4a",
+    "/audio/22ec31cd2e89.m4a",
+    "/audio/526da07bc182.m4a"
   ]
 } as const satisfies Readonly<
   Record<string, readonly string[]>
