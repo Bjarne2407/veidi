@@ -5165,6 +5165,1028 @@ export const content = {
           }
         ]
       }
+    },
+    {
+      "unit": 7,
+      "title": "Wanting, being able, having to",
+      "goal": "You can say what you want, can and must do, and make polite requests with fixed forms.",
+      "lessons": [
+        {
+          "id": "u07-1",
+          "title": "I want to read: the da-infinitive",
+          "situation": "A new friend asks what you like to do in your free time. You say what you want to do this week and what you can and can't do.",
+          "grammar": "<p>English has one form for <i>to read</i>. Estonian has two, and both mean the same thing. You know the first one already: the <b>ma-form</b> from the dictionary, <i>lugema</i>. The second is the <b>da-form</b>: <i>lugeda</i>. Which one you use depends on the verb in front of it.</p><p><b>tahtma</b> (to want) and <b>oskama</b> (to know how to) take the da-form. <i>Ma tahan luge<b>da</b>.</i> I want to read. <i>Ma oskan uju<b>da</b>.</i> I can swim.</p><p>Most verbs swap <i>-ma</i> for <b>-da</b>. Some take <b>-ta</b> or just <b>-a</b>, and a few very common verbs change more. Learn the da-form as the second form of every new verb.</p><table><tr><td><i>lugema</i></td><td><i>lugeda</i></td><td>to read</td></tr><tr><td><i>ujuma</i></td><td><i>ujuda</i></td><td>to swim</td></tr><tr><td><i>mängima</i></td><td><i>mängida</i></td><td>to play</td></tr><tr><td><i>tantsima</i></td><td><i>tantsida</i></td><td>to dance</td></tr><tr><td><i>laulma</i></td><td><i>laulda</i></td><td>to sing</td></tr><tr><td><i>vaatama</i></td><td><i>vaadata</i></td><td>to watch</td></tr><tr><td><i>kuulama</i></td><td><i>kuulata</i></td><td>to listen</td></tr><tr><td><i>jooksma</i></td><td><i>joosta</i></td><td>to run</td></tr><tr><td><i>tegema</i></td><td><i>teha</i></td><td>to do, make</td></tr><tr><td><i>sööma</i></td><td><i>süüa</i></td><td>to eat</td></tr><tr><td><i>jooma</i></td><td><i>juua</i></td><td>to drink</td></tr><tr><td><i>minema</i></td><td><i>minna</i></td><td>to go</td></tr></table><p><i>tahtma</i> changes its stem: <i>ma tahan, sa tahad, ta tahab, me tahame, te tahate, nad tahavad</i>; <i>ei taha</i>. <i>oskama</i> is regular: <i>ma oskan</i>, <i>ei oska</i>.</p><p>English <i>can</i> covers two ideas that Estonian keeps apart. <b>oskama</b> is <i>can</i> for a skill you have learned: swimming, dancing, cooking, a language. With a language you need no second verb: <i>Ta oskab natuke eesti keelt.</i> Lesson 2 has the other <i>can</i>.</p><p>The da-form usually comes last, after anything it is about: <i>Me tahame jalgpalli mängida.</i> The thing you want, eat or watch takes the partitive, as in unit 6: <i>Ma tahan kohvi.</i> <i>Kas sa tahad filmi vaadata?</i> One useful chunk: <b>süüa tegema</b>, to cook, literally to make something to eat.</p>",
+          "sound": {
+            "note": "<p>A da-form is often one sound longer than a word you already know. <i>mina</i> (I) has a short <b>n</b>. In <i>minna</i> (to go) you hold the <b>n</b>, as if it belonged to both syllables: <i>min-na</i>. If you cut it short you say <i>I</i> instead of <i>to go</i>. That is the first pair.</p><p><i>süüa</i> (to eat) has <b>üü</b>: say <i>ee</i> and round your lips. The command <i>söö!</i> (eat!) has <b>ö</b>, the rounded <i>e</i> from unit 6. Pull the tongue back and it becomes <i>soo</i>, a bog. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "mina",
+                    "en": "I"
+                  },
+                  {
+                    "et": "minna",
+                    "en": "to go"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "söö",
+                    "en": "eat!"
+                  },
+                  {
+                    "et": "soo",
+                    "en": "bog, swamp"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "d04-03",
+              "et": "Ma tahan kohvi.",
+              "en": "I want coffee.",
+              "note": "tahtma: ma tahan. What you want takes the partitive: kohv, kohvi.",
+              "cloze": "tahan",
+              "hint": "want",
+              "tags": [
+                "g:modal-verbs",
+                "g:partitive-uses",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "kohv"
+              ]
+            },
+            {
+              "id": "c07-1-01",
+              "et": "Ma tahan lugeda.",
+              "en": "I want to read.",
+              "note": "lugema, lugeda. After tahtma, the da-form.",
+              "strict": true,
+              "cloze": "lugeda",
+              "hint": "to read",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "lugema"
+              ]
+            },
+            {
+              "id": "c07-1-02",
+              "et": "Mida sa tahad teha?",
+              "en": "What do you want to do? (to a friend)",
+              "note": "tegema, teha.",
+              "strict": true,
+              "cloze": "teha",
+              "hint": "to do",
+              "tags": [
+                "g:infinitives",
+                "g:questions",
+                "t:free-time"
+              ],
+              "words": [
+                "mis",
+                "sina",
+                "tahtma",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c07-1-03",
+              "et": "Ma tahan täna välja minna.",
+              "en": "I want to go out today.",
+              "note": "minema, minna.",
+              "strict": true,
+              "cloze": "minna",
+              "hint": "to go",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "täna",
+                "välja",
+                "minema"
+              ]
+            },
+            {
+              "id": "c07-1-04",
+              "et": "Kas sa tahad filmi vaadata?",
+              "en": "Do you want to watch a film? (to a friend)",
+              "note": "vaatama, vaadata. film, filmi: partitive.",
+              "strict": true,
+              "cloze": "vaadata",
+              "hint": "to watch",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "tahtma",
+                "film",
+                "vaatama"
+              ]
+            },
+            {
+              "id": "c07-1-05",
+              "et": "Me tahame jalgpalli mängida.",
+              "en": "We want to play football.",
+              "note": "mängima, mängida. The da-form comes last.",
+              "strict": true,
+              "cloze": "mängida",
+              "hint": "to play",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "meie",
+                "tahtma",
+                "jalgpall",
+                "mängima"
+              ]
+            },
+            {
+              "id": "c07-1-06",
+              "et": "Nad tahavad muusikat kuulata.",
+              "en": "They want to listen to music.",
+              "note": "kuulama, kuulata. muusika, muusikat: partitive.",
+              "cloze": "tahavad",
+              "hint": "want",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "nemad",
+                "tahtma",
+                "muusika",
+                "kuulama"
+              ]
+            },
+            {
+              "id": "c07-1-07",
+              "et": "Ma ei taha täna süüa teha.",
+              "en": "I don't want to cook today.",
+              "note": "süüa tegema = to cook, a fixed chunk. ei taha: no ending after ei.",
+              "cloze": "taha",
+              "hint": "want",
+              "tags": [
+                "g:modal-verbs",
+                "g:negation",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "tahtma",
+                "täna",
+                "sööma",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c07-1-08",
+              "et": "Ma oskan ujuda.",
+              "en": "I can swim.",
+              "note": "oskama = to know how to. ujuma, ujuda.",
+              "cloze": "oskan",
+              "hint": "can (know how)",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "oskama",
+                "ujuma"
+              ]
+            },
+            {
+              "id": "c07-1-09",
+              "et": "Ma ei oska tantsida.",
+              "en": "I can't dance.",
+              "note": "tantsima, tantsida.",
+              "strict": true,
+              "cloze": "tantsida",
+              "hint": "to dance",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "g:negation",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "oskama",
+                "tantsima"
+              ]
+            },
+            {
+              "id": "c07-1-10",
+              "et": "Ta oskab hästi laulda.",
+              "en": "He / She sings well.",
+              "note": "Literally: he or she knows how to sing well. laulma, laulda.",
+              "strict": true,
+              "cloze": "laulda",
+              "hint": "to sing",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "tema",
+                "oskama",
+                "hästi",
+                "laulma"
+              ]
+            },
+            {
+              "id": "u07-3-03",
+              "et": "Kas sa oskad süüa teha?",
+              "en": "Can you cook? (to a friend)",
+              "cloze": "oskad",
+              "hint": "can (know how)",
+              "tags": [
+                "g:modal-verbs",
+                "g:questions",
+                "t:food-drink"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "oskama",
+                "sööma",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c07-1-11",
+              "et": "Ta oskab natuke eesti keelt.",
+              "en": "He / She knows a little Estonian.",
+              "note": "With a language, oskama needs no second verb.",
+              "cloze": "oskab",
+              "hint": "knows",
+              "tags": [
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "tema",
+                "oskama",
+                "natuke",
+                "eesti",
+                "keel"
+              ]
+            }
+          ],
+          "shadow": [
+            "Mida sa tahad teha? Ma tahan lugeda.",
+            "Ma oskan ujuda, aga ma ei oska tantsida.",
+            "Kas sa oskad süüa teha?"
+          ]
+        },
+        {
+          "id": "u07-2",
+          "title": "I have to, I can, I may",
+          "situation": "Your phone rings while you are busy. You say you can't talk now, that you have to work, and when you can come.",
+          "grammar": "<p><b>pidama</b> means <i>must</i> or <i>have to</i>. It takes the <b>ma-form</b>, the dictionary form: <i>Ma pean töötama.</i> I have to work. The stem changes: <i>ma pean, sa pead, ta peab, me peame, te peate, nad peavad</i>; <i>ei pea</i>.</p><p>Careful: <i>ei pea</i> means <i>don't have to</i>, not <i>mustn't</i>. <i>Sa ei pea ootama.</i> You don't have to wait.</p><p><b>minema</b> (to go) and <b>tulema</b> (to come) also take the ma-form when you go or come to do something. English says <i>go swimming</i>; Estonian says go to swim: <i>Me läheme ujuma.</i> <i>Ma lähen magama</i>, I'm going to bed. <i>Tule sööma!</i> Come and eat!</p><p>Now the other <i>can</i>. <b>saama</b> with the da-form means something is possible for you, or allowed: <i>Kas ma saan kaardiga maksta?</i> Can I pay by card? <i>Ma ei saa täna tulla.</i> I can't come today. You have used <i>saama</i> since unit 1, in <i>Ma ei saa aru</i>. Its forms: <i>ma saan, sa saad, ta saab</i>; <i>ei saa</i>.</p><p><b>võima</b> with the da-form means <i>may</i>. Use it to ask if something is all right: <i>Kas ma võin siin istuda?</i> May I sit here? <i>ma võin, sa võid, ta võib</i>.</p><p>A quick rule: <i>pidama</i>, <i>minema</i> and <i>tulema</i> take the ma-form. <i>tahtma</i>, <i>oskama</i>, <i>saama</i> and <i>võima</i> take the da-form.</p>",
+          "sound": {
+            "note": "<p><i>võid</i> (you may) and <i>võit</i> (a win) differ only in the last sound. As in unit 6, a final <b>d</b> is short and soft, with no buzz of the voice. A final <b>t</b> is firmer and held a moment longer. That is the first pair. Both start with <b>õ</b>: say <i>o</i>, then spread your lips.</p><p>The second pair is <b>r</b> against <b>l</b>. Tap the tongue tip once for <i>saar</i> (island). For <i>saal</i> (hall) the tongue stays up and the air goes round its sides.</p>",
+            "pairs": [
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "võid",
+                    "en": "you may"
+                  },
+                  {
+                    "et": "võit",
+                    "en": "win, victory"
+                  }
+                ]
+              },
+              {
+                "tag": "s:r-sound",
+                "words": [
+                  {
+                    "et": "saar",
+                    "en": "island"
+                  },
+                  {
+                    "et": "saal",
+                    "en": "hall"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "u03-5-07",
+              "et": "Ma pean õppima.",
+              "en": "I have to study.",
+              "note": "pidama: ma pean. It takes the ma-form.",
+              "cloze": "pean",
+              "hint": "have to",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "pidama",
+                "õppima"
+              ]
+            },
+            {
+              "id": "c07-2-01",
+              "et": "Ma pean täna töötama.",
+              "en": "I have to work today.",
+              "strict": true,
+              "cloze": "töötama",
+              "hint": "to work",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "pidama",
+                "täna",
+                "töötama"
+              ]
+            },
+            {
+              "id": "u07-3-02",
+              "et": "Me peame süüa tegema.",
+              "en": "We have to cook.",
+              "note": "After pidama, tegema stays in the ma-form. süüa does not change.",
+              "strict": true,
+              "cloze": "tegema",
+              "hint": "to make",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:food-drink"
+              ],
+              "words": [
+                "meie",
+                "pidama",
+                "sööma",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c07-2-02",
+              "et": "Sa ei pea ootama.",
+              "en": "You don't have to wait. (to a friend)",
+              "note": "ei pea = don't have to, not mustn't.",
+              "cloze": "pea",
+              "hint": "have to",
+              "tags": [
+                "g:modal-verbs",
+                "g:negation"
+              ],
+              "words": [
+                "sina",
+                "ei",
+                "pidama",
+                "ootama"
+              ]
+            },
+            {
+              "id": "c07-2-03",
+              "et": "Kas ma pean kohe maksma?",
+              "en": "Do I have to pay right away?",
+              "strict": true,
+              "cloze": "maksma",
+              "hint": "to pay",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "g:questions",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "kas",
+                "mina",
+                "pidama",
+                "kohe",
+                "maksma"
+              ]
+            },
+            {
+              "id": "u03-5-08",
+              "et": "Ma lähen magama.",
+              "en": "I'm going to bed.",
+              "note": "Literally: I'm going to sleep. minema takes the ma-form.",
+              "strict": true,
+              "cloze": "magama",
+              "hint": "to sleep",
+              "tags": [
+                "g:infinitives",
+                "t:daily-routine"
+              ],
+              "words": [
+                "mina",
+                "minema",
+                "magama"
+              ]
+            },
+            {
+              "id": "c07-2-04",
+              "et": "Me läheme ujuma.",
+              "en": "We're going swimming.",
+              "strict": true,
+              "cloze": "ujuma",
+              "hint": "swimming",
+              "tags": [
+                "g:infinitives",
+                "t:free-time"
+              ],
+              "words": [
+                "meie",
+                "minema",
+                "ujuma"
+              ]
+            },
+            {
+              "id": "c07-2-05",
+              "et": "Tule sööma!",
+              "en": "Come and eat! (to a friend)",
+              "strict": true,
+              "cloze": "sööma",
+              "hint": "to eat",
+              "tags": [
+                "g:infinitives",
+                "g:imperative",
+                "t:food-drink"
+              ],
+              "words": [
+                "tulema",
+                "sööma"
+              ]
+            },
+            {
+              "id": "d02-08",
+              "et": "Kas ma saan kaardiga maksta?",
+              "en": "Can I pay by card?",
+              "note": "saama + da-form: can, is it possible. maksma, maksta.",
+              "strict": true,
+              "cloze": "maksta",
+              "hint": "to pay",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "kas",
+                "mina",
+                "saama",
+                "kaart",
+                "maksma"
+              ]
+            },
+            {
+              "id": "c07-2-06",
+              "et": "Ma ei saa täna tulla.",
+              "en": "I can't come today.",
+              "note": "tulema, tulla.",
+              "strict": true,
+              "cloze": "tulla",
+              "hint": "to come",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "g:negation"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "saama",
+                "täna",
+                "tulema"
+              ]
+            },
+            {
+              "id": "u02-5-02",
+              "et": "Kas ma saan aidata?",
+              "en": "Can I help?",
+              "note": "aitama, aidata.",
+              "strict": true,
+              "cloze": "aidata",
+              "hint": "to help",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "g:questions"
+              ],
+              "words": [
+                "kas",
+                "mina",
+                "saama",
+                "aitama"
+              ]
+            },
+            {
+              "id": "c07-2-07",
+              "et": "Kas ma võin siin istuda?",
+              "en": "May I sit here?",
+              "note": "võima = may. istuma, istuda.",
+              "cloze": "võin",
+              "hint": "may",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "g:questions"
+              ],
+              "words": [
+                "kas",
+                "mina",
+                "võima",
+                "siin",
+                "istuma"
+              ]
+            },
+            {
+              "id": "c07-2-08",
+              "et": "Ma ei saa praegu rääkida.",
+              "en": "I can't talk right now.",
+              "note": "praegu = right now. rääkima, rääkida.",
+              "strict": true,
+              "cloze": "rääkida",
+              "hint": "to talk",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:phone-messages"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "saama",
+                "praegu",
+                "rääkima"
+              ]
+            },
+            {
+              "id": "c07-2-09",
+              "et": "Kas sa saad hiljem helistada?",
+              "en": "Can you call later? (to a friend)",
+              "note": "helistama, helistada. hiljem = later.",
+              "strict": true,
+              "cloze": "helistada",
+              "hint": "to call",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "saama",
+                "hiljem",
+                "helistama"
+              ]
+            }
+          ],
+          "shadow": [
+            "Ma ei saa praegu rääkida. Ma pean töötama.",
+            "Kas sa saad hiljem helistada?",
+            "Me läheme ujuma. Tule ka!"
+          ]
+        },
+        {
+          "id": "u07-3",
+          "title": "I'd like: polite requests",
+          "situation": "You phone a cafe to ask about a table, then order and pay once you are there. You keep every request polite.",
+          "grammar": "<p><i>Ma tahan</i> is fine with friends, but to a waiter it sounds as blunt as <i>I want</i> does in English. Estonian softens a verb with the ending <b>-ksin</b>, much as English turns <i>I want</i> into <i>I would like</i>. For now, learn four of these forms as fixed phrases. The full pattern comes later in the course.</p><table><tr><td><i>ma tahan</i></td><td><i>ma taha<b>ksin</b></i></td><td>I'd like</td></tr><tr><td><i>ma soovin</i></td><td><i>ma soovi<b>ksin</b></i></td><td>I'd like (a little more formal)</td></tr><tr><td><i>ma saan</i></td><td><i>kas ma saa<b>ksin</b> …?</i></td><td>could I (have) …?</td></tr><tr><td><i>te saate</i></td><td><i>kas te saa<b>ksite</b> …?</i></td><td>could you …?</td></tr></table><p>They work like the plain verbs from lessons 1 and 2. Put a noun after them in the partitive: <i>Ma tahaksin kohvi.</i> Or a da-form: <i>Ma tahaksin maksta.</i> I'd like to pay.</p><p><i>Kas ma saaksin …?</i> asks for a thing: <i>Kas ma saaksin menüü?</i> Could I have the menu? With a da-form it asks if you may do something: <i>Kas ma saaksin Mariga rääkida?</i> Could I speak to Mari? That is how you ask for someone on the phone.</p><p><i>Kas te saaksite …?</i> plus a da-form is the polite way to ask someone else to do something: <i>Kas te saaksite natuke oodata?</i> Could you wait a moment? No <i>palun</i> is needed, but adding it never hurts.</p>",
+          "sound": {
+            "note": "<p>However long the word gets, the stress stays on the first syllable: <i>TA-hak-sin</i>, <i>SOO-vik-sin</i>, <i>SAAK-si-te</i>. Say the <b>ks</b> quickly and keep the ending light.</p><p><i>tähtis</i> (important) has <b>ä</b>, as in <i>cat</i>. <i>tahtis</i> (wanted) has the back <b>a</b> of <i>father</i>. That is the first pair. The second pair is about length again: <i>vana</i> (old) has a short <b>n</b>, <i>vanna</i> (into the bath) a long one.</p>",
+            "pairs": [
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "tähtis",
+                    "en": "important"
+                  },
+                  {
+                    "et": "tahtis",
+                    "en": "wanted"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "vana",
+                    "en": "old"
+                  },
+                  {
+                    "et": "vanna",
+                    "en": "into the bath"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "u07-2-01",
+              "et": "Ma tahaksin kohvi.",
+              "en": "I'd like a coffee.",
+              "note": "tahaksin = I would like. Politer than tahan.",
+              "strict": true,
+              "cloze": "tahaksin",
+              "hint": "would like",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:partitive-uses",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "kohv"
+              ]
+            },
+            {
+              "id": "u07-2-03",
+              "et": "Ma sooviksin vett.",
+              "en": "I'd like some water.",
+              "note": "sooviksin is a little more formal than tahaksin. vesi, vett.",
+              "strict": true,
+              "cloze": "sooviksin",
+              "hint": "would like",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:partitive-uses",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "soovima",
+                "vesi"
+              ]
+            },
+            {
+              "id": "c07-3-01",
+              "et": "Ma tahaksin midagi juua.",
+              "en": "I'd like something to drink.",
+              "note": "midagi = something. jooma, juua.",
+              "strict": true,
+              "cloze": "juua",
+              "hint": "to drink",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:infinitives",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "miski",
+                "jooma"
+              ]
+            },
+            {
+              "id": "u07-2-02",
+              "et": "Kas ma saaksin menüü?",
+              "en": "Could I have the menu?",
+              "note": "saaksin = could I get, could I have.",
+              "strict": true,
+              "cloze": "saaksin",
+              "hint": "could I have",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:questions",
+                "t:food-drink"
+              ],
+              "words": [
+                "kas",
+                "mina",
+                "saama",
+                "menüü"
+              ]
+            },
+            {
+              "id": "u07-2-04",
+              "et": "Mida te soovitate?",
+              "en": "What do you recommend? (polite)",
+              "note": "soovitama = to recommend. Not the same verb as soovima, to wish.",
+              "cloze": "soovitate",
+              "hint": "recommend",
+              "tags": [
+                "g:questions",
+                "t:food-drink"
+              ],
+              "words": [
+                "mis",
+                "teie",
+                "soovitama"
+              ]
+            },
+            {
+              "id": "c07-3-02",
+              "et": "Ma tahaksin maksta.",
+              "en": "I'd like to pay.",
+              "strict": true,
+              "cloze": "maksta",
+              "hint": "to pay",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:infinitives",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "maksma"
+              ]
+            },
+            {
+              "id": "c07-3-03",
+              "et": "Kas te saaksite natuke oodata?",
+              "en": "Could you wait a moment? (polite)",
+              "note": "ootama, oodata.",
+              "strict": true,
+              "cloze": "saaksite",
+              "hint": "could you",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:infinitives",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kas",
+                "teie",
+                "saama",
+                "natuke",
+                "ootama"
+              ]
+            },
+            {
+              "id": "c07-3-04",
+              "et": "Kas te saaksite aeglasemalt rääkida?",
+              "en": "Could you speak more slowly? (polite)",
+              "strict": true,
+              "cloze": "rääkida",
+              "hint": "to speak",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:infinitives",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kas",
+                "teie",
+                "saama",
+                "aeglane",
+                "rääkima"
+              ]
+            },
+            {
+              "id": "c07-3-05",
+              "et": "Tere, kas ma saaksin Mariga rääkida?",
+              "en": "Hello, could I speak to Mari?",
+              "note": "On the phone. Mari + ga, as in unit 6.",
+              "strict": true,
+              "cloze": "Mariga",
+              "hint": "with Mari",
+              "tags": [
+                "g:polite-conditional-fixed",
+                "g:comitative-abessive",
+                "t:phone-messages"
+              ],
+              "words": [
+                "tere",
+                "kas",
+                "mina",
+                "saama",
+                "rääkima"
+              ]
+            },
+            {
+              "id": "c07-3-06",
+              "et": "Hetk, palun.",
+              "en": "One moment, please.",
+              "note": "What people say on the phone before they pass it on.",
+              "cloze": "Hetk",
+              "hint": "moment",
+              "tags": [
+                "t:phone-messages"
+              ],
+              "words": [
+                "hetk",
+                "palun"
+              ]
+            },
+            {
+              "id": "c07-3-07",
+              "et": "Kas täna on vaba laud?",
+              "en": "Is there a free table today?",
+              "cloze": "laud",
+              "hint": "table",
+              "tags": [
+                "g:questions",
+                "t:food-drink",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kas",
+                "täna",
+                "olema",
+                "vaba",
+                "laud"
+              ]
+            },
+            {
+              "id": "c07-3-08",
+              "et": "Kas see on võimalik?",
+              "en": "Is that possible?",
+              "cloze": "võimalik",
+              "hint": "possible",
+              "tags": [
+                "g:questions",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kas",
+                "see",
+                "olema",
+                "võimalik"
+              ]
+            },
+            {
+              "id": "c07-3-09",
+              "et": "Kahjuks mitte.",
+              "en": "Unfortunately not.",
+              "note": "A polite no.",
+              "cloze": "Kahjuks",
+              "hint": "unfortunately",
+              "tags": [
+                "g:negation",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kahjuks",
+                "mitte"
+              ]
+            }
+          ],
+          "shadow": [
+            "Ma tahaksin kohvi. Kas ma saaksin menüü?",
+            "Tere, kas ma saaksin Mariga rääkida? Hetk, palun.",
+            "Kas te saaksite aeglasemalt rääkida?"
+          ]
+        }
+      ],
+      "dialogue": {
+        "id": "u07-dialogue",
+        "title": "Phoning the cafe",
+        "lines": [
+          {
+            "who": "Mart",
+            "et": "Kohvik Kuu, tere!",
+            "en": "Café Kuu, hello!"
+          },
+          {
+            "who": "Aisha",
+            "et": "Tere! Kas täna on vaba laud?",
+            "en": "Hello! Is there a free table today?"
+          },
+          {
+            "who": "Mart",
+            "et": "Jah, on. Mitu inimest?",
+            "en": "Yes, there is. How many people?"
+          },
+          {
+            "who": "Aisha",
+            "et": "Kaks. Ma tulen koos sõbraga.",
+            "en": "Two. I'm coming with a friend."
+          },
+          {
+            "who": "Mart",
+            "et": "Hästi. Mis teie nimi on?",
+            "en": "Fine. What's your name?"
+          },
+          {
+            "who": "Aisha",
+            "et": "Aisha. Minu sõber ei söö liha. Mida te soovitate?",
+            "en": "Aisha. My friend doesn't eat meat. What do you recommend?"
+          },
+          {
+            "who": "Mart",
+            "et": "Täna on seenesupp. See on ilma lihata.",
+            "en": "Today there's mushroom soup. It's without meat."
+          },
+          {
+            "who": "Aisha",
+            "et": "Väga hea! Kas ma saan kaardiga maksta?",
+            "en": "Very good! Can I pay by card?"
+          },
+          {
+            "who": "Mart",
+            "et": "Jah, muidugi. Millal te tulete?",
+            "en": "Yes, of course. When are you coming?"
+          },
+          {
+            "who": "Aisha",
+            "et": "Ma pean veel natuke töötama. Me tuleme varsti.",
+            "en": "I have to work a little longer. We'll come soon."
+          },
+          {
+            "who": "Mart",
+            "et": "Pole probleemi. Laud ootab!",
+            "en": "No problem. The table will be waiting!"
+          },
+          {
+            "who": "Aisha",
+            "et": "Suur aitäh! Nägemist!",
+            "en": "Thanks a lot! Bye!"
+          }
+        ],
+        "questions": [
+          {
+            "q": "Why does Aisha phone the cafe?",
+            "options": [
+              "To ask if a table is free",
+              "To order food to take away",
+              "To ask what time it closes"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "How many people are coming?",
+            "options": [
+              "One",
+              "Two",
+              "Three"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "What doesn't her friend eat?",
+            "options": [
+              "Fish",
+              "Meat",
+              "Cheese"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "How does Aisha want to pay?",
+            "options": [
+              "In cash",
+              "By card",
+              "Her friend pays"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Why don't they come straight away?",
+            "options": [
+              "The cafe is still closed",
+              "Her friend is late",
+              "Aisha has to work a little longer"
+            ],
+            "answer": 2
+          }
+        ]
+      }
     }
   ],
   "tags": {
@@ -5298,6 +6320,7 @@ export const audio = {
   "Head isu!": "/audio/4eb20b5cdeec.m4a",
   "Head ööd!": "/audio/c96db4a88773.m4a",
   "Head ööd! Nägemist!": "/audio/eb23247a30ee.m4a",
+  "Hetk, palun.": "/audio/fcdecc46cd59.m4a",
   "Homme on eksam.": "/audio/bf0eb98e1782.m4a",
   "Hästi, aitäh!": "/audio/cd1b63e7159b.m4a",
   "Ilma suhkruta, palun.": "/audio/0ebf1c18e3e4.m4a",
@@ -5313,12 +6336,21 @@ export const audio = {
   "Jah, see on minu kott.": "/audio/48c4dd9b2f76.m4a",
   "Jah.": "/audio/4f39463082b7.m4a",
   "Kaasa, palun.": "/audio/225627995d40.m4a",
+  "Kahjuks mitte.": "/audio/537999343a62.m4a",
   "Kaks kohvi, palun.": "/audio/194aea598389.m4a",
   "Kas kõik on selge?": "/audio/37c5880ea596.m4a",
   "Kas kõik on selge? Jah, kõik on selge.": "/audio/f232f366a295.m4a",
+  "Kas ma pean kohe maksma?": "/audio/cf05fcedc367.m4a",
+  "Kas ma saaksin menüü?": "/audio/a30bd55f55e8.m4a",
+  "Kas ma saan aidata?": "/audio/62267f6b12a0.m4a",
+  "Kas ma saan kaardiga maksta?": "/audio/df17c5aa0b34.m4a",
+  "Kas ma võin siin istuda?": "/audio/9404ae483868.m4a",
   "Kas need on sinu raamatud?": "/audio/93b7b09b238c.m4a",
   "Kas sa oled eestlane?": "/audio/b9b72aaa97b2.m4a",
   "Kas sa oled eestlane? Ei, ma olen hispaanlane.": "/audio/6f859d7e5e1b.m4a",
+  "Kas sa oskad süüa teha?": "/audio/4bae52cf814a.m4a",
+  "Kas sa saad hiljem helistada?": "/audio/32e6d11286c8.m4a",
+  "Kas sa tahad filmi vaadata?": "/audio/b80212aaa004.m4a",
   "Kas sa tuled ka?": "/audio/7afac4f17384.m4a",
   "Kas see on kaugel?": "/audio/83145443e5f8.m4a",
   "Kas see on lihaga?": "/audio/ec337ba8c682.m4a",
@@ -5326,6 +6358,7 @@ export const audio = {
   "Kas see on teie kott?": "/audio/f6495afc56e2.m4a",
   "Kas see on teie kott? Jah, see on minu kott.": "/audio/9d1cf337fc77.m4a",
   "Kas see on värske?": "/audio/67cdb958a9b6.m4a",
+  "Kas see on võimalik?": "/audio/0bdfa673f42a.m4a",
   "Kas see on õige?": "/audio/5ddbc9b15467.m4a",
   "Kas see raamat on uus?": "/audio/96627d10ff2e.m4a",
   "Kas siin on vaba?": "/audio/c59db91294e4.m4a",
@@ -5333,6 +6366,9 @@ export const audio = {
   "Kas te elate siin?": "/audio/ce9a4273c20e.m4a",
   "Kas te olete tudeng?": "/audio/2b3256318e80.m4a",
   "Kas te räägite inglise keelt?": "/audio/143e1734641a.m4a",
+  "Kas te saaksite aeglasemalt rääkida?": "/audio/4f0a74cd51a7.m4a",
+  "Kas te saaksite natuke oodata?": "/audio/e480a0455f3e.m4a",
+  "Kas täna on vaba laud?": "/audio/aaeddd7bab42.m4a",
   "Kes see on?": "/audio/31a849b12453.m4a",
   "Kes see on? See on minu kolleeg Ahmed.": "/audio/2c80dacbdac6.m4a",
   "Kilo suhkrut, palun.": "/audio/7e07121ead62.m4a",
@@ -5366,8 +6402,13 @@ export const audio = {
   "Lapsed on kodus.": "/audio/f1ed7e6fb37e.m4a",
   "Ma ei joo kohvi.": "/audio/ef0eda040700.m4a",
   "Ma ei joo kohvi. Ma joon teed.": "/audio/900d6858999c.m4a",
+  "Ma ei oska tantsida.": "/audio/cf858bbf13b9.m4a",
   "Ma ei saa aru.": "/audio/8d6608aeb861.m4a",
+  "Ma ei saa praegu rääkida.": "/audio/978b0862642a.m4a",
+  "Ma ei saa praegu rääkida. Ma pean töötama.": "/audio/98038b4b6009.m4a",
+  "Ma ei saa täna tulla.": "/audio/95456763165c.m4a",
   "Ma ei söö liha.": "/audio/f8406eadc045.m4a",
+  "Ma ei taha täna süüa teha.": "/audio/6f6aaa64a2fa.m4a",
   "Ma ei tea.": "/audio/b07e95de333e.m4a",
   "Ma ei tööta täna.": "/audio/a1442a807ddb.m4a",
   "Ma ei tööta täna. Me läheme välja.": "/audio/e86a2cb2e31f.m4a",
@@ -5376,6 +6417,7 @@ export const audio = {
   "Ma joon kohvi.": "/audio/ad3a067fb436.m4a",
   "Ma lihtsalt vaatan.": "/audio/6cbc56fd451a.m4a",
   "Ma lähen koju.": "/audio/d54a523509ab.m4a",
+  "Ma lähen magama.": "/audio/1d5d6a60cf5f.m4a",
   "Ma maksan kaardiga.": "/audio/4ce67bad285a.m4a",
   "Ma olen arst.": "/audio/5d7230882247.m4a",
   "Ma olen kakskümmend kaks aastat vana.": "/audio/d7ec9e15e74e.m4a",
@@ -5387,26 +6429,45 @@ export const audio = {
   "Ma olen tudeng.": "/audio/259977fb78cc.m4a",
   "Ma olen tudeng. Ta on õpetaja.": "/audio/e4ea8c8c5580.m4a",
   "Ma ootan siin.": "/audio/e27cd66eafb2.m4a",
+  "Ma oskan ujuda, aga ma ei oska tantsida.": "/audio/dc324ddc7370.m4a",
+  "Ma oskan ujuda.": "/audio/275fc94f5560.m4a",
   "Ma otsin juustu.": "/audio/0dfe149272c1.m4a",
+  "Ma pean täna töötama.": "/audio/c73ba277377b.m4a",
+  "Ma pean õppima.": "/audio/6a039ae21b36.m4a",
   "Ma räägin natuke eesti keelt.": "/audio/a71d2eacfac0.m4a",
+  "Ma sooviksin vett.": "/audio/358c91a49117.m4a",
   "Ma söön kodus.": "/audio/878182454761.m4a",
   "Ma söön leiba ja juustu.": "/audio/3cd6df1e1fef.m4a",
+  "Ma tahaksin kohvi.": "/audio/46317430c837.m4a",
+  "Ma tahaksin kohvi. Kas ma saaksin menüü?": "/audio/07a9df4b0369.m4a",
+  "Ma tahaksin maksta.": "/audio/021710b0ac54.m4a",
+  "Ma tahaksin midagi juua.": "/audio/a3dfbdfe1472.m4a",
+  "Ma tahan kohvi.": "/audio/ea9cae0ba5df.m4a",
+  "Ma tahan lugeda.": "/audio/19347699b3a2.m4a",
+  "Ma tahan täna välja minna.": "/audio/42aabe4c9914.m4a",
   "Ma tulen kohe.": "/audio/4d5ce9958bbc.m4a",
   "Ma ärkan vara ja söön kodus.": "/audio/504dd2741ffb.m4a",
   "Ma ärkan vara.": "/audio/b36266b7b22b.m4a",
   "Ma õpin eesti keelt.": "/audio/ccd4156e0d85.m4a",
+  "Me läheme ujuma.": "/audio/f130a76ad732.m4a",
+  "Me läheme ujuma. Tule ka!": "/audio/214d269c0faa.m4a",
   "Me läheme välja.": "/audio/557b8963a0f0.m4a",
   "Me maksame eraldi.": "/audio/76c980eddb64.m4a",
   "Me oleme tudengid.": "/audio/ba2bca97f4f5.m4a",
   "Me oleme tudengid. Nad on eestlased.": "/audio/0af5b3f5a802.m4a",
   "Me oleme valmis.": "/audio/2f713b73c871.m4a",
+  "Me peame süüa tegema.": "/audio/b03ad660c08a.m4a",
+  "Me tahame jalgpalli mängida.": "/audio/86496b25b36c.m4a",
   "Me töötame koos.": "/audio/e8d24b78f9a0.m4a",
   "Meeldiv tutvuda!": "/audio/94d219cd950f.m4a",
   "Meeldiv tutvuda! Ja sina?": "/audio/2eca2204cc4a.m4a",
   "Meie õpetaja on eestlane.": "/audio/a6093e8edaec.m4a",
+  "Mida sa tahad teha?": "/audio/089d8bbb34ff.m4a",
+  "Mida sa tahad teha? Ma tahan lugeda.": "/audio/8fb0d5f5ae6b.m4a",
   "Mida sa teed?": "/audio/c40751efa907.m4a",
   "Mida sa teed? Ma õpin eesti keelt.": "/audio/eb743f7d80c1.m4a",
   "Mida see tähendab?": "/audio/e1a4455b11ea.m4a",
+  "Mida te soovitate?": "/audio/f3ffcd14e5f6.m4a",
   "Mida te soovite?": "/audio/ea1eff213c80.m4a",
   "Mida te soovite? Üks klaas vett, palun.": "/audio/15b7da372360.m4a",
   "Mida te õpite?": "/audio/ef053266459e.m4a",
@@ -5431,6 +6492,7 @@ export const audio = {
   "Mitu inimest?": "/audio/e3f5ce9849e4.m4a",
   "Nad on eestlased.": "/audio/e10e7f966cc3.m4a",
   "Nad on siin.": "/audio/155f2e7528b7.m4a",
+  "Nad tahavad muusikat kuulata.": "/audio/f47ca87f94c3.m4a",
   "Nad tulevad homme.": "/audio/5307e0f5bbd7.m4a",
   "Nad tulevad homme. Kas sa tuled ka?": "/audio/18a20132e2a3.m4a",
   "Need on raamatud.": "/audio/7d9b727b4255.m4a",
@@ -5453,6 +6515,7 @@ export const audio = {
   "Pole probleemi.": "/audio/1cdcd135e34f.m4a",
   "Punane kleit on väga ilus.": "/audio/0a82306df52d.m4a",
   "Räägi aeglasemalt, palun.": "/audio/ba99f583891d.m4a",
+  "Sa ei pea ootama.": "/audio/119a8451fb04.m4a",
   "Sa oled väga tubli!": "/audio/0328fa218bc5.m4a",
   "Sa räägid hästi eesti keelt.": "/audio/7e6ab4a4ea52.m4a",
   "See jope on soe.": "/audio/59ae19d9a220.m4a",
@@ -5482,6 +6545,8 @@ export const audio = {
   "Ta on pikk.": "/audio/0846ae915776.m4a",
   "Ta on pärit Iirimaalt.": "/audio/d70dab4c6ddb.m4a",
   "Ta on õpetaja.": "/audio/7462849caf76.m4a",
+  "Ta oskab hästi laulda.": "/audio/6ea550b184ac.m4a",
+  "Ta oskab natuke eesti keelt.": "/audio/480c7167eb8a.m4a",
   "Ta pole kodus.": "/audio/c2392abad158.m4a",
   "Ta töötab kodus.": "/audio/627bf51d57d7.m4a",
   "Te olete väga lahke.": "/audio/44953f4f9cc4.m4a",
@@ -5495,10 +6560,13 @@ export const audio = {
   "Tere õhtust!": "/audio/c18d19a65808.m4a",
   "Tere õhtust! Minu nimi on Anna.": "/audio/221491d66809.m4a",
   "Tere!": "/audio/161546eb2ce5.m4a",
+  "Tere, kas ma saaksin Mariga rääkida?": "/audio/84aa7337724d.m4a",
+  "Tere, kas ma saaksin Mariga rääkida? Hetk, palun.": "/audio/8488d7040dcf.m4a",
   "Tualett on seal.": "/audio/ec041d8751d6.m4a",
   "Tule minuga!": "/audio/4b8396e2428a.m4a",
   "Tule siia!": "/audio/797f7b83a920.m4a",
   "Tule siia! Ma tulen kohe.": "/audio/e4d2adaef880.m4a",
+  "Tule sööma!": "/audio/76e5bda98d11.m4a",
   "Tulge sisse!": "/audio/3faa771f7337.m4a",
   "Tulge sisse! Palun istuge.": "/audio/63778013b5e0.m4a",
   "Tänan!": "/audio/8af4f18912a7.m4a",
@@ -5565,6 +6633,8 @@ export const audio = {
   "me": "/audio/aec9c93f0724.m4a",
   "me oleme": "/audio/ef53a378a213.m4a",
   "mee": "/audio/06df1f5c0a92.m4a",
+  "mina": "/audio/062b2f5bdafa.m4a",
+  "minna": "/audio/735a7566ddd5.m4a",
   "mure": "/audio/b49ad23320d8.m4a",
   "murre": "/audio/d4eb5ab3f161.m4a",
   "nad on": "/audio/30d70f8917ff.m4a",
@@ -5575,6 +6645,7 @@ export const audio = {
   "sa oled": "/audio/29d6cee1c35f.m4a",
   "saa": "/audio/7ae46c49ee4d.m4a",
   "saada": "/audio/b60f89b1bd42.m4a",
+  "saal": "/audio/20bb9302eac8.m4a",
   "saar": "/audio/80fe280b71e3.m4a",
   "sada": "/audio/80e878649306.m4a",
   "seitse, kaheksa": "/audio/a24e41bed09f.m4a",
@@ -5582,12 +6653,15 @@ export const audio = {
   "silt": "/audio/b447a1173ca3.m4a",
   "sina": "/audio/bf389ef623c1.m4a",
   "sinna": "/audio/5225dbce203b.m4a",
+  "soo": "/audio/a61a3bb0f311.m4a",
   "supi": "/audio/72fffbbdfb6d.m4a",
   "suppi": "/audio/9ce973cd67d7.m4a",
   "suu": "/audio/de615f7092be.m4a",
   "säär": "/audio/4f1cb836334e.m4a",
+  "söö": "/audio/eb3ca89b3e56.m4a",
   "süü": "/audio/e11fcd38d6d8.m4a",
   "ta on": "/audio/c71fc1f43a7e.m4a",
+  "tahtis": "/audio/11b1535e6ce1.m4a",
   "te": "/audio/6e878ac541ac.m4a",
   "te olete": "/audio/a622ce24ac7e.m4a",
   "tee": "/audio/744bf5852db3.m4a",
@@ -5596,15 +6670,20 @@ export const audio = {
   "tule": "/audio/0f15546f749f.m4a",
   "tuli": "/audio/56034000b325.m4a",
   "tulle": "/audio/8268268591ae.m4a",
+  "tähtis": "/audio/ebdfbe728b18.m4a",
   "tõru": "/audio/127f6a4c38d8.m4a",
   "töö": "/audio/643c1f4f3054.m4a",
   "tüli": "/audio/fedeb7cb40b3.m4a",
   "uks": "/audio/194e1d3bf9e0.m4a",
   "vahe": "/audio/773a5bba25b0.m4a",
   "vali": "/audio/7f990c01c31b.m4a",
+  "vana": "/audio/2af500807ad4.m4a",
+  "vanna": "/audio/7adf6b821080.m4a",
   "viiskümmend senti": "/audio/df4b4bea2aa2.m4a",
   "vähe": "/audio/5307d5207af1.m4a",
   "väli": "/audio/8ad2537cf160.m4a",
+  "võid": "/audio/30bd61fa3ed6.m4a",
+  "võit": "/audio/c4ab02798423.m4a",
   "Õunad ja banaanid.": "/audio/7255359a97a9.m4a",
   "Üks klaas vett, palun.": "/audio/b52c3847c81b.m4a",
   "Üks kohv ilma piimata.": "/audio/99156585b55f.m4a",
@@ -5700,6 +6779,20 @@ export const dialogueAudio = {
     "/audio/eeb8f3bc11a5.m4a",
     "/audio/900c072ddd9d.m4a",
     "/audio/8f4234ae5460.m4a"
+  ],
+  "u07-dialogue": [
+    "/audio/ff661e1d8800.m4a",
+    "/audio/917011f1d6dd.m4a",
+    "/audio/d3a76e47f3c2.m4a",
+    "/audio/1abec7f2e656.m4a",
+    "/audio/d952a69e46ee.m4a",
+    "/audio/7999fbdbe33f.m4a",
+    "/audio/559687ff67bf.m4a",
+    "/audio/4b6349ba02a6.m4a",
+    "/audio/4b958ccc5503.m4a",
+    "/audio/39c5e0de5108.m4a",
+    "/audio/04099cbda272.m4a",
+    "/audio/19411d24f2f9.m4a"
   ]
 } as const satisfies Readonly<
   Record<string, readonly string[]>
