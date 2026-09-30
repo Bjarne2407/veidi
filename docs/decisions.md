@@ -94,7 +94,7 @@ All **2026-09-30**. The rules themselves are in [standards](standards.md).
 | E7 | Zod at every boundary, throw only on broken invariants |
 | E8 | Style guide as in [standards](standards.md#style-guide) |
 | E9 | Review: four lenses in fresh sessions, blocking or note, at most 2 fix rounds |
-| E10 | Branch `pr/NN-slug`, worktree `../veidi-wt/NN-slug`, squash merge, conventional commits |
+| E10 | Branch `pr/NN-slug`, worktree `.claude/worktrees/NN-slug` (inside the repo, ignored by every tool; `../veidi-wt/` until 2026-10-01), squash merge, conventional commits |
 | E11 | Node 24 LTS, pnpm pinned |
 
 ## Build process

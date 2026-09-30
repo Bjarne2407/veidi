@@ -41,6 +41,7 @@ const may = (from, to) => ({
 
 export default defineConfig([
   globalIgnores([
+    ".claude/worktrees/**",
     ".next/**",
     ".open-next/**",
     ".wrangler/**",

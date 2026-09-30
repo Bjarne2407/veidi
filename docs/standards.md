@@ -20,7 +20,7 @@ can't be checked, the review lens named in the last column catches it.
 | D6 | **Tests**: Vitest for domain and route handlers (handlers against Docker Postgres, one database per worktree), Playwright + axe on iPhone and Pixel viewports from plan 18. Coverage floor 90% lines and branches on `src/domain` only |
 | D7 | **Errors**: Zod at every boundary (request, env, content, IndexedDB read). Domain throws only on broken invariants. Route handlers return `{ error: code }` with a status from one helper |
 | D9 | **Review**: four lenses (correctness, security, tests, design for UI PRs), each a fresh `claude -p` session that sees only the diff and the plan file. Findings are `blocking` or `note`. At most 2 fix rounds, then `docs/plans/blocked.md` |
-| D10 | **Git**: branch `pr/NN-slug`, worktree `../veidi-wt/NN-slug`, squash merge, PR title is the conventional commit. Scopes: `domain`, `server`, `client`, `ui`, `app`, `content`, `harness`, `test` |
+| D10 | **Git**: branch `pr/NN-slug`, worktree `.claude/worktrees/NN-slug`, squash merge, PR title is the conventional commit. Scopes: `domain`, `server`, `client`, `ui`, `app`, `content`, `harness`, `test` |
 | D11 | **Runtime**: Node 24 LTS in `.nvmrc` and `engines`, pnpm pinned via `packageManager`, CI uses the same |
 | — | **Orchestrator**: 4 workers at most, auto-merge on green, critical path first |
 
