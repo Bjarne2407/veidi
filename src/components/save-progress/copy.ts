@@ -48,3 +48,12 @@ export const ERROR_COPY: Record<SaveErrorKind, string> = {
   network: "No connection. Check your internet and try again.",
   unknown: "That didn't work. Try again in a moment.",
 };
+
+/** The delete-account dialog in settings. */
+export const DELETE_ACCOUNT_COPY = {
+  title: "Delete your account?",
+  body: "Your progress, settings and reports are removed right away. This can't be undone.",
+  confirm: "Delete my account",
+  cancel: "Cancel",
+  error: "Your account wasn't deleted. Check your connection and try again.",
+} as const;

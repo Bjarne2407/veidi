@@ -1,8 +1,8 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { authClient } from "@/client/auth-client";
 
-import { errorKind, sendCode, verifyCode } from "./auth-actions";
+import { deleteAccount, errorKind, sendCode, verifyCode } from "./auth-actions";
 
 vi.mock("@/client/auth-client", () => ({
   authClient: {
@@ -76,5 +76,44 @@ describe("verifyCode", () => {
       ok: false,
       error: "wrong",
     });
+  });
+});
+
+describe("deleteAccount", () => {
+  const fetchMock = vi.fn<typeof fetch>();
+
+  beforeEach(() => {
+    fetchMock.mockReset();
+    vi.stubGlobal("fetch", fetchMock);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  function reply(status: number, body: unknown) {
+    fetchMock.mockResolvedValue(Response.json(body, { status }));
+  }
+
+  it("sends DELETE /api/account and is true on 200 with isDeleted", async () => {
+    reply(200, { isDeleted: true });
+    await expect(deleteAccount()).resolves.toBe(true);
+    expect(fetchMock).toHaveBeenCalledWith("/api/account", { method: "DELETE" });
+  });
+
+  it("is false on a 200 that does not say isDeleted", async () => {
+    reply(200, { ok: true });
+    await expect(deleteAccount()).resolves.toBe(false);
+  });
+
+  it.each([401, 500])("is false on %i", async (status) => {
+    reply(status, { error: "x" });
+    await expect(deleteAccount()).resolves.toBe(false);
+  });
+
+  it("logs and is false when fetch rejects", async () => {
+    fetchMock.mockRejectedValue(new TypeError("Failed to fetch"));
+    await expect(deleteAccount()).resolves.toBe(false);
+    expect(console.warn).toHaveBeenCalledWith("Account deletion failed", expect.any(TypeError));
   });
 });
