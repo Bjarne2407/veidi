@@ -35,8 +35,8 @@ export async function consumeInvite(executor: Executor, code: string): Promise<b
   return rows.length === 1;
 }
 
-// Read-only check for the /invite/[code] route. It does not consume; that
-// happens at user creation.
+// Read-only check for the user.create.before hook; consumption happens in the
+// after hook.
 export async function isInviteUsable(executor: Executor, code: string): Promise<boolean> {
   const rows = await executor
     .select({ code: invite.code })

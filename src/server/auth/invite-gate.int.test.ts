@@ -199,6 +199,23 @@ describe("invite gate", () => {
       expect(users[0]?.email).toBe(EMAIL);
       expect(users[0]?.inviteCode).toBe("abc");
       expect(await usesOf("abc")).toBe(1);
+      const cookie = res.headers.getSetCookie().find((c) => c.startsWith(`${INVITE_COOKIE}=;`));
+      expect(cookie).toMatch(/Max-Age=0/i);
+      expect(cookie).toMatch(/Path=\//);
+    });
+
+    it("lets exactly one of two parallel addresses win a single-use invite", async () => {
+      await addInvite("abc");
+      const codeA = await emailCode("a@example.com");
+      const codeB = await emailCode("b@example.com");
+      const [a, b] = await Promise.all([
+        post("sign-in/email-otp", { email: "a@example.com", otp: codeA }, [inviteCookie("abc")]),
+        post("sign-in/email-otp", { email: "b@example.com", otp: codeB }, [inviteCookie("abc")]),
+      ]);
+      expect([a.status, b.status].sort()).toEqual([200, 403]);
+      await expectClosed(a.status === 403 ? a : b);
+      expect(await db.select().from(user)).toHaveLength(1);
+      expect(await usesOf("abc")).toBe(1);
     });
 
     it("rejects a used-up invite cookie", async () => {

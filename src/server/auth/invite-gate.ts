@@ -36,6 +36,9 @@ export async function gateUserCreate(
   // Only a guest: a saved account must not mint further accounts without an invite.
   // Relies on the anonymous plugin deleting the guest after linking
   // (disableDeleteAnonymousUser must stay off), so a guest pass works once.
+  // Accepted, bounded race: parallel email sign-ins on one guest session, before
+  // the plugin deletes the guest, can each create an account. Closing it needs a
+  // claim column on user (schema, plan 00).
   const session = await getSessionFromCtx(ctx);
   if (session) {
     const [guest] = await db
@@ -67,7 +70,14 @@ export async function consumeCookieInvite(
     console.error(`[invite] consume failed for user ${created.id}, removing the user`, error);
   }
   if (!consumed) {
-    await db.delete(userTable).where(eq(userTable.id, created.id));
+    try {
+      await db.delete(userTable).where(eq(userTable.id, created.id));
+    } catch (error) {
+      console.error(
+        `[invite] could not remove user ${created.id} after a failed consume, needs manual cleanup`,
+        error,
+      );
+    }
     throw closed();
   }
   // Spent for this browser: expire the cookie on the same response.
