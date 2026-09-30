@@ -33,3 +33,21 @@ Question: "Done when" asks `/dev/kit` to show every component in the spec's Comp
 Options: a) 04 builds all 26 in `src/components/kit` (takes steps from 08/11/12/13/15); b) 04 builds the steps' primitives plus the small shared ones nobody owns (Wordmark, Streak badge, Key badge); the kit page lists the rest with the plan that builds them.
 Recommendation: b. No plan's work moves, and each screen plan still composes from the kit.
 State: worked around (b).
+
+## 04 ui-kit · 2026-09-30 06:40
+Question: Spec and round 5 differ on three small sizes: the key badge (`.key`) uses 11 px text and a 6 px radius, and the audio button's "slow" label (`.round`) uses 11 px text. The spec's smallest type step is 0.75rem (12 px) and smallest radius `--r-sm` 12 px.
+Options: a) keep the mockup's 11 px / 6 px (HTML wins) and add them to the spec; b) round to the spec scale (12 px text, 12 px radius).
+Recommendation: a; they're tiny labels on key caps where 12 px looks heavy. The spec gets a line for them.
+State: worked around (a, built from the HTML).
+
+## 04 ui-kit · 2026-09-30 06:40
+Question: The kannel's pure note logic is in `src/client/kannel-notes.ts`, next to `src/client/sound.ts` (the only `src/client` path 04 owns), to keep both under the 300-line limit and testable without Web Audio.
+Options: a) keep the sibling file; b) fold it back into `sound.ts`.
+Recommendation: a. No other plan owns it; plan 14 imports from `sound.ts`.
+State: worked around (a).
+
+## 04 ui-kit · 2026-09-30 06:40
+Question: `/dev/kit` 404s only when the Worker runs with `DEPLOY_ENV=production`. `src/server/env.ts` defaults it to "local", and nothing sets it for the deployed Worker yet (`wrangler.jsonc` has no such var). Without it, the (static, noindex, data-free) kit page would be public.
+Options: a) plan 19 sets `DEPLOY_ENV=production` in the Worker's vars and curls `/dev/kit` for a 404 as part of its deploy check; b) also exclude `src/app/dev/**` from production builds.
+Recommendation: a (plan 19 already needs the var for env validation to require the production secrets).
+State: open for plan 19; 04 has a unit test for the guard.
