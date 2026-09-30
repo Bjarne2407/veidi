@@ -23,6 +23,8 @@ export interface MinutesPickerProps {
   /** "How long today?" on home, "Usual length" in settings. */
   label: string;
   className?: string;
+  /** Tighter buttons, for settings rows. */
+  compact?: boolean;
   labelClassName?: string;
 }
 
@@ -32,6 +34,7 @@ export function MinutesPicker({
   onChange,
   label,
   className,
+  compact,
   labelClassName,
 }: MinutesPickerProps) {
   const labelId = useId();
@@ -67,6 +70,7 @@ export function MinutesPicker({
             big={o.big}
             small={o.small}
             name={o.name}
+            {...(compact ? { compact } : {})}
             checked={o.value === value}
             onSelect={() => {
               onChange(o.value);

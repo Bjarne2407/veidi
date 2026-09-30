@@ -45,6 +45,7 @@ export function ThemePicker({ value, onChange }: ThemePickerProps) {
             radiosRef.current[i] = el;
           }}
           big={o.label}
+          compact
           checked={o.value === value}
           onSelect={() => {
             onChange(o.value);

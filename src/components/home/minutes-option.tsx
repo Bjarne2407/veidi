@@ -8,6 +8,8 @@ export interface MinutesOptionProps {
   small?: string;
   /** Accessible name when the visible parts read badly together, e.g. "10 minutes". */
   name?: string;
+  /** Tighter vertical padding, for settings rows. Still 44 px tall. */
+  compact?: boolean;
   checked: boolean;
   onSelect: () => void;
   onKeyDown: (e: KeyboardEvent) => void;
@@ -19,6 +21,7 @@ export function MinutesOption({
   big,
   small,
   name,
+  compact,
   checked,
   onSelect,
   onKeyDown,
@@ -35,7 +38,8 @@ export function MinutesOption({
       onClick={onSelect}
       onKeyDown={onKeyDown}
       className={cn(
-        "min-h-11 rounded-tile py-3 font-semibold md:py-4",
+        "min-h-11 rounded-tile font-semibold",
+        compact ? "py-2" : "py-3 md:py-4",
         "transition-colors duration-(--dur-fast) ease-(--ease-out)",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         checked ? "bg-brand text-brand-ink" : "text-ink-2",

@@ -23,7 +23,7 @@ export interface HomeProps {
 }
 
 const FOOTER_LINK =
-  "text-ink-3 decoration-rule p-1 text-xs underline underline-offset-3 " +
+  "text-ink-3 decoration-rule inline-flex min-h-11 items-center p-1 text-xs underline underline-offset-3 " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /** Round 5 screen 2. Controlled: the caller owns and remembers `minutes`. */

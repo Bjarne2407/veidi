@@ -15,7 +15,8 @@ export interface HomeAppBarProps {
 const ICON =
   "text-ink-2 hover:bg-paper-2 grid size-11 flex-none place-items-center rounded-pill " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-const NAV = "text-ink-2 rounded-pill px-3.5 py-2 text-sm font-semibold no-underline";
+const NAV =
+  "text-ink-2 rounded-pill inline-flex min-h-11 items-center px-3.5 py-2 text-sm font-semibold no-underline";
 
 /** Round 5 `.appbar` on home: nav links on desktop, icon buttons below. */
 export function HomeAppBar({

@@ -22,6 +22,7 @@ export function SessionsGroup(props: SessionsGroupProps) {
           label="Usual length"
           value={props.minutes}
           onChange={props.onMinutesChange}
+          compact
           className="bg-paper mb-0"
           labelClassName="text-ink mt-0 mb-0 text-base font-semibold"
         />
