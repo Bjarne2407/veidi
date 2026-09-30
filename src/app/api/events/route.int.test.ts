@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { getEventsResponseSchema } from "@/contracts/api";
 import { auth } from "@/server/auth";
+import { setSignupMode } from "@/server/auth/test-helpers";
 import { db } from "@/server/db/client";
 import { event } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
@@ -58,7 +59,11 @@ function get(cookie: string | undefined) {
 }
 
 describe("GET /api/events", () => {
-  beforeEach(resetDatabase);
+  beforeEach(async () => {
+    await resetDatabase();
+    // An empty app_settings means invite mode, which refuses these test users.
+    await setSignupMode("public");
+  });
 
   it("answers 401 without a session", async () => {
     const res = await get(undefined);
@@ -140,7 +145,11 @@ describe("GET /api/events", () => {
 });
 
 describe("POST /api/events", () => {
-  beforeEach(resetDatabase);
+  beforeEach(async () => {
+    await resetDatabase();
+    // An empty app_settings means invite mode, which refuses these test users.
+    await setSignupMode("public");
+  });
 
   it("answers 401 without a session", async () => {
     const res = await post(undefined, { events: [lesson()] });
