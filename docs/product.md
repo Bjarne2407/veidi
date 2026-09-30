@@ -20,13 +20,14 @@ machine and is written for one German learner.
   lesson (grammar note, sound drill, phrases with audio, recall), leftover
   practice, shadowing.
 - First visit: no picker, "Start" goes straight into lesson 1, then the
-  "save your progress" prompt, skippable on the first day. From the next
+  "save your progress" prompt, skippable on the first day (also when the
+  guest ends that first session early). From the next
   day (4 am rollover) it's a gate: sign up to keep learning (A4).
 - Session end: shadowing, then a summary with the streak, "come back
   tomorrow", and a quiet "keep going" button.
 - FSRS-6 via `ts-fsrs`, planner ported from `app/model.mjs` unchanged in
-  behaviour (except the capacity floor below), recording rewritten as an
-  event reducer.
+  behaviour (except the capacity floor below and at most one new lesson
+  per timed session, P4), recording rewritten as an event reducer.
 - Adaptation as in the old planner: FSRS per card, speed-based Easy, new
   lessons only when the reviews fit the learner's measured daily capacity,
   unit gate (70% of the previous unit stable), leftover time on the weakest
@@ -34,7 +35,9 @@ machine and is written for one German learner.
   One change to the port: the daily capacity floor drops from 10 to 5
   minutes, so 5-minute learners don't get more new lessons than they can
   review.
-- New cards are first built from tapped word tiles, typed once they settle.
+- New cards are first built from tapped word tiles (with 2–3 wrong tiles
+  from the same lesson mixed in), typed once they settle; review cards
+  rotate between gap fill, the whole phrase and dictation (P15).
 - Buttons for õ ä ö ü above the keyboard.
 - Progress page (streak, cards, coverage by unit, weakest skills).
 - A1 complete: units 1–12 for English speakers, from the curriculum
@@ -42,8 +45,7 @@ machine and is written for one German learner.
 - Guest start, email code login, delete account.
 - Report button on every phrase and a Feedback entry, email to Bjarne per
   report.
-- Admin page `/admin`, in priority order (cut from the bottom if Thursday
-  runs short):
+- Admin page `/admin`, all five parts in the beta (P10), built in this order:
   1. Access: invite only ↔ public switch, live without a deploy; invite
      links with a label, one person each, revocable, shows who joined.
      Without a link: "This is a closed beta" plus "Log in".
@@ -58,10 +60,10 @@ machine and is written for one German learner.
   5. Content quality: phrases with the highest error rate (5+ attempts),
      lesson drop-off.
   Not on Friday: cohort charts, user-state model, CSV export, impersonation.
-- "audio: Neurokõne (TartuNLP)" credit.
-- Disclaimer on the first screen and in the footer: content is written with
-  AI help and checked automatically, not by a native speaker; please report
-  mistakes.
+- Credit and disclaimer in one wording (P16): "Phrases are written with AI
+  help and checked automatically, not by a native speaker. Please report
+  mistakes." and "Audio: Neurokõne by TartuNLP, University of Tartu". First
+  visit, the home and progress footers, and Settings > About.
 - Impressum and full privacy policy from day one, also for the friends
   phase (Bjarne's call: as official as possible). Terms: see `docs/legal.md`.
   `noindex` on all pages while invite-only.

@@ -39,8 +39,13 @@ the engineering rules are in `docs/standards.md`.
 - Guest to account: Better Auth anonymous plugin's link hook moves the
   guest's events to the account. If the account already has events, the
   histories are merged the same way. A guest can learn for their first day
-  only: after the first session a skippable "save your progress" prompt,
-  from the next day (4 am rollover) the same screen is a gate (A4).
+  only: after the first session, or when a guest ends it early, a
+  skippable "save your progress" prompt; from the next day (4 am rollover)
+  the same screen is a gate on home, session and progress. Settings (with
+  export and delete) and the legal pages stay open. "Log in" links open
+  the same screen as a log-in (title "Log in", no "Not now"); an unknown
+  email while invite-only gets its own message instead of a generic error
+  (A4).
 - FSRS: `ts-fsrs` (official TypeScript implementation, FSRS-6) behind a thin
   `src/domain/srs.ts`, so the planner never sees library types. Settings as today:
   retention 0.9, learning steps 1 and 10 min, relearning 10 min, the old
@@ -73,8 +78,7 @@ the engineering rules are in `docs/standards.md`.
 - Retention: guests deleted after 30 days without activity. Saved accounts
   deleted after 12 months without activity, with a warning email 2 weeks
   before. Reports go with the account. "Delete my account" is immediate.
-  A daily Cloudflare cron trigger does this, built after the public launch (the
-  first deletion is due in December at the earliest).
+  A daily Cloudflare cron trigger does this; it lands before the beta (L4).
 - Sessions don't store IP address or user agent: a session create hook
   blanks both (L8). Rate limiting reads the IP from the request.
 - Login: Better Auth `emailOTP` plugin. 6-digit code, valid 10 minutes,
@@ -91,8 +95,9 @@ the engineering rules are in `docs/standards.md`.
   check, Zod validation, one DB write. If the admin page's server rendering
   goes over, it renders in the browser instead. Paid plan ($5/month) lifts
   both limits without code changes.
-- DB driver: Neon serverless driver (HTTP for single queries, WebSocket
-  pool for transactions such as the guest merge).
+- DB driver: one `pg` connection per request until plan 19; plan 19 picks
+  the production driver (Neon serverless driver or Hyperdrive) when the
+  accounts exist.
 - Email: Brevo HTTP API via `fetch` (no SMTP from Workers), sender
   hello@veidi.app, anonymous tracking, log retention 1 month. The inbox for
   hello@ is mailbox.org; MX to mailbox.org, one SPF record naming both,
