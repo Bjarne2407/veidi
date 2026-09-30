@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 import { LeaveSessionSheet } from "@/components/exercise/leave-session-sheet";
 import { FlowerMeter } from "@/components/kit/flower-meter";
 
@@ -12,6 +14,8 @@ interface ExerciseTopBarProps {
   onReport: () => void;
   theme?: "light" | "dark";
 }
+
+const OFFLINE_NOTE = "Your answers are kept on this device and sent when you're back online.";
 
 const ICON = {
   viewBox: "0 0 24 24",
@@ -37,6 +41,7 @@ export function ExerciseTopBar({
   onReport,
   theme,
 }: ExerciseTopBarProps) {
+  const noteId = useId();
   return (
     <div className="flex items-center gap-3 py-2 pr-3 pl-4">
       <LeaveSessionSheet
@@ -56,7 +61,8 @@ export function ExerciseTopBar({
       {offline ? (
         <span
           role="status"
-          title="Your answers are kept on this device and sent when you're back online."
+          title={OFFLINE_NOTE}
+          aria-describedby={noteId}
           className="bg-paper-2 text-ink-2 inline-flex flex-none items-center gap-1.5 rounded-pill py-1.5 pr-3 pl-2 text-xs font-semibold"
         >
           <svg {...ICON} className="size-4">
@@ -64,6 +70,9 @@ export function ExerciseTopBar({
             <path d="M4 4l16 16" />
           </svg>
           Offline
+          <span id={noteId} className="sr-only">
+            {OFFLINE_NOTE}
+          </span>
         </span>
       ) : null}
       <button

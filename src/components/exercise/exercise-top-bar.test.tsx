@@ -46,11 +46,12 @@ describe("exercise top bar", () => {
     expect(screen.queryByText("Offline")).toBeNull();
     cleanup();
     setup({ offline: true });
-    const pill = screen.getByText("Offline");
+    const pill = screen.getByRole("status");
     expect(pill.getAttribute("role")).toBe("status");
-    expect(pill.getAttribute("title")).toBe(
-      "Your answers are kept on this device and sent when you're back online.",
-    );
+    const note = "Your answers are kept on this device and sent when you're back online.";
+    expect(pill.getAttribute("title")).toBe(note);
+    const described = pill.getAttribute("aria-describedby") ?? "";
+    expect(document.getElementById(described)?.textContent).toBe(note);
   });
 
   it("reports a mistake from the flag", () => {

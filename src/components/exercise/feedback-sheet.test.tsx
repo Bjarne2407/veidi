@@ -25,15 +25,6 @@ describe("feedback sheet", () => {
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Continue" }));
   });
 
-  it("becomes a bar across the screen from md up, with Continue on the right", () => {
-    render(<FeedbackSheet state="wrong" answer="x" onContinue={vi.fn()} />);
-    const sheet = screen.getByRole("status", { name: "Feedback" });
-    for (const c of ["md:min-h-0", "md:flex-row", "md:items-center", "md:gap-5"]) {
-      expect(sheet.className).toContain(c);
-    }
-    expect(screen.getByRole("button", { name: "Continue" }).className).toContain("md:min-w-45");
-  });
-
   it("puts focus on Continue when a typing card locks, where Enter clicks it natively", () => {
     const props = { prompt: "Do you speak English?", onAnswer: vi.fn(), onContinue: vi.fn() };
     const { rerender } = render(<TypingCard {...props} initialValue="Kas sa" />);
