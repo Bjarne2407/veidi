@@ -1,6 +1,8 @@
 // Replays the progress event log into ProgressState. Replaces the old
 // model.mjs record* functions (introduceLesson, recordAnswer, …). apply never
 // mutates its input: every change returns new objects along the changed path.
+// replay builds its own state from scratch, so it lets the same code edit that
+// state's records in place instead of copying hundreds of cards per event.
 // Day keys come from each event's own at and offsetMin (decision A15).
 import type { Content, Dialogue, Item, Lesson } from "@/contracts/content";
 import type {
@@ -60,6 +62,12 @@ function indexOf(content: Content): Index {
   return index;
 }
 
+// How a change gets a record it may write to: apply copies it, replay (which
+// owns every record of its state) takes it as it is.
+type Own = <V>(record: Record<string, V>) => Record<string, V>;
+const copy: Own = (record) => ({ ...record });
+const inPlace: Own = (record) => record;
+
 export function emptyState(): ProgressState {
   return {
     cards: {},
@@ -78,9 +86,12 @@ function bumpDay(
   key: DayKey,
   field: keyof DayState,
   n: number,
+  own: Own,
 ): ProgressState["days"] {
   const day = days[key] ?? { practiceMs: 0, reviews: 0, correct: 0, fresh: 0 };
-  return { ...days, [key]: { ...day, [field]: day[field] + n } };
+  const next = own(days);
+  next[key] = { ...day, [field]: day[field] + n };
+  return next;
 }
 
 // A card for an item just introduced: due right away, typed with tiles first.
@@ -101,19 +112,21 @@ function introducedCard(atMs: number): CardState {
 
 // Its items become cards (existing cards stay as they are), and the lesson
 // counts as introduced on this event's day.
-function applyLesson(state: ProgressState, event: LessonEvent, index: Index): ProgressState {
+function applyLesson(
+  state: ProgressState,
+  event: LessonEvent,
+  index: Index,
+  own: Own,
+): ProgressState {
   const lesson = index.lessons.get(event.ref);
   if (!lesson) return state;
   const items = lesson.items.filter((item) => !item.removed);
-  const cards = { ...state.cards };
+  const cards = own(state.cards);
   for (const item of items) cards[item.id] ??= introducedCard(event.at);
   const key = dayKey(event.at, event.offsetMin);
-  return {
-    ...state,
-    cards,
-    lessons: { ...state.lessons, [lesson.id]: key },
-    days: bumpDay(state.days, key, "fresh", items.length),
-  };
+  const lessons = own(state.lessons);
+  lessons[lesson.id] = key;
+  return { ...state, cards, lessons, days: bumpDay(state.days, key, "fresh", items.length, own) };
 }
 
 // xs with x appended, keeping the newest size entries.
@@ -126,8 +139,9 @@ function bumpTags(
   tags: ProgressState["tags"],
   names: readonly string[],
   score: number,
+  own: Own,
 ): ProgressState["tags"] {
-  const next = { ...tags };
+  const next = own(tags);
   for (const name of names) {
     const tag = next[name];
     next[name] = tag
@@ -179,18 +193,25 @@ function answeredCard(prev: CardState, event: AnswerEvent): CardState {
 
 // An answer on an introduced card: schedule it, then update tags, the day and
 // the speed and answer-time windows.
-function applyAnswer(state: ProgressState, event: AnswerEvent, index: Index): ProgressState {
+function applyAnswer(
+  state: ProgressState,
+  event: AnswerEvent,
+  index: Index,
+  own: Own,
+): ProgressState {
   const item = index.items.get(event.ref);
   const prev = state.cards[event.ref];
   if (!item || item.removed || !prev) return state;
   const { mode, result, ms, answer } = event.data;
   const key = dayKey(event.at, event.offsetMin);
-  const reviewed = bumpDay(state.days, key, "reviews", 1);
+  const cards = own(state.cards);
+  cards[event.ref] = answeredCard(prev, event);
+  const reviewed = bumpDay(state.days, key, "reviews", 1, own);
   return {
     ...state,
-    cards: { ...state.cards, [event.ref]: answeredCard(prev, event) },
-    tags: bumpTags(state.tags, [...item.tags, `m:${mode}`], SCORE[result]),
-    days: result === "wrong" ? reviewed : bumpDay(reviewed, key, "correct", 1),
+    cards,
+    tags: bumpTags(state.tags, [...item.tags, `m:${mode}`], SCORE[result], own),
+    days: result === "wrong" ? reviewed : bumpDay(reviewed, key, "correct", 1, own),
     speedMsPerChar:
       result === "ok" && mode === "produce"
         ? pushWindow(state.speedMsPerChar, Math.round(msPerChar(ms, answer)), SPEED_WINDOW)
@@ -200,40 +221,81 @@ function applyAnswer(state: ProgressState, event: AnswerEvent, index: Index): Pr
 }
 
 // A sound pick folds into its s: tag, which the content must still label.
-function applySound(state: ProgressState, event: SoundEvent, index: Index): ProgressState {
+function applySound(
+  state: ProgressState,
+  event: SoundEvent,
+  index: Index,
+  own: Own,
+): ProgressState {
   if (!index.tags.has(event.ref)) return state;
-  return { ...state, tags: bumpTags(state.tags, [event.ref], event.data.isCorrect ? 1 : 0) };
+  return { ...state, tags: bumpTags(state.tags, [event.ref], event.data.isCorrect ? 1 : 0, own) };
 }
 
 // A finished dialogue quiz replaces any earlier result for that dialogue.
-function applyDialogue(state: ProgressState, event: DialogueEvent, index: Index): ProgressState {
+function applyDialogue(
+  state: ProgressState,
+  event: DialogueEvent,
+  index: Index,
+  own: Own,
+): ProgressState {
   if (!index.dialogues.has(event.ref)) return state;
   const { score, of } = event.data;
-  const day = dayKey(event.at, event.offsetMin);
-  return { ...state, dialogues: { ...state.dialogues, [event.ref]: { day, score, of } } };
+  const dialogues = own(state.dialogues);
+  dialogues[event.ref] = { day: dayKey(event.at, event.offsetMin), score, of };
+  return { ...state, dialogues };
 }
 
 // "Replay skips events for removed items" (docs/architecture.md): an event
 // whose ref is missing from the content, or an item marked removed, returns
 // the state unchanged. Each apply* checks its own ref; time has none.
-export function apply(state: ProgressState, event: ProgressEvent, content: Content): ProgressState {
-  const index = indexOf(content);
+function step(state: ProgressState, event: ProgressEvent, index: Index, own: Own): ProgressState {
   switch (event.kind) {
     case "lesson": {
-      return applyLesson(state, event, index);
+      return applyLesson(state, event, index, own);
     }
     case "answer": {
-      return applyAnswer(state, event, index);
+      return applyAnswer(state, event, index, own);
     }
     case "sound": {
-      return applySound(state, event, index);
+      return applySound(state, event, index, own);
     }
     case "dialogue": {
-      return applyDialogue(state, event, index);
+      return applyDialogue(state, event, index, own);
     }
     case "time": {
       const key = dayKey(event.at, event.offsetMin);
-      return { ...state, days: bumpDay(state.days, key, "practiceMs", event.data.ms) };
+      return { ...state, days: bumpDay(state.days, key, "practiceMs", event.data.ms, own) };
     }
   }
+}
+
+// The state after one event; state itself is left as it was.
+export function apply(state: ProgressState, event: ProgressEvent, content: Content): ProgressState {
+  return step(state, event, indexOf(content), copy);
+}
+
+// Events in replay order: by at, then by id. Ids compare by UTF-16 code unit
+// (not localeCompare), so the order is the same in every runtime locale.
+function byAtThenId(a: ProgressEvent, b: ProgressEvent): number {
+  if (a.at !== b.at) return a.at - b.at;
+  if (a.id === b.id) return 0;
+  return a.id < b.id ? -1 : 1;
+}
+
+// The state an event log adds up to, whatever order the events arrive in.
+// Sorts a copy, never the input. A client can hold a queued event and the
+// same event fetched back from the server, so a repeated id counts once.
+// The fold is apply's own logic, editing records in place: they all start in
+// this call's emptyState and nothing else holds them until it returns.
+export function replay(events: readonly ProgressEvent[], content: Content): ProgressState {
+  const index = indexOf(content);
+  const sorted = [...events].sort(byAtThenId);
+  let state = emptyState();
+  let lastId: string | undefined;
+  for (const event of sorted) {
+    if (event.id === lastId) continue;
+    lastId = event.id;
+    state = step(state, event, index, inPlace);
+  }
+  return state;
 }
