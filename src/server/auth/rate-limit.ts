@@ -7,6 +7,16 @@ import { db } from "@/server/db/client";
 import { rateLimit } from "@/server/db/schema";
 
 export const SEND_OTP_PATH = "/email-otp/send-verification-otp";
+// OTP endpoints that reset a password or change an email. Veidi has no
+// passwords and no email change, so these are closed (404) before they can mail.
+export const CLOSED_OTP_PATHS: readonly string[] = [
+  "/email-otp/request-password-reset",
+  "/forget-password/email-otp",
+  "/email-otp/reset-password",
+  "/email-otp/request-email-change",
+  "/email-otp/change-email",
+];
+
 export const SEND_OTP_MAX = 5;
 // One window for both keys, so Better Auth's pruning (older than its longest
 // window) never deletes a per-email row early.

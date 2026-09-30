@@ -14,6 +14,7 @@ import { sendMail } from "@/server/mail";
 
 import { OTP_ALLOWED_ATTEMPTS, OTP_LENGTH, OTP_TTL_SECONDS, otpEmail } from "./otp-email";
 import {
+  CLOSED_OTP_PATHS,
   consumeEmailSend,
   SEND_OTP_MAX,
   SEND_OTP_PATH,
@@ -39,6 +40,7 @@ export const auth = betterAuth({
   },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
+      if (CLOSED_OTP_PATHS.includes(ctx.path)) throw new APIError("NOT_FOUND");
       if (ctx.path !== SEND_OTP_PATH) return;
       // No valid email: the endpoint's own validation rejects it, uncounted.
       const parsed = z.object({ email: z.email() }).safeParse(ctx.body);
@@ -58,7 +60,12 @@ export const auth = betterAuth({
       expiresIn: OTP_TTL_SECONDS,
       allowedAttempts: OTP_ALLOWED_ATTEMPTS,
       // Awaited: Workers can drop a promise nobody waits for.
-      async sendVerificationOTP({ email, otp }) {
+      storeOTP: "hashed",
+      async sendVerificationOTP({ email, otp, type }) {
+        // A path we did not plan for fails loudly instead of mailing.
+        if (type !== "sign-in" && type !== "email-verification") {
+          throw new Error(`Unexpected OTP type: ${type}`);
+        }
         await sendMail({ to: email, ...otpEmail(otp) });
       },
     }),
