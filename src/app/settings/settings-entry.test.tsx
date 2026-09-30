@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { authClient } from "@/client/auth-client";
 import { DEVICE_SETTINGS_KEY } from "@/client/device-settings";
 import * as sound from "@/client/sound";
+import { type UseProgress, useProgress } from "@/client/use-progress";
 import type { ProgressState } from "@/contracts/progress";
 import { addDaysKey, dayKey } from "@/domain/days";
 import { emptyState } from "@/domain/reducer";
@@ -19,6 +20,8 @@ vi.mock("@/client/auth-client", () => ({
   authClient: { useSession: vi.fn(), signOut: vi.fn() },
 }));
 
+vi.mock("@/client/use-progress", () => ({ useProgress: vi.fn() }));
+
 const useSession = vi.mocked(authClient.useSession);
 
 function signedIn(user: object | null) {
@@ -28,12 +31,23 @@ function signedIn(user: object | null) {
   } as unknown as ReturnType<typeof authClient.useSession>);
 }
 
+function progressOf(state: ProgressState): UseProgress {
+  return {
+    state,
+    isLoaded: true,
+    isServerLoaded: true,
+    status: { state: "idle", pending: 0 },
+    record: vi.fn(),
+  };
+}
+
 const puts: unknown[] = [];
 
 beforeEach(() => {
   localStorage.clear();
   replace.mockReset();
   puts.length = 0;
+  vi.mocked(useProgress).mockReturnValue(progressOf(emptyState()));
   vi.stubGlobal(
     "fetch",
     vi.fn((_url: string, init?: RequestInit) => {
@@ -115,6 +129,7 @@ describe("settings route", () => {
     const click = vi
       .spyOn(HTMLAnchorElement.prototype, "click")
       .mockImplementation(() => undefined);
+    vi.mocked(useProgress).mockReturnValue(progressOf(dayTwo));
     signedIn({ isAnonymous: true, email: "guest@x.y" });
     render(<SettingsEntry />);
     expect(screen.queryByText(GATE_TITLE)).toBeNull();
