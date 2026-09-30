@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { auth } from "@/server/auth";
 import { CLOSED_OTP_PATHS } from "@/server/auth/rate-limit";
 import { db } from "@/server/db/client";
-import { verification } from "@/server/db/schema";
+import { rateLimit, verification } from "@/server/db/schema";
 import { sendMail } from "@/server/mail";
 import { resetDatabase } from "@/test/db";
 
@@ -55,6 +55,53 @@ describe("closed OTP paths", () => {
       expect(res.status, path).toBe(404);
     }
     expect(sendMail).not.toHaveBeenCalled();
+  });
+
+  it("rejects other send types identically for existing and missing users, uncounted", async () => {
+    await post(
+      "/email-otp/send-verification-otp",
+      { email: "a@example.com", type: "sign-in" },
+      "9.9.9.9",
+    );
+    vi.mocked(sendMail).mockClear();
+    const before = await db.select().from(rateLimit);
+
+    const existing = await post(
+      "/email-otp/send-verification-otp",
+      { email: "a@example.com", type: "forget-password" },
+      "7.7.7.1",
+    );
+    const missing = await post(
+      "/email-otp/send-verification-otp",
+      { email: "nobody@example.com", type: "forget-password" },
+      "7.7.7.2",
+    );
+    expect(existing.status).toBe(400);
+    expect(missing.status).toBe(400);
+    expect(sendMail).not.toHaveBeenCalled();
+    const after = await db.select().from(rateLimit);
+    expect(after.filter((r) => r.key.startsWith("email-otp:"))).toEqual(
+      before.filter((r) => r.key.startsWith("email-otp:")),
+    );
+  });
+
+  it("still mails an email-verification code to an existing user", async () => {
+    await post(
+      "/email-otp/send-verification-otp",
+      { email: "a@example.com", type: "sign-in" },
+      "9.9.9.9",
+    );
+    const code = /\b\d{6}\b/.exec(JSON.stringify(vi.mocked(sendMail).mock.calls[0]?.[0]))?.[0];
+    await post("/sign-in/email-otp", { email: "a@example.com", otp: code }, "9.9.9.8");
+    vi.mocked(sendMail).mockClear();
+
+    const res = await post(
+      "/email-otp/send-verification-otp",
+      { email: "a@example.com", type: "email-verification" },
+      "7.7.7.3",
+    );
+    expect(res.status).toBe(200);
+    expect(sendMail).toHaveBeenCalledTimes(1);
   });
 
   it("stores the code hashed, not as cleartext", async () => {

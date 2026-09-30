@@ -42,10 +42,20 @@ export const auth = betterAuth({
     before: createAuthMiddleware(async (ctx) => {
       if (CLOSED_OTP_PATHS.includes(ctx.path)) throw new APIError("NOT_FOUND");
       if (ctx.path !== SEND_OTP_PATH) return;
-      // No valid email: the endpoint's own validation rejects it, uncounted.
-      const parsed = z.object({ email: z.email() }).safeParse(ctx.body);
-      if (!parsed.success) return;
-      if (!(await consumeEmailSend(parsed.data.email))) {
+      // Only the two types Veidi mails. Rejected before the email is looked at, so
+      // the answer is the same whether or not the user exists.
+      const body = z.object({ type: z.string().optional() }).safeParse(ctx.body);
+      const type = body.success ? body.data.type : undefined;
+      if (type !== "sign-in" && type !== "email-verification") {
+        throw new APIError("BAD_REQUEST", { message: "Invalid OTP type" });
+      }
+      // Normalise like the endpoint (lowercase, then validate) so the count and
+      // the mail target the same address. No valid email: the endpoint rejects it, uncounted.
+      const raw = z.object({ email: z.string() }).safeParse(ctx.body);
+      if (!raw.success) return;
+      const email = raw.data.email.toLowerCase();
+      if (!z.email().safeParse(email).success) return;
+      if (!(await consumeEmailSend(email))) {
         throw new APIError("TOO_MANY_REQUESTS", {
           message: "Too many requests. Please try again later.",
         });

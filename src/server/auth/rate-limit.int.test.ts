@@ -70,6 +70,16 @@ describe("code send rate limits", () => {
     expect(await send("a@example.com", "4.4.4.9")).toHaveProperty("status", 429);
   });
 
+  it("counts a Kelvin-sign spelling against the same address as its lowercase form", async () => {
+    const sends = Array.from({ length: 5 }, (_, i): [string, string] => [
+      "kate@example.com",
+      `5.5.5.${i}`,
+    ]);
+    expect(await statuses(sends)).toEqual(OK5);
+    expect(await send("\u212Aate@example.com", "5.5.5.9")).toHaveProperty("status", 429);
+    expect(sendMail).toHaveBeenCalledTimes(5);
+  });
+
   it("allows a send again once the window has passed", async () => {
     const sends = Array.from({ length: 6 }, (): [string, string] => ["a@example.com", "5.5.5.5"]);
     expect(await statuses(sends)).toEqual([...OK5, 429]);
