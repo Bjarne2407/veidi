@@ -24,7 +24,10 @@ const CATEGORIES: { value: ReportCategory; label: string }[] = [
 type Status = "editing" | "sending" | "failed" | "sent";
 
 export interface ReportSheetProps extends Pick<ReportContextInput, "itemId" | "mode" | "answer"> {
-  trigger: ReactElement;
+  /** Omit when controlling `open`, e.g. from the exercise top bar's flag. */
+  trigger?: ReactElement | undefined;
+  open?: boolean | undefined;
+  onOpenChange?: ((open: boolean) => void) | undefined;
   /** The card being reported; shown as a quote. */
   phrase?: { et: string; en: string } | undefined;
   /** Label of the button on the success state. */
@@ -137,9 +140,24 @@ function ReportForm({ itemId, mode, answer, phrase, closeLabel }: FormProps) {
   );
 }
 
-export function ReportSheet({ trigger, phrase, closeLabel, theme, ...context }: ReportSheetProps) {
+export function ReportSheet({
+  trigger,
+  open,
+  onOpenChange,
+  phrase,
+  closeLabel,
+  theme,
+  ...context
+}: ReportSheetProps) {
+  // exactOptionalPropertyTypes: pass these on only when defined.
+  const sheetProps = {
+    ...(trigger ? { trigger } : {}),
+    ...(open !== undefined ? { open } : {}),
+    ...(onOpenChange ? { onOpenChange } : {}),
+    ...(theme ? { theme } : {}),
+  };
   return (
-    <Sheet trigger={trigger} title="Report a mistake" {...(theme ? { theme } : {})}>
+    <Sheet title="Report a mistake" {...sheetProps}>
       <ReportForm {...context} phrase={phrase} closeLabel={closeLabel ?? "Close"} />
     </Sheet>
   );

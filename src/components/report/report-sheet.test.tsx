@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MAX_REPORT_NOTE_LENGTH } from "@/contracts/api";
@@ -168,5 +169,34 @@ describe("report sheet", () => {
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).toBeNull();
     });
+  });
+
+  it("can be driven controlled, with a fresh form on each open", async () => {
+    function Harness() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(true);
+            }}
+          >
+            Flag
+          </button>
+          <ReportSheet open={open} onOpenChange={setOpen} />
+        </>
+      );
+    }
+    render(<Harness />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Flag" }));
+    fireEvent.click(chip("Other"));
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Flag" }));
+    expect(chip("Other").getAttribute("aria-pressed")).toBe("false");
   });
 });
