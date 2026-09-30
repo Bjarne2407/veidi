@@ -4,6 +4,8 @@ import { connection } from "next/server";
 import type { ReactNode } from "react";
 
 import { ClozeCardDemo } from "@/components/exercise/cloze-card-demo";
+import { DialogueCardDemo } from "@/components/exercise/dialogue-card-demo";
+import { DialogueLine } from "@/components/exercise/dialogue-line";
 import { DictationCardDemo } from "@/components/exercise/dictation-card-demo";
 import { LessonIntroDemo } from "@/components/exercise/lesson-intro-demo";
 import { SoundDrillCardDemo } from "@/components/exercise/sound-drill-card-demo";
@@ -131,6 +133,39 @@ function SoundDrillStates() {
   );
 }
 
+function DialogueStates() {
+  return (
+    <>
+      <ScreenState id="dialogue" title="Dialogue">
+        <DialogueCardDemo />
+      </ScreenState>
+      <ScreenState id="dialogue-no-english" title="Dialogue, English hidden">
+        <DialogueCardDemo initialShowEnglish={false} />
+      </ScreenState>
+      <ScreenState id="dialogue-speaking" title="Dialogue line, being played">
+        <ul className="grid gap-2.5">
+          <DialogueLine
+            who="Mari"
+            et="Tere! Mida sa soovid?"
+            en="Hi! What would you like?"
+            mine={false}
+            speaking
+            showEnglish
+          />
+          <DialogueLine
+            who="You"
+            et="Üks kohv, palun."
+            en="A coffee, please."
+            mine
+            speaking={false}
+            showEnglish
+          />
+        </ul>
+      </ScreenState>
+    </>
+  );
+}
+
 export default async function ScreensPage() {
   await connection();
   if (env.DEPLOY_ENV === "production") notFound();
@@ -143,6 +178,7 @@ export default async function ScreensPage() {
       <TypingStates />
       <ClozeAndDictationStates />
       <SoundDrillStates />
+      <DialogueStates />
     </main>
   );
 }

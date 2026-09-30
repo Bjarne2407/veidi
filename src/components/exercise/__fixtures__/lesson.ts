@@ -1,4 +1,4 @@
-import type { Lesson, SoundPair } from "@/contracts/content";
+import type { Dialogue, Lesson, SoundPair } from "@/contracts/content";
 
 export const LESSON_FIXTURE: Lesson = {
   id: "kas-questions",
@@ -125,4 +125,28 @@ export const DRILL_FIXTURE: {
     right: "õ sits between o and u, with the lips spread instead of rounded.",
     wrong: "For õ the lips stay spread, for o they round. Play both again and listen for it.",
   },
+};
+
+/** "Kohvikus", the dialogue in round 5 (screen 8). The learner's lines are Sina's. */
+export const DIALOGUE_FIXTURE: Dialogue = {
+  id: "kohvikus",
+  title: "Kohvikus",
+  lines: [
+    { who: "Mari", et: "Tere! Mida sa soovid?", en: "Hi! What would you like?" },
+    { who: "Sina", et: "Üks kohv, palun.", en: "A coffee, please." },
+    { who: "Mari", et: "Piimaga?", en: "With milk?" },
+    { who: "Sina", et: "Jah, natuke. Kui palju see maksab?", en: "Yes, a little. How much is it?" },
+    { who: "Mari", et: "Kaks eurot.", en: "Two euros." },
+    { who: "Sina", et: "Aitäh!", en: "Thanks!" },
+  ],
+  questions: [],
+};
+
+export const DIALOGUE_AUDIO_FIXTURE: Readonly<Record<string, string>> = {
+  "Tere! Mida sa soovid?": "/audio/fixture-d1.m4a",
+  "Üks kohv, palun.": "/audio/fixture-d2.m4a",
+  "Piimaga?": "/audio/fixture-d3.m4a",
+  "Jah, natuke. Kui palju see maksab?": "/audio/fixture-d4.m4a",
+  "Kaks eurot.": "/audio/fixture-d5.m4a",
+  "Aitäh!": "/audio/fixture-d6.m4a",
 };
