@@ -61,7 +61,7 @@ function TilesSheet({
 function TilesFooter({ disabled, onCheck }: { disabled: boolean; onCheck: () => void }) {
   return (
     <>
-      <div className="px-4 pt-3 pb-5 lg:px-0">
+      <div className="px-4 pt-3 pb-5 md:px-0 md:py-4">
         <Button variant="accent" full disabled={disabled} onClick={onCheck}>
           Check
         </Button>
@@ -87,11 +87,17 @@ export function WordTilesCard({
   const sentence = value.map((i) => words[i]).join(" ");
   useResultFeedback(result?.state, onFeedback);
   const { rootRef, glance, look } = useGlance('[aria-label="Your sentence"]');
+  const [submitted, setSubmitted] = useState(false);
   const checked = result !== undefined;
+  // Locked from the first check, so a second Enter or tap before `result` arrives is ignored.
+  const locked = checked || submitted;
 
   const act = () => {
     if (checked) onContinue();
-    else if (value.length > 0) onAnswer(sentence);
+    else if (value.length > 0 && !submitted) {
+      setSubmitted(true);
+      onAnswer(sentence);
+    }
   };
 
   return (
@@ -109,29 +115,27 @@ export function WordTilesCard({
         act();
       }}
     >
-      <div className="flex flex-col">
-        {/* flex: 1 0 auto, so the body never shrinks under the spacer and swallows taps. */}
-        <div
-          data-testid="tiles-body"
-          className="flex flex-[1_0_auto] flex-col gap-4 px-4 py-3 lg:flex-none lg:px-0"
-        >
-          <PromptPanel label="Build it in Estonian" state={result?.state} glance={glance}>
-            {prompt}
-          </PromptPanel>
-          <TileTray
-            words={words}
-            value={value}
-            onChange={(next) => {
-              setValue(next);
-              // The sentence line stays put while tiles come and go.
-              look();
-            }}
-            disabled={checked}
-          />
-        </div>
-        <div className="grow lg:hidden" />
-        <TilesFooter disabled={value.length === 0 || checked} onCheck={act} />
+      {/* flex: 1 0 auto, so the body never shrinks under the spacer and swallows taps. */}
+      <div
+        data-testid="tiles-body"
+        className="flex flex-[1_0_auto] flex-col gap-4 px-4 py-3 md:flex-none md:px-0"
+      >
+        <PromptPanel label="Build it in Estonian" state={result?.state} glance={glance}>
+          {prompt}
+        </PromptPanel>
+        <TileTray
+          words={words}
+          value={value}
+          onChange={(next) => {
+            setValue(next);
+            // The sentence line stays put while tiles come and go.
+            look();
+          }}
+          disabled={locked}
+        />
       </div>
+      <div className="grow md:hidden" />
+      <TilesFooter disabled={value.length === 0 || locked} onCheck={act} />
       {result ? <TilesSheet result={result} built={sentence} onContinue={onContinue} /> : null}
     </div>
   );

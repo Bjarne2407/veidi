@@ -98,6 +98,30 @@ describe("cloze card", () => {
     expect(within(sheet).getByText(`You wrote: ${F.wrongTyped}`)).toBeTruthy();
   });
 
+  it("ignores a second Enter or Check before the result arrives", () => {
+    const { onAnswer } = setup();
+    type("räägin");
+    fireEvent.keyDown(gap(), { key: "Enter" });
+    fireEvent.keyDown(gap(), { key: "Enter" });
+    fireEvent.click(check());
+    expect(onAnswer).toHaveBeenCalledOnce();
+  });
+
+  it("does not nudge a wrong answer under reduced motion", () => {
+    vi.stubGlobal("matchMedia", () => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    setup({ state: "wrong", answer: F.answer }, F.wrongTyped);
+    expect(gap().className).not.toContain("animate-nudge");
+  });
+
+  it("nudges a wrong answer otherwise", () => {
+    setup({ state: "wrong", answer: F.answer }, F.wrongTyped);
+    expect(gap().className).toContain("animate-nudge");
+  });
+
   it("locks the gap and continues on Enter after a result", () => {
     const { onContinue } = setup({ state: "wrong", answer: F.answer }, F.wrongTyped);
     expect(gap().readOnly).toBe(true);

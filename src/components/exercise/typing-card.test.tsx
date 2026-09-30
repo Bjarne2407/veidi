@@ -108,6 +108,30 @@ describe("typing card", () => {
     expect(container.querySelector("svg[data-pose]")?.getAttribute("data-pose")).toBe("encourage");
   });
 
+  it("ignores a second Enter or Check before the result arrives", () => {
+    const { onAnswer } = setup();
+    type("Kas sa");
+    fireEvent.keyDown(box(), { key: "Enter" });
+    fireEvent.keyDown(box(), { key: "Enter" });
+    fireEvent.click(check());
+    expect(onAnswer).toHaveBeenCalledOnce();
+  });
+
+  it("does not nudge a wrong answer under reduced motion", () => {
+    vi.stubGlobal("matchMedia", () => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    setup({ state: "wrong", answer: F.answer }, F.wrongTyped);
+    expect(box().parentElement?.className).not.toContain("animate-nudge");
+  });
+
+  it("nudges a wrong answer otherwise", () => {
+    setup({ state: "wrong", answer: F.answer }, F.wrongTyped);
+    expect(box().parentElement?.className).toContain("animate-nudge");
+  });
+
   it("locks the text after a result", () => {
     setup({ state: "wrong", answer: F.answer }, F.wrongTyped);
     expect(box().readOnly).toBe(true);

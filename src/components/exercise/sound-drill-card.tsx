@@ -76,8 +76,6 @@ function DrillSheet({
   picked: string;
   notes: SoundDrillCardProps["notes"];
   onContinue: () => void;
-  /** Called once when a result arrives, so the app can play the kannel note. */
-  onFeedback?: (state: FeedbackState) => void;
 }) {
   return (
     <FeedbackSheet
@@ -122,7 +120,7 @@ export function SoundDrillCard({
         }
       }}
     >
-      <div className="flex flex-col gap-4 px-4 py-3 lg:px-0">
+      <div className="flex flex-col gap-4 px-4 py-3 md:px-0">
         <PromptPanel
           label="Which word did you hear?"
           state={answered ? (right ? "correct" : "wrong") : undefined}

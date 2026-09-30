@@ -3,6 +3,8 @@
 import { cn } from "cn";
 import type { RefObject } from "react";
 
+import { useReducedMotion } from "@/components/kit/use-reduced-motion";
+
 interface GapInputProps {
   value: string;
   onChange: (next: string) => void;
@@ -20,6 +22,7 @@ const LINE = {
 
 /** The missing word, inline in the sentence: a bottom border only. */
 export function GapInput({ value, onChange, onEnter, inputRef, state, readOnly }: GapInputProps) {
+  const reduced = useReducedMotion();
   return (
     <input
       ref={inputRef}
@@ -40,9 +43,9 @@ export function GapInput({ value, onChange, onEnter, inputRef, state, readOnly }
         onEnter();
       }}
       className={cn(
-        "border-rule text-ink caret-brand focus:border-brand read-only:caret-transparent rounded-none border-0 border-b-[3px] bg-transparent px-0.5 text-center font-bold outline-none transition-colors duration-(--dur)",
+        "border-rule text-ink caret-brand focus:border-brand read-only:caret-transparent rounded-none border-0 border-b-[3px] bg-transparent px-0.5 pt-3 -mt-3 text-center font-bold outline-none transition-colors duration-(--dur)",
         state && LINE[state],
-        state === "wrong" && "animate-nudge",
+        state === "wrong" && !reduced && "animate-nudge",
       )}
     />
   );

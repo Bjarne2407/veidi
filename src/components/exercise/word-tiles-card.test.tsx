@@ -119,6 +119,25 @@ describe("word tiles card", () => {
     expect(onFeedback).toHaveBeenCalledExactlyOnceWith("wrong");
   });
 
+  it("ignores a second Check or Enter before the result arrives", () => {
+    const { onAnswer } = setup();
+    tap("Ma");
+    fireEvent.click(check());
+    fireEvent.click(check());
+    fireEvent.keyDown(screen.getByRole("group", { name: "Your sentence" }), { key: "Enter" });
+    expect(onAnswer).toHaveBeenCalledOnce();
+  });
+
+  it("lets the body fill the column and pushes Check down with a spacer", () => {
+    setup();
+    const body = screen.getByTestId("tiles-body");
+    const column = body.parentElement;
+    expect(column?.className).toContain("flex-1");
+    expect(body.className).toContain("flex-[1_0_auto]");
+    expect(body.nextElementSibling?.className).toContain("grow");
+    expect(check().closest("div")?.parentElement).toBe(column);
+  });
+
   it("keeps the body from shrinking under the spacer", () => {
     setup();
     expect(screen.getByTestId("tiles-body").className).toContain("flex-[1_0_auto]");

@@ -14,7 +14,7 @@ interface CheckBarProps {
 export function CheckBar({ inputRef, disabled, onCheck }: CheckBarProps) {
   return (
     <>
-      <div className="grid gap-2 px-3 py-2 lg:flex lg:items-center lg:justify-between lg:px-0">
+      <div className="grid gap-2 px-3 py-2 md:flex md:items-center md:justify-between md:px-0">
         <LetterBar inputRef={inputRef} />
         <Button
           variant="accent"
@@ -24,7 +24,7 @@ export function CheckBar({ inputRef, disabled, onCheck }: CheckBarProps) {
             e.preventDefault();
           }}
           onClick={onCheck}
-          className="lg:w-auto lg:min-w-40"
+          className="md:w-auto md:min-w-40"
         >
           Check
         </Button>

@@ -43,17 +43,23 @@ export function ClozeCard({
   const [value, setValue] = useState(initialValue);
   const inputRef = useRef<HTMLInputElement>(null);
   useResultFeedback(result?.state, onFeedback);
+  const [submitted, setSubmitted] = useState(false);
   const checked = result !== undefined;
+  // Locked from the first check, so a second Enter or tap before `result` arrives is ignored.
+  const locked = checked || submitted;
   const empty = value.trim() === "";
 
   const act = () => {
     if (checked) onContinue();
-    else if (!empty) onAnswer(value);
+    else if (!empty && !submitted) {
+      setSubmitted(true);
+      onAnswer(value);
+    }
   };
 
   return (
     <div className="flex w-full flex-1 flex-col">
-      <div className="flex flex-col gap-4 text-center px-4 py-3 lg:px-0">
+      <div className="flex flex-col gap-4 text-center px-4 py-3 md:px-0">
         <PromptPanel label="Fill the gap" state={result?.state} caretRef={inputRef}>
           {prompt}
         </PromptPanel>
@@ -62,12 +68,12 @@ export function ClozeCard({
           <GapInput
             value={value}
             onChange={(next) => {
-              if (!checked) setValue(next);
+              if (!locked) setValue(next);
             }}
             onEnter={act}
             inputRef={inputRef}
             state={result?.state}
-            readOnly={checked}
+            readOnly={locked}
           />{" "}
           {after}
         </p>
@@ -79,8 +85,8 @@ export function ClozeCard({
           </div>
         ) : null}
       </div>
-      <div className="grow" />
-      <CheckBar inputRef={inputRef} disabled={empty || checked} onCheck={act} />
+      <div className="grow md:hidden" />
+      <CheckBar inputRef={inputRef} disabled={empty || locked} onCheck={act} />
       {result ? <AnswerResultSheet result={result} typed={value} onContinue={onContinue} /> : null}
     </div>
   );
