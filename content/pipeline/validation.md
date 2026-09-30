@@ -40,23 +40,23 @@ wording of the check that found it.
 
 Findings per unit, all checks together (blocking / minor / judgement).
 
-| Unit                               | Blocking | Minor  | Judgement |
-| ---------------------------------- | -------- | ------ | --------- |
-| 01 Hello and how Estonian sounds   | 0        | 9      | 1         |
-| 02 Who I am and who you are        | 0        | 7      | 3         |
-| 03 Asking and answering            | 0        | 2      | 0         |
-| 04 What I do every day             | 0        | 7      | 1         |
-| 05 Things, plurals and describing  | 0        | 4      | 1         |
-| 06 Numbers, prices and food        | 0        | 6      | 1         |
-| 07 Wanting, being able, having to  | 1        | 10     | 1         |
-| 08 My home and my town             | 2        | 6      | 0         |
-| 09 Places, people and what I have  | 0        | 8      | 1         |
-| 10 Likes, feelings and the weather | 0        | 7      | 1         |
-| 11 Time, days and dates            | 0        | 8      | 3         |
-| 12 Plans and what happened         | 0        | 10     | 1         |
-| **All**                            | **3**    | **84** | **14**    |
+| Unit                               | Blocking | Minor   | Judgement |
+| ---------------------------------- | -------- | ------- | --------- |
+| 01 Hello and how Estonian sounds   | 0        | 10      | 1         |
+| 02 Who I am and who you are        | 0        | 10      | 4         |
+| 03 Asking and answering            | 0        | 2       | 0         |
+| 04 What I do every day             | 0        | 9       | 2         |
+| 05 Things, plurals and describing  | 0        | 4       | 2         |
+| 06 Numbers, prices and food        | 0        | 8       | 1         |
+| 07 Wanting, being able, having to  | 1        | 10      | 2         |
+| 08 My home and my town             | 2        | 9       | 0         |
+| 09 Places, people and what I have  | 1        | 9       | 1         |
+| 10 Likes, feelings and the weather | 0        | 7       | 1         |
+| 11 Time, days and dates            | 1        | 11      | 4         |
+| 12 Plans and what happened         | 0        | 11      | 1         |
+| **All**                            | **5**    | **100** | **19**    |
 
-Checks in this file: Morphology, Sequencing, Coverage, English-speaker fit.
+Checks in this file: Morphology, Sequencing, Coverage, English-speaker fit, Back-translation.
 
 ## Across units
 
@@ -92,6 +92,11 @@ $ echo $?
 
 Empty. No German-speaker traces beyond the grep either: sound comparisons use English words only (a few flagged as British or Scottish). Names rotate across 22 names and home countries across 13; "Minu nimi on …" is kept as the learner's pattern (`d01-01`).
 
+### Back-translation: across units
+
+- Pass 1 translated 741 lines from an Estonian-only extract; a second session compared them with the given English. All dialogue question `answer` indexes are correct. `d01-02` is `removed` and was skipped.
+- "(polite)" label convention: te / -ge forms are labelled "(polite)" on `d01-05`, `u03-4-05`, `c04-3-03`, `c04-3-05`, `u07-2-04`, `c07-3-03`, `c07-3-04`, `c09-3-10`, `c10-1-12`, but "(several, or polite)" on `c04-1-03`, `c04-3-02`, `c04-3-07`, `c09-3-06`. One convention to pick; logged once in unit 01 and again in unit 04 where one lesson mixes both.
+
 ## Unit 01 · Hello and how Estonian sounds
 
 ### Morphology
@@ -116,6 +121,10 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `d01-06` · cloze hint "aru saama = understand" contains the gap word `aru`.
 - minor · `d01-05` · not strict (te/ta); unit 1 has no strict items.
 - judgement · `u01-2-03` · note "see means this, that or it; there is no separate word for it" can read as "no word for this at all". Wording call.
+
+### Back-translation
+
+- minor · `d01-05` · ET "Kas te räägite inglise keelt?" · given "Do you speak English? (polite)" · back "(formal/plural you)" · "(polite)" hides the plural reading; see the label convention above.
 
 ## Unit 02 · Who I am and who you are
 
@@ -143,6 +152,13 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - judgement · sound pair kari/kali · `kali` glossed "kvass", which many English speakers won't know.
 - judgement · `u02-dialogue` · the teacher's "Nice to meet you! We're ready." reads oddly as a class opener.
 
+### Back-translation
+
+- minor · `c02-1-06` (also `u02-1-shadow-1`) · ET "Mina olen Tom ja tema on Kai." · given "I'm Tom and she's Kai." · back "he / she" · every other tema/ta item in the unit gives "He / She"; Kai is mostly female so not wrong, but inconsistent.
+- minor · `u02-2-shadow-2` · ET "Meeldiv tutvuda! Ja sina?" · the line before uses teie, this one sina. Shadow lines are separate drills, but heard back to back they may read as one exchange that switches register.
+- minor · `u02-dialogue` line 9 · ET "Mis teie nimi on?" · given "What's your name?" · Mari is facing a class (line 7 "teie õpetaja" to the group), so teie could be plural; Q4's keyed answer "teie, the polite form" is the right index but its gloss rules out the group reading the scene suggests.
+- judgement · `u02-dialogue` line 11 · ET "Väga meeldiv! Me oleme valmis." · given "Nice to meet you! We're ready." · meaning matches; a teacher closing with "We're ready" reads abrupt ("Alustame!" suggested).
+
 ## Unit 03 · Asking and answering
 
 ### Morphology
@@ -161,6 +177,10 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 
 - minor · `u03-1 sound` · "voiced" unexplained (see unit 01).
 - minor · `u01-3-02`, `u06-3-07`, `c03-1-03`, `c03-2-06` · sa/ma + oled/olen not strict, while `c03-2-05`, `c03-1-06` are.
+
+### Back-translation
+
+- none
 
 ## Unit 04 · What I do every day
 
@@ -185,6 +205,12 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `u04-1` vs `u05-1` · "stem" is the verb minus -ma here, "stem form" is the noun genitive in unit 5; never set apart.
 - judgement · `u04-dialogue` · Katrin says she's going out, both say "Bye!", next line she introduces Maria at the flat. Scene continuity unclear.
 
+### Back-translation
+
+- minor · `c04-3-03`, `c04-3-05`, `u03-4-05` · "Palun istuge." / "Palun oodake siin." / "Mida te õpite?" labelled "(polite)" only, while `c04-3-02`, `c04-3-07` in the same lesson say "(polite, or to several)".
+- minor · `u04-dialogue` lines 5–9 · Katrin leaves ("Ma lähen nüüd välja … Tšau!"), then in line 9 is back introducing Maria with nothing marking the time jump.
+- judgement · `u04-dialogue` line 10 · ET "Tere, Maria! Tulge sisse. Palun istuge." · said to Maria alone (Katrin lives there), so it is formal "you" to a peer, and Maria answers with sa in line 11. Whether that register shift is natural is a human call.
+
 ## Unit 05 · Things, plurals and describing
 
 ### Morphology
@@ -206,6 +232,10 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `u06-3-01`, `u06-3-04` · `Ta on pikk.`, `Ta on noor.` not strict.
 - minor · whole unit · no `alt` anywhere, e.g. `c05-1-08 Poed on täna kinni.` does not accept `Täna on poed kinni.`.
 - judgement · `u05-3 sound` · "The English r … can sound like l to Estonian ears" is dubious and needs a native check.
+
+### Back-translation
+
+- judgement · `u05-dialogue` line 7 · ET "Ei, see on vana, aga väga soe." · given "No, it's old, but very warm." · a seller calling stock "old" is odd unless second-hand; u05-2 is a flea market but the dialogue title says "At the market stall", and in line 9 the same seller calls shoes "uued" (new).
 
 ## Unit 06 · Numbers, prices and food
 
@@ -229,6 +259,11 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `c06-2-01` · `Mida te soovite?` not strict.
 - minor · `u06-2 sound` · "vesi works the same way" as supi/suppi is not accurate: the stem `vee` has no middle consonant.
 - judgement · `d02-04`, `d02-05`, dialogue · "For here or to go?" is American; the course is otherwise British (flat, mum, colour, bill, "take away" in u07).
+
+### Back-translation
+
+- minor · `u03-4-07`, `u07-1-01` · "Ma joon kohvi." / "Ma söön leiba ja juustu." · given "I'm drinking … / I'm eating …" · the lesson frames them as habits (cf. `u06-2-shadow-2` "Ma ei joo kohvi. Ma joon teed."); the English locks in the progressive.
+- minor · `c06-2-02` · "Piima pole." · no `alt` "Piima ei ole.", while `c09-2-10`, `c09-2-11` accept both.
 
 ## Unit 07 · Wanting, being able, having to
 
@@ -257,6 +292,10 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `u07-dialogue` line 1 · "Café Kuu" accented, while situation, title and Q1 say "cafe" and unit 8 "café". Inconsistent spelling.
 - minor · `u07-dialogue` Q1 · "take away" (British) against unit 6's "to go".
 
+### Back-translation
+
+- judgement · `c07-3-07` (also `u07-dialogue` line 2) · ET "Kas täna on vaba laud?" · meaning matches; for a booking call "Kas teil on täna vaba laud?" may be more usual.
+
 ## Unit 08 · My home and my town
 
 ### Morphology
@@ -280,6 +319,12 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `u08-3 sound` · "let the pitch fall": pitch unexplained.
 - minor · `c08-2-02` · "café" accented, units 6 and 7 use "cafe".
 - minor · `c08-2-01` · `Kust sa tuled?` not strict.
+
+### Back-translation
+
+- minor · `c08-3-09` · "Pood ei ole kaugel." · no `alt` "Pood pole kaugel." (pole taught in unit 4; `c04-2-02` carries the alt).
+- minor · `u08-dialogue` lines 5 and 13 · Liis says the milk is in the fridge, then asks Sam to buy "leiba ja piima"; nothing says the milk is running low.
+- minor · `u08-dialogue` · Liis and Sam were strangers at a hostel desk using te in unit 01; here they are friends using sa in Liis's mother's flat; Liis is also a barista in the u06 dialogue. No contradiction, but recurring names with shifting roles are worth a human look (compare the unit 09 blocking finding).
 
 ## Unit 09 · Places, people and what I have
 
@@ -306,6 +351,11 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `u09-3 grammar` · "object" used before unit 10 defines subject and object.
 - judgement · `u09-dialogue` · Kadri and Daniel reappear; in unit 3 Daniel is a doctor from Nigeria joining Kadri's club, here they are colleagues and his parents live in Ireland. Should recurring names keep their backstory?
 
+### Back-translation
+
+- blocking · `u09-dialogue` lines 9–10 · ET "Aga sinu pere? Kas nad elavad Iirimaal?" / "Minu ema ja isa elavad Iirimaal, aga minu õde elab siin Tartus." · In unit 03 the same pair, Kadri and Daniel (Okafor), meet and Daniel is "pärit Nigeeriast"; `c12-1-10` also keeps Nigeria in play. A learner will read them as the same people and see a contradiction. Either rename the pair or make the backstory agree.
+- minor · `c09-3-13` · ET "Helista emale!" · given "Call your mum! (to a friend)" · Estonian has no possessive and also allows "Call Mum!"; the English adds "your".
+
 ## Unit 10 · Likes, feelings and the weather
 
 ### Morphology
@@ -329,6 +379,10 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `c10-1-01`, `c10-3-05`, `c10-3-06` · the note says "Word order is free", yet `Kohv meeldib mulle.`, `Vihma sajab.`, `Lund sajab.` are not accepted.
 - minor · `u10-1 grammar` · "the da-infinitive from unit 7", which unit 7 called the "da-form".
 - judgement · `u10-3 grammar` · "Estonians rarely say plus or minus" needs a native check ("miinus viis" is common).
+
+### Back-translation
+
+- none
 
 ## Unit 11 · Time, days and dates
 
@@ -356,6 +410,14 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `c11-2-07`, `c11-2-10` · the unit teaches verb-second reordering, yet `Ma lähen laupäeval turule.` and `Laupäeval lähen turule.` are not accepted.
 - judgement · `u11-dialogue` · "Then the cinema is my present!" is not natural English.
 
+### Back-translation
+
+- blocking · `c11-3-16` · ET "Minu korter on teisel korrusel." · given "My flat is on the second floor." · In Estonia teine korrus is one storey above ground; the content writes British English (flat, mum, colour), where "second floor" is two storeys up. Use "first floor" or add a note on Estonian floor numbering. (Right in American English; the orchestrator may downgrade.)
+- minor · `c11-2-05`, `c11-2-07` · "Ma töötan esmaspäeval ja teisipäeval." / "Laupäeval lähen ma turule." · the situation ("compare your weeks") points to the habitual reading ("on Mondays"); the English reads as one-off.
+- minor · `c11-1-08` · "Mul ei ole kella." · no `alt` "Mul pole kella.".
+- minor · `c11-3-05` · "Millal su sünnipäev on?" · no `alt` "Millal sinu sünnipäev on?", while `c02-2-01`, `u05-2-08` accept both su and sinu.
+- judgement · `c11-3-08` · ET "Mitmendal mail kontsert on?" · meaning matches; word order may sound off ("Mitmendal mail on kontsert?" or "… kontsert toimub?").
+
 ## Unit 12 · Plans and what happened
 
 ### Morphology
@@ -381,3 +443,7 @@ Empty. No German-speaker traces beyond the grep either: sound comparisons use En
 - minor · `c12-1-01`, `c12-1-05` · not strict.
 - minor · `c12-1-04`, `u12-2 grammar` · "ma-infinitive" here, "ma-form" in unit 7.
 - judgement · `u12-dialogue` · "My sister has her birthday on Saturday." would more naturally be "It's my sister's birthday on Saturday."
+
+### Back-translation
+
+- minor · `c12-3-06` · ET "Minu vend tuli eile Kanadast." · given "My brother came back from Canada yesterday." · the English adds "back"; the Estonian has no tagasi.
