@@ -2,8 +2,8 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 
 import type { Rating } from "@/contracts/events";
 import { type SrsCard, srsCardSchema } from "@/contracts/progress";
+import * as oldFsrsUntyped from "@/domain/__fixtures__/old-fsrs.mjs";
 import { daysBetween } from "@/domain/days";
-import * as oldFsrsUntyped from "@/domain/fixtures/old-fsrs.mjs";
 import { newCard, retrievability, review } from "@/domain/srs";
 
 // The old scheduler is untyped JS; this is the part the tests use.

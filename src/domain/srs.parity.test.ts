@@ -3,9 +3,9 @@ import { z } from "zod";
 
 import type { Rating } from "@/contracts/events";
 import type { SrsCard } from "@/contracts/progress";
+import * as oldFsrsUntyped from "@/domain/__fixtures__/old-fsrs.mjs";
+import reviewLogJson from "@/domain/__fixtures__/review-log.json";
 import { dayKey, daysBetween } from "@/domain/days";
-import * as oldFsrsUntyped from "@/domain/fixtures/old-fsrs.mjs";
-import reviewLogJson from "@/domain/fixtures/review-log.json";
 import { newCard, retrievability, review } from "@/domain/srs";
 
 // The old scheduler is untyped JS; this is the part the tests use.
