@@ -21,3 +21,9 @@ Question: `--ink-3` (hints, placeholders, labels, footer links) is below WCAG AA
 Options: a) keep the spec values and accept the axe findings; b) darken/lighten `--ink-3` to the nearest same-hue value that passes on both paper and paper-2: light #616C83 (4.87 / 4.52), dark #818BA0 (5.06 / 4.52); c) use `--ink-2` for text and keep `--ink-3` for non-text only.
 Recommendation: b. One token change, the look barely moves, and every screen passes AA.
 State: worked around: 04 builds with the spec's `--ink-3`; the kit's axe report lists only these contrast findings until this is decided. Changing it later is one line per theme in `src/app/globals.css`.
+
+## 04 ui-kit · 2026-09-30 05:00
+Question: The living penguin is a button when tappable and needs an accessible name. The mockups have none (the penguin is unnamed, see spec "Still open").
+Options: a) "Penguin"; b) something that says what a tap does, e.g. "Penguin, tap for a word"; c) wait for the beta group's name.
+Recommendation: a for now; switch to the name once the beta group picks one. It's one default prop in `src/components/kit/live-penguin.tsx` (callers can pass `title`).
+State: worked around (a).

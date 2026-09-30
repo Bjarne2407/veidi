@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { AudioLettersDemo } from "@/components/kit/audio-letters-demo";
 import { BaseDemo } from "@/components/kit/base-demo";
+import { LivePenguinDemo } from "@/components/kit/live-penguin-demo";
 import { MotionDemo } from "@/components/kit/motion-demo";
 import { Panel } from "@/components/kit/panel";
 import { Penguin, type PenguinPose } from "@/components/kit/penguin";
@@ -195,6 +196,9 @@ function ComponentSections() {
     <>
       <ThemedSection id="penguin" title="Penguin">
         <PenguinSet />
+      </ThemedSection>
+      <ThemedSection id="live-penguin" title="Living penguin">
+        <LivePenguinDemo />
       </ThemedSection>
       <ThemedSection id="streak-flower" title="Streak flower">
         <div className="flex items-end gap-6">
