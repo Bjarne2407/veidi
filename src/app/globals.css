@@ -249,6 +249,54 @@ body {
     0 1px 0 var(--rule);
 }
 
+/* Penguin idle motion, round 6. Only `encourage` and `asleep` move. */
+@keyframes pg-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.025, 0.985);
+  }
+}
+@keyframes pg-zz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-6px, -10px);
+  }
+}
+@keyframes pg-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+.pg-zz {
+  animation: pg-zz 3s ease-in-out infinite;
+}
+.pg-zz.two {
+  animation-delay: 1.5s;
+}
+.pg-asleep .pg-body-g {
+  transform-origin: 50% 94%;
+  animation: pg-breathe 4s ease-in-out infinite;
+}
+.pg-encourage .pg-wave {
+  transform-box: fill-box;
+  transform-origin: 90% 90%;
+  animation: pg-wave 1.6s ease-in-out infinite;
+}
+
 /* Animations and transitions drop to instant. */
 @media (prefers-reduced-motion: reduce) {
   *,

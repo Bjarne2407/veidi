@@ -5,6 +5,10 @@ import type { ReactNode } from "react";
 
 import { AudioLettersDemo } from "@/components/kit/audio-letters-demo";
 import { BaseDemo } from "@/components/kit/base-demo";
+import { Panel } from "@/components/kit/panel";
+import { Penguin, type PenguinPose } from "@/components/kit/penguin";
+import { StreakFlower } from "@/components/kit/streak-flower";
+import { Switch } from "@/components/kit/switch";
 import { TileTrayDemo } from "@/components/kit/tile-tray-demo";
 import { env } from "@/server/env";
 
@@ -77,6 +81,60 @@ function ThemedSection({
   );
 }
 
+const POSES: PenguinPose[] = ["neutral", "happy", "encourage", "asleep", "cover"];
+const PENGUIN_SIZES = [52, 96, 168];
+
+function PenguinSet() {
+  return (
+    <div className="flex flex-col gap-4">
+      {PENGUIN_SIZES.map((size) => (
+        <div key={size} className="flex flex-wrap items-end gap-4">
+          {POSES.map((pose) => (
+            <figure key={pose} className="grid justify-items-center gap-1">
+              <Penguin pose={pose} size={size} />
+              <figcaption className="text-ink-3 text-xs">
+                {pose} {size}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SettingsRow({ children, small }: { children: ReactNode; small: string }) {
+  return (
+    <span className="font-semibold">
+      {children}
+      <small className="text-ink-2 block text-xs font-normal">{small}</small>
+    </span>
+  );
+}
+
+function SwitchSet() {
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-3">
+        <SettingsRow small="A soft chime for right answers">Sounds</SettingsRow>
+        <Switch label="Sounds" defaultChecked />
+      </div>
+      <div className="flex items-center justify-between gap-3">
+        <SettingsRow small="On Android phones">Vibration</SettingsRow>
+        <Switch label="Vibration" />
+      </div>
+      <div className="flex items-center justify-between gap-3">
+        <SettingsRow small="Disabled, on">Sounds</SettingsRow>
+        <Switch label="Sounds, disabled" defaultChecked disabled />
+      </div>
+      <div className="flex items-center justify-between gap-3">
+        <SettingsRow small="Disabled, off">Vibration</SettingsRow>
+        <Switch label="Vibration, disabled" disabled />
+      </div>
+    </div>
+  );
+}
+
 export default async function KitPage() {
   await connection();
   if (env.DEPLOY_ENV === "production") notFound();
@@ -126,6 +184,33 @@ export default async function KitPage() {
       <ThemedSection id="tiles" title="Word tiles">
         <TileTrayDemo />
       </ThemedSection>
+      <ComponentSections />
     </main>
+  );
+}
+
+function ComponentSections() {
+  return (
+    <>
+      <ThemedSection id="penguin" title="Penguin">
+        <PenguinSet />
+      </ThemedSection>
+      <ThemedSection id="streak-flower" title="Streak flower">
+        <div className="flex items-end gap-6">
+          {[0, 3, 7].map((n) => (
+            <StreakFlower key={n} filled={n} size={64} />
+          ))}
+        </div>
+      </ThemedSection>
+      <ThemedSection id="switch" title="Switch">
+        <SwitchSet />
+      </ThemedSection>
+      <ThemedSection id="panel" title="Panel">
+        <Panel>
+          <p className="text-ink-3 text-sm">Build it in Estonian</p>
+          <p className="text-xl font-semibold">I don&apos;t understand.</p>
+        </Panel>
+      </ThemedSection>
+    </>
   );
 }
