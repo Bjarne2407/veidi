@@ -1708,6 +1708,929 @@ export const content = {
           }
         ]
       }
+    },
+    {
+      "unit": 3,
+      "title": "Asking and answering",
+      "goal": "You can ask simple yes/no and wh-questions about people and things and answer in a full sentence.",
+      "lessons": [
+        {
+          "id": "u03-1",
+          "title": "Yes or no: kas",
+          "situation": "You join a weekend sports club. The organiser checks a few things with you before you sign up.",
+          "grammar": "<p>English builds a yes/no question by swapping words or adding <i>do</i>: <i>you are</i> becomes <i>are you</i>. Estonian keeps the sentence exactly as it is and puts <b>kas</b> in front. <i>kas</i> has no meaning of its own. It just announces: a question is coming.</p><table><tr><td><i>Sa oled eestlane.</i></td><td>You are Estonian.</td></tr><tr><td><i><b>Kas</b> sa oled eestlane?</i></td><td>Are you Estonian?</td></tr><tr><td><i>See on sinu telefon.</i></td><td>This is your phone.</td></tr><tr><td><i><b>Kas</b> see on sinu telefon?</i></td><td>Is this your phone?</td></tr></table><p>In everyday speech you also hear the question without <i>kas</i>. Then the verb moves to the very front: <i>Oled sa valmis?</i>, are you ready? Both are correct. <i>kas</i> is the safe choice while you learn.</p><p><b>Answering.</b> Estonian has no short answer like <i>yes, I am</i> built from a helper verb. You repeat the verb itself, in the right form: <i>Kas sa oled tudeng? Jah, olen.</i> <i>Kas siin on vaba? Jah, on.</i> A full sentence is always fine too: <i>Jah, see on minu kott.</i></p><p>For a no, the easiest way is <i>ei</i> plus the right answer: <i>Ei, ma olen hispaanlane.</i> The full <i>I am not</i> is <i>ma ei ole</i>. Learn <i>Ei, ma ei ole eestlane</i> as a chunk for now; unit 4 explains how saying no works.</p>",
+          "sound": {
+            "note": "<p>A question with <i>kas</i> does not need a rising voice. <i>kas</i> already marks the question, so Estonians often let the voice fall at the end, as in a statement. Rising is not wrong, but falling sounds more at home.</p><p>The <b>k</b> in <i>kas</i> and <i>kott</i> has no puff of air after it, unlike English <i>k</i>. Estonian <b>b</b>, <b>d</b>, <b>g</b> are not voiced either, so to an English ear they sound close to <i>p</i>, <i>t</i>, <i>k</i>. What tells them apart between two vowels is length: a written <b>p</b>, <b>t</b> or <b>k</b> there is held longer. Each pair below differs only in that.</p>",
+            "pairs": [
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "kade",
+                    "en": "envious"
+                  },
+                  {
+                    "et": "kate",
+                    "en": "cover"
+                  }
+                ]
+              },
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "kabi",
+                    "en": "hoof"
+                  },
+                  {
+                    "et": "kapi",
+                    "en": "of the cupboard"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "u01-3-02",
+              "et": "Kas sa oled eestlane?",
+              "en": "Are you Estonian? (to a friend)",
+              "note": "kas turns a statement into a yes/no question. Nothing else changes.",
+              "cloze": "Kas",
+              "hint": "yes/no question word",
+              "tags": [
+                "g:questions",
+                "t:personal-data"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "olema",
+                "eestlane"
+              ]
+            },
+            {
+              "id": "c03-1-01",
+              "et": "Kas te olete tudeng?",
+              "en": "Are you a student? (polite)",
+              "note": "Said to one person, so tudeng stays singular.",
+              "strict": true,
+              "cloze": "olete",
+              "hint": "are (polite)",
+              "tags": [
+                "g:questions",
+                "g:formal-informal-address"
+              ],
+              "words": [
+                "kas",
+                "teie",
+                "olema",
+                "tudeng"
+              ]
+            },
+            {
+              "id": "c03-1-02",
+              "et": "Jah, olen.",
+              "en": "Yes, I am.",
+              "note": "Answer yes by repeating the verb in your own form.",
+              "strict": true,
+              "cloze": "olen",
+              "hint": "am",
+              "tags": [
+                "g:questions",
+                "g:olema-present"
+              ],
+              "words": [
+                "jah",
+                "olema"
+              ]
+            },
+            {
+              "id": "c03-1-03",
+              "et": "Ei, ma olen hispaanlane.",
+              "en": "No, I'm Spanish.",
+              "note": "The easy no: ei, then the right answer.",
+              "cloze": "hispaanlane",
+              "hint": "a Spaniard",
+              "tags": [
+                "g:questions",
+                "t:personal-data"
+              ],
+              "words": [
+                "ei",
+                "mina",
+                "olema",
+                "hispaanlane"
+              ]
+            },
+            {
+              "id": "u01-3-03",
+              "et": "Ei, ma ei ole eestlane.",
+              "en": "No, I'm not Estonian.",
+              "note": "A chunk. ma ei ole = I am not; saying no is explained in unit 4.",
+              "strict": true,
+              "cloze": "ole",
+              "hint": "be (after ei)",
+              "tags": [
+                "g:questions",
+                "t:personal-data"
+              ],
+              "words": [
+                "ei",
+                "mina",
+                "olema",
+                "eestlane"
+              ]
+            },
+            {
+              "id": "d07-07",
+              "et": "Kas siin on vaba?",
+              "en": "Is this seat free?",
+              "note": "Literally: is it free here?",
+              "cloze": "vaba",
+              "hint": "free",
+              "tags": [
+                "g:questions",
+                "t:social"
+              ],
+              "words": [
+                "kas",
+                "siin",
+                "olema",
+                "vaba"
+              ]
+            },
+            {
+              "id": "c03-1-04",
+              "et": "Jah, on.",
+              "en": "Yes, it is.",
+              "note": "The answer repeats the verb from the question.",
+              "strict": true,
+              "tags": [
+                "g:questions",
+                "g:olema-present"
+              ],
+              "words": [
+                "jah",
+                "olema"
+              ]
+            },
+            {
+              "id": "d06-04",
+              "et": "Kas see on kaugel?",
+              "en": "Is it far?",
+              "cloze": "kaugel",
+              "hint": "far away",
+              "tags": [
+                "g:questions",
+                "t:social"
+              ],
+              "words": [
+                "kas",
+                "see",
+                "olema",
+                "kaugel"
+              ]
+            },
+            {
+              "id": "u06-2-06",
+              "et": "Kas see on sinu telefon?",
+              "en": "Is this your phone? (to a friend)",
+              "cloze": "sinu",
+              "hint": "your (one friend)",
+              "tags": [
+                "g:questions",
+                "g:formal-informal-address"
+              ],
+              "words": [
+                "kas",
+                "see",
+                "olema",
+                "sina",
+                "telefon"
+              ]
+            },
+            {
+              "id": "u06-4-06",
+              "et": "Kas see on teie kott?",
+              "en": "Is this your bag? (polite)",
+              "cloze": "teie",
+              "hint": "your (polite)",
+              "tags": [
+                "g:questions",
+                "g:formal-informal-address"
+              ],
+              "words": [
+                "kas",
+                "see",
+                "olema",
+                "teie",
+                "kott"
+              ]
+            },
+            {
+              "id": "c03-1-05",
+              "et": "Jah, see on minu kott.",
+              "en": "Yes, that's my bag.",
+              "alt": [
+                "Yes, this is my bag."
+              ],
+              "cloze": "kott",
+              "hint": "bag",
+              "tags": [
+                "g:questions",
+                "g:olema-present"
+              ],
+              "words": [
+                "jah",
+                "see",
+                "olema",
+                "mina",
+                "kott"
+              ]
+            },
+            {
+              "id": "c03-1-06",
+              "et": "Oled sa valmis?",
+              "en": "Are you ready? (to a friend)",
+              "note": "Without kas, the verb goes first. Common in speech.",
+              "alt": [
+                "Kas sa oled valmis?"
+              ],
+              "strict": true,
+              "cloze": "Oled",
+              "hint": "are (one friend)",
+              "tags": [
+                "g:questions",
+                "g:word-order-v2"
+              ],
+              "words": [
+                "sina",
+                "olema",
+                "valmis"
+              ]
+            }
+          ],
+          "shadow": [
+            "Kas sa oled eestlane? Ei, ma olen hispaanlane.",
+            "Kas siin on vaba? Jah, on.",
+            "Kas see on teie kott? Jah, see on minu kott."
+          ]
+        },
+        {
+          "id": "u03-2",
+          "title": "Who, what, where, when",
+          "situation": "At the club you look around, ask who people are, where things are and when the first training is.",
+          "grammar": "<p>Questions that ask for information start with a question word. You already know <i>mis</i> from <i>Mis teie nimi on?</i> and <i>kust</i> from <i>Kust sa pärit oled?</i> Here are the rest for now:</p><table><tr><td><b>kes</b></td><td>who</td><td><i>Kes see on?</i></td></tr><tr><td><b>mis</b></td><td>what</td><td><i>Mis see on?</i></td></tr><tr><td><b>kus</b></td><td>where</td><td><i>Kus on tualett?</i></td></tr><tr><td><b>kust</b></td><td>where from</td><td><i>Kust sa pärit oled?</i></td></tr><tr><td><b>millal</b></td><td>when</td><td><i>Millal on eksam?</i></td></tr><tr><td><b>kuidas</b></td><td>how</td><td><i>Kuidas läheb?</i></td></tr></table><p>A question word never needs <i>kas</i> as well. Pick one or the other.</p><p><b>Word order.</b> The question word comes first, and usually the verb comes straight after it: <i>Kus on tualett?</i> With a short pronoun (<i>ma</i>, <i>sa</i>, <i>ta</i>, <i>su</i>) the pronoun often slips in first and the verb goes to the end: <i>Kus sa oled?</i>, <i>Mis su nimi on?</i> Learn both patterns as you meet them.</p><p>The answer is an ordinary sentence. Here Estonian has one firm rule: <b>the verb is the second part of the sentence</b>. Usually the person or thing comes first: <i>Eksam on homme</i>, the exam is tomorrow. If you start with something else, such as <i>homme</i> (tomorrow) or <i>täna</i> (today), the verb still stays in second place and the rest moves behind it: <i>Homme on eksam</i>. Never <i>Homme eksam on</i>. English does this only in a few set phrases, such as <i>here comes the bus</i>.</p>",
+          "sound": {
+            "note": "<p>Several question words are short, one-syllable words, and length matters around them. <i>kus</i> (where) has a short <i>u</i>; stretch it and you say <i>kuus</i>, six. The same goes for the pronoun <i>te</i> and the word <i>tee</i> (tea, or road). Each pair below differs only in length.</p>",
+            "pairs": [
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "kus",
+                    "en": "where"
+                  },
+                  {
+                    "et": "kuus",
+                    "en": "six"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "te",
+                    "en": "you (several, or polite)"
+                  },
+                  {
+                    "et": "tee",
+                    "en": "tea, road"
+                  }
+                ]
+              },
+              {
+                "tag": "s:length",
+                "words": [
+                  {
+                    "et": "lina",
+                    "en": "linen"
+                  },
+                  {
+                    "et": "linna",
+                    "en": "of the town"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "u01-3-07",
+              "et": "Kes see on?",
+              "en": "Who is that?",
+              "alt": [
+                "Who is this?"
+              ],
+              "cloze": "Kes",
+              "hint": "who",
+              "tags": [
+                "g:questions",
+                "t:personal-data"
+              ],
+              "words": [
+                "kes",
+                "see",
+                "olema"
+              ]
+            },
+            {
+              "id": "c03-2-01",
+              "et": "See on minu kolleeg Ahmed.",
+              "en": "That's my colleague Ahmed.",
+              "alt": [
+                "This is my colleague Ahmed."
+              ],
+              "cloze": "kolleeg",
+              "hint": "colleague",
+              "tags": [
+                "t:personal-data",
+                "g:olema-present"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "mina",
+                "kolleeg"
+              ]
+            },
+            {
+              "id": "u01-2-02",
+              "et": "Mis see on?",
+              "en": "What is this?",
+              "alt": [
+                "What is that?"
+              ],
+              "cloze": "Mis",
+              "hint": "what",
+              "tags": [
+                "g:questions",
+                "t:not-understanding"
+              ],
+              "words": [
+                "mis",
+                "see",
+                "olema"
+              ]
+            },
+            {
+              "id": "c03-2-02",
+              "et": "See on sõnaraamat.",
+              "en": "It's a dictionary.",
+              "alt": [
+                "This is a dictionary.",
+                "That is a dictionary."
+              ],
+              "cloze": "sõnaraamat",
+              "hint": "dictionary",
+              "tags": [
+                "t:not-understanding",
+                "g:olema-present"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "sõnaraamat"
+              ]
+            },
+            {
+              "id": "c03-2-03",
+              "et": "Kus on tualett?",
+              "en": "Where is the toilet?",
+              "cloze": "Kus",
+              "hint": "where",
+              "tags": [
+                "g:questions",
+                "g:word-order-v2"
+              ],
+              "words": [
+                "kus",
+                "olema",
+                "tualett"
+              ]
+            },
+            {
+              "id": "c03-2-04",
+              "et": "Tualett on seal.",
+              "en": "The toilet is over there.",
+              "cloze": "seal",
+              "hint": "there",
+              "tags": [
+                "g:word-order-v2",
+                "g:olema-present"
+              ],
+              "words": [
+                "tualett",
+                "olema",
+                "seal"
+              ]
+            },
+            {
+              "id": "c03-2-05",
+              "et": "Kus sa oled?",
+              "en": "Where are you? (to a friend)",
+              "note": "With a short pronoun, the verb often goes last.",
+              "strict": true,
+              "cloze": "oled",
+              "hint": "are (one friend)",
+              "tags": [
+                "g:questions",
+                "g:word-order-v2"
+              ],
+              "words": [
+                "kus",
+                "sina",
+                "olema"
+              ]
+            },
+            {
+              "id": "c03-2-06",
+              "et": "Ma olen kodus.",
+              "en": "I'm at home.",
+              "note": "A chunk. kodus = at home.",
+              "cloze": "kodus",
+              "hint": "at home",
+              "tags": [
+                "t:personal-data",
+                "g:olema-present"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "kodu"
+              ]
+            },
+            {
+              "id": "c03-2-07",
+              "et": "Millal on eksam?",
+              "en": "When is the exam?",
+              "cloze": "Millal",
+              "hint": "when",
+              "tags": [
+                "g:questions",
+                "g:word-order-v2"
+              ],
+              "words": [
+                "millal",
+                "olema",
+                "eksam"
+              ]
+            },
+            {
+              "id": "c03-2-08",
+              "et": "Eksam on homme.",
+              "en": "The exam is tomorrow.",
+              "cloze": "homme",
+              "hint": "tomorrow",
+              "tags": [
+                "g:word-order-v2",
+                "g:olema-present"
+              ],
+              "words": [
+                "eksam",
+                "olema",
+                "homme"
+              ]
+            },
+            {
+              "id": "c03-2-09",
+              "et": "Homme on eksam.",
+              "en": "Tomorrow there's an exam.",
+              "note": "homme comes first, so on stays second and eksam moves behind it.",
+              "alt": [
+                "There's an exam tomorrow."
+              ],
+              "strict": true,
+              "cloze": "on",
+              "hint": "is",
+              "tags": [
+                "g:word-order-v2",
+                "g:olema-present"
+              ],
+              "words": [
+                "homme",
+                "olema",
+                "eksam"
+              ]
+            }
+          ],
+          "shadow": [
+            "Kes see on? See on minu kolleeg Ahmed.",
+            "Kus on tualett? Tualett on seal.",
+            "Millal on eksam? Homme on eksam."
+          ]
+        },
+        {
+          "id": "u03-3",
+          "title": "Numbers, age and class questions",
+          "situation": "The organiser fills in your sign-up form: phone number, age, and a check that everything is right.",
+          "grammar": "<p>The numbers up to ten are enough for a phone number:</p><table><tr><td>0 <i>null</i></td><td>1 <i>üks</i></td><td>2 <i>kaks</i></td><td>3 <i>kolm</i></td></tr><tr><td>4 <i>neli</i></td><td>5 <i>viis</i></td><td>6 <i>kuus</i></td><td>7 <i>seitse</i></td></tr><tr><td>8 <i>kaheksa</i></td><td>9 <i>üheksa</i></td><td>10 <i>kümme</i></td><td></td></tr></table><p>Give a phone number one digit at a time: <i>viis kaks null …</i>. Estonian mobile numbers usually start with 5. The question is <i>Mis su telefoninumber on?</i>, with the verb at the end as in <i>Mis su nimi on?</i> Politely: <i>Mis teie telefoninumber on?</i></p><p>Age is asked just like in English: <i>Kui vana sa oled?</i>, literally how old are you. <i>kui</i> means how, before a describing word. The answer can be the bare number, or the number plus <i>aastat vana</i>, years old: <i>Ta on kuus aastat vana.</i> Take <i>aastat vana</i> as a chunk. Numbers above ten come in unit 6.</p><p>A few questions keep a class or a form moving. All of them follow the pattern from lesson 1: <i>Kas see on õige?</i> (is this right?), <i>Kas kõik on selge?</i> (is everything clear?). The opposite of <i>õige</i> is <i>vale</i>, wrong. To ask for a word, say <i>Kuidas see eesti keeles on?</i>, literally how is that in Estonian.</p>",
+          "sound": {
+            "note": "<p>Two numbers start with <b>ü</b>: <i>üks</i> and <i>üheksa</i>. Say <i>ee</i> as in <i>see</i> and round your lips as for <i>oo</i>. If the lips round but the tongue slides back, you get <b>u</b>, and a different word. Each pair below differs only in <b>ü</b> against <b>u</b>.</p><p>Stress stays on the first syllable, even in longer numbers: <i>KA-hek-sa</i>, <i>Ü-hek-sa</i>, <i>SEIT-se</i>.</p>",
+            "pairs": [
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "üks",
+                    "en": "one"
+                  },
+                  {
+                    "et": "uks",
+                    "en": "door"
+                  }
+                ]
+              },
+              {
+                "tag": "s:umlaut",
+                "words": [
+                  {
+                    "et": "külm",
+                    "en": "cold"
+                  },
+                  {
+                    "et": "kulm",
+                    "en": "eyebrow"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
+            {
+              "id": "u05-1-01",
+              "et": "üks, kaks, kolm",
+              "en": "1, 2, 3",
+              "alt": [
+                "one, two, three"
+              ],
+              "tags": [
+                "t:numbers-prices",
+                "t:personal-data"
+              ],
+              "words": [
+                "üks",
+                "kaks",
+                "kolm"
+              ]
+            },
+            {
+              "id": "u05-1-02",
+              "et": "neli, viis, kuus",
+              "en": "4, 5, 6",
+              "note": "kuus (six) has a long u; kus (where) has a short one.",
+              "alt": [
+                "four, five, six"
+              ],
+              "strict": true,
+              "tags": [
+                "t:numbers-prices",
+                "t:personal-data"
+              ],
+              "words": [
+                "neli",
+                "viis",
+                "kuus"
+              ]
+            },
+            {
+              "id": "u05-1-03",
+              "et": "seitse, kaheksa",
+              "en": "7, 8",
+              "alt": [
+                "seven, eight"
+              ],
+              "tags": [
+                "t:numbers-prices",
+                "t:personal-data"
+              ],
+              "words": [
+                "seitse",
+                "kaheksa"
+              ]
+            },
+            {
+              "id": "u05-1-04",
+              "et": "üheksa, kümme",
+              "en": "9, 10",
+              "alt": [
+                "nine, ten"
+              ],
+              "tags": [
+                "t:numbers-prices",
+                "t:personal-data"
+              ],
+              "words": [
+                "üheksa",
+                "kümme"
+              ]
+            },
+            {
+              "id": "u05-2-08",
+              "et": "Mis su telefoninumber on?",
+              "en": "What's your phone number? (to a friend)",
+              "note": "su is the short spoken form of sinu.",
+              "alt": [
+                "Mis sinu telefoninumber on?"
+              ],
+              "cloze": "telefoninumber",
+              "hint": "phone number",
+              "tags": [
+                "g:questions",
+                "t:personal-data"
+              ],
+              "words": [
+                "mis",
+                "sina",
+                "telefoninumber",
+                "olema"
+              ]
+            },
+            {
+              "id": "c03-3-01",
+              "et": "Minu number on viis kaks null kuus üheksa kolm neli.",
+              "en": "My number is 520 6934.",
+              "note": "Say a phone number one digit at a time.",
+              "alt": [
+                "My number is five two zero six nine three four."
+              ],
+              "cloze": "null",
+              "hint": "zero",
+              "tags": [
+                "t:personal-data",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "mina",
+                "number",
+                "olema",
+                "viis",
+                "kaks",
+                "null",
+                "kuus",
+                "üheksa",
+                "kolm",
+                "neli"
+              ]
+            },
+            {
+              "id": "u06-3-07",
+              "et": "Kui vana sa oled?",
+              "en": "How old are you? (to a friend)",
+              "note": "Built just like the English: how old are you.",
+              "cloze": "vana",
+              "hint": "old",
+              "tags": [
+                "g:questions",
+                "t:personal-data"
+              ],
+              "words": [
+                "kui",
+                "vana",
+                "sina",
+                "olema"
+              ]
+            },
+            {
+              "id": "c03-3-02",
+              "et": "Ta on kuus aastat vana.",
+              "en": "He / She is six years old.",
+              "note": "A chunk. After a number, aasta (year) becomes aastat; unit 6 explains why.",
+              "strict": true,
+              "cloze": "kuus",
+              "hint": "six",
+              "tags": [
+                "t:personal-data",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "tema",
+                "olema",
+                "kuus",
+                "aasta",
+                "vana"
+              ]
+            },
+            {
+              "id": "u01-2-04",
+              "et": "Kuidas see eesti keeles on?",
+              "en": "How do you say that in Estonian?",
+              "note": "A chunk. Literally: how is that in Estonian.",
+              "cloze": "Kuidas",
+              "hint": "how",
+              "tags": [
+                "g:questions",
+                "t:not-understanding"
+              ],
+              "words": [
+                "kuidas",
+                "see",
+                "eesti",
+                "keel",
+                "olema"
+              ]
+            },
+            {
+              "id": "c03-3-03",
+              "et": "Kas see on õige?",
+              "en": "Is this right?",
+              "alt": [
+                "Is that right?",
+                "Is this correct?"
+              ],
+              "cloze": "õige",
+              "hint": "right, correct",
+              "tags": [
+                "g:questions",
+                "t:not-understanding"
+              ],
+              "words": [
+                "kas",
+                "see",
+                "olema",
+                "õige"
+              ]
+            },
+            {
+              "id": "c03-3-04",
+              "et": "Ei, see on vale.",
+              "en": "No, that's wrong.",
+              "alt": [
+                "No, this is wrong."
+              ],
+              "cloze": "vale",
+              "hint": "wrong",
+              "tags": [
+                "g:questions",
+                "t:not-understanding"
+              ],
+              "words": [
+                "ei",
+                "see",
+                "olema",
+                "vale"
+              ]
+            },
+            {
+              "id": "c03-3-05",
+              "et": "Kas kõik on selge?",
+              "en": "Is everything clear?",
+              "cloze": "selge",
+              "hint": "clear",
+              "tags": [
+                "g:questions",
+                "t:not-understanding"
+              ],
+              "words": [
+                "kas",
+                "kõik",
+                "olema",
+                "selge"
+              ]
+            }
+          ],
+          "shadow": [
+            "Mis su telefoninumber on? Viis kaks null kuus.",
+            "Kui vana ta on? Ta on kuus aastat vana.",
+            "Kas kõik on selge? Jah, kõik on selge."
+          ]
+        }
+      ],
+      "dialogue": {
+        "id": "u03-dialogue",
+        "title": "Signing up at the club",
+        "lines": [
+          {
+            "who": "Kadri",
+            "et": "Tere! Kas te olete Daniel?",
+            "en": "Hello! Are you Daniel?"
+          },
+          {
+            "who": "Daniel",
+            "et": "Jah, olen. Tere!",
+            "en": "Yes, I am. Hello!"
+          },
+          {
+            "who": "Kadri",
+            "et": "Mina olen Kadri. Mis teie perekonnanimi on?",
+            "en": "I'm Kadri. What's your surname?"
+          },
+          {
+            "who": "Daniel",
+            "et": "Okafor.",
+            "en": "Okafor."
+          },
+          {
+            "who": "Kadri",
+            "et": "Kust te pärit olete?",
+            "en": "Where are you from?"
+          },
+          {
+            "who": "Daniel",
+            "et": "Ma olen pärit Nigeeriast.",
+            "en": "I'm from Nigeria."
+          },
+          {
+            "who": "Kadri",
+            "et": "Kas te olete tudeng?",
+            "en": "Are you a student?"
+          },
+          {
+            "who": "Daniel",
+            "et": "Ei, ma olen arst.",
+            "en": "No, I'm a doctor."
+          },
+          {
+            "who": "Kadri",
+            "et": "Mis teie telefoninumber on?",
+            "en": "What's your phone number?"
+          },
+          {
+            "who": "Daniel",
+            "et": "Viis kolm kaks üks null neli kaheksa.",
+            "en": "Five three two one zero four eight."
+          },
+          {
+            "who": "Kadri",
+            "et": "Vabandust, veel kord, palun.",
+            "en": "Sorry, once more, please."
+          },
+          {
+            "who": "Daniel",
+            "et": "Viis kolm kaks üks null neli kaheksa.",
+            "en": "Five three two one zero four eight."
+          },
+          {
+            "who": "Kadri",
+            "et": "Aitäh! Kas see on õige?",
+            "en": "Thanks! Is this right?"
+          },
+          {
+            "who": "Daniel",
+            "et": "Jah, see on õige. Millal on trenn?",
+            "en": "Yes, that's right. When is training?"
+          },
+          {
+            "who": "Kadri",
+            "et": "Homme on trenn. Kas kõik on selge?",
+            "en": "Training is tomorrow. Is everything clear?"
+          },
+          {
+            "who": "Daniel",
+            "et": "Jah, kõik on selge. Aitäh!",
+            "en": "Yes, everything is clear. Thanks!"
+          }
+        ],
+        "questions": [
+          {
+            "q": "Where is Daniel from?",
+            "options": [
+              "Spain",
+              "Nigeria",
+              "Estonia"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "What does Daniel do?",
+            "options": [
+              "He's a student",
+              "He's a teacher",
+              "He's a doctor"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "What does Kadri ask Daniel to say again?",
+            "options": [
+              "His surname",
+              "His phone number",
+              "Where he is from"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "When is training?",
+            "options": [
+              "Today",
+              "Tomorrow"
+            ],
+            "answer": 1
+          }
+        ]
+      }
     }
   ],
   "tags": {
@@ -1827,28 +2750,57 @@ export const content = {
 export const audio = {
   "Aitäh!": "/audio/a532d540d097.m4a",
   "Ei, aitäh.": "/audio/c5cd4639ee1f.m4a",
+  "Ei, ma ei ole eestlane.": "/audio/a0c60f3756ec.m4a",
+  "Ei, ma olen hispaanlane.": "/audio/e3bd85248efb.m4a",
+  "Ei, see on vale.": "/audio/8aa1ae501fec.m4a",
   "Ei, vabandust.": "/audio/eb415d0b7caa.m4a",
   "Ei.": "/audio/6fefdce0b55f.m4a",
+  "Eksam on homme.": "/audio/16a609f5cd20.m4a",
   "Head aega!": "/audio/3d7e9bbd0d06.m4a",
   "Head ööd!": "/audio/c96db4a88773.m4a",
   "Head ööd! Nägemist!": "/audio/eb23247a30ee.m4a",
+  "Homme on eksam.": "/audio/bf0eb98e1782.m4a",
   "Hästi, aitäh!": "/audio/cd1b63e7159b.m4a",
   "Ja sina?": "/audio/e0e5f482a011.m4a",
   "Ja teie?": "/audio/92485e94a2d7.m4a",
   "Jah, muidugi.": "/audio/8840d0b46293.m4a",
   "Jah, natuke.": "/audio/38b5a15c8bb9.m4a",
+  "Jah, olen.": "/audio/5540cdbd24a8.m4a",
+  "Jah, on.": "/audio/0e2bdd4550fc.m4a",
   "Jah, palun.": "/audio/6dafb68f6a5f.m4a",
   "Jah, palun. Ei, aitäh.": "/audio/4e104c9e58f9.m4a",
+  "Jah, see on minu kott.": "/audio/48c4dd9b2f76.m4a",
   "Jah.": "/audio/4f39463082b7.m4a",
+  "Kas kõik on selge?": "/audio/37c5880ea596.m4a",
+  "Kas kõik on selge? Jah, kõik on selge.": "/audio/f232f366a295.m4a",
+  "Kas sa oled eestlane?": "/audio/b9b72aaa97b2.m4a",
+  "Kas sa oled eestlane? Ei, ma olen hispaanlane.": "/audio/6f859d7e5e1b.m4a",
+  "Kas see on kaugel?": "/audio/83145443e5f8.m4a",
+  "Kas see on sinu telefon?": "/audio/2d7972955d3d.m4a",
+  "Kas see on teie kott?": "/audio/f6495afc56e2.m4a",
+  "Kas see on teie kott? Jah, see on minu kott.": "/audio/9d1cf337fc77.m4a",
+  "Kas see on õige?": "/audio/5ddbc9b15467.m4a",
+  "Kas siin on vaba?": "/audio/c59db91294e4.m4a",
+  "Kas siin on vaba? Jah, on.": "/audio/5e221cbb64c7.m4a",
+  "Kas te olete tudeng?": "/audio/2b3256318e80.m4a",
   "Kas te räägite inglise keelt?": "/audio/143e1734641a.m4a",
+  "Kes see on?": "/audio/31a849b12453.m4a",
+  "Kes see on? See on minu kolleeg Ahmed.": "/audio/2c80dacbdac6.m4a",
+  "Kui vana sa oled?": "/audio/5baf06edde78.m4a",
+  "Kui vana ta on? Ta on kuus aastat vana.": "/audio/a33cb2b77fe9.m4a",
   "Kuidas läheb?": "/audio/948c205a9587.m4a",
   "Kuidas läheb? Hästi, aitäh!": "/audio/9340995e9e97.m4a",
+  "Kuidas see eesti keeles on?": "/audio/f2253ef60585.m4a",
   "Kuidas, palun?": "/audio/e0afbaf6dae4.m4a",
+  "Kus on tualett?": "/audio/52f7447850fd.m4a",
+  "Kus on tualett? Tualett on seal.": "/audio/706afdc46ea5.m4a",
+  "Kus sa oled?": "/audio/767832236a5c.m4a",
   "Kust sa pärit oled?": "/audio/9a33ef31929f.m4a",
   "Kust sa pärit oled? Ma olen pärit Austraaliast.": "/audio/98a69c750a56.m4a",
   "Ma ei saa aru.": "/audio/8d6608aeb861.m4a",
   "Ma olen arst.": "/audio/5d7230882247.m4a",
   "Ma olen kanadalane.": "/audio/6401a786b4fd.m4a",
+  "Ma olen kodus.": "/audio/5d5d7b7b7f66.m4a",
   "Ma olen pärit Austraaliast.": "/audio/f4e60bd321ef.m4a",
   "Ma olen teie õpetaja.": "/audio/3026c559ccb3.m4a",
   "Ma olen tudeng.": "/audio/259977fb78cc.m4a",
@@ -1861,15 +2813,22 @@ export const audio = {
   "Meeldiv tutvuda! Ja sina?": "/audio/2eca2204cc4a.m4a",
   "Meie õpetaja on eestlane.": "/audio/a6093e8edaec.m4a",
   "Mida see tähendab?": "/audio/e1a4455b11ea.m4a",
+  "Millal on eksam?": "/audio/10125d3d220b.m4a",
+  "Millal on eksam? Homme on eksam.": "/audio/b0e41d5dea51.m4a",
   "Mina olen Tom ja tema on Kai.": "/audio/c01203b237e9.m4a",
   "Mina olen inglane, aga tema on šotlane.": "/audio/71233c7e946e.m4a",
   "Minu nimi on Anna.": "/audio/69a37f5fcb22.m4a",
+  "Minu number on viis kaks null kuus üheksa kolm neli.": "/audio/9712165516c6.m4a",
+  "Mis see on?": "/audio/a70eab550ad0.m4a",
   "Mis sinu nimi on?": "/audio/77c4787a1da0.m4a",
+  "Mis su telefoninumber on?": "/audio/d5468f239f92.m4a",
+  "Mis su telefoninumber on? Viis kaks null kuus.": "/audio/87fd0d98550f.m4a",
   "Mis teie nimi on?": "/audio/edbd202c58c0.m4a",
   "Mis teie nimi on? Minu nimi on Priya.": "/audio/701041f0f1da.m4a",
   "Nad on eestlased.": "/audio/e10e7f966cc3.m4a",
   "Nad on siin.": "/audio/155f2e7528b7.m4a",
   "Nägemist!": "/audio/53421cdbf694.m4a",
+  "Oled sa valmis?": "/audio/729a595c58ea.m4a",
   "Palun aeglasemalt.": "/audio/cb445a2370ea.m4a",
   "Palun korrake.": "/audio/a7b44895121f.m4a",
   "Palun rääkige aeglasemalt.": "/audio/49aeb6c2c5c1.m4a",
@@ -1878,10 +2837,13 @@ export const audio = {
   "Pole probleemi.": "/audio/1cdcd135e34f.m4a",
   "Sa oled väga tubli!": "/audio/0328fa218bc5.m4a",
   "See on Kai.": "/audio/942671afdb03.m4a",
+  "See on minu kolleeg Ahmed.": "/audio/9972b42e7200.m4a",
   "See on minu õpetaja.": "/audio/e043eee1f52e.m4a",
+  "See on sõnaraamat.": "/audio/76f8c66bb137.m4a",
   "Suur aitäh!": "/audio/f96b68f50f86.m4a",
   "Suur aitäh! Palun väga!": "/audio/58a037b2092c.m4a",
   "Ta on ameeriklane.": "/audio/c2c88a37c167.m4a",
+  "Ta on kuus aastat vana.": "/audio/d9544a899422.m4a",
   "Ta on minu sõber.": "/audio/e3c1f05b9de4.m4a",
   "Ta on pärit Iirimaalt.": "/audio/d70dab4c6ddb.m4a",
   "Ta on õpetaja.": "/audio/7462849caf76.m4a",
@@ -1895,6 +2857,7 @@ export const audio = {
   "Tere õhtust!": "/audio/c18d19a65808.m4a",
   "Tere õhtust! Minu nimi on Anna.": "/audio/221491d66809.m4a",
   "Tere!": "/audio/161546eb2ce5.m4a",
+  "Tualett on seal.": "/audio/ec041d8751d6.m4a",
   "Tänan!": "/audio/8af4f18912a7.m4a",
   "Tšau!": "/audio/0c6cdaacc839.m4a",
   "Vabandust!": "/audio/4ab7e48c327c.m4a",
@@ -1902,8 +2865,10 @@ export const audio = {
   "Vabandust, ma ei saa aru. Palun korrake.": "/audio/fefd8473ba6b.m4a",
   "Veel kord, palun.": "/audio/08977b04da46.m4a",
   "Väga meeldiv!": "/audio/a2f888c95586.m4a",
+  "kabi": "/audio/fa3e5d45d39f.m4a",
   "kade": "/audio/87c158a80175.m4a",
   "kali": "/audio/76dc9223f6b8.m4a",
+  "kapi": "/audio/868fb09ba13e.m4a",
   "kari": "/audio/82debc5a2a8e.m4a",
   "kas": "/audio/4366acd372ca.m4a",
   "kass": "/audio/7ee0c82d050c.m4a",
@@ -1914,8 +2879,12 @@ export const audio = {
   "kook": "/audio/6a62f031c75b.m4a",
   "kooli": "/audio/abc4c33ab64e.m4a",
   "korv": "/audio/a3e741444bb8.m4a",
+  "kulm": "/audio/fcc6b9ad54d9.m4a",
+  "kus": "/audio/3b0a8c8175d0.m4a",
+  "kuus": "/audio/c5b5cf4b9047.m4a",
   "kõrv": "/audio/81e517e2446c.m4a",
   "köök": "/audio/b710bc8aab65.m4a",
+  "külm": "/audio/fd7897308a46.m4a",
   "lina": "/audio/ff0e93e00b2f.m4a",
   "linna": "/audio/4721aa162fa3.m4a",
   "lohe": "/audio/c7d231f68420.m4a",
@@ -1930,11 +2899,13 @@ export const audio = {
   "mure": "/audio/b49ad23320d8.m4a",
   "murre": "/audio/d4eb5ab3f161.m4a",
   "nad on": "/audio/30d70f8917ff.m4a",
+  "neli, viis, kuus": "/audio/88b372f8b615.m4a",
   "roll": "/audio/8445cf7749e0.m4a",
   "sa oled": "/audio/29d6cee1c35f.m4a",
   "saada": "/audio/b60f89b1bd42.m4a",
   "saar": "/audio/80fe280b71e3.m4a",
   "sada": "/audio/d82050501201.m4a",
+  "seitse, kaheksa": "/audio/a24e41bed09f.m4a",
   "suu": "/audio/de615f7092be.m4a",
   "säär": "/audio/4f1cb836334e.m4a",
   "süü": "/audio/e11fcd38d6d8.m4a",
@@ -1946,8 +2917,12 @@ export const audio = {
   "tuli": "/audio/56034000b325.m4a",
   "tõru": "/audio/127f6a4c38d8.m4a",
   "tüli": "/audio/fedeb7cb40b3.m4a",
+  "uks": "/audio/194e1d3bf9e0.m4a",
   "vahe": "/audio/773a5bba25b0.m4a",
-  "vähe": "/audio/5307d5207af1.m4a"
+  "vähe": "/audio/5307d5207af1.m4a",
+  "üheksa, kümme": "/audio/e9ff821454c9.m4a",
+  "üks": "/audio/cd44b0728ff8.m4a",
+  "üks, kaks, kolm": "/audio/c8be41a83c6f.m4a"
 } as const satisfies Readonly<Record<string, string>>;
 
 export const dialogueAudio = {
@@ -1975,6 +2950,24 @@ export const dialogueAudio = {
     "/audio/8d19f5ed9fe9.m4a",
     "/audio/664bcf040bc0.m4a",
     "/audio/9e973284534e.m4a"
+  ],
+  "u03-dialogue": [
+    "/audio/b00dd7182e59.m4a",
+    "/audio/127546ded4d9.m4a",
+    "/audio/9c9ce346887a.m4a",
+    "/audio/78c13eb94d78.m4a",
+    "/audio/c5d3daac90b8.m4a",
+    "/audio/9f2f1e5d4b54.m4a",
+    "/audio/f6ef749db1fe.m4a",
+    "/audio/290c66580c71.m4a",
+    "/audio/faea6863031d.m4a",
+    "/audio/64711f36cf0f.m4a",
+    "/audio/ab3d6ea1811f.m4a",
+    "/audio/64711f36cf0f.m4a",
+    "/audio/f47fb279e67b.m4a",
+    "/audio/76efacbcef29.m4a",
+    "/audio/394f0525351c.m4a",
+    "/audio/948d971b835c.m4a"
   ]
 } as const satisfies Readonly<
   Record<string, readonly string[]>
