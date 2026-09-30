@@ -12,25 +12,27 @@ yet.
 
 ## Bjarne first (not agent work)
 
-- [ ] Email provider first (A6 under review: Brevo or Scaleway TEM for
-      sending, mailbox.org for the hello@ mailbox; blocked.md 15 legal-review
-      email-provider). If Brevo: sign up as early as possible, new accounts can need a
-      manual activation, and set transactional log retention to 1 month. Then veidi.app as sender domain, SPF/DKIM/DMARC
-      records in Cloudflare DNS, domain verified, API key. Login doesn't
-      work before the domain is verified.
+- [ ] Brevo first (A6): sign up as early as possible, new accounts can need a
+      manual activation. Then veidi.app as sender domain, DKIM records in
+      Cloudflare DNS, domain verified, API key. Login doesn't work before the
+      domain is verified. Settings: transactional log retention 1 month,
+      anonymous email tracking on; ask support to switch transactional
+      tracking off.
 - [ ] Cloudflare: Workers enabled on the account that holds veidi.app, the
       GitHub repo connected (Workers Builds).
 - [ ] Neon: project in `eu-central-1`, a `main` branch, connection string
       into the Worker's secrets.
-- [ ] hello@veidi.app: a mailbox (e.g. mailbox.org) or Cloudflare Email
-      Routing, per the email-provider decision. Same address for
-      `CONTACT_EMAIL` and `MAIL_FROM` (L10).
+- [ ] mailbox.org Standard with veidi.app as custom domain, address
+      hello@veidi.app; MX records to mailbox.org in Cloudflare DNS; one SPF
+      record naming mailbox.org and Brevo; DMARC. Same address for
+      `CONTACT_EMAIL` and `MAIL_FROM` (L10). Set it up in Outlook or Apple
+      Mail. Ask mailbox.org for their processing agreement (AV-Vertrag).
 - [ ] Worker env (Bjarne enters them): `OPERATOR_NAME`,
       `OPERATOR_ADDRESS`, `CONTACT_EMAIL`, `OPERATOR_EMAIL`. Values from the
       legal review, never committed.
 - [ ] Cloudflare: Bot Fight Mode stays off (it sets a cookie, L6).
 - [ ] Neon: note how to take a manual snapshot before a risky change (A2).
-- [ ] DPAs accepted (Cloudflare, Neon, Brevo), see `docs/legal.md`.
+- [ ] DPAs accepted (Cloudflare, Neon, Brevo, mailbox.org), see `docs/legal.md`.
 - [ ] Secrets entered by Bjarne himself: Worker secrets in the Cloudflare
       dashboard. Agents never see the values.
 
