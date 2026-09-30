@@ -5,6 +5,7 @@ import { type ReactNode, useState } from "react";
 import { FirstVisit } from "@/components/home/first-visit";
 import { Home } from "@/components/home/home";
 import { DEFAULT_MINUTES, type Minutes } from "@/components/home/minutes-picker";
+import { SessionSummary } from "@/components/summary/session-summary";
 
 function Section({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -41,6 +42,17 @@ export function HomeScreens() {
           reportHref="#"
           privacyHref="#"
           impressumHref="#"
+        />
+      </Section>
+      <Section label="Session summary">
+        <SessionSummary
+          streakDays={4}
+          petalsThisWeek={4}
+          minutes={10}
+          reviews={18}
+          newPhrases={4}
+          onDone={noop}
+          onKeepGoing={noop}
         />
       </Section>
     </>

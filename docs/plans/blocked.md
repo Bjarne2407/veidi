@@ -98,3 +98,9 @@ Question: Home's word of the day in round 5 has one round speaker button. The ki
 Options: a) use the kit pair as is; b) 04's owner adds a `slow={false}` prop so home can show the single button; c) 13 draws its own single button.
 Recommendation: b, as a small follow-up to the kit; until then a.
 State: worked around (a).
+
+## 13 home-progress-screens · 2026-09-30 10:40
+Question: The summary's streak line "Today's petal. 3 more for a full week." has no wording for the seventh petal (week complete).
+Options: a) "Today's petal." alone; b) new copy for a full week, e.g. a line about the full flower.
+Recommendation: b is nicer but is a copy decision; a until Bjarne writes it.
+State: worked around (a).
