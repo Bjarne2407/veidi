@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 
 function Section({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <section aria-label={label} className="border-line border-b">
+    <section aria-label={label} className="border-rule border-b">
       <h2 className="text-ink-2 px-4 py-2 text-sm font-semibold">{label}</h2>
       {children}
     </section>

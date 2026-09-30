@@ -19,7 +19,7 @@ export function FirstVisit({ onStart, onHaveProgress }: FirstVisitProps) {
           <Penguin pose="neutral" alive size={160} className="size-40 md:size-55 lg:size-65" />
           <div className="bg-paper-3 -mt-2.5 h-4.5 w-45 rounded-[50%] md:h-5 md:w-60 lg:h-6 lg:w-75" />
         </div>
-        <div className="flex flex-1 flex-col lg:text-left">
+        <div className="flex flex-1 flex-col text-center lg:text-left">
           <h1 className="mt-5 mb-0.5 text-[4rem] leading-[1.05] font-extrabold tracking-[-0.02em] md:text-[5rem] lg:mt-0">
             Tere!
           </h1>
