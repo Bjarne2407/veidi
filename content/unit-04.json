@@ -22,7 +22,7 @@
             "tag": "s:length",
             "words": [
               { "et": "sada", "en": "hundred" },
-              { "et": "saada", "en": "send!" }
+              { "et": "saada", "en": "to get" }
             ]
           }
         ]
@@ -52,8 +52,7 @@
         {
           "id": "c04-1-03",
           "et": "Kas te elate siin?",
-          "en": "Do you live here? (polite)",
-          "alt": ["Do you live here? (several)"],
+          "en": "Do you live here? (several, or polite)",
           "cloze": "elate",
           "hint": "live (polite)",
           "strict": true,
@@ -74,7 +73,6 @@
           "id": "c04-1-05",
           "et": "Ta töötab kodus.",
           "en": "He / She works from home.",
-          "alt": ["He / She works at home."],
           "note": "kodus (at home) is the chunk from unit 3.",
           "cloze": "töötab",
           "hint": "works (he / she)",
@@ -114,8 +112,7 @@
         {
           "id": "c04-1-07",
           "et": "Ma ootan siin.",
-          "en": "I'll wait here.",
-          "alt": ["I'm waiting here."],
+          "en": "I'll wait here. / I'm waiting here.",
           "note": "The present also covers what you are about to do.",
           "cloze": "ootan",
           "hint": "wait (I)",
@@ -191,7 +188,6 @@
           "id": "c04-2-01",
           "et": "Ma ei tööta täna.",
           "en": "I'm not working today.",
-          "alt": ["I don't work today."],
           "cloze": "tööta",
           "hint": "work (after ei)",
           "strict": true,
@@ -235,7 +231,6 @@
           "id": "u03-4-05",
           "et": "Mida te õpite?",
           "en": "What are you studying? (polite)",
-          "alt": ["What do you study? (polite)"],
           "note": "õppima loses one p: ma õpin, te õpite. mida is the what from Mida see tähendab?",
           "cloze": "õpite",
           "hint": "study (polite)",
@@ -247,7 +242,6 @@
           "id": "c04-2-04",
           "et": "Ma õpin eesti keelt.",
           "en": "I'm learning Estonian.",
-          "alt": ["I'm studying Estonian."],
           "cloze": "õpin",
           "hint": "study, learn (I)",
           "strict": true,
@@ -343,8 +337,7 @@
         {
           "id": "d04-06",
           "et": "Ma tulen kohe.",
-          "en": "I'm coming right away.",
-          "alt": ["I'm coming!", "Just a moment!"],
+          "en": "I'm coming right away. / Just a moment!",
           "cloze": "kohe",
           "hint": "right away",
           "tags": ["g:verb-present-regular", "t:daily-routine"],
@@ -365,7 +358,6 @@
           "id": "c04-3-03",
           "et": "Palun istuge.",
           "en": "Please sit down. (polite)",
-          "alt": ["Please take a seat."],
           "cloze": "istuge",
           "hint": "sit! (polite)",
           "strict": true,
@@ -376,7 +368,6 @@
           "id": "c04-3-04",
           "et": "Oota natuke!",
           "en": "Wait a moment! (to a friend)",
-          "alt": ["Wait a bit!"],
           "cloze": "Oota",
           "hint": "wait! (one friend)",
           "strict": true,

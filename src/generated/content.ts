@@ -1313,9 +1313,6 @@ export const content = {
               "id": "u01-3-08",
               "et": "See on minu õpetaja.",
               "en": "This is my teacher.",
-              "alt": [
-                "That is my teacher."
-              ],
               "cloze": "õpetaja",
               "hint": "teacher",
               "tags": [
@@ -1582,11 +1579,8 @@ export const content = {
             {
               "id": "c02-3-06",
               "et": "Mina olen inglane, aga tema on šotlane.",
-              "en": "I'm English, but he's Scottish.",
+              "en": "I'm English, but he's / she's Scottish.",
               "note": "aga = but. The long forms mina and tema carry the contrast.",
-              "alt": [
-                "I'm English, but she's Scottish."
-              ],
               "cloze": "šotlane",
               "hint": "a Scot",
               "tags": [
@@ -1932,9 +1926,6 @@ export const content = {
               "id": "c03-1-05",
               "et": "Jah, see on minu kott.",
               "en": "Yes, that's my bag.",
-              "alt": [
-                "Yes, this is my bag."
-              ],
               "cloze": "kott",
               "hint": "bag",
               "tags": [
@@ -2031,9 +2022,6 @@ export const content = {
               "id": "u01-3-07",
               "et": "Kes see on?",
               "en": "Who is that?",
-              "alt": [
-                "Who is this?"
-              ],
               "cloze": "Kes",
               "hint": "who",
               "tags": [
@@ -2050,9 +2038,6 @@ export const content = {
               "id": "c03-2-01",
               "et": "See on minu kolleeg Ahmed.",
               "en": "That's my colleague Ahmed.",
-              "alt": [
-                "This is my colleague Ahmed."
-              ],
               "cloze": "kolleeg",
               "hint": "colleague",
               "tags": [
@@ -2070,9 +2055,6 @@ export const content = {
               "id": "u01-2-02",
               "et": "Mis see on?",
               "en": "What is this?",
-              "alt": [
-                "What is that?"
-              ],
               "cloze": "Mis",
               "hint": "what",
               "tags": [
@@ -2089,10 +2071,6 @@ export const content = {
               "id": "c03-2-02",
               "et": "See on sõnaraamat.",
               "en": "It's a dictionary.",
-              "alt": [
-                "This is a dictionary.",
-                "That is a dictionary."
-              ],
               "cloze": "sõnaraamat",
               "hint": "dictionary",
               "tags": [
@@ -2209,9 +2187,6 @@ export const content = {
               "et": "Homme on eksam.",
               "en": "Tomorrow there's an exam.",
               "note": "homme comes first, so on stays second and eksam moves behind it.",
-              "alt": [
-                "There's an exam tomorrow."
-              ],
               "strict": true,
               "cloze": "on",
               "hint": "is",
@@ -2273,9 +2248,6 @@ export const content = {
               "id": "u05-1-01",
               "et": "üks, kaks, kolm",
               "en": "1, 2, 3",
-              "alt": [
-                "one, two, three"
-              ],
               "tags": [
                 "t:numbers-prices",
                 "t:personal-data"
@@ -2291,9 +2263,6 @@ export const content = {
               "et": "neli, viis, kuus",
               "en": "4, 5, 6",
               "note": "kuus (six) has a long u; kus (where) has a short one.",
-              "alt": [
-                "four, five, six"
-              ],
               "strict": true,
               "tags": [
                 "t:numbers-prices",
@@ -2309,9 +2278,6 @@ export const content = {
               "id": "u05-1-03",
               "et": "seitse, kaheksa",
               "en": "7, 8",
-              "alt": [
-                "seven, eight"
-              ],
               "tags": [
                 "t:numbers-prices",
                 "t:personal-data"
@@ -2325,9 +2291,6 @@ export const content = {
               "id": "u05-1-04",
               "et": "üheksa, kümme",
               "en": "9, 10",
-              "alt": [
-                "nine, ten"
-              ],
               "tags": [
                 "t:numbers-prices",
                 "t:personal-data"
@@ -2363,9 +2326,6 @@ export const content = {
               "et": "Minu number on viis kaks null kuus üheksa kolm neli.",
               "en": "My number is 520 6934.",
               "note": "Say a phone number one digit at a time.",
-              "alt": [
-                "My number is five two zero six nine three four."
-              ],
               "cloze": "null",
               "hint": "zero",
               "tags": [
@@ -2446,10 +2406,6 @@ export const content = {
               "id": "c03-3-03",
               "et": "Kas see on õige?",
               "en": "Is this right?",
-              "alt": [
-                "Is that right?",
-                "Is this correct?"
-              ],
               "cloze": "õige",
               "hint": "right, correct",
               "tags": [
@@ -2467,9 +2423,6 @@ export const content = {
               "id": "c03-3-04",
               "et": "Ei, see on vale.",
               "en": "No, that's wrong.",
-              "alt": [
-                "No, this is wrong."
-              ],
               "cloze": "vale",
               "hint": "wrong",
               "tags": [
@@ -2667,7 +2620,7 @@ export const content = {
                   },
                   {
                     "et": "saada",
-                    "en": "send!"
+                    "en": "to get"
                   }
                 ]
               }
@@ -2712,10 +2665,7 @@ export const content = {
             {
               "id": "c04-1-03",
               "et": "Kas te elate siin?",
-              "en": "Do you live here? (polite)",
-              "alt": [
-                "Do you live here? (several)"
-              ],
+              "en": "Do you live here? (several, or polite)",
               "strict": true,
               "cloze": "elate",
               "hint": "live (polite)",
@@ -2756,9 +2706,6 @@ export const content = {
               "et": "Ta töötab kodus.",
               "en": "He / She works from home.",
               "note": "kodus (at home) is the chunk from unit 3.",
-              "alt": [
-                "He / She works at home."
-              ],
               "strict": true,
               "cloze": "töötab",
               "hint": "works (he / she)",
@@ -2825,11 +2772,8 @@ export const content = {
             {
               "id": "c04-1-07",
               "et": "Ma ootan siin.",
-              "en": "I'll wait here.",
+              "en": "I'll wait here. / I'm waiting here.",
               "note": "The present also covers what you are about to do.",
-              "alt": [
-                "I'm waiting here."
-              ],
               "strict": true,
               "cloze": "ootan",
               "hint": "wait (I)",
@@ -2945,9 +2889,6 @@ export const content = {
               "id": "c04-2-01",
               "et": "Ma ei tööta täna.",
               "en": "I'm not working today.",
-              "alt": [
-                "I don't work today."
-              ],
               "strict": true,
               "cloze": "tööta",
               "hint": "work (after ei)",
@@ -3027,9 +2968,6 @@ export const content = {
               "et": "Mida te õpite?",
               "en": "What are you studying? (polite)",
               "note": "õppima loses one p: ma õpin, te õpite. mida is the what from Mida see tähendab?",
-              "alt": [
-                "What do you study? (polite)"
-              ],
               "strict": true,
               "cloze": "õpite",
               "hint": "study (polite)",
@@ -3047,9 +2985,6 @@ export const content = {
               "id": "c04-2-04",
               "et": "Ma õpin eesti keelt.",
               "en": "I'm learning Estonian.",
-              "alt": [
-                "I'm studying Estonian."
-              ],
               "strict": true,
               "cloze": "õpin",
               "hint": "study, learn (I)",
@@ -3199,11 +3134,7 @@ export const content = {
             {
               "id": "d04-06",
               "et": "Ma tulen kohe.",
-              "en": "I'm coming right away.",
-              "alt": [
-                "I'm coming!",
-                "Just a moment!"
-              ],
+              "en": "I'm coming right away. / Just a moment!",
               "cloze": "kohe",
               "hint": "right away",
               "tags": [
@@ -3237,9 +3168,6 @@ export const content = {
               "id": "c04-3-03",
               "et": "Palun istuge.",
               "en": "Please sit down. (polite)",
-              "alt": [
-                "Please take a seat."
-              ],
               "strict": true,
               "cloze": "istuge",
               "hint": "sit! (polite)",
@@ -3256,9 +3184,6 @@ export const content = {
               "id": "c04-3-04",
               "et": "Oota natuke!",
               "en": "Wait a moment! (to a friend)",
-              "alt": [
-                "Wait a bit!"
-              ],
               "strict": true,
               "cloze": "Oota",
               "hint": "wait! (one friend)",

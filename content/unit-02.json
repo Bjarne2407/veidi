@@ -265,7 +265,6 @@
           "id": "u01-3-08",
           "et": "See on minu õpetaja.",
           "en": "This is my teacher.",
-          "alt": ["That is my teacher."],
           "cloze": "õpetaja",
           "hint": "teacher",
           "tags": ["t:personal-data", "g:olema-present"],
@@ -422,8 +421,7 @@
         {
           "id": "c02-3-06",
           "et": "Mina olen inglane, aga tema on šotlane.",
-          "en": "I'm English, but he's Scottish.",
-          "alt": ["I'm English, but she's Scottish."],
+          "en": "I'm English, but he's / she's Scottish.",
           "note": "aga = but. The long forms mina and tema carry the contrast.",
           "cloze": "šotlane",
           "hint": "a Scot",
