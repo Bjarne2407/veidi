@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import type { ReactNode } from "react";
 
 import { LessonIntroDemo } from "@/components/exercise/lesson-intro-demo";
+import { TypingCardDemo } from "@/components/exercise/typing-card-demo";
 import { WordTilesCardDemo } from "@/components/exercise/word-tiles-card-demo";
 import { env } from "@/server/env";
 
@@ -66,6 +67,22 @@ function WordTilesStates() {
   );
 }
 
+const TYPING_STATES = [
+  ["empty", "Typing card, empty"],
+  ["typing", "Typing card, typing"],
+  ["correct", "Typing card, right"],
+  ["almost", "Typing card, almost"],
+  ["wrong", "Typing card, wrong"],
+] as const;
+
+function TypingStates() {
+  return TYPING_STATES.map(([state, title]) => (
+    <ScreenState key={state} id={`typing-${state}`} title={title}>
+      <TypingCardDemo state={state} />
+    </ScreenState>
+  ));
+}
+
 export default async function ScreensPage() {
   await connection();
   if (env.DEPLOY_ENV === "production") notFound();
@@ -75,6 +92,7 @@ export default async function ScreensPage() {
       <h1 className="sr-only">Screens</h1>
       <LessonIntroStates />
       <WordTilesStates />
+      <TypingStates />
     </main>
   );
 }

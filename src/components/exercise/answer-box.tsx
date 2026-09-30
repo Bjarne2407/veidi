@@ -1,0 +1,68 @@
+"use client";
+
+import { cn } from "cn";
+import type { RefObject } from "react";
+
+import { useReducedMotion } from "@/components/kit/use-reduced-motion";
+
+interface AnswerBoxProps {
+  value: string;
+  onChange: (next: string) => void;
+  /** Enter was pressed. The default newline is already prevented. */
+  onEnter: () => void;
+  inputRef: RefObject<HTMLTextAreaElement | null>;
+  /** The graded result. Colours the border; wrong also nudges. */
+  state?: "correct" | "almost" | "wrong" | undefined;
+  /** After a result the text stays, but can not change. */
+  readOnly?: boolean;
+  label?: string;
+}
+
+const BORDER = {
+  correct: "border-brand",
+  almost: "border-almost",
+  wrong: "border-wrong",
+} as const;
+
+/** The typed answer: two centred lines in a bordered box. Focus keeps the caret in the field. */
+export function AnswerBox({
+  value,
+  onChange,
+  onEnter,
+  inputRef,
+  state,
+  readOnly = false,
+  label = "Your answer",
+}: AnswerBoxProps) {
+  const reduced = useReducedMotion();
+  return (
+    <div
+      className={cn(
+        "border-rule rounded-md border-2 px-4 py-3.5 transition-colors duration-(--dur) focus-within:border-brand",
+        state && BORDER[state],
+        state === "wrong" && !reduced && "animate-nudge",
+      )}
+    >
+      <textarea
+        ref={inputRef}
+        rows={2}
+        value={value}
+        readOnly={readOnly}
+        placeholder="Type here"
+        aria-label={label}
+        autoComplete="off"
+        autoCapitalize="off"
+        spellCheck={false}
+        onChange={(e) => {
+          onChange(e.target.value);
+        }}
+        onKeyDown={(e) => {
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+          onEnter();
+        }}
+        className="text-ink placeholder:text-ink-3 caret-brand read-only:caret-transparent block h-[2.5em] w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-center text-xl leading-tight font-semibold tracking-tight outline-none"
+      />
+    </div>
+  );
+}

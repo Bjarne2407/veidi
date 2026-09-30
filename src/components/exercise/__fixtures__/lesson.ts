@@ -71,3 +71,13 @@ export const TILES_FIXTURE = {
   answer: "Ma ei saa aru.",
   translation: "I don't understand.",
 } as const;
+
+/** Typing card for "Do you speak English?" (round 5, exercise 5). */
+export const TYPING_FIXTURE = {
+  prompt: "Do you speak English?",
+  answer: "Kas sa räägid inglise keelt?",
+  // "raagid" typed without the accent: the ä is marked.
+  almostTyped: "Kas sa raagid inglise keelt?",
+  almostMarked: [{ text: "Kas sa r" }, { text: "ää", wrong: true }, { text: "gid inglise keelt?" }],
+  wrongTyped: "Sa oled inglise",
+} as const;
