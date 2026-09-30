@@ -24,7 +24,12 @@ export default defineConfig({
       },
       {
         extends: true,
-        test: { name: "ui", include: ["src/**/*.test.tsx"], environment: "jsdom" },
+        test: {
+          name: "ui",
+          include: ["src/**/*.test.tsx"],
+          environment: "jsdom",
+          setupFiles: ["src/test/rtl-cleanup.ts"],
+        },
       },
       {
         // Against Docker Postgres, one database per worktree (scripts/dev-db.sh).

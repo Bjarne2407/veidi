@@ -222,7 +222,9 @@ describe("replay", () => {
     expect(replay([], CONTENT)).toEqual(emptyState());
   });
 
-  it("replays 3,000 generated events in under 50 ms", () => {
+  // Wall-clock bound: under parallel CI load one slow run can miss it, so a
+  // miss is retried; the bound itself stays.
+  it("replays 3,000 generated events in under 50 ms", { retry: 2 }, () => {
     const events = generateEvents(99, 3000);
     replay(events, BIG_CONTENT); // warm-up: JIT and the content index
     let bestMs = Infinity;
