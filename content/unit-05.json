@@ -1,13 +1,13 @@
 {
   "unit": 5,
   "title": "Things, plurals and describing",
-  "goal": "You can name several things and describe them with a colour or a simple adjective.",
+  "goal": "You can name several things and describe them with a color or a simple adjective.",
   "lessons": [
     {
       "id": "u05-1",
       "title": "One bag, two bags: the plural",
       "situation": "You are packing up after a weekend at a friend's place. Books, bags and keys are everywhere, and you sort out what is where.",
-      "grammar": "<p>English nouns hardly change: <i>book</i>, <i>books</i>, <i>book's</i>. Estonian nouns change their ending much more, depending on their job in the sentence. The form you have used so far, <i>kott</i> (bag) or <i>raamat</i> (book), is the <b>base form</b>. It is the one in the dictionary and the one that does the action or gets described: <i>See on minu raamat.</i></p><p>Every noun has a second key form, the <b>stem form</b>. It often looks a little different from the base form, and there is no safe rule to guess it, so dictionaries list it next to the base form. From now on, learn each noun as a pair:</p><table><tr><td><i>raamat</i></td><td><i>raamatu</i></td><td>book</td></tr><tr><td><i>kott</i></td><td><i>koti</i></td><td>bag</td></tr><tr><td><i>pood</i></td><td><i>poe</i></td><td>shop</td></tr><tr><td><i>laps</i></td><td><i>lapse</i></td><td>child</td></tr><tr><td><i>võti</i></td><td><i>võtme</i></td><td>key</td></tr><tr><td><i>auto</i></td><td><i>auto</i></td><td>car</td></tr></table><p>The stem form will carry many endings later in the course. The first one is the <b>plural</b>: add <b>-d</b> to the stem form. <i>raamatu</i> gives <i>raamatu<b>d</b></i>, <i>koti</i> gives <i>koti<b>d</b></i>, <i>poe</i> gives <i>poe<b>d</b></i>, <i>võtme</i> gives <i>võtme<b>d</b></i>. That is why <i>kott</i> becomes <i>kotid</i> with one <i>t</i>, and <i>võti</i> becomes <i>võtmed</i>: the stem was already different.</p><p><i>see</i> (this, that) has its own plural, <b>need</b> (these, those). The verb stays <i>on</i>, just as <i>ta on</i> and <i>nad on</i> share one form: <i>See on kott. Need on kotid.</i></p>",
+      "grammar": "<p>English nouns hardly change: <i>book</i>, <i>books</i>, <i>book's</i>. Estonian nouns change their ending much more, depending on their job in the sentence. The form you have used so far, <i>kott</i> (bag) or <i>raamat</i> (book), is the <b>base form</b>. It is the one in the dictionary and the one that does the action or gets described: <i>See on minu raamat.</i></p><p>Every noun has a second key form, the <b>stem form</b>. It often looks a little different from the base form, and there is no safe rule to guess it, so dictionaries list it next to the base form. From now on, learn each noun as a pair:</p><table><tr><td><i>raamat</i></td><td><i>raamatu</i></td><td>book</td></tr><tr><td><i>kott</i></td><td><i>koti</i></td><td>bag</td></tr><tr><td><i>pood</i></td><td><i>poe</i></td><td>store</td></tr><tr><td><i>laps</i></td><td><i>lapse</i></td><td>child</td></tr><tr><td><i>võti</i></td><td><i>võtme</i></td><td>key</td></tr><tr><td><i>auto</i></td><td><i>auto</i></td><td>car</td></tr></table><p>The stem form will carry many endings later in the course. The first one is the <b>plural</b>: add <b>-d</b> to the stem form. <i>raamatu</i> gives <i>raamatu<b>d</b></i>, <i>koti</i> gives <i>koti<b>d</b></i>, <i>poe</i> gives <i>poe<b>d</b></i>, <i>võtme</i> gives <i>võtme<b>d</b></i>. That is why <i>kott</i> becomes <i>kotid</i> with one <i>t</i>, and <i>võti</i> becomes <i>võtmed</i>: the stem was already different.</p><p><i>see</i> (this, that) has its own plural, <b>need</b> (these, those). The verb stays <i>on</i>, just as <i>ta on</i> and <i>nad on</i> share one form: <i>See on kott. Need on kotid.</i></p>",
       "sound": {
         "note": "<p>The plural <b>-d</b> is short and soft. Estonian <b>d</b>, <b>b</b> and <b>g</b> have no buzz of the voice and no puff of air, so they sit between English <i>d</i> and <i>t</i>. At the end of a word, stop cleanly and don't add a vowel after it: <i>kotid</i>, not <i>kotidə</i>.</p><p>Estonian <b>t</b> is held a little longer and firmer than <b>d</b>. Each pair below differs only in <b>d</b> against <b>t</b> at the end.</p>",
         "pairs": [
@@ -116,10 +116,10 @@
         {
           "id": "c05-1-08",
           "et": "Poed on täna kinni.",
-          "en": "The shops are closed today.",
+          "en": "The stores are closed today.",
           "note": "pood, poe, poed. kinni means closed, shut.",
           "cloze": "Poed",
-          "hint": "shops",
+          "hint": "stores",
           "strict": true,
           "tags": ["g:plural-nominative", "t:shopping"],
           "words": ["pood", "olema", "täna", "kinni"]
@@ -292,11 +292,11 @@
     },
     {
       "id": "u05-3",
-      "title": "Red, black, green: colours and clothes",
-      "situation": "At a clothes stall at the market you look through hats, scarves and shoes, ask about colours and say what fits and what doesn't.",
-      "grammar": "<p>Colours are adjectives, so everything from lesson 2 applies: <i>Müts on punane.</i> The hat is red. <i>punane müts</i>, a red hat.</p><p>Many colours end in <b>-ne</b>. Their stem form ends in <b>-se</b>, and the plural in <b>-sed</b>:</p><table><tr><td><i>punane</i></td><td><i>punase</i></td><td><i>punased</i></td><td>red</td></tr><tr><td><i>sinine</i></td><td><i>sinise</i></td><td><i>sinised</i></td><td>blue</td></tr><tr><td><i>roheline</i></td><td><i>rohelise</i></td><td><i>rohelised</i></td><td>green</td></tr><tr><td><i>kollane</i></td><td><i>kollase</i></td><td><i>kollased</i></td><td>yellow</td></tr></table><p>The others you learn as pairs, like any word: <i>must, musta</i> (black), <i>valge, valge</i> (white), <i>hall, halli</i> (grey), <i>pruun, pruuni</i> (brown). Plural: <i>mustad</i>, <i>valged</i>, <i>hallid</i>, <i>pruunid</i>.</p><p>Clothes work the same way: <i>särk, särgi</i> (shirt), <i>kleit, kleidi</i> (dress), <i>müts, mütsi</i> (hat), <i>king, kinga</i> (shoe), <i>sokk, soki</i> (sock), <i>jope, jope</i> (jacket). So a pair of black shoes is <i>mustad kingad</i>.</p><p>To ask about a colour, say <b>Mis värvi see on?</b>, what colour is it. <i>värv</i> is colour; take <i>mis värvi</i> as a chunk for now. To offer a choice, put <b>või</b> (or) in between: <i>Hall või pruun?</i></p>",
+      "title": "Red, black, green: colors and clothes",
+      "situation": "At a clothes stall at the market you look through hats, scarves and shoes, ask about colors and say what fits and what doesn't.",
+      "grammar": "<p>Colors are adjectives, so everything from lesson 2 applies: <i>Müts on punane.</i> The hat is red. <i>punane müts</i>, a red hat.</p><p>Many colors end in <b>-ne</b>. Their stem form ends in <b>-se</b>, and the plural in <b>-sed</b>:</p><table><tr><td><i>punane</i></td><td><i>punase</i></td><td><i>punased</i></td><td>red</td></tr><tr><td><i>sinine</i></td><td><i>sinise</i></td><td><i>sinised</i></td><td>blue</td></tr><tr><td><i>roheline</i></td><td><i>rohelise</i></td><td><i>rohelised</i></td><td>green</td></tr><tr><td><i>kollane</i></td><td><i>kollase</i></td><td><i>kollased</i></td><td>yellow</td></tr></table><p>The others you learn as pairs, like any word: <i>must, musta</i> (black), <i>valge, valge</i> (white), <i>hall, halli</i> (gray), <i>pruun, pruuni</i> (brown). Plural: <i>mustad</i>, <i>valged</i>, <i>hallid</i>, <i>pruunid</i>.</p><p>Clothes work the same way: <i>särk, särgi</i> (shirt), <i>kleit, kleidi</i> (dress), <i>müts, mütsi</i> (hat), <i>king, kinga</i> (shoe), <i>sokk, soki</i> (sock), <i>jope, jope</i> (jacket). So a pair of black shoes is <i>mustad kingad</i>.</p><p>To ask about a color, say <b>Mis värvi see on?</b>, what color is it. <i>värv</i> is color; take <i>mis värvi</i> as a chunk for now. To offer a choice, put <b>või</b> (or) in between: <i>Hall või pruun?</i></p>",
       "sound": {
-        "note": "<p>Keep the Estonian <b>r</b> a quick tap or roll of the tongue tip, as in <i>roheline</i>, <i>pruun</i> and <i>särk</i>. The English r, with the tongue pulled back, can sound unclear to Estonian ears. The first pair differs only in <b>r</b> against <b>l</b>.</p><p><i>hall</i> (grey) has a back <b>a</b>, as in <i>father</i>. Open the mouth wide and push the tongue forward, and you get <b>ä</b>, as in <i>cat</i>, and a different word. That is the second pair.</p>",
+        "note": "<p>Keep the Estonian <b>r</b> a quick tap or roll of the tongue tip, as in <i>roheline</i>, <i>pruun</i> and <i>särk</i>. The English r, with the tongue pulled back, can sound unclear to Estonian ears. The first pair differs only in <b>r</b> against <b>l</b>.</p><p><i>hall</i> (gray) has a back <b>a</b>, as in <i>father</i>. Open the mouth wide and push the tongue forward, and you get <b>ä</b>, as in <i>cat</i>, and a different word. That is the second pair.</p>",
         "pairs": [
           {
             "tag": "s:r-sound",
@@ -308,7 +308,7 @@
           {
             "tag": "s:umlaut",
             "words": [
-              { "et": "hall", "en": "grey" },
+              { "et": "hall", "en": "gray" },
               { "et": "häll", "en": "cradle" }
             ]
           }
@@ -328,10 +328,10 @@
         {
           "id": "c05-3-01",
           "et": "Mis värvi see on?",
-          "en": "What colour is it?",
-          "note": "A chunk. värv is colour.",
+          "en": "What color is it?",
+          "note": "A chunk. värv is color.",
           "cloze": "värvi",
-          "hint": "colour",
+          "hint": "color",
           "tags": ["g:questions", "t:clothes-colours"],
           "words": ["mis", "värv", "see", "olema"]
         },
@@ -407,7 +407,7 @@
         {
           "id": "c05-3-09",
           "et": "Hall või pruun?",
-          "en": "Grey or brown?",
+          "en": "Gray or brown?",
           "cloze": "või",
           "hint": "or",
           "tags": ["g:adjectives-basic", "t:clothes-colours"],
@@ -432,11 +432,11 @@
         "et": "Palun! Mütsid on siin, sallid on seal.",
         "en": "Go ahead! The hats are here, the scarves are over there."
       },
-      { "who": "Nora", "et": "Mis värvi see sall on?", "en": "What colour is this scarf?" },
+      { "who": "Nora", "et": "Mis värvi see sall on?", "en": "What color is this scarf?" },
       {
         "who": "Siim",
         "et": "See on roheline. Aga need on sinised ja hallid.",
-        "en": "It's green. But these ones are blue and grey."
+        "en": "It's green. But these ones are blue and gray."
       },
       { "who": "Nora", "et": "Kas see müts on uus?", "en": "Is this hat new?" },
       {
@@ -458,7 +458,7 @@
       {
         "who": "Siim",
         "et": "Kahju. Aga see kott? See on odav.",
-        "en": "Pity. But what about this bag? It's cheap."
+        "en": "Too bad. But what about this bag? It's cheap."
       },
       {
         "who": "Nora",
@@ -473,8 +473,8 @@
         "answer": 0
       },
       {
-        "q": "What colour is the first scarf Nora asks about?",
-        "options": ["Blue", "Grey", "Green"],
+        "q": "What color is the first scarf Nora asks about?",
+        "options": ["Blue", "Gray", "Green"],
         "answer": 2
       },
       {
