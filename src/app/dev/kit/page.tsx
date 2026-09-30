@@ -152,7 +152,7 @@ export default async function KitPage() {
         <div className="grid gap-0 md:grid-cols-2">
           {THEMES.map((theme) => (
             <div key={theme} data-theme={theme} className="bg-paper text-ink p-4">
-              <h3 className="mb-3 font-semibold">{theme}</h3>
+              <h3 className="mb-3 font-semibold capitalize">{theme}</h3>
               <ColourSwatches />
             </div>
           ))}
@@ -165,7 +165,7 @@ export default async function KitPage() {
         <div className="grid gap-0 md:grid-cols-2">
           {THEMES.map((theme) => (
             <div key={theme} data-theme={theme} className="bg-paper text-ink p-4">
-              <h3 className="mb-3 font-semibold">{theme}</h3>
+              <h3 className="mb-3 font-semibold capitalize">{theme}</h3>
               <BaseDemo theme={theme} />
             </div>
           ))}
@@ -178,7 +178,7 @@ export default async function KitPage() {
         <div className="grid gap-0 md:grid-cols-2">
           {THEMES.map((theme) => (
             <div key={theme} data-theme={theme} className="bg-paper text-ink p-4">
-              <h3 className="mb-3 font-semibold">{theme}</h3>
+              <h3 className="mb-3 font-semibold capitalize">{theme}</h3>
               <AudioLettersDemo />
             </div>
           ))}

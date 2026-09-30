@@ -80,4 +80,12 @@ describe("AudioButton", () => {
     expect(played[0]!.src).toContain("/a.mp3");
     expect(played[0]!.playbackRate).toBe(0.65);
   });
+
+  it("stops the audio when it unmounts", () => {
+    const view = render(<AudioButton src="/a.mp3" />);
+    fireEvent.click(play());
+    pause.mockClear();
+    view.unmount();
+    expect(pause).toHaveBeenCalled();
+  });
 });
