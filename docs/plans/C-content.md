@@ -76,6 +76,26 @@ in C7. The orchestrator turns each unit with blocking findings into a fix
 PR (`fix(content): unit NN …`) in a fresh session, then reruns C7 for that
 unit.
 
+## C8 verbatim gaps · depends on C7 · `pr/C8-verbatim` · general-purpose Opus
+
+Finishes the open-web verbatim layer that the C7 rerun left partial
+(validation.md "Open items", blocked.md "C7 rerun verbatim gaps"). Runs
+from the main checkout, because the EKI lists in `content/_internal/` are
+gitignored; findings are committed through a separate worktree on
+`pr/C8-verbatim`.
+
+- One fresh `general-purpose` Opus agent per unit (coder-opus has no web
+  search), for units 01, 03–08, 11 and 12, each with a fresh search budget,
+  English notes first, then items and dialogue lines.
+- Each agent only records: exact or near-verbatim matches with URL, in
+  that unit's Verbatim section of `validation.md`, plus what it searched.
+  No fixes in C8.
+- A new match becomes a fix PR `fix(content): unit NN verbatim` in a fresh
+  session, like C7's fix PRs.
+
+→ verify: every listed unit's Verbatim section says "complete" with its
+search list; "Open items" no longer lists the verbatim layer.
+
 ## Escalate if
 
 A finding is a judgement call about naturalness ("grammatical but odd").
