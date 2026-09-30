@@ -1,6 +1,27 @@
 import { cn } from "cn";
 
 const PATHS = {
+  chev: { width: 2.2, d: <path d="M9 5l7 7-7 7" /> },
+  download: { width: 2, d: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" /> },
+  share: {
+    width: 2,
+    d: (
+      <>
+        <path d="M12 3v12M8 7l4-4 4 4" />
+        <path d="M8 10H6v10h12V10h-2" />
+      </>
+    ),
+  },
+  plusSq: {
+    width: 2,
+    d: (
+      <>
+        <rect x="4" y="4" width="16" height="16" rx="4" />
+        <path d="M12 8v8M8 12h8" />
+      </>
+    ),
+  },
+  check: { width: 2.6, d: <path d="M5 12.5l4.5 4.5L19 7.5" /> },
   back: { width: 2.2, d: <path d="M15 5l-7 7 7 7" /> },
   lock: {
     width: 2,

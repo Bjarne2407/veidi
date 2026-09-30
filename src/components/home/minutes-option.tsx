@@ -5,7 +5,7 @@ import type { KeyboardEvent, Ref } from "react";
 
 export interface MinutesOptionProps {
   big: string;
-  small: string;
+  small?: string;
   checked: boolean;
   onSelect: () => void;
   onKeyDown: (e: KeyboardEvent) => void;
@@ -38,7 +38,9 @@ export function MinutesOption({
       )}
     >
       <b className="block text-lg leading-[1.1] md:text-xl">{big}</b>
-      <small className={cn("text-xs font-medium", checked && "opacity-90")}>{small}</small>
+      {small ? (
+        <small className={cn("text-xs font-medium", checked && "opacity-90")}>{small}</small>
+      ) : null}
     </button>
   );
 }

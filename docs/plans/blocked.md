@@ -110,3 +110,9 @@ Question: Round 5 shows an active unit as "Unit 4, 60% steady" and on day one as
 Options: a) under 10% steady reads "just started"; b) only at 0%; c) another threshold.
 Recommendation: a. It matches both mockup rows. One constant in `src/components/progress/progress-copy.ts`.
 State: worked around (a).
+
+## 13 home-progress-screens · 2026-09-30 11:20
+Question: The iPhone install sheet needs a controlled `open` (the app decides when to show it), but the kit's `Sheet` (`src/components/ui/sheet.tsx`, 04) opens only from its own trigger.
+Options: a) 13 builds `install-sheet.tsx` on `@base-ui/react/dialog` (already a dependency) with the Sheet's classes copied; b) 04's owner adds `open`/`onOpenChange` to `Sheet` and 13 switches to it.
+Recommendation: b as a follow-up; one file changes in 13.
+State: worked around (a).
