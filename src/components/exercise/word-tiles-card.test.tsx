@@ -56,6 +56,22 @@ describe("word tiles card", () => {
     expect(onAnswer).toHaveBeenCalledWith("Ma ei saa aru");
   });
 
+  it("checks a correct build with the wrong tiles left in the bank and shows it as right", () => {
+    const { onAnswer } = setup();
+    for (const w of ["Ma", "ei", "saa", "aru"]) tap(w);
+    const bank = screen.getAllByRole("button").filter((b) => b.dataset.tile?.startsWith("bank-"));
+    expect(bank.map((b) => b.textContent)).toEqual(["on", "sa"]);
+    expect(check().disabled).toBe(false);
+    fireEvent.click(check());
+    expect(onAnswer).toHaveBeenCalledExactlyOnceWith("Ma ei saa aru");
+    cleanup();
+    setup(
+      { state: "correct", answer: TILES_FIXTURE.answer, translation: TILES_FIXTURE.translation },
+      [2, 5, 0, 3],
+    );
+    expect(screen.getByText("Õige! Correct.")).toBeTruthy();
+  });
+
   it("takes a placed tile back when it is tapped again", () => {
     const { onAnswer } = setup();
     tap("Ma");
