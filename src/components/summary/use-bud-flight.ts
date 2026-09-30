@@ -26,41 +26,48 @@ export function useBudFlight({ flightFrom, onLand }: Options) {
   const flyerRef = useRef<HTMLDivElement | null>(null);
   const flowerRef = useRef<HTMLSpanElement | null>(null);
   const onLandRef = useRef(onLand);
-  const firedFor = useRef<FlightRect | null>(null);
+  const fired = useRef(false);
+  // Key the effect on the numbers, not the object, so an equal rect never restarts the flight.
+  const has = flightFrom !== undefined;
+  const left = flightFrom?.left ?? 0;
+  const top = flightFrom?.top ?? 0;
+  const width = flightFrom?.width ?? 0;
+  const height = flightFrom?.height ?? 0;
 
   useEffect(() => {
     onLandRef.current = onLand;
   });
 
   useEffect(() => {
-    if (!flightFrom) return;
+    if (!has) return;
+    const land = () => {
+      if (fired.current) return;
+      fired.current = true;
+      onLandRef.current?.();
+    };
     if (reduced) {
-      if (firedFor.current !== flightFrom) {
-        firedFor.current = flightFrom;
-        onLandRef.current?.();
-      }
+      land();
       return;
     }
     const flyer = flyerRef.current;
     const flower = flowerRef.current;
     if (!flyer || !flower) return;
-    const { dx, dy, s } = flightDelta(flightFrom, flower.getBoundingClientRect());
+    const { dx, dy, s } = flightDelta({ left, top, width, height }, flower.getBoundingClientRect());
     const animation = flyer.animate(flightKeyframes(dx, dy, s), FLIGHT_OPTIONS);
     let live = true;
-    animation.finished.then(
-      () => {
-        if (!live) return;
-        setArrived(true);
-        onLandRef.current?.();
-      },
-      () => undefined,
-    );
+    // A cancel from the browser rejects `finished` while we are still live. Show today's state anyway.
+    const arrive = () => {
+      if (!live) return;
+      setArrived(true);
+      land();
+    };
+    animation.finished.then(arrive, arrive);
     return () => {
       live = false;
       animation.cancel();
     };
-  }, [flightFrom, reduced]);
+  }, [has, left, top, width, height, reduced]);
 
-  const landed = !flightFrom || reduced || arrived;
-  return { landed, flying: !!flightFrom && !landed, flyerRef, flowerRef };
+  const landed = !has || reduced || arrived;
+  return { landed, flying: has && !landed, flyerRef, flowerRef };
 }

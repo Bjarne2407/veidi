@@ -14,12 +14,16 @@ function mockMotion(reduce: boolean) {
 
 const animate = vi.fn();
 let finish: () => void = () => undefined;
+let fail: () => void = () => undefined;
 
 beforeEach(() => {
   animate.mockReset();
   animate.mockImplementation(() => ({
-    finished: new Promise<void>((resolve) => {
+    finished: new Promise<void>((resolve, reject) => {
       finish = resolve;
+      fail = () => {
+        reject(new DOMException("cancelled", "AbortError"));
+      };
     }),
     cancel: vi.fn(),
   }));
@@ -95,6 +99,50 @@ describe("SessionSummary flight", () => {
     expect(screen.getByText("Today's petal. 3 more for a full week.")).toBeTruthy();
     expect(container.querySelector("[data-flyer]")).toBeNull();
     expect(flower()).toBe("4 of 7 petals");
+    expect(onLand).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not restart the flight or fire onLand twice when the parent passes an equal rect", async () => {
+    mockMotion(false);
+    const onLand = vi.fn();
+    const { rerender } = render(
+      <SessionSummary {...base} flightFrom={flightFrom} onLand={onLand} />,
+    );
+    rerender(<SessionSummary {...base} flightFrom={{ ...flightFrom }} onLand={onLand} />);
+    expect(animate).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      finish();
+      await Promise.resolve();
+    });
+    rerender(<SessionSummary {...base} flightFrom={{ ...flightFrom }} onLand={onLand} />);
+    expect(animate).toHaveBeenCalledTimes(1);
+    expect(onLand).toHaveBeenCalledTimes(1);
+  });
+
+  it("fires onLand once across equal rects under reduced motion", () => {
+    mockMotion(true);
+    const onLand = vi.fn();
+    const { rerender } = render(
+      <SessionSummary {...base} flightFrom={flightFrom} onLand={onLand} />,
+    );
+    rerender(<SessionSummary {...base} flightFrom={{ ...flightFrom }} onLand={onLand} />);
+    expect(onLand).toHaveBeenCalledTimes(1);
+    expect(animate).not.toHaveBeenCalled();
+  });
+
+  it("shows today's state and calls onLand once when the browser cancels the animation", async () => {
+    mockMotion(false);
+    const onLand = vi.fn();
+    const { container } = render(
+      <SessionSummary {...base} flightFrom={flightFrom} onLand={onLand} />,
+    );
+    expect(days(container)?.textContent).toBe("3");
+    await act(async () => {
+      fail();
+      await Promise.resolve();
+    });
+    expect(days(container)?.textContent).toBe("4");
+    expect(container.querySelector("[data-flyer]")).toBeNull();
     expect(onLand).toHaveBeenCalledTimes(1);
   });
 
