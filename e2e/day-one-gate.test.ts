@@ -8,7 +8,7 @@ import { event } from "@/server/db/schema";
 import { signInWithCode } from "./accounts";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
-import { answerCard, nextCard } from "./session";
+import { answerCard, eventsInOutbox, nextCard } from "./session";
 
 const EMAIL = "anna@example.com";
 const GATE_TITLE = "Save your progress to keep learning";
@@ -25,38 +25,6 @@ async function untilNextFourAm(page: Page): Promise<number> {
   });
 }
 
-// Events the browser still holds for the server: the outbox of every queue database (src/client/queue.ts).
-async function eventsInOutbox(page: Page): Promise<number> {
-  return page.evaluate(async () => {
-    const queues = (await indexedDB.databases()).filter((entry) =>
-      entry.name?.startsWith("veidi-queue-"),
-    );
-    let waiting = 0;
-    for (const { name } of queues) {
-      const opened = await new Promise<IDBDatabase>((resolve, reject) => {
-        const request = indexedDB.open(name ?? "");
-        request.onsuccess = () => {
-          resolve(request.result);
-        };
-        request.onerror = () => {
-          reject(new Error(`could not open ${name ?? ""}`));
-        };
-      });
-      waiting += await new Promise<number>((resolve, reject) => {
-        const request = opened.transaction("outbox").objectStore("outbox").count();
-        request.onsuccess = () => {
-          resolve(request.result);
-        };
-        request.onerror = () => {
-          reject(new Error("could not count the outbox"));
-        };
-      });
-      opened.close();
-    }
-    return waiting;
-  });
-}
-
 async function eventsOnServer(): Promise<number> {
   const [row] = await db.select({ n: count() }).from(event);
   return row?.n ?? 0;
@@ -68,6 +36,7 @@ async function expectGate(page: Page, path: string): Promise<void> {
   // What tells the gate from the skippable prompt: no "Not now", a quiet way to log in.
   await expect(page.getByRole("link", { name: "Not now" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "I already have an account" })).toBeVisible();
+  await expectNoSeriousViolations(page);
 }
 
 test("a guest may try for a day, then every learning screen is a gate until they sign up", async ({
@@ -106,7 +75,6 @@ test("a guest may try for a day, then every learning screen is a gate until they
   await page.clock.fastForward(2 * MINUTE);
 
   await expectGate(page, "/");
-  await expectNoSeriousViolations(page);
   await expectGate(page, "/session");
   await expectGate(page, "/progress");
 

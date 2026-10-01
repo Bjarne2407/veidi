@@ -6,7 +6,7 @@ import { event } from "@/server/db/schema";
 
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
-import { answerCard, nextCard } from "./session";
+import { answerCard, eventsInOutbox, nextCard } from "./session";
 
 const OFFLINE_ANSWERS = 3;
 
@@ -42,6 +42,8 @@ test("three answers given offline survive a reload and reach the server once onl
   await answerCard(page, await nextCard(page));
   await page.getByRole("button", { name: "Continue" }).click();
   await expect.poll(answersOnServer).toBe(1);
+  // Sync waits a second after the last event: once the outbox is empty, what is left is offline.
+  await expect.poll(() => eventsInOutbox(page), { intervals: [250, 500, 1000] }).toBe(0);
 
   await context.setOffline(true);
   for (let i = 0; i < OFFLINE_ANSWERS; i++) {
@@ -49,6 +51,8 @@ test("three answers given offline survive a reload and reach the server once onl
     await page.getByRole("button", { name: "Continue" }).click();
   }
   expect(await answersOnServer()).toBe(1);
+  // The answers wait in the browser's outbox. Each makes two events, the answer and a time event.
+  expect(await eventsInOutbox(page)).toBe(2 * OFFLINE_ANSWERS);
 
   // Reload with no network: there is no service worker (A11), so the browser cannot load the page.
   // Chromium: net::ERR_INTERNET_DISCONNECTED and its error page. WebKit words the failure by
