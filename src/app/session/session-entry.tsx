@@ -35,9 +35,17 @@ function BackHome() {
 }
 
 // Waits for the saved session length, so the session starts with it and not the default.
-function Ready({ progress, isGuest }: { progress: UseProgress; isGuest: boolean }) {
+function Ready({
+  progress,
+  isGuest,
+  since,
+}: {
+  progress: UseProgress;
+  isGuest: boolean;
+  since: number;
+}) {
   const { minutes, isLoaded } = useMinutes();
-  if (!isLoaded) return <LoadingSkeleton />;
+  if (!isLoaded) return <LoadingSkeleton since={since} />;
   return <SessionLoop progress={progress} minutes={minutes} isGuest={isGuest} />;
 }
 
@@ -45,7 +53,9 @@ function Ready({ progress, isGuest }: { progress: UseProgress; isGuest: boolean 
 export function SessionEntry() {
   return (
     <Learner signedOut={<BackHome />}>
-      {({ progress, isGuest }) => <Ready progress={progress} isGuest={isGuest} />}
+      {({ progress, isGuest, since }) => (
+        <Ready progress={progress} isGuest={isGuest} since={since} />
+      )}
     </Learner>
   );
 }

@@ -70,4 +70,70 @@ describe("Learner while loading", () => {
     expect(screen.getByText("learner ready")).toBeTruthy();
     expect(screen.queryByRole("status", SKELETON)).toBeNull();
   });
+
+  it("keeps the skeleton up from 300 ms when the phase changes from session to progress", () => {
+    session({ data: null, isPending: true });
+    const view = renderLearner();
+    act(() => {
+      vi.advanceTimersByTime(400);
+    });
+    expect(screen.getByRole("status", SKELETON)).toBeTruthy();
+    session({ data: { user: { id: "u1", isAnonymous: false } }, isPending: false });
+    vi.mocked(useProgress).mockReturnValue({
+      state: emptyState(),
+      isLoaded: false,
+    } as ReturnType<typeof useProgress>);
+    view.rerender(<Learner signedOut={<p>signed out</p>}>{() => <p>learner ready</p>}</Learner>);
+    expect(screen.getByRole("status", SKELETON)).toBeTruthy();
+  });
+
+  it("counts the 300 ms from the start of the load across both phases", () => {
+    session({ data: null, isPending: true });
+    const view = renderLearner();
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    session({ data: { user: { id: "u1", isAnonymous: false } }, isPending: false });
+    vi.mocked(useProgress).mockReturnValue({
+      state: emptyState(),
+      isLoaded: false,
+    } as ReturnType<typeof useProgress>);
+    view.rerender(<Learner signedOut={<p>signed out</p>}>{() => <p>learner ready</p>}</Learner>);
+    expect(screen.queryByRole("status", SKELETON)).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(99);
+    });
+    expect(screen.queryByRole("status", SKELETON)).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(screen.getByRole("status", SKELETON)).toBeTruthy();
+  });
+
+  it("never shows the skeleton for a load that finishes under 300 ms over two phases", () => {
+    session({ data: null, isPending: true });
+    const view = renderLearner();
+    act(() => {
+      vi.advanceTimersByTime(150);
+    });
+    session({ data: { user: { id: "u1", isAnonymous: false } }, isPending: false });
+    vi.mocked(useProgress).mockReturnValue({
+      state: emptyState(),
+      isLoaded: false,
+    } as ReturnType<typeof useProgress>);
+    view.rerender(<Learner signedOut={<p>signed out</p>}>{() => <p>learner ready</p>}</Learner>);
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    vi.mocked(useProgress).mockReturnValue({
+      state: emptyState(),
+      isLoaded: true,
+    } as ReturnType<typeof useProgress>);
+    view.rerender(<Learner signedOut={<p>signed out</p>}>{() => <p>learner ready</p>}</Learner>);
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(screen.getByText("learner ready")).toBeTruthy();
+    expect(screen.queryByRole("status", SKELETON)).toBeNull();
+  });
 });

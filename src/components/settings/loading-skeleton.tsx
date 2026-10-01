@@ -8,22 +8,36 @@ import { Wordmark } from "@/components/kit/wordmark";
 export interface LoadingSkeletonProps {
   /** Nothing shows until this many ms have passed, so quick loads never flash. */
   delayMs?: number;
+  /**
+   * When this load began (`Date.now()`). A skeleton that mounts later in the same load
+   * counts the delay from here, so a hand-off between loading phases neither blanks
+   * the screen nor restarts the 300 ms.
+   */
+  since?: number;
 }
 
 const SKEL = "bg-paper-2 block animate-pulse motion-reduce:animate-none";
 
+function remaining(delayMs: number, since: number | undefined): number {
+  if (since === undefined) return delayMs;
+  return Math.max(0, delayMs - (Date.now() - since));
+}
+
 /** Round 5 `.skel-home`: the home shapes, pulsing, while events replay. */
-export function LoadingSkeleton({ delayMs = 300 }: LoadingSkeletonProps) {
-  const [visible, setVisible] = useState(false);
+export function LoadingSkeleton({ delayMs = 300, since }: LoadingSkeletonProps) {
+  const [visible, setVisible] = useState(() => remaining(delayMs, since) === 0);
 
   useEffect(() => {
-    const id = setTimeout(() => {
-      setVisible(true);
-    }, delayMs);
+    const id = setTimeout(
+      () => {
+        setVisible(true);
+      },
+      remaining(delayMs, since),
+    );
     return () => {
       clearTimeout(id);
     };
-  }, [delayMs]);
+  }, [delayMs, since]);
 
   if (!visible) return null;
   return (
