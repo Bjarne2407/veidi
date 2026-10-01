@@ -12,28 +12,40 @@ yet.
 
 ## Bjarne first (not agent work)
 
-- [ ] **Register veidi.app first** (P2, still free on 2026-09-30): Cloudflare
+- [x] **Register veidi.app first** (P2, still free on 2026-09-30): Cloudflare
       account (card needed), Domain Registration → register veidi.app with
       accurate contact details (his own, redacted in public WHOIS by
       default), auto-renew on. It then appears as a zone in the account
       with Cloudflare DNS; everything below adds records there. `.app`
       is HTTPS-only (HSTS preload), which Cloudflare serves anyway. Check
       the price and steps in Cloudflare's current Registrar docs.
+      Done 2026-10-01, expires 2027-10-01.
 - [ ] Brevo first (A6): sign up as early as possible, new accounts can need a
       manual activation. Then veidi.app as sender domain, DKIM records in
       Cloudflare DNS, domain verified, API key. Login doesn't work before the
       domain is verified. Settings: transactional log retention 1 month,
       anonymous email tracking on; ask support to switch transactional
       tracking off.
+      Done 2026-10-01: domain authenticated (brevo-code TXT, two DKIM
+      CNAMEs), no branded subdomain, API keys `veidi-production` and
+      `veidi-local` in 1Password. Open: the three settings.
 - [ ] Cloudflare: Workers enabled on the account that holds veidi.app, the
       GitHub repo connected (Workers Builds).
 - [ ] Neon: project in `eu-central-1`, a `main` branch, connection string
       into the Worker's secrets.
+      Done 2026-10-01: project `veidi`, Postgres 18, database `veidi`; the
+      Console calls the default branch `production`. Open: the direct
+      connection string goes into the Hyperdrive config and the build
+      variables, not a Worker secret (see below).
 - [ ] mailbox.org Standard with veidi.app as custom domain, address
       hello@veidi.app; MX records to mailbox.org in Cloudflare DNS; one SPF
-      record naming mailbox.org and Brevo; DMARC. Same address for
+      record naming mailbox.org (Brevo needs no SPF entry on its shared
+      IPs, only its DKIM records); DMARC. Same address for
       `CONTACT_EMAIL` and `MAIL_FROM` (L10). Set it up in Outlook or Apple
       Mail. Ask mailbox.org for their processing agreement (AV-Vertrag).
+      Done 2026-10-01: aliases hello@ and postmaster@, 4 MX, 4 DKIM CNAMEs,
+      SPF, one DMARC record (`p=none`, reports to postmaster@), mail tested
+      both ways. Open: the mail client and the AV-Vertrag.
 - [ ] Worker env (Bjarne enters them): `OPERATOR_NAME`,
       `OPERATOR_ADDRESS`, `CONTACT_EMAIL`, `OPERATOR_EMAIL`. Values from the
       legal review, never committed.
@@ -66,7 +78,18 @@ yet.
 
 - The pg connection is per request since plan 20; step 2 picks the
   production driver, Neon serverless or Hyperdrive (blocked.md "14 workers
-  db connection").
+  db connection"). Picked 2026-10-01 (Bjarne): Hyperdrive with `pg`, the
+  driver local dev, CI and the tests run. Query caching off (a cached
+  session read would outlive a logout), Neon's direct connection string,
+  not the `-pooler` one. `src/server/db/client.ts` changes last, after plan
+  30 (which may edit it) has merged.
+- Neon runs Postgres 18 (no in-place major upgrade there); `docker-compose.yml`
+  and CI move from 17 to 18 in this PR once no other worktree uses the
+  local container, with the full test suite as the check.
+- Brevo must not block unknown IPs for the API keys (Workers have no fixed
+  address). It is off; Brevo's help says it can switch on by itself after
+  30 days without a new IP, so check Security → Authorized IPs first when
+  login mail stops.
 - Build-time env for Workers Builds, not only runtime secrets:
   `next.config.ts` imports `src/server/env.ts`, so the build needs
   `DATABASE_URL`, `BETTER_AUTH_SECRET`, and with `DEPLOY_ENV=production`
