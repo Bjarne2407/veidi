@@ -2,6 +2,11 @@
 
 Wave 7 · runs after every other lead of the 2026-10-01 day run has finished (30 to 36, C9); does not wait on 19 or 38 · lane `tooling` · branch `pr/37-postgres-18` · coder `sonnet`
 
+This docs PR lands only the plan. The implementation PR on
+`pr/37-postgres-18` changes `docker-compose.yml` and both CI jobs; its
+verifies (command output, Bjarne's quoted OK, post-merge steps a to d)
+go in that PR's body.
+
 ## Goal
 
 Local development and CI run the Postgres major version production runs.
@@ -57,7 +62,8 @@ not wait for.
    (no `PGDATA` override, so the image's `/var/lib/postgresql/18/docker`
    applies); in `.github/workflows/ci.yml` set both service images to
    `postgres:18-alpine` (CI services have no volume) → verify: `git diff
-   --stat` lists only those two files; `grep -n 'image: postgres'
+   --stat main...HEAD -- . ':!docs'` on the implementation branch lists
+   only those two files; `grep -n 'image: postgres'
    .github/workflows/ci.yml` prints two lines, both `postgres:18-alpine`;
    `docker compose config` prints the 18 image and the new mount.
 3. Recreate: `docker compose down -v` (removes the container and the
