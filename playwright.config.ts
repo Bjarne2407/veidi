@@ -22,6 +22,10 @@ if (databaseHost !== "localhost" && databaseHost !== "127.0.0.1") {
     `e2e empties the database it runs against; DATABASE_URL must point at localhost, not "${databaseHost}"`,
   );
 }
+// With a key, src/server/mail.ts sends real mail; the tests read the sign-in codes from the log.
+if (process.env.BREVO_API_KEY) {
+  throw new Error("e2e reads sign-in codes from the server log; unset BREVO_API_KEY");
+}
 
 export default defineConfig({
   testDir: "e2e",
