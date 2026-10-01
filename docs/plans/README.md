@@ -59,6 +59,8 @@ graph LR
   P28 --> P35[35 no-db-secret]
   P36[36 dev-commands]
   P37[37 postgres-18]
+  P28 --> P33[33 legal-wording]
+  P32[32 mail-cap] -. merges after .-> P33
   C8[C8 verbatim gaps]
   P29[29 learning-design] --> C9[C9 content refactor]
 ```
@@ -111,6 +113,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 29 | [learning-design](29-learning-design.md) | nothing (UI part after 27) | domain |
 | 30 | [loading-hang](30-loading-hang.md) | 18 | server + client |
 | 31 | [deps-and-ignore](31-deps-and-ignore.md) | 28 | server |
+| 33 | [legal-wording](33-legal-wording.md) | 28 (merges after 32) | legal |
 | 35 | [no-db-secret](35-no-db-secret.md) | 28 | server |
 | 36 | [dev-commands](36-dev-commands.md) | nothing | tooling |
 | 37 | [postgres-18](37-postgres-18.md) | every other day-run lead finished (30 to 36, C9); not 19 or 38 | tooling |
