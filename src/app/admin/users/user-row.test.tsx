@@ -40,7 +40,7 @@ describe("UserRow", () => {
     renderRow(saved);
     expect(screen.getByText("anna@example.com")).toBeTruthy();
     expect(screen.getByText("Anna from work")).toBeTruthy();
-    expect(screen.getByText("saved")).toBeTruthy();
+    expect(screen.getByText("Saved")).toBeTruthy();
     expect(stat("Joined")).toBe("4 Jan 2026");
     expect(stat("Last active")).toBe("10 Feb 2026");
     expect(stat("Streak")).toBe("5");
@@ -49,7 +49,7 @@ describe("UserRow", () => {
     expect(stat("Current unit")).toBe("3");
     expect(screen.getByRole("button", { name: "Ban" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Delete" })).toBeTruthy();
-    expect(screen.queryByText(/Banned/)).toBeNull();
+    expect(screen.queryByText(/banned/)).toBeNull();
   });
 
   it("shows a guest with the invite label and no email, with dashes for no activity", () => {
@@ -64,19 +64,20 @@ describe("UserRow", () => {
       answers: 0,
     });
     expect(screen.getByText("Anna from work")).toBeTruthy();
-    expect(screen.getByText("guest")).toBeTruthy();
+    expect(screen.getByText("Guest")).toBeTruthy();
     expect(stat("Last active")).toBe("–");
     expect(stat("Current unit")).toBe("–");
   });
 
   it("calls a guest without a label guest", () => {
     renderRow({ ...saved, email: null, label: null, isGuest: true });
-    expect(screen.getAllByText("guest")).toHaveLength(2);
+    expect(screen.getByText("Guest")).toBeTruthy();
+    expect(screen.getByText("guest")).toBeTruthy();
   });
 
   it("marks a banned user and offers Unban", () => {
     renderRow({ ...saved, isBanned: true });
-    expect(screen.getByText(/Banned/)).toBeTruthy();
+    expect(screen.getByText(/banned/)).toBeTruthy();
     expect(screen.getByRole("button", { name: "Unban" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Ban" })).toBeNull();
   });

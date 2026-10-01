@@ -29,8 +29,8 @@ function Field({ label, value }: { label: string; value: string | undefined }) {
   if (value === undefined || value === "") return null;
   return (
     <div className="flex flex-wrap gap-x-2">
-      <dt className="shrink-0">{label}</dt>
-      <dd className="min-w-0 break-words text-ink">{value}</dd>
+      <dt className="shrink-0 text-ink-2">{label}</dt>
+      <dd className="min-w-0 break-words">{value}</dd>
     </div>
   );
 }
@@ -48,7 +48,9 @@ export function ReportRow({
   const isResolved = resolvedAt !== null;
   const shownPhrase = phrase ?? itemId;
   return (
-    <li className={`min-w-0 rounded-lg bg-paper-2 px-4 py-4 ${isResolved ? "text-ink-2" : ""}`}>
+    <li
+      className={`min-w-0 rounded-lg bg-paper-2 px-4 pt-4 ${isResolved ? "pb-4 text-ink-2" : "pb-2 text-ink"}`}
+    >
       {shownPhrase ? (
         <p className={`font-semibold break-words ${isResolved ? "text-ink-2" : "text-ink"}`}>
           {shownPhrase}
@@ -68,7 +70,7 @@ export function ReportRow({
       {isResolved ? (
         <p className="mt-2">Resolved</p>
       ) : (
-        <div className="mt-2">
+        <div className="mt-2 -ml-5">
           <ResolveButton id={id} />
         </div>
       )}

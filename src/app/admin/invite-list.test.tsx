@@ -28,8 +28,8 @@ describe("InviteList", () => {
     render(<InviteList invites={[erasmus]} />);
     expect(await screen.findByText("Erasmus group")).toBeTruthy();
     expect(screen.getByText("2 / 5")).toBeTruthy();
-    expect(screen.getByText("anna@example.com · Joined 3 May 2026")).toBeTruthy();
-    expect(screen.getByText("guest · Joined 4 May 2026")).toBeTruthy();
+    expect(screen.getByText("anna@example.com · joined 3 May 2026")).toBeTruthy();
+    expect(screen.getByText("Guest · joined 4 May 2026")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Revoke" })).toBeTruthy();
   });
 

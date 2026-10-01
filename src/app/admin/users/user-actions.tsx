@@ -2,6 +2,7 @@
 
 import { Dialog } from "@base-ui/react/dialog";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog as ConfirmDialog } from "@/components/ui/dialog";
@@ -17,22 +18,34 @@ export interface UserActionsProps {
 
 export function UserActions({ id, name, isBanned }: UserActionsProps) {
   const router = useRouter();
+  const [isSending, setIsSending] = useState(false);
   const url = `/api/admin/users/${encodeURIComponent(id)}`;
 
   async function setBanned() {
-    const res = await sendAdminRequest(router, url, "PATCH", { isBanned: !isBanned });
-    if (res?.ok) router.refresh();
+    setIsSending(true);
+    try {
+      const res = await sendAdminRequest(router, url, "PATCH", { isBanned: !isBanned });
+      if (res?.ok) router.refresh();
+    } finally {
+      setIsSending(false);
+    }
   }
 
   async function remove() {
-    const res = await sendAdminRequest(router, url, "DELETE");
-    if (res?.ok) router.refresh();
+    setIsSending(true);
+    try {
+      const res = await sendAdminRequest(router, url, "DELETE");
+      if (res?.ok) router.refresh();
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="-ml-5 flex flex-wrap gap-2">
       <Button
         variant="quiet"
+        disabled={isSending}
         onClick={() => {
           void setBanned();
         }}
@@ -45,6 +58,7 @@ export function UserActions({ id, name, isBanned }: UserActionsProps) {
           <Button
             variant="quiet"
             full
+            disabled={isSending}
             className="text-wrong font-semibold"
             onClick={() => {
               void remove();

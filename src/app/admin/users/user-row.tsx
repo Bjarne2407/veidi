@@ -30,12 +30,12 @@ export function UserRow({
     ["Current unit", currentUnit === null ? NONE : String(currentUnit)],
   ];
   return (
-    <li className="min-w-0 rounded-lg bg-paper-2 px-4 py-4">
+    <li className="min-w-0 rounded-lg bg-paper-2 px-4 pt-4 pb-2">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <span className="min-w-0 font-semibold break-words text-ink">{name}</span>
         <span className="text-ink-2">
-          {isGuest ? "guest" : "saved"}
-          {isBanned ? " · Banned" : ""}
+          {isGuest ? "Guest" : "Saved"}
+          {isBanned ? " · banned" : ""}
         </span>
       </div>
       {email !== null && label !== null ? <p className="break-words text-ink-2">{label}</p> : null}

@@ -8,19 +8,27 @@ import { Button } from "@/components/ui/button";
 import { sendAdminRequest } from "./send-admin-request";
 
 const FIELD =
-  "min-h-11 w-full rounded-btn border border-rule bg-paper px-3 text-base text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "min-h-11 w-full rounded-md border-2 border-rule bg-transparent px-3.5 py-2 text-base text-ink outline-none focus:border-brand";
 
 export function CreateInviteForm() {
   const router = useRouter();
   const [label, setLabel] = useState("");
   const [maxUses, setMaxUses] = useState("1");
+  const [isSending, setIsSending] = useState(false);
 
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const res = await sendAdminRequest(router, "/api/admin/invites", "POST", {
-      label,
-      maxUses: Number(maxUses),
-    });
+    if (isSending) return;
+    setIsSending(true);
+    let res: Response | null;
+    try {
+      res = await sendAdminRequest(router, "/api/admin/invites", "POST", {
+        label,
+        maxUses: Number(maxUses),
+      });
+    } finally {
+      setIsSending(false);
+    }
     if (!res?.ok) return;
     setLabel("");
     setMaxUses("1");
@@ -57,7 +65,7 @@ export function CreateInviteForm() {
           }}
         />
       </label>
-      <Button type="submit" variant="accent">
+      <Button type="submit" variant="accent" disabled={isSending}>
         Create invite
       </Button>
     </form>

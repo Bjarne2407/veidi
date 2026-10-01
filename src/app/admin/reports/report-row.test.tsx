@@ -71,5 +71,7 @@ describe("ReportRow", () => {
     expect(screen.getByText("Resolved")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Mark resolved" })).toBeNull();
     expect(screen.getByText("Tere!").className).toContain("text-ink-2");
+    expect(screen.getByText("tere").className).not.toContain("text-ink");
+    expect(screen.getByText("Typed").className).toContain("text-ink-2");
   });
 });

@@ -36,6 +36,27 @@ describe("CreateInviteForm", () => {
     expect(maxUses.value).toBe("1");
   });
 
+  it("sends one request when the button is tapped twice while the first is in flight", async () => {
+    let finish: (res: Response) => void = () => undefined;
+    const fetchMock = vi.fn().mockReturnValue(
+      new Promise<Response>((resolve) => {
+        finish = resolve;
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    render(<CreateInviteForm />);
+    fireEvent.change(screen.getByLabelText("Label"), { target: { value: "Anna" } });
+    const button = screen.getByRole("button", { name: "Create invite" });
+    fireEvent.click(button);
+    fireEvent.click(button);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(button.hasAttribute("disabled")).toBe(true);
+    finish(Response.json({}));
+    await waitFor(() => {
+      expect(button.hasAttribute("disabled")).toBe(false);
+    });
+  });
+
   it("keeps the form and does not refresh when the route fails", async () => {
     vi.stubGlobal(
       "fetch",
