@@ -7702,7 +7702,7 @@ export const content = {
               "id": "c09-1-02",
               "et": "Pane tass lauale.",
               "en": "Put the cup on the table. (to a friend)",
-              "note": "panema moves a thing, so it takes the onto form -le.",
+              "note": "panema moves a thing, so it takes the onto form -le. Forms: tass, tassi, tassi.",
               "strict": true,
               "cloze": "lauale",
               "hint": "onto the table",
@@ -7740,7 +7740,7 @@ export const content = {
               "id": "c09-1-05",
               "et": "Ma olen praegu tööl.",
               "en": "I'm at work right now.",
-              "note": "töö takes the outer set: tööl, at work.",
+              "note": "töö takes the outer set: tööl, at work. Forms: töö, töö, tööd.",
               "strict": true,
               "cloze": "tööl",
               "hint": "at work",
@@ -7793,7 +7793,7 @@ export const content = {
               "id": "c09-1-08",
               "et": "Ema on turul.",
               "en": "Mom is at the market.",
-              "note": "turg, turu, turul.",
+              "note": "turg, turu, turul. Forms: turg, turu, turgu.",
               "strict": true,
               "cloze": "turul",
               "hint": "at the market",
@@ -7829,7 +7829,7 @@ export const content = {
               "id": "c09-1-10",
               "et": "Kas sa tuled peole?",
               "en": "Are you coming to the party? (to a friend)",
-              "note": "pidu, peo, peole.",
+              "note": "pidu, peo, peole. Forms: pidu, peo, pidu.",
               "strict": true,
               "cloze": "peole",
               "hint": "to the party",
@@ -7843,6 +7843,85 @@ export const content = {
                 "sina",
                 "tulema",
                 "pidu"
+              ]
+            },
+            {
+              "id": "c09-1-14",
+              "et": "Võta oma jope toolilt.",
+              "en": "Take your jacket off the chair. (to a friend)",
+              "note": "tool, tooli, toolilt. oma = your own.",
+              "strict": true,
+              "cloze": "toolilt",
+              "hint": "off the chair",
+              "tags": [
+                "g:outer-place-cases",
+                "g:imperative",
+                "t:home"
+              ],
+              "words": [
+                "võtma",
+                "oma",
+                "jope",
+                "tool"
+              ]
+            },
+            {
+              "id": "c09-1-15",
+              "et": "Sõnaraamat on elutoas laual.",
+              "en": "The dictionary is on the table in the living room.",
+              "note": "Two places in a row: in the room takes -s, on the table takes -l.",
+              "strict": true,
+              "cloze": "laual",
+              "hint": "on the table",
+              "tags": [
+                "g:outer-place-cases",
+                "g:inner-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "sõnaraamat",
+                "olema",
+                "elutuba",
+                "laud"
+              ]
+            },
+            {
+              "id": "c09-1-16",
+              "et": "Pank on nurga peal.",
+              "en": "The bank is on the corner.",
+              "note": "nurk, nurga. On the corner is nurga peal, with the place word from unit 8.",
+              "strict": true,
+              "cloze": "peal",
+              "hint": "on (top of)",
+              "tags": [
+                "g:place-words",
+                "t:transport-directions"
+              ],
+              "words": [
+                "pank",
+                "olema",
+                "nurk",
+                "peal"
+              ]
+            },
+            {
+              "id": "c09-1-17",
+              "et": "Sokid on tooli all.",
+              "en": "The socks are under the chair.",
+              "note": "The ending -l only says on. Under still needs the place word all.",
+              "strict": true,
+              "cloze": "all",
+              "hint": "under",
+              "tags": [
+                "g:place-words",
+                "g:plural-nominative",
+                "t:home"
+              ],
+              "words": [
+                "sokk",
+                "olema",
+                "tool",
+                "all"
               ]
             }
           ],
@@ -7893,7 +7972,7 @@ export const content = {
               "id": "c09-2-01",
               "et": "Mul on koer.",
               "en": "I have a dog.",
-              "note": "Literally: on me is a dog.",
+              "note": "Literally: on me is a dog. Forms: koer, koera, koera.",
               "strict": true,
               "cloze": "Mul",
               "hint": "I (have)",
@@ -7911,6 +7990,7 @@ export const content = {
               "id": "c09-2-02",
               "et": "Kas sul on lemmikloom?",
               "en": "Do you have a pet? (to a friend)",
+              "note": "Forms: lemmikloom, lemmiklooma, lemmiklooma.",
               "strict": true,
               "cloze": "sul",
               "hint": "you (have)",
@@ -8026,7 +8106,7 @@ export const content = {
               "id": "c09-2-08",
               "et": "Annal on suur pere.",
               "en": "Anna has a big family.",
-              "note": "A name takes -l like any noun.",
+              "note": "A name takes -l like any noun. Forms: pere, pere, peret.",
               "strict": true,
               "cloze": "Annal",
               "hint": "Anna (has)",
@@ -8044,7 +8124,7 @@ export const content = {
               "id": "c09-2-09",
               "et": "Neil on maja maal.",
               "en": "They have a house in the countryside.",
-              "note": "maa, maal = in the countryside. The outer set again.",
+              "note": "maa, maal = in the countryside. The outer set again. Forms: maa, maa, maad.",
               "strict": true,
               "cloze": "Neil",
               "hint": "they (have)",
@@ -8064,6 +8144,7 @@ export const content = {
               "id": "c09-2-12",
               "et": "Kas sul on pliiats?",
               "en": "Do you have a pencil? (to a friend)",
+              "note": "Forms: pliiats, pliiatsi, pliiatsit.",
               "cloze": "pliiats",
               "hint": "pencil",
               "tags": [
@@ -8095,6 +8176,51 @@ export const content = {
                 "kes",
                 "olema",
                 "võti"
+              ]
+            },
+            {
+              "id": "c09-2-15",
+              "et": "Meil on aias ilusad lilled.",
+              "en": "We have beautiful flowers in the garden.",
+              "note": "aed, aia, aias.",
+              "strict": true,
+              "cloze": "aias",
+              "hint": "in the garden",
+              "tags": [
+                "g:having-adessive",
+                "g:inner-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "meie",
+                "olema",
+                "aed",
+                "ilus",
+                "lill"
+              ]
+            },
+            {
+              "id": "c09-2-16",
+              "et": "Mul on täna aeg arsti juures.",
+              "en": "I have a doctor's appointment today.",
+              "note": "Literally: I have a time at the doctor's. arst, arsti.",
+              "alt": [
+                "Mul on täna arsti juures aeg."
+              ],
+              "cloze": "juures",
+              "hint": "at (the doctor's)",
+              "tags": [
+                "g:having-adessive",
+                "g:place-words",
+                "t:health"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "täna",
+                "aeg",
+                "arst",
+                "juures"
               ]
             }
           ],
@@ -8332,7 +8458,7 @@ export const content = {
               "id": "c09-3-12",
               "et": "Ütle talle tervist!",
               "en": "Say hello to him / her from me! (to a friend)",
-              "note": "A set phrase: literally, say health to him / her.",
+              "note": "A set phrase: literally, say health to him / her. Forms: tervis, tervise, tervist.",
               "strict": true,
               "cloze": "talle",
               "hint": "to him / her",
@@ -8345,6 +8471,47 @@ export const content = {
                 "ütlema",
                 "tema",
                 "tervis"
+              ]
+            },
+            {
+              "id": "c09-3-15",
+              "et": "Me ootame sind kesklinnas kohviku ees.",
+              "en": "We're waiting for you in the city center, in front of the café. (to a friend)",
+              "strict": true,
+              "cloze": "sind",
+              "hint": "you (object)",
+              "tags": [
+                "g:pronoun-object-allative",
+                "g:place-words",
+                "t:free-time"
+              ],
+              "words": [
+                "meie",
+                "ootama",
+                "sina",
+                "kesklinn",
+                "kohvik",
+                "ees"
+              ]
+            },
+            {
+              "id": "c09-3-16",
+              "et": "Anna mulle oma telefoninumber.",
+              "en": "Give me your phone number. (to a friend)",
+              "note": "oma = your own, the number of the person who gives it.",
+              "strict": true,
+              "cloze": "mulle",
+              "hint": "to me",
+              "tags": [
+                "g:pronoun-object-allative",
+                "g:imperative",
+                "t:phone-messages"
+              ],
+              "words": [
+                "andma",
+                "mina",
+                "oma",
+                "telefoninumber"
               ]
             }
           ],
@@ -8395,7 +8562,7 @@ export const content = {
               "id": "c09-1-04",
               "et": "Pilt on seinal.",
               "en": "The picture is on the wall.",
-              "note": "sein, seina, seinal.",
+              "note": "sein, seina, seinal. Forms: pilt, pildi, pilti; sein, seina, seina.",
               "strict": true,
               "cloze": "seinal",
               "hint": "on the wall",
@@ -8413,7 +8580,7 @@ export const content = {
               "id": "c09-1-11",
               "et": "Nad on kontserdil.",
               "en": "They're at a concert.",
-              "note": "kontsert, kontserdi, kontserdil.",
+              "note": "kontsert, kontserdi, kontserdil. Forms: kontsert, kontserdi, kontserti.",
               "strict": true,
               "cloze": "kontserdil",
               "hint": "at a concert",
@@ -8431,7 +8598,7 @@ export const content = {
               "id": "c09-1-12",
               "et": "Ta on koosolekul.",
               "en": "He / She is in a meeting.",
-              "note": "koosolek, koosoleku, koosolekul. English says in, Estonian says at.",
+              "note": "koosolek, koosoleku, koosolekul. English says in, Estonian says at. Forms: koosolek, koosoleku, koosolekut.",
               "strict": true,
               "cloze": "koosolekul",
               "hint": "in a meeting",
@@ -8515,6 +8682,7 @@ export const content = {
               "id": "c09-2-14",
               "et": "Mul on küsimus.",
               "en": "I have a question.",
+              "note": "Forms: küsimus, küsimuse, küsimust.",
               "cloze": "küsimus",
               "hint": "question",
               "tags": [
@@ -8577,6 +8745,66 @@ export const content = {
               "words": [
                 "andma",
                 "see"
+              ]
+            },
+            {
+              "id": "c09-4-01",
+              "et": "Kas siin lähedal on apteek?",
+              "en": "Is there a pharmacy near here?",
+              "cloze": "apteek",
+              "hint": "pharmacy",
+              "tags": [
+                "g:questions",
+                "g:place-words",
+                "t:health",
+                "t:transport-directions"
+              ],
+              "words": [
+                "kas",
+                "siin",
+                "lähedal",
+                "olema",
+                "apteek"
+              ]
+            },
+            {
+              "id": "c09-4-02",
+              "et": "Ma lähen apteeki rohtu ostma.",
+              "en": "I'm going to the pharmacy to buy medicine.",
+              "note": "rohi = medicine. ostma = to buy. apteeki is the short into form of apteek. Forms: rohi, rohu, rohtu.",
+              "cloze": "rohtu",
+              "hint": "medicine",
+              "tags": [
+                "g:short-illative",
+                "g:infinitives",
+                "g:partitive-uses",
+                "t:health"
+              ],
+              "words": [
+                "mina",
+                "minema",
+                "apteek",
+                "rohi",
+                "ostma"
+              ]
+            },
+            {
+              "id": "c09-4-03",
+              "et": "Vannitoa uks on kinni.",
+              "en": "The bathroom door is closed.",
+              "note": "vannituba, vannitoa. The owner comes first, as in unit 8: the door of the bathroom.",
+              "strict": true,
+              "cloze": "Vannitoa",
+              "hint": "the bathroom's",
+              "tags": [
+                "g:genitive-possession",
+                "t:home"
+              ],
+              "words": [
+                "vannituba",
+                "uks",
+                "olema",
+                "kinni"
               ]
             }
           ],
@@ -12241,6 +12469,7 @@ export const content = {
 export const audio = {
   "Aed on maja taga.": "/audio/0d43822d7983.m4a",
   "Aitäh!": "/audio/a532d540d097.m4a",
+  "Anna mulle oma telefoninumber.": "/audio/91c2283c6020.m4a",
   "Anna mulle see raamat, palun.": "/audio/a317ac2cee94.m4a",
   "Anna see Omarile.": "/audio/a463834042ed.m4a",
   "Annal on suur pere.": "/audio/a8074a1df0c3.m4a",
@@ -12342,6 +12571,7 @@ export const audio = {
   "Kas see on võimalik?": "/audio/0bdfa673f42a.m4a",
   "Kas see on õige?": "/audio/5ddbc9b15467.m4a",
   "Kas see raamat on uus?": "/audio/96627d10ff2e.m4a",
+  "Kas siin lähedal on apteek?": "/audio/c1816de5b85b.m4a",
   "Kas siin on vaba?": "/audio/c59db91294e4.m4a",
   "Kas siin on vaba? Jah, on.": "/audio/5e221cbb64c7.m4a",
   "Kas sul on lemmikloom?": "/audio/c808077f804a.m4a",
@@ -12440,6 +12670,7 @@ export const audio = {
   "Ma kirjutan sulle homme.": "/audio/8bca8ea89b7f.m4a",
   "Ma kirjutasin emale kirja.": "/audio/c056209ad1ea.m4a",
   "Ma lihtsalt vaatan.": "/audio/6cbc56fd451a.m4a",
+  "Ma lähen apteeki rohtu ostma.": "/audio/ce7e2f9105f7.m4a",
   "Ma lähen koju.": "/audio/d54a523509ab.m4a",
   "Ma lähen magama.": "/audio/1d5d6a60cf5f.m4a",
   "Ma lähen poodi.": "/audio/2539a1a3e9fc.m4a",
@@ -12506,6 +12737,7 @@ export const audio = {
   "Me oleme tudengid. Nad on eestlased.": "/audio/0af5b3f5a802.m4a",
   "Me oleme valmis.": "/audio/2f713b73c871.m4a",
   "Me olime nädal aega Saaremaal.": "/audio/3645ae29e411.m4a",
+  "Me ootame sind kesklinnas kohviku ees.": "/audio/3ed95b5fba07.m4a",
   "Me ootame teid.": "/audio/caeee085e539.m4a",
   "Me peame süüa tegema.": "/audio/b03ad660c08a.m4a",
   "Me sõime restoranis kala.": "/audio/a51ccf8d4c32.m4a",
@@ -12514,6 +12746,7 @@ export const audio = {
   "Meeldiv tutvuda!": "/audio/94d219cd950f.m4a",
   "Meeldiv tutvuda! Ja sina?": "/audio/2eca2204cc4a.m4a",
   "Meie õpetaja on eestlane.": "/audio/a6093e8edaec.m4a",
+  "Meil on aias ilusad lilled.": "/audio/97616515d1ae.m4a",
   "Meil on väike korter.": "/audio/43b38db8d6f8.m4a",
   "Meile meeldib koos süüa teha.": "/audio/e80aff9989df.m4a",
   "Mida sa eile tegid?": "/audio/bf6aa9827254.m4a",
@@ -12587,6 +12820,7 @@ export const audio = {
   "Mul on nälg.": "/audio/73e5e9e124a4.m4a",
   "Mul on paha olla.": "/audio/0b211c2ba2dc.m4a",
   "Mul on palavik.": "/audio/f2c8c088446b.m4a",
+  "Mul on täna aeg arsti juures.": "/audio/ee55ebe137cd.m4a",
   "Mul on vend ja õde.": "/audio/27e2282138ba.m4a",
   "Mul on väga kahju.": "/audio/b60a28d1d571.m4a",
   "Mul on väga kahju. Paranemist!": "/audio/329d420be99a.m4a",
@@ -12635,6 +12869,7 @@ export const audio = {
   "Pane piim külmkappi.": "/audio/e3d3b286d1a5.m4a",
   "Pane tass lauale, palun.": "/audio/56f1771591c0.m4a",
   "Pane tass lauale.": "/audio/32b90441ea49.m4a",
+  "Pank on nurga peal.": "/audio/810dd9b324f0.m4a",
   "Paranemist!": "/audio/c6ba695d36de.m4a",
   "Piim on külmkapis.": "/audio/cd029635cdc7.m4a",
   "Piima pole.": "/audio/14154055ca7c.m4a",
@@ -12680,12 +12915,14 @@ export const audio = {
   "Siin on soe ja päike paistab.": "/audio/c57e3dd58f34.m4a",
   "Siin või kaasa?": "/audio/9ec84657052d.m4a",
   "Siin või kaasa? Kaasa, palun.": "/audio/0f7ed0db840f.m4a",
+  "Sokid on tooli all.": "/audio/b7afc9957185.m4a",
   "Suur aitäh!": "/audio/f96b68f50f86.m4a",
   "Suur aitäh! Palun väga!": "/audio/58a037b2092c.m4a",
   "Suvel kavatsen ma Eestis reisida.": "/audio/810c0ac8f173.m4a",
   "Suvel lähen ma Pärnusse.": "/audio/be320851252b.m4a",
   "Suvel on siin väga ilus, aga talvel sajab palju lund.": "/audio/3a34627823cf.m4a",
   "Suvel on siin väga ilus.": "/audio/757414b90fe9.m4a",
+  "Sõnaraamat on elutoas laual.": "/audio/a19d1d32c64a.m4a",
   "Sügis on ilus, aga vihmane.": "/audio/e4f3dfeef1ae.m4a",
   "Ta ei räägi inglise keelt.": "/audio/bc2cbc685c8b.m4a",
   "Ta elab Tallinnas.": "/audio/e25eab35ff56.m4a",
@@ -12756,12 +12993,14 @@ export const audio = {
   "Vabandust, ma ei saa aru. Palun korrake.": "/audio/fefd8473ba6b.m4a",
   "Vabandust, mul pole aega.": "/audio/d7a4702a9847.m4a",
   "Valge särk on liiga väike.": "/audio/2533839cb08f.m4a",
+  "Vannitoa uks on kinni.": "/audio/a5717e233880.m4a",
   "Varsti on suvi!": "/audio/6c45b301e684.m4a",
   "Veel kord, palun.": "/audio/08977b04da46.m4a",
   "Väga meeldiv!": "/audio/a2f888c95586.m4a",
   "Väljas on külm.": "/audio/cde03c81e1c8.m4a",
   "Väljas on viis kraadi külma.": "/audio/a78f82f1266b.m4a",
   "Väljas on viis kraadi külma. Pane müts pähe!": "/audio/f288bdeb3c66.m4a",
+  "Võta oma jope toolilt.": "/audio/b57889263c32.m4a",
   "Võta võtmed laualt.": "/audio/42d9a3820cd8.m4a",
   "Võtmed on laua peal.": "/audio/a411307ab915.m4a",
   "Võtmed on siin.": "/audio/8fb669b2d79d.m4a",
