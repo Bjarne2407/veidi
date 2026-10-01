@@ -74,6 +74,8 @@ describe("first visit penguin", () => {
     render(<StartScreen />);
     for (let i = 0; i < 5; i++) tap();
     expect(sound.playFlowerDrop).not.toHaveBeenCalled();
+    expect(document.querySelector(".pg-drop")).toBeNull();
+    expect(bubble()).toBeTruthy();
   });
 });
 

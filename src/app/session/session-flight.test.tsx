@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createSessionController, type SessionController } from "@/client/session-controller";
@@ -12,6 +12,7 @@ import { emptyState } from "@/domain/reducer";
 import { CONTENT } from "../_learner/content";
 import { deviceOffsetMin } from "../_learner/save-gate";
 import { SessionLoop } from "./session-loop";
+import { useBudRect } from "./use-bud-rect";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => "/session" }));
@@ -122,6 +123,30 @@ describe("session end flight", () => {
     expect(screen.getByText("Today's petal. 6 more for a full week.")).toBeTruthy();
     expect(kannel.playChord).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("dialog", SHEET)).toBeTruthy();
+  });
+
+  it("keeps the last good rect when a later measure finds the bud hidden", () => {
+    const { result } = renderHook(() => useBudRect());
+    act(() => {
+      result.current.budRef(document.createElementNS("http://www.w3.org/2000/svg", "svg"));
+      result.current.measure();
+    });
+    expect(result.current.lastRect()).toMatchObject({ left: 12, top: 20 });
+    vi.spyOn(SVGSVGElement.prototype, "getBoundingClientRect").mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 0,
+      height: 0,
+      right: 0,
+      bottom: 0,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+    act(() => {
+      result.current.measure();
+    });
+    expect(result.current.lastRect()).toMatchObject({ left: 12, top: 20, width: 34, height: 34 });
   });
 
   it("shows today's state and the install sheet at once under reduced motion, and still plays the chord once", async () => {

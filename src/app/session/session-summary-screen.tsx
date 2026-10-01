@@ -39,10 +39,10 @@ export function SessionSummaryScreen({ run, flightFrom, onDone, onKeepGoing }: P
   });
   const [from] = useState(() => flightFrom?.());
   // Once, in iPhone Safari, after the session: read on arrival like the figures above.
-  // It waits for the bud to land so it never covers the flight.
+  // It waits for the summary to land (at once without a flight) so it never covers the flight.
   const [installPending, setInstallPending] = useState(installDue);
   const [landed, setLanded] = useState(false);
-  const installOpen = installPending && (landed || !from);
+  const installOpen = installPending && landed;
   const closeInstall = () => {
     markInstallShown();
     setInstallPending(false);

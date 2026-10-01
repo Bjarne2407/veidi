@@ -186,5 +186,6 @@ describe("SessionSummary flight", () => {
     expect(screen.queryByText("Here comes today's petal.")).toBeNull();
     expect(container.querySelector("[data-flyer]")).toBeNull();
     expect(animate).not.toHaveBeenCalled();
+    expect(onLand).toHaveBeenCalledTimes(1);
   });
 });

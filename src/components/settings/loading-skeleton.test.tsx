@@ -28,6 +28,24 @@ describe("LoadingSkeleton", () => {
     expect(busy.getAttribute("aria-busy")).toBe("true");
   });
 
+  it("counts the delay from `since`: visible at once when 300 ms have passed", () => {
+    render(<LoadingSkeleton since={Date.now() - 300} />);
+    expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy();
+  });
+
+  it("counts the delay from `since`: appears after the 100 ms left when 200 ms have passed", () => {
+    render(<LoadingSkeleton since={Date.now() - 200} />);
+    expect(screen.queryByRole("status", { name: "Loading" })).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(99);
+    });
+    expect(screen.queryByRole("status", { name: "Loading" })).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy();
+  });
+
   it("uses the delay it is given", () => {
     render(<LoadingSkeleton delayMs={0} />);
     act(() => {

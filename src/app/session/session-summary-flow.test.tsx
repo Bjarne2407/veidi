@@ -100,7 +100,8 @@ describe("session summary", () => {
 
   it("has exactly one main landmark on the shadowing card and on the summary", () => {
     setup(false);
-    if (LESSON?.shadow.length) expect(screen.getAllByRole("main")).toHaveLength(1);
+    expect(LESSON?.shadow.length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("main")).toHaveLength(1);
     toSummary();
     expect(screen.getAllByRole("main")).toHaveLength(1);
   });
