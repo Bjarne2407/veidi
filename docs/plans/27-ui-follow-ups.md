@@ -13,10 +13,11 @@ and 24 left as built, in one PR, one commit per item.
 `src/components/home/minutes-option.tsx`,
 `src/components/progress/streak-panel.tsx`,
 `src/components/exercise/lesson-intro.tsx` (grammar-note tables),
-`src/components/exercise/dictation-card.tsx`,
-`src/components/home/home.tsx` and `src/app/_learner/home-screen.tsx`
-(home penguin words only), `src/components/kit/live-penguin.tsx` (bubble
-wrap only), `e2e/axe.ts` (the minutes-option exclusion only), and the
+`src/components/exercise/dictation-card.tsx`, `typing-card.tsx`,
+`prompt-panel.tsx` and `answer-box.tsx` (the compact state and focus
+only), `src/components/kit/audio-button.tsx` (a 56 px size only),
+`src/app/_learner/penguin-talk.ts` (`homePenguinWords`, the length
+filter), `src/components/kit/live-penguin.tsx` (bubble wrap only), `e2e/axe.ts` (the minutes-option exclusion only), and the
 tests next to each.
 
 ## Read first
