@@ -1,0 +1,29 @@
+{
+  "unit": 1,
+  "title": "Red: a words entry that is no base form",
+  "lessons": [
+    {
+      "id": "u01-1",
+      "title": "Red: a words entry that is no base form",
+      "items": [
+        {
+          "id": "f01-1-01",
+          "et": "Buss on siin.",
+          "en": "The bus is here.",
+          "note": "Correct item, nothing to report.",
+          "tags": ["t:places"],
+          "words": ["buss", "olema", "siin"]
+        },
+        {
+          "id": "f01-1-02",
+          "et": "Tallinn on suur linn.",
+          "en": "Tallinn is a big city.",
+          "note": "Deliberate error: words has tallinn in lowercase, which Vabamorf does not know as a base form. The form Tallinn still has that lemma, so the entry is matched by the item.",
+          "tags": ["t:places"],
+          "words": ["tallinn", "olema", "suur", "linn"]
+        }
+      ],
+      "shadow": ["Buss on siin."]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "unit": 1,
+  "title": "Green: aliases and a listed name",
+  "lessons": [
+    {
+      "id": "u01-1",
+      "title": "Green: aliases and a listed name",
+      "items": [
+        {
+          "id": "f01-1-01",
+          "et": "See buss on aeglasem.",
+          "en": "This bus is slower.",
+          "note": "Alias: the comparative aeglasem counts for the base form aeglane.",
+          "tags": ["t:places"],
+          "words": ["see", "buss", "olema", "aeglane"]
+        },
+        {
+          "id": "f01-1-02",
+          "et": "Öösel on linn vaikne.",
+          "en": "At night the town is quiet.",
+          "note": "Alias: the adverb öösel counts for the base form öö.",
+          "tags": ["t:time"],
+          "words": ["öö", "olema", "linn", "vaikne"]
+        },
+        {
+          "id": "f01-1-03",
+          "et": "Öö on pikk.",
+          "en": "The night is long.",
+          "note": "Plain öö needs no alias.",
+          "tags": ["t:time"],
+          "words": ["öö", "olema", "pikk"]
+        },
+        {
+          "id": "f01-1-04",
+          "et": "Ma töötan öösel.",
+          "en": "I work at night.",
+          "note": "The analysed lemma öösel itself still matches: the alias adds, it never replaces.",
+          "tags": ["t:time"],
+          "words": ["mina", "töötama", "öösel"]
+        },
+        {
+          "id": "f01-1-05",
+          "et": "Omar on siin.",
+          "en": "Omar is here.",
+          "note": "Omar is in names.txt, so it is listed and does not fail.",
+          "tags": ["t:people"],
+          "words": ["olema", "siin"]
+        }
+      ],
+      "shadow": ["Öö on pikk.", "Omar on siin."]
+    }
+  ]
+}

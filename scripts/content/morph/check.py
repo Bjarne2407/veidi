@@ -5,12 +5,19 @@ so a form Vabamorf does not know shows up as unknown instead of being guessed
 as a proper noun. Each item's `words` (base forms) are checked too. Prints a
 plain-text report to stdout; it never edits content/.
 
+Exits 1 when any unit has an unknown form, an unknown capitalised form that
+is not in names.txt (next to this file, one form per line), a `words` entry
+that is no base form, or a `words` entry no form of its item can have.
+Otherwise 0.
+
 Setup, from scripts/content/morph/:
     uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
 Run, from the repo root:
     scripts/content/morph/.venv/bin/python scripts/content/morph/check.py
+    scripts/content/morph/.venv/bin/python scripts/content/morph/check.py --content <dir>
 """
 
+import argparse
 import json
 import sys
 from collections import defaultdict
@@ -22,20 +29,46 @@ from estnltk.vabamorf.morf import Vabamorf
 
 ROOT = Path(__file__).resolve().parents[3]
 CONTENT = ROOT / "content"
+NAMES_FILE = Path(__file__).resolve().parent / "names.txt"
 
 TAGGER = VabamorfTagger(guess=False, propername=False, disambiguate=False)
 VM = Vabamorf.instance()
 
 # Base forms the content uses that Vabamorf files under another lemma:
 # plural pronouns under the singular, "pole" under "olema", "palun" under
-# "paluma". Not errors, so they are not flagged.
+# "paluma", "külla" (to visit) under "küla". Not errors, so they are not
+# flagged.
 LEMMA_ALIASES = {
     "meie": "mina",
     "teie": "sina",
     "nemad": "tema",
     "pole": "olema",
     "palun": "paluma",
+    "külla": "küla",
 }
+
+# Lemmas Vabamorf gives a form that the content lists under another base
+# form: the comparative under the adjective, "öösel" under "öö". The base
+# form is added to the item's lemmas, the analysed lemma stays.
+ANALYSED_ALIASES = {
+    "aeglasem": "aeglane",
+    "aeglasemalt": "aeglane",
+    "öösel": "öö",
+}
+
+# Report sections that set exit code 1 when non-empty: (totals key, label).
+FAILING = [
+    ("unknown_forms", "unknown forms"),
+    ("unknown_caps", "unknown capitalised forms not in names.txt"),
+    ("bad_lemma", "`words` entries not a known base form"),
+    ("missing", "`words` entries not matched by the item's forms"),
+]
+
+
+def read_names():
+    """Unknown capitalised forms that are names, one exact form per line."""
+    lines = NAMES_FILE.read_text(encoding="utf-8").splitlines()
+    return {line.strip() for line in lines if line.strip()}
 
 
 def segments(unit):
@@ -94,10 +127,11 @@ def known_lemma(word):
     return _lemma_cache[word]
 
 
-def check_unit(path, totals):
+def check_unit(path, totals, listed_names):
     unit = json.loads(path.read_text(encoding="utf-8"))
     unknown = defaultdict(list)  # form -> locations
     unknown_caps = defaultdict(list)
+    listed = defaultdict(list)
     names = defaultdict(list)
     item_lemmas = defaultdict(set)
     item_words = {}
@@ -115,13 +149,22 @@ def check_unit(path, totals):
             totals["tokens"] += 1
             if not anns:
                 totals["unknown"] += 1
-                (unknown_caps if form[:1].isupper() else unknown)[form].append(loc)
+                if not form[:1].isupper():
+                    unknown[form].append(loc)
+                elif form in listed_names:
+                    totals["listed"] += 1
+                    listed[form].append(loc)
+                else:
+                    unknown_caps[form].append(loc)
                 continue
             if all(pos == "H" for _, pos, _ in anns):
                 names[form].append(loc)
             if iid:
                 for lemma, _, _ in anns:
-                    item_lemmas[iid].add(lemma.lower())
+                    lemma = lemma.lower()
+                    item_lemmas[iid].add(lemma)
+                    if lemma in ANALYSED_ALIASES:
+                        item_lemmas[iid].add(ANALYSED_ALIASES[lemma])
 
     bad_lemma = []
     missing = []
@@ -133,6 +176,8 @@ def check_unit(path, totals):
             parts = [LEMMA_ALIASES.get(p.lower(), p.lower()) for p in w.split()]
             if not all(p in item_lemmas[iid] for p in parts):
                 missing.append((iid, w, sorted(item_lemmas[iid])))
+    totals["unknown_forms"] += len(unknown)
+    totals["unknown_caps"] += len(unknown_caps)
     totals["bad_lemma"] += len(bad_lemma)
     totals["missing"] += len(missing)
 
@@ -145,7 +190,8 @@ def check_unit(path, totals):
             print(f"   {form}  ×{len(locs)}  {', '.join(sorted(set(locs)))}")
 
     dump("unknown forms", unknown)
-    dump("unknown capitalised forms (names, likely fine)", unknown_caps)
+    dump("unknown capitalised forms not in names.txt", unknown_caps)
+    dump("unknown capitalised forms listed in names.txt (names, fine)", listed)
     dump("known proper names (names, likely fine)", names)
     print(f"-- `words` entries Vabamorf does not know as a base form: {len(bad_lemma)}")
     for iid, w in bad_lemma:
@@ -157,19 +203,34 @@ def check_unit(path, totals):
 
 
 def main():
-    paths = sorted(CONTENT.glob("unit-[0-9][0-9].json"))
+    parser = argparse.ArgumentParser(description="Morphology check for unit JSON.")
+    parser.add_argument(
+        "--content",
+        type=Path,
+        default=CONTENT,
+        help="directory with unit-NN.json (default: the repo's content/)",
+    )
+    args = parser.parse_args()
+
+    paths = sorted(args.content.glob("unit-[0-9][0-9].json"))
     if not paths:
-        sys.exit(f"no unit files in {CONTENT}")
+        sys.exit(f"no unit files in {args.content}")
+    listed_names = read_names()
     totals = defaultdict(int)
     for path in paths:
-        check_unit(path, totals)
+        check_unit(path, totals, listed_names)
+
+    failing = [f"{label}: {totals[key]}" for key, label in FAILING if totals[key]]
+    status = f"exit 1 ({'; '.join(failing)})" if failing else "exit 0 (nothing failing)"
     print(
         f"Summary: {len(paths)} units, {totals['segments']} strings, "
-        f"{totals['tokens']} word forms analysed, {totals['unknown']} unknown, "
+        f"{totals['tokens']} word forms analysed, {totals['unknown']} unknown "
+        f"({totals['listed']} of them names in names.txt), "
         f"{totals['lemmas']} `words` entries, {totals['bad_lemma']} not a known base form, "
         f"{totals['missing']} not matched by the item's forms, "
-        f"{totals['removed']} removed items skipped"
+        f"{totals['removed']} removed items skipped, {status}"
     )
+    sys.exit(1 if failing else 0)
 
 
 if __name__ == "__main__":
