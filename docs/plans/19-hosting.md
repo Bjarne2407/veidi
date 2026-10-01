@@ -66,7 +66,10 @@ yet.
    Neon branch once.
 3. Migrations on deploy (`drizzle-kit migrate` in Workers Builds) → verify:
    a fresh Neon branch gets every table.
-4. Workers Builds from GitHub `main` → verify: a merge deploys.
+4. Workers Builds from the GitHub branch `production` (A16), build
+   `pnpm db:migrate && pnpm exec opennextjs-cloudflare build --env=production`,
+   deploy `pnpm exec opennextjs-cloudflare deploy --env=production` → verify:
+   moving `production` forward to `main` deploys; a merge into `main` does not.
 5. Hosting gate on veidi.app → verify: a guest session, an email code
    arriving via Brevo, an event row in Neon, CPU per request well under
    10 ms in the Workers dashboard. Fails on CPU → Workers Paid; OpenNext
@@ -83,6 +86,8 @@ yet.
   session read would outlive a logout), Neon's direct connection string,
   not the `-pooler` one. `src/server/db/client.ts` changes last, after plan
   30 (which may edit it) has merged.
+- Releases (A16, 2026-10-01): the branch `production` exists on GitHub
+  (created at 8a517cb). A release fast-forwards it to a green `main` commit.
 - Neon runs Postgres 18 (no in-place major upgrade there); `docker-compose.yml`
   and CI move from 17 to 18 in this PR once no other worktree uses the
   local container, with the full test suite as the check.
