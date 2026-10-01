@@ -47,7 +47,7 @@ wording of the check that found it.
 
 ## Summary
 
-Findings per unit, all checks together (blocking / minor / judgement). The counts include the rerun of 2026-09-30 (one new blocking, four new minor). The first five blocking findings were fixed in #35, #37, #39 and #40; their rows stay as the record of what C7 found.
+Findings per unit, all checks together (blocking / minor / judgement). The counts include the rerun of 2026-09-30 (one new blocking, four new minor; the blocking one, `c12-2-09`, was downgraded to minor by the owner's decision). The first five blocking findings were fixed in #35, #37, #39 and #40; their rows stay as the record of what C7 found.
 
 | Unit                               | Blocking | Minor   | Judgement |
 | ---------------------------------- | -------- | ------- | --------- |
@@ -62,8 +62,8 @@ Findings per unit, all checks together (blocking / minor / judgement). The count
 | 09 Places, people and what I have  | 1        | 11      | 1         |
 | 10 Likes, feelings and the weather | 0        | 7       | 1         |
 | 11 Time, days and dates            | 1        | 11      | 4         |
-| 12 Plans and what happened         | 1        | 11      | 1         |
-| **All**                            | **6**    | **110** | **19**    |
+| 12 Plans and what happened         | 0        | 12      | 1         |
+| **All**                            | **5**    | **111** | **19**    |
 
 Checks in this file: Morphology, Sequencing, Coverage, English-speaker fit, Back-translation, Verbatim, Cast (across units only).
 
@@ -111,7 +111,7 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 - Dismissed as stock phrases or collocations: on Tatoeba "Kust sa pärit oled?", "Kui palju see maksab?", "See on minu oma.", "Kas sa tahad midagi?", "Kas sul on lemmikloom?", "Mis sul viga on?", "Kell on pool kolm."; on Sõnaveeb "Kas kõik on selge?", "Mul on väga kahju!"; in the notes "stress is always on the first syllable" and the month names. Two web hits are not teaching sources (a film titled "Tere! Mina olen Tom", an auto-translation page with "Kas sa oskad süüa teha?").
 - To finish: rerun the open-web layer for units 03, 06, 08, 09, 11, 12 in a fresh session.
 - Rerun 2026-09-30, units 01, 03–09, 11, 12 (the unfinished ones and every unit changed since C7), one fresh session per unit, then a gap pass per unit. The session's WebSearch budget (200) ran out during the gap passes and Brave, DuckDuckGo, Mojeek, Startpage and Bing then blocked or degraded scripted queries, so most note sentences got only the fetched-page check. Each unit's Verbatim section says what went through a live search.
-- New source in the rerun: the 50languages / Goethe-Verlag "book2" EN–ET phrasebook. A separate session fetched all 100 lessons (1,800 pairs) and matched every item, alt, shadow and dialogue line of all 12 units against it: one copied pair (`c12-2-09`, blocking), one 5-word stock question (unit 03), no shared 6-word run anywhere.
+- New source in the rerun: the 50languages / Goethe-Verlag "book2" EN–ET phrasebook. A separate session fetched all 100 lessons (1,800 pairs) and matched every item, alt, shadow and dialogue line of all 12 units against it: one copied pair (`c12-2-09`, kept as a stock phrase, minor), one 5-word stock question (unit 03), no shared 6-word run anywhere.
 - Content after the rerun: #58 (American English) changed only English fields, so the Estonian results hold on current `main`.
 
 ### Cast: against other courses
@@ -534,5 +534,5 @@ Added in the rerun of 2026-09-30. One fresh session listed our recurring charact
 
 ### Verbatim
 
-- blocking · `c12-2-09` · "Ma ootasin sind pool tundi." / "I waited for you for half an hour." · both the Estonian and the English match the 50languages / Goethe-Verlag phrasebook, lesson 24, word for word. A copied item pair from a teaching source, not a stock phrase. · https://www.goethe-verlag.com/book2/EN/ENET/ENET026.HTM , https://www.goethe-verlag.com/book2/ET/ETPL/ETPL026.HTM
+- minor · `c12-2-09` · "Ma ootasin sind pool tundi." / "I waited for you for half an hour." · both the Estonian and the English match the 50languages / Goethe-Verlag phrasebook, lesson 24, word for word. Kept as a stock phrase by the owner's decision of 2026-09-30 (blocked.md "C7 rerun unit 12 verbatim"). · https://www.goethe-verlag.com/book2/EN/ENET/ENET026.HTM , https://www.goethe-verlag.com/book2/ET/ETPL/ETPL026.HTM
 - rerun 2026-09-30 · open web: all dialogue lines and items of 5+ words searched, plus 16 of 50 note sentences (Bing, loose with quotes). All strings also checked for 5-word runs against all 100 50languages EN–ET lessons, Wikibooks, Omniglot, Wikipedia and Lingvist. 34 note sentences had no live search.
