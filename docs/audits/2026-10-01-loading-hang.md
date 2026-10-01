@@ -6,10 +6,15 @@ logs show, and how far the cause is pinned.
 
 Short version: the hang is on the server. The browser sent
 `GET /api/auth/get-session`, the Worker started on it and never answered.
-It happened once in 400 WebKit runs and not again in about 34,000 further
+It happened once in the 600 runs of step 1 and not again in about 34,000 further
 database requests, so the first cause is not pinned. A second failure in the
 same runs, two 500 answers, is a different thing: the shared Postgres
 container was full.
+
+What is fixed is the learner's side of both. The page no longer waits for
+good: a session check that has not answered after 8 seconds, or that failed,
+is asked again with the skeleton still showing. The stalled request itself
+stays open in the Worker. See "Fix".
 
 Evidence is kept in the main checkout under
 `.claude/review-assets/30-loading-hang/` (gitignored). File names below are
@@ -84,6 +89,8 @@ the trace shows the cancel in 93 of 100 runs.
 Chromium, home: 29 POSTs dropped at `GET /`, 71 answered after `GET /` began.
 Chromium, session: 80 answered after `GET /session` began, 20 dropped.
 "proven" is n/a for the offline test, which does not record it.
+
+These runs were made on main at 2ebdccd.
 
 Two runs failed, both on WebKit. They are different failures.
 
@@ -201,8 +208,8 @@ It does show two things about the app that hold in production too:
   nothing. Plan 28's audit has the same finding (its R10).
 - `Learner` reads only `data` and `isPending` from `useSession`. A failed
   `get-session` leaves `data` empty, so a signed-in guest sees the first-visit
-  screen. What the page should show instead is a product question. It is not
-  decided here.
+  screen. What the page should show instead is a product question. It was
+  decided afterwards, see "Fix".
 
 ### The 42 "Network connection lost" errors
 
@@ -340,32 +347,77 @@ behind a port forward. Production has neither.
 
 ## Fix
 
-None. The first cause is not pinned, so the plan stops here (steps 3 to 5
-were not done) and the question is in `docs/plans/blocked.md`,
-"30 loading-hang · 2026-10-01".
+The plan stopped here first, with the question in the main checkout's
+`docs/plans/blocked.md`. Bjarne decided both entries on 2026-10-01:
 
-What is known is why a stalled request becomes a skeleton for good: nothing
-on the path gives up. The options put to Bjarne:
+- "30 loading-hang · 2026-10-01 15:50": option B of the four put to him. The
+  page gives up on a session check that has not answered after 8 seconds and
+  asks again, silently, with the skeleton still showing. It retries without
+  limit while the page is open, and the gap between tries grows to at most 30
+  seconds. No time limit on the pool in `client.ts`, since plan 19's
+  production driver may replace the pool.
+- "30 loading-hang failed get-session · 2026-10-01 15:50": a failed session
+  check keeps the skeleton and is asked again the same way. It never shows
+  the signed-out screen.
 
-- A: a connection and query time limit on the pool in
-  `src/server/db/client.ts`. A stalled request then ends as a 500. It helps
-  only under the first reading, and a failed `get-session` shows a signed-in
-  learner the first-visit screen, so it needs the product answer for that
-  case.
-- B: the page gives up on a `get-session` that does not answer and asks
-  again, with no new text. It ends the skeleton under both readings and
-  leaves the stalled request in the Worker.
-- C: both.
-- D: no code change. The e2e runs get a watcher that reads
-  `pg_stat_activity` and the Worker's open spans when a request stays open,
-  so a second hang shows which reading holds.
+### What the page does now
 
-A test for A is an integration test beside `client.ts`: a server that accepts
-a connection and then says nothing, and a query that must reject within the
-limit. On main's code it never settles. A test for B is a UI test for
-`Learner` with a `get-session` that never answers. The plan's suggested test
-(cancel a request that holds the connection, then make the next one) passes
-on main's code, since that cause is ruled out.
+The change is in `src/app/_learner/learner.tsx`, in `useSessionCheck`. It
+covers every route that renders `Learner`: home, `/session` and `/progress`.
+
+- While there is no session and no answer, the page asks again. The wait is
+  one backoff, 2 s doubling up to 30 s, with a floor of 8 s for a check that
+  is still unanswered. Unanswered, the tries are 8, 8, 8, 16, 30, 30 s apart.
+  After a failure (a 5xx or a network error) the next try comes 2, 4, 8, 16,
+  30, 30 s later.
+- The skeleton stays up the whole time. There is no new text.
+- An answer ends it. "Nobody is signed in" shows the signed-out screen as
+  before and is not asked again. A 401 counts as that answer too, as it did
+  before.
+- Only a page without a session asks again. A learner who is already on the
+  screen is never taken off it by a later check that fails or hangs: Better
+  Auth keeps the known session then, and the page sets no timer.
+
+### What it rests on
+
+Read in Better Auth 1.7.6, `node_modules/better-auth/dist/client/`:
+
+- `refetch()` is not deduplicated. It aborts the request in flight and starts
+  a new one (`session-atom.mjs`, `fetchSession`).
+- The late answer of an aborted request is dropped: the code checks
+  `signal.aborted` after the wait and writes nothing.
+- A failed check keeps the session data it had. Only a 401 clears it. A check
+  is pending only while there is no session data.
+- A fetch timeout set on the auth client would not reach `get-session`:
+  better-fetch ignores `timeout` when a `signal` is passed, and the session
+  check always passes one. It would have hit sign-in and the code flow
+  instead.
+
+Better Auth also asks again by itself when the tab is shown again or the
+browser comes back online. That restarts the request and not the page's
+wait, so the page's next try can cut a request younger than 8 s. The next
+gap is longer, so it was left as it is.
+
+### What it does not do
+
+- The stalled request stays open in the Worker. The browser's abort does not
+  reach local workerd (see "Shown"), and nothing on the server gives up.
+- The first cause on the server is still not pinned. Both readings under
+  "Inferred" stay open.
+- No pool time limit, by the decision above.
+- `/settings` and `/save` read the session themselves, not through `Learner`.
+  They are outside this plan's files and behave as before.
+
+### Tests
+
+`src/app/_learner/learner.session-check.test.tsx` runs `Learner` over Better
+Auth's real session store with a fake `fetch` under it, so the abort and the
+dropped late answer are the library's own. Eight tests. Five fail on main's
+code: the re-ask at 8 s, the schedule for an unanswered check, the skeleton
+on a 500, the skeleton on a network error, and the schedule after failures.
+Three pass on main and guard what must not change: "nobody" shows the
+signed-out screen with no second request, a 401 does the same, and a learner
+on the screen stays there through a failed and a hanging later check.
 
 One change did go in: the comment in `client.ts` on why one connection per
 request is enough named only the guest merge. It now names the four
@@ -374,5 +426,28 @@ item 7).
 
 ## After
 
-Not run: there is no fix to compare. The runs above were made on main at
-2ebdccd.
+The same two commands with the fix, 100 repeats, both projects, on main at
+38025ca plus this branch.
+
+| project          | test                         | runs | proven | passed | overlap in trace |
+| ---------------- | ---------------------------- | ---- | ------ | ------ | ---------------- |
+| chromium-pixel-7 | offline: three answers       | 100  | n/a    | 100    | 0                |
+| webkit-iphone-15 | offline: three answers       | 100  | n/a    | 100    | 95               |
+| chromium-pixel-7 | home loads after navigation  | 100  | 100    | 100    | 100              |
+| chromium-pixel-7 | session loads after the same | 100  | 100    | 100    | 100              |
+| webkit-iphone-15 | home loads after navigation  | 100  | 99     | 100    | 99               |
+| webkit-iphone-15 | session loads after the same | 100  | 100    | 100    | 100              |
+
+Before: 600 runs, 598 passed, one hang, one run lost to the full Postgres
+container. After: 600 runs, 600 passed, no hang. Proven overlaps per project
+in the new test: 199 of 200 on WebKit and 200 of 200 on Chromium, before and
+after.
+
+What this does and does not show. The fix breaks nothing in these flows. It
+does not show the retry at work: the local store has no request left open
+during the after runs except the four in flight when the preview stopped, so
+no session check stalled and the page never had to ask twice. At one hang in
+about 43,000 requests that is the expected result of 600 runs. That the page
+recovers from a stalled or failed check is shown by the tests in
+`learner.session-check.test.tsx`, not by these runs. Postgres refused no
+connection during the after runs.
