@@ -15,6 +15,20 @@
       "when": 1790754595314,
       "tag": "0001_event-offset",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790813338342,
+      "tag": "0002_retention-warned-at",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1790824511285,
+      "tag": "0003_last-seen-at",
+      "breakpoints": true
     }
   ]
 }

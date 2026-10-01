@@ -6,6 +6,7 @@ export function RetentionSection() {
       <ul className="list-disc pl-6">
         <li>Guest data: deleted after 30 days without activity.</li>
         <li>Accounts: deleted after 12 months without activity. We email you two weeks before.</li>
+        <li>Banned accounts: kept, so the same email address can&apos;t sign up again.</li>
         <li>Reports: deleted together with your account.</li>
         <li>
           &quot;Delete my account&quot; deletes everything at once. The database&apos;s restore

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { sendMail } from "@/server/mail";
+import { retentionWarningMail, sendMail } from "@/server/mail";
 
 const envMock = vi.hoisted(() => ({
   BREVO_API_KEY: undefined as string | undefined,
@@ -86,5 +86,66 @@ describe("sendMail", () => {
     const line = String(log.mock.calls[0]?.[0]);
     expect(line).toContain("ann@example.com");
     expect(line).toContain("Code: 123456");
+  });
+});
+
+describe("retentionWarningMail", () => {
+  const DELETION_DATE = new Date("2026-10-15T12:00:00.000Z");
+  const SENTENCE =
+    "You haven't practiced in almost a year, so we'll delete your account and progress on October 15, 2026. To keep it, just log in once before then. Nothing else to do. Head aega!";
+
+  it("has the fixed subject, also as the html title", () => {
+    const { subject, html } = retentionWarningMail(DELETION_DATE);
+    expect(subject).toBe("Your Veidi account will be deleted in 2 weeks");
+    expect(html).toContain("<title>Your Veidi account will be deleted in 2 weeks</title>");
+  });
+
+  it("is one paragraph with the deletion date filled in", () => {
+    expect(retentionWarningMail(DELETION_DATE).text).toBe(`${SENTENCE}\n`);
+  });
+
+  it("carries the same sentence in the html, escaped, in the code mail's shell", () => {
+    const { html } = retentionWarningMail(DELETION_DATE, "hello@veidi.app");
+    const paragraphs = [...html.matchAll(/<p [^>]*>([^<]*)<\/p>/g)].map((match) => match[1]);
+    expect(paragraphs).toEqual([SENTENCE.replaceAll("'", "&#39;"), "Veidi · hello@veidi.app"]);
+    expect(html).not.toContain("haven't");
+    expect(html).toContain('<html lang="en">');
+    expect(html).toContain("max-width:480px;");
+    expect(html).toContain("background-color:#4568CF;");
+  });
+
+  it("has no link, image or script", () => {
+    const { text, html } = retentionWarningMail(DELETION_DATE, "hello@veidi.app");
+    expect(html).not.toMatch(/<a[\s>]|<img|<script|href=|src=|https?:/i);
+    expect(text).not.toMatch(/https?:/i);
+  });
+
+  it("ends with the contact address when there is one", () => {
+    const { text, html } = retentionWarningMail(DELETION_DATE, "hello@veidi.app");
+    expect(text).toBe(`${SENTENCE}\n\nVeidi · hello@veidi.app\n`);
+    expect(html).toContain(">Veidi · hello@veidi.app</p>");
+  });
+
+  it("leaves the footer out without a contact address", () => {
+    const { text, html } = retentionWarningMail(DELETION_DATE);
+    expect(text).not.toContain("Veidi ·");
+    expect(html).not.toContain("Veidi ·");
+    expect(html.match(/<p /g)).toHaveLength(1);
+  });
+
+  it("escapes the footer for html and leaves it as it is in the text", () => {
+    const { text, html } = retentionWarningMail(DELETION_DATE, '<b>"a"&b</b>@example.com');
+    expect(text).toContain('Veidi · <b>"a"&b</b>@example.com');
+    expect(html).toContain("Veidi · &lt;b&gt;&quot;a&quot;&amp;b&lt;/b&gt;@example.com");
+    expect(html).not.toContain("<b>");
+  });
+
+  it("names the day in UTC, whatever the hour", () => {
+    const lateEvening = retentionWarningMail(new Date("2026-10-15T23:59:59.999Z"));
+    const earlyMorning = retentionWarningMail(new Date("2026-10-15T00:00:00.000Z"));
+    const nextDay = retentionWarningMail(new Date("2026-10-16T00:00:00.000Z"));
+    expect(lateEvening.text).toContain("progress on October 15, 2026. To keep");
+    expect(earlyMorning.text).toContain("progress on October 15, 2026. To keep");
+    expect(nextDay.text).toContain("progress on October 16, 2026. To keep");
   });
 });
