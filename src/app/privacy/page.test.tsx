@@ -12,6 +12,8 @@ const sectionIds = [
   "purpose-login-codes",
   "purpose-learning",
   "purpose-security",
+  "purpose-retention-warning",
+  "purpose-bans",
   "purpose-admin",
   "recipients",
   "us-transfer",
@@ -31,6 +33,19 @@ describe("privacy page", () => {
     for (const id of sectionIds) {
       expect(container.querySelector(`#${id}`), id).not.toBeNull();
     }
+  });
+
+  it("gives the retention warning mail and bans a purpose entry with Art. 6(1)(f)", () => {
+    const { container } = render(<PrivacyPage />);
+    const warning = container.querySelector("#purpose-retention-warning")?.nextElementSibling
+      ?.textContent;
+    const bans = container.querySelector("#purpose-bans")?.nextElementSibling?.textContent;
+    expect(warning).toContain("warning");
+    expect(warning).toContain("two weeks");
+    expect(warning).toContain("Art. 6(1)(f)");
+    expect(bans).toContain("ban flag");
+    expect(bans).toContain("reason");
+    expect(bans).toContain("Art. 6(1)(f)");
   });
 
   it("shows the operator name, address and email, with a mailto link in the objection block", () => {

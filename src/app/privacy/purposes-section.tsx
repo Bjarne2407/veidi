@@ -29,6 +29,15 @@ export function PurposesSection() {
         and streak correctly, and sync your progress between devices. Legal basis: Art. 6(1)(b)
         GDPR.
       </p>
+      <LegitimateInterestPurposes />
+    </PrivacySection>
+  );
+}
+
+// The entries that rest on Art. 6(1)(f).
+function LegitimateInterestPurposes() {
+  return (
+    <>
       <h3 id="purpose-security" className="mt-2 font-semibold text-ink">
         Security logs and abuse prevention
       </h3>
@@ -37,6 +46,25 @@ export function PurposesSection() {
         login codes are asked for. These counters are deleted after about an hour. Our host
         Cloudflare keeps technical request logs for 3 days so we can find and fix errors. Legal
         basis: Art. 6(1)(f) GDPR, our legitimate interest in a secure, working service.
+      </p>
+      <h3 id="purpose-retention-warning" className="mt-2 font-semibold text-ink">
+        Warning before an unused account is deleted
+      </h3>
+      <p>
+        If you haven&apos;t used your account for almost 12 months, we email you a warning two weeks
+        before we delete it, so you can keep it by signing in once. For this we use your email
+        address and the time of your last activity, and we store when the warning was sent, until
+        the account is deleted. Legal basis: Art. 6(1)(f) GDPR, our legitimate interest in not
+        keeping unused accounts and in telling you before we delete one.
+      </p>
+      <h3 id="purpose-bans" className="mt-2 font-semibold text-ink">
+        Bans
+      </h3>
+      <p>
+        If an account is used to abuse Veidi, we can ban it by hand. We store a ban flag and, if we
+        wrote one down, the reason with the account. A banned account can&apos;t sign in, and it is
+        kept so the same email address can&apos;t sign up again. Legal basis: Art. 6(1)(f) GDPR, our
+        legitimate interest in keeping abuse out of the service.
       </p>
       <h3 id="purpose-admin" className="mt-2 font-semibold text-ink">
         Admin statistics and content reports
@@ -50,6 +78,6 @@ export function PurposesSection() {
         in improving the content. You can object at any time (see{" "}
         <a href="#objection">&quot;Your right to object&quot;</a>).
       </p>
-    </PrivacySection>
+    </>
   );
 }
