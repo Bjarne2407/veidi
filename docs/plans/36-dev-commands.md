@@ -53,22 +53,32 @@ the lead renames them.
   without touching Docker, unless called with `--force`. With none, or
   with `--force`, it runs `docker compose stop` exactly once (stop,
   never `down` or `-v`: the volume and every database stay).
-  `--dry-run` prints what it would do and runs no `docker` command. It
+  `--dry-run` prints what it would do and runs no `docker` command, and
+  it wins over `--force` in either order (`--dry-run --force` prints
+  "would stop", exits 0 and calls nothing). If `docker compose stop`
+  fails, the script exits non-zero. It
   keys on existing worktrees, not on live database connections, so
   while any worktree is left (for example `.claude/worktrees/19-hosting`)
   `--force` is the expected way to stop; the refusal message says so.
-- Test seam: when `VEIDI_WORKTREE_PORCELAIN` is set, the script reads
+  This guard goes beyond the command Bjarne asked for; the PR body says
+  so, so he can keep or drop it.
+- Test seam: when `VEIDI_WORKTREE_PORCELAIN` is set and non-empty, the script reads
   the porcelain list from that variable instead of running
   `git worktree list --porcelain`. The test always sets it to a fixture
   and never reads the real repo's list, so it behaves the same in CI
   (one checkout) and in a lead's worktree (many). No temporary git
-  repos (signed commits would hang on 1Password).
+  repos (signed commits would hang on 1Password). An input without a
+  first `worktree` entry (no main checkout) exits non-zero without
+  calling `docker`.
 - Parsing is line-wise and quoted (`while IFS= read -r line`), no
   `eval`; paths are data, printed with `printf '%s\n'`, never spliced
   into a command string.
-- The script runs `docker` from `PATH`, so the test puts a stub `docker`
-  first on `PATH` (a small script in a temp directory that appends its
-  arguments to a file) and the real container is never touched.
+- The script runs `docker` from `PATH`, so the test runs it with an
+  explicit `env` for the child (`PATH: <stubDir>:/usr/bin:/bin` plus the
+  fixture variable), where `<stubDir>` holds a stub `docker` that appends
+  its arguments to a file. The test never reads `process.env` (banned by
+  `no-restricted-properties` in `eslint.config.mjs`), needs no `git` on
+  that `PATH`, and the real container is never touched.
 
 ## Steps
 
@@ -89,7 +99,7 @@ the lead renames them.
    calls:
    - "refuses and lists the worktrees when another worktree exists":
      fixture with main plus one worktree, no flags → exit 1, the path
-     printed, the stub never called.
+     printed, the output contains `--force`, the stub never called.
    - "stops the container once with --force while worktrees exist":
      same fixture, `--force` → exit 0, the stub called exactly once
      with `compose stop`, never with `down` or `-v`.
@@ -99,16 +109,26 @@ the lead renames them.
    - "stops with --force when only the main checkout exists" → same as
      above.
    - "ignores prunable worktrees": main plus one `prunable` entry, no
-     flags → exit 0, stub called once.
+     flags → exit 0, stub called once; and main plus one live and one
+     `prunable` worktree, no flags → exit 1, only the live path printed,
+     the stub never called.
    - "dry run touches nothing": the refusing fixture and the main-only
      fixture with `--dry-run` → the same exit codes as without it, "would
-     stop" printed for main-only, the stub never called.
-   - "treats paths as data": a fixture path with a space and a `$`
-     prints unchanged and runs nothing.
+     stop" printed for main-only, the stub never called; and the
+     refusing fixture with `--dry-run --force` and with `--force
+     --dry-run` → exit 0, "would stop" printed, the stub never called.
+   - "fails when docker compose stop fails": main-only fixture, the stub
+     exits non-zero → the script exits non-zero, the stub called once.
+   - "refuses input without a main checkout": a non-empty fixture with
+     no `worktree` line → exit non-zero, the stub never called.
+   - "treats paths as data": a fixture path with a space,
+     `$(touch <tmpdir>/pwned)` and a backtick variant prints unchanged,
+     and the marker file does not exist afterwards.
    The test fails before the script exists (show the red run) and passes
    after. Also run `bash scripts/dev-down.sh --dry-run` in the lead's
-   worktree and paste its output (it lists the existing worktrees and
-   stops nothing). The real container is never stopped during the run:
+   worktree and paste its output (it lists the existing worktrees,
+   including the lead's own path, stops nothing and exits 1 because other
+   worktrees exist). The real container is never stopped during the run:
    other leads use it.
 3. Gates → verify: `bash scripts/ci-local.sh` green; `docker compose ps`
    after the run still shows `veidi-postgres-1` healthy. Both outputs go
@@ -117,7 +137,8 @@ the lead renames them.
 ## Done when
 
 - `PORT=<port> pnpm dev:up` and `pnpm dev:down --dry-run` behave as in
-  steps 1 and 2, every case in `scripts/dev-down.test.ts` is green, and
+  steps 1 and 2 (the dry run in the lead's worktree exits 1 with pnpm's
+  ELIFECYCLE line, because other worktrees exist), every case in `scripts/dev-down.test.ts` is green, and
   CLAUDE.md lists both commands.
 - CI green; the review has no blocking findings.
 
