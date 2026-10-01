@@ -71,6 +71,18 @@ async function seedLeftovers() {
   );
 }
 
+// Counters by key, each with its `lastRequest`.
+async function seedCounters(counters: Record<string, number>) {
+  await database.insert(rateLimit).values(
+    Object.entries(counters).map(([key, lastRequest]) => ({
+      id: key,
+      key,
+      count: 1,
+      lastRequest,
+    })),
+  );
+}
+
 async function leftovers() {
   const codes = await database.select({ id: verification.id }).from(verification);
   const counters = await database.select({ key: rateLimit.key }).from(rateLimit);
@@ -141,6 +153,56 @@ describe("a scheduled retention run and the rows nobody came back to", () => {
       [expect.any(String), { ...NO_USERS, codesPruned: 2, countersPruned: 2 }],
     ]);
     expect(error).not.toHaveBeenCalled();
+  });
+
+  it("deletes a hashed counter once its window has ended, without waiting the hour", async () => {
+    watchLogs();
+    const hash = "a".repeat(64);
+    // These rows hold the end of their window as `lastRequest`.
+    const ended = [
+      `addr-day:${hash}`,
+      `net-day:${hash}`,
+      "budget:2026-09-30:all",
+      "pow-used:0b9c1d5e-challenge",
+      `ba:${hash}`,
+    ];
+    await seedCounters(Object.fromEntries(ended.map((key) => [key, NOW.getTime() - 1])));
+    // A window that ends at the run has ended: the next request would start a new one.
+    await seedCounters({ [`addr-hour:${hash}`]: NOW.getTime() });
+
+    await runScheduledRetention(database, NOW.getTime());
+
+    expect((await leftovers()).rateLimit).toEqual([]);
+  });
+
+  it("keeps a hashed counter that is still in its window", async () => {
+    watchLogs();
+    const hash = "b".repeat(64);
+    const DAY_MS = 24 * WINDOW_MS;
+    // First written 24 h minus 1 ms before the run, so its day ends 1 ms after it.
+    const firstSend = NOW.getTime() - DAY_MS + 1;
+    const live = {
+      [`addr-day:${hash}`]: firstSend + DAY_MS,
+      [`ba:${hash}`]: NOW.getTime() + 30 * 1000,
+    };
+    await seedCounters(live);
+
+    await runScheduledRetention(database, NOW.getTime());
+
+    expect((await leftovers()).rateLimit).toEqual(Object.keys(live).toSorted());
+  });
+
+  it("deletes a plain counter from before the hashed keys only once it is older than the hour", async () => {
+    watchLogs();
+    // Better Auth's own store wrote `<ip>|<path>` with the last request's time.
+    await seedCounters({
+      "10.0.0.3|/email-otp/send-verification-otp": NOW.getTime() - WINDOW_MS - 1,
+      "10.0.0.4|/email-otp/send-verification-otp": NOW.getTime() - 59 * 60 * 1000,
+    });
+
+    await runScheduledRetention(database, NOW.getTime());
+
+    expect((await leftovers()).rateLimit).toEqual(["10.0.0.4|/email-otp/send-verification-otp"]);
   });
 
   it("does nothing a second time", async () => {

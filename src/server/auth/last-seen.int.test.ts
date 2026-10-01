@@ -1,13 +1,15 @@
+import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { auth } from "@/server/auth";
 import { db } from "@/server/db/client";
-import { session, user } from "@/server/db/schema";
+import { rateLimit, session, user } from "@/server/db/schema";
 import type * as Mail from "@/server/mail";
 import { sendMail } from "@/server/mail";
 import { runRetention } from "@/server/retention";
 import { resetDatabase } from "@/test/db";
 
+import { addressKeys } from "./rate-limit";
 import { setSignupMode } from "./test-helpers";
 
 // Only the sending is faked: the retention job builds its mail from the real template.
@@ -49,7 +51,14 @@ function sessionCookie(res: Response): string {
   return found?.split(";")[0] ?? "";
 }
 
+// The 60 s wait between two codes for one address is over. The rule itself is
+// covered in rate-limit.int.test.ts.
+async function endSendWait(email: string): Promise<void> {
+  await db.delete(rateLimit).where(eq(rateLimit.key, (await addressKeys(email)).minute));
+}
+
 async function signInByMail(): Promise<string> {
+  await endSendWait(EMAIL);
   const sent = await call("POST", "email-otp/send-verification-otp", {
     email: EMAIL,
     type: "sign-in",

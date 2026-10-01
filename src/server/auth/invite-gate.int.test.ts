@@ -4,11 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { INVITE_COOKIE } from "@/server/access";
 import { auth } from "@/server/auth";
 import { db } from "@/server/db/client";
-import { invite, user } from "@/server/db/schema";
+import { invite, rateLimit, user } from "@/server/db/schema";
 import { sendMail } from "@/server/mail";
 import { resetDatabase } from "@/test/db";
 
 import { gateUserCreate, SIGNUP_CLOSED } from "./invite-gate";
+import { addressKeys } from "./rate-limit";
 import { setSignupMode } from "./test-helpers";
 
 vi.mock("@/server/mail", () => ({ sendMail: vi.fn().mockResolvedValue(undefined) }));
@@ -42,7 +43,14 @@ function signInAsGuest(cookies: string[] = []) {
   return post("sign-in/anonymous", {}, cookies);
 }
 
+// The 60 s wait between two codes for one address is over. The rule itself is
+// covered in rate-limit.int.test.ts.
+async function endSendWait(email: string): Promise<void> {
+  await db.delete(rateLimit).where(eq(rateLimit.key, (await addressKeys(email)).minute));
+}
+
 async function emailCode(email: string): Promise<string> {
+  await endSendWait(email);
   vi.mocked(sendMail).mockClear();
   const res = await post("email-otp/send-verification-otp", { email, type: "sign-in" });
   expect(res.status).toBe(200);

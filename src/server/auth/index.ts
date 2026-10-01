@@ -19,13 +19,14 @@ import { consumeCookieInvite, gateUserCreate } from "./invite-gate";
 import { onLinkAccount } from "./link";
 import { OTP_ALLOWED_ATTEMPTS, OTP_LENGTH, OTP_TTL_SECONDS, otpEmail } from "./otp-email";
 import {
-  consumeEmailSend,
+  consumeAddressSend,
   GUEST_SIGN_IN_MAX,
   GUEST_SIGN_IN_PATH,
   GUEST_SIGN_IN_WINDOW_SECONDS,
-  SEND_OTP_MAX,
+  rateLimitStorage,
+  SEND_OTP_BURST,
   SEND_OTP_PATH,
-  SEND_OTP_WINDOW_SECONDS,
+  tooManyRequests,
 } from "./rate-limit";
 
 const DAY_SECONDS = 60 * 60 * 24;
@@ -47,11 +48,14 @@ export const auth = betterAuth({
     updateAge: DAY_SECONDS,
   },
   rateLimit: {
-    // On by default only in production; the DB store because Workers share no memory.
+    // On by default only in production; in the database because Workers share no memory.
     enabled: true,
+    // The limiter counts through customStorage, which hashes its `<ip>|<path>` keys.
+    // `storage` is ignored for counting; it keeps rate_limit in Better Auth's schema.
     storage: "database",
+    customStorage: rateLimitStorage,
     customRules: {
-      [SEND_OTP_PATH]: { window: SEND_OTP_WINDOW_SECONDS, max: SEND_OTP_MAX },
+      [SEND_OTP_PATH]: SEND_OTP_BURST,
       [GUEST_SIGN_IN_PATH]: { window: GUEST_SIGN_IN_WINDOW_SECONDS, max: GUEST_SIGN_IN_MAX },
     },
   },
@@ -74,17 +78,16 @@ export const auth = betterAuth({
       if (type !== "sign-in") {
         throw new APIError("BAD_REQUEST", { message: "Invalid OTP type" });
       }
-      // Normalise like the endpoint (lowercase, then validate) so the count and
-      // the mail target the same address. No valid email: the endpoint rejects it, uncounted.
+      // Normalise like the endpoint (lowercase, then validate) so the count is for
+      // the address that is mailed. No valid email: the endpoint rejects it, uncounted.
       const raw = z.object({ email: z.string() }).safeParse(ctx.body);
       if (!raw.success) return;
       const email = raw.data.email.toLowerCase();
       if (!z.email().safeParse(email).success) return;
-      if (!(await consumeEmailSend(email))) {
-        throw new APIError("TOO_MANY_REQUESTS", {
-          message: "Too many requests. Please try again later.",
-        });
-      }
+      // Returned, not thrown: a hook's own response ends the request, and an
+      // APIError could not have the limiter's body and X-Retry-After.
+      const retryAfter = await consumeAddressSend(email, Date.now());
+      if (retryAfter !== null) return tooManyRequests(retryAfter);
     }),
   },
   databaseHooks: {

@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { count, eq } from "drizzle-orm";
 
+import { addressKeys } from "@/server/auth/rate-limit";
 import { db } from "@/server/db/client";
 import {
   account,
@@ -19,12 +20,20 @@ import { freshDatabase } from "./database";
 import { answerCard, nextCard } from "./session";
 
 const EMAIL = "anna@example.com";
-const OTP_COUNTER = `email-otp:${EMAIL}`;
 const PENDING_CODE = `sign-in-otp-${EMAIL}`;
 
+// The send counters of an address: `addr-min:`, `addr-hour:` and `addr-day:` plus a hash of it.
+async function otpCounters(email: string): Promise<string[]> {
+  return Object.values(await addressKeys(email)).sort();
+}
+
 async function rateLimitKeysAbout(email: string): Promise<string[]> {
+  const counters = await otpCounters(email);
   const rows = await db.select().from(rateLimit);
-  return rows.map((row) => row.key).filter((key) => key.includes(email));
+  return rows
+    .map((row) => row.key)
+    .filter((key) => counters.includes(key))
+    .sort();
 }
 
 async function codeIdentifiersAbout(email: string): Promise<string[]> {
@@ -136,8 +145,10 @@ test("deleting a saved account removes every row about it and returns to the fir
 
   // Saving with a code counted the email against the send limit, and a second code is still
   // pending at the delete. Neither table has a foreign key to the user.
+  // The app refuses a second code within 60 s, so that wait is ended in the database first.
+  await db.delete(rateLimit).where(eq(rateLimit.key, (await addressKeys(EMAIL)).minute));
   await requestCode(page, EMAIL);
-  expect(await rateLimitKeysAbout(EMAIL)).toEqual([OTP_COUNTER]);
+  expect(await rateLimitKeysAbout(EMAIL)).toEqual(await otpCounters(EMAIL));
   expect(await codeIdentifiersAbout(EMAIL)).toEqual([PENDING_CODE]);
 
   await deleteFromSettings(page);
@@ -158,6 +169,9 @@ test("deleting a saved account removes every row about it and returns to the fir
     rate_limit: await rateLimitKeysAbout(EMAIL),
     verification: await codeIdentifiersAbout(EMAIL),
   }).toEqual({ rate_limit: [], verification: [] });
+  // This run's only address is EMAIL, so no per-address counter is left at all.
+  const counters = await db.select({ key: rateLimit.key }).from(rateLimit);
+  expect(counters.map((row) => row.key).filter((key) => key.startsWith("addr-"))).toEqual([]);
 
   await expectFreshStart(page, firstLesson);
 });

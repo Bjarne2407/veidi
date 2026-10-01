@@ -2,6 +2,7 @@ import { count, eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { auth } from "@/server/auth";
+import { addressKeys } from "@/server/auth/rate-limit";
 import { setSignupMode } from "@/server/auth/test-helpers";
 import { db } from "@/server/db/client";
 import {
@@ -58,7 +59,14 @@ function signInGuest() {
   return post("sign-in/anonymous", {}).then(signedIn);
 }
 
+// The 60 s wait between two codes for one address is over. The rule itself is
+// covered in rate-limit.int.test.ts.
+async function endSendWait(email: string): Promise<void> {
+  await db.delete(rateLimit).where(eq(rateLimit.key, (await addressKeys(email)).minute));
+}
+
 async function signInWithEmail(email: string) {
+  await endSendWait(email);
   vi.mocked(sendMail).mockClear();
   expect((await post("email-otp/send-verification-otp", { email, type: "sign-in" })).status).toBe(
     200,
@@ -113,18 +121,37 @@ async function rowsOf(userId: string) {
   };
 }
 
-function requestCode(email: string) {
+async function requestCode(email: string) {
+  await endSendWait(email);
   return post("email-otp/send-verification-otp", { email, type: "sign-in" });
 }
 
-// The two tables that name an email without a foreign key to the user.
+// A send counter's key is a hash of the address: the three keys of each address, sorted.
+async function counterKeys(emails: readonly string[]): Promise<string[]> {
+  const keys = await Promise.all(
+    emails.map(async (email) => Object.values(await addressKeys(email))),
+  );
+  return keys.flat().sort();
+}
+
+// The addresses the leftovers case asks codes for.
+const ADDRESSES = [
+  "anna@example.com",
+  "xanna@example.com",
+  "anna@example.com.ee",
+  "other@example.com",
+];
+
+// The two tables that hold rows about an email without a foreign key to the user:
+// the send counters of every address that contains it, and the pending codes naming it.
 async function rowsNaming(email: string) {
   const limits = await db.select({ key: rateLimit.key }).from(rateLimit);
   const codes = await db.select({ identifier: verification.identifier }).from(verification);
+  const about = await counterKeys(ADDRESSES.filter((address) => address.includes(email)));
   return {
     rateLimit: limits
       .map((row) => row.key)
-      .filter((key) => key.includes(email))
+      .filter((key) => about.includes(key))
       .sort(),
     verification: codes
       .map((row) => row.identifier)
@@ -195,11 +222,11 @@ describe("DELETE /api/account", () => {
       expect((await requestCode(email)).status).toBe(200);
     }
     expect(await rowsNaming("anna@example.com")).toEqual({
-      rateLimit: [
-        "email-otp:anna@example.com",
-        "email-otp:anna@example.com.ee",
-        "email-otp:xanna@example.com",
-      ],
+      rateLimit: await counterKeys([
+        "anna@example.com",
+        "anna@example.com.ee",
+        "xanna@example.com",
+      ]),
       verification: [
         "sign-in-otp-anna@example.com",
         "sign-in-otp-anna@example.com.ee",
@@ -211,11 +238,11 @@ describe("DELETE /api/account", () => {
     expect(res.status).toBe(200);
 
     expect(await rowsNaming("anna@example.com")).toEqual({
-      rateLimit: ["email-otp:anna@example.com.ee", "email-otp:xanna@example.com"],
+      rateLimit: await counterKeys(["anna@example.com.ee", "xanna@example.com"]),
       verification: ["sign-in-otp-anna@example.com.ee", "sign-in-otp-xanna@example.com"],
     });
     expect(await rowsNaming("other@example.com")).toEqual({
-      rateLimit: ["email-otp:other@example.com"],
+      rateLimit: await counterKeys(["other@example.com"]),
       verification: ["sign-in-otp-other@example.com"],
     });
   });

@@ -17,6 +17,7 @@ import {
 } from "@/server/admin/test-helpers";
 import { auth } from "@/server/auth";
 import { requireSession } from "@/server/auth/guard";
+import { addressKeys } from "@/server/auth/rate-limit";
 import { setSignupMode } from "@/server/auth/test-helpers";
 import { db } from "@/server/db/client";
 import { event, rateLimit, report, session, user, verification } from "@/server/db/schema";
@@ -79,6 +80,8 @@ let requestCount = 0;
 
 // Signs in with an emailed code, as the learner does. Returns the sign-in response.
 async function signInWithCode(email: string): Promise<Response> {
+  // The 60 s wait between two codes for one address is over (rate-limit.int.test.ts covers it).
+  await db.delete(rateLimit).where(eq(rateLimit.key, (await addressKeys(email)).minute));
   requestCount += 1;
   const headers = {
     origin: ORIGIN,
@@ -121,14 +124,20 @@ async function requestCode(email: string): Promise<void> {
   expect(res.status).toBe(200);
 }
 
-// The two tables that name an email without a foreign key to the user.
+// A send counter's key is a hash of the address: the three keys of each address, sorted.
+async function counterKeys(emails: readonly string[]): Promise<string[]> {
+  const keys = await Promise.all(emails.map(async (e) => Object.values(await addressKeys(e))));
+  return keys.flat().sort();
+}
+
+// The two tables that hold rows about an email without a foreign key to the user.
 async function rowsNamingAnEmail() {
   const limits = await db.select({ key: rateLimit.key }).from(rateLimit);
   const codes = await db.select({ identifier: verification.identifier }).from(verification);
   return {
     rateLimit: limits
       .map((row) => row.key)
-      .filter((key) => key.startsWith("email-otp:"))
+      .filter((key) => key.startsWith("addr-"))
       .sort(),
     verification: codes.map((row) => row.identifier).sort(),
   };
@@ -315,7 +324,7 @@ describe("/api/admin/users/[id]", () => {
       const kept = ["bystander@example.com", "victim@example.com.ee", "xvictim@example.com"];
       for (const email of ["victim@example.com", ...kept]) await requestCode(email);
       expect(await rowsNamingAnEmail()).toEqual({
-        rateLimit: ["victim@example.com", ...kept].map((email) => `email-otp:${email}`).sort(),
+        rateLimit: await counterKeys(["victim@example.com", ...kept]),
         verification: ["victim@example.com", ...kept].map((email) => `sign-in-otp-${email}`).sort(),
       });
 
@@ -324,11 +333,7 @@ describe("/api/admin/users/[id]", () => {
 
       expect(await userRow("victim")).toBeUndefined();
       expect(await rowsNamingAnEmail()).toEqual({
-        rateLimit: [
-          "email-otp:bystander@example.com",
-          "email-otp:victim@example.com.ee",
-          "email-otp:xvictim@example.com",
-        ],
+        rateLimit: await counterKeys(kept),
         verification: [
           "sign-in-otp-bystander@example.com",
           "sign-in-otp-victim@example.com.ee",

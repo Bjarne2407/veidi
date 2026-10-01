@@ -2,6 +2,7 @@ import type { PgTable } from "drizzle-orm/pg-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { auth } from "@/server/auth";
+import { addressKeys } from "@/server/auth/rate-limit";
 import { setSignupMode } from "@/server/auth/test-helpers";
 import { db } from "@/server/db/client";
 import { rateLimit, user, verification } from "@/server/db/schema";
@@ -42,14 +43,22 @@ async function requestCode(email: string) {
   expect(res.status).toBe(200);
 }
 
-// The two tables that name an email without a foreign key to the user.
+// A send counter's key is a hash of the address: the three keys of each address, sorted.
+async function counterKeys(emails: readonly string[]): Promise<string[]> {
+  const keys = await Promise.all(
+    emails.map(async (email) => Object.values(await addressKeys(email))),
+  );
+  return keys.flat().sort();
+}
+
+// The two tables that hold rows about an email without a foreign key to the user.
 async function rowsNamingAnEmail() {
   const limits = await db.select({ key: rateLimit.key }).from(rateLimit);
   const codes = await db.select({ identifier: verification.identifier }).from(verification);
   return {
     rateLimit: limits
       .map((row) => row.key)
-      .filter((key) => key.startsWith("email-otp:"))
+      .filter((key) => key.startsWith("addr-"))
       .sort(),
     verification: codes.map((row) => row.identifier).sort(),
   };
@@ -86,13 +95,7 @@ describe("the retention job and the rows that name a deleted user's email", () =
       await requestCode(email);
     }
     expect(await rowsNamingAnEmail()).toEqual({
-      rateLimit: [
-        "email-otp:away@example.com",
-        "email-otp:away@example.com.ee",
-        "email-otp:here@example.com",
-        "email-otp:temp-guest@example.com",
-        "email-otp:xaway@example.com",
-      ],
+      rateLimit: await counterKeys(["away@example.com", "temp-guest@example.com", ...kept]),
       verification: [
         "sign-in-otp-away@example.com",
         "sign-in-otp-away@example.com.ee",
@@ -107,11 +110,7 @@ describe("the retention job and the rows that name a deleted user's email", () =
     expect(summary).toMatchObject({ guestsDeleted: 1, accountsDeleted: 1 });
     expect(await db.select({ id: user.id }).from(user)).toEqual([{ id: "here" }]);
     expect(await rowsNamingAnEmail()).toEqual({
-      rateLimit: [
-        "email-otp:away@example.com.ee",
-        "email-otp:here@example.com",
-        "email-otp:xaway@example.com",
-      ],
+      rateLimit: await counterKeys(kept),
       verification: [
         "sign-in-otp-away@example.com.ee",
         "sign-in-otp-here@example.com",
