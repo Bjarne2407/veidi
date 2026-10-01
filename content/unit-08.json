@@ -331,11 +331,7 @@
           "words": ["tema", "tulema", "vannituba"]
         }
       ],
-      "shadow": [
-        "Ma lähen poodi. Kas sa tuled ka?",
-        "Kust sa tuled? Ma tulen ülikoolist.",
-        "Tule tuppa! Pane piim külmkappi."
-      ]
+      "shadow": ["Ma lähen poodi. Kas sa tuled ka?", "Tule tuppa! Pane piim külmkappi."]
     },
     {
       "id": "u08-3",
@@ -597,7 +593,12 @@
           "words": ["apteek", "olema", "pank", "kõrval"]
         }
       ],
-      "shadow": ["Ma õpin Tartu Ülikoolis.", "Auto on maja ees.", "Apteek on panga kõrval."]
+      "shadow": [
+        "Ma õpin Tartu Ülikoolis.",
+        "Auto on maja ees.",
+        "Apteek on panga kõrval.",
+        "Kust sa tuled? Ma tulen ülikoolist."
+      ]
     }
   ],
   "dialogue": {
