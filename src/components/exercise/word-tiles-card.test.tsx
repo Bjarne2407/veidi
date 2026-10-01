@@ -2,7 +2,9 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { TILES_FIXTURE } from "./__fixtures__/lesson";
+import { grade } from "@/domain/grading";
+
+import { LESSON_FIXTURE, TILES_FIXTURE } from "./__fixtures__/lesson";
 import { WordTilesCard, type WordTilesResult } from "./word-tiles-card";
 
 beforeEach(() => {
@@ -54,6 +56,20 @@ describe("word tiles card", () => {
     for (const w of ["Ma", "ei", "saa", "aru"]) tap(w);
     fireEvent.click(check());
     expect(onAnswer).toHaveBeenCalledWith("Ma ei saa aru");
+  });
+
+  it("checks a build that leaves the wrong tiles in the bank, and it grades as right", () => {
+    const { onAnswer } = setup();
+    for (const w of ["Ma", "ei", "saa", "aru"]) tap(w);
+    const bank = screen.getAllByRole("button").filter((b) => b.dataset.tile?.startsWith("bank-"));
+    expect(bank.map((b) => b.textContent)).toEqual(["on", "sa"]);
+    expect(check().disabled).toBe(false);
+    fireEvent.click(check());
+    expect(onAnswer).toHaveBeenCalledOnce();
+    const built = String(onAnswer.mock.calls[0]?.[0]);
+    expect(built).toBe("Ma ei saa aru");
+    const answer = LESSON_FIXTURE.items.find((i) => i.et === TILES_FIXTURE.answer)!;
+    expect(grade(built, answer, "tiles")).toBe("ok");
   });
 
   it("takes a placed tile back when it is tapped again", () => {

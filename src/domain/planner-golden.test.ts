@@ -200,15 +200,15 @@ describe("golden session", () => {
         "+4:40 dialogue u01-dialogue",
         "+6:10 card u01-w2 produce extra focus=m:produce",
         "+6:30 card u01-w2 produce",
-        "+6:50 card u01-w5 produce extra focus=m:produce",
-        "+7:10 card u01-w6 produce extra focus=m:produce",
-        "+7:30 card u01-w3 dictate extra focus=g:greeting",
-        "+7:50 card u01-w3 produce",
-        "+8:10 card u01-w4 dictate extra focus=g:greeting",
+        "+6:50 card u01-w3 produce extra focus=m:produce",
+        "+7:10 card u01-w4 produce extra focus=m:produce",
+        "+7:30 card u01-w5 produce extra focus=m:produce",
+        "+7:50 card u01-w5 produce",
+        "+8:10 card u01-w6 produce extra focus=m:produce",
         "+8:30 sound s:vowel pairs=1",
-        "+9:15 card u01-w7 produce extra",
-        "+9:35 card u01-w8 produce extra",
-        "+9:55 card u01-w8 produce",
+        "+9:15 card u01-w7 produce extra focus=m:produce",
+        "+9:35 card u01-w9 produce extra focus=m:produce",
+        "+9:55 card u01-w9 produce",
       ]
     `);
   });

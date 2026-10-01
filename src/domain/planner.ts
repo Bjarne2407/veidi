@@ -27,7 +27,9 @@ const FIRST_LESSON_FIT = 0.6;
 const LESSON_BASE_MS = 60_000;
 const LESSON_ITEM_MS = 15_000;
 const REVIEWS_TO_VARY = 5;
-const DICTATE_SHARE = 0.35;
+// Typed modes of a review card (P15); produce gets the rest, and the gap share without a gap.
+const CLOZE_SHARE = 0.4;
+const DICTATE_SHARE = 0.25;
 const SOUND_DRILL_EVERY = 6;
 const WEAK_TAGS = 3;
 // Cards this likely to be recalled are not worth an extra round.
@@ -158,8 +160,14 @@ function lessonThatFits(
   return fits ? ls.lesson : null;
 }
 
-// Learning due first, then the lesson or due reviews, then learning due soon,
-// then extras.
+// A timed session introduces one lesson; another only once nothing else is
+// left (decision P4). An open session has no such limit.
+const hadItsLesson = (session: Session): boolean =>
+  session.budgetMs !== Infinity && session.lessons.length > 0;
+
+// A sound drill right after a lesson's sound note, then learning due, then the
+// lesson or due reviews, then learning due soon, then extras, then (P4) a
+// timed session's next lesson.
 export function planNext(
   content: Content,
   progress: ProgressState,
@@ -171,7 +179,10 @@ export function planNext(
   const leftMs = session.budgetMs - elapsedMs;
   if (leftMs <= 0) return { activity: null, session };
   const all = entries(content, progress);
-  const cardPlan = (e: Entry): Plan => ({ activity: cardActivity(e, session), session });
+  const cardPlan = (e: Entry): Plan => ({ activity: cardActivity(e), session });
+
+  const noteDrill = soundAfterNote(content, progress, session, nowMs, offsetMin);
+  if (noteDrill) return { activity: noteDrill, session };
 
   const learningDue = learningDueBy(all, nowMs)[0];
   if (learningDue) return cardPlan(learningDue);
@@ -183,7 +194,9 @@ export function planNext(
       e.card.dueAtMs !== null &&
       dayKey(e.card.dueAtMs, offsetMin) <= today,
   );
-  const lesson = lessonThatFits(content, progress, session, nowMs, offsetMin);
+  const lesson = hadItsLesson(session)
+    ? null
+    : lessonThatFits(content, progress, session, nowMs, offsetMin);
   const reviewsHadTheirShare =
     session.budgetMs !== Infinity && elapsedMs >= REVIEW_SHARE_WITH_LESSON * session.budgetMs;
   if (lesson && (!reviewsDue.length || reviewsHadTheirShare)) {
@@ -196,32 +209,50 @@ export function planNext(
   const soon = learningDueBy(all, nowMs + LEARN_AHEAD_MS)[0];
   if (soon) return cardPlan(soon);
 
-  return planExtra(content, progress, session, nowMs, offsetMin, all);
+  return planLast(content, progress, session, nowMs, offsetMin, all);
+}
+
+// Extras; with none left, the next lesson of a timed session that had its
+// one, if it fits completely.
+function planLast(
+  content: Content,
+  progress: ProgressState,
+  session: Session,
+  nowMs: number,
+  offsetMin: number,
+  all: readonly Entry[],
+): Plan {
+  const extra = planExtra(content, progress, session, nowMs, offsetMin, all);
+  if (extra.activity || !hadItsLesson(session)) return extra;
+  const lesson = lessonThatFits(content, progress, session, nowMs, offsetMin);
+  return lesson ? { activity: { kind: "lesson", lesson }, session } : extra;
 }
 
 const topicOf = (item: Item): string | null => item.tags.find((t) => t.startsWith("t:")) ?? null;
 
 // Tiles while the reducer has the card on tiles (docs/standards.md, also for
-// gap and dictation cards). Otherwise fill-the-gap if the item has a gap; a
-// review card is sometimes dictated instead of produced.
-function modeFor(e: Entry, session: Session): AnswerMode {
+// gap and dictation cards). A learning card fills the gap if the item has one,
+// else produces. A review card rotates gap fill, whole phrase and dictation
+// (decision P15), picked from the card and its review count.
+export function modeFor(e: Pick<Entry, "id" | "item" | "card">): AnswerMode {
   if (e.card.inputMode === "tiles") return "tiles";
-  if (e.item.cloze) return "cloze";
-  if (e.card.state === "review" && hashish(`${e.id}${session.startMs}`) < DICTATE_SHARE) {
-    return "dictate";
-  }
+  if (e.card.state !== "review") return e.item.cloze ? "cloze" : "produce";
+  const u = hashish(`${e.id}:${e.card.reps}`);
+  if (u < DICTATE_SHARE) return "dictate";
+  if (u < DICTATE_SHARE + CLOZE_SHARE && e.item.cloze) return "cloze";
   return "produce";
 }
 
-function cardActivity(e: Entry, session: Session, isExtra = false): CardActivity {
-  return { kind: "card", id: e.id, mode: modeFor(e, session), isExtra };
+function cardActivity(e: Entry, isExtra = false): CardActivity {
+  return { kind: "card", id: e.id, mode: modeFor(e), isExtra };
 }
 
-// Deterministic per session and card, so the mode doesn't flip on re-planning.
+// Deterministic per card and review count, so re-planning keeps the mode. FNV-1a,
+// then one mixing step so ids a digit apart (u01-w1:3, u01-w2:3) still spread.
 function hashish(s: string): number {
   let h = 2166136261;
   for (const ch of s) h = Math.imul(h ^ (ch.codePointAt(0) ?? 0), 16777619);
-  return (h >>> 0) / 4294967296;
+  return (Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0) / 4294967296;
 }
 
 // The first dialogue of a unit whose lessons are all introduced, not played yet.
@@ -256,11 +287,11 @@ function weakSpotCard(
   const pool = all.filter((e) => e.card.state === "review" && !session.seen.has(e.id));
   for (const s of [...weak.slice(0, WEAK_TAGS), null]) {
     const best = pool
-      .filter((e) => !s || e.item.tags.includes(s.tag) || `m:${modeFor(e, session)}` === s.tag)
+      .filter((e) => !s || e.item.tags.includes(s.tag) || `m:${modeFor(e)}` === s.tag)
       .map((e) => ({ e, recall: retrievability(e.card, nowMs, offsetMin) }))
       .filter(({ recall }) => recall < EXTRA_MAX_RECALL)
       .sort((a, b) => a.recall - b.recall)[0];
-    if (best) return { ...cardActivity(best.e, session, true), ...(s ? { focus: s.tag } : {}) };
+    if (best) return { ...cardActivity(best.e, true), ...(s ? { focus: s.tag } : {}) };
   }
   return null;
 }
@@ -288,6 +319,34 @@ function planExtra(
   return { activity, session: next };
 }
 
+// Blocked.md "09 sound drill placement": the lesson just introduced has a
+// sound note, so the next activity drills one of its sounds. Not once one of
+// them is drilled (a tag is drilled once per session, whichever lesson or
+// leftover round did it) or the lesson's cards have started, so a re-plan
+// never puts it mid-lesson. Its other sounds are left to the leftover drills.
+function soundAfterNote(
+  content: Content,
+  progress: ProgressState,
+  session: Session,
+  nowMs: number,
+  offsetMin: number,
+): SoundActivity | null {
+  const id = session.lessons.at(-1);
+  const lesson = content.units.flatMap((unit) => unit.lessons).find((l) => l.id === id);
+  const tags = new Set(lesson?.sound?.pairs?.map((p) => p.tag));
+  const started =
+    [...tags].some((t) => session.soundDone.has(t)) ||
+    (lesson?.items.some((item) => session.seen.has(item.id)) ?? false);
+  if (!tags.size || started) return null;
+  return soundDrillFor(
+    content,
+    progress,
+    tagStats(content, progress, nowMs, offsetMin),
+    session,
+    tags,
+  );
+}
+
 // Sound pairs of the lessons introduced so far, optionally of one tag.
 export function soundPairs(content: Content, progress: ProgressState, tag?: string): SoundPair[] {
   return content.units
@@ -297,17 +356,18 @@ export function soundPairs(content: Content, progress: ProgressState, tag?: stri
     .filter((pair) => !tag || pair.tag === tag);
 }
 
-// A drill for the least accurate sound not drilled this session, its pairs
-// without repeated word pairs.
+// A drill for the least accurate sound not drilled this session, optionally
+// among `only`, its pairs without repeated word pairs.
 function soundDrillFor(
   content: Content,
   progress: ProgressState,
   stats: readonly TagStat[],
   session: Session,
+  only?: ReadonlySet<string>,
 ): SoundActivity | null {
   const accuracy = (t: string): number => stats.find((s) => s.tag === t)?.accuracy ?? 0;
   const tag = [...new Set(soundPairs(content, progress).map((p) => p.tag))]
-    .filter((t) => !session.soundDone.has(t))
+    .filter((t) => !session.soundDone.has(t) && (!only || only.has(t)))
     .sort((a, b) => accuracy(a) - accuracy(b))[0];
   if (tag === undefined) return null;
   const seen = new Set<string>();

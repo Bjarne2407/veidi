@@ -52,6 +52,12 @@ afterEach(() => {
 
 function answerWrongly() {
   fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
+  // The lesson's sound drill comes first: pick the first word each trial and go on.
+  while (screen.queryByText("Which word did you hear?")) {
+    fireEvent.keyDown(screen.getByText("Which word did you hear?"), { key: "1" });
+    const sheet = screen.getByRole("status", { name: "Feedback" });
+    fireEvent.click(within(sheet).getByRole("button", { name: "Continue" }));
+  }
   const bank = document.querySelector('[data-tile^="bank-"]');
   if (!bank) throw new Error("no tile");
   fireEvent.click(bank);

@@ -8,6 +8,7 @@ import { emptyState } from "@/domain/reducer";
 
 import { CONTENT } from "../_learner/content";
 import { SessionLoop } from "./session-loop";
+import { TRIALS } from "./sound-trials";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => "/session" }));
@@ -49,8 +50,14 @@ afterEach(() => {
 const setup = (isGuest = false) =>
   render(<SessionLoop progress={progress} minutes={10} isGuest={isGuest} />);
 
+// Practising starts with the lesson's sound drill: pick the first word each trial, then go on.
 function practise() {
   fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
+  while (screen.queryByText("Which word did you hear?")) {
+    fireEvent.keyDown(screen.getByText("Which word did you hear?"), { key: "1" });
+    const sheet = screen.getByRole("status", { name: "Feedback" });
+    fireEvent.click(within(sheet).getByRole("button", { name: "Continue" }));
+  }
 }
 
 describe("session loop", () => {
@@ -60,6 +67,7 @@ describe("session loop", () => {
     practise();
     expect(events.filter((e) => e.kind !== "time").map((e) => [e.kind, e.ref])).toEqual([
       ["lesson", LESSON?.id],
+      ...Array.from({ length: TRIALS }, () => ["sound", expect.any(String) as string]),
     ]);
     expect(screen.queryByRole("button", { name: "Practice these" })).toBeNull();
     expect(screen.getByRole("button", { name: "Check" })).toBeTruthy();
