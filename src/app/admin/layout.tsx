@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
 
-import { adminPageAccess } from "@/server/admin/guard";
+import { requireAdminPage } from "./require-admin-page";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
-  const access = await adminPageAccess(await headers());
-  if (access === "login") redirect("/save?mode=login");
-  if (access === "not_found") notFound();
+  await requireAdminPage();
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-6">

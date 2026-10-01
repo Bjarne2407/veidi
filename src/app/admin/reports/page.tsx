@@ -1,11 +1,13 @@
 import { phrasesFor } from "@/server/admin/report-phrases";
 import { listReports } from "@/server/admin/reports";
 
+import { requireAdminPage } from "../require-admin-page";
 import { ReportList } from "./report-list";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminReportsPage() {
+  await requireAdminPage();
   const reports = await listReports();
   const phrases = phrasesFor(reports.flatMap((r) => (r.itemId ? [r.itemId] : [])));
 

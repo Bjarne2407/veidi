@@ -6,10 +6,12 @@ import { db } from "@/server/db/client";
 import { AccessSwitch } from "./access-switch";
 import { CreateInviteForm } from "./create-invite-form";
 import { InviteList } from "./invite-list";
+import { requireAdminPage } from "./require-admin-page";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminAccessPage() {
+  await requireAdminPage();
   const [mode, invites] = await Promise.all([getSignupMode(db), listInvitesWithMembers()]);
 
   return (
