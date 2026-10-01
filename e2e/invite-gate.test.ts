@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { type BrowserContextOptions, expect, type Page, test } from "@playwright/test";
 import { count, eq } from "drizzle-orm";
 
 import { setSignupMode } from "@/server/auth/test-helpers";
@@ -6,7 +6,8 @@ import { db } from "@/server/db/client";
 import { invite, user } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
 
-import { enterMailedCode } from "./accounts";
+import { signInWithCode } from "./accounts";
+import { adminContext, createAdmin } from "./admin";
 import { expectNoSeriousViolations } from "./axe";
 
 const CODE = "e2e-friend";
@@ -79,17 +80,42 @@ test("a new visitor without a link gets in once signup is public", async ({ page
   expect(guest?.inviteCode).toBeNull();
 });
 
+test("a new visitor gets in once the admin switches signup to public", async ({
+  page,
+  browser,
+}) => {
+  await createAdmin();
+  const adminSide = await adminContext(browser, test.info().project.use as BrowserContextOptions);
+  try {
+    const panel = await adminSide.newPage();
+    await panel.goto("/admin");
+    await expect(panel.getByText("Invite only", { exact: true })).toBeVisible();
+    await expectNoSeriousViolations(panel);
+    await panel.getByRole("switch", { name: "Public" }).click();
+    await expect(panel.getByText("Public", { exact: true }).first()).toBeVisible();
+    await expect(panel.getByRole("switch", { name: "Public" })).toBeChecked();
+    // The page is read again from the server: the mode is stored, not only shown.
+    await panel.reload();
+    await expect(panel.getByRole("switch", { name: "Public" })).toBeChecked();
+  } finally {
+    await adminSide.close();
+  }
+
+  await page.goto("/");
+  await start(page);
+  await expect(page).toHaveURL(/\/session$/);
+  await expect(page.getByRole("button", { name: "Practice these" })).toBeVisible();
+});
+
 test("an unknown email on the log-in screen is told plainly once the code is entered", async ({
   page,
 }) => {
   const email = "nobody@example.com";
   await page.goto("/save?mode=login");
   await expect(page.getByRole("heading", { name: "Log in" })).toBeVisible();
-  await page.getByLabel("Email").fill(email);
-  await page.getByRole("button", { name: "Send code" }).click();
 
   // The gate is on creating the user, so the code is still mailed and the refusal comes with it.
-  await enterMailedCode(page, email);
+  await signInWithCode(page, email);
   await expect(page.getByText(/invite-only for now/)).toBeVisible();
   await expectNoSeriousViolations(page);
   expect(await userCount()).toBe(0);

@@ -9,11 +9,12 @@ interface Answer {
   cloze: string | undefined;
 }
 
-// The Estonian answer for each English prompt. A repeated prompt keeps its first item.
+// The Estonian answer for each English prompt. A repeated prompt keeps its first item; removed items are never asked.
 const ANSWERS = new Map<string, Answer>();
 for (const unit of content.units) {
   for (const lesson of unit.lessons) {
     for (const item of lesson.items) {
+      if ("removed" in item) continue;
       if (!ANSWERS.has(item.en)) {
         ANSWERS.set(item.en, {
           id: item.id,
@@ -23,6 +24,13 @@ for (const unit of content.units) {
       }
     }
   }
+}
+
+/** The Estonian text of a content item, as the admin inbox shows it for a report. */
+export function phraseOf(id: string): string {
+  const found = [...ANSWERS.values()].find((answer) => answer.id === id);
+  if (!found) throw new Error(`no content item ${id}`);
+  return found.et;
 }
 
 async function promptAfter(page: Page, label: string): Promise<Answer> {

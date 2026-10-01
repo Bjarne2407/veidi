@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 
 import { defineConfig, devices } from "@playwright/test";
 
-import { BUILD_LOG, SERVER_LOG } from "./e2e/server-log";
+import { ADMIN_ID, BUILD_LOG, SERVER_LOG } from "./e2e/server-log";
 
 // Same .env.local as Next (one per worktree); CI sets real env vars instead.
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
@@ -12,6 +12,16 @@ process.env.NEXT_PUBLIC_COMMIT ??= "e2e";
 // Unlikely to clash with next dev (3000) or other worktrees' previews.
 const PORT = 8799;
 const CI = Boolean(process.env.CI);
+
+// The tests truncate every table of the database they run against.
+const databaseHost = URL.canParse(process.env.DATABASE_URL ?? "")
+  ? new URL(process.env.DATABASE_URL ?? "").hostname
+  : "";
+if (databaseHost !== "localhost" && databaseHost !== "127.0.0.1") {
+  throw new Error(
+    `e2e empties the database it runs against; DATABASE_URL must point at localhost, not "${databaseHost}"`,
+  );
+}
 
 export default defineConfig({
   testDir: "e2e",
@@ -47,13 +57,14 @@ export default defineConfig({
   // The OpenNext preview runs the built Worker in workerd, as production does.
   // The Worker's env: locally OpenNext bundles .env.local at build time; CI writes .dev.vars
   // (the process env does not reach the Worker, OpenNext turns wrangler's env loading off).
+  // ADMIN_USER_IDS is passed to wrangler with --var, so it is the same locally and in CI.
   // Its output goes to a file so tests can read the logged mail.
   webServer: {
     command: [
       "mkdir -p .wrangler",
       // Build output is kept apart from the preview's log and shown only when the build fails.
       `(pnpm exec opennextjs-cloudflare build > ${BUILD_LOG} 2>&1 || (cat ${BUILD_LOG} >&2 && exit 1))`,
-      `pnpm exec opennextjs-cloudflare preview --port ${PORT} --local-protocol https > ${SERVER_LOG} 2>&1`,
+      `pnpm exec opennextjs-cloudflare preview --port ${PORT} --local-protocol https --var ADMIN_USER_IDS:${ADMIN_ID} > ${SERVER_LOG} 2>&1`,
     ].join(" && "),
     url: `https://localhost:${PORT}/api/health`,
     ignoreHTTPSErrors: true,

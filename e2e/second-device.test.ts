@@ -1,6 +1,6 @@
 import { type BrowserContextOptions, expect, type Page, test } from "@playwright/test";
 
-import { enterMailedCode, playLessonOne, saveWithCode } from "./accounts";
+import { playLessonOne, saveWithCode, signInWithCode } from "./accounts";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
 import { currentStep } from "./session";
@@ -50,11 +50,9 @@ test("a learner logs in with a code on a second device and sees the same progres
     await other.getByRole("button", { name: "I already have progress" }).click();
 
     await expect(other.getByRole("heading", { name: "Log in" })).toBeVisible();
-    await expect(other.getByRole("button", { name: "Not now" })).toHaveCount(0);
+    await expect(other.getByRole("link", { name: "Not now" })).toHaveCount(0);
     await expectNoSeriousViolations(other);
-    await other.getByLabel("Email").fill(EMAIL);
-    await other.getByRole("button", { name: "Send code" }).click();
-    const secondCode = await enterMailedCode(other, EMAIL, firstCode);
+    const secondCode = await signInWithCode(other, EMAIL);
     expect(secondCode).not.toBe(firstCode);
 
     await expect(other.getByRole("heading", { name: "Tere tagasi!" })).toBeVisible();

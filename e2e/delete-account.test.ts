@@ -2,7 +2,15 @@ import { expect, type Page, test } from "@playwright/test";
 import { count, eq } from "drizzle-orm";
 
 import { db } from "@/server/db/client";
-import { account, event, report, session, user, userSettings } from "@/server/db/schema";
+import {
+  account,
+  event,
+  report,
+  session,
+  user,
+  userSettings,
+  verification,
+} from "@/server/db/schema";
 
 import { playLessonOne, saveWithCode } from "./accounts";
 import { expectNoSeriousViolations } from "./axe";
@@ -111,6 +119,9 @@ test("deleting a saved account removes every row about it and returns to the fir
     user_settings: 0,
   });
   expect(await db.select().from(user)).toHaveLength(0);
+  // The sign-in code row names the email in its identifier.
+  const leftovers = await db.select().from(verification);
+  expect(leftovers.filter((row) => row.identifier.includes(EMAIL))).toEqual([]);
   await expectFreshStart(page, firstLesson);
 });
 

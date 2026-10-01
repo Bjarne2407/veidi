@@ -2,7 +2,7 @@
 import { expect, type Page } from "@playwright/test";
 
 import { expectNoSeriousViolations } from "./axe";
-import { latestMailCode } from "./server-log";
+import { mailCodes } from "./server-log";
 import { answerCard, currentStep, lessonOneIds } from "./session";
 
 /**
@@ -47,23 +47,17 @@ export async function playLessonOne(page: Page): Promise<void> {
 }
 
 /**
- * Types the newest code mailed to this address. Waits for a code other than `previous`, so a
- * second sign-in does not reuse the first one.
+ * Fills the email on the screen showing the email field, clicks "Send code" and types the code
+ * mailed for that click. Mails logged before the click are older sign-ins and are ignored.
  */
-export async function enterMailedCode(
-  page: Page,
-  email: string,
-  previous?: string,
-): Promise<string> {
+export async function signInWithCode(page: Page, email: string): Promise<string> {
+  await page.getByLabel("Email").fill(email);
+  const before = mailCodes(email).length;
+  await page.getByRole("button", { name: "Send code" }).click();
   await expect(page.getByLabel("6-digit code")).toBeVisible();
   await expectNoSeriousViolations(page);
-  await expect
-    .poll(() => {
-      const code = latestMailCode(email);
-      return code !== previous ? code : undefined;
-    })
-    .toMatch(/^\d{6}$/);
-  const code = latestMailCode(email) ?? "";
+  await expect.poll(() => mailCodes(email).length).toBeGreaterThan(before);
+  const code = mailCodes(email)[before] ?? "";
   await page.getByLabel("6-digit code").fill(code);
   return code;
 }
@@ -79,8 +73,6 @@ export async function saveWithCode(
   expect(phrases).toBeGreaterThan(1);
   await expectNoSeriousViolations(page);
 
-  await page.getByLabel("Email").fill(email);
-  await page.getByRole("button", { name: "Send code" }).click();
-  const code = await enterMailedCode(page, email);
+  const code = await signInWithCode(page, email);
   return { phrases, code };
 }

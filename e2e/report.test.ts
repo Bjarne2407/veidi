@@ -1,13 +1,14 @@
-import { expect, type Page, test } from "@playwright/test";
+import { type BrowserContextOptions, expect, type Page, test } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
 import { clientEnv } from "@/client/env";
 import { db } from "@/server/db/client";
 import { report, user } from "@/server/db/schema";
 
+import { adminContext, createAdmin } from "./admin";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
-import { answerCard, cardItemId, nextCard } from "./session";
+import { answerCard, cardItemId, nextCard, phraseOf } from "./session";
 
 const NOTE = "the Estonian here is wrong";
 
@@ -28,8 +29,12 @@ async function sendReport(page: Page, label: string): Promise<void> {
   await expect(sheet).toBeHidden();
 }
 
-test("a report sent from an answer sheet is stored with the phrase", async ({ page }) => {
+test("a report sent from an answer sheet is stored with the phrase and shows in the admin inbox", async ({
+  page,
+  browser,
+}) => {
   await freshDatabase();
+  await createAdmin();
   await page.goto("/");
   await page.getByRole("button", { name: "Start" }).click();
   await page.getByRole("button", { name: "Practice these" }).click();
@@ -67,6 +72,26 @@ test("a report sent from an answer sheet is stored with the phrase", async ({ pa
     context: { itemId, path: "/session", appVersion: clientEnv.NEXT_PUBLIC_COMMIT },
   });
   expect(stored?.context.mode).toBe(step === "typing" ? "produce" : step);
+
+  // The learner is not an admin: the inbox does not reveal itself to them.
+  const refused = await page.goto("/admin/reports");
+  expect(refused?.status()).toBe(404);
+
+  // The admin, in their own browser, finds the report with its note and the phrase.
+  const phrase = phraseOf(itemId);
+  const adminSide = await adminContext(browser, test.info().project.use as BrowserContextOptions);
+  try {
+    const inbox = await adminSide.newPage();
+    await inbox.goto("/admin/reports");
+    await expect(inbox.getByRole("heading", { name: "Reports" })).toBeVisible();
+    const row = inbox.getByRole("listitem").filter({ hasText: NOTE });
+    await expect(row).toHaveCount(1);
+    await expect(row).toContainText(phrase);
+    await expect(row).toContainText("Translation is wrong");
+    await expectNoSeriousViolations(inbox);
+  } finally {
+    await adminSide.close();
+  }
 });
 
 test("the Report a mistake link on home stores a report with no phrase", async ({ page }) => {

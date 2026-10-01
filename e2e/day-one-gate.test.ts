@@ -5,7 +5,7 @@ import { exportResponseSchema } from "@/contracts/api";
 import { db } from "@/server/db/client";
 import { event } from "@/server/db/schema";
 
-import { enterMailedCode } from "./accounts";
+import { signInWithCode } from "./accounts";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
 import { answerCard, nextCard } from "./session";
@@ -22,6 +22,38 @@ async function untilNextFourAm(page: Page): Promise<number> {
     next.setHours(4, 0, 0, 0);
     if (next <= now) next.setDate(next.getDate() + 1);
     return next.getTime() - now.getTime();
+  });
+}
+
+// Events the browser still holds for the server: the outbox of every queue database (src/client/queue.ts).
+async function eventsInOutbox(page: Page): Promise<number> {
+  return page.evaluate(async () => {
+    const queues = (await indexedDB.databases()).filter((entry) =>
+      entry.name?.startsWith("veidi-queue-"),
+    );
+    let waiting = 0;
+    for (const { name } of queues) {
+      const opened = await new Promise<IDBDatabase>((resolve, reject) => {
+        const request = indexedDB.open(name ?? "");
+        request.onsuccess = () => {
+          resolve(request.result);
+        };
+        request.onerror = () => {
+          reject(new Error(`could not open ${name ?? ""}`));
+        };
+      });
+      waiting += await new Promise<number>((resolve, reject) => {
+        const request = opened.transaction("outbox").objectStore("outbox").count();
+        request.onsuccess = () => {
+          resolve(request.result);
+        };
+        request.onerror = () => {
+          reject(new Error("could not count the outbox"));
+        };
+      });
+      opened.close();
+    }
+    return waiting;
   });
 }
 
@@ -44,6 +76,9 @@ test("a guest may try for a day, then every learning screen is a gate until they
   await freshDatabase();
   // Time keeps running (the app's sync and animations use timers); only the date moves later.
   await page.clock.install();
+  // A run just before the device's 4 am would cross the rollover during day one: go past it first.
+  const untilRollover = await untilNextFourAm(page);
+  if (untilRollover < 3 * MINUTE) await page.clock.fastForward(untilRollover + MINUTE);
 
   // Day one: one card, then End session early leads to the skippable save prompt (P5).
   await page.goto("/");
@@ -59,7 +94,9 @@ test("a guest may try for a day, then every learning screen is a gate until they
   await expect(page.getByRole("button", { name: /^Start/ })).toBeVisible();
 
   // Events made after the jump would be refused as coming from the future: sync them first.
-  await expect.poll(eventsOnServer).toBeGreaterThan(1);
+  // Sync waits a second after the last event, so wait until the outbox is empty, then count.
+  await expect.poll(() => eventsInOutbox(page), { intervals: [250, 500, 1000] }).toBe(0);
+  expect(await eventsOnServer()).toBeGreaterThan(1);
   const events = await eventsOnServer();
 
   // A minute before the next 4 am it is still day one; a minute after, it is not.
@@ -103,9 +140,7 @@ test("a guest may try for a day, then every learning screen is a gate until they
   await expectNoSeriousViolations(page);
 
   // Signing up from the gate lets the guest back in on day two.
-  await page.getByLabel("Email").fill(EMAIL);
-  await page.getByRole("button", { name: "Send code" }).click();
-  await enterMailedCode(page, EMAIL);
+  await signInWithCode(page, EMAIL);
   await expect(page.getByRole("heading", { name: "Tere tagasi!" })).toBeVisible();
   await expect(page.getByRole("button", { name: /^Start/ })).toBeVisible();
 });
