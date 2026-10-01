@@ -1,0 +1,150 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { createSessionController, type SessionController } from "@/client/session-controller";
+import { kannel } from "@/client/sound";
+import type { UseProgress } from "@/client/use-progress";
+import { dayKey } from "@/domain/days";
+import { newSession } from "@/domain/planner";
+import { emptyState } from "@/domain/reducer";
+
+import { CONTENT } from "../_learner/content";
+import { deviceOffsetMin } from "../_learner/save-gate";
+import { SessionLoop } from "./session-loop";
+
+const push = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => "/session" }));
+vi.mock("@/client/session-controller", () => ({ createSessionController: vi.fn() }));
+vi.mock("@/client/sound", () => ({
+  kannel: { playChord: vi.fn(), unlock: vi.fn() },
+  setSoundEnabled: vi.fn(),
+}));
+
+const IPHONE_SAFARI =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
+const SHEET = { name: "Put Veidi on your home screen" } as const;
+const BUD = { left: 12, top: 20, width: 34, height: 34 };
+const LESSON = CONTENT.units[0]?.lessons[0];
+
+// One lesson to practise, then the end. No shadowing lines, so the summary follows directly.
+function oneStep(): SessionController {
+  let done = false;
+  const now = Date.now();
+  // Practised today, so the streak after the session is one day.
+  const state = {
+    ...emptyState(),
+    days: { [dayKey(now, deviceOffsetMin(now))]: { practiceMs: 60_000, fresh: 0 } },
+  };
+  return {
+    current: () => (done || !LESSON ? null : { kind: "lesson", lesson: LESSON }),
+    completeLesson: () => {
+      done = true;
+    },
+    session: () => ({ ...newSession(Date.now(), 10), lessons: [] }),
+    progress: () => state,
+    events: () => [],
+  } as unknown as SessionController;
+}
+
+const progress = { state: emptyState(), isLoaded: true, record: vi.fn() } as unknown as UseProgress;
+
+const animate = vi.fn();
+let finish: () => void = () => undefined;
+
+function mockMotion(reduce: boolean) {
+  // Only the reduced-motion query matches: the app is not installed (display-mode: standalone).
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: reduce && query.includes("reduced-motion"),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  vi.mocked(createSessionController).mockImplementation(oneStep);
+  vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
+  vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => undefined);
+  vi.spyOn(navigator, "userAgent", "get").mockReturnValue(IPHONE_SAFARI);
+  vi.spyOn(SVGSVGElement.prototype, "getBoundingClientRect").mockReturnValue({
+    ...BUD,
+    right: BUD.left + BUD.width,
+    bottom: BUD.top + BUD.height,
+    x: BUD.left,
+    y: BUD.top,
+    toJSON: () => ({}),
+  });
+  animate.mockReset();
+  animate.mockImplementation(() => ({
+    finished: new Promise<void>((resolve) => {
+      finish = resolve;
+    }),
+    cancel: vi.fn(),
+  }));
+  Object.defineProperty(HTMLElement.prototype, "animate", {
+    configurable: true,
+    writable: true,
+    value: animate,
+  });
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  vi.clearAllMocks();
+  Reflect.deleteProperty(HTMLElement.prototype, "animate");
+});
+
+function toSummary() {
+  render(<SessionLoop progress={progress} minutes={10} isGuest={false} />);
+  fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
+}
+
+describe("session end flight", () => {
+  it("flies the bud from the meter, holds today's state until it lands, then plays the chord once", async () => {
+    mockMotion(false);
+    toSummary();
+    const flyer = document.querySelector<HTMLElement>("[data-flyer]");
+    expect(flyer).not.toBeNull();
+    expect(flyer?.style.left).toBe("12px");
+    expect(flyer?.style.top).toBe("20px");
+    expect(screen.getByText("Here comes today's petal.")).toBeTruthy();
+    expect(screen.queryByRole("dialog", SHEET)).toBeNull();
+    expect(kannel.playChord).not.toHaveBeenCalled();
+
+    await act(async () => {
+      finish();
+      await Promise.resolve();
+    });
+    expect(document.querySelector("[data-flyer]")).toBeNull();
+    expect(screen.getByText("Today's petal. 6 more for a full week.")).toBeTruthy();
+    expect(kannel.playChord).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("dialog", SHEET)).toBeTruthy();
+  });
+
+  it("shows today's state and the install sheet at once under reduced motion, and still plays the chord once", async () => {
+    mockMotion(true);
+    toSummary();
+    expect(document.querySelector("[data-flyer]")).toBeNull();
+    expect(animate).not.toHaveBeenCalled();
+    expect(screen.getByText("Today's petal. 6 more for a full week.")).toBeTruthy();
+    expect(kannel.playChord).toHaveBeenCalledTimes(1);
+    expect(await screen.findByRole("dialog", SHEET)).toBeTruthy();
+  });
+
+  it("gives Keep going its own flight from the next round's meter", async () => {
+    mockMotion(false);
+    toSummary();
+    await act(async () => {
+      finish();
+      await Promise.resolve();
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Not now" }));
+    fireEvent.click(screen.getByRole("button", { name: /Keep going/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
+    expect(document.querySelector("[data-flyer]")).not.toBeNull();
+    expect(animate).toHaveBeenCalledTimes(2);
+  });
+});

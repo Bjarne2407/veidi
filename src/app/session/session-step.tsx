@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type Ref, useState } from "react";
 
 import { ExerciseScreen } from "@/components/exercise/exercise-screen";
 import { ReportSheet } from "@/components/report/report-sheet";
@@ -24,6 +24,8 @@ interface SessionStepProps {
   /** The flower meter's value, 0 to 1. */
   progress: number;
   onEnd: () => void;
+  /** The flower meter's bud, for the summary flight. */
+  budRef?: Ref<SVGSVGElement>;
 }
 
 function StepBody({ activity, item, run }: Pick<SessionStepProps, "activity" | "item" | "run">) {
@@ -40,7 +42,15 @@ function StepBody({ activity, item, run }: Pick<SessionStepProps, "activity" | "
 }
 
 /** One activity under the top bar. */
-export function SessionStep({ activity, item, run, minutes, progress, onEnd }: SessionStepProps) {
+export function SessionStep({
+  activity,
+  item,
+  run,
+  minutes,
+  progress,
+  onEnd,
+  budRef,
+}: SessionStepProps) {
   const [reporting, setReporting] = useState(false);
   const online = useOnline();
   return (
@@ -51,6 +61,7 @@ export function SessionStep({ activity, item, run, minutes, progress, onEnd }: S
           minutes={minutes}
           offline={!online}
           onEnd={onEnd}
+          {...(budRef ? { budRef } : {})}
           onReport={() => {
             setReporting(true);
           }}

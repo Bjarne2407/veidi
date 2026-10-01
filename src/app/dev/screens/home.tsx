@@ -64,11 +64,11 @@ function SettingsDemo() {
 }
 
 function FlightDemo() {
-  const meterRef = useRef<HTMLDivElement>(null);
+  const budRef = useRef<SVGSVGElement>(null);
   const [run, setRun] = useState(0);
   const [flightFrom, setFlightFrom] = useState<FlightRect | undefined>();
   const replay = () => {
-    const bud = meterRef.current?.querySelector("svg");
+    const bud = budRef.current;
     if (bud) {
       const { left, top, width, height } = bud.getBoundingClientRect();
       setFlightFrom({ left, top, width, height });
@@ -77,8 +77,8 @@ function FlightDemo() {
   };
   return (
     <>
-      <div ref={meterRef} className="flex items-center gap-3 p-4">
-        <FlowerMeter progress={1} />
+      <div className="flex items-center gap-3 p-4">
+        <FlowerMeter progress={1} budRef={budRef} />
         <Button onClick={replay}>Replay</Button>
       </div>
       <SessionSummary

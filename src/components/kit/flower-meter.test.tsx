@@ -86,3 +86,14 @@ describe("FlowerMeter", () => {
     expect(blooming()).toEqual([]);
   });
 });
+
+describe("FlowerMeter bud", () => {
+  it("hands its bud svg to budRef so the summary can fly from it", () => {
+    mockMotion(false);
+    const budRef = vi.fn();
+    const { container } = render(<FlowerMeter progress={0.5} budRef={budRef} />);
+    const bud = container.querySelector("svg");
+    expect(bud).not.toBeNull();
+    expect(budRef).toHaveBeenCalledWith(bud);
+  });
+});

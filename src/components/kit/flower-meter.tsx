@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { useState } from "react";
+import { type Ref, useState } from "react";
 
 import { FlowerPetals } from "@/components/kit/flower-petals";
 import { useReducedMotion } from "@/components/kit/use-reduced-motion";
@@ -12,6 +12,8 @@ interface FlowerMeterProps {
   /** Session progress, 0 to 1. Out-of-range values are clamped. */
   progress: number;
   className?: string;
+  /** The bud's svg, for the summary flight to start from. */
+  budRef?: Ref<SVGSVGElement>;
 }
 
 /** Open petals for a progress. The epsilon keeps 3/7 * 7 (2.9999...) from rounding down. */
@@ -20,7 +22,7 @@ function openPetals(p: number) {
 }
 
 /** The session meter: a stem that grows with a 7-petal bud at its end. */
-export function FlowerMeter({ progress, className }: FlowerMeterProps) {
+export function FlowerMeter({ progress, className, budRef }: FlowerMeterProps) {
   const reduced = useReducedMotion();
   const p = Number.isFinite(progress) ? Math.min(1, Math.max(0, progress)) : 0;
   const open = openPetals(p);
@@ -51,6 +53,7 @@ export function FlowerMeter({ progress, className }: FlowerMeterProps) {
         />
       </div>
       <svg
+        ref={budRef}
         viewBox="0 0 40 40"
         aria-hidden="true"
         className="size-[34px] flex-none overflow-visible"
