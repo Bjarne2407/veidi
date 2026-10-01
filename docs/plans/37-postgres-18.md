@@ -1,6 +1,6 @@
 # 37 postgres-18
 
-Wave 7 · depends on every other open plan being merged · lane `tooling` · branch `pr/37-postgres-18` · coder `sonnet`
+Wave 7 · runs after every other lead of the 2026-10-01 day run has finished (30 to 36, C9); does not wait on 19 or 38 · lane `tooling` · branch `pr/37-postgres-18` · coder `sonnet`
 
 ## Goal
 
@@ -13,7 +13,10 @@ This plan wipes every local database. The new image needs a new volume,
 and the container is shared by every worktree (B7), the main checkout's
 database included, which Bjarne's `pnpm dev` uses. It starts only when
 no lead uses the container, after the orchestrator has told Bjarne and he
-has stopped `pnpm dev`.
+has stopped `pnpm dev`. Between step 3 and the merge, no other checkout
+may run `docker compose up`, `pnpm db:up` or `scripts/dev-db.sh`: main's
+compose file still says 17 and would recreate the container on the new
+volume, where 17 refuses the 18 data directory.
 
 ## Owns
 
@@ -37,7 +40,7 @@ has stopped `pnpm dev`.
 ## Steps
 
 1. Preconditions, before any change: `herdr agent list` shows no `lead*`
-   agent, `docker compose ps` shows the one `veidi-postgres-1` container,
+   agent other than this plan's own (`lead37`), `docker compose ps` shows the one `veidi-postgres-1` container,
    and the orchestrator has told Bjarne that his local data goes and he
    has stopped `pnpm dev` on port 3000 → verify: the three outputs and
    Bjarne's OK, quoted, in the PR body. Without his OK, stop here and
@@ -56,29 +59,38 @@ has stopped `pnpm dev`.
    server_version'` starts with `18.`; `docker compose exec -T postgres
    psql -U veidi -d veidi -tAc 'show data_directory'` prints
    `/var/lib/postgresql/18/docker`.
-4. Databases back: `bash scripts/dev-db.sh` in this plan's worktree and,
-   from the main checkout, `bash scripts/dev-db.sh` again (it creates and
-   migrates `veidi`) → verify: both print `(migrated)`; `\l` lists
-   `veidi` and this worktree's database and nothing older.
+4. This worktree's database back: `bash scripts/dev-db.sh` in this
+   plan's worktree only (never from the main checkout or another
+   worktree before the merge, see Goal) → verify: it prints
+   `(migrated)` once; `docker compose exec -T postgres psql -U veidi -d
+   veidi -tAc "select datname from pg_database where datname like
+   'veidi%' order by 1"` lists `veidi` (the image's `POSTGRES_DB`, still
+   empty) and this worktree's database, nothing else.
 5. Tests on 18: `pnpm test:int` and the full e2e suite (`pnpm build &&
    pnpm exec playwright test`) in this worktree, then `bash
    scripts/ci-local.sh` → verify: all green, outputs in the PR body; the
    PR's CI shows `postgres:18-alpine` in the service setup log and is
    green.
-6. Bjarne's invite again: the PR body gives him the line from the night
-   report to run in the main checkout after the merge:
+6. After the merge, in this order, the PR body gives Bjarne (or the
+   orchestrator, if Bjarne asks it to) the main checkout's steps: (a) `git
+   pull --ff-only`, so the main checkout has the 18 compose file; (b)
+   `bash scripts/dev-db.sh`, which migrates the main checkout's `veidi`
+   database (verify: it prints `(migrated)`, and `docker compose exec -T
+   postgres psql -U veidi -d veidi -tAc 'show server_version'` starts
+   with `18.`); (c) the invite line from the night report:
    `docker compose exec -T postgres psql -U veidi -d veidi -c "insert into
    invite (code, label) values ('bjarne', 'me')"`, then
    http://localhost:3000/invite/bjarne and a fresh guest (his old local
-   progress is gone; production is unaffected) → verify: the line is in
-   the PR body, word for word.
+   progress is gone; production is unaffected) → verify: (a), (b) and
+   (c) are in the PR body, word for word and in that order.
 
 ## Done when
 
 - Local and CI run Postgres 18; the data directory is
   `/var/lib/postgresql/18/docker` on the `veidi_postgres-data` volume.
 - `pnpm test:int`, the full e2e suite and `ci-local.sh` are green on 18.
-- Bjarne knows his local data is gone and has the invite line.
+- Bjarne knows his local data is gone and has the post-merge steps
+  (pull, `dev-db.sh` in the main checkout, the invite line).
 - CI green; the four-lens review has no blocking findings.
 
 ## Commits

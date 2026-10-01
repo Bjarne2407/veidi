@@ -113,6 +113,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 35 | [no-db-secret](35-no-db-secret.md) | 28 | server |
 | 36 | [dev-commands](36-dev-commands.md) | nothing | tooling |
 | 37 | [postgres-18](37-postgres-18.md) | every other open plan merged | tooling |
+| 37 | [postgres-18](37-postgres-18.md) | every other day-run lead finished (30 to 36, C9); not 19 or 38 | tooling |
 | C1–C8 | [content lane](C-content.md) | 00, 02 | content |
 
 ## Rules for every plan
