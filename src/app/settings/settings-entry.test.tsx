@@ -9,7 +9,14 @@ import { addDaysKey, dayKey } from "@/domain/days";
 import { emptyState } from "@/domain/reducer";
 
 import { deviceOffsetMin, GATE_TITLE, isGateDue } from "../_learner/save-gate";
-import { hookValue, progressOf, SAVED, SIGN_OUT_OK, tapLogOut } from "./settings-entry.fixtures";
+import {
+  hookValue,
+  progressOf,
+  SAVED,
+  sessionOf,
+  SIGN_OUT_OK,
+  tapLogOut,
+} from "./settings-entry.fixtures";
 
 // Hoisted, so the factories keep the same mocks across vi.resetModules().
 const m = vi.hoisted(() => ({
@@ -176,6 +183,28 @@ describe("settings route", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Delete my account/ }));
     expect(screen.getByText("Delete your account?")).toBeTruthy();
+  });
+
+  it("clears the signed-in user's device data after the delete dialog is confirmed", async () => {
+    signedIn(SAVED);
+    m.getSession.mockResolvedValue(sessionOf("u1"));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((_url: string, init?: RequestInit) =>
+        Promise.resolve(
+          init?.method === "DELETE"
+            ? Response.json({ isDeleted: true })
+            : Response.json({ minutes: 10, retention: 0.9 }),
+        ),
+      ),
+    );
+    render(<SettingsEntry />);
+    fireEvent.click(screen.getByRole("button", { name: /Delete my account/ }));
+    fireEvent.click(screen.getAllByRole("button", { name: /Delete my account/ }).at(-1)!);
+    await waitFor(() => {
+      expect(m.calls).toEqual(["clear:u1", "replace:/"]);
+    });
+    expect(m.clearLocalData).toHaveBeenCalledWith("u1");
   });
 
   it("goes home when nobody is signed in", () => {

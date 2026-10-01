@@ -182,7 +182,7 @@ interface SettingsScreenProps {
 function SettingsScreen({ userId, account }: SettingsScreenProps) {
   const { minutes, setMinutes } = useMinutes();
   const { settings, update } = useDeviceSettings();
-  const remove = useDeleteAccount();
+  const remove = useDeleteAccount(userId);
   const logOut = useLogOut(userId);
   const theme = settings.theme === "system" ? undefined : settings.theme;
   return (
