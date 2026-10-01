@@ -4,7 +4,14 @@ import {
   type PostEventsResponse,
 } from "@/contracts/api";
 import { requireSession } from "@/server/auth/guard";
-import { errorResponse, hasFutureEvent, insertEvents, listEvents } from "@/server/events";
+import {
+  errorResponse,
+  hasFutureEvent,
+  hasLongRef,
+  insertEvents,
+  listEvents,
+} from "@/server/events";
+import { MAX_EVENTS_BODY_BYTES, readJsonBodyOfAnyType } from "@/server/read-json-body";
 
 export const dynamic = "force-dynamic";
 
@@ -26,15 +33,15 @@ export async function POST(req: Request): Promise<Response> {
   if (!claimed) return errorResponse(400, "bad_request");
   if (claimed !== user.id) return errorResponse(409, "conflict");
 
-  // text() then parse: the keepalive flush is sent as text/plain.
-  let body: unknown;
-  try {
-    body = JSON.parse(await req.text());
-  } catch {
-    return errorResponse(400, "bad_request");
-  }
+  // Any content type: the keepalive flush is sent as text/plain.
+  const body = await readJsonBodyOfAnyType(req, MAX_EVENTS_BODY_BYTES);
+  if (body instanceof Response) return body;
   const parsed = postEventsRequestSchema.safeParse(body);
-  if (!parsed.success || hasFutureEvent(parsed.data.events, Date.now())) {
+  if (
+    !parsed.success ||
+    hasLongRef(parsed.data.events) ||
+    hasFutureEvent(parsed.data.events, Date.now())
+  ) {
     return errorResponse(400, "bad_request");
   }
 

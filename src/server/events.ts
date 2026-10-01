@@ -17,6 +17,15 @@ export function hasFutureEvent(events: PostEventsRequest["events"], now: number)
   return events.some((e) => e.at > now + MAX_FUTURE_MS);
 }
 
+// The contract's id pattern has no maximum length. The longest real ref is 12 characters
+// (u12-dialogue; sound tags are shorter), so 64 leaves room for new content.
+const MAX_REF_LENGTH = 64;
+
+// True when any event's ref is longer than a content id can be.
+export function hasLongRef(events: PostEventsRequest["events"]): boolean {
+  return events.some((e) => e.ref.length > MAX_REF_LENGTH);
+}
+
 // One statement. Ids already stored are skipped; returns how many rows were new.
 // userId comes from the session, offsetMin is stored as the client sent it (A15).
 export async function insertEvents(
