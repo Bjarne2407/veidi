@@ -15,7 +15,8 @@ The small UI answers Bjarne gave on 2026-10-01 for questions plans 17, 18,
 `src/components/exercise/lesson-intro.tsx` (grammar-note tables),
 `src/components/exercise/dictation-card.tsx`, `typing-card.tsx`,
 `prompt-panel.tsx` and `answer-box.tsx` (the compact state and focus
-only), `src/components/kit/audio-button.tsx` (a 56 px size only),
+only), `src/components/kit/audio-button.tsx` (a 56 px size and keeping focus
+off the button on press only),
 `src/app/_learner/penguin-talk.ts` (`homePenguinWords`, the length
 filter), `src/components/kit/live-penguin.tsx` (bubble wrap only), `e2e/axe.ts` (the minutes-option exclusion only),
 `src/app/admin/admin-nav.tsx` (the two links and the wrap only), and the
@@ -48,18 +49,26 @@ tests next to each.
    `.claude/review-assets/27-ui-follow-ups/`.
 5. Dictation: on a phone, while its answer box has focus, the prompt
    panel switches to round 5's `.compact` row (label left, 56 px play and
-   "slow" right); other typed exercises keep the tall panel → verify: tests that a dictation card on a phone-width viewport compacts
+   "slow" right). Play and "slow" in the compact row don't take focus
+   from the answer box (`onMouseDown` + `preventDefault`, as
+   `CheckBar` does), so a tap doesn't close the keyboard or swap the
+   panel back under the finger; other typed exercises keep the tall
+   panel → verify: tests that a dictation card on a phone-width viewport compacts
    on focus and expands on blur, that the same card at desktop width stays
    tall on focus, and that a plain `TypingCard` (the translate card, in
    `typing-card.test.tsx`) stays tall on focus on a phone, so the compact
    state can't leak from the shared `TypingCard`/`AnswerBox` code to
-   other typed exercises; screenshot of the compact state.
+   other typed exercises, and that with the box focused on a phone
+   width, pressing Play leaves the box focused, the panel compact and
+   the clip playing; screenshot of the compact state.
 6. Home penguin: in `homePenguinWords`, drop phrases over about 20
    characters from the pool before the last-10 slice, and fall back to
    `PENGUIN_WORDS` when the filtered pool is empty; the bubble may wrap at
    the screen edge → verify: tests for a mixed pool (only short phrases
    come back), an all-long pool (falls back to `PENGUIN_WORDS`, never
-   `[]`), and that the slice still keeps the latest 10; screenshot at
+   `[]`), and that a pool of more than 10 short phrases followed by 10
+   or more long ones returns the latest 10 short ones, in order (fails if
+   the slice runs before the filter); screenshot at
    375 px.
 7. Admin nav: `LINKS` in `admin-nav.tsx` gains "Analytics"
    (`/admin/analytics`) and "Content" (`/admin/content`) after "Users",
