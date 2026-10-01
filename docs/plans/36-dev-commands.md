@@ -2,6 +2,9 @@
 
 Wave 7 · depends on nothing · lane `tooling` · branch `pr/36-dev-commands` · coder `sonnet`
 
+This file lands through a docs PR on its own; the files under Owns are
+created by the implementation PR on `pr/36-dev-commands`.
+
 ## Goal
 
 Two short commands for local work, asked by Bjarne in his hosting
@@ -48,7 +51,11 @@ the lead renames them.
   worktree, so stopping it breaks every running lead and test. The
   script counts the **existing** worktrees other than the main checkout
   (the first `worktree` entry of `git worktree list --porcelain`).
-  Entries marked `prunable` (their directory is gone) don't count. If at
+  Entries with a `prunable` line (their directory is gone) don't count;
+  git prints a reason after the word (`prunable gitdir file points to
+  non-existent location`), so the match is on the `prunable` prefix,
+  never on the bare word as the whole line. A record starts at a
+  `worktree` line and ends at a blank line or at end of input. If at
   least one other worktree exists, it prints their paths and exits 1
   without touching Docker, unless called with `--force`. With none, or
   with `--force`, it runs `docker compose stop` exactly once (stop,
@@ -56,7 +63,9 @@ the lead renames them.
   `--dry-run` prints what it would do and runs no `docker` command, and
   it wins over `--force` in either order (`--dry-run --force` prints
   "would stop", exits 0 and calls nothing). If `docker compose stop`
-  fails, the script exits non-zero. It
+  fails, the script exits non-zero. An unknown argument (for example
+  `--dry-rn`) prints a usage line and exits 2 without calling `docker`.
+  It
   keys on existing worktrees, not on live database connections, so
   while any worktree is left (for example `.claude/worktrees/19-hosting`)
   `--force` is the expected way to stop; the refusal message says so.
@@ -69,10 +78,14 @@ the lead renames them.
   (one checkout) and in a lead's worktree (many). No temporary git
   repos (signed commits would hang on 1Password). An input without a
   first `worktree` entry (no main checkout) exits non-zero without
-  calling `docker`.
+  calling `docker`. When the list comes from the variable, the script
+  prints one line saying so, so a leaked export is visible.
 - Parsing is line-wise and quoted (`while IFS= read -r line`), no
   `eval`; paths are data, printed with `printf '%s\n'`, never spliced
   into a command string.
+- The script must run on macOS's `/bin/bash` 3.2 as well as bash 5 in
+  CI: no `mapfile`, no `declare -A`, and no bare expansion of an empty
+  array under `set -u` (it aborts with "unbound variable" on 3.2 only).
 - The script runs `docker` from `PATH`, so the test runs it with an
   explicit `env` for the child (`PATH: <stubDir>:/usr/bin:/bin` plus the
   fixture variable), where `<stubDir>` holds a stub `docker` that appends
@@ -96,7 +109,11 @@ the lead renames them.
    line → verify: `pnpm exec vitest run scripts/dev-down.test.ts` green
    with these behavior-named cases, each asserting the exit code, the
    printed paths (not a full-output snapshot) and the stub's recorded
-   calls:
+   calls. Fixtures are copied from real `git worktree list --porcelain`
+   output: `worktree`, `HEAD` and `branch` (or `detached`) lines, blank
+   lines between entries, and `prunable` with git's reason text. At
+   least one refusing fixture has a `detached` entry and ends without a
+   trailing newline.
    - "refuses and lists the worktrees when another worktree exists":
      fixture with main plus one worktree, no flags → exit 1, the path
      printed, the output contains `--force`, the stub never called.
@@ -108,7 +125,8 @@ the lead renames them.
      `compose stop`.
    - "stops with --force when only the main checkout exists" → same as
      above.
-   - "ignores prunable worktrees": main plus one `prunable` entry, no
+   - "ignores prunable worktrees": main plus one entry with
+     `prunable gitdir file points to non-existent location`, no
      flags → exit 0, stub called once; and main plus one live and one
      `prunable` worktree, no flags → exit 1, only the live path printed,
      the stub never called.
@@ -119,14 +137,18 @@ the lead renames them.
      --dry-run` → exit 0, "would stop" printed, the stub never called.
    - "fails when docker compose stop fails": main-only fixture, the stub
      exits non-zero → the script exits non-zero, the stub called once.
+   - "rejects an unknown flag": main-only fixture with `--dry-rn` →
+     exit 2, the stub never called.
    - "refuses input without a main checkout": a non-empty fixture with
      no `worktree` line → exit non-zero, the stub never called.
    - "treats paths as data": a fixture path with a space,
      `$(touch <tmpdir>/pwned)` and a backtick variant prints unchanged,
-     and the marker file does not exist afterwards.
-   The test fails before the script exists (show the red run) and passes
-   after. Also run `bash scripts/dev-down.sh --dry-run` in the lead's
-   worktree and paste its output (it lists the existing worktrees,
+     and the marker file does not exist afterwards; the same fixture
+     with `--force` → exit 0, the stub recorded exactly `compose stop`,
+     and the marker file still does not exist.
+   The test fails before the script exists and passes after; the red
+   run and the green run go into the PR body. Also run `bash scripts/dev-down.sh --dry-run` in the lead's
+   worktree and paste its output into the PR body (it lists the existing worktrees,
    including the lead's own path, stops nothing and exits 1 because other
    worktrees exist). The real container is never stopped during the run:
    other leads use it.
