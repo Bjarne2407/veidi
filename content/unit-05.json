@@ -177,15 +177,6 @@
           "words": ["see", "kott", "olema", "väga", "suur"]
         },
         {
-          "id": "u05-3-02",
-          "et": "See on odav.",
-          "en": "It's cheap.",
-          "cloze": "odav",
-          "hint": "cheap",
-          "tags": ["g:adjectives-basic", "t:shopping"],
-          "words": ["see", "olema", "odav"]
-        },
-        {
           "id": "u05-3-03",
           "et": "See on liiga kallis.",
           "en": "It's too expensive.",
@@ -203,6 +194,15 @@
           "hint": "old",
           "tags": ["g:adjectives-basic", "t:shopping"],
           "words": ["mina", "telefon", "olema", "vana"]
+        },
+        {
+          "id": "c05-3-08",
+          "et": "See jope on soe.",
+          "en": "This jacket is warm.",
+          "cloze": "soe",
+          "hint": "warm",
+          "tags": ["g:adjectives-basic", "t:clothes-colours"],
+          "words": ["see", "jope", "olema", "soe"]
         },
         {
           "id": "c05-2-03",
@@ -241,6 +241,15 @@
           "hint": "small",
           "tags": ["g:adjectives-basic", "t:shopping"],
           "words": ["see", "olema", "väike", "aga", "hea"]
+        },
+        {
+          "id": "c05-3-04",
+          "et": "Valge särk on liiga väike.",
+          "en": "The white shirt is too small.",
+          "cloze": "Valge",
+          "hint": "white",
+          "tags": ["g:adjectives-basic", "t:clothes-colours"],
+          "words": ["valge", "särk", "olema", "liiga", "väike"]
         },
         {
           "id": "c05-2-06",
@@ -354,15 +363,6 @@
           "words": ["punane", "kleit", "olema", "väga", "ilus"]
         },
         {
-          "id": "c05-3-04",
-          "et": "Valge särk on liiga väike.",
-          "en": "The white shirt is too small.",
-          "cloze": "Valge",
-          "hint": "white",
-          "tags": ["g:adjectives-basic", "t:clothes-colours"],
-          "words": ["valge", "särk", "olema", "liiga", "väike"]
-        },
-        {
           "id": "c05-3-05",
           "et": "Minu kingad on mustad.",
           "en": "My shoes are black.",
@@ -385,6 +385,15 @@
           "words": ["see", "sokk", "olema", "roheline"]
         },
         {
+          "id": "u05-3-02",
+          "et": "See on odav.",
+          "en": "It's cheap.",
+          "cloze": "odav",
+          "hint": "cheap",
+          "tags": ["g:adjectives-basic", "t:shopping"],
+          "words": ["see", "olema", "odav"]
+        },
+        {
           "id": "c05-3-07",
           "et": "Kollased mütsid on odavad.",
           "en": "The yellow hats are cheap.",
@@ -394,15 +403,6 @@
           "strict": true,
           "tags": ["g:adjectives-basic", "g:plural-nominative", "t:shopping"],
           "words": ["kollane", "müts", "olema", "odav"]
-        },
-        {
-          "id": "c05-3-08",
-          "et": "See jope on soe.",
-          "en": "This jacket is warm.",
-          "cloze": "soe",
-          "hint": "warm",
-          "tags": ["g:adjectives-basic", "t:clothes-colours"],
-          "words": ["see", "jope", "olema", "soe"]
         },
         {
           "id": "c05-3-09",
