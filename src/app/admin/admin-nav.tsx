@@ -8,6 +8,8 @@ const LINKS = [
   { href: "/admin", label: "Access" },
   { href: "/admin/reports", label: "Reports" },
   { href: "/admin/users", label: "Users" },
+  { href: "/admin/analytics", label: "Analytics" },
+  { href: "/admin/content", label: "Content" },
 ];
 
 const LINK =
@@ -16,7 +18,7 @@ const LINK =
 export function AdminNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Admin" className="mt-4 flex gap-1 border-b border-rule pb-2">
+    <nav aria-label="Admin" className="mt-4 flex flex-wrap gap-1 border-b border-rule pb-2">
       {LINKS.map(({ href, label }) => {
         const isActive = pathname === href;
         return (
