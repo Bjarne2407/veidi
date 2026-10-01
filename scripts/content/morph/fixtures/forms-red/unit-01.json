@@ -1,0 +1,29 @@
+{
+  "unit": 1,
+  "title": "Red: three-forms notes that differ from Vabamorf",
+  "lessons": [
+    {
+      "id": "u01-1",
+      "title": "Red: three-forms notes that differ from Vabamorf",
+      "items": [
+        {
+          "id": "f01-1-01",
+          "et": "See on raamat.",
+          "en": "This is a book.",
+          "note": "Forms: raamat, raamati, raamatut. Deliberate error: the genitive is raamatu.",
+          "tags": ["t:things"],
+          "words": ["see", "olema", "raamat"]
+        },
+        {
+          "id": "f01-1-02",
+          "et": "Käärid on siin.",
+          "en": "The scissors are here.",
+          "note": "Forms: käärid, kääride, käärisi (plural only). Deliberate error: the partitive plural is kääre or käärisid.",
+          "tags": ["t:things"],
+          "words": ["käärid", "olema", "siin"]
+        }
+      ],
+      "shadow": ["See on raamat."]
+    }
+  ]
+}

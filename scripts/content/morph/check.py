@@ -7,8 +7,15 @@ plain-text report to stdout; it never edits content/.
 
 Exits 1 when any unit has an unknown form, an unknown capitalised form that
 is not in names.txt (next to this file, one form per line), a `words` entry
-that is no base form, or a `words` entry no form of its item can have.
-Otherwise 0.
+that is no base form, a `words` entry no form of its item can have, or a
+three-forms note that differs from Vabamorf. Otherwise 0.
+
+Three-forms notes: an item's `note` holds at most one "Forms:", followed by
+one or more triples `base, genitive, partitive` separated by `;`, ending at
+the first full stop or the end of the note, e.g.
+"Forms: raamat, raamatu, raamatut; pood, poe, poodi." A plural-only noun gives
+its three plural forms and "(plural only)" right after the triple, e.g.
+"Forms: käärid, kääride, kääre (plural only)."
 
 Setup, from scripts/content/morph/:
     uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
@@ -19,13 +26,14 @@ Run, from the repo root:
 
 import argparse
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 from estnltk import Text
 from estnltk.taggers import VabamorfTagger
-from estnltk.vabamorf.morf import Vabamorf
+from estnltk.vabamorf.morf import Vabamorf, synthesize
 
 ROOT = Path(__file__).resolve().parents[3]
 CONTENT = ROOT / "content"
@@ -62,7 +70,16 @@ FAILING = [
     ("unknown_caps", "unknown capitalised forms not in names.txt"),
     ("bad_lemma", "`words` entries not a known base form"),
     ("missing", "`words` entries not matched by the item's forms"),
+    ("bad_forms", "three-forms notes that differ from Vabamorf"),
 ]
+
+# One triple of a three-forms note, see the module docstring.
+TRIPLE = re.compile(
+    r"([^\s,;()]+),\s*([^\s,;()]+),\s*([^\s,;()]+)(\s*\(plural only\))?"
+)
+# (name in the report, Vabamorf form code) for the three written forms.
+SINGULAR = [("base", "sg n"), ("genitive", "sg g"), ("partitive", "sg p")]
+PLURAL = [("base", "pl n"), ("genitive plural", "pl g"), ("partitive plural", "pl p")]
 
 
 def read_names():
@@ -127,6 +144,48 @@ def known_lemma(word):
     return _lemma_cache[word]
 
 
+def synth(base, code):
+    """All parallel forms Vabamorf synthesizes for `base`, guessing off."""
+    return sorted(set(synthesize(base, code, guess=False)))
+
+
+def check_triple(chunk):
+    """Return None if the triple matches Vabamorf, else the reason it differs."""
+    m = TRIPLE.fullmatch(chunk)
+    if not m:
+        return "malformed, expected `base, genitive, partitive`"
+    written = m.group(1, 2, 3)
+    base = written[0]
+    plural_only = m.group(4) is not None
+    if not plural_only and not any(synth(base, code) for _, code in SINGULAR):
+        if synth(base, "pl n"):
+            return "Vabamorf has no singular and the note does not say (plural only)"
+        return f"Vabamorf does not know {base}"
+    wrong = []
+    for form, (name, code) in zip(written, PLURAL if plural_only else SINGULAR):
+        variants = synth(base, code)
+        if form not in variants:
+            wrong.append(f"{name} {form}, Vabamorf: {'/'.join(variants) or 'nothing'}")
+    return "; ".join(wrong) or None
+
+
+def check_forms(iid, note, totals):
+    """Return [(item id, triple as written, reason)] for the note's wrong triples."""
+    parts = note.split("Forms:")
+    if len(parts) < 2:
+        return []
+    bad = []
+    if len(parts) > 2:
+        bad.append((iid, "Forms:", 'more than one "Forms:" in the note'))
+    for chunk in parts[1].split(".")[0].split(";"):
+        chunk = chunk.strip()
+        totals["triples"] += 1
+        reason = check_triple(chunk)
+        if reason:
+            bad.append((iid, chunk, reason))
+    return bad
+
+
 def check_unit(path, totals, listed_names):
     unit = json.loads(path.read_text(encoding="utf-8"))
     unknown = defaultdict(list)  # form -> locations
@@ -135,6 +194,7 @@ def check_unit(path, totals, listed_names):
     names = defaultdict(list)
     item_lemmas = defaultdict(set)
     item_words = {}
+    bad_forms = []
 
     for lesson in unit["lessons"]:
         for item in lesson["items"]:
@@ -142,6 +202,7 @@ def check_unit(path, totals, listed_names):
                 totals["removed"] += 1
                 continue
             item_words[item["id"]] = item["words"]
+            bad_forms += check_forms(item["id"], item.get("note", ""), totals)
 
     for loc, iid, text in segments(unit):
         totals["segments"] += 1
@@ -180,6 +241,7 @@ def check_unit(path, totals, listed_names):
     totals["unknown_caps"] += len(unknown_caps)
     totals["bad_lemma"] += len(bad_lemma)
     totals["missing"] += len(missing)
+    totals["bad_forms"] += len(bad_forms)
 
     print(f"== Unit {unit['unit']:02d} ({path.name}) ==")
 
@@ -199,6 +261,9 @@ def check_unit(path, totals, listed_names):
     print(f"-- `words` entries no analysed form of the item can have: {len(missing)}")
     for iid, w, have in missing:
         print(f"   {iid}: {w}   (item lemmas: {', '.join(have)})")
+    print(f"-- three-forms notes that differ from Vabamorf: {len(bad_forms)}")
+    for iid, triple, reason in bad_forms:
+        print(f"   {iid}: {triple}   ({reason})")
     print()
 
 
@@ -228,6 +293,8 @@ def main():
         f"({totals['listed']} of them names in names.txt), "
         f"{totals['lemmas']} `words` entries, {totals['bad_lemma']} not a known base form, "
         f"{totals['missing']} not matched by the item's forms, "
+        f"{totals['triples']} three-forms triples checked, "
+        f"{totals['bad_forms']} differ from Vabamorf, "
         f"{totals['removed']} removed items skipped, {status}"
     )
     sys.exit(1 if failing else 0)

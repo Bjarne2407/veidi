@@ -1,10 +1,10 @@
 {
   "unit": 1,
-  "title": "Green: aliases and a listed name",
+  "title": "Green: aliases, a listed name and three-forms notes",
   "lessons": [
     {
       "id": "u01-1",
-      "title": "Green: aliases and a listed name",
+      "title": "Green: aliases, a listed name and three-forms notes",
       "items": [
         {
           "id": "f01-1-01",
@@ -45,6 +45,54 @@
           "note": "Omar is in names.txt, so it is listed and does not fail.",
           "tags": ["t:people"],
           "words": ["olema", "siin"]
+        },
+        {
+          "id": "f01-1-06",
+          "et": "See on raamat.",
+          "en": "This is a book.",
+          "note": "Forms: raamat, raamatu, raamatut.",
+          "tags": ["t:things"],
+          "words": ["see", "olema", "raamat"]
+        },
+        {
+          "id": "f01-1-07",
+          "et": "Käärid on siin.",
+          "en": "The scissors are here.",
+          "note": "Vabamorf has no singular for käärid. Forms: käärid, kääride, kääre (plural only).",
+          "tags": ["t:things"],
+          "words": ["käärid", "olema", "siin"]
+        },
+        {
+          "id": "f01-1-08",
+          "et": "Muuseum on suur.",
+          "en": "The museum is big.",
+          "note": "Vabamorf has two partitives, muuseumi and muuseumit. Forms: muuseum, muuseumi, muuseumi.",
+          "tags": ["t:places"],
+          "words": ["muuseum", "olema", "suur"]
+        },
+        {
+          "id": "f01-1-09",
+          "et": "See muuseum on uus.",
+          "en": "This museum is new.",
+          "note": "The other partitive passes too. Forms: muuseum, muuseumi, muuseumit.",
+          "tags": ["t:places"],
+          "words": ["see", "muuseum", "olema", "uus"]
+        },
+        {
+          "id": "f01-1-10",
+          "et": "Püksid on uued.",
+          "en": "The trousers are new.",
+          "note": "Vabamorf files püksid under the singular püks, so words has püks. The note still gives the plural forms. Forms: püksid, pükste, pükse (plural only).",
+          "tags": ["t:things"],
+          "words": ["püks", "olema", "uus"]
+        },
+        {
+          "id": "f01-1-11",
+          "et": "Pood ja maja on siin.",
+          "en": "The shop and the house are here.",
+          "note": "Two triples in one note. Forms: pood, poe, poodi; maja, maja, maja.",
+          "tags": ["t:places"],
+          "words": ["pood", "ja", "maja", "olema", "siin"]
         }
       ],
       "shadow": ["Öö on pikk.", "Omar on siin."]
