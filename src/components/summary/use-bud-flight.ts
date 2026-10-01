@@ -18,8 +18,8 @@ interface Options {
 /**
  * Drives the summary flight. `landed` is true when today's state should show: at once
  * without a flight or under reduced motion, otherwise after the bud arrives.
- * `onLand` fires once when the bud lands, or at once under reduced motion,
- * and never after unmount.
+ * `onLand` fires once when the bud lands, or at once without a flight or under
+ * reduced motion, and never after unmount.
  */
 export function useBudFlight({ flightFrom, onLand }: Options) {
   const reduced = useReducedMotion();
@@ -40,13 +40,12 @@ export function useBudFlight({ flightFrom, onLand }: Options) {
   });
 
   useEffect(() => {
-    if (!has) return;
     const land = () => {
       if (fired.current) return;
       fired.current = true;
       onLandRef.current?.();
     };
-    if (reduced) {
+    if (!has || reduced) {
       land();
       return;
     }

@@ -73,6 +73,14 @@ describe("session loop", () => {
     expect(screen.getByRole("button", { name: "Check" })).toBeTruthy();
   });
 
+  it("has exactly one main landmark holding the top bar and the lesson", () => {
+    setup();
+    const mains = screen.getAllByRole("main");
+    expect(mains).toHaveLength(1);
+    expect(within(mains[0]!).getByRole("progressbar")).toBeTruthy();
+    expect(within(mains[0]!).getByRole("list", { name: "Phrases" })).toBeTruthy();
+  });
+
   it("puts a report flag on every phrase of the lesson, besides the top bar's", () => {
     setup();
     const phrases = screen.getByRole("list", { name: "Phrases" });

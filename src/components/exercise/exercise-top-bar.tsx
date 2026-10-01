@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { type Ref, useId } from "react";
 
 import { LeaveSessionSheet } from "@/components/exercise/leave-session-sheet";
 import { FlowerMeter } from "@/components/kit/flower-meter";
@@ -13,6 +13,8 @@ interface ExerciseTopBarProps {
   onStay?: () => void;
   onReport: () => void;
   theme?: "light" | "dark";
+  /** The flower meter's bud, for the summary flight. */
+  budRef?: Ref<SVGSVGElement>;
 }
 
 const OFFLINE_NOTE = "Your answers are kept on this device and sent when you're back online.";
@@ -40,6 +42,7 @@ export function ExerciseTopBar({
   onStay,
   onReport,
   theme,
+  budRef,
 }: ExerciseTopBarProps) {
   const noteId = useId();
   return (
@@ -57,7 +60,7 @@ export function ExerciseTopBar({
           </button>
         }
       />
-      <FlowerMeter progress={progress} />
+      <FlowerMeter progress={progress} {...(budRef ? { budRef } : {})} />
       {offline ? (
         <span
           role="status"

@@ -21,6 +21,7 @@ import { SessionEnd } from "./session-end";
 import { sessionProgress } from "./session-progress";
 import { SessionShell } from "./session-shell";
 import { SessionStep } from "./session-step";
+import { useBudRect } from "./use-bud-rect";
 
 const ITEMS = itemsById(CONTENT);
 const MINUTE_MS = 60_000;
@@ -58,10 +59,12 @@ function SessionRound({ progress, start, minutes, isGuest, onKeepGoing }: RoundP
     }),
   );
   const [tick, setTick] = useState(() => ({ n: 0, at: Date.now() }));
+  const { budRef, measure, lastRect } = useBudRect();
   const refresh = useCallback(() => {
     const at = Date.now();
+    measure();
     setTick((t) => ({ n: t.n + 1, at }));
-  }, []);
+  }, [measure]);
   const run: Run = useMemo(() => ({ controller, refresh }), [controller, refresh]);
   const activity = controller.current();
   const spent = Math.floor((tick.at - controller.session().startMs) / MINUTE_MS);
@@ -74,6 +77,7 @@ function SessionRound({ progress, start, minutes, isGuest, onKeepGoing }: RoundP
           item={activity.kind === "card" ? ITEMS.get(activity.id) : undefined}
           run={run}
           minutes={spent}
+          budRef={budRef}
           progress={sessionProgress(controller.session(), controller.events(), tick.at)}
           onEnd={() => {
             controller.end();
@@ -83,6 +87,7 @@ function SessionRound({ progress, start, minutes, isGuest, onKeepGoing }: RoundP
       ) : (
         <SessionEnd
           run={run}
+          flightFrom={lastRect}
           onFinish={() => {
             router.push(afterSessionHref(isGuest));
           }}

@@ -2,6 +2,8 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { CREDIT_TEXT, DISCLAIMER } from "@/components/footer/credit";
+
 import { FirstVisit } from "./first-visit";
 
 beforeEach(() => {
@@ -29,11 +31,14 @@ describe("FirstVisit", () => {
     setup();
     expect(screen.getByRole("heading", { level: 1, name: "Tere!" })).toBeTruthy();
     expect(screen.getByText(/That's hello in Estonian/)).toBeTruthy();
-    expect(
-      screen.getByText(
-        "Phrases are written with AI help and checked automatically, not by a native speaker.",
-      ),
-    ).toBeTruthy();
+    expect(screen.getByText(DISCLAIMER)).toBeTruthy();
+  });
+
+  it("links Privacy and Impressum under the disclaimer, without the audio credit", () => {
+    setup();
+    expect(screen.getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe("/privacy");
+    expect(screen.getByRole("link", { name: "Impressum" }).getAttribute("href")).toBe("/impressum");
+    expect(screen.queryByText(CREDIT_TEXT)).toBeNull();
   });
 
   it("calls onStart when Start is pressed", () => {
@@ -48,6 +53,11 @@ describe("FirstVisit", () => {
     fireEvent.click(screen.getByRole("button", { name: "I already have progress" }));
     expect(onHaveProgress).toHaveBeenCalledTimes(1);
     expect(onStart).not.toHaveBeenCalled();
+  });
+
+  it("tucks the floe 4px up under the penguin feet", () => {
+    const { container } = render(<FirstVisit onStart={vi.fn()} onHaveProgress={vi.fn()} />);
+    expect(container.querySelector("div.rounded-\\[50\\%\\]")?.className).toContain("-mt-1 ");
   });
 
   it("offers exactly one accent action, named Start", () => {

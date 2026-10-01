@@ -1,6 +1,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
+import { CREDIT_TEXT, CREDIT_URL, DISCLAIMER } from "@/components/footer/credit";
+
 import { Footer } from "./footer";
 
 describe("footer", () => {
@@ -8,11 +10,8 @@ describe("footer", () => {
 
   it("credits the audio and discloses the AI-written, unchecked phrases", () => {
     render(<Footer />);
-    const text = document.querySelector("footer p")?.textContent ?? "";
-    expect(text).toContain("Neurokõne (TartuNLP)");
-    expect(text).toContain("written with AI help and checked automatically");
-    expect(text).toContain("not by a native speaker");
-    expect(text).toContain("Please report mistakes");
+    expect(screen.getByRole("link", { name: CREDIT_TEXT }).getAttribute("href")).toBe(CREDIT_URL);
+    expect(document.querySelector("footer p")?.textContent).toContain(DISCLAIMER);
   });
 
   it("links to the privacy policy and the impressum", () => {

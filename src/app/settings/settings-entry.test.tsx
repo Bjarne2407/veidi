@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { authClient } from "@/client/auth-client";
@@ -59,12 +59,26 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   document.documentElement.removeAttribute("data-theme");
 });
 
 describe("settings route", () => {
+  it("shows the skeleton after 300 ms while the session is pending", () => {
+    vi.useFakeTimers();
+    useSession.mockReturnValue({ data: null, isPending: true } as unknown as ReturnType<
+      typeof authClient.useSession
+    >);
+    render(<SettingsEntry />);
+    expect(screen.queryByRole("status", { name: "Loading" })).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy();
+  });
+
   it("saves the Sounds switch on this device and applies it", () => {
     const setEnabled = vi.spyOn(sound, "setSoundEnabled");
     signedIn({ isAnonymous: false, email: "alex@example.com" });

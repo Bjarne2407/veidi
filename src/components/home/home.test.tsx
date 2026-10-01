@@ -2,6 +2,8 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { CREDIT_TEXT, CREDIT_URL, DISCLAIMER } from "@/components/footer/credit";
+
 import { Home, type HomeProps } from "./home";
 import { DEFAULT_MINUTES } from "./minutes-picker";
 
@@ -30,8 +32,6 @@ const props: HomeProps = {
   todayHref: "/",
   progressHref: "/progress",
   settingsHref: "/settings",
-  privacyHref: "/privacy",
-  impressumHref: "/impressum",
 };
 
 describe("Home", () => {
@@ -42,9 +42,21 @@ describe("Home", () => {
     expect(screen.getByRole("button", { name: "Start 10 minutes" })).toBeTruthy();
   });
 
+  it("tucks the floe 4px up under the penguin feet", () => {
+    const { container } = render(<Home {...props} />);
+    expect(container.querySelector("div.rounded-\\[50\\%\\]")?.className).toContain("-mt-1 ");
+  });
+
+  it("centres the minutes label below lg and keeps it left from lg", () => {
+    render(<Home {...props} />);
+    const section = screen.getByText("How long today?").closest("section");
+    expect(section?.className).toContain("text-center");
+    expect(section?.className).toContain("lg:text-left");
+  });
+
   it("has the report sheet in the footer", () => {
     render(<Home {...props} />);
-    const footer = screen.getByRole("navigation", { name: "Footer" });
+    const footer = screen.getByRole("navigation", { name: "Legal" });
     fireEvent.click(within(footer).getByRole("button", { name: "Report a mistake" }));
     expect(screen.getByRole("dialog", { name: "Report a mistake" })).toBeTruthy();
   });
@@ -82,6 +94,15 @@ describe("Home", () => {
     for (const name of ["Privacy", "Impressum"]) {
       expect(screen.getByRole("link", { name })).toBeTruthy();
     }
+  });
+
+  it("shows the footer with the credit and the disclaimer", () => {
+    render(<Home {...props} />);
+    const footer = screen.getByRole("contentinfo");
+    expect(within(footer).getByRole("link", { name: CREDIT_TEXT }).getAttribute("href")).toBe(
+      CREDIT_URL,
+    );
+    expect(footer.textContent).toContain(DISCLAIMER);
   });
 
   it("leaves out the word of the day when there is none", () => {

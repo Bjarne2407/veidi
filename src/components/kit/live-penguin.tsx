@@ -41,7 +41,7 @@ function buttonProps(
   title: string | undefined,
   taps: ReturnType<typeof usePenguinTaps>,
 ) {
-  if (!tappable) return { disabled: true, role: "presentation", tabIndex: -1, className: BUTTON };
+  if (!tappable) return { disabled: true, "aria-hidden": true, tabIndex: -1, className: BUTTON };
   return {
     "aria-label": title ?? "Penguin",
     onClick: taps.tap,
@@ -71,11 +71,13 @@ export function LivePenguin(props: LivePenguinProps) {
   return (
     <span className={cn("relative inline-flex", taps.dropping && "pg-drop")}>
       {/* One tree shape whether tappable or not, so the svg is never remounted
-          and the eye and blink hooks keep their node. Inert: not focusable, no
-          role, no name, clicks ignored. */}
+          and the eye and blink hooks keep their node. Inert: disabled, out of the tab
+          order and hidden from assistive tech, so no button is exposed; the name moves to the
+          sibling below. */}
       <button type="button" {...buttonProps(tappable, art.title, taps)}>
         {drawing}
       </button>
+      {!tappable && art.title && <span role="img" aria-label={art.title} className="sr-only" />}
       {/* Always mounted so screen readers announce the text when it arrives. */}
       <span
         role="status"

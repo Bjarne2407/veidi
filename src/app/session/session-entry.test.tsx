@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { authClient } from "@/client/auth-client";
@@ -50,6 +50,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   resetLastChosenMinutes();
   vi.unstubAllGlobals();
   vi.clearAllMocks();
@@ -60,6 +61,46 @@ const settings = (minutes: number | null) =>
     "fetch",
     vi.fn(() => Promise.resolve(Response.json({ minutes, retention: 0.9 }))),
   );
+
+describe("session route while loading", () => {
+  const waiting = () =>
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise<Response>(() => undefined)),
+    );
+
+  it("shows the skeleton after 300 ms while the saved minutes load", () => {
+    vi.useFakeTimers();
+    signedIn(false);
+    waiting();
+    render(<SessionEntry />);
+    expect(screen.queryByRole("status", { name: "Loading" })).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy();
+  });
+
+  it("counts the 300 ms from the start of the route, not from the minutes phase", () => {
+    vi.useFakeTimers();
+    waiting();
+    vi.mocked(authClient.useSession).mockReturnValue({
+      data: null,
+      isPending: true,
+    } as unknown as ReturnType<typeof authClient.useSession>);
+    const view = render(<SessionEntry />);
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    signedIn(false);
+    view.rerender(<SessionEntry />);
+    expect(screen.queryByRole("status", { name: "Loading" })).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(50);
+    });
+    expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy();
+  });
+});
 
 describe("session route", () => {
   it("starts with the saved minutes, so a reload keeps the choice", async () => {

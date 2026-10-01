@@ -120,7 +120,7 @@ describe("tap", () => {
     expect(screen.getByRole("status").textContent).toBe("");
   });
 
-  it("speaks the word only when an Estonian voice exists", () => {
+  it("speaks the word only when an on-device Estonian voice exists", () => {
     const speak = vi.fn();
     const utterances: { text: string; lang: string }[] = [];
     vi.stubGlobal(
@@ -140,12 +140,32 @@ describe("tap", () => {
     tapPenguin();
     expect(speak).not.toHaveBeenCalled();
     vi.stubGlobal("speechSynthesis", {
-      getVoices: () => [{ lang: "en-GB" }, { lang: "et-EE" }],
+      getVoices: () => [{ lang: "en-GB" }, { lang: "et-EE", localService: true }],
       cancel: vi.fn(),
       speak,
     });
     tapPenguin();
     expect(speak).toHaveBeenCalledTimes(1);
     expect(utterances[0]).toMatchObject({ text: "Aitäh!", lang: "et-EE" });
+  });
+});
+
+describe("inert", () => {
+  it("exposes no button, keeps the drawing's name and stays out of the tab order", () => {
+    render(<Penguin pose="neutral" size={96} alive title="Veidi" />);
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByRole("img", { name: "Veidi" })).toBeTruthy();
+    const button = svg().parentElement as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    expect(button.tabIndex).toBe(-1);
+    expect(button.getAttribute("role")).toBeNull();
+  });
+
+  it("keeps the same svg node when quiet flips", () => {
+    const words = [{ et: "Tere!", en: "Hello!" }];
+    const view = render(<Penguin pose="neutral" size={96} alive words={words} />);
+    const node = svg();
+    view.rerender(<Penguin pose="neutral" size={96} alive words={words} quiet />);
+    expect(svg()).toBe(node);
   });
 });

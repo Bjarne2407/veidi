@@ -2,6 +2,8 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { CREDIT_TEXT, CREDIT_URL, DISCLAIMER } from "@/components/footer/credit";
+
 import { brokenStreak, dayOne, returningLearner } from "./__fixtures__/progress-fixtures";
 import { ProgressPage } from "./progress-page";
 
@@ -77,7 +79,22 @@ describe("ProgressPage for a returning learner", () => {
     for (const n of ["Privacy", "Delete my data"]) {
       expect(screen.getByRole("link", { name: n })).toBeTruthy();
     }
-    expect(screen.getByText(/Audio: Neurokõne/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: CREDIT_TEXT }).getAttribute("href")).toBe(CREDIT_URL);
+    expect(screen.getByRole("contentinfo").textContent).toContain(DISCLAIMER);
+  });
+});
+
+describe("ProgressPage streak panel", () => {
+  it("centres the day-one panel and gives its heading the mockup line-height", () => {
+    render(<ProgressPage {...dayOne} />);
+    const heading = screen.getByText("Your first petal");
+    expect(heading.parentElement?.className).toContain("text-center");
+    expect(heading.className).toContain("leading-normal");
+  });
+
+  it("centres the panel once a streak has started", () => {
+    render(<ProgressPage {...returningLearner} />);
+    expect(screen.getByText("4-day streak").parentElement?.className).toContain("text-center");
   });
 });
 

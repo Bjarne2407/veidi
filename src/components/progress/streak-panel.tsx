@@ -8,9 +8,9 @@ import type { StreakView } from "@/components/progress/progress-types";
 export function StreakPanel({ streak }: { streak: StreakView }) {
   const started = streak.longest > 0;
   return (
-    <div className="bg-paper-2 grid justify-items-center gap-0.5 rounded-lg px-4 py-6">
+    <div className="bg-paper-2 grid justify-items-center gap-0.5 rounded-lg px-4 py-6 text-center">
       <StreakFlower filled={started ? streak.petalsThisWeek : 0} size={88} />
-      <b className="mt-2 text-xl font-bold">
+      <b className="mt-2 text-xl leading-normal font-bold">
         {started ? `${String(streak.days)}-day streak` : "Your first petal"}
       </b>
       <span className="text-ink-2 text-sm">

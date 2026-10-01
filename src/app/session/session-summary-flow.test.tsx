@@ -98,6 +98,14 @@ describe("session summary", () => {
     expect(screen.getByText("1-day streak")).toBeTruthy();
   });
 
+  it("has exactly one main landmark on the shadowing card and on the summary", () => {
+    setup(false);
+    expect(LESSON?.shadow.length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    toSummary();
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+  });
+
   it("sends a saved user home on Done and a guest to the save prompt", () => {
     setup(false);
     toSummary();

@@ -7,6 +7,7 @@ import { authClient } from "@/client/auth-client";
 import { useDeviceSettings } from "@/client/use-device-settings";
 import { DeleteAccountDialog } from "@/components/save-progress/delete-account-dialog";
 import { useDeleteAccount } from "@/components/save-progress/use-delete-account";
+import { LoadingSkeleton } from "@/components/settings/loading-skeleton";
 import { SettingsPage } from "@/components/settings/settings-page";
 
 import { useMinutes } from "../_learner/use-minutes";
@@ -84,7 +85,7 @@ function SettingsScreen({ account }: SettingsScreenProps) {
 /** The settings route: nobody signed in goes home, a guest can save, a saved account can log out. */
 export function SettingsEntry() {
   const { data, isPending } = authClient.useSession();
-  if (isPending) return null;
+  if (isPending) return <LoadingSkeleton />;
   if (!data) return <BackHome />;
   const account =
     data.user.isAnonymous === true

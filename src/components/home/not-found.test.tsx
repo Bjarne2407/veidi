@@ -24,4 +24,9 @@ describe("NotFound", () => {
     expect(screen.getByText(/this page doesn't exist/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Back to today" }).getAttribute("href")).toBe("/today");
   });
+
+  it("sits the floe 4px below the penguin feet, with the flex gap", () => {
+    const { container } = render(<NotFound homeHref="/today" />);
+    expect(container.querySelector("div.rounded-\\[50\\%\\]")?.className).toContain("-mt-1 ");
+  });
 });
