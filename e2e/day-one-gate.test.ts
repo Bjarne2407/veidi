@@ -1,0 +1,109 @@
+import { readFile } from "node:fs/promises";
+
+import { expect, type Page, test } from "@playwright/test";
+import { count } from "drizzle-orm";
+
+import { exportResponseSchema } from "@/contracts/api";
+import { db } from "@/server/db/client";
+import { event } from "@/server/db/schema";
+
+import { enterMailedCode } from "./accounts";
+import { expectNoSeriousViolations } from "./axe";
+import { freshDatabase } from "./database";
+import { answerCard, nextCard } from "./session";
+
+const EMAIL = "anna@example.com";
+const GATE_TITLE = "Save your progress to keep learning";
+const MINUTE = 60_000;
+
+// Milliseconds on the device until its next 4 am, when the learner's day rolls over (A15).
+async function untilNextFourAm(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const now = new Date();
+    const next = new Date(now);
+    next.setHours(4, 0, 0, 0);
+    if (next <= now) next.setDate(next.getDate() + 1);
+    return next.getTime() - now.getTime();
+  });
+}
+
+async function eventsOnServer(): Promise<number> {
+  const [row] = await db.select({ n: count() }).from(event);
+  return row?.n ?? 0;
+}
+
+async function expectGate(page: Page, path: string): Promise<void> {
+  await page.goto(path);
+  await expect(page.getByRole("heading", { name: GATE_TITLE })).toBeVisible();
+  // What tells the gate from the skippable prompt: no "Not now", a quiet way to log in.
+  await expect(page.getByRole("link", { name: "Not now" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "I already have an account" })).toBeVisible();
+}
+
+test("a guest may try for a day, then every learning screen is a gate until they sign up", async ({
+  page,
+}) => {
+  await freshDatabase();
+  // Time keeps running (the app's sync and animations use timers); only the date moves later.
+  await page.clock.install();
+
+  // Day one: one card, then End session early leads to the skippable save prompt (P5).
+  await page.goto("/");
+  await page.getByRole("button", { name: "Start" }).click();
+  await page.getByRole("button", { name: "Practice these" }).click();
+  await answerCard(page, await nextCard(page));
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "End session" }).click();
+  await expect(page.getByRole("heading", { name: "End the session?" })).toBeVisible();
+  await page.getByRole("button", { name: "End session" }).last().click();
+  await expect(page.getByRole("heading", { name: "Keep your progress" })).toBeVisible();
+  await page.getByRole("link", { name: "Not now" }).click();
+  await expect(page.getByRole("button", { name: /^Start/ })).toBeVisible();
+
+  // Events made after the jump would be refused as coming from the future: sync them first.
+  await expect.poll(eventsOnServer).toBeGreaterThan(1);
+  const events = await eventsOnServer();
+
+  // A minute before the next 4 am it is still day one; a minute after, it is not.
+  await page.clock.fastForward(Math.max(0, (await untilNextFourAm(page)) - MINUTE));
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: /^Start/ })).toBeVisible();
+  await page.clock.fastForward(2 * MINUTE);
+
+  await expectGate(page, "/");
+  await expectNoSeriousViolations(page);
+  await expectGate(page, "/session");
+  await expectGate(page, "/progress");
+
+  // Settings and the legal pages stay open, and the export holds what the guest made.
+  await page.goto("/settings");
+  await expect(page.getByText("Download my data")).toBeVisible();
+  await expectNoSeriousViolations(page);
+  const download = page.waitForEvent("download");
+  await page.getByText("Download my data").click();
+  const path = await (await download).path();
+  const exported = exportResponseSchema.parse(JSON.parse(await readFile(path, "utf8")));
+  expect(exported.user.isGuest).toBe(true);
+  expect(exported.events).toHaveLength(events);
+
+  await page.goto("/privacy");
+  await expect(page.getByRole("heading", { name: "Privacy" })).toBeVisible();
+  await expectNoSeriousViolations(page);
+  await page.goto("/impressum");
+  await expect(page.getByRole("heading", { name: "Impressum" })).toBeVisible();
+  await expectNoSeriousViolations(page);
+
+  // "I already have an account" opens the real log-in screen.
+  await expectGate(page, "/");
+  await page.getByRole("button", { name: "I already have an account" }).click();
+  await expect(page.getByRole("heading", { name: "Log in" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Not now" })).toHaveCount(0);
+  await expectNoSeriousViolations(page);
+
+  // Signing up from the gate lets the guest back in on day two.
+  await page.getByLabel("Email").fill(EMAIL);
+  await page.getByRole("button", { name: "Send code" }).click();
+  await enterMailedCode(page, EMAIL);
+  await expect(page.getByRole("heading", { name: "Tere tagasi!" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Start/ })).toBeVisible();
+});
