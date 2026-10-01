@@ -50,8 +50,10 @@ tests next to each.
    panel switches to round 5's `.compact` row (label left, 56 px play and
    "slow" right); other typed exercises keep the tall panel → verify: tests that a dictation card on a phone-width viewport compacts
    on focus and expands on blur, that the same card at desktop width stays
-   tall on focus, and that a non-dictation typed card (gap fill) stays
-   tall on focus on a phone; screenshot of the compact state.
+   tall on focus, and that a plain `TypingCard` (the translate card, in
+   `typing-card.test.tsx`) stays tall on focus on a phone, so the compact
+   state can't leak from the shared `TypingCard`/`AnswerBox` code to
+   other typed exercises; screenshot of the compact state.
 6. Home penguin: in `homePenguinWords`, drop phrases over about 20
    characters from the pool before the last-10 slice, and fall back to
    `PENGUIN_WORDS` when the filtered pool is empty; the bubble may wrap at
