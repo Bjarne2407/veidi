@@ -2,6 +2,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type * as LocalDataModule from "@/client/local-data";
 import { LOG_OUT_COPY } from "@/components/save-progress/copy";
 import { emptyState } from "@/domain/reducer";
 
@@ -33,7 +34,8 @@ vi.mock("@/client/env", () => ({ clientEnv: { NEXT_PUBLIC_COMMIT: "abcdef1234" }
 vi.mock("@/client/auth-client", () => ({
   authClient: { useSession: m.useSession, signOut: m.signOut, getSession: m.getSession },
 }));
-vi.mock("@/client/local-data", () => ({
+vi.mock("@/client/local-data", async (importActual) => ({
+  ...(await importActual<typeof LocalDataModule>()),
   clearLocalData: m.clearLocalData,
   prepareLogOut: m.prepareLogOut,
 }));

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DEVICE_SETTINGS_KEY } from "@/client/device-settings";
 import type * as LocalDataModule from "@/client/local-data";
-import { clearLocalData, type ClearResult } from "@/client/local-data";
+import { clearLocalData, type ClearResult, strictJson } from "@/client/local-data";
 import type * as QueueModule from "@/client/queue";
 import { emptyQueue } from "@/client/queue";
 
@@ -124,6 +124,16 @@ describe("a DELETE that gets no answer, then the probe", () => {
       await expect(mount().result.current.onConfirm()).resolves.toBe(true);
       expect(order).toEqual([`clear:${user}`, "replace:/"]);
     });
+  });
+
+  it("asks the pre-check and the probe with the strict session parser", async () => {
+    sessions(value(sessionOf(user)), value(NO_SESSION));
+    answerDeletes(REJECTED_DELETE);
+    await mount().result.current.onConfirm();
+    expect(getSessionMock()).toHaveBeenCalledTimes(2);
+    const strict = { fetchOptions: { jsonParser: strictJson } };
+    expect(getSessionMock()).toHaveBeenNthCalledWith(1, strict);
+    expect(getSessionMock()).toHaveBeenNthCalledWith(2, strict);
   });
 
   it("clears and reloads on a lost answer with no session, the accepted limit", async () => {

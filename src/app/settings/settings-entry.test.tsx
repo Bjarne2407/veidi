@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DEVICE_SETTINGS_KEY } from "@/client/device-settings";
+import type * as LocalDataModule from "@/client/local-data";
 import type * as SoundModule from "@/client/sound";
 import type { ProgressState } from "@/contracts/progress";
 import { addDaysKey, dayKey } from "@/domain/days";
@@ -35,7 +36,8 @@ vi.mock("@/client/env", () => ({ clientEnv: { NEXT_PUBLIC_COMMIT: "abcdef1234" }
 vi.mock("@/client/auth-client", () => ({
   authClient: { useSession: m.useSession, signOut: m.signOut, getSession: m.getSession },
 }));
-vi.mock("@/client/local-data", () => ({
+vi.mock("@/client/local-data", async (importActual) => ({
+  ...(await importActual<typeof LocalDataModule>()),
   clearLocalData: m.clearLocalData,
   prepareLogOut: m.prepareLogOut,
 }));

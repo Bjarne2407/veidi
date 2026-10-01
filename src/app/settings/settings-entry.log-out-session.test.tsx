@@ -2,6 +2,8 @@
 import { cleanup } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type * as LocalDataModule from "@/client/local-data";
+import { strictJson } from "@/client/local-data";
 import { emptyState } from "@/domain/reducer";
 
 import {
@@ -35,7 +37,8 @@ vi.mock("@/client/env", () => ({ clientEnv: { NEXT_PUBLIC_COMMIT: "abcdef1234" }
 vi.mock("@/client/auth-client", () => ({
   authClient: { useSession: m.useSession, signOut: m.signOut, getSession: m.getSession },
 }));
-vi.mock("@/client/local-data", () => ({
+vi.mock("@/client/local-data", async (importActual) => ({
+  ...(await importActual<typeof LocalDataModule>()),
   clearLocalData: m.clearLocalData,
   prepareLogOut: m.prepareLogOut,
 }));
@@ -172,6 +175,13 @@ describe.each(PATHS)("log out failures, %s", (path) => {
     m.getSession.mockResolvedValue(NO_SESSION);
     await start(path);
     cleared();
+  });
+
+  it("asks the session check with the strict session parser", async () => {
+    m.signOut.mockImplementation(REJECTED);
+    m.getSession.mockResolvedValue(NO_SESSION);
+    await start(path);
+    expect(m.getSession).toHaveBeenCalledWith({ fetchOptions: { jsonParser: strictJson } });
   });
 
   it("does not ask the session check after a sign-out that went through", async () => {

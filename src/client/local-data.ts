@@ -12,6 +12,21 @@ const FLUSH_LIMIT_MS = 5000;
 const REREAD_LIMIT_MS = 500;
 const PROBE_LIMIT_MS = 2000;
 
+/**
+ * JSON parser for the session checks that decide "signed out". Better Auth's own parser reads an
+ * empty body as null, the same as its real "no session" answer (the JSON `null`), so an empty 200
+ * from a proxy or captive portal would look signed out. This one keeps an empty body, or anything
+ * that is not JSON, as the text itself, which no check reads as "no session".
+ */
+export function strictJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    console.warn("A session check answered with a body that is not JSON", error);
+    return text;
+  }
+}
+
 type DeleteEvent = "success" | "error" | "blocked";
 
 export interface ClearResult {

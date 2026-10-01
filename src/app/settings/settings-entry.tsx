@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { authClient } from "@/client/auth-client";
-import { clearLocalData, prepareLogOut } from "@/client/local-data";
+import { clearLocalData, prepareLogOut, strictJson } from "@/client/local-data";
 import { useDeviceSettings } from "@/client/use-device-settings";
 import { LOG_OUT_COPY } from "@/components/save-progress/copy";
 import { DeleteAccountDialog } from "@/components/save-progress/delete-account-dialog";
@@ -85,7 +85,10 @@ function isOtherUser(data: unknown, userId: string): boolean {
 
 /** Signed out after all: the session check answered cleanly with no session, or another user's. */
 async function signedOutAfterAll(userId: string): Promise<boolean> {
-  const result: unknown = await within((async () => authClient.getSession())(), SESSION_LIMIT_MS);
+  const result: unknown = await within(
+    (async () => authClient.getSession({ fetchOptions: { jsonParser: strictJson } }))(),
+    SESSION_LIMIT_MS,
+  );
   if (typeof result !== "object" || result === null) return false;
   if (!("error" in result) || result.error !== null || !("data" in result)) return false;
   return isOtherUser(result.data, userId);

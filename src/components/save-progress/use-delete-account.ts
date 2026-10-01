@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 
 import { authClient } from "@/client/auth-client";
-import { clearLocalData } from "@/client/local-data";
+import { clearLocalData, strictJson } from "@/client/local-data";
 import { deleteAccountResponseSchema } from "@/contracts/api";
 
 const SESSION_LIMIT_MS = 5000;
@@ -42,7 +42,10 @@ function readUser(data: unknown, userId: string): Session {
 
 /** One fresh `getSession` request, never trusting anything but a clean answer. */
 async function askSession(userId: string): Promise<Session> {
-  const result: unknown = await within((async () => authClient.getSession())(), SESSION_LIMIT_MS);
+  const result: unknown = await within(
+    (async () => authClient.getSession({ fetchOptions: { jsonParser: strictJson } }))(),
+    SESSION_LIMIT_MS,
+  );
   if (typeof result !== "object" || result === null) return "unknown";
   if (!("error" in result) || result.error !== null || !("data" in result)) return "unknown";
   return readUser(result.data, userId);

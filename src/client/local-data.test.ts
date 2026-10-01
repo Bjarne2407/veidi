@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { lesson } from "@/client/__fixtures__/sync";
 import { DEVICE_SETTINGS_KEY } from "@/client/device-settings";
-import { clearLocalData, prepareLogOut } from "@/client/local-data";
+import { clearLocalData, prepareLogOut, strictJson } from "@/client/local-data";
 import type * as QueueModule from "@/client/queue";
 import { emptyQueue, openQueue, queueFor } from "@/client/queue";
 
@@ -356,5 +356,16 @@ describe("clearLocalData", () => {
       const names = (await indexedDB.databases()).map((d) => d.name);
       expect(names).not.toContain(dbName(userId));
     });
+  });
+});
+
+describe("strictJson", () => {
+  it.each([
+    ["an empty body", "", ""],
+    ["the JSON null", "null", null],
+    ["a session", '{"user":{"id":"u1"}}', { user: { id: "u1" } }],
+    ["an html page", "<html>", "<html>"],
+  ])("reads %s", (_n, text, expected) => {
+    expect(strictJson(text)).toEqual(expected);
   });
 });
