@@ -4,7 +4,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { auth } from "@/server/auth";
 import { setSignupMode } from "@/server/auth/test-helpers";
 import { db } from "@/server/db/client";
-import { account, event, report, session, user, userSettings } from "@/server/db/schema";
+import {
+  account,
+  event,
+  rateLimit,
+  report,
+  session,
+  user,
+  userSettings,
+  verification,
+} from "@/server/db/schema";
 import { sendMail } from "@/server/mail";
 import { resetDatabase } from "@/test/db";
 
@@ -104,6 +113,26 @@ async function rowsOf(userId: string) {
   };
 }
 
+function requestCode(email: string) {
+  return post("email-otp/send-verification-otp", { email, type: "sign-in" });
+}
+
+// The two tables that name an email without a foreign key to the user.
+async function rowsNaming(email: string) {
+  const limits = await db.select({ key: rateLimit.key }).from(rateLimit);
+  const codes = await db.select({ identifier: verification.identifier }).from(verification);
+  return {
+    rateLimit: limits
+      .map((row) => row.key)
+      .filter((key) => key.includes(email))
+      .sort(),
+    verification: codes
+      .map((row) => row.identifier)
+      .filter((id) => id.includes(email))
+      .sort(),
+  };
+}
+
 const NONE = { user: 0, session: 0, account: 0, event: 0, userSettings: 0, report: 0 };
 
 function deleteAccount(cookie?: string) {
@@ -156,6 +185,39 @@ describe("DELETE /api/account", () => {
 
     expect(await rowsOf(me.id)).toEqual(NONE);
     expect(await rowsOf(other.id)).toEqual(others);
+  });
+
+  it("removes the send counter and a pending code of the email, and no other address's", async () => {
+    const me = await signInWithEmail("anna@example.com");
+    // Addresses that contain or share parts of the deleted one.
+    const others = ["xanna@example.com", "anna@example.com.ee", "other@example.com"];
+    for (const email of ["anna@example.com", ...others]) {
+      expect((await requestCode(email)).status).toBe(200);
+    }
+    expect(await rowsNaming("anna@example.com")).toEqual({
+      rateLimit: [
+        "email-otp:anna@example.com",
+        "email-otp:anna@example.com.ee",
+        "email-otp:xanna@example.com",
+      ],
+      verification: [
+        "sign-in-otp-anna@example.com",
+        "sign-in-otp-anna@example.com.ee",
+        "sign-in-otp-xanna@example.com",
+      ],
+    });
+
+    const res = await deleteAccount(me.cookie);
+    expect(res.status).toBe(200);
+
+    expect(await rowsNaming("anna@example.com")).toEqual({
+      rateLimit: ["email-otp:anna@example.com.ee", "email-otp:xanna@example.com"],
+      verification: ["sign-in-otp-anna@example.com.ee", "sign-in-otp-xanna@example.com"],
+    });
+    expect(await rowsNaming("other@example.com")).toEqual({
+      rateLimit: ["email-otp:other@example.com"],
+      verification: ["sign-in-otp-other@example.com"],
+    });
   });
 
   it("expires the session cookies and the old cookie no longer works", async () => {
