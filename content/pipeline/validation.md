@@ -462,6 +462,38 @@ Added in the rerun of 2026-09-30. One fresh session listed our recurring charact
 - minor · `c09-3-07` · "Anna mulle see raamat, palun." verbatim (with "!") as a phrasebook entry; 5 words · https://www.phrasen.org/ee/anna-mulle-see-raamat-palun
 - rerun 2026-09-30 · open web: all dialogue lines, items and shadows of 5+ words, and 42 quoted queries covering the 56 note sentences, most via DuckDuckGo lite. About 14 note sentences that are mostly Estonian examples were checked offline only (Omniglot, Wikibooks, eesti.pl, 50languages). eesti.pl lesson 4 fetched: no match to line 10.
 
+### C9 (unit 9 recycling, getting around and health, three forms)
+
+2026-10-02 · one fresh session that saw `docs/content.md`, `curriculum.md`, `tags.json`, the unit JSON with its diff against 28805ea, units 01–08 for where a word was first taught, and an independent back-translation of the new sentences. Checked: the 11 new items `c09-1-14` to `c09-1-17`, `c09-2-15`, `c09-2-16`, `c09-3-15`, `c09-3-16`, `c09-4-01` to `c09-4-03` (sentence, English, note, `cloze`, `hint`, `alt`, `words`, tags), and the 16 "Forms:" triples added to the notes of 14 existing items (`c09-1-02`, `c09-1-04`, `c09-1-05`, `c09-1-08`, `c09-1-10`, `c09-1-11`, `c09-1-12`, `c09-2-01`, `c09-2-02`, `c09-2-08`, `c09-2-09`, `c09-2-12`, `c09-2-14`, `c09-3-12`) and of the new `c09-4-02`. Coverage and Verbatim were not part of this run.
+
+Morphology
+
+- none · `check.py` and `check.py --forms-units 09-09` both exit 0. Unit 9 block: 0 unknown forms, 0 `words` entries that are not a base form, 0 triples that differ from Vabamorf, 0 nouns without a triple in their first live item; the only unknown capitalised forms are the names Omarile and Pontu, both in names.txt. Read by hand as well: all 16 triples are right (tass, tassi, tassi · töö, töö, tööd · turg, turu, turgu · pidu, peo, pidu · koer, koera, koera · lemmikloom, lemmiklooma, lemmiklooma · pere, pere, peret · maa, maa, maad · pliiats, pliiatsi, pliiatsit · tervis, tervise, tervist · pilt, pildi, pilti · sein, seina, seina · kontsert, kontserdi, kontserti · koosolek, koosoleku, koosolekut · küsimus, küsimuse, küsimust · rohi, rohu, rohtu), and so are the forms the new notes state (tool, tooli, toolilt · nurk, nurga · aed, aia, aias · arst, arsti · vannituba, vannitoa · apteeki as the short into form) and the alt of `c09-2-16`.
+
+Sequencing
+
+- minor · `c09-1-14`, `c09-3-16` · "Võta oma jope toolilt.", "Anna mulle oma telefoninumber." oma in place of sinu is unit 22 material (one's own, `g-reflexive-ise`). Before this the course has only the chunk minu oma (`u06-2-05` in unit 8). Both notes gloss the word, so it is marked, but `c09-1-14` says only "oma = your own": nothing tells the learner that oma follows the subject and would mean my own after ma. `c09-3-16` comes closer with "the number of the person who gives it".
+- minor · `c09-1-14`, `c09-3-16` · jope and telefoninumber are whole objects in the base form after a command (unit 23, `g-total-partial-object`). No note explains it, and the u09-3 grammar stresses partitive objects. The same pattern is already in use without a note since `c08-2-05` "Pane piim külmkappi.", and the learner only has to produce the base form.
+- Tags: none. Every tag on the 11 new items exists in `tags.json` and fits what the sentence shows. The ma-form after minema in `c09-4-02` is taught in u07-4, the partitive object in unit 6, the short into form in unit 8; ostma and rohi are new words and the note glosses both.
+
+Back-translation
+
+- none · all 11 independent translations agree with the given English. Wording differences only: `c09-3-15` names the café before the city center, `c09-2-15` has no difference at all, `c09-4-03` adds that kinni can also be read as locked.
+
+English-speaker fit
+
+- none for leftovers · the grep from `docs/content.md`, run over `content/`, prints nothing.
+- minor · `c09-1-16` · "Pank on nurga peal." The note says "On the corner is nurga peal", right after the u09-1 grammar told the learner that the one-word form with -l "is the usual way to say it". "Pank on nurgal." is correct as well; the note reads as if it were not, and the item has no `alt` for it.
+- minor · `c09-1-17` · note "The ending -l only says on." The same lesson's table gives -l as "on, at", and lesson 2 uses it for having. Meant is that -l does not cover under; the wording says more than that.
+- minor · `c09-2-16`, `c09-4-02` · not `strict`, though the cloze is the taught form: juures is a place word like peal and all, which are strict in `c09-1-16` and `c09-1-17`; rohtu is a partitive like autot and aega, which are strict in `c09-2-10` and `c09-2-11`. `c09-4-01` (cloze apteek, plain vocabulary) fits the pattern of the other non-strict items.
+- minor · `u09-4`, items `c09-4-01` to `c09-4-03` · the lesson is titled "More -l and -le", its grammar opens with "No new ending in this lesson. The ones from lessons 1 to 3 meet new words", and its situation never mentions a pharmacy or a bathroom door. None of the three new items shows an outer ending or mul on, so the lesson frame does not announce them.
+
+Naturalness
+
+- none
+
+Blocking: 0
+
 ## Unit 10 · Likes, feelings and the weather
 
 ### Morphology
