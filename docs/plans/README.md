@@ -57,6 +57,7 @@ graph LR
   P18 --> P30[30 loading-hang]
   P28 --> P31[31 deps-and-ignore]
   P28 --> P35[35 no-db-secret]
+  P36[36 dev-commands]
   C8[C8 verbatim gaps]
 ```
 
@@ -109,6 +110,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 30 | [loading-hang](30-loading-hang.md) | 18 | server + client |
 | 31 | [deps-and-ignore](31-deps-and-ignore.md) | 28 | server |
 | 35 | [no-db-secret](35-no-db-secret.md) | 28 | server |
+| 36 | [dev-commands](36-dev-commands.md) | nothing | tooling |
 | C1–C8 | [content lane](C-content.md) | 00, 02 | content |
 
 ## Rules for every plan
