@@ -163,7 +163,10 @@ describe("database in a Worker request", () => {
     const none = await inRequest(applicationName);
     const empty = await inRequest(applicationName, { HYPERDRIVE: {} });
     await Promise.all([none.closed, empty.closed]);
-    expect(none.result).not.toBe("via-hyperdrive");
-    expect(empty.result).not.toBe("via-hyperdrive");
+    // The shared pool outside a request is DATABASE_URL's connection.
+    const direct = await applicationName();
+    expect(direct).not.toBe("via-hyperdrive");
+    expect(none.result).toBe(direct);
+    expect(empty.result).toBe(direct);
   });
 });
