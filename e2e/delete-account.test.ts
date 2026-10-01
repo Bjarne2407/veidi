@@ -1,10 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
 import { count, eq } from "drizzle-orm";
 
+import { GUEST_SIGN_IN_WINDOW_SECONDS } from "@/server/auth/rate-limit";
 import { db } from "@/server/db/client";
 import {
   account,
   event,
+  rateLimit,
   report,
   session,
   user,
@@ -18,6 +20,12 @@ import { freshDatabase } from "./database";
 import { answerCard, nextCard } from "./session";
 
 const EMAIL = "anna@example.com";
+const OTP_COUNTER = `email-otp:${EMAIL}`;
+
+async function rateLimitKeysAbout(email: string): Promise<string[]> {
+  const rows = await db.select().from(rateLimit);
+  return rows.map((row) => row.key).filter((key) => key.includes(email));
+}
 
 // What the database holds about one person, table by table.
 async function rowsOf(userId: string): Promise<Record<string, number>> {
@@ -106,6 +114,9 @@ test("deleting a saved account removes every row about it and returns to the fir
     expect(rows, `${table} rows before the delete`).toBeGreaterThan(0);
   }
 
+  // Saving with a code counted the email against the send limit.
+  expect(await rateLimitKeysAbout(EMAIL)).toContain(OTP_COUNTER);
+
   await deleteFromSettings(page);
   await expectFirstVisit(page);
 
@@ -122,7 +133,16 @@ test("deleting a saved account removes every row about it and returns to the fir
   // The sign-in code row names the email in its identifier.
   const leftovers = await db.select().from(verification);
   expect(leftovers.filter((row) => row.identifier.includes(EMAIL))).toEqual([]);
+
+  // Decision L8: the limiter's email counter stays after the delete and is pruned once it is older
+  // than the longest window. Removing it with the account is plan 28's; this passes either way.
+  expect((await rateLimitKeysAbout(EMAIL)).filter((key) => key !== OTP_COUNTER)).toEqual([]);
+  await db
+    .update(rateLimit)
+    .set({ lastRequest: Date.now() - (GUEST_SIGN_IN_WINDOW_SECONDS * 1000 + 1000) });
+  // Starting signs in a new guest; that key was hit before and has expired, so the limiter prunes.
   await expectFreshStart(page, firstLesson);
+  await expect.poll(() => rateLimitKeysAbout(EMAIL)).toEqual([]);
 });
 
 test("a guest can delete their data too", async ({ page }) => {
