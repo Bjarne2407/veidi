@@ -477,3 +477,9 @@ Question: PR #83 round 2 left 2 new blocking findings, so E9's third round needs
 Options: A: grant round 3. Lead18 adds the axe check on the 404 page and a rate_limit assertion that matches how long those rows actually live (if they expire within minutes, assert that; if they outlive the account, the fix in `src/server/auth` belongs to plan 28's audit, not 18); B: merge #83 as is, (1) goes to plan 28 and (2) to a follow-up; C: leave #83 open.
 Recommendation: A. Both are narrow test changes. The e2e suite is plan 18's whole value for the deploy, and (1) feeds plan 28.
 State: plan paused. PR #83 open, CI and e2e green, review:blocking set; worktree .claude/worktrees/18-e2e kept. 27 waits on 18. (orchestrator)
+
+## orchestrator docs PR #86 · 2026-10-01 08:30
+Question: The end-of-run docs PR (#86: blocked.md and the run log) had 1 blocking finding in round 1 (a State line my script filled with the wrong answer) and 1 new one in round 2 (the report left out the two "17 admin-analytics" entries). Both are fixed and pushed. Round 3 needs your OK (E9).
+Options: A: one more round, merge on 0 blocking; B: merge as is after your own read; C: leave it open.
+Recommendation: A. Until it merges, blocked.md stays uncommitted in the main checkout as the run rules intend.
+State: plan paused. (orchestrator)
