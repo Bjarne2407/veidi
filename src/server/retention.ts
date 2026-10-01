@@ -17,8 +17,9 @@ import {
 } from "drizzle-orm";
 
 import { deleteEmailLeftovers } from "@/server/auth/email-leftovers";
+import { GUEST_SIGN_IN_WINDOW_SECONDS } from "@/server/auth/rate-limit";
 import type { db } from "@/server/db/client";
-import { event, session, user } from "@/server/db/schema";
+import { event, rateLimit, session, user, verification } from "@/server/db/schema";
 import { env } from "@/server/env";
 import { retentionWarningMail, sendMail } from "@/server/mail";
 
@@ -364,15 +365,40 @@ export async function runRetention(database: Database, now: Date) {
   };
 }
 
-// One scheduled run (worker.ts): the job as of the trigger's time, its counts
-// in the log. A failure is logged and thrown on without the original error,
-// which the platform would log whole, so the run still shows as failed.
+// Sign-in codes past their expiry and limiter counters older than the longest
+// window, whoever they belong to: Better Auth deletes both only when somebody
+// else's request comes by, so an address typed once could stay without end.
+// The same two conditions as its own pruning, one statement each. Counts only.
+async function pruneExpired(database: Database, now: Date) {
+  const codes = await database
+    .delete(verification)
+    .where(lt(sql`${verification.expiresAt} at time zone 'UTC'`, instant(now)));
+  const counters = await database
+    .delete(rateLimit)
+    .where(lt(rateLimit.lastRequest, now.getTime() - GUEST_SIGN_IN_WINDOW_SECONDS * 1000));
+  return { codesPruned: codes.rowCount ?? 0, countersPruned: counters.rowCount ?? 0 };
+}
+
+// One scheduled run (worker.ts): the prune and the job as of the trigger's
+// time, their counts in the log. The prune goes first and its failure waits:
+// neither half stops the other. A failure of either is logged and thrown on
+// without the original error, which the platform would log whole, so the run
+// still shows as failed.
 export async function runScheduledRetention(database: Database, scheduledTime: number) {
+  const now = new Date(scheduledTime);
+  let pruned = {};
+  let reason: string | undefined;
   try {
-    console.info("[retention] run finished", await runRetention(database, new Date(scheduledTime)));
+    pruned = await pruneExpired(database, now);
   } catch (error) {
-    const reason = failureReason(error);
-    console.error("[retention] run failed", { reason });
-    throw new Error(`retention run failed: ${reason}`);
+    reason = failureReason(error);
+    console.error("[retention] expired codes and counters not pruned", { reason });
   }
+  try {
+    console.info("[retention] run finished", { ...(await runRetention(database, now)), ...pruned });
+  } catch (error) {
+    reason = failureReason(error);
+    console.error("[retention] run failed", { reason });
+  }
+  if (reason !== undefined) throw new Error(`retention run failed: ${reason}`);
 }
