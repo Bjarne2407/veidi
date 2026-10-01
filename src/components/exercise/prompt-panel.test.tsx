@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { poseFor } from "./penguin-pose";
@@ -51,5 +51,31 @@ describe("prompt panel penguin", () => {
       "encourage",
       "cover",
     ]);
+  });
+});
+
+describe("prompt panel layout", () => {
+  const panel = (container: HTMLElement) => container.querySelector<HTMLElement>(".bg-paper-2")!;
+  const label = () => screen.getByText("Write what you hear");
+
+  it("is the tall centred panel by default", () => {
+    const { container } = render(<PromptPanel label="Write what you hear">x</PromptPanel>);
+    expect(panel(container).className).toContain("text-center");
+    expect(panel(container).className).not.toContain("flex");
+    expect(label().className).toContain("text-sm");
+    expect(label().className).toContain("mt-3");
+  });
+
+  it("is one row with a bold label when compact", () => {
+    const { container } = render(
+      <PromptPanel label="Write what you hear" compact>
+        x
+      </PromptPanel>,
+    );
+    expect(panel(container).className).toContain("flex items-center gap-3 p-4 text-left");
+    expect(panel(container).className).not.toContain("text-center");
+    expect(label().className).toContain("font-semibold");
+    expect(label().className).toContain("flex-1");
+    expect(label().className).not.toContain("text-sm");
   });
 });

@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { type ReactNode, useRef, useState } from "react";
 
 import { AnswerBox } from "@/components/exercise/answer-box";
@@ -25,6 +26,10 @@ interface TypingCardProps {
   initialValue?: string;
   /** Called once when a result arrives, so the app can play the kannel note. */
   onFeedback?: (state: FeedbackState) => void;
+  /** Opt-in keyboard-open layout. Only the caller decides; the card never does. */
+  compact?: boolean;
+  /** Focus entered or left the answer box. */
+  onFocusChange?: (focused: boolean) => void;
 }
 
 /** Keyed by the caller with the item id, so state starts fresh for each item. */
@@ -36,6 +41,8 @@ export function TypingCard({
   onContinue,
   initialValue = "",
   onFeedback,
+  compact = false,
+  onFocusChange,
 }: TypingCardProps) {
   const [value, setValue] = useState(initialValue);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -56,8 +63,8 @@ export function TypingCard({
 
   return (
     <div className="flex w-full flex-1 flex-col">
-      <div className="flex flex-col gap-4 px-4 py-3 md:px-0">
-        <PromptPanel label={label} state={result?.state} caretRef={inputRef}>
+      <div className={cn("flex flex-col px-4 md:px-0", compact ? "gap-3 pt-1 pb-3" : "gap-4 py-3")}>
+        <PromptPanel label={label} state={result?.state} caretRef={inputRef} compact={compact}>
           {prompt}
         </PromptPanel>
         <AnswerBox
@@ -69,6 +76,8 @@ export function TypingCard({
           inputRef={inputRef}
           state={result?.state}
           readOnly={locked}
+          compact={compact}
+          {...(onFocusChange ? { onFocusChange } : {})}
         />
       </div>
       <div className="grow md:hidden" />

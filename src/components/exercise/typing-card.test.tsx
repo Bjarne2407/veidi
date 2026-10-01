@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TYPING_FIXTURE as F } from "./__fixtures__/lesson";
@@ -164,5 +164,23 @@ describe("typing card", () => {
     fireEvent.click(check());
     fireEvent.keyDown(box(), { key: "Enter" });
     expect(document.activeElement).toBe(box());
+  });
+
+  it("stays tall on focus on a phone, because only a caller can ask for compact", () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query === "(max-width: 767px)",
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    setup();
+    // In act, so a state change from the focus would be rendered before the assertions.
+    act(() => {
+      box().focus();
+    });
+    expect(document.activeElement).toBe(box());
+    const label = screen.getByText("Write in Estonian");
+    expect(label.className).toContain("text-sm");
+    expect(label.className).not.toContain("flex-1");
+    expect(label.parentElement?.className).toContain("text-center");
   });
 });
