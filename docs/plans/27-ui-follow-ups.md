@@ -48,9 +48,13 @@ tests next to each.
    panel switches to round 5's `.compact` row (label left, 56 px play and
    "slow" right); other typed exercises keep the tall panel → verify:
    test for focus and blur; screenshot of the compact state.
-6. Home penguin: only phrases of up to about 20 characters go to the
-   bubble, and the bubble may wrap at the screen edge → verify: test that
-   longer phrases are left out; screenshot at 375 px.
+6. Home penguin: in `homePenguinWords`, drop phrases over about 20
+   characters from the pool before the last-10 slice, and fall back to
+   `PENGUIN_WORDS` when the filtered pool is empty; the bubble may wrap at
+   the screen edge → verify: tests for a mixed pool (only short phrases
+   come back), an all-long pool (falls back to `PENGUIN_WORDS`, never
+   `[]`), and that the slice still keeps the latest 10; screenshot at
+   375 px.
 
 "Sep 7" on progress stays (P14); no change.
 
