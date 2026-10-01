@@ -2,10 +2,10 @@ import { z } from "zod";
 
 import { patchReportRequestSchema } from "@/contracts/api";
 import { requireFreshAdmin } from "@/server/admin/guard";
-import { readJsonBody } from "@/server/admin/read-json-body";
 import { setReportResolved } from "@/server/admin/reports";
 import { requireAdmin } from "@/server/auth/guard";
 import { errorResponse } from "@/server/events";
+import { MAX_SMALL_BODY_BYTES, readJsonBody } from "@/server/read-json-body";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +16,7 @@ export async function PATCH(
   const user = await requireFreshAdmin(req, await requireAdmin(req));
   if (user instanceof Response) return user;
 
-  const raw = await readJsonBody(req);
+  const raw = await readJsonBody(req, MAX_SMALL_BODY_BYTES);
   if (raw instanceof Response) return raw;
   const body = patchReportRequestSchema.safeParse(raw);
   if (!body.success) return errorResponse(400, "bad_request");

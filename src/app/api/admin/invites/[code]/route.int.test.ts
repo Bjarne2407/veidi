@@ -24,9 +24,8 @@ vi.mock("@/server/env", async (importActual) => {
 });
 
 function del(cookie: string | undefined, code: string) {
-  return DELETE(adminRequest("DELETE", `http://localhost:3000/api/admin/invites/${code}`, cookie), {
-    params: Promise.resolve({ code }),
-  });
+  const url = `http://localhost:3000/api/admin/invites/${encodeURIComponent(code)}`;
+  return DELETE(adminRequest("DELETE", url, cookie), { params: Promise.resolve({ code }) });
 }
 
 describe("DELETE /api/admin/invites/[code]", () => {
@@ -47,6 +46,36 @@ describe("DELETE /api/admin/invites/[code]", () => {
     expect(res.status).toBe(404);
     expect(res.headers.get("cache-control")).toBe("no-store");
     expect(await res.json()).toEqual({ error: "not_found" });
+  });
+
+  // The row exists, so a 404 that leaves it usable shows the code never reached a statement.
+  it("answers 404 for a code of 65 characters and runs no statement with it", async () => {
+    const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
+    const tooLong = "c".repeat(65);
+    await db.insert(invite).values({ code: tooLong, label: "Long", maxUses: 1 });
+    const res = await del(cookie, tooLong);
+    expect(res.status).toBe(404);
+    expect(await res.json()).toEqual({ error: "not_found" });
+    expect(await isInviteUsable(db, tooLong)).toBe(true);
+  });
+
+  // Postgres refuses U+0000 in a text parameter: without a check the statement throws, a 500.
+  it("answers 404 for an empty code and for one with a NUL character", async () => {
+    const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
+    for (const code of ["", "\u0000", "code\u0000-1"]) {
+      const res = await del(cookie, code);
+      expect(res.status).toBe(404);
+      expect(await res.json()).toEqual({ error: "not_found" });
+    }
+    expect(await isInviteUsable(db, "code-1")).toBe(true);
+  });
+
+  it("still revokes an invite whose code is 64 characters", async () => {
+    const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
+    const longest = "c".repeat(64);
+    await db.insert(invite).values({ code: longest, label: "Longest", maxUses: 1 });
+    expect((await del(cookie, longest)).status).toBe(200);
+    expect(await isInviteUsable(db, longest)).toBe(false);
   });
 
   it("revokes the invite so it can no longer be used", async () => {

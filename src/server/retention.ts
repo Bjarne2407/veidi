@@ -1,24 +1,14 @@
 // Retention (plan 25, decision L4): who the daily job deletes or warns. One
 // select per rule, a batch at a time, and the same rules as pure functions of
 // `now`. The numbers live here; the clock lives with the job.
-import {
-  and,
-  asc,
-  DrizzleQueryError,
-  eq,
-  gte,
-  inArray,
-  isNull,
-  lt,
-  lte,
-  or,
-  type SQL,
-  sql,
-} from "drizzle-orm";
+import { and, asc, eq, gte, inArray, isNull, lt, lte, or, type SQL, sql } from "drizzle-orm";
 
+import { deleteEmailLeftovers } from "@/server/auth/email-leftovers";
+import { GUEST_SIGN_IN_WINDOW_SECONDS } from "@/server/auth/rate-limit";
 import type { db } from "@/server/db/client";
-import { event, session, user } from "@/server/db/schema";
+import { event, rateLimit, session, user, verification } from "@/server/db/schema";
 import { env } from "@/server/env";
+import { failureReason } from "@/server/failure-reason";
 import { retentionWarningMail, sendMail } from "@/server/mail";
 
 // Passed in, not imported: the job runs from the Worker's scheduled handler,
@@ -190,9 +180,9 @@ export function deletionDateAfterWarning(warnedAt: Date) {
   return addDays(warnedAt, WARNING_DAYS);
 }
 
-// A batch is one select and one delete, and a rule stops after a few of them:
-// the job runs once a day on Workers Free, where a run gets little CPU and few
-// subrequests. A backlog drains over the next days.
+// A batch is one select and one transaction of three deletes, and a rule stops
+// after a few of them: the job runs once a day on Workers Free, where a run
+// gets little CPU and few subrequests. A backlog drains over the next days.
 export const RETENTION_BATCH_SIZE = 100;
 export const RETENTION_MAX_BATCHES = 3;
 
@@ -214,8 +204,11 @@ interface DeleteRule {
 // the batch's users in one statement. The statement carries the rule's
 // condition as well as the ids: a user who logged in, or an account that was
 // banned, between the select and the delete stays. Deleting the user row is the
-// whole delete, as in "delete my account": sessions, accounts, events, settings
-// and reports go by cascade.
+// delete, as in "delete my account": sessions, accounts, events, settings and
+// reports go by cascade. The send counters and pending sign-in codes of the
+// deleted users' emails have no foreign key (email-leftovers.ts) and go in two
+// more statements, in one transaction with the delete: if they fail, the users
+// are still there for the next run to find.
 async function deleteInBatches(database: Database, now: Date, rule: DeleteRule) {
   let deleted = 0;
   let skipped = 0;
@@ -235,11 +228,17 @@ async function deleteInBatches(database: Database, now: Date, rule: DeleteRule) 
       });
     }
     if (ids.length > 0) {
-      const gone = await database
-        .delete(user)
-        .where(and(inArray(user.id, ids), rule.due))
-        .returning({ id: user.id });
-      deleted += gone.length;
+      deleted += await database.transaction(async (tx) => {
+        const gone = await tx
+          .delete(user)
+          .where(and(inArray(user.id, ids), rule.due))
+          .returning({ email: user.email });
+        await deleteEmailLeftovers(
+          tx,
+          gone.map((row) => row.email),
+        );
+        return gone.length;
+      });
     }
     skipped += skippedHere;
     // A skipped row is still there and would head the next batch too: leave
@@ -247,13 +246,6 @@ async function deleteInBatches(database: Database, now: Date, rule: DeleteRule) 
     if (candidates.length < RETENTION_BATCH_SIZE || skippedHere > 0) break;
   }
   return { deleted, skipped };
-}
-
-// What a failed run may log. Drizzle's message quotes the statement's
-// parameters, user ids among them; the driver's reason underneath does not.
-function failureReason(error: unknown) {
-  const source = error instanceof DrizzleQueryError ? error.cause : error;
-  return source instanceof Error ? source.message : "unknown";
 }
 
 // Warnings are one batch per run, and a small one: every warning is a mail, a
@@ -354,15 +346,40 @@ export async function runRetention(database: Database, now: Date) {
   };
 }
 
-// One scheduled run (worker.ts): the job as of the trigger's time, its counts
-// in the log. A failure is logged and thrown on without the original error,
-// which the platform would log whole, so the run still shows as failed.
+// Sign-in codes past their expiry and limiter counters older than the longest
+// window, whoever they belong to: Better Auth deletes both only when somebody
+// else's request comes by, so an address typed once could stay without end.
+// The same two conditions as its own pruning, one statement each. Counts only.
+async function pruneExpired(database: Database, now: Date) {
+  const codes = await database
+    .delete(verification)
+    .where(lt(sql`${verification.expiresAt} at time zone 'UTC'`, instant(now)));
+  const counters = await database
+    .delete(rateLimit)
+    .where(lt(rateLimit.lastRequest, now.getTime() - GUEST_SIGN_IN_WINDOW_SECONDS * 1000));
+  return { codesPruned: codes.rowCount ?? 0, countersPruned: counters.rowCount ?? 0 };
+}
+
+// One scheduled run (worker.ts): the prune and the job as of the trigger's
+// time, their counts in the log. The prune goes first and its failure waits:
+// neither half stops the other. A failure of either is logged and thrown on
+// without the original error, which the platform would log whole, so the run
+// still shows as failed.
 export async function runScheduledRetention(database: Database, scheduledTime: number) {
+  const now = new Date(scheduledTime);
+  let pruned = {};
+  let reason: string | undefined;
   try {
-    console.info("[retention] run finished", await runRetention(database, new Date(scheduledTime)));
+    pruned = await pruneExpired(database, now);
   } catch (error) {
-    const reason = failureReason(error);
-    console.error("[retention] run failed", { reason });
-    throw new Error(`retention run failed: ${reason}`);
+    reason = failureReason(error);
+    console.error("[retention] expired codes and counters not pruned", { reason });
   }
+  try {
+    console.info("[retention] run finished", { ...(await runRetention(database, now)), ...pruned });
+  } catch (error) {
+    reason = failureReason(error);
+    console.error("[retention] run failed", { reason });
+  }
+  if (reason !== undefined) throw new Error(`retention run failed: ${reason}`);
 }

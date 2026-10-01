@@ -1,7 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { count, eq } from "drizzle-orm";
 
-import { GUEST_SIGN_IN_WINDOW_SECONDS } from "@/server/auth/rate-limit";
 import { db } from "@/server/db/client";
 import {
   account,
@@ -21,10 +20,29 @@ import { answerCard, nextCard } from "./session";
 
 const EMAIL = "anna@example.com";
 const OTP_COUNTER = `email-otp:${EMAIL}`;
+const PENDING_CODE = `sign-in-otp-${EMAIL}`;
 
 async function rateLimitKeysAbout(email: string): Promise<string[]> {
   const rows = await db.select().from(rateLimit);
   return rows.map((row) => row.key).filter((key) => key.includes(email));
+}
+
+async function codeIdentifiersAbout(email: string): Promise<string[]> {
+  const rows = await db.select().from(verification);
+  return rows.map((row) => row.identifier).filter((identifier) => identifier.includes(email));
+}
+
+// Asks for a sign-in code from the page, as the log-in form does, and leaves it unused.
+async function requestCode(page: Page, email: string): Promise<void> {
+  const status = await page.evaluate(async (to) => {
+    const res = await fetch("/api/auth/email-otp/send-verification-otp", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: to, type: "sign-in" }),
+    });
+    return res.status;
+  }, email);
+  expect(status).toBe(200);
 }
 
 // What the database holds about one person, table by table.
@@ -116,8 +134,11 @@ test("deleting a saved account removes every row about it and returns to the fir
     expect(rows, `${table} rows before the delete`).toBeGreaterThan(0);
   }
 
-  // Saving with a code counted the email against the send limit.
-  expect(await rateLimitKeysAbout(EMAIL)).toContain(OTP_COUNTER);
+  // Saving with a code counted the email against the send limit, and a second code is still
+  // pending at the delete. Neither table has a foreign key to the user.
+  await requestCode(page, EMAIL);
+  expect(await rateLimitKeysAbout(EMAIL)).toEqual([OTP_COUNTER]);
+  expect(await codeIdentifiersAbout(EMAIL)).toEqual([PENDING_CODE]);
 
   await deleteFromSettings(page);
   await expectFirstVisit(page);
@@ -132,21 +153,13 @@ test("deleting a saved account removes every row about it and returns to the fir
     user_settings: 0,
   });
   expect(await db.select().from(user)).toHaveLength(0);
-  // The sign-in code row names the email in its identifier. The code used above was consumed at
-  // sign-in, so this only shows nothing new appeared; a code still pending at the delete stays
-  // until it expires (blocked.md 18 e2e · 2026-10-01 08:53).
-  const leftovers = await db.select().from(verification);
-  expect(leftovers.filter((row) => row.identifier.includes(EMAIL))).toEqual([]);
+  // The send counter and the pending code name the email, so they go with the account (L4).
+  expect({
+    rate_limit: await rateLimitKeysAbout(EMAIL),
+    verification: await codeIdentifiersAbout(EMAIL),
+  }).toEqual({ rate_limit: [], verification: [] });
 
-  // Decision L8: the limiter's email counter stays after the delete and is pruned once it is older
-  // than the longest window. Removing it with the account is plan 28's; this passes either way.
-  expect((await rateLimitKeysAbout(EMAIL)).filter((key) => key !== OTP_COUNTER)).toEqual([]);
-  await db
-    .update(rateLimit)
-    .set({ lastRequest: Date.now() - (GUEST_SIGN_IN_WINDOW_SECONDS * 1000 + 1000) });
-  // Starting signs in a new guest; that key was hit before and has expired, so the limiter prunes.
   await expectFreshStart(page, firstLesson);
-  await expect.poll(() => rateLimitKeysAbout(EMAIL)).toEqual([]);
 });
 
 test("a guest can delete their data too", async ({ page }) => {

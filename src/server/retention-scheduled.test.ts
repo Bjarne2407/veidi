@@ -7,10 +7,12 @@ import { runScheduledRetention } from "./retention";
 
 const SCHEDULED = Date.UTC(2026, 9, 1, 4, 0, 0);
 
-// A database whose every select ends in `limit`, the way the job's three do.
+// A database whose every select ends in `limit`, the way the job's three do,
+// and whose prune finds nothing.
 function databaseWhere(limit: () => Promise<unknown[]>) {
   const chain = { from: () => chain, where: () => chain, orderBy: () => chain, limit };
-  return { select: () => chain } as unknown as typeof db;
+  const pruning = { where: () => Promise.resolve({ rowCount: 0 }) };
+  return { select: () => chain, delete: () => pruning } as unknown as typeof db;
 }
 
 afterEach(() => {
@@ -28,7 +30,15 @@ describe("a scheduled retention run", () => {
     expect(info.mock.calls).toEqual([
       [
         expect.any(String),
-        { guestsDeleted: 0, accountsWarned: 0, warningsFailed: 0, accountsDeleted: 0, skipped: 0 },
+        {
+          guestsDeleted: 0,
+          accountsWarned: 0,
+          warningsFailed: 0,
+          accountsDeleted: 0,
+          skipped: 0,
+          codesPruned: 0,
+          countersPruned: 0,
+        },
       ],
     ]);
     expect(error).not.toHaveBeenCalled();

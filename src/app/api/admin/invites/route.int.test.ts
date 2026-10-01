@@ -67,6 +67,25 @@ describe("POST /api/admin/invites", () => {
     expect(await db.select().from(invite)).toHaveLength(0);
   });
 
+  it("answers 400 for a valid invite in a 20 KiB body and creates nothing", async () => {
+    const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
+    // JSON.parse ignores trailing spaces, so only the size is wrong.
+    const big = JSON.stringify({ label: "Anna" }).padEnd(20 * 1024, " ");
+    const res = await post(cookie, big);
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: "bad_request" });
+    expect(await db.select().from(invite)).toHaveLength(0);
+  });
+
+  // Postgres refuses U+0000 in text: without a check the insert throws and the answer is a 500.
+  it("answers 400 for a label with a NUL character and creates nothing", async () => {
+    const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
+    const res = await post(cookie, { label: "An\u0000na" });
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: "bad_request" });
+    expect(await db.select().from(invite)).toHaveLength(0);
+  });
+
   it("creates an invite that defaults to one use and stores it", async () => {
     const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
     const res = await post(cookie, { label: "Anna" });

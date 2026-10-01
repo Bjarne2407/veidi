@@ -8,6 +8,7 @@ import { eq } from "drizzle-orm";
 import { consumeInvite, getSignupMode, INVITE_COOKIE, isInviteUsable } from "@/server/access";
 import { db } from "@/server/db/client";
 import { user as userTable } from "@/server/db/schema";
+import { failureReason } from "@/server/failure-reason";
 
 // Stable error code the client can key on.
 export const SIGNUP_CLOSED = "signup_closed";
@@ -67,7 +68,10 @@ export async function consumeCookieInvite(
   try {
     consumed = await consumeInvite(db, created.inviteCode);
   } catch (error) {
-    console.error(`[invite] consume failed for user ${created.id}, removing the user`, error);
+    // The reason only: the whole error would quote the invite code.
+    console.error(`[invite] consume failed for user ${created.id}, removing the user`, {
+      reason: failureReason(error),
+    });
   }
   if (!consumed) {
     try {
@@ -75,7 +79,7 @@ export async function consumeCookieInvite(
     } catch (error) {
       console.error(
         `[invite] could not remove user ${created.id} after a failed consume, needs manual cleanup`,
-        error,
+        { reason: failureReason(error) },
       );
     }
     throw closed();

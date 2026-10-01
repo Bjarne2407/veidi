@@ -2,7 +2,6 @@ import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { auth } from "@/server/auth";
-import { CLOSED_OTP_PATHS } from "@/server/auth/rate-limit";
 import { db } from "@/server/db/client";
 import { rateLimit, verification } from "@/server/db/schema";
 import { sendMail } from "@/server/mail";
@@ -13,6 +12,16 @@ import { setSignupMode } from "./test-helpers";
 vi.mock("@/server/mail", () => ({ sendMail: vi.fn().mockResolvedValue(undefined) }));
 
 const ORIGIN = "http://localhost:3000";
+// OTP endpoints that reset a password, change an email or verify one. Veidi has
+// none of these, so they must stay closed whatever the allowlist looks like.
+const CLOSED_OTP_PATHS = [
+  "/email-otp/request-password-reset",
+  "/forget-password/email-otp",
+  "/email-otp/reset-password",
+  "/email-otp/request-email-change",
+  "/email-otp/change-email",
+  "/email-otp/verify-email",
+];
 
 function post(path: string, body: unknown, ip: string) {
   return auth.handler(
@@ -58,6 +67,29 @@ describe("closed OTP paths", () => {
       expect(res.status, path).toBe(404);
     }
     expect(sendMail).not.toHaveBeenCalled();
+  });
+
+  it("closes the code check that does not consume: 404 and the attempt count stays", async () => {
+    await post(
+      "/email-otp/send-verification-otp",
+      { email: "a@example.com", type: "sign-in" },
+      "9.9.9.9",
+    );
+    const stored = () =>
+      db
+        .select()
+        .from(verification)
+        .where(eq(verification.identifier, "sign-in-otp-a@example.com"));
+    const before = await stored();
+    expect(before[0]?.value).toMatch(/:0$/);
+
+    const res = await post(
+      "/email-otp/check-verification-otp",
+      { email: "a@example.com", type: "sign-in", otp: "000000" },
+      "6.6.6.1",
+    );
+    expect(res.status).toBe(404);
+    expect(await stored()).toEqual(before);
   });
 
   it("rejects other send types identically for existing and missing users, uncounted", async () => {
