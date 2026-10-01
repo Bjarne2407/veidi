@@ -1,0 +1,29 @@
+{
+  "unit": 1,
+  "title": "Red: an unknown capitalised form that is no listed name",
+  "lessons": [
+    {
+      "id": "u01-1",
+      "title": "Red: an unknown capitalised form that is no listed name",
+      "items": [
+        {
+          "id": "f01-1-01",
+          "et": "Buss on siin.",
+          "en": "The bus is here.",
+          "note": "Correct item, nothing to report.",
+          "tags": ["t:places"],
+          "words": ["buss", "olema", "siin"]
+        },
+        {
+          "id": "f01-1-02",
+          "et": "Aptek on seal.",
+          "en": "The pharmacy is there.",
+          "note": "Deliberate error: Aptek for Apteek. It is left out of words so only the unknown capitalised form is reported.",
+          "tags": ["t:places"],
+          "words": ["olema", "seal"]
+        }
+      ],
+      "shadow": ["Buss on siin."]
+    }
+  ]
+}

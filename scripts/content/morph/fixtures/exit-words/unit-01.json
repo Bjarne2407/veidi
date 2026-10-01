@@ -1,0 +1,29 @@
+{
+  "unit": 1,
+  "title": "Red: a words entry no form of the item can have",
+  "lessons": [
+    {
+      "id": "u01-1",
+      "title": "Red: a words entry no form of the item can have",
+      "items": [
+        {
+          "id": "f01-1-01",
+          "et": "Buss on siin.",
+          "en": "The bus is here.",
+          "note": "Correct item, nothing to report.",
+          "tags": ["t:places"],
+          "words": ["buss", "olema", "siin"]
+        },
+        {
+          "id": "f01-1-02",
+          "et": "Maja on suur.",
+          "en": "The house is big.",
+          "note": "Deliberate error: words has väike, a real base form that no word of the sentence has.",
+          "tags": ["t:things"],
+          "words": ["maja", "olema", "väike"]
+        }
+      ],
+      "shadow": ["Buss on siin."]
+    }
+  ]
+}
