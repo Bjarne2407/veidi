@@ -107,10 +107,12 @@ test("deleting a saved account removes every row about it and returns to the fir
   expect(put.ok()).toBe(true);
 
   const id = await onlyUserId();
+  // Email-code sign-in makes no `account` row; add one so the cascade has something to remove.
+  await db
+    .insert(account)
+    .values({ id: "e2e-account", accountId: EMAIL, providerId: "e2e", userId: id });
   const before = await rowsOf(id);
-  // Email-code sign-in makes no `account` row, so that table is only checked to stay empty.
   for (const [table, rows] of Object.entries(before)) {
-    if (table === "account") continue;
     expect(rows, `${table} rows before the delete`).toBeGreaterThan(0);
   }
 
@@ -130,7 +132,9 @@ test("deleting a saved account removes every row about it and returns to the fir
     user_settings: 0,
   });
   expect(await db.select().from(user)).toHaveLength(0);
-  // The sign-in code row names the email in its identifier.
+  // The sign-in code row names the email in its identifier. The code used above was consumed at
+  // sign-in, so this only shows nothing new appeared; a code still pending at the delete stays
+  // until it expires (blocked.md 18 e2e · 2026-10-01 08:53).
   const leftovers = await db.select().from(verification);
   expect(leftovers.filter((row) => row.identifier.includes(EMAIL))).toEqual([]);
 
