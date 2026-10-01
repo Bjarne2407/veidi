@@ -87,6 +87,32 @@ describe("privacy page", () => {
     expect(container.textContent).not.toContain("Delete my data");
   });
 
+  it("says abuse counters are pseudonymised and deleted within two days, in the security purpose and the retention list", () => {
+    const sentence =
+      "Abuse counters hold a pseudonymised form of the email address and network, deleted within two days";
+    const { container } = render(<PrivacyPage />);
+    const security = container.querySelector("#purpose-security")?.nextElementSibling?.textContent;
+    const items = container.querySelector("#retention")?.parentElement?.querySelectorAll("li");
+    const retention = Array.from(items ?? []).find((li) =>
+      li.textContent.startsWith("Abuse counters"),
+    )?.textContent;
+    expect(security).toContain(sentence);
+    expect(security).not.toContain("deleted after about an hour");
+    expect(retention).toContain(sentence);
+    expect(retention).not.toContain("deleted after about an hour");
+  });
+
+  it("says what happens to an address that asks for a code and never signs up", () => {
+    const { container } = render(<PrivacyPage />);
+    const items = container.querySelector("#retention")?.parentElement?.querySelectorAll("li");
+    const item = Array.from(items ?? []).find((li) =>
+      li.textContent.startsWith("If you ask for a code and never sign up"),
+    )?.textContent;
+    expect(item).toContain("about a day");
+    expect(item).toContain("two days");
+    expect(item).toContain("1 month");
+  });
+
   it("names the four processors and no longer says three", () => {
     const { container } = render(<PrivacyPage />);
     const text = container.textContent;

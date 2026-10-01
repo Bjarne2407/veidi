@@ -46,9 +46,10 @@ function LegitimateInterestPurposes() {
       </h3>
       <p>
         To stop abuse, we count requests per IP address and per email address, for example how often
-        login codes are asked for. These counters are deleted after about an hour. Our host
-        Cloudflare keeps technical request logs for 3 days so we can find and fix errors. Legal
-        basis: Art. 6(1)(f) GDPR, our legitimate interest in a secure, working service.
+        login codes are asked for. Abuse counters hold a pseudonymised form of the email address and
+        network, deleted within two days. Our host Cloudflare keeps technical request logs for 3
+        days so we can find and fix errors. Legal basis: Art. 6(1)(f) GDPR, our legitimate interest
+        in a secure, working service.
       </p>
       <h3 id="purpose-retention-warning" className="mt-2 font-semibold text-ink">
         Warning before an unused account is deleted
