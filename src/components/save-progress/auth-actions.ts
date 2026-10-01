@@ -1,6 +1,9 @@
 // The account calls behind the save-progress and delete-account UI, turned into
 // plain results so the screens never see the auth client or fetch.
+import { z } from "zod";
+
 import { authClient } from "@/client/auth-client";
+import { POW_HEADER, solveChallenge } from "@/client/proof-of-work";
 import { queueFor } from "@/client/queue";
 import { createSync } from "@/client/sync";
 import { deleteAccountResponseSchema } from "@/contracts/api";
@@ -12,13 +15,20 @@ interface AuthError {
   code?: string | undefined;
 }
 
+const POW_REQUIRED = "POW_REQUIRED";
+// What a POW_REQUIRED answer adds to Better Auth's error body.
+const proofRequiredSchema = z.object({ challenge: z.string() });
+
 // Codes from better-auth's email-otp plugin (EMAIL_OTP_ERROR_CODES): OTP_EXPIRED
 // and INVALID_OTP are 400, TOO_MANY_ATTEMPTS is 403. 429 comes from Better Auth's
-// rate limiter and from our per-email send limit. Any other failed response is
+// rate limiter and from our send limits. A 403 POW_REQUIRED that reaches here is
+// a send whose proof of work didn't get it through (see sendCode), shown like a
+// rate limit. Any other failed response is
 // "unknown"; "signup-closed" is the invite gate (user.create.before), so it only
 // shows once a correct code is verified; "network" is only for a fetch that rejects (see run).
 export function errorKind(error: AuthError): SaveErrorKind {
   if (error.status === 429) return "rate-limited";
+  if (error.status === 403 && error.code === POW_REQUIRED) return "rate-limited";
   if (error.code === "OTP_EXPIRED") return "expired";
   if (error.code === "TOO_MANY_ATTEMPTS") return "too-many-tries";
   if (error.code === "INVALID_OTP") return "wrong";
@@ -38,8 +48,37 @@ async function run(call: () => Promise<{ error: AuthError | null }>): Promise<Sa
   }
 }
 
+// The solved header value for a POW_REQUIRED answer, or null when the answer
+// carries no challenge or the solve fails.
+async function proofFor(error: AuthError): Promise<string | null> {
+  const body = proofRequiredSchema.safeParse(error);
+  if (!body.success) return null;
+  try {
+    return await solveChallenge(body.data.challenge);
+  } catch (cause) {
+    console.warn("Proof of work failed", cause);
+    return null;
+  }
+}
+
+/**
+ * Asks for a sign-in code. Above the server's network threshold the answer is a
+ * 403 POW_REQUIRED with a challenge: it is solved and the request repeated once
+ * with the solution. The caller keeps its sending state for the whole of it.
+ */
 export function sendCode(email: string): Promise<SaveResult> {
-  return run(() => authClient.emailOtp.sendVerificationOtp({ email, type: "sign-in" }));
+  const request = { email, type: "sign-in" } as const;
+  return run(async () => {
+    const first = await authClient.emailOtp.sendVerificationOtp(request);
+    if (first.error?.status !== 403 || first.error.code !== POW_REQUIRED) return first;
+    const proof = await proofFor(first.error);
+    // Without a proof the first answer stands, and errorKind shows it as a rate limit.
+    if (proof === null) return first;
+    return authClient.emailOtp.sendVerificationOtp({
+      ...request,
+      fetchOptions: { headers: { [POW_HEADER]: proof } },
+    });
+  });
 }
 
 /** Signs in with the code. The guest cookie goes along, so the server links the guest's progress. */

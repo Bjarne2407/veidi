@@ -8,9 +8,9 @@
 import * as z from "zod";
 
 export const POW_HEADER = "x-veidi-pow";
-// 2^15 hashes on average. Through Web Crypto's `digest`, one awaited call per
-// hash, that is an estimated 1 to 2 s on a mid-range phone.
-export const POW_DIFFICULTY = 15;
+// 2^17 hashes on average. The client asks Web Crypto's `digest` for 512 at a
+// time in a Worker; that is an estimated 1 to 2 s on a mid-range phone.
+export const POW_DIFFICULTY = 17;
 export const POW_TTL_MS = 5 * 60 * 1000;
 
 const MAX_HEADER_LENGTH = 512;
