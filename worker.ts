@@ -14,9 +14,17 @@ interface ExecutionContext {
 }
 
 // OpenNext's context helper takes a request and a trigger has none. The first
-// call in an isolate also notes the request's origin for Next, so this is the
-// site's own.
+// call in an isolate also notes the request's origin for Next, and every later
+// fetch in that isolate gets it. So the request is to the deployment's own URL
+// (BETTER_AUTH_URL: the preview's, a workers.dev host's), and to the site only
+// when that is unset or no URL.
 const SITE = "https://veidi.app/";
+
+function ownUrl(env: unknown) {
+  if (typeof env !== "object" || env === null || !("BETTER_AUTH_URL" in env)) return SITE;
+  const url = env.BETTER_AUTH_URL;
+  return typeof url === "string" && URL.canParse(url) ? url : SITE;
+}
 
 // eslint-disable-next-line import-x/no-default-export -- a Worker's handlers are its module's default export
 export default {
@@ -27,7 +35,7 @@ export default {
   // that `ctx` keeps alive until it is closed (src/server/db/client.ts). The
   // server modules parse the env when they load, hence the imports in here.
   async scheduled(controller: ScheduledController, env: unknown, ctx: ExecutionContext) {
-    await runWithCloudflareRequestContext(new Request(SITE), env, ctx, async () => {
+    await runWithCloudflareRequestContext(new Request(ownUrl(env)), env, ctx, async () => {
       const [{ db }, { runScheduledRetention }] = await Promise.all([
         import("@/server/db/client"),
         import("@/server/retention"),
