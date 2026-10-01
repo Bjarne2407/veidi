@@ -60,19 +60,32 @@ covers what happens when a request has neither a binding nor a URL.
 
 ## Steps
 
-1. Env rule: `DATABASE_URL` stays a `postgres://` or `postgresql://` URL
-   when present; when absent, a `superRefine` issue `required unless
-   DEPLOY_ENV=production` is raised for `DEPLOY_ENV=local` (the default),
-   and nothing is raised for production. The message lists the variable
-   like every other missing one → verify: new tests in `env.test.ts`,
-   each red on main's `env.ts` and green after (show both runs):
-   production without `DATABASE_URL` parses; production with a non-postgres
-   URL still throws; local (and `DEPLOY_ENV` unset) without `DATABASE_URL`
-   throws with `DATABASE_URL` in the message; the existing tests stay
-   green unchanged.
+1. Env rule, kept at field level (no `superRefine`: in Zod 4 an
+   object-level refinement is skipped once a field has failed, so a
+   missing `DATABASE_URL` would drop out of the message). `parseEnv`
+   picks the field's schema before parsing: when `source.DEPLOY_ENV` is
+   exactly `"production"`, `DATABASE_URL` is
+   `z.url({ protocol: /^postgres(ql)?$/ }).optional()`; otherwise (local,
+   unset, or any other value) it stays the required URL it is today, so a
+   missing one is still reported as `DATABASE_URL: missing` in the same
+   position of the same message. `ServerEnv["DATABASE_URL"]` becomes
+   `string | undefined` → verify, in `env.test.ts`:
+   - red on main's `env.ts` and green after (show both runs): production
+     (with every key the production `superRefine` requires) and no
+     `DATABASE_URL` parses, and the result has `DATABASE_URL` undefined;
+   - regression guards, green before and after: production with a
+     `mysql://` URL throws with `DATABASE_URL` in the message; local and
+     unset `DEPLOY_ENV` without `DATABASE_URL` throw with
+     `DATABASE_URL: missing`;
+   - the existing test "names every missing required key in one readable
+     message" (`parseEnv({})` matching
+     `/DATABASE_URL[\s\S]*BETTER_AUTH_SECRET/`) stays green unchanged,
+     and no existing assertion in `env.test.ts` is edited.
 2. Types: run `pnpm typecheck`. `pg`'s `connectionString` accepts
    `string | undefined`, so `client.ts` and the integration tests are
-   expected to compile unchanged. Only if a file in Owns fails, add a
+   expected to compile unchanged (`@types/pg` declares
+   `connectionString?: string | undefined`). If `client.ts` fails anyway,
+   stop and `/escalate`: it is not this plan's file. Only if a file in Owns fails, add a
    guard there (throw `DATABASE_URL is not set` before the `Pool`) →
    verify: `pnpm typecheck` green with `git diff --stat` showing no
    change to `src/server/db/client.ts`; `pnpm test:int` green on this
@@ -84,8 +97,10 @@ covers what happens when a request has neither a binding nor a URL.
 
 ## Done when
 
-- Production env parses without `DATABASE_URL`; local, tests and CI
-  still require it, proven by tests that fail on main.
+- Production env parses without `DATABASE_URL` (a test that is red on
+  main and green after); local, tests and CI still require it, guarded by
+  regression tests green on both sides and the unchanged `parseEnv({})`
+  test.
 - `src/server/db/client.ts` is untouched.
 - CI and e2e green; the review has no blocking findings.
 
