@@ -84,8 +84,9 @@ the engineering rules are in `docs/standards.md`.
 - Login: Better Auth `emailOTP` plugin. 6-digit code, valid 10 minutes,
   limited attempts per code. Rate limit sends per email and per IP so the
   form can't be used to spam strangers or burn the Brevo quota.
-- Hosting: Cloudflare Workers with `@opennextjs/cloudflare`, git-push
-  deploys via Workers Builds from GitHub. App pages and audio are static
+- Hosting: Cloudflare Workers with `@opennextjs/cloudflare`. Workers Builds
+  deploys the GitHub branch `production`; `scripts/release.sh` moves it to a
+  green `main` commit (A16). App pages and audio are static
   assets (free, unlimited, not counted as requests). Only `/api/*`, auth
   and `/admin` run as Worker code. Data at rest only in Neon
   `eu-central-1`.
@@ -95,12 +96,13 @@ the engineering rules are in `docs/standards.md`.
   check, Zod validation, one DB write. If the admin page's server rendering
   goes over, it renders in the browser instead. Paid plan ($5/month) lifts
   both limits without code changes.
-- DB driver: one `pg` connection per request until plan 19; plan 19 picks
-  the production driver (Neon serverless driver or Hyperdrive) when the
-  accounts exist.
+- DB driver: `pg` everywhere, one connection per request on Workers. The
+  deployed Worker connects through Cloudflare Hyperdrive (pooling in front of
+  Neon, query caching off, A16); local dev, CI and the preview connect to
+  `DATABASE_URL`.
 - Email: Brevo HTTP API via `fetch` (no SMTP from Workers), sender
   hello@veidi.app, anonymous tracking, log retention 1 month. The inbox for
-  hello@ is mailbox.org; MX to mailbox.org, one SPF record naming both,
+  hello@ is mailbox.org; MX to mailbox.org, one SPF record naming mailbox.org,
   DKIM for each (A6).
 - Test locally with the OpenNext Workers preview, not only `next dev`;
   behaviour can differ. New Next.js security releases may reach OpenNext a
