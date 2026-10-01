@@ -1,0 +1,68 @@
+import { expect, type Page, test } from "@playwright/test";
+import { count, eq } from "drizzle-orm";
+
+import { db } from "@/server/db/client";
+import { event } from "@/server/db/schema";
+
+import { expectNoSeriousViolations } from "./axe";
+import { freshDatabase } from "./database";
+import { answerCard, nextCard } from "./session";
+
+const OFFLINE_ANSWERS = 3;
+
+async function dueReviews(page: Page): Promise<number> {
+  const text = await page
+    .getByText(/\d+ reviews?/)
+    .first()
+    .innerText();
+  return Number(/(\d+) reviews?/.exec(text)?.[1]);
+}
+
+async function answersOnServer(): Promise<number> {
+  const [row] = await db.select({ n: count() }).from(event).where(eq(event.kind, "answer"));
+  return row?.n ?? 0;
+}
+
+test("three answers given offline survive a reload and reach the server once online", async ({
+  page,
+  context,
+  browserName,
+}) => {
+  await freshDatabase();
+  await page.goto("/");
+  await page.getByRole("button", { name: "Start" }).click();
+  await page.getByRole("button", { name: "Practice these" }).click();
+
+  // Home, to see what is due before any card is answered.
+  await page.goto("/");
+  const dueBefore = await dueReviews(page);
+  await page.getByRole("button", { name: /^Start/ }).click();
+
+  // One card online: the first answer event reaches the server.
+  await answerCard(page, await nextCard(page));
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect.poll(answersOnServer).toBe(1);
+
+  await context.setOffline(true);
+  for (let i = 0; i < OFFLINE_ANSWERS; i++) {
+    await answerCard(page, await nextCard(page));
+    await page.getByRole("button", { name: "Continue" }).click();
+  }
+  expect(await answersOnServer()).toBe(1);
+
+  // Reload with no network: there is no service worker (A11), so the browser cannot load the page.
+  // Chromium: net::ERR_INTERNET_DISCONNECTED and its error page. WebKit words the failure by
+  // platform (macOS: an internal error, Linux: its own text) and the old page stays, so there
+  // only the rejection is asserted. Either way the page did not load from anywhere.
+  const reload = expect(page.reload({ timeout: 5000 })).rejects;
+  if (browserName === "chromium") await reload.toThrow(/ERR_INTERNET_DISCONNECTED/);
+  else await reload.toThrow();
+  expect(await answersOnServer()).toBe(1);
+
+  await context.setOffline(false);
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Tere tagasi!" })).toBeVisible();
+  await expect.poll(answersOnServer).toBe(1 + OFFLINE_ANSWERS);
+  expect(await dueReviews(page)).toBe(dueBefore - 1 - OFFLINE_ANSWERS);
+  await expectNoSeriousViolations(page);
+});
