@@ -13,10 +13,14 @@ This plan wipes every local database. The new image needs a new volume,
 and the container is shared by every worktree (B7), the main checkout's
 database included, which Bjarne's `pnpm dev` uses. It starts only when
 no lead uses the container, after the orchestrator has told Bjarne and he
-has stopped `pnpm dev`. Between step 3 and the merge, no other checkout
-may run `docker compose up`, `pnpm db:up` or `scripts/dev-db.sh`: main's
-compose file still says 17 and would recreate the container on the new
-volume, where 17 refuses the 18 data directory.
+has stopped `pnpm dev`. From step 3 on, no other checkout may run
+`docker compose up`, `pnpm db:up` or `scripts/dev-db.sh` until that
+checkout contains the merge commit: an older compose file still says 17
+and would recreate the shared container on the new volume, where 17 fails
+to start (initdb aborts on the non-empty directory, and `dev-db.sh` hides
+that output). This holds for the main checkout and for every kept
+worktree, `.claude/worktrees/19-hosting` included, which this plan does
+not wait for.
 
 ## Owns
 
@@ -40,21 +44,25 @@ volume, where 17 refuses the 18 data directory.
 ## Steps
 
 1. Preconditions, before any change: `herdr agent list` shows no `lead*`
-   agent other than this plan's own (`lead37`), `docker compose ps` shows the one `veidi-postgres-1` container,
-   and the orchestrator has told Bjarne that his local data goes and he
-   has stopped `pnpm dev` on port 3000 → verify: the three outputs and
-   Bjarne's OK, quoted, in the PR body. Without his OK, stop here and
-   `/escalate`.
+   agent other than this plan's own (`lead37`); `docker compose ps -a`
+   shows the one `veidi-postgres-1` container; `lsof -nP -iTCP:3000
+   -sTCP:LISTEN` prints nothing (Bjarne's `pnpm dev` is stopped); and the
+   orchestrator has told Bjarne that his local data goes and that his
+   hosting session (not a `lead*` agent, so `herdr agent list` does not
+   show it) must not run any of the three commands until its checkout has
+   the merge → verify: the three command outputs and Bjarne's OK, quoted,
+   in the PR body. Without his OK, stop here and `/escalate`.
 2. Compose and CI: in `docker-compose.yml` set `image:
    postgres:18-alpine` and change the mount to `postgres-data:/var/lib/postgresql`
    (no `PGDATA` override, so the image's `/var/lib/postgresql/18/docker`
    applies); in `.github/workflows/ci.yml` set both service images to
    `postgres:18-alpine` (CI services have no volume) → verify: `git diff
-   --stat` lists only those two files; `docker compose config` prints the
-   18 image and the new mount.
-3. Recreate: `docker compose down`, then `docker volume rm
-   veidi_postgres-data` (the volume's exact name; `docker volume ls` shows
-   it before and not after), then `docker compose up -d --wait` → verify:
+   --stat` lists only those two files; `grep -n 'image: postgres'
+   .github/workflows/ci.yml` prints two lines, both `postgres:18-alpine`;
+   `docker compose config` prints the 18 image and the new mount.
+3. Recreate: `docker compose down -v` (removes the container and the
+   named volume `veidi_postgres-data`), then `docker compose up -d --wait`
+   → verify:
    `docker compose exec -T postgres psql -U veidi -d veidi -tAc 'show
    server_version'` starts with `18.`; `docker compose exec -T postgres
    psql -U veidi -d veidi -tAc 'show data_directory'` prints
@@ -66,11 +74,11 @@ volume, where 17 refuses the 18 data directory.
    veidi -tAc "select datname from pg_database where datname like
    'veidi%' order by 1"` lists `veidi` (the image's `POSTGRES_DB`, still
    empty) and this worktree's database, nothing else.
-5. Tests on 18: `pnpm test:int` and the full e2e suite (`pnpm build &&
-   pnpm exec playwright test`) in this worktree, then `bash
+5. Tests on 18: `pnpm test:int` and the full e2e suite (`pnpm exec
+   playwright test`, which builds the Worker itself, as in CI) in this worktree, then `bash
    scripts/ci-local.sh` → verify: all green, outputs in the PR body; the
-   PR's CI shows `postgres:18-alpine` in the service setup log and is
-   green.
+   PR's CI shows `postgres:18-alpine` in the service setup log of both
+   jobs and is green.
 6. After the merge, in this order, the PR body gives Bjarne (or the
    orchestrator, if Bjarne asks it to) the main checkout's steps: (a) `git
    pull --ff-only`, so the main checkout has the 18 compose file; (b)
@@ -81,8 +89,14 @@ volume, where 17 refuses the 18 data directory.
    `docker compose exec -T postgres psql -U veidi -d veidi -c "insert into
    invite (code, label) values ('bjarne', 'me')"`, then
    http://localhost:3000/invite/bjarne and a fresh guest (his old local
-   progress is gone; production is unaffected) → verify: (a), (b) and
-   (c) are in the PR body, word for word and in that order.
+   progress is gone; production is unaffected; verify: it prints `INSERT
+   0 1`, and the link opens the app as a fresh guest); (d) every kept
+   worktree, `.claude/worktrees/19-hosting` by name, rebases onto main
+   before it runs `docker compose up`, `pnpm db:up` or `dev-db.sh`, then
+   runs `bash scripts/dev-db.sh` to get its wiped database back; if an
+   old checkout did start 17 on the new volume, `docker compose up -d
+   --wait` from a checkout that has the merge brings 18 back → verify:
+   (a) to (d) are in the PR body, word for word and in that order.
 
 ## Done when
 
@@ -90,7 +104,8 @@ volume, where 17 refuses the 18 data directory.
   `/var/lib/postgresql/18/docker` on the `veidi_postgres-data` volume.
 - `pnpm test:int`, the full e2e suite and `ci-local.sh` are green on 18.
 - Bjarne knows his local data is gone and has the post-merge steps
-  (pull, `dev-db.sh` in the main checkout, the invite line).
+  (pull, `dev-db.sh` in the main checkout, the invite line, the rebase
+  of every kept worktree).
 - CI green; the four-lens review has no blocking findings.
 
 ## Commits
