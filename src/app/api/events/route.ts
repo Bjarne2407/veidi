@@ -33,7 +33,8 @@ export async function POST(req: Request): Promise<Response> {
   if (!claimed) return errorResponse(400, "bad_request");
   if (claimed !== user.id) return errorResponse(409, "conflict");
 
-  // Any content type: the keepalive flush is sent as text/plain.
+  // Any content type: the keepalive flush is sent as text/plain. A cross-site form could
+  // send that too, but not the x-veidi-user header checked above.
   const body = await readJsonBodyOfAnyType(req, MAX_EVENTS_BODY_BYTES);
   if (body instanceof Response) return body;
   const parsed = postEventsRequestSchema.safeParse(body);

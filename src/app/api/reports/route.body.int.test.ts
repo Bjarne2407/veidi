@@ -5,6 +5,7 @@ import { userWithCookie } from "@/server/admin/test-helpers";
 import { setSignupMode } from "@/server/auth/test-helpers";
 import { db } from "@/server/db/client";
 import { report } from "@/server/db/schema";
+import { env } from "@/server/env";
 import { sendMail } from "@/server/mail";
 import { resetDatabase } from "@/test/db";
 
@@ -23,11 +24,14 @@ const VALID = {
 };
 
 function send(cookie: string, body: string, headers: Record<string, string> = {}) {
+  const all = new Headers({ "content-type": "application/json", cookie, ...headers });
+  // An empty content type means: send none. Bytes, because a string body would get text/plain.
+  if (all.get("content-type") === "") all.delete("content-type");
   return POST(
     new Request("http://localhost:3000/api/reports", {
       method: "POST",
-      headers: { "content-type": "application/json", cookie, ...headers },
-      body,
+      headers: all,
+      body: new TextEncoder().encode(body),
     }),
   );
 }
@@ -44,6 +48,8 @@ describe("POST /api/reports body", () => {
   beforeEach(async () => {
     await resetDatabase();
     await setSignupMode("public");
+    // Without an operator address no report is mailed, and "mails nothing" would prove nothing.
+    env.OPERATOR_EMAIL = "ops@example.com";
     vi.mocked(sendMail).mockReset().mockResolvedValue(undefined);
     cookie = await userWithCookie("u1", "u1@example.com");
   });
@@ -79,5 +85,25 @@ describe("POST /api/reports body", () => {
       expect(res.status).toBe(200);
       expect(await db.select().from(report)).toHaveLength(1);
     });
+  });
+
+  describe("content type", () => {
+    // What a cross-site form can send without a preflight, and a request that names no type.
+    it.each(["text/plain", "text/plain;charset=UTF-8", "application/x-www-form-urlencoded", ""])(
+      "answers 400 for a valid report sent as '%s', stores and mails nothing",
+      async (type) => {
+        await expectRefused(await send(cookie, JSON.stringify(VALID), { "content-type": type }));
+      },
+    );
+
+    it.each(["application/json", "application/json; charset=utf-8"])(
+      "stores a report sent as '%s'",
+      async (type) => {
+        const res = await send(cookie, JSON.stringify(VALID), { "content-type": type });
+        expect(res.status).toBe(200);
+        expect(await db.select().from(report)).toHaveLength(1);
+        expect(sendMail).toHaveBeenCalledTimes(1);
+      },
+    );
   });
 });
