@@ -7,7 +7,7 @@
       "id": "u11-1",
       "title": "What time is it? Clock and days",
       "situation": "Your phone is dead and a classmate has no watch either. You ask a stranger the time, then work out with your classmate what day it is and how long until the weekend.",
-      "grammar": "<p>To ask the time, say <i>Mis kell on?</i> <b>kell</b> means a clock or a watch, and it is also the word for <i>o'clock</i>. The answer is literally <i>the clock is three</i>: <i>Kell on kolm.</i> The numbers are the ones from unit 6, from <i>üks</i> to <i>kaksteist</i>.</p><p>Half hours work differently from English. Estonian counts <b>toward</b> the next hour. <i>pool kolm</i> is half of the way to three, so <b>2:30</b>. If you know British English, be careful: <i>half three</i> there means 3:30, but <i>pool kolm</i> is 2:30. Quarters follow the same idea:</p><table><tr><td><i>Kell on kaks.</i></td><td>2:00</td></tr><tr><td><i>Kell on veerand kolm.</i></td><td>2:15, a quarter of the way to three</td></tr><tr><td><i>Kell on pool kolm.</i></td><td>2:30, half of the way to three</td></tr><tr><td><i>Kell on kolmveerand kolm.</i></td><td>2:45, three quarters of the way to three</td></tr><tr><td><i>Kell on täpselt kolm.</i></td><td>exactly 3:00</td></tr></table><p>Schedules, stores and tickets use the 24-hour clock, written with a dot: <i>18.00</i>. You say it as a plain number, <i>kell kaheksateist</i>.</p><p>The days of the week all end in <b>päev</b>, day, except Friday. The first four simply count: Monday is the first day, Tuesday the second, and so on.</p><table><tr><td><i>esmaspäev</i></td><td>Monday (the first day)</td></tr><tr><td><i>teisipäev</i></td><td>Tuesday (the second day)</td></tr><tr><td><i>kolmapäev</i></td><td>Wednesday (the third day)</td></tr><tr><td><i>neljapäev</i></td><td>Thursday (the fourth day)</td></tr><tr><td><i>reede</i></td><td>Friday</td></tr><tr><td><i>laupäev</i></td><td>Saturday</td></tr><tr><td><i>pühapäev</i></td><td>Sunday (the holy day)</td></tr></table><p>Days and months are written with a small letter, unlike English. To ask the day, say <i>Mis päev täna on?</i> Answer with <i>täna</i> (today), <i>homme</i> (tomorrow) or <i>ülehomme</i> (the day after tomorrow): <i>Täna on reede.</i> Saturday and Sunday together are <i>nädalavahetus</i>, the weekend, literally the change of the week.</p>",
+      "grammar": "<p><b>kell</b> means a clock or a watch, and it is also the word for <i>o'clock</i>.</p><p>Days and months are written with a small letter, unlike English. <i>ülehomme</i> is the day after tomorrow. Saturday and Sunday together are <i>nädalavahetus</i>, the weekend, literally the change of the week.</p>",
       "sound": {
         "note": "<p><i>tema</i> (he, she) has a short <b>e</b>, like the vowel in <i>bed</i>. <i>teema</i> (a topic) holds the <b>e</b> long, twice as long, with the mouth in the same place. It never slides into an English <i>ay</i>. That is the first pair.</p><p><i>varu</i> (a spare, a supply) has a rolled <b>r</b>, one quick tap of the tongue tip behind the top teeth. You hear the same tap in <i>reede</i>, Friday. <i>valu</i> (pain) has a clear <b>l</b>, as in <i>lamp</i>. That is the second pair.</p>",
         "pairs": [
@@ -29,77 +29,6 @@
       },
       "items": [
         {
-          "id": "c11-1-01",
-          "et": "Mis kell on?",
-          "en": "What time is it?",
-          "note": "kell = a clock, a watch, and o'clock.",
-          "cloze": "kell",
-          "hint": "clock (time)",
-          "tags": ["g:clock-days-months", "g:questions", "t:time-calendar"],
-          "words": ["mis", "kell", "olema"]
-        },
-        {
-          "id": "c11-1-02",
-          "et": "Kell on kolm.",
-          "en": "It's three o'clock.",
-          "note": "Literally: the clock is three.",
-          "cloze": "kolm",
-          "hint": "three",
-          "tags": ["g:clock-days-months", "g:numbers-cardinal", "t:time-calendar"],
-          "words": ["kell", "olema", "kolm"]
-        },
-        {
-          "id": "c11-1-03",
-          "et": "Kell on pool kolm.",
-          "en": "It's half past two.",
-          "note": "Half of the way to three: 2:30, not 3:30.",
-          "cloze": "pool",
-          "hint": "half",
-          "strict": true,
-          "tags": ["g:clock-days-months", "t:time-calendar"],
-          "words": ["kell", "olema", "pool", "kolm"]
-        },
-        {
-          "id": "c11-1-04",
-          "et": "Kell on veerand kaheksa.",
-          "en": "It's a quarter past seven.",
-          "note": "A quarter of the way to eight: 7:15.",
-          "cloze": "veerand",
-          "hint": "a quarter",
-          "strict": true,
-          "tags": ["g:clock-days-months", "t:time-calendar"],
-          "words": ["kell", "olema", "veerand", "kaheksa"]
-        },
-        {
-          "id": "c11-1-05",
-          "et": "Kell on kolmveerand kümme.",
-          "en": "It's a quarter to ten.",
-          "note": "Three quarters of the way to ten: 9:45.",
-          "cloze": "kolmveerand",
-          "hint": "three quarters",
-          "strict": true,
-          "tags": ["g:clock-days-months", "t:time-calendar"],
-          "words": ["kell", "olema", "kolmveerand", "kümme"]
-        },
-        {
-          "id": "c11-1-06",
-          "et": "Kell on täpselt kaksteist.",
-          "en": "It's exactly twelve o'clock.",
-          "cloze": "täpselt",
-          "hint": "exactly",
-          "tags": ["g:clock-days-months", "g:numbers-cardinal", "t:time-calendar"],
-          "words": ["kell", "olema", "täpselt", "kaksteist"]
-        },
-        {
-          "id": "c11-1-07",
-          "et": "Kell on juba pool üksteist!",
-          "en": "It's already half past ten!",
-          "cloze": "üksteist",
-          "hint": "eleven",
-          "tags": ["g:clock-days-months", "g:numbers-cardinal", "t:time-calendar"],
-          "words": ["kell", "olema", "juba", "pool", "üksteist"]
-        },
-        {
           "id": "c11-1-08",
           "et": "Mul ei ole kella.",
           "en": "I don't have a watch.",
@@ -109,52 +38,6 @@
           "strict": true,
           "tags": ["g:having-adessive", "g:partitive-uses", "t:time-calendar"],
           "words": ["mina", "ei", "olema", "kell"]
-        },
-        {
-          "id": "c11-1-09",
-          "et": "Mis päev täna on?",
-          "en": "What day is it today?",
-          "cloze": "päev",
-          "hint": "day",
-          "tags": ["g:clock-days-months", "g:questions", "t:time-calendar"],
-          "words": ["mis", "päev", "täna", "olema"]
-        },
-        {
-          "id": "c11-1-10",
-          "et": "Täna on esmaspäev.",
-          "en": "Today is Monday.",
-          "note": "Days are written with a small letter.",
-          "cloze": "esmaspäev",
-          "hint": "Monday",
-          "tags": ["g:clock-days-months", "t:time-calendar"],
-          "words": ["täna", "olema", "esmaspäev"]
-        },
-        {
-          "id": "c11-1-11",
-          "et": "Homme on teisipäev.",
-          "en": "Tomorrow is Tuesday.",
-          "cloze": "teisipäev",
-          "hint": "Tuesday",
-          "tags": ["g:clock-days-months", "t:time-calendar"],
-          "words": ["homme", "olema", "teisipäev"]
-        },
-        {
-          "id": "c11-1-12",
-          "et": "Täna on neljapäev, homme on reede.",
-          "en": "Today is Thursday, tomorrow is Friday.",
-          "cloze": "reede",
-          "hint": "Friday",
-          "tags": ["g:clock-days-months", "t:time-calendar"],
-          "words": ["täna", "olema", "neljapäev", "homme", "reede"]
-        },
-        {
-          "id": "c11-1-13",
-          "et": "Laupäev ja pühapäev on vabad päevad.",
-          "en": "Saturday and Sunday are days off.",
-          "cloze": "pühapäev",
-          "hint": "Sunday",
-          "tags": ["g:clock-days-months", "g:plural-nominative", "t:time-calendar"],
-          "words": ["laupäev", "ja", "pühapäev", "olema", "vaba", "päev"]
         },
         {
           "id": "c11-1-14",
@@ -177,11 +60,7 @@
           "words": ["nädal", "olema", "seitse", "päev"]
         }
       ],
-      "shadow": [
-        "Mis kell on? Kell on pool kolm.",
-        "Mis päev täna on? Täna on neljapäev, homme on reede.",
-        "Ülehomme on nädalavahetus!"
-      ]
+      "shadow": ["Ülehomme on nädalavahetus!"]
     },
     {
       "id": "u11-2",

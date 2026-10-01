@@ -4,7 +4,7 @@ Stage C3 of the content pipeline. Input is `sequence.md` only. The machine-reada
 
 ## How the units were cut
 
-Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points keep the order of `sequence.md`, so no unit needs a point from a later unit. Each unit carries two to four points, so a unit fits three short lessons. A1 topics come back at A2 with new grammar. Vocabulary areas are for the unit writers to fill and are not word lists. Situations are ideas only. The unit writers invent every sentence themselves.
+Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points keep the order of `sequence.md`, so no unit needs a point from a later unit. The one exception is `g-clock-days-months`: it sits in unit 6, right after its only prerequisite `g-numbers-cardinal`, so the clock and the weekdays come early. Each unit carries two to four points, so a unit fits three short lessons. A1 topics come back at A2 with new grammar. Vocabulary areas are for the unit writers to fill and are not word lists. Situations are ideas only. The unit writers invent every sentence themselves.
 
 ## Unit 1: Hello and how Estonian sounds (A1)
 
@@ -48,10 +48,10 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 
 ## Unit 6: Numbers, prices and food (A1)
 
-- Goal: You can count, ask a price, order food and drink with the right partitive forms, and say with or without.
+- Goal: You can count, ask a price, tell the time, name the days, order food and drink with the right partitive forms, and say with or without.
 - Topics: t-food-drink, t-numbers-prices, t-shopping
-- Grammar: g-numbers-cardinal, g-partitive-uses, g-comitative-abessive
-- Vocabulary: Numbers to a hundred, euros and cents, basic foods and drinks, quantities such as a cup or a kilo.
+- Grammar: g-numbers-cardinal, g-clock-days-months, g-partitive-uses, g-comitative-abessive
+- Vocabulary: Numbers to a hundred, euros and cents, clock times, days, basic foods and drinks, quantities such as a cup or a kilo.
 - Situation idea: Buying two coffees, one with milk and one without, and paying at a counter.
 
 ## Unit 7: Wanting, being able, having to (A1)
@@ -88,10 +88,10 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 
 ## Unit 11: Time, days and dates (A1)
 
-- Goal: You can tell the time, name days and months, and say when something happens.
+- Goal: You can name months and say when something happens.
 - Topics: t-time-calendar, t-holidays
-- Grammar: g-ordinals-dates, g-clock-days-months, g-time-expressions-cases
-- Vocabulary: Clock times, days, months, parts of the day, ordinals, and common public holidays.
+- Grammar: g-ordinals-dates, g-time-expressions-cases
+- Vocabulary: Months, parts of the day, ordinals, and common public holidays.
 - Situation idea: Agreeing a time and day to meet, and giving a birthday date.
 
 ## Unit 12: Plans and what happened (A1)
@@ -246,7 +246,7 @@ units:
   - unit: 6
     level: A1
     title: Numbers, prices and food
-    grammar: [g-numbers-cardinal, g-partitive-uses, g-comitative-abessive]
+    grammar: [g-numbers-cardinal, g-clock-days-months, g-partitive-uses, g-comitative-abessive]
     topics: [t-food-drink, t-numbers-prices, t-shopping]
   - unit: 7
     level: A1
@@ -271,7 +271,7 @@ units:
   - unit: 11
     level: A1
     title: Time, days and dates
-    grammar: [g-ordinals-dates, g-clock-days-months, g-time-expressions-cases]
+    grammar: [g-ordinals-dates, g-time-expressions-cases]
     topics: [t-time-calendar, t-holidays]
   - unit: 12
     level: A1
