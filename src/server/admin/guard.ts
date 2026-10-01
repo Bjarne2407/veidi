@@ -1,12 +1,12 @@
 // Admin guards (A5): an admin needs a sign-in from the last 12 hours.
-// Route handlers: `const user = await requireFreshAdmin(req); if (user instanceof Response) return user;`
+// Route handlers: `const user = await requireFreshAdmin(req, await requireAdmin(req)); if (user instanceof Response) return user;`
 // The 401 body stays `{ error: "unauthorized" }` (the error contract is strict); the reason is a header.
 import { auth } from "@/server/auth";
-import { isAdmin, requireAdmin, type SessionUser } from "@/server/auth/guard";
+import { isAdmin, type SessionUser } from "@/server/auth/guard";
+
+import { ADMIN_REASON_HEADER, ADMIN_REASON_STALE_SIGN_IN } from "./guard-reasons";
 
 export const ADMIN_SIGN_IN_MAX_AGE_MS = 12 * 60 * 60 * 1000;
-export const ADMIN_REASON_HEADER = "X-Admin-Reason";
-export const ADMIN_REASON_STALE_SIGN_IN = "stale_sign_in";
 
 export type AdminPageAccess = "ok" | "login" | "not_found";
 
@@ -36,14 +36,16 @@ export async function adminPageAccess(
   return isFresh(found.createdAt, now) ? "ok" : "login";
 }
 
+// Route handlers pass the result of requireAdmin(req), so every handler names the
+// guard the lint rule looks for: `requireFreshAdmin(req, await requireAdmin(req))`.
 export async function requireFreshAdmin(
   req: Request,
+  admin: SessionUser | Response,
   now: Date = new Date(),
 ): Promise<SessionUser | Response> {
-  const user = await requireAdmin(req);
-  if (user instanceof Response) return user;
+  if (admin instanceof Response) return admin;
   const found = await readSession(req.headers);
-  if (found && isFresh(found.createdAt, now)) return user;
+  if (found && isFresh(found.createdAt, now)) return admin;
   return Response.json(
     { error: "unauthorized" },
     {
