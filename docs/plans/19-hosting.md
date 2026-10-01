@@ -67,7 +67,8 @@ yet.
 3. Migrations on deploy (`drizzle-kit migrate` in Workers Builds) → verify:
    a fresh Neon branch gets every table.
 4. Workers Builds from the GitHub branch `production` (A16), build
-   `pnpm db:migrate && pnpm exec opennextjs-cloudflare build --env=production`,
+   `pnpm db:migrate && NEXT_PUBLIC_COMMIT=$WORKERS_CI_COMMIT_SHA pnpm exec opennextjs-cloudflare build --env=production`
+   (without the variable the version line in settings and reports says "dev"),
    deploy `pnpm exec opennextjs-cloudflare deploy --env=production` → verify:
    moving `production` forward to `main` deploys; a merge into `main` does not.
 5. Hosting gate on veidi.app → verify: a guest session, an email code
