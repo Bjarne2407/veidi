@@ -54,7 +54,11 @@ in `docs/decisions.md` if the planner changes. UI for a choice on home
    (`secPerReview` reads `recentAnswerMs`, filled from `data.ms`), and
    each session logs `time` events (`ref: "session"`, `data.ms` =
    elapsed) the way `src/client/session-controller.ts` does, so
-   `practiceMs` and `dailyCapacity` see real minutes. Fixed inputs: every
+   `practiceMs` and `dailyCapacity` see real minutes. Activities that
+   aren't answers advance `at` by fixed, printed durations: a lesson
+   intro by `LESSON_BASE_MS + items × LESSON_ITEM_MS` (the non-answer
+   part of `estimateLessonMs`), a sound pick and a dialogue question by
+   the profile's seconds per answer. Fixed inputs: every
    session starts at 19:00 local with `offsetMin` 180 (Tallinn summer
    time), so the 4 am day key never moves; accuracy draws use a seeded
    PRNG in the script (a fixed seed, printed); `src/domain` stays pure.
@@ -68,7 +72,10 @@ in `docs/decisions.md` if the planner changes. UI for a choice on home
    `dailyCapacity` that reflects 10 minutes, not the 5-minute floor; a
    behavior-named test of the gap function on hand-built day lists (7
    days without a lesson is not starved, 8 is, a day with no due cards
-   still counts, days after the last lesson was started don't count);
+   still counts, days after the course's final lesson was started (no
+   lessons remain) don't count, and a run that reaches the last simulated
+   day while lessons remain counts); a day with a new lesson shows fewer
+   reviews done than the same profile's day without one;
    inputs and numbers in the report.
 4. Decide from steps 1–3. New lessons starve when any profile that
    practises every day goes more than 7 days in a row without a new
