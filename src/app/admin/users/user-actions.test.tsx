@@ -56,6 +56,14 @@ describe("UserActions", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("lets a long email in the confirm title wrap", async () => {
+    render(<UserActions id="u-1" name="maria.tamm.long.address@example.com" isBanned={false} />);
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    const dialog = await screen.findByRole("dialog");
+    const title = within(dialog).getByText("Delete maria.tamm.long.address@example.com?");
+    expect(title.className).toContain("break-words");
+  });
+
   it("deletes through the route after the confirm and refreshes the page", async () => {
     const fetchMock = vi.fn().mockResolvedValue(Response.json({}));
     vi.stubGlobal("fetch", fetchMock);
