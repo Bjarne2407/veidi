@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-
 import { expect, type Page, test } from "@playwright/test";
 import { count } from "drizzle-orm";
 
@@ -79,10 +77,14 @@ test("a guest may try for a day, then every learning screen is a gate until they
   await page.goto("/settings");
   await expect(page.getByText("Download my data")).toBeVisible();
   await expectNoSeriousViolations(page);
-  const download = page.waitForEvent("download");
+  // The button asks for the export; what comes back is read with the same cookies, since
+  // Playwright's WebKit on Linux raises no download event for the attachment.
+  const asked = page.waitForRequest(/\/api\/export$/);
   await page.getByText("Download my data").click();
-  const path = await (await download).path();
-  const exported = exportResponseSchema.parse(JSON.parse(await readFile(path, "utf8")));
+  await asked;
+  const file = await page.request.get("/api/export");
+  expect(file.headers()["content-disposition"]).toMatch(/^attachment; filename="veidi-export-/);
+  const exported = exportResponseSchema.parse(await file.json());
   expect(exported.user.isGuest).toBe(true);
   expect(exported.events).toHaveLength(events);
 

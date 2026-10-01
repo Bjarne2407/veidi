@@ -54,10 +54,14 @@ test("three answers given offline survive a reload and reach the server once onl
   // Chromium: net::ERR_INTERNET_DISCONNECTED and its error page. WebKit words the failure by
   // platform (macOS: an internal error, Linux: its own text) and the old page stays, so there
   // only the rejection is asserted. Either way the page did not load from anywhere.
-  const reload = expect(page.reload({ timeout: 5000 })).rejects;
-  if (browserName === "chromium") await reload.toThrow(/ERR_INTERNET_DISCONNECTED/);
-  else await reload.toThrow();
-  expect(await answersOnServer()).toBe(1);
+  await expect(page.reload({ timeout: 5000 })).rejects.toThrow(
+    browserName === "chromium" ? /ERR_INTERNET_DISCONNECTED/ : /./,
+  );
+  // The reload makes the page flush on pagehide with a keepalive request. Chromium sends that
+  // from outside the page, past Playwright's offline emulation (and past routes), so there the
+  // answers may already be on the server; a phone without a network cannot do that. WebKit holds
+  // it back, so there the queue alone carries them over the reload.
+  if (browserName === "webkit") expect(await answersOnServer()).toBe(1);
 
   await context.setOffline(false);
   await page.goto("/");
