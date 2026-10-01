@@ -84,6 +84,20 @@ describe("ProgressPage for a returning learner", () => {
   });
 });
 
+describe("ProgressPage streak panel", () => {
+  it("centres the day-one panel and gives its heading the mockup line-height", () => {
+    render(<ProgressPage {...dayOne} />);
+    const heading = screen.getByText("Your first petal");
+    expect(heading.parentElement?.className).toContain("text-center");
+    expect(heading.className).toContain("leading-normal");
+  });
+
+  it("centres the panel once a streak has started", () => {
+    render(<ProgressPage {...returningLearner} />);
+    expect(screen.getByText("4-day streak").parentElement?.className).toContain("text-center");
+  });
+});
+
 describe("ProgressPage after a broken streak", () => {
   it("keeps the record, the weeks and the flower instead of the empty state", () => {
     render(<ProgressPage {...brokenStreak} />);

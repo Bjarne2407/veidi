@@ -42,6 +42,18 @@ describe("Home", () => {
     expect(screen.getByRole("button", { name: "Start 10 minutes" })).toBeTruthy();
   });
 
+  it("tucks the floe 4px up under the penguin feet", () => {
+    const { container } = render(<Home {...props} />);
+    expect(container.querySelector("div.rounded-\\[50\\%\\]")?.className).toContain("-mt-1 ");
+  });
+
+  it("centres the minutes label below lg and keeps it left from lg", () => {
+    render(<Home {...props} />);
+    const section = screen.getByText("How long today?").closest("section");
+    expect(section?.className).toContain("text-center");
+    expect(section?.className).toContain("lg:text-left");
+  });
+
   it("has the report sheet in the footer", () => {
     render(<Home {...props} />);
     const footer = screen.getByRole("navigation", { name: "Legal" });

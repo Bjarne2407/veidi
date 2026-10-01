@@ -32,6 +32,11 @@ describe("lesson intro", () => {
     }
   });
 
+  it("sets the title at line-height 1.1 as in the mockup", () => {
+    setup();
+    expect(screen.getByRole("heading", { level: 1 }).className).toContain("leading-[1.1]");
+  });
+
   it("renders the title, grammar note and sound note", () => {
     setup();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(LESSON_FIXTURE.title);

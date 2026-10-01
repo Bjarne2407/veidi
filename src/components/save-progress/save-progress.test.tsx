@@ -42,6 +42,13 @@ async function sendTo(email: string) {
 }
 
 describe("SaveProgress", () => {
+  it("sets the title at line-height 1.1 as in the mockup", () => {
+    setup();
+    expect(screen.getByRole("heading", { name: "Keep your progress" }).className).toContain(
+      "leading-[1.1]",
+    );
+  });
+
   it("starts on the email step as in the mockup", () => {
     setup();
     expect(screen.getByRole("heading", { name: "Keep your progress" })).toBeTruthy();

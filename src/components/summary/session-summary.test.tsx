@@ -32,6 +32,12 @@ const ticking = (container: HTMLElement) =>
   [...container.querySelectorAll("b[aria-hidden='true']")].map((b) => b.textContent);
 
 describe("SessionSummary", () => {
+  it("tucks the floe 4px up under the penguin feet", () => {
+    mockMotion(true);
+    const { container } = render(<SessionSummary {...props} />);
+    expect(container.querySelector("div.rounded-\\[50\\%\\]")?.className).toContain("-mt-1 ");
+  });
+
   it("renders the headline, streak copy and actions", () => {
     mockMotion(true);
     render(<SessionSummary {...props} />);

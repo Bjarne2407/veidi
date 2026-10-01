@@ -50,7 +50,7 @@ export function Home(props: HomeProps) {
             {...(props.onPenguinTap ? { onTap: props.onPenguinTap } : {})}
             {...(props.onFlowerDrop ? { onFlowerDrop: props.onFlowerDrop } : {})}
           />
-          <div className="bg-paper-3 -mt-2.5 h-3.5 w-37.5 rounded-[50%] md:w-47.5" />
+          <div className="bg-paper-3 -mt-1 h-3.5 w-37.5 rounded-[50%] md:w-47.5" />
           <h1 className="mt-4 mb-0.5 text-3xl leading-[1.05] font-extrabold tracking-[-0.02em] md:text-4xl">
             Tere tagasi!
           </h1>
@@ -58,7 +58,7 @@ export function Home(props: HomeProps) {
             {dueCopy(props.dueCount, props.hasNewLesson)}
           </p>
         </section>
-        <section className="lg:bg-paper-2 flex flex-col lg:rounded-lg lg:p-8 lg:text-left">
+        <section className="lg:bg-paper-2 flex flex-col text-center lg:rounded-lg lg:p-8 lg:text-left">
           <MinutesPicker
             label="How long today?"
             value={props.minutes}

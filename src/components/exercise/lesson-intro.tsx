@@ -28,7 +28,7 @@ export function LessonIntro({ lesson, audio, onPractise, renderReport }: LessonI
     <div className="mx-auto flex w-full max-w-(--w-tablet) flex-col gap-4 px-4 pt-2 pb-6 lg:max-w-(--w-page)">
       <header className="text-center lg:text-left">
         <p className="text-ink-3 text-sm">New lesson</p>
-        <h1 className="text-2xl leading-tight font-bold tracking-tight md:text-3xl">
+        <h1 className="text-2xl leading-[1.1] font-bold tracking-tight md:text-3xl">
           {lesson.title}
         </h1>
       </header>

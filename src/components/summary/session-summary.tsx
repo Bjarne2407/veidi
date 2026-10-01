@@ -48,7 +48,7 @@ export function SessionSummary(props: SessionSummaryProps) {
       <main className="mx-auto flex w-full max-w-(--w-tablet) flex-1 flex-col gap-4 p-4 md:justify-center lg:grid lg:max-w-(--w-page) lg:grid-cols-2 lg:content-center lg:gap-6 lg:p-8">
         <section className="bg-paper-2 grid justify-items-center rounded-lg px-4 pt-6 pb-4 text-center lg:px-6 lg:py-12">
           <Penguin pose="asleep" size={120} className="size-30 md:size-40 lg:size-45" />
-          <div className="bg-paper-3 -mt-2.5 h-3.5 w-37.5 rounded-[50%]" />
+          <div className="bg-paper-3 -mt-1 h-3.5 w-37.5 rounded-[50%]" />
           <h1 className="mt-4 mb-0.5 text-3xl leading-[1.05] font-extrabold tracking-[-0.02em] md:text-4xl">
             Homseni!
           </h1>

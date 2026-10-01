@@ -55,6 +55,11 @@ describe("FirstVisit", () => {
     expect(onStart).not.toHaveBeenCalled();
   });
 
+  it("tucks the floe 4px up under the penguin feet", () => {
+    const { container } = render(<FirstVisit onStart={vi.fn()} onHaveProgress={vi.fn()} />);
+    expect(container.querySelector("div.rounded-\\[50\\%\\]")?.className).toContain("-mt-1 ");
+  });
+
   it("offers exactly one accent action, named Start", () => {
     const { container } = render(<FirstVisit onStart={vi.fn()} onHaveProgress={vi.fn()} />);
     const accent = container.querySelectorAll("button.bg-brand");

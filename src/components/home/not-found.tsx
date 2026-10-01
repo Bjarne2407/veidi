@@ -10,7 +10,7 @@ export function NotFound({ homeHref }: { homeHref: string }) {
       </header>
       <main className="mx-auto flex w-full max-w-110 flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
         <Penguin pose="neutral" size={120} className="size-30 md:size-40" />
-        <div className="bg-paper-3 -mt-2.5 h-3.5 w-37.5 rounded-[50%]" />
+        <div className="bg-paper-3 -mt-1 h-3.5 w-37.5 rounded-[50%]" />
         <h1 className="mt-4 mb-0 text-2xl leading-[1.1] font-bold tracking-[-0.02em] md:text-3xl">
           Seda lehte pole
         </h1>
