@@ -46,23 +46,36 @@ in `docs/decisions.md` if the planner changes. UI for a choice on home
    across units. Findings ranked, each with the unit and item ids. No
    content edits → verify: the report has a section per unit.
 3. Backlog simulation: `scripts/simulate-learner.ts` replays synthetic
-   learners (accuracy 70/85/95%, 10 minutes a day, every day and with
-   gaps) for 12 weeks through the real planner and SRS, and prints per
-   day: due cards, reviews done, new lessons started → verify: it runs
-   with `pnpm tsx scripts/simulate-learner.ts`, deterministic (same output
-   twice), numbers in the report.
-4. Decide from steps 1–3: if new lessons stop or slow below the course's
-   intended pace, compare the options (review cap per session, a
+   learners for 12 weeks through the real planner and SRS. Profiles are
+   accuracy (70/85/95%) × seconds per answer (fast 5 s, typical 9 s,
+   slow 15 s; the time per answer feeds the event times, so
+   `secPerReview` and `estimateLessonMs` see it) × schedule (10 minutes
+   every day, and with gaps: 2 days off every week). Fixed inputs: every
+   session starts at 19:00 local with `offsetMin` 180 (Tallinn summer
+   time), so the 4 am day key never moves; accuracy draws use a seeded
+   PRNG in the script (a fixed seed, printed); `src/domain` stays pure.
+   It prints the inputs, then per profile and day: due cards, reviews
+   done, new lessons started, and per profile the longest run of days
+   without a new lesson while lessons remain → verify: it runs with
+   `pnpm tsx scripts/simulate-learner.ts`, deterministic (same output
+   twice, compare with `diff`), inputs and numbers in the report.
+4. Decide from steps 1–3. New lessons starve when any profile that
+   practises every day goes more than 7 days in a row without a new
+   lesson while lessons remain (the bar for this plan; the report also
+   prints every profile's longest gap so Bjarne can judge a stricter
+   one). If any profile starves, compare the options (review cap per session, a
    guaranteed new lesson every N days, load-based pacing, "Review only" /
    "New lesson" choice on home) and pick the one the evidence supports,
    preferring a planner-only fix → verify: the report's decision section
    names the option and why.
-5. Build it if step 4 says so: planner change with tests, the simulation
-   rerun showing new lessons keep coming, P4's row in `docs/decisions.md`
+5. Build it if step 4 says so: planner change with a test named for the
+   rule that fails on the pre-fix planner (show the failing run) and
+   passes after, the simulation rerun showing 0 starved profiles, P4's row in `docs/decisions.md`
    updated ("…unless the backlog would starve new lessons: <rule>,
    Bjarne 2026-10-01"). A home UI choice only after 27 merges, with plain
    labels listed in the PR body for Bjarne to reword; a contract change
-   is an `/escalate` → verify: planner tests, the rerun numbers,
+   is an `/escalate` → verify: the rule's test red before and green
+   after, the rerun with 0 starved profiles,
    `bash scripts/ci-local.sh` green.
 
 ## Done when
