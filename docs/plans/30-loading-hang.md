@@ -46,14 +46,18 @@ While this plan is open, plan 28 leaves `src/server/db/client.ts` alone
    --repeat-each 100 --trace on` (both projects), then the same for a
    new `e2e/loading-hang.test.ts` that navigates while an events POST is
    in flight (answer a card, go to `/` and to `/session` before the POST
-   settles). Each run of the new test proves the overlap: it waits for
-   the events POST to be sent (`page.waitForRequest`, or a route that
-   holds the POST open) before it navigates, and checks the POST
-   settled only after the navigation started; a run without that proof
-   fails as "no overlap" and doesn't count as clean → verify: a run
-   stuck on the skeleton with its trace kept in
+   settles). A run proves the overlap only with a POST that left the
+   browser: `page.waitForRequest` on `/api/events` with no route on it,
+   then the navigation, then a check that the POST finished or failed
+   after the navigation started. No `page.route` on `/api/events` here: a
+   held route keeps the request in the browser (or sends it from Node),
+   so it never reaches the Worker's per-request connection; a held route
+   is allowed only on the "client never sent get-session" branch of step
+   2. A run without the proof counts as unproven, not clean → verify: a
+   run stuck on the skeleton with its trace kept in
    `.claude/review-assets/30-loading-hang/`, or the counts per project
-   and test in the report: runs, runs with a proven overlap, clean runs.
+   and test in the report (runs, proven overlaps, clean runs), with at
+   least 50 proven overlaps per project.
 2. Read the trace → verify: the report says whether
    `GET /api/auth/get-session` was sent and never answered (server) or
    never sent (client), with the trace's network lines and the preview's
@@ -67,13 +71,12 @@ While this plan is open, plan 28 leaves `src/server/db/client.ts` alone
    sees no new text → verify: the step 3 test passes,
    `pnpm test` and `pnpm test:int` green.
 5. Proof: step 1's two commands again with the same repeat count →
-   verify: no run hangs, every run of the new test has a proven
-   overlap; the counts before and after (runs, proven overlaps, clean
+   verify: no run hangs, at least 50 proven overlaps per project; the counts before and after (runs, proven overlaps, clean
    runs per project) are in the report;
    `bash scripts/ci-local.sh` green.
 
-If step 1 shows no hang in 100 repeats per project and test (with a
-proven overlap in every run of the new test), or step 2
+If step 1 shows no hang in 100 repeats per project and test (with at
+least 50 proven overlaps per project), or step 2
 doesn't point to one cause, stop after the report: no speculative fix.
 Write what was tried and `/escalate` with the options. The same holds
 when the fix would need a dependency, a contract change, or new screen

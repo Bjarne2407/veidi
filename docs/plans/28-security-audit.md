@@ -21,7 +21,8 @@ audit, plus fixes for clear issues, everything else escalated.
   `scripts/**`), and step 3's header output from the preview is the
   second proof.
 - `e2e/delete-account.test.ts` (the `rate_limit` and `verification`
-  assertions only, plan 18 is merged): when 28 makes the account delete
+  checks only, including requesting a second sign-in code just before
+  the delete so a pending code exists; plan 18 is merged): when 28 makes the account delete
   remove the `email-otp:<email>` counter and a pending sign-in code
   (blocked.md "18 e2e · 08:09" and "18 e2e · 08:53"), it tightens those
   assertions to no row naming the email right after the delete.
@@ -81,7 +82,9 @@ audit, plus fixes for clear issues, everything else escalated.
    test that fails without it. Everything else is a ranked entry in the
    report, and anything Bjarne must decide is an `/escalate` →
    verify: `bash scripts/ci-local.sh` green; each fix's test fails on the
-   pre-fix code.
+   pre-fix code; for the delete leftovers, `pnpm exec playwright test
+   e2e/delete-account.test.ts` red on the pre-fix code and green after,
+   output shown.
 
 ## Done when
 
