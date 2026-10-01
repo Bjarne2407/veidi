@@ -4,7 +4,7 @@ Wave 6 · depends on nothing (its UI part after 27) · lane `domain` · branch `
 
 ## Goal
 
-A deep check, asked by Bjarne on 2026-10-02, of two things:
+A deep check, asked by Bjarne on 2026-10-01, of two things:
 
 1. Is our vocabulary and unit design the easiest and most efficient way
    to learn the basics of Estonian (and of a new language in general)?
@@ -12,11 +12,11 @@ A deep check, asked by Bjarne on 2026-10-02, of two things:
 2. Does a learner who has used Veidi for weeks still get new lessons on
    10 minutes a day, or does the review backlog crowd them out? Simulate
    it. If new lessons starve, build the fix the research recommends
-   (Bjarne authorized building it tonight, 2026-10-02).
+   (Bjarne authorized building it tonight, 2026-10-01).
 
 ## Owns
 
-`docs/audits/2026-10-02-learning-design.md` (the report),
+`docs/audits/2026-10-01-learning-design.md` (the report),
 `scripts/simulate-learner.ts` (the simulation, pure, uses `src/domain`)
 and its entry line in `knip.json` (`"scripts/simulate-learner.ts"` in
 `entry`, nothing else in that file),
@@ -60,7 +60,7 @@ in `docs/decisions.md` if the planner changes. UI for a choice on home
 5. Build it if step 4 says so: planner change with tests, the simulation
    rerun showing new lessons keep coming, P4's row in `docs/decisions.md`
    updated ("…unless the backlog would starve new lessons: <rule>,
-   Bjarne 2026-10-02"). A home UI choice only after 27 merges, with plain
+   Bjarne 2026-10-01"). A home UI choice only after 27 merges, with plain
    labels listed in the PR body for Bjarne to reword; a contract change
    is an `/escalate` → verify: planner tests, the rerun numbers,
    `bash scripts/ci-local.sh` green.

@@ -7,12 +7,12 @@ Wave 6 · depends on 16, 25 · lane `server` · branch `pr/28-security-audit` ·
 Before the deploy (plan 19, Thursday evening) and the friends beta
 (Friday), check that Veidi is secure and follows current best practice,
 and that what the legal pages promise matches what the code does. Fix the
-clear issues; rank the rest for Bjarne. Asked by Bjarne on 2026-10-02:
+clear issues; rank the rest for Bjarne. Asked by Bjarne on 2026-10-01:
 audit, plus fixes for clear issues, everything else escalated.
 
 ## Owns
 
-- `docs/audits/2026-10-02-security.md` (the report).
+- `docs/audits/2026-10-01-security.md` (the report).
 - Fix trees, with the tests beside them: `src/server/**`,
   `src/app/api/**`, `src/app/admin/**`, `next.config.ts` (security
   headers and CSP only).
