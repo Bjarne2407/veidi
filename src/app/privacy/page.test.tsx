@@ -48,6 +48,18 @@ describe("privacy page", () => {
     expect(bans).toContain("Art. 6(1)(f)");
   });
 
+  it("lists the last sign-in, retention warning, ban flag and session times as account data, without IP address or user agent", () => {
+    const { container } = render(<PrivacyPage />);
+    const account = container.querySelector("#purpose-account")?.nextElementSibling?.textContent;
+    expect(account).toContain("last sign-in");
+    expect(account).toContain("retention warning");
+    expect(account).toContain("ban flag");
+    expect(account).toContain("session");
+    expect(account).toContain("created, last used, expiry");
+    expect(account).not.toContain("IP address");
+    expect(account).not.toContain("user agent");
+  });
+
   it("shows the operator name, address and email, with a mailto link in the objection block", () => {
     const name = env.OPERATOR_NAME ?? "{{OPERATOR_NAME}}";
     const address = env.OPERATOR_ADDRESS ?? "{{OPERATOR_ADDRESS}}";

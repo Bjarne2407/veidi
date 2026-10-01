@@ -9,7 +9,10 @@ export function PurposesSection() {
       </h3>
       <p>
         We store your email address, your settings, when you joined and which invite link you used,
-        so you can sign in and keep your progress. Legal basis: Art. 6(1)(b) GDPR, providing the
+        so you can sign in and keep your progress. With your account we also store the time of your
+        last sign-in and, for each sign-in session, its times (created, last used, expiry). If they
+        apply, the time a retention warning was sent and a ban flag with its reason are stored there
+        too; they have their own entries below. Legal basis: Art. 6(1)(b) GDPR, providing the
         service you asked for.
       </p>
       <h3 id="purpose-login-codes" className="mt-2 font-semibold text-ink">
