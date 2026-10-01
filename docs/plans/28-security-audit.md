@@ -15,7 +15,16 @@ audit, plus fixes for clear issues, everything else escalated.
 - `docs/audits/2026-10-01-security.md` (the report).
 - Fix trees, with the tests beside them: `src/server/**`,
   `src/app/api/**`, `src/app/admin/**`, `next.config.ts` (security
-  headers and CSP only).
+  headers and CSP only). A test for `next.config.ts` lives in
+  `src/server/security-headers.test.ts` (it imports the config's
+  `headers()`; vitest only collects `src/**`, `eslint/**` and
+  `scripts/**`), and step 3's header output from the preview is the
+  second proof.
+- `e2e/delete-account.test.ts` (the `rate_limit` and `verification`
+  assertions only, plan 18 is merged): when 28 makes the account delete
+  remove the `email-otp:<email>` counter and a pending sign-in code
+  (blocked.md "18 e2e · 08:09" and "18 e2e · 08:53"), it tightens those
+  assertions to no row naming the email right after the delete.
 - Off limits, findings there become notes in the report (and for 19, a
   note in its PR or blocked.md): `wrangler.jsonc`, `open-next.config.*`
   and other hosting files (plan 19, Bjarne's), `src/contracts/**`,
