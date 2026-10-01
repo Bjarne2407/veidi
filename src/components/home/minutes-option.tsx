@@ -46,9 +46,7 @@ export function MinutesOption({
       )}
     >
       <b className="block text-lg leading-[1.1] md:text-xl">{big}</b>
-      {small ? (
-        <small className={cn("text-xs font-medium", checked && "opacity-90")}>{small}</small>
-      ) : null}
+      {small ? <small className="text-xs font-medium">{small}</small> : null}
     </button>
   );
 }

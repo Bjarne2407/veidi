@@ -6,9 +6,6 @@ import { expect, type Page } from "@playwright/test";
 const KNOWN: { rule: string; selector: string }[] = [
   // blocked.md 18 e2e · 2026-10-01 03:32: Base UI focus guards have role=button and no name (WebKit).
   { rule: "aria-command-name", selector: "[data-base-ui-focus-guard]" },
-  // blocked.md 18 e2e · 2026-10-01 03:32: the selected minutes option's <small> is 4.45:1, not 4.5:1
-  // (src/components/home/minutes-option.tsx).
-  { rule: "color-contrast", selector: '[role="radio"][aria-checked="true"] > small' },
 ];
 
 // Run on every distinct screen a test visits (plan 18 step 9).
