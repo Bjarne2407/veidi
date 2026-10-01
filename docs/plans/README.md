@@ -9,7 +9,7 @@ dependency order; a worker reads exactly one of them.
 |---|---|
 | `docs/plans/kickoff.md` | How to start an orchestrator run |
 | `docs/standards.md` | Every decided standard; 00 turns it into rules and lint |
-| `00`–`34`, `C-content.md` | One plan per PR |
+| `00`–`38`, `C-content.md` | One plan per PR |
 | `docs/plans/blocked.md` | Questions a run couldn't decide, and Bjarne's answers |
 | `docs/plans/runs/` | Run logs, handovers, retros and start prompts |
 
@@ -56,6 +56,7 @@ graph LR
   P29[29 learning-design]
   P18 --> P30[30 loading-hang]
   P28 --> P31[31 deps-and-ignore]
+  P28 --> P35[35 no-db-secret]
   C8[C8 verbatim gaps]
 ```
 
@@ -107,6 +108,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 29 | [learning-design](29-learning-design.md) | nothing (UI part after 27) | domain |
 | 30 | [loading-hang](30-loading-hang.md) | 18 | server + client |
 | 31 | [deps-and-ignore](31-deps-and-ignore.md) | 28 | server |
+| 35 | [no-db-secret](35-no-db-secret.md) | 28 | server |
 | C1–C8 | [content lane](C-content.md) | 00, 02 | content |
 
 ## Rules for every plan
