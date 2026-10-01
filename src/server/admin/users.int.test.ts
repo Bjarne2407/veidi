@@ -216,6 +216,18 @@ describe("listUsers", () => {
     });
   });
 
+  it("ignores a lesson ref with an oversized unit number instead of failing the list", async () => {
+    await addUser("hostile");
+    await db
+      .insert(event)
+      .values([
+        eventRow("hostile", local(-1, 9), "lesson", "u02-1"),
+        eventRow("hostile", local(0, 9), "lesson", "u99999999999-1"),
+      ]);
+    const row = (await byId()).get("hostile");
+    expect(row?.currentUnit).toBe(2);
+  });
+
   it("gives a user with no events nulls and zeros", async () => {
     await addUser("quiet");
     expect((await byId()).get("quiet")).toMatchObject({

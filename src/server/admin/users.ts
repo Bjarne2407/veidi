@@ -51,7 +51,9 @@ const USER_STATS = sql`
         count(*) filter (where kind = 'answer')::int as answers,
         max(at) as last_at,
         (array_agg(offset_min order by at desc, id desc))[1] as last_offset,
-        max(substring(ref from '^u([0-9]+)-')::int) filter (where kind = 'lesson') as current_unit
+        -- At most 4 digits: ref is client-supplied, and a longer number would overflow the int cast
+        -- and fail the whole list. A longer ref does not match and counts as no unit.
+        max(substring(ref from '^u([0-9]{1,4})-')::int) filter (where kind = 'lesson') as current_unit
       from event
       group by user_id
     ), per_day as (
