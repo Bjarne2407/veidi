@@ -1,7 +1,19 @@
 // Retention (plan 25, decision L4): who the daily job deletes or warns. One
 // select per rule, a batch at a time, and the same rules as pure functions of
 // `now`. The numbers live here; the clock lives with the job.
-import { and, asc, eq, gte, inArray, isNull, lt, lte, or, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  DrizzleQueryError,
+  eq,
+  gte,
+  inArray,
+  isNull,
+  lt,
+  lte,
+  or,
+  sql,
+} from "drizzle-orm";
 
 import type { db } from "@/server/db/client";
 import { event, session, user } from "@/server/db/schema";
@@ -288,4 +300,24 @@ export async function runRetention(database: Database, now: Date) {
     accountsDeleted: accounts.deleted,
     skipped: guests.skipped + warnings.skipped + accounts.skipped,
   };
+}
+
+// What a failed run may log. Drizzle's message quotes the statement's
+// parameters, user ids among them; the driver's reason underneath does not.
+function failureReason(error: unknown) {
+  const source = error instanceof DrizzleQueryError ? error.cause : error;
+  return source instanceof Error ? source.message : "unknown";
+}
+
+// One scheduled run (worker.ts): the job as of the trigger's time, its counts
+// in the log. A failure is logged and thrown on without the original error,
+// which the platform would log whole, so the run still shows as failed.
+export async function runScheduledRetention(database: Database, scheduledTime: number) {
+  try {
+    console.info("[retention] run finished", await runRetention(database, new Date(scheduledTime)));
+  } catch (error) {
+    const reason = failureReason(error);
+    console.error("[retention] run failed", { reason });
+    throw new Error(`retention run failed: ${reason}`);
+  }
 }
