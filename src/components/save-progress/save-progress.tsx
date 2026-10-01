@@ -15,6 +15,7 @@ export interface SaveProgressProps {
   notNowHref: string;
   privacyHref: string;
   title?: string | undefined;
+  subLine?: string | undefined;
   hideNotNow?: boolean | undefined;
   secondaryAction?: { label: string; onClick: () => void } | undefined;
 }
@@ -44,6 +45,7 @@ export function SaveProgress({ sendCode, verifyCode, onSaved, ...links }: SavePr
       notNowHref={links.notNowHref}
       privacyHref={links.privacyHref}
       title={links.title}
+      subLine={links.subLine}
       hideNotNow={links.hideNotNow}
       secondaryAction={links.secondaryAction}
       onSend={async (address) => {

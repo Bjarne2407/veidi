@@ -61,6 +61,15 @@ describe("tap", () => {
     expect(screen.getByRole("status").textContent).toBe("Aitäh!Thank you!");
   });
 
+  it("lets the bubble wrap at the screen edge instead of staying on one line", () => {
+    render(<Penguin pose="neutral" size={96} alive words={words} />);
+    tapPenguin();
+    const bubble = screen.getByRole("status");
+    expect(bubble.className).not.toContain("whitespace-nowrap");
+    expect(bubble.className).toContain("w-max");
+    expect(bubble.className).toContain("max-w-[calc(100vw-2rem)]");
+  });
+
   it("is a button with a name only when it can be tapped", () => {
     const view = render(<Penguin pose="neutral" size={96} alive words={words} />);
     expect(screen.getByRole("button", { name: "Penguin" })).toBeTruthy();

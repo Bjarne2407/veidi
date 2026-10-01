@@ -29,6 +29,10 @@ export function emailSubLine(phraseCount?: number): string {
   return `Your first ${String(phraseCount)} phrases are saved on this device only. Add your email and they follow you to any phone, tablet or computer.`;
 }
 
+/** The email step's sub-line in log-in mode. */
+export const LOGIN_SUB_LINE =
+  "Enter the email you saved your progress with. We'll send you a 6-digit code.";
+
 export function codeSubLine(email: string): string {
   return `We sent a 6-digit code to ${email}. It works for 10 minutes.`;
 }

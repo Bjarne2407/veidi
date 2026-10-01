@@ -6,7 +6,7 @@ import { useState } from "react";
 import { authClient } from "@/client/auth-client";
 
 import { flushGuestOutbox, sendCode, verifyCode } from "./auth-actions";
-import type { SaveResult } from "./copy";
+import { LOGIN_SUB_LINE, type SaveResult } from "./copy";
 import { SaveProgress } from "./save-progress";
 
 export interface SaveProgressWithAuthProps {
@@ -52,6 +52,7 @@ export function SaveProgressWithAuth({
       privacyHref="/privacy"
       {...((gateTitle !== undefined || startInLogin) && {
         title: login ? "Log in" : gateTitle,
+        subLine: login ? LOGIN_SUB_LINE : undefined,
         hideNotNow: true,
         secondaryAction: login
           ? undefined

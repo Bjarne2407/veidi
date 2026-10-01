@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DICTATION_FIXTURE as F } from "./__fixtures__/lesson";
@@ -91,5 +91,101 @@ describe("dictation card", () => {
     const sheet = screen.getByRole("status", { name: "Feedback" });
     expect(within(sheet).getByText(F.answer)).toBeTruthy();
     expect(within(sheet).getByText(`You wrote: ${F.wrongTyped}`)).toBeTruthy();
+  });
+
+  describe("on focus", () => {
+    const stubWidth = (phone: boolean) => {
+      vi.stubGlobal("matchMedia", (query: string) => ({
+        matches: phone && query === "(max-width: 767px)",
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }));
+    };
+    const label = () => screen.getByText("Write what you hear");
+    const play = () => screen.getByRole("button", { name: "Play" });
+    const slow = () => screen.getByRole("button", { name: "Play slowly" });
+    const isCompact = () => label().parentElement?.className.includes("text-left") ?? false;
+    const expectCompact = () => {
+      expect(isCompact()).toBe(true);
+      expect(label().className).toContain("font-semibold");
+      expect(play().className).toContain("size-14");
+      expect(play().className).not.toContain("size-18");
+    };
+    const expectTall = () => {
+      expect(isCompact()).toBe(false);
+      expect(label().className).toContain("text-sm");
+      expect(play().className).toContain("size-18");
+      expect(play().className).not.toContain("size-14");
+    };
+    const played: HTMLMediaElement[] = [];
+    const pause = vi.fn();
+    const focusBox = () => {
+      act(() => {
+        box().focus();
+      });
+    };
+    const blurBox = () => {
+      act(() => {
+        box().blur();
+      });
+    };
+
+    beforeEach(() => {
+      played.length = 0;
+      vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (
+        this: HTMLMediaElement,
+      ) {
+        played.push(this);
+        return Promise.resolve();
+      });
+      pause.mockClear();
+      vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(pause);
+    });
+
+    it("compacts when the box gets focus on a phone and goes tall again on blur", () => {
+      stubWidth(true);
+      setup();
+      expectTall();
+      focusBox();
+      expectCompact();
+      blurBox();
+      expectTall();
+    });
+
+    it("stays tall on focus at desktop width", () => {
+      stubWidth(false);
+      setup();
+      focusBox();
+      expect(document.activeElement).toBe(box());
+      expectTall();
+    });
+
+    it.each([
+      ["Play", play, "Play"],
+      ["slow", slow, "Play slowly"],
+    ])("keeps the box focused and the panel compact while %s plays", (_n, button) => {
+      stubWidth(true);
+      setup();
+      focusBox();
+      expect(fireEvent.mouseDown(button())).toBe(false);
+      fireEvent.click(button());
+      expect(document.activeElement).toBe(box());
+      expectCompact();
+      expect(button().getAttribute("data-state")).toBe("playing");
+      expect(played).toHaveLength(1);
+    });
+
+    it("keeps the same Play button and the clip playing across the swap", () => {
+      stubWidth(true);
+      setup();
+      const before = play();
+      fireEvent.click(before);
+      expect(before.getAttribute("data-state")).toBe("playing");
+      focusBox();
+      expectCompact();
+      expect(play()).toBe(before);
+      expect(play().getAttribute("data-state")).toBe("playing");
+      expect(pause).not.toHaveBeenCalled();
+    });
   });
 });

@@ -7,16 +7,20 @@ import type { ProgressState } from "@/contracts/progress";
 import { startedPool } from "./word-of-the-day";
 
 const MAX_WORDS = 10;
+// "About 20 characters" (blocked.md, 24 ui-pass): longer phrases would run past a 375 px screen.
+const MAX_PHRASE_LENGTH = 20;
 
 /**
- * What the home penguin says: the latest phrases from lessons the learner has started, the
- * mockup's list while there are none. The same every render.
+ * What the home penguin says: the latest short phrases (at most 20 characters of Estonian) from
+ * lessons the learner has started, the mockup's list while there are none. The same every render.
  */
 export function homePenguinWords(
   content: Content,
   progress: ProgressState,
 ): readonly PenguinWord[] {
-  const pool = startedPool(content, progress);
+  const pool = startedPool(content, progress).filter(
+    ({ item }) => item.et.length <= MAX_PHRASE_LENGTH,
+  );
   if (pool.length === 0) return PENGUIN_WORDS;
   return pool.slice(-MAX_WORDS).map(({ item }) => ({ et: item.et, en: item.en }));
 }

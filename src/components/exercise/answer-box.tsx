@@ -16,6 +16,10 @@ interface AnswerBoxProps {
   /** After a result the text stays, but can not change. */
   readOnly?: boolean;
   label?: string;
+  /** Tighter vertical padding, for the keyboard-open layout. */
+  compact?: boolean;
+  /** Focus entered or left the field. */
+  onFocusChange?: (focused: boolean) => void;
 }
 
 const BORDER = {
@@ -33,12 +37,15 @@ export function AnswerBox({
   state,
   readOnly = false,
   label = "Your answer",
+  compact = false,
+  onFocusChange,
 }: AnswerBoxProps) {
   const reduced = useReducedMotion();
   return (
     <div
       className={cn(
-        "border-rule rounded-md border-2 px-4 py-3.5 transition-colors duration-(--dur) focus-within:border-brand",
+        "border-rule rounded-md border-2 px-4 transition-colors duration-(--dur) focus-within:border-brand",
+        compact ? "py-2.5" : "py-3.5",
         state && BORDER[state],
         state === "wrong" && !reduced && "animate-nudge",
       )}
@@ -53,6 +60,12 @@ export function AnswerBox({
         autoComplete="off"
         autoCapitalize="off"
         spellCheck={false}
+        onFocus={() => {
+          onFocusChange?.(true);
+        }}
+        onBlur={() => {
+          onFocusChange?.(false);
+        }}
         onChange={(e) => {
           onChange(e.target.value);
         }}

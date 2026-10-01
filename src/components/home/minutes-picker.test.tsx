@@ -40,6 +40,14 @@ describe("MinutesPicker", () => {
     expect(checked[0]?.textContent).toBe("10min");
   });
 
+  it("does not fade the small line of the selected option", () => {
+    render(<MinutesPicker value={10} onChange={vi.fn()} label="Usual length" />);
+    const checked = screen.getAllByRole("radio").filter((r) => r.ariaChecked === "true");
+    const small = checked[0]?.querySelector("small");
+    expect(small).toBeTruthy();
+    expect(small?.className).not.toMatch(/opacity/);
+  });
+
   it("calls onChange with 15 when 15 is clicked", () => {
     const onChange = vi.fn();
     render(<MinutesPicker value={10} onChange={onChange} label="Usual length" />);

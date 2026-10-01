@@ -22,6 +22,11 @@ const NOTE =
   "[&_.chip]:bg-brand [&_.chip]:text-brand-ink [&_.chip]:rounded-sm [&_.chip]:px-2 [&_.chip]:py-0.5 " +
   "[&_.et]:text-ink [&_.et]:text-lg [&_.et]:leading-snug [&_.et]:font-semibold md:[&_.et]:text-xl [&_b]:text-ink [&_p]:m-0";
 
+// Tables in the grammar note: left-aligned cells, a letter-wide first column, 8 px between rows.
+const NOTE_TABLE =
+  "[&_table]:w-full [&_td]:text-left [&_td]:align-top [&_td]:py-1 " +
+  "[&_td:not(:last-child)]:pr-3 [&_td:first-child]:min-w-8";
+
 export function LessonIntro({ lesson, audio, onPractise, renderReport }: LessonIntroProps) {
   const { sound } = lesson;
   return (
@@ -38,7 +43,7 @@ export function LessonIntro({ lesson, audio, onPractise, renderReport }: LessonI
             role="region"
             aria-label="Grammar"
             html={lesson.grammar}
-            className={`bg-brand-soft rounded-lg px-4 py-5 text-center ${NOTE}`}
+            className={`bg-brand-soft rounded-lg px-4 py-5 text-center ${NOTE} ${NOTE_TABLE}`}
           />
           {sound ? (
             <section aria-label="Sound" className="bg-paper-2 grid gap-3 rounded-lg px-4 py-5">

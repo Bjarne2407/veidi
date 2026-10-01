@@ -22,6 +22,8 @@ export interface EmailStepProps {
   privacyHref: string;
   /** Replaces the heading. */
   title?: string | undefined;
+  /** Replaces the save sub-line (log-in). */
+  subLine?: string | undefined;
   /** Drops "Not now" (the gate). */
   hideNotNow?: boolean | undefined;
   /** A quiet action shown where "Not now" would be. */
@@ -61,6 +63,7 @@ export function EmailStep({
   notNowHref,
   privacyHref,
   title,
+  subLine,
   hideNotNow,
   secondaryAction,
 }: EmailStepProps) {
@@ -90,7 +93,7 @@ export function EmailStep({
       <main className={COLUMN}>
         <Penguin pose="encourage" size={96} className="mx-auto size-24" />
         <h1 className={TITLE}>{title ?? SAVE_COPY.emailTitle}</h1>
-        <p className={SUB}>{emailSubLine(phraseCount)}</p>
+        <p className={SUB}>{subLine ?? emailSubLine(phraseCount)}</p>
         <form noValidate className="contents" onSubmit={submit}>
           <EmailField value={email} onChange={setEmail} />
           {error && (

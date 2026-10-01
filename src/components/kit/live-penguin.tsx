@@ -30,7 +30,7 @@ const BOING = { a: "pg-boing-a", b: "pg-boing-b" };
 const BUBBLE =
   "bg-ink text-paper pointer-events-none absolute bottom-[calc(100%-4px)] left-1/2 z-10 " +
   "-translate-x-1/2 rounded-md px-3.5 pt-2 pb-2 text-center text-lg leading-tight " +
-  "font-bold whitespace-nowrap after:absolute after:top-full after:left-1/2 after:-ml-[7px] " +
+  "font-bold w-max max-w-[calc(100vw-2rem)] after:absolute after:top-full after:left-1/2 after:-ml-[7px] " +
   "after:border-[7px] after:border-transparent after:border-t-ink after:content-['']";
 
 const BUTTON =

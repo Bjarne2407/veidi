@@ -99,4 +99,24 @@ describe("AudioButton", () => {
     view.unmount();
     expect(pause).toHaveBeenCalled();
   });
+
+  it("renders the 56 px brand button with a 24 px icon at size medium", () => {
+    render(<AudioButton src="/a.mp3" size="medium" />);
+    expect(play().className).toContain("size-14");
+    expect(play().className).toContain("bg-brand");
+    expect(play().querySelector("svg")?.getAttribute("class")).toContain("size-6");
+    expect(slow().className).toContain("size-11");
+  });
+
+  it("keeps focus off both buttons on press with keepFocus", () => {
+    render(<AudioButton src="/a.mp3" keepFocus />);
+    expect(fireEvent.mouseDown(play())).toBe(false);
+    expect(fireEvent.mouseDown(slow())).toBe(false);
+  });
+
+  it("lets the buttons take focus on press by default", () => {
+    render(<AudioButton src="/a.mp3" />);
+    expect(fireEvent.mouseDown(play())).toBe(true);
+    expect(fireEvent.mouseDown(slow())).toBe(true);
+  });
 });

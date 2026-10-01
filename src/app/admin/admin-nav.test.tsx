@@ -26,4 +26,39 @@ describe("AdminNav", () => {
     expect(screen.getByRole("link", { name: "Access" }).className).toContain("bg-paper-2");
     expect(screen.getByRole("link", { name: "Users" }).className).not.toContain("bg-paper-2");
   });
+
+  it("lists the five admin links in order with their hrefs", () => {
+    nav.pathname = "/admin";
+    render(<AdminNav />);
+    const links = screen.getAllByRole("link");
+    expect(links.map((l) => l.textContent)).toEqual([
+      "Access",
+      "Reports",
+      "Users",
+      "Analytics",
+      "Content",
+    ]);
+    expect(links.map((l) => l.getAttribute("href"))).toEqual([
+      "/admin",
+      "/admin/reports",
+      "/admin/users",
+      "/admin/analytics",
+      "/admin/content",
+    ]);
+  });
+
+  it.each(["Analytics", "Content"])("marks only %s as current on its own page", (label) => {
+    nav.pathname = `/admin/${label.toLowerCase()}`;
+    render(<AdminNav />);
+    const current = screen
+      .getAllByRole("link")
+      .filter((l) => l.getAttribute("aria-current") === "page");
+    expect(current.map((l) => l.textContent)).toEqual([label]);
+  });
+
+  it("wraps the links onto a second row instead of overflowing", () => {
+    nav.pathname = "/admin";
+    render(<AdminNav />);
+    expect(screen.getByRole("navigation", { name: "Admin" }).className).toContain("flex-wrap");
+  });
 });
