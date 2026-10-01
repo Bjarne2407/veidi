@@ -47,12 +47,15 @@ interface Seed {
   sessionAt?: Date;
   eventAt?: Date;
   warnedAt?: Date;
+  // The last login, which outlives its session row.
+  seenAt?: Date;
 }
 
 describe.each(ZONES)("retention candidates on a %s connection", (zone) => {
   const database = connectIn(zone);
 
-  async function seed({ id, isAnonymous = false, createdAt, sessionAt, eventAt, warnedAt }: Seed) {
+  async function seed(person: Seed) {
+    const { id, isAnonymous = false, createdAt, sessionAt, eventAt, warnedAt, seenAt } = person;
     await database.insert(user).values({
       id,
       name: id,
@@ -60,6 +63,7 @@ describe.each(ZONES)("retention candidates on a %s connection", (zone) => {
       isAnonymous,
       createdAt,
       retentionWarnedAt: warnedAt,
+      lastSeenAt: seenAt,
     });
     if (sessionAt) {
       await database.insert(session).values({
@@ -136,29 +140,20 @@ describe.each(ZONES)("retention candidates on a %s connection", (zone) => {
     expect(await guests()).toEqual(["before", "at"]);
   });
 
-  it("reports the latest of sign-up, session and event as the last activity", async () => {
+  it("reports the latest of sign-up, login, session and event as the last activity", async () => {
     const newest = plus(CUTOFF, -1000);
     const older = plus(CUTOFF, -5000);
+    const guest = { isAnonymous: true, createdAt: LONG_AGO };
     await seed({ id: "a-signup", isAnonymous: true, createdAt: newest });
-    await seed({
-      id: "b-session",
-      isAnonymous: true,
-      createdAt: LONG_AGO,
-      sessionAt: newest,
-      eventAt: older,
-    });
-    await seed({
-      id: "c-event",
-      isAnonymous: true,
-      createdAt: LONG_AGO,
-      sessionAt: older,
-      eventAt: newest,
-    });
+    await seed({ id: "b-session", ...guest, sessionAt: newest, eventAt: older, seenAt: older });
+    await seed({ id: "c-event", ...guest, sessionAt: older, eventAt: newest, seenAt: older });
+    await seed({ id: "d-login", ...guest, sessionAt: older, eventAt: older, seenAt: newest });
 
     expect(await findStaleGuests(database, CUTOFF, ALL)).toEqual([
       { id: "a-signup", lastActivity: newest },
       { id: "b-session", lastActivity: newest },
       { id: "c-event", lastActivity: newest },
+      { id: "d-login", lastActivity: newest },
     ]);
   });
 
@@ -273,6 +268,38 @@ describe.each(ZONES)("retention candidates on a %s connection", (zone) => {
 
     expect((await toDelete()).toSorted()).toEqual(["at", "before"]);
     expect(await toWarn()).toEqual([]);
+  });
+
+  it("counts the last login as activity, with no session row left", async () => {
+    const guest = { isAnonymous: true, createdAt: LONG_AGO };
+    await seed({ id: "g-before", ...guest, seenAt: plus(CUTOFF, -1) });
+    await seed({ id: "g-at", ...guest, seenAt: CUTOFF });
+    await seed({ id: "g-after", ...guest, seenAt: plus(CUTOFF, 1) });
+    await seed({ id: "w-before", createdAt: LONG_AGO, seenAt: plus(CUTOFF, -1) });
+    await seed({ id: "w-at", createdAt: LONG_AGO, seenAt: CUTOFF });
+    await seed({ id: "w-after", createdAt: LONG_AGO, seenAt: plus(CUTOFF, 1) });
+    const warned = { createdAt: LONG_AGO, warnedAt: WARNED_BEFORE };
+    await seed({ id: "d-before", ...warned, seenAt: plus(CUTOFF, -1) });
+    await seed({ id: "d-at", ...warned, seenAt: CUTOFF });
+    await seed({ id: "d-after", ...warned, seenAt: plus(CUTOFF, 1) });
+
+    expect(await database.select().from(session)).toEqual([]);
+    expect(await findStaleGuests(database, CUTOFF, ALL)).toEqual([
+      { id: "g-before", lastActivity: plus(CUTOFF, -1) },
+      { id: "g-at", lastActivity: CUTOFF },
+    ]);
+    expect(await toWarn()).toEqual(["w-before", "w-at"]);
+    expect(await toDelete()).toEqual(["d-before", "d-at"]);
+  });
+
+  it("voids a warning for a login after it, not for one at or before it", async () => {
+    const warnedAt = plus(CUTOFF, -1000);
+    await seed({ id: "login-before", createdAt: LONG_AGO, warnedAt, seenAt: plus(warnedAt, -1) });
+    await seed({ id: "login-at", createdAt: LONG_AGO, warnedAt, seenAt: warnedAt });
+    await seed({ id: "login-after", createdAt: LONG_AGO, warnedAt, seenAt: plus(warnedAt, 1) });
+
+    expect(await toDelete()).toEqual(["login-before", "login-at"]);
+    expect(await toWarn()).toEqual(["login-after"]);
   });
 
   it("returns at most the batch size, longest inactive first, in one statement each", async () => {

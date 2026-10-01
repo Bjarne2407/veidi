@@ -30,12 +30,14 @@ type Database = typeof db;
 const newestSession = sql`(select max(${session.updatedAt}) from ${session} where ${session.userId} = ${user.id})`;
 const newestEvent = sql`(select max(${event.at}) from ${event} where ${event.userId} = ${user.id})`;
 
-// The latest of sign-up, newest session and newest event. Better Auth's columns
-// are timestamps without a zone holding UTC (Drizzle writes them that way),
-// event.at is a timestamptz: naming the zone keeps the comparison right
-// whatever the connection's TimeZone is. greatest() skips nulls.
+// The latest of sign-up, last login, newest session and newest event. The last
+// login is user.last_seen_at, stamped when a session is created (auth/index.ts):
+// sign-out deletes the session row, and a login must still count. Better Auth's
+// columns are timestamps without a zone holding UTC (Drizzle writes them that
+// way), last_seen_at and event.at are timestamptz: naming the zone keeps the
+// comparison right whatever the connection's TimeZone is. greatest() skips nulls.
 const lastActivity =
-  sql<Date>`greatest(${user.createdAt} at time zone 'UTC', ${newestSession} at time zone 'UTC', ${newestEvent})`.mapWith(
+  sql<Date>`greatest(${user.createdAt} at time zone 'UTC', ${user.lastSeenAt}, ${newestSession} at time zone 'UTC', ${newestEvent})`.mapWith(
     event.at,
   );
 

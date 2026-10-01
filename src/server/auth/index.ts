@@ -6,6 +6,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { admin, anonymous, emailOTP } from "better-auth/plugins";
+import { eq } from "drizzle-orm";
 import * as z from "zod";
 
 import { db } from "@/server/db/client";
@@ -84,9 +85,19 @@ export const auth = betterAuth({
       },
     },
     session: {
-      // L8: sessions keep no IP address or user agent. Rate limiting reads the
-      // request header itself, so it is unaffected.
-      create: { before: () => Promise.resolve({ data: { ipAddress: null, userAgent: null } }) },
+      create: {
+        // L8: sessions keep no IP address or user agent. Rate limiting reads the
+        // request header itself, so it is unaffected.
+        before: () => Promise.resolve({ data: { ipAddress: null, userAgent: null } }),
+        // Retention (plan 25): sign-out deletes the session row, so the login is
+        // kept on the user. Awaited, like the mail below.
+        after: async (created) => {
+          await db
+            .update(schema.user)
+            .set({ lastSeenAt: created.createdAt })
+            .where(eq(schema.user.id, created.userId));
+        },
+      },
     },
   },
   plugins: [

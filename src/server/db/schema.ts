@@ -43,6 +43,9 @@ export const user = pgTable("user", {
   inviteCode: text("invite_code").references(() => invite.code, { onDelete: "set null" }),
   // Ours: when the retention job last warned this account (plan 25).
   retentionWarnedAt: timestamp("retention_warned_at", { withTimezone: true }),
+  // Ours: when the user last got a new session. Sign-out deletes the session
+  // row, this stays (plan 25).
+  lastSeenAt: timestamp("last_seen_at", { withTimezone: true }),
 });
 
 export const session = pgTable(
