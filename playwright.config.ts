@@ -29,6 +29,9 @@ export default defineConfig({
   // One database and one server: tests run one at a time and reset the database.
   workers: 1,
   fullyParallel: false,
+  // The full flows (lesson, save, second device, axe on each screen) take 10 to 20 s locally and
+  // went past the default 30 s on a slow CI runner.
+  timeout: 90_000,
   forbidOnly: CI,
   retries: CI ? 2 : 0,
   reporter: CI ? [["github"], ["html", { open: "never" }]] : "list",
