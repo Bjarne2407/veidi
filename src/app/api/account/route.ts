@@ -32,7 +32,7 @@ export async function DELETE(req: Request): Promise<Response> {
 
   await db.transaction(async (tx) => {
     await tx.delete(user).where(eq(user.id, me.id));
-    await deleteEmailLeftovers(tx, me.email);
+    await deleteEmailLeftovers(tx, [me.email]);
   });
 
   const res = NextResponse.json({ isDeleted: true } satisfies DeleteAccountResponse, {

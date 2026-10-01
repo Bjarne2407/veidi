@@ -259,16 +259,18 @@ describe("the retention job", () => {
     expect(await database.select().from(invite)).toEqual(before);
   });
 
-  it("deletes through the user row alone, one statement per batch", async () => {
+  it("deletes through the user row and the two tables that name the email, one statement each per batch", async () => {
     await seedEveryCase();
     queries.length = 0;
 
     await runRetention(database, NOW);
 
-    // The warning's own write aside.
+    // The warning's own write aside. The tables that hang on the user go by
+    // cascade; the send counter and the pending codes have no foreign key.
     const writes = queries.filter((query) => !/^(select|update) /.test(query));
-    expect(writes).toHaveLength(2);
-    for (const write of writes) expect(write).toMatch(/^delete from "user" where /);
+    const tables = writes.map((query) => /^delete from "(\w+)" where /.exec(query)?.[1] ?? query);
+    const batch = ["begin", "user", "rate_limit", "verification", "commit"];
+    expect(tables).toEqual([...batch, ...batch]);
   });
 
   it("does nothing a second time", async () => {
@@ -289,8 +291,9 @@ describe("the retention job", () => {
     const first = await runRetention(database, NOW);
 
     expect(first).toEqual({ ...NONE, guestsDeleted: cap });
+    // Three deletes per batch, however many users: them, their send counters, their pending codes.
     expect(queries.filter((query) => query.startsWith("delete "))).toHaveLength(
-      RETENTION_MAX_BATCHES,
+      3 * RETENTION_MAX_BATCHES,
     );
     expect((await rowsByTable()).user.map((row) => row.id)).toEqual(
       seeded.slice(cap).map((guest) => guest.id),

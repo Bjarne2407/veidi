@@ -16,6 +16,7 @@ import {
   sql,
 } from "drizzle-orm";
 
+import { deleteEmailLeftovers } from "@/server/auth/email-leftovers";
 import type { db } from "@/server/db/client";
 import { event, session, user } from "@/server/db/schema";
 import { env } from "@/server/env";
@@ -190,9 +191,9 @@ export function deletionDateAfterWarning(warnedAt: Date) {
   return addDays(warnedAt, WARNING_DAYS);
 }
 
-// A batch is one select and one delete, and a rule stops after a few of them:
-// the job runs once a day on Workers Free, where a run gets little CPU and few
-// subrequests. A backlog drains over the next days.
+// A batch is one select and one transaction of three deletes, and a rule stops
+// after a few of them: the job runs once a day on Workers Free, where a run
+// gets little CPU and few subrequests. A backlog drains over the next days.
 export const RETENTION_BATCH_SIZE = 100;
 export const RETENTION_MAX_BATCHES = 3;
 
@@ -214,8 +215,11 @@ interface DeleteRule {
 // the batch's users in one statement. The statement carries the rule's
 // condition as well as the ids: a user who logged in, or an account that was
 // banned, between the select and the delete stays. Deleting the user row is the
-// whole delete, as in "delete my account": sessions, accounts, events, settings
-// and reports go by cascade.
+// delete, as in "delete my account": sessions, accounts, events, settings and
+// reports go by cascade. The send counters and pending sign-in codes of the
+// deleted users' emails have no foreign key (email-leftovers.ts) and go in two
+// more statements, in one transaction with the delete: if they fail, the users
+// are still there for the next run to find.
 async function deleteInBatches(database: Database, now: Date, rule: DeleteRule) {
   let deleted = 0;
   let skipped = 0;
@@ -235,11 +239,17 @@ async function deleteInBatches(database: Database, now: Date, rule: DeleteRule) 
       });
     }
     if (ids.length > 0) {
-      const gone = await database
-        .delete(user)
-        .where(and(inArray(user.id, ids), rule.due))
-        .returning({ id: user.id });
-      deleted += gone.length;
+      deleted += await database.transaction(async (tx) => {
+        const gone = await tx
+          .delete(user)
+          .where(and(inArray(user.id, ids), rule.due))
+          .returning({ email: user.email });
+        await deleteEmailLeftovers(
+          tx,
+          gone.map((row) => row.email),
+        );
+        return gone.length;
+      });
     }
     skipped += skippedHere;
     // A skipped row is still there and would head the next batch too: leave

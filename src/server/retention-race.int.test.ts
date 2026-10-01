@@ -30,20 +30,35 @@ afterAll(async () => {
   await client.end();
 });
 
+type Transaction = Parameters<Parameters<typeof database.transaction>[0]>[0];
+
 // The database, with something happening after a batch was selected and just
-// before its delete statement runs.
+// before its delete statement runs. The job deletes inside a transaction, so
+// that is where the user delete is held up; `between` runs on a connection of
+// its own and is committed by then. The other deletes pass through.
 function withBeforeDelete(between: () => Promise<unknown>) {
+  const held = (tx: Transaction) =>
+    new Proxy(tx, {
+      get(target, property) {
+        if (property !== "delete") return Reflect.get(target, property, target) as unknown;
+        return (table: typeof user) => {
+          if (table !== user) return target.delete(table);
+          return {
+            where: (condition: SQL | undefined) => ({
+              returning: async (fields: { email: typeof user.email }) => {
+                await between();
+                return target.delete(table).where(condition).returning(fields);
+              },
+            }),
+          };
+        };
+      },
+    });
   return new Proxy(database, {
     get(target, property) {
-      if (property !== "delete") return Reflect.get(target, property, target) as unknown;
-      return (table: typeof user) => ({
-        where: (condition: SQL | undefined) => ({
-          returning: async (fields: { id: typeof user.id }) => {
-            await between();
-            return target.delete(table).where(condition).returning(fields);
-          },
-        }),
-      });
+      if (property !== "transaction") return Reflect.get(target, property, target) as unknown;
+      return (run: (tx: Transaction) => Promise<unknown>) =>
+        target.transaction((tx) => run(held(tx)));
     },
   });
 }
@@ -80,7 +95,10 @@ describe("the retention job when a user changes between the select and the delet
 
   const userIds = async () =>
     (await database.select({ id: user.id }).from(user).orderBy(user.id)).map((row) => row.id);
-  const deletes = () => queries.filter((query) => query.startsWith("delete "));
+  // The user deletes. Each has a delete per table that names the email after it
+  // (retention-leftovers.int.test.ts).
+  const deletes = () => queries.filter((query) => query.startsWith('delete from "user" '));
+  const allDeletes = () => queries.filter((query) => query.startsWith("delete "));
 
   beforeEach(async () => {
     await resetDatabase();
@@ -146,6 +164,7 @@ describe("the retention job when a user changes between the select and the delet
 
     expect(summary).toEqual({ ...NONE, guestsDeleted: 1, accountsDeleted: 1 });
     expect(deletes()).toHaveLength(2);
+    expect(allDeletes()).toHaveLength(6);
     // The sub-selects of the last activity keep their table names in a delete.
     for (const statement of deletes()) {
       expect(statement).toMatch(/^delete from "user" where \("user"\."id" in \(\$1\) and /);

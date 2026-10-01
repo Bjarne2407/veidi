@@ -19,7 +19,7 @@ import { auth } from "@/server/auth";
 import { requireSession } from "@/server/auth/guard";
 import { setSignupMode } from "@/server/auth/test-helpers";
 import { db } from "@/server/db/client";
-import { event, report, session, user } from "@/server/db/schema";
+import { event, rateLimit, report, session, user, verification } from "@/server/db/schema";
 import { sendMail } from "@/server/mail";
 import { resetDatabase } from "@/test/db";
 
@@ -102,6 +102,36 @@ async function signInWithCode(email: string): Promise<Response> {
       body: JSON.stringify({ email, otp }),
     }),
   );
+}
+
+// Asks for a sign-in code and leaves it unused: a send counter and a pending code.
+async function requestCode(email: string): Promise<void> {
+  requestCount += 1;
+  const res = await auth.handler(
+    new Request(`${ORIGIN}/api/auth/email-otp/send-verification-otp`, {
+      method: "POST",
+      headers: {
+        origin: ORIGIN,
+        "content-type": "application/json",
+        "cf-connecting-ip": `10.1.0.${requestCount}`,
+      },
+      body: JSON.stringify({ email, type: "sign-in" }),
+    }),
+  );
+  expect(res.status).toBe(200);
+}
+
+// The two tables that name an email without a foreign key to the user.
+async function rowsNamingAnEmail() {
+  const limits = await db.select({ key: rateLimit.key }).from(rateLimit);
+  const codes = await db.select({ identifier: verification.identifier }).from(verification);
+  return {
+    rateLimit: limits
+      .map((row) => row.key)
+      .filter((key) => key.startsWith("email-otp:"))
+      .sort(),
+    verification: codes.map((row) => row.identifier).sort(),
+  };
 }
 
 describe("/api/admin/users/[id]", () => {
@@ -275,6 +305,36 @@ describe("/api/admin/users/[id]", () => {
       expect(
         await requireSession(adminRequest("GET", `${ORIGIN}/x`, adminCookie)),
       ).not.toBeInstanceOf(Response);
+    });
+
+    it("removes the send counter and a pending code of the email, and no other address's", async () => {
+      const adminCookie = await userWithCookie(ADMIN_ID, "admin@example.com");
+      await userWithCookie("victim", "victim@example.com");
+      await userWithCookie("bystander", "bystander@example.com");
+      // The last two are nobody's account and contain the deleted address.
+      const kept = ["bystander@example.com", "victim@example.com.ee", "xvictim@example.com"];
+      for (const email of ["victim@example.com", ...kept]) await requestCode(email);
+      expect(await rowsNamingAnEmail()).toEqual({
+        rateLimit: ["victim@example.com", ...kept].map((email) => `email-otp:${email}`).sort(),
+        verification: ["victim@example.com", ...kept].map((email) => `sign-in-otp-${email}`).sort(),
+      });
+
+      const res = await del(adminCookie, "victim");
+      expect(res.status).toBe(200);
+
+      expect(await userRow("victim")).toBeUndefined();
+      expect(await rowsNamingAnEmail()).toEqual({
+        rateLimit: [
+          "email-otp:bystander@example.com",
+          "email-otp:victim@example.com.ee",
+          "email-otp:xvictim@example.com",
+        ],
+        verification: [
+          "sign-in-otp-bystander@example.com",
+          "sign-in-otp-victim@example.com.ee",
+          "sign-in-otp-xvictim@example.com",
+        ],
+      });
     });
   });
 });

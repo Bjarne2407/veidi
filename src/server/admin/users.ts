@@ -1,6 +1,8 @@
-// Admin users list, ban and delete (plan 16). One SQL statement per function.
+// Admin users list, ban and delete (plan 16). One SQL statement per function,
+// but the delete: it also removes what names the email (email-leftovers.ts).
 import { eq, sql } from "drizzle-orm";
 
+import { deleteEmailLeftovers } from "@/server/auth/email-leftovers";
 import { db } from "@/server/db/client";
 import { user } from "@/server/db/schema";
 
@@ -154,8 +156,16 @@ export async function setUserBanned(
   return result.rows[0] ? { id, isBanned } : null;
 }
 
-// Cascades to sessions, accounts, events, settings and reports. False for an unknown id.
+// Cascades to sessions, accounts, events, settings and reports. The send counter and a pending
+// sign-in code name the email without a foreign key and go in the same transaction, as in
+// "delete my account". False for an unknown id.
 export async function deleteUser(id: string): Promise<boolean> {
-  const rows = await db.delete(user).where(eq(user.id, id)).returning({ id: user.id });
-  return rows.length > 0;
+  return db.transaction(async (tx) => {
+    const rows = await tx.delete(user).where(eq(user.id, id)).returning({ email: user.email });
+    await deleteEmailLeftovers(
+      tx,
+      rows.map((row) => row.email),
+    );
+    return rows.length > 0;
+  });
 }
