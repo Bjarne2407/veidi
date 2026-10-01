@@ -39,8 +39,9 @@ function currentRequest(): RequestContext | undefined {
   return isRequestContext(store) ? store : undefined;
 }
 
-// One connection is enough: the only transaction (the guest merge in
-// auth/link.ts) runs every query on its tx, and Better Auth's pg adapter opens none.
+// One connection is enough: every transaction (the guest merge in auth/link.ts,
+// the account delete, the admin delete and the retention job) runs every query
+// on its tx, and Better Auth's pg adapter opens none.
 function openForRequest(request: RequestContext): Database {
   const requestDb = connect({ max: 1, idleTimeoutMillis: IDLE_MS });
   const pool = requestDb.$client;
