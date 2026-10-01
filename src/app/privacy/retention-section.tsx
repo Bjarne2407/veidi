@@ -15,7 +15,7 @@ export function RetentionSection() {
         <li>Sign-in sessions: end 90 days after you last used Veidi.</li>
         <li>Sign-in codes: useless after 10 minutes.</li>
         <li>
-          Abuse counters hold a pseudonymised form of the email address and network, deleted within
+          Abuse counters hold a pseudonymized form of the email address and network, deleted within
           two days.
         </li>
         <li>Cloudflare request logs: deleted after 3 days.</li>

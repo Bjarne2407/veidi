@@ -16,9 +16,9 @@ export function RightsSection({ email }: { email: string }) {
           Your right to object (Art. 21 GDPR)
         </h3>
         <p>
-          Where we rely on our legitimate interest (abuse prevention, statistics, reports), you can
-          object at any time for reasons arising from your situation. Write to{" "}
-          <a href={`mailto:${email}`}>{email}</a>.
+          Where we rely on our legitimate interest (abuse prevention, statistics, reports, the
+          retention warning and bans), you can object at any time for reasons arising from your
+          situation. Write to <a href={`mailto:${email}`}>{email}</a>.
         </p>
       </div>
       <p>

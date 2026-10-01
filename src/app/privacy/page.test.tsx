@@ -80,6 +80,12 @@ describe("privacy page", () => {
     expect(list?.nextElementSibling?.contains(heading)).toBe(true);
   });
 
+  it("names the retention warning and bans among the legitimate-interest purposes you can object to", () => {
+    const { container } = render(<PrivacyPage />);
+    const text = container.querySelector("#objection")?.nextElementSibling?.textContent;
+    expect(text).toContain("abuse prevention, statistics, reports, the retention warning and bans");
+  });
+
   it("names the app buttons Download my data and Delete my account", () => {
     const { container } = render(<PrivacyPage />);
     expect(container.textContent).toContain('"Download my data"');
@@ -117,9 +123,9 @@ describe("privacy page", () => {
     }
   });
 
-  it("says abuse counters are pseudonymised and deleted within two days, in the security purpose and the retention list", () => {
+  it("says abuse counters are pseudonymized and deleted within two days, in the security purpose and the retention list", () => {
     const sentence =
-      "Abuse counters hold a pseudonymised form of the email address and network, deleted within two days";
+      "Abuse counters hold a pseudonymized form of the email address and network, deleted within two days";
     const { container } = render(<PrivacyPage />);
     const security = container.querySelector("#purpose-security")?.nextElementSibling?.textContent;
     const items = container.querySelector("#retention")?.parentElement?.querySelectorAll("li");
@@ -127,8 +133,10 @@ describe("privacy page", () => {
       li.textContent.startsWith("Abuse counters"),
     )?.textContent;
     expect(security).toContain(sentence);
+    expect(security).not.toContain("pseudonymised");
     expect(security).not.toContain("deleted after about an hour");
     expect(retention).toContain(sentence);
+    expect(retention).not.toContain("pseudonymised");
     expect(retention).not.toContain("deleted after about an hour");
   });
 

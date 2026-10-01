@@ -46,7 +46,7 @@ function LegitimateInterestPurposes() {
       </h3>
       <p>
         To stop abuse, we count requests per IP address and per email address, for example how often
-        login codes are asked for. Abuse counters hold a pseudonymised form of the email address and
+        login codes are asked for. Abuse counters hold a pseudonymized form of the email address and
         network, deleted within two days. Our host Cloudflare keeps technical request logs for 3
         days so we can find and fix errors. Legal basis: Art. 6(1)(f) GDPR, our legitimate interest
         in a secure, working service.
