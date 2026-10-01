@@ -24,6 +24,11 @@
       // Without this the environment would deploy as "veidi-production".
       "name": "veidi",
       "routes": [{ "pattern": "veidi.app", "custom_domain": true }],
+      // Reachable through veidi.app only: no *.workers.dev host and no preview
+      // URLs, so `cf-connecting-ip` always comes from Cloudflare's edge for
+      // this zone (security audit CF-01, R27).
+      "workers_dev": false,
+      "preview_urls": false,
       // Workers Logs, kept 3 days on the Free plan (L9).
       "observability": { "enabled": true },
       // Only values that may be public. Secrets (and the Impressum's name and

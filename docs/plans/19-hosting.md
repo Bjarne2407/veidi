@@ -115,6 +115,32 @@ yet.
   must also switch `robots.ts` and the robots meta, or the site stays
   noindex (blocked.md "15 legal-pwa 05:10").
 
+## Security audit notes (docs/audits/2026-10-01-security.md, "Notes for plan 19")
+
+Decided in blocked.md "28 security-audit deploy-preconditions": this plan
+works through them, the first three before go-live.
+
+1. `DEPLOY_ENV=production` at build and at runtime: runtime is in
+   `wrangler.jsonc`; the build variable is entered in Workers Builds. Open.
+2. Build only in Workers Builds, never deploy from the laptop. Rule.
+3. After the deploy: `/dev/kit` and `/dev/screens` 404; HSTS and the CSP on
+   `/`; `/cdn-cgi/handler/scheduled` not 200; sign-out with
+   `Origin: http://veidi.app` is 403. Part of the hosting gate. Open.
+4. `workers_dev: false`, `preview_urls: false`, `observability` explicit.
+   Done in `wrangler.jsonc`.
+5. `public/_headers`: nosniff on every static asset, immutable caching for
+   `/_next/static/*`. Done, checked in the preview.
+6. Driver: Hyperdrive (A16) in place of Neon's pooler. Repeat the audit's
+   burst (3.5 E6) once after the deploy; a rate limiting rule on `/api/` is
+   Bjarne's call. Open.
+7. Zone: Always Use HTTPS, minimum TLS 1.2, Bot Fight Mode off. Bjarne. Open.
+8. Secrets as secrets; never set `BETTER_AUTH_SECRETS`,
+   `BETTER_AUTH_TRUSTED_ORIGINS` or `BETTER_AUTH_TELEMETRY`. At the env step.
+9. Brevo: per-contact tracking consent feature on (or the code's
+   `contactPixelTrackingConsent: false` is ignored), log retention 1 month,
+   support asked about transactional tracking. Bjarne. Open.
+10. Paperwork: `docs/legal.md` (signing deferred, see there).
+
 ## Done when
 
 The hosting gate passed, or its failure has a decision (Paid or Railway)
