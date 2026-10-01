@@ -108,6 +108,7 @@ export const content = {
               "id": "c01-1-02",
               "et": "Tere hommikust!",
               "en": "Good morning!",
+              "note": "Forms: hommik, hommiku, hommikut. Every noun has three basic forms like these, and later units show what they do.",
               "cloze": "hommikust",
               "hint": "morning",
               "tags": [
@@ -123,7 +124,7 @@ export const content = {
               "id": "c01-1-03",
               "et": "Tere päevast!",
               "en": "Good afternoon!",
-              "note": "Literally: hello of the day. Used from late morning to early evening.",
+              "note": "Literally: hello of the day. Used from late morning to early evening. Forms: päev, päeva, päeva.",
               "cloze": "päevast",
               "hint": "day",
               "tags": [
@@ -139,6 +140,7 @@ export const content = {
               "id": "c01-1-04",
               "et": "Tere õhtust!",
               "en": "Good evening!",
+              "note": "Forms: õhtu, õhtu, õhtut.",
               "cloze": "õhtust",
               "hint": "evening",
               "tags": [
@@ -154,7 +156,7 @@ export const content = {
               "id": "c01-1-05",
               "et": "Head ööd!",
               "en": "Good night!",
-              "note": "Said when you part late or go to bed, not as a hello.",
+              "note": "Said when you part late or go to bed, not as a hello. Forms: öö, öö, ööd.",
               "cloze": "ööd",
               "hint": "night",
               "tags": [
@@ -184,7 +186,7 @@ export const content = {
               "id": "d01-01",
               "et": "Minu nimi on Anna.",
               "en": "My name is Anna.",
-              "note": "Learn it as one chunk and put your own name at the end.",
+              "note": "Learn it as one chunk and put your own name at the end. Forms: nimi, nime, nime.",
               "cloze": "nimi",
               "hint": "name",
               "tags": [
@@ -228,6 +230,7 @@ export const content = {
               "id": "u01-2-08",
               "et": "Head aega!",
               "en": "Goodbye!",
+              "note": "Forms: aeg, aja, aega.",
               "alt": [
                 "Nägemist!"
               ],
@@ -525,7 +528,7 @@ export const content = {
               "id": "u01-2-07",
               "et": "Pole probleemi.",
               "en": "No problem.",
-              "note": "A fixed phrase. Hold the long ee in probleemi.",
+              "note": "A fixed phrase. Hold the long ee in probleemi. Forms: probleem, probleemi, probleemi.",
               "cloze": "probleemi",
               "hint": "problem",
               "tags": [
@@ -621,6 +624,7 @@ export const content = {
               "id": "c01-3-01",
               "et": "Veel kord, palun.",
               "en": "Once more, please.",
+              "note": "Forms: kord, korra, korda.",
               "cloze": "kord",
               "hint": "time, as in one more time",
               "tags": [
@@ -711,6 +715,25 @@ export const content = {
                 "rääkima",
                 "inglise",
                 "keel"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c01-3-06",
+              "et": "Ma räägin inglise keelt.",
+              "en": "I speak English.",
+              "note": "A chunk. inglise = English, keel = language. Forms: keel, keele, keelt.",
+              "cloze": "inglise",
+              "hint": "English",
+              "tags": [
+                "t:not-understanding",
+                "g:no-articles-gender"
+              ],
+              "words": [
+                "mina",
+                "rääkima",
+                "inglise",
+                "keel"
               ]
             },
             {
@@ -728,6 +751,25 @@ export const content = {
                 "mina",
                 "rääkima",
                 "natuke",
+                "eesti",
+                "keel"
+              ]
+            },
+            {
+              "id": "c01-3-07",
+              "et": "Kas te räägite eesti keelt?",
+              "en": "Do you speak Estonian? (polite)",
+              "note": "A chunk. Literally: do you speak Estonian language.",
+              "cloze": "eesti",
+              "hint": "Estonian",
+              "tags": [
+                "t:not-understanding",
+                "g:no-articles-gender"
+              ],
+              "words": [
+                "kas",
+                "teie",
+                "rääkima",
                 "eesti",
                 "keel"
               ]
@@ -12308,7 +12350,7 @@ export const audio = {
   "Kas sulle meeldib tee?": "/audio/98f9a3762ced.m4a",
   "Kas te elate siin?": "/audio/ce9a4273c20e.m4a",
   "Kas te olete tudeng?": "/audio/2b3256318e80.m4a",
-  "Kas te räägite inglise keelt?": "/audio/143e1734641a.m4a",
+  "Kas te räägite eesti keelt?": "/audio/2af86d9bdb71.m4a",
   "Kas te saaksite aeglasemalt rääkida?": "/audio/4f0a74cd51a7.m4a",
   "Kas te saaksite natuke oodata?": "/audio/e480a0455f3e.m4a",
   "Kas teil on täna vaba laud?": "/audio/01687736aaf7.m4a",
@@ -12428,6 +12470,7 @@ export const audio = {
   "Ma otsin juustu.": "/audio/0dfe149272c1.m4a",
   "Ma pean täna töötama.": "/audio/c73ba277377b.m4a",
   "Ma pean õppima.": "/audio/6a039ae21b36.m4a",
+  "Ma räägin inglise keelt.": "/audio/85bddaeee32f.m4a",
   "Ma räägin natuke eesti keelt.": "/audio/a71d2eacfac0.m4a",
   "Ma sain sõbralt kirja.": "/audio/cbb2f37834e3.m4a",
   "Ma sooviksin vett.": "/audio/358c91a49117.m4a",
