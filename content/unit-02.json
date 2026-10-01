@@ -67,7 +67,7 @@
           "id": "d01-03",
           "et": "Ma olen tudeng.",
           "en": "I'm a student.",
-          "note": "No word for a: tudeng is a student.",
+          "note": "No word for a: tudeng is a student. Forms: tudeng, tudengi, tudengit.",
           "cloze": "olen",
           "hint": "am",
           "strict": true,
@@ -78,7 +78,7 @@
           "id": "c02-1-01",
           "et": "Ma olen kanadalane.",
           "en": "I'm Canadian.",
-          "note": "Nationalities are written with a lowercase letter.",
+          "note": "Nationalities are written with a lowercase letter. Forms: kanadalane, kanadalase, kanadalast.",
           "cloze": "kanadalane",
           "hint": "a Canadian",
           "tags": ["t:personal-data", "g:olema-present"],
@@ -88,6 +88,7 @@
           "id": "c02-1-02",
           "et": "Ta on ameeriklane.",
           "en": "He / She is American.",
+          "note": "Forms: ameeriklane, ameeriklase, ameeriklast.",
           "cloze": "ameeriklane",
           "hint": "an American",
           "strict": true,
@@ -98,6 +99,7 @@
           "id": "c02-1-03",
           "et": "Ma olen arst.",
           "en": "I'm a doctor.",
+          "note": "Forms: arst, arsti, arsti.",
           "cloze": "arst",
           "hint": "doctor",
           "tags": ["t:personal-data", "g:olema-present"],
@@ -107,6 +109,7 @@
           "id": "u01-4-02",
           "et": "Ta on õpetaja.",
           "en": "He / She is a teacher.",
+          "note": "Forms: õpetaja, õpetaja, õpetajat.",
           "cloze": "on",
           "hint": "is",
           "strict": true,
@@ -117,7 +120,7 @@
           "id": "u01-3-01",
           "et": "Ta on minu sõber.",
           "en": "He / She is my friend.",
-          "note": "minu = my, as in Minu nimi on …",
+          "note": "minu = my, as in Minu nimi on … Forms: sõber, sõbra, sõpra.",
           "cloze": "sõber",
           "hint": "friend",
           "strict": true,
@@ -151,6 +154,16 @@
           "hint": "she (long form)",
           "tags": ["t:greetings", "g:pronouns"],
           "words": ["mina", "olema", "ja", "tema"]
+        },
+        {
+          "id": "c02-1-07",
+          "et": "Tšau! Mina olen Kai.",
+          "en": "Hi! I'm Kai. (casual)",
+          "note": "Tšau is for a classmate or a friend. With a teacher, stay with Tere.",
+          "cloze": "Tšau",
+          "hint": "hi (casual)",
+          "tags": ["t:greetings", "g:pronouns"],
+          "words": ["tšau", "mina", "olema"]
         }
       ],
       "shadow": [
@@ -279,6 +292,37 @@
           "hint": "your (several)",
           "tags": ["t:personal-data", "g:formal-informal-address"],
           "words": ["mina", "olema", "teie", "õpetaja"]
+        },
+        {
+          "id": "c02-2-07",
+          "et": "Palun korrake veel kord.",
+          "en": "Please repeat that once more. (polite)",
+          "note": "Two chunks from unit 1 in one request. korrake is the teie form, right for a teacher.",
+          "cloze": "veel",
+          "hint": "more, as in once more",
+          "tags": ["t:not-understanding", "g:formal-informal-address"],
+          "words": ["palun", "kordama", "veel", "kord"]
+        },
+        {
+          "id": "c02-2-08",
+          "et": "Muidugi, pole probleemi.",
+          "en": "Of course, no problem.",
+          "note": "A friendly answer to a request. It works with sina and with teie.",
+          "cloze": "Muidugi",
+          "hint": "of course",
+          "tags": ["t:social", "g:sound-length"],
+          "words": ["muidugi", "pole", "probleem"]
+        },
+        {
+          "id": "c02-2-09",
+          "et": "Tänan, nägemist!",
+          "en": "Thank you, goodbye!",
+          "alt": ["Aitäh, nägemist!", "Tänan, head aega!", "Aitäh, head aega!"],
+          "note": "What you say on the way out. Nägemist works with sina and with teie.",
+          "cloze": "nägemist",
+          "hint": "goodbye, see you",
+          "tags": ["t:greetings", "g:formal-informal-address"],
+          "words": ["tänama", "nägemist"]
         }
       ],
       "shadow": [
@@ -372,7 +416,7 @@
           "id": "u01-3-05",
           "et": "Nad on eestlased.",
           "en": "They're Estonians.",
-          "note": "A chunk. eestlased is the plural of eestlane.",
+          "note": "A chunk. eestlased is the plural of eestlane. Forms: eestlane, eestlase, eestlast.",
           "cloze": "eestlased",
           "hint": "Estonians",
           "tags": ["t:personal-data", "g:olema-present"],
@@ -422,11 +466,21 @@
           "id": "c02-3-06",
           "et": "Mina olen inglane, aga tema on šotlane.",
           "en": "I'm English, but he's / she's Scottish.",
-          "note": "aga = but. The long forms mina and tema carry the contrast.",
+          "note": "aga = but. The long forms mina and tema carry the contrast. Forms: inglane, inglase, inglast; šotlane, šotlase, šotlast.",
           "cloze": "šotlane",
           "hint": "a Scot",
           "tags": ["t:personal-data", "g:pronouns"],
           "words": ["mina", "olema", "inglane", "aga", "tema", "šotlane"]
+        },
+        {
+          "id": "c02-3-07",
+          "et": "Ma ei saa aru. Mida see tähendab?",
+          "en": "I don't understand. What does that mean?",
+          "note": "Two chunks from unit 1, for when a classmate names a country or a job you do not know.",
+          "cloze": "tähendab",
+          "hint": "means",
+          "tags": ["t:not-understanding", "g:no-articles-gender"],
+          "words": ["mina", "ei", "aru saama", "mis", "see", "tähendama"]
         }
       ],
       "shadow": [
