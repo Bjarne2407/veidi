@@ -44,8 +44,10 @@ the new version is detected; it never falls back to the 200 poll.
   stays as plan 19 wrote it).
 - `scripts/post-deploy-check.sh` (new, the check itself, so it can be
   tested alone) and `scripts/post-deploy-check.test.ts` (new, vitest
-  collects `scripts/**/*.test.ts`).
-- Off limits: `wrangler.jsonc`, `open-next.config.*`, every other hosting
+  collects every test file under scripts/).
+## Off limits
+
+- `wrangler.jsonc`, `open-next.config.*`, every other hosting
   file, `src/**` (no health or version endpoint is added), `next.config.ts`,
   `package.json`. The check never runs `wrangler`, never deploys, never
   moves `production`, and never talks to the Cloudflare account: it only

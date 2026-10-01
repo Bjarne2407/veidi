@@ -24,12 +24,16 @@ in the PR body, not an edit.
 
 ## Owns
 
-- `src/app/privacy/purposes-section.tsx`, `retention-section.tsx`,
-  `rights-section.tsx`, `storage-section.tsx`
+- `src/app/privacy/purposes-section.tsx`,
+  `src/app/privacy/retention-section.tsx`,
+  `src/app/privacy/rights-section.tsx`,
+  `src/app/privacy/storage-section.tsx`
   (the six sentences and any new list item or paragraph they need, in
   the sections' existing markup), `src/app/privacy/page.tsx` (the
   "Last updated" line only) and `src/app/privacy/page.test.tsx`.
-- Off limits: every other file. `docs/decisions.md` (plan 32 amends the
+## Off limits
+
+- Every other file. `docs/decisions.md` (plan 32 amends the
   L8 and L11 rows, blocked.md "32 mail-cap design · 2026-10-01 17:45"),
   the Impressum, the export
   (`src/app/api/export/**`; L11's content stays as decided), `src/server/**`,

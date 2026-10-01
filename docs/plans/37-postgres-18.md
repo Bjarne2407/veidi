@@ -33,7 +33,9 @@ not wait for.
   only).
 - `.github/workflows/ci.yml` (the two `image: postgres:17-alpine` lines,
   25 and 89, only).
-- Off limits: everything else, including `scripts/dev-db.sh`,
+## Off limits
+
+- Everything else, including `scripts/dev-db.sh`,
   `package.json`, `src/**` and the migrations. A change any of them needs
   is an `/escalate`.
 
