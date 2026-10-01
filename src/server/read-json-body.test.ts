@@ -112,6 +112,29 @@ describe("readJsonBody", () => {
   });
 });
 
+describe("a NUL character, which Postgres refuses in text and jsonb", () => {
+  const json = { "content-type": "application/json" };
+  const read = (body: string) => readJsonBody(request(body, json), 10_000);
+
+  it.each([
+    ["a string", '"a\\u0000b"'],
+    ["a nested string", '{"a":[1,{"b":"\\u0000"}]}'],
+    ["a key", '{"a\\u0000":1}'],
+    ["a raw byte in a string", '{"a":"b\u0000c"}'],
+  ])("in %s is a 400", async (_name, body) => {
+    await expectBadRequest(await read(body));
+  });
+
+  it("is not confused with a backslash followed by u0000", async () => {
+    expect(await read(String.raw`{"a":"\\u0000"}`)).toEqual({ a: String.raw`\u0000` });
+  });
+
+  it("answers 400, not a stack overflow, for JSON nested 100,000 deep", async () => {
+    const deep = "[".repeat(100_000) + "]".repeat(100_000);
+    await expectBadRequest(await readJsonBody(request(deep, json), 1_000_000));
+  });
+});
+
 describe("readJsonBodyOfAnyType", () => {
   it("parses JSON sent as text/plain and still caps its size", async () => {
     const plain = { "content-type": "text/plain" };

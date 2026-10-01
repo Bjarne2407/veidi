@@ -106,4 +106,31 @@ describe("POST /api/reports body", () => {
       },
     );
   });
+
+  // Postgres refuses U+0000 in text and jsonb: without a check the insert throws (a 500).
+  describe("a NUL character", () => {
+    const NUL = "\u0000";
+
+    it.each([
+      ["the note", { ...VALID, note: `te${NUL}re` }],
+      ["the context answer", { ...VALID, context: { ...VALID.context, answer: NUL } }],
+      ["the context path", { ...VALID, context: { ...VALID.context, path: `/lesson${NUL}` } }],
+      ["the app version", { ...VALID, context: { ...VALID.context, appVersion: `1${NUL}` } }],
+    ])("in %s gets 400, stores and mails nothing", async (_name, body) => {
+      await expectRefused(await send(cookie, JSON.stringify(body)));
+    });
+
+    it("as a raw byte in the note gets 400, stores and mails nothing", async () => {
+      const body = JSON.stringify(VALID).replace("Should be tere", `Should be${NUL}tere`);
+      await expectRefused(await send(cookie, body));
+    });
+
+    it("stores a note of the six characters backslash, u, 0, 0, 0, 0", async () => {
+      const note = String.raw`\u0000`;
+      const res = await send(cookie, JSON.stringify({ ...VALID, note }));
+      expect(res.status).toBe(200);
+      const [row] = await db.select().from(report);
+      expect(row?.note).toBe(note);
+    });
+  });
 });

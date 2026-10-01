@@ -36,13 +36,23 @@ export async function readTextBody(req: Request, maxBytes: number): Promise<stri
   return text + decoder.decode();
 }
 
+// Postgres refuses U+0000 in text and jsonb, so storing such a string would throw: a 500 for
+// what is bad input. As a reviver this sees every key and every string of the parsed value,
+// so the escape \u0000 is caught; a raw NUL byte is not JSON and fails the parse by itself.
+function refuseNul(key: string, value: unknown): unknown {
+  if (key.includes("\u0000") || (typeof value === "string" && value.includes("\u0000"))) {
+    throw new SyntaxError("NUL character in a JSON body");
+  }
+  return value;
+}
+
 // The parsed JSON body whatever its content type, or the 400 `bad_request` Response to hand
 // straight back.
 export async function readJsonBodyOfAnyType(req: Request, maxBytes: number): Promise<unknown> {
   const text = await readTextBody(req, maxBytes);
   if (text === undefined) return errorResponse(400, "bad_request");
   try {
-    return JSON.parse(text);
+    return JSON.parse(text, refuseNul);
   } catch {
     return errorResponse(400, "bad_request");
   }
