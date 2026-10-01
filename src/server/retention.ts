@@ -1,26 +1,14 @@
 // Retention (plan 25, decision L4): who the daily job deletes or warns. One
 // select per rule, a batch at a time, and the same rules as pure functions of
 // `now`. The numbers live here; the clock lives with the job.
-import {
-  and,
-  asc,
-  DrizzleQueryError,
-  eq,
-  gte,
-  inArray,
-  isNull,
-  lt,
-  lte,
-  or,
-  type SQL,
-  sql,
-} from "drizzle-orm";
+import { and, asc, eq, gte, inArray, isNull, lt, lte, or, type SQL, sql } from "drizzle-orm";
 
 import { deleteEmailLeftovers } from "@/server/auth/email-leftovers";
 import { GUEST_SIGN_IN_WINDOW_SECONDS } from "@/server/auth/rate-limit";
 import type { db } from "@/server/db/client";
 import { event, rateLimit, session, user, verification } from "@/server/db/schema";
 import { env } from "@/server/env";
+import { failureReason } from "@/server/failure-reason";
 import { retentionWarningMail, sendMail } from "@/server/mail";
 
 // Passed in, not imported: the job runs from the Worker's scheduled handler,
@@ -258,13 +246,6 @@ async function deleteInBatches(database: Database, now: Date, rule: DeleteRule) 
     if (candidates.length < RETENTION_BATCH_SIZE || skippedHere > 0) break;
   }
   return { deleted, skipped };
-}
-
-// What a failed run may log. Drizzle's message quotes the statement's
-// parameters, user ids among them; the driver's reason underneath does not.
-function failureReason(error: unknown) {
-  const source = error instanceof DrizzleQueryError ? error.cause : error;
-  return source instanceof Error ? source.message : "unknown";
 }
 
 // Warnings are one batch per run, and a small one: every warning is a mail, a

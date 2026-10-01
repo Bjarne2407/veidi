@@ -1,4 +1,6 @@
-import { eq } from "drizzle-orm";
+import { inspect } from "node:util";
+
+import { DrizzleQueryError, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { INVITE_COOKIE } from "@/server/access";
@@ -123,5 +125,33 @@ describe("invite gate, failures in the after hook", () => {
     const [left] = await db.select().from(user);
     expect(left).toBeDefined();
     expect(logged.mock.calls.some((c) => String(c[0]).includes(left?.id ?? "?"))).toBe(true);
+  });
+
+  // Drizzle's message quotes the statement's parameters, the invite code among
+  // them, and Workers Logs keep what is logged.
+  it("logs the driver's reason and the user id, never the invite code of a failed statement", async () => {
+    const code = "invite-code-kept-out-of-logs";
+    await db.insert(invite).values({ code, label: "test", maxUses: 1 });
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const failedQuery = (statement: string, reason: string) =>
+      Promise.reject(new DrizzleQueryError(statement, [code], new Error(reason)));
+    interpose("update", invite, () =>
+      failedQuery('update "invite" set "uses" = "uses" + 1 where "code" = $1', "connection lost"),
+    );
+    interpose("delete", user, () =>
+      failedQuery('delete from "user" where "id" = $1', "connection still lost"),
+    );
+
+    await expectClosed(await signInAsGuest(code));
+    const [left] = await db.select().from(user);
+    expect(left).toBeDefined();
+    const lines = logged.mock.calls.map((call) =>
+      call.map((arg) => inspect(arg, { depth: null })).join(" "),
+    );
+    expect(lines).toHaveLength(2);
+    expect(lines.filter((line) => line.includes(code))).toEqual([]);
+    expect(lines[0]).toContain("connection lost");
+    expect(lines[1]).toContain("connection still lost");
+    expect(lines.filter((line) => line.includes(left?.id ?? "?"))).toHaveLength(2);
   });
 });
