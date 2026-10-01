@@ -404,7 +404,7 @@ State: decided: A. Drop `opacity-90` on the selected minutes option's small line
 Question: The selected minutes option's small line ("min") is `opacity: .9` in round 5 (`.seg button[aria-checked="true"] small`) and in the app, which axe measures at 4.45:1 in light (4.5 needed). It is the only axe finding left on first visit, /closed, not-found, session, home, progress and settings. Same finding as "18 e2e · 03:32" (1); plan 24 owns the file. Keep the mockup's value or drop the opacity?
 Options: A: drop `opacity-90` (one class in `src/components/home/minutes-option.tsx`, no visible difference, axe clean, plan 18's exclusion goes); B: keep the mockup's value and the exclusion.
 Recommendation: A, as with `--ink-3` (04 ui-kit · 04:10): AA over a 10% opacity nobody sees.
-State: decided: A, keep "Sep 7" (P14). No change. (Bjarne, 2026-10-01)
+State: decided: A, drop `opacity-90` on the selected option's small line, in plan 27 ui-follow-ups (one small UI PR, together with the other 24 items, the 18 axe item and the 23 log-in sub-line). (Bjarne, 2026-10-01)
 
 ## 24 ui-pass · 2026-10-01 04:06
 Question: Progress says "Longest so far: 1 days" after the first day (`src/components/progress/streak-panel.tsx`). The mockup only has "Longest so far: 9 days".
