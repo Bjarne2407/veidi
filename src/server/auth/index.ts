@@ -54,6 +54,9 @@ export const auth = betterAuth({
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
       if (CLOSED_OTP_PATHS.includes(ctx.path)) throw new APIError("NOT_FOUND");
+      // The admin UI lives under /api/admin and needs a sign-in under 12 hours old.
+      // The plugin's own /admin/* endpoints would skip that rule, so they stay closed.
+      if (ctx.path.startsWith("/admin/")) throw new APIError("NOT_FOUND");
       if (ctx.path !== SEND_OTP_PATH) return;
       // Only sign-in codes are mailed: the code proves the address, so there is no
       // separate verification. Rejected before the email is looked at, so the
