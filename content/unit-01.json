@@ -129,25 +129,6 @@
           "words": ["väga", "meeldiv"]
         },
         {
-          "id": "d01-08",
-          "et": "Kuidas läheb?",
-          "en": "How's it going?",
-          "note": "A fixed question. The usual answer: Hästi, aitäh!",
-          "cloze": "läheb",
-          "hint": "goes",
-          "tags": ["t:greetings", "g:sounds-alphabet"],
-          "words": ["kuidas", "minema"]
-        },
-        {
-          "id": "c01-1-08",
-          "et": "Hästi, aitäh!",
-          "en": "Fine, thanks!",
-          "cloze": "Hästi",
-          "hint": "well, fine",
-          "tags": ["t:greetings", "g:sounds-alphabet"],
-          "words": ["hästi", "aitäh"]
-        },
-        {
           "id": "u01-2-08",
           "et": "Head aega!",
           "en": "Goodbye!",
@@ -172,11 +153,7 @@
           "words": ["tšau"]
         }
       ],
-      "shadow": [
-        "Tere õhtust! Minu nimi on Anna.",
-        "Kuidas läheb? Hästi, aitäh!",
-        "Head ööd! Nägemist!"
-      ]
+      "shadow": ["Tere õhtust! Minu nimi on Anna.", "Head ööd! Nägemist!"]
     },
     {
       "id": "u01-2",
@@ -306,13 +283,6 @@
           "words": ["ei"]
         },
         {
-          "id": "c01-2-08",
-          "et": "Jah, palun.",
-          "en": "Yes, please.",
-          "tags": ["t:survival", "g:sounds-alphabet"],
-          "words": ["jah", "palun"]
-        },
-        {
           "id": "c01-2-09",
           "et": "Ei, aitäh.",
           "en": "No, thank you.",
@@ -339,9 +309,32 @@
           "hint": "problem",
           "tags": ["t:survival", "g:sound-length"],
           "words": ["pole", "probleem"]
+        },
+        {
+          "id": "d01-08",
+          "et": "Kuidas läheb?",
+          "en": "How's it going?",
+          "note": "A fixed question. The usual answer: Hästi, aitäh!",
+          "cloze": "läheb",
+          "hint": "goes",
+          "tags": ["t:greetings", "g:sounds-alphabet"],
+          "words": ["kuidas", "minema"]
+        },
+        {
+          "id": "c01-1-08",
+          "et": "Hästi, aitäh!",
+          "en": "Fine, thanks!",
+          "cloze": "Hästi",
+          "hint": "well, fine",
+          "tags": ["t:greetings", "g:sounds-alphabet"],
+          "words": ["hästi", "aitäh"]
         }
       ],
-      "shadow": ["Suur aitäh! Palun väga!", "Vabandust! Pole probleemi.", "Jah, palun. Ei, aitäh."]
+      "shadow": [
+        "Suur aitäh! Palun väga!",
+        "Vabandust! Pole probleemi.",
+        "Kuidas läheb? Hästi, aitäh!"
+      ]
     },
     {
       "id": "u01-3",
@@ -437,6 +430,13 @@
           "words": ["mina", "rääkima", "natuke", "eesti", "keel"]
         },
         {
+          "id": "c01-2-08",
+          "et": "Jah, palun.",
+          "en": "Yes, please.",
+          "tags": ["t:survival", "g:sounds-alphabet"],
+          "words": ["jah", "palun"]
+        },
+        {
           "id": "c01-3-04",
           "et": "Jah, natuke.",
           "en": "Yes, a little.",
@@ -454,7 +454,8 @@
       "shadow": [
         "Vabandust, ma ei saa aru. Palun korrake.",
         "Palun rääkige aeglasemalt.",
-        "Ma räägin natuke eesti keelt."
+        "Ma räägin natuke eesti keelt.",
+        "Jah, palun. Ei, aitäh."
       ]
     }
   ],
