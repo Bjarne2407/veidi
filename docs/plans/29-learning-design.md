@@ -17,7 +17,9 @@ A deep check, asked by Bjarne on 2026-10-02, of two things:
 ## Owns
 
 `docs/audits/2026-10-02-learning-design.md` (the report),
-`scripts/simulate-learner.ts` (the simulation, pure, uses `src/domain`),
+`scripts/simulate-learner.ts` (the simulation, pure, uses `src/domain`)
+and its entry line in `knip.json` (`"scripts/simulate-learner.ts"` in
+`entry`, nothing else in that file),
 `src/domain/planner.ts` and `src/domain/planner*.test.ts`, and the P4 row
 in `docs/decisions.md` if the planner changes. UI for a choice on home
 (`src/components/home/**`, `src/app/_learner/home-screen.tsx`) only after

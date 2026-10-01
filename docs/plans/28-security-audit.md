@@ -12,10 +12,20 @@ audit, plus fixes for clear issues, everything else escalated.
 
 ## Owns
 
-`docs/audits/2026-10-02-security.md` (the report), fix commits in any
-path that no open plan owns at the time of the fix (check
-`docs/plans/status.md` in the main checkout; plan 19's hosting files are
-off limits, they are Bjarne's), and tests next to each fix.
+- `docs/audits/2026-10-02-security.md` (the report).
+- Fix trees, with the tests beside them: `src/server/**`,
+  `src/app/api/**`, `src/app/admin/**`, `next.config.ts` (security
+  headers and CSP only).
+- Off limits, findings there become notes in the report (and for 19, a
+  note in its PR or blocked.md): `wrangler.jsonc`, `open-next.config.*`
+  and other hosting files (plan 19, Bjarne's), `src/contracts/**`,
+  `src/generated/**`, `package.json`, the lockfile, and the legal pages
+  `src/app/privacy/**` and `src/app/impressum/**` (wording is a legal
+  question: `/escalate`).
+- Any file inside a fix tree that an open plan owns is off limits too.
+  "Open" means every row in the main checkout's `docs/plans/status.md`
+  whose state is not `merged`, including `waiting` rows; read that
+  plan's Owns before each fix and leave a note instead of editing.
 
 ## Read first
 
