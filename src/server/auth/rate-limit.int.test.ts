@@ -15,6 +15,7 @@ import {
   rateLimitStorage,
   SEND_OTP_PATH,
 } from "./rate-limit";
+import { budgetKeys } from "./send-budget";
 import { setSignupMode } from "./test-helpers";
 
 vi.mock("@/server/mail", () => ({ sendMail: vi.fn().mockResolvedValue(undefined) }));
@@ -225,10 +226,13 @@ describe("Better Auth's limiter on the hashed store", () => {
       const keys = rows.map((row) => row.key);
       expect(keys).toContain(await betterAuthKey(`${counted}|${SEND_OTP_PATH}`));
       expect(keys).toContain(await betterAuthKey(`${counted}|${GUEST_SIGN_IN_PATH}`));
-      // Two of Better Auth's, three of the address, two of the network.
-      expect(keys).toHaveLength(7);
+      // Two of Better Auth's, three of the address, two of the network and the
+      // day's two budget counts, which name only the day.
+      expect(keys).toHaveLength(9);
       const hashed = /^(ba|addr-(min|hour|day)|net-(hour|day)):[0-9a-f]{64}$/;
-      for (const key of keys) expect(key).toMatch(hashed);
+      const budget = keys.filter((key) => key.startsWith("budget:"));
+      expect(budget.sort()).toEqual([budgetKeys(T0).all, budgetKeys(T0).new]);
+      for (const key of keys.filter((each) => !budget.includes(each))) expect(key).toMatch(hashed);
       for (const plain of [ip, counted, "email-otp", "sign-in", "|"]) {
         expect(JSON.stringify(rows)).not.toContain(plain);
       }
@@ -320,7 +324,16 @@ describe("requests that are not counted for an address", () => {
     const own = (await storedKeys()).filter((key) => OWN_COUNTER.test(key));
     expect(own.length).toBeGreaterThan(0);
     // One key per kind of counter: the second spelling made no key of its own.
-    expect(new Set(own.map((key) => key.slice(0, key.indexOf(":")))).size).toBe(own.length);
+    // A kind is the key without its hash; a budget key has none and is its own kind.
+    const kinds = own.map((key) => key.replace(/:[0-9a-f]{64}$/, ""));
+    expect(kinds.filter((kind) => !kind.startsWith("budget:")).sort()).toEqual([
+      "addr-day",
+      "addr-hour",
+      "addr-min",
+      "net-day",
+      "net-hour",
+    ]);
+    expect(new Set(kinds).size).toBe(own.length);
     expect(await addressKeys("Kate@example.com")).toEqual(await addressKeys("kate@example.com"));
   });
 });

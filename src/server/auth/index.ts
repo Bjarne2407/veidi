@@ -29,11 +29,44 @@ import {
   SEND_OTP_PATH,
   tooManyRequests,
 } from "./rate-limit";
+import { consumeBudgetSend } from "./send-budget";
 
 const DAY_SECONDS = 60 * 60 * 24;
 // What the log-in form sends. The endpoint would also take `name`, `image` and
 // any other field for a new user; nothing in Veidi sets those.
 const signInBody = z.strictObject({ email: z.string(), otp: z.string() });
+
+// The before hook of a code request: what it is, then the send limits in their
+// order. Returns the limiter's 429 when one of them refuses, nothing when the
+// code may be mailed.
+async function limitCodeSend(body: unknown, headers: Headers | undefined) {
+  // Only sign-in codes are mailed: the code proves the address, so there is no
+  // separate verification. Rejected before the email is looked at, so the
+  // answer is the same whether or not the user exists.
+  const typed = z.object({ type: z.string().optional() }).safeParse(body);
+  const type = typed.success ? typed.data.type : undefined;
+  if (type !== "sign-in") {
+    throw new APIError("BAD_REQUEST", { message: "Invalid OTP type" });
+  }
+  // Normalise like the endpoint (lowercase, then validate) so the count is for
+  // the address that is mailed. No valid email: the endpoint rejects it, uncounted.
+  const raw = z.object({ email: z.string() }).safeParse(body);
+  if (!raw.success) return;
+  const email = raw.data.email.toLowerCase();
+  if (!z.email().safeParse(email).success) return;
+  // The network counts first, then the address. A 429 is returned, not thrown:
+  // a hook's own response ends the request, and an APIError could not have
+  // the limiter's body and X-Retry-After. A send that needs a proof of work
+  // gets a 403 instead, which consumeNetworkSend throws.
+  const now = Date.now();
+  const networkFull = await consumeNetworkSend(headers, email, now);
+  if (networkFull) return networkFull;
+  const addressFull = await consumeAddressSend(email, now);
+  if (addressFull !== null) return tooManyRequests(addressFull);
+  // The day's budget last, so it counts only a code that is mailed.
+  const budgetFull = await consumeBudgetSend(email, now);
+  if (budgetFull !== null) return tooManyRequests(budgetFull);
+}
 
 export const auth = betterAuth({
   secret: env.BETTER_AUTH_SECRET,
@@ -70,30 +103,7 @@ export const auth = betterAuth({
       if (ctx.path === SIGN_IN_OTP_PATH && !signInBody.safeParse(ctx.body).success) {
         throw new APIError("BAD_REQUEST", { message: "Invalid body" });
       }
-      if (ctx.path !== SEND_OTP_PATH) return;
-      // Only sign-in codes are mailed: the code proves the address, so there is no
-      // separate verification. Rejected before the email is looked at, so the
-      // answer is the same whether or not the user exists.
-      const body = z.object({ type: z.string().optional() }).safeParse(ctx.body);
-      const type = body.success ? body.data.type : undefined;
-      if (type !== "sign-in") {
-        throw new APIError("BAD_REQUEST", { message: "Invalid OTP type" });
-      }
-      // Normalise like the endpoint (lowercase, then validate) so the count is for
-      // the address that is mailed. No valid email: the endpoint rejects it, uncounted.
-      const raw = z.object({ email: z.string() }).safeParse(ctx.body);
-      if (!raw.success) return;
-      const email = raw.data.email.toLowerCase();
-      if (!z.email().safeParse(email).success) return;
-      // The network counts first, then the address. A 429 is returned, not thrown:
-      // a hook's own response ends the request, and an APIError could not have
-      // the limiter's body and X-Retry-After. A send that needs a proof of work
-      // gets a 403 instead, which consumeNetworkSend throws.
-      const now = Date.now();
-      const networkFull = await consumeNetworkSend(ctx.headers, email, now);
-      if (networkFull) return networkFull;
-      const retryAfter = await consumeAddressSend(email, now);
-      if (retryAfter !== null) return tooManyRequests(retryAfter);
+      if (ctx.path === SEND_OTP_PATH) return limitCodeSend(ctx.body, ctx.headers);
     }),
   },
   databaseHooks: {
