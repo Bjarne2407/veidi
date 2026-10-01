@@ -1,5 +1,6 @@
-// Minimal Worker config so CI can run the OpenNext build and 14/18 the
-// preview. Plan 19 adds the custom domain, secrets and anything else deploy needs.
+// The top level is what the local preview, e2e and CI run. The deployed Worker
+// is the `production` environment at the bottom (plan 19): same Worker, plus
+// the domain, the production vars and the logs.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "veidi",
@@ -16,4 +17,32 @@
     "binding": "ASSETS",
   },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "veidi" }],
+  "env": {
+    // Deployed by Workers Builds with `--env production`. Vars and bindings
+    // are not inherited from the top level, so they are listed again here.
+    "production": {
+      // Without this the environment would deploy as "veidi-production".
+      "name": "veidi",
+      "routes": [{ "pattern": "veidi.app", "custom_domain": true }],
+      // Reachable through veidi.app only: no *.workers.dev host and no preview
+      // URLs, so `cf-connecting-ip` always comes from Cloudflare's edge for
+      // this zone (security audit CF-01, R27).
+      "workers_dev": false,
+      "preview_urls": false,
+      // Workers Logs, kept 3 days on the Free plan (L9).
+      "observability": { "enabled": true },
+      // Only values that may be public. Secrets (and the Impressum's name and
+      // address) are entered in the Cloudflare dashboard by Bjarne.
+      "vars": {
+        // Makes env.ts require the production values and /dev/* answer 404.
+        "DEPLOY_ENV": "production",
+        "BETTER_AUTH_URL": "https://veidi.app",
+        "CONTACT_EMAIL": "hello@veidi.app",
+      },
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "veidi" }],
+      // Config `veidi-db`: Cloudflare's pooler in front of Neon, query caching
+      // off. It holds the database password; the id is not a secret.
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "8f7b1d3faf234c09a12822cff3b31cc4" }],
+    },
+  },
 }

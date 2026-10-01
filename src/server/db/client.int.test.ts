@@ -8,6 +8,7 @@ import { consumeInvite } from "@/server/access";
 import { onLinkAccount } from "@/server/auth/link";
 import { db } from "@/server/db/client";
 import { event, invite, user, userSettings } from "@/server/db/schema";
+import { env } from "@/server/env";
 import { resetDatabase } from "@/test/db";
 
 const insertUser = (id: string) =>
@@ -63,10 +64,11 @@ const requests = new AsyncLocalStorage<object>();
 // promise the request handed to waitUntil has.
 async function inRequest<T>(
   fn: () => Promise<T>,
+  bindings: object = {},
 ): Promise<{ result: T; closed: Promise<unknown> }> {
   const pending: Promise<unknown>[] = [];
   const ctx = { waitUntil: (promise: Promise<unknown>) => pending.push(promise) };
-  const result = await requests.run({ env: {}, ctx, cf: undefined }, fn);
+  const result = await requests.run({ env: bindings, ctx, cf: undefined }, fn);
   return { result, closed: Promise.all(pending) };
 }
 
@@ -138,5 +140,33 @@ describe("database in a Worker request", () => {
     expect(result).toBe(true);
     const [row] = await db.select({ uses: invite.uses }).from(invite);
     expect(row?.uses).toBe(1);
+  });
+
+  // Stands in for Hyperdrive: the same database, told apart by the name the
+  // connection gives itself. DATABASE_URL is only optional in production.
+  const viaHyperdrive = new URL(env.DATABASE_URL ?? "");
+  viaHyperdrive.searchParams.set("application_name", "via-hyperdrive");
+  const applicationName = async () => {
+    const { rows } = await db.execute(sql`select current_setting('application_name') as name`);
+    return rows[0]?.name;
+  };
+
+  it("connects through the Hyperdrive binding when the request has one", async () => {
+    const { result, closed } = await inRequest(applicationName, {
+      HYPERDRIVE: { connectionString: viaHyperdrive.href },
+    });
+    await closed;
+    expect(result).toBe("via-hyperdrive");
+  });
+
+  it("connects to DATABASE_URL when the request has no usable Hyperdrive binding", async () => {
+    const none = await inRequest(applicationName);
+    const empty = await inRequest(applicationName, { HYPERDRIVE: {} });
+    await Promise.all([none.closed, empty.closed]);
+    // The shared pool outside a request is DATABASE_URL's connection.
+    const direct = await applicationName();
+    expect(direct).not.toBe("via-hyperdrive");
+    expect(none.result).toBe(direct);
+    expect(empty.result).toBe(direct);
   });
 });

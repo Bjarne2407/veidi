@@ -26,6 +26,7 @@ pnpm typecheck | lint | format | test | test:int | test:cov | knip
 pnpm db:generate --name <what>   # after changing src/server/db/schema.ts
 pnpm build && pnpm preview       # OpenNext Workers preview, not only next dev
 scripts/merge-when-green.sh <pr> # the only way a PR is merged
+scripts/release.sh [commit]      # the only way production moves (A16)
 ```
 
 ## Non-negotiables

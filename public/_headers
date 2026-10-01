@@ -1,0 +1,8 @@
+# Static assets are served by Cloudflare without passing the Worker, so the
+# headers in next.config.ts never reach them (security audit CF-03).
+/*
+  X-Content-Type-Options: nosniff
+
+# Next puts a content hash in these file names; a changed file is a new URL.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
