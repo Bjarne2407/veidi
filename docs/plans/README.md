@@ -60,6 +60,7 @@ graph LR
   P36[36 dev-commands]
   P37[37 postgres-18]
   C8[C8 verbatim gaps]
+  P29[29 learning-design] --> C9[C9 content refactor]
 ```
 
 Content lane, runs beside the app lane:
@@ -113,7 +114,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 35 | [no-db-secret](35-no-db-secret.md) | 28 | server |
 | 36 | [dev-commands](36-dev-commands.md) | nothing | tooling |
 | 37 | [postgres-18](37-postgres-18.md) | every other day-run lead finished (30 to 36, C9); not 19 or 38 | tooling |
-| C1–C8 | [content lane](C-content.md) | 00, 02 | content |
+| C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan
 
