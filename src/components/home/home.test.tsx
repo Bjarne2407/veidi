@@ -30,8 +30,6 @@ const props: HomeProps = {
   todayHref: "/",
   progressHref: "/progress",
   settingsHref: "/settings",
-  privacyHref: "/privacy",
-  impressumHref: "/impressum",
 };
 
 describe("Home", () => {
@@ -44,7 +42,7 @@ describe("Home", () => {
 
   it("has the report sheet in the footer", () => {
     render(<Home {...props} />);
-    const footer = screen.getByRole("navigation", { name: "Footer" });
+    const footer = screen.getByRole("navigation", { name: "Legal" });
     fireEvent.click(within(footer).getByRole("button", { name: "Report a mistake" }));
     expect(screen.getByRole("dialog", { name: "Report a mistake" })).toBeTruthy();
   });
@@ -82,6 +80,13 @@ describe("Home", () => {
     for (const name of ["Privacy", "Impressum"]) {
       expect(screen.getByRole("link", { name })).toBeTruthy();
     }
+  });
+
+  it("shows the footer with the credit and the disclaimer", () => {
+    render(<Home {...props} />);
+    const footer = screen.getByRole("contentinfo");
+    expect(footer.textContent).toContain("Audio: Neurokõne (TartuNLP)");
+    expect(footer.textContent).toContain("not by a native speaker");
   });
 
   it("leaves out the word of the day when there is none", () => {

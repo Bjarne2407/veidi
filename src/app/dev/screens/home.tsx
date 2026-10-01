@@ -152,8 +152,6 @@ export function HomeScreens() {
           todayHref="#"
           progressHref="#"
           settingsHref="#"
-          privacyHref="#"
-          impressumHref="#"
         />
       </Section>
       <Section label="Session summary">

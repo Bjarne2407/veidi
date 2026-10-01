@@ -5,6 +5,7 @@ import { type ReactNode, useState } from "react";
 import { authClient } from "@/client/auth-client";
 import { useDeviceSettings } from "@/client/use-device-settings";
 import { type UseProgress, useProgress } from "@/client/use-progress";
+import { LoadingSkeleton } from "@/components/settings/loading-skeleton";
 
 import { CONTENT } from "./content";
 import { deviceOffsetMin, isGateDue } from "./save-gate";
@@ -33,7 +34,7 @@ function SignedIn({ userId, isGuest, children }: SignedInProps) {
   const progress = useProgress({ content: CONTENT, userId });
   // Read once per mount: the gate is judged on arrival, not re-timed on every render.
   const [now] = useState(() => Date.now());
-  if (!progress.isLoaded) return null;
+  if (!progress.isLoaded) return <LoadingSkeleton />;
   if (isGuest) {
     if (isGateDue(progress.state, now, deviceOffsetMin(now))) return <SaveGate />;
   }
@@ -45,7 +46,7 @@ export function Learner({ signedOut, children }: LearnerProps) {
   // Puts the saved theme and Sounds switch to work on every learner route.
   useDeviceSettings();
   const { data, isPending } = authClient.useSession();
-  if (isPending) return null;
+  if (isPending) return <LoadingSkeleton />;
   if (!data) return signedOut;
   return (
     <SignedIn userId={data.user.id} isGuest={data.user.isAnonymous === true}>

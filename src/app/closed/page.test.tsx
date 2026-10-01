@@ -18,6 +18,14 @@ describe("closed beta page", () => {
     );
   });
 
+  it("links Privacy and Impressum at the bottom, without credit or disclaimer", () => {
+    render(<ClosedPage />);
+    expect(screen.getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe("/privacy");
+    expect(screen.getByRole("link", { name: "Impressum" }).getAttribute("href")).toBe("/impressum");
+    expect(screen.queryByText(/Neurokõne/)).toBeNull();
+    expect(screen.queryByText(/written with AI help/)).toBeNull();
+  });
+
   it("is marked noindex and nofollow", () => {
     expect(metadata.robots).toEqual({ index: false, follow: false });
   });

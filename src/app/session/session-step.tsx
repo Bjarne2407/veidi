@@ -12,6 +12,7 @@ import { DialogueStep } from "./dialogue-step";
 import { LessonStep } from "./lesson-step";
 import type { Run } from "./run";
 import { SoundStep } from "./sound-step";
+import { useOnline } from "./use-online";
 
 interface SessionStepProps {
   activity: Activity;
@@ -41,11 +42,13 @@ function StepBody({ activity, item, run }: Pick<SessionStepProps, "activity" | "
 /** One activity under the top bar. */
 export function SessionStep({ activity, item, run, minutes, progress, onEnd }: SessionStepProps) {
   const [reporting, setReporting] = useState(false);
+  const online = useOnline();
   return (
     <>
       <ExerciseScreen
         progress={progress}
         minutes={minutes}
+        offline={!online}
         onEnd={onEnd}
         onReport={() => {
           setReporting(true);

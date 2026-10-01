@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 
+import { InstallSheet } from "@/components/home/install-sheet";
 import { SessionSummary } from "@/components/summary/session-summary";
 import { streak } from "@/domain/stats";
 
 import { CONTENT } from "../_learner/content";
 import { petalsThisWeek } from "../_learner/home-stats";
 import { deviceOffsetMin } from "../_learner/save-gate";
+import { installDue, markInstallShown } from "./install-prompt";
 import type { Run } from "./run";
 import { sessionTotals } from "./session-totals";
 
@@ -31,5 +33,16 @@ export function SessionSummaryScreen({ run, onDone, onKeepGoing }: Props) {
       ...sessionTotals(CONTENT, controller.events(), controller.session().lessons),
     };
   });
-  return <SessionSummary {...figures} onDone={onDone} onKeepGoing={onKeepGoing} />;
+  // Once, in iPhone Safari, after the session: read on arrival like the figures above.
+  const [installOpen, setInstallOpen] = useState(installDue);
+  const closeInstall = () => {
+    markInstallShown();
+    setInstallOpen(false);
+  };
+  return (
+    <>
+      <SessionSummary {...figures} onDone={onDone} onKeepGoing={onKeepGoing} />
+      <InstallSheet open={installOpen} onGotIt={closeInstall} onNotNow={closeInstall} />
+    </>
+  );
 }

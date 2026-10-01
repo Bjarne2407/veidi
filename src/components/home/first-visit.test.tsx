@@ -36,6 +36,13 @@ describe("FirstVisit", () => {
     ).toBeTruthy();
   });
 
+  it("links Privacy and Impressum under the disclaimer, without the audio credit", () => {
+    setup();
+    expect(screen.getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe("/privacy");
+    expect(screen.getByRole("link", { name: "Impressum" }).getAttribute("href")).toBe("/impressum");
+    expect(screen.queryByText(/Neurokõne/)).toBeNull();
+  });
+
   it("calls onStart when Start is pressed", () => {
     const { onStart, onHaveProgress } = setup();
     fireEvent.click(screen.getByRole("button", { name: "Start" }));

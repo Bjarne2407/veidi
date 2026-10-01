@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { FooterLinks } from "@/components/footer/footer-links";
+
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
@@ -18,6 +20,9 @@ export default function ClosedPage() {
       >
         Log in
       </Link>
+      <div className="mt-4">
+        <FooterLinks />
+      </div>
     </main>
   );
 }

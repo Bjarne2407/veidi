@@ -1,3 +1,4 @@
+import { Footer } from "@/components/footer/footer";
 import { HomeAppBar } from "@/components/home/home-app-bar";
 import { dueCopy, startLabel } from "@/components/home/home-copy";
 import { type Minutes, MinutesPicker } from "@/components/home/minutes-picker";
@@ -18,13 +19,7 @@ export interface HomeProps {
   todayHref: string;
   progressHref: string;
   settingsHref: string;
-  privacyHref: string;
-  impressumHref: string;
 }
-
-const FOOTER_LINK =
-  "text-ink-3 decoration-rule inline-flex min-h-11 items-center p-1 text-xs underline underline-offset-3 " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /** Round 5 screen 2. Controlled: the caller owns and remembers `minutes`. */
 export function Home(props: HomeProps) {
@@ -63,18 +58,9 @@ export function Home(props: HomeProps) {
           {word ? <WordOfTheDay {...word} /> : null}
         </section>
         <div className="flex-1 lg:hidden" />
-        <nav
-          aria-label="Footer"
-          className="flex flex-wrap justify-center gap-x-3.5 pt-3 lg:col-span-full"
-        >
-          <FeedbackLink />
-          <a href={props.privacyHref} className={FOOTER_LINK}>
-            Privacy
-          </a>
-          <a href={props.impressumHref} className={FOOTER_LINK}>
-            Impressum
-          </a>
-        </nav>
+        <div className="lg:col-span-full">
+          <Footer feedback={<FeedbackLink />} />
+        </div>
       </main>
     </div>
   );

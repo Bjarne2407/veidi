@@ -1,3 +1,4 @@
+import { FooterLinks } from "@/components/footer/footer-links";
 import { Penguin } from "@/components/kit/penguin";
 import { Wordmark } from "@/components/kit/wordmark";
 import { Button } from "@/components/ui/button";
@@ -45,6 +46,9 @@ export function FirstVisit({ onStart, onHaveProgress, error }: FirstVisitProps) 
           <p className="text-ink-3 m-0 mt-3 text-center text-xs">
             Phrases are written with AI help and checked automatically, not by a native speaker.
           </p>
+          <div className="mt-1">
+            <FooterLinks />
+          </div>
         </div>
       </main>
     </div>

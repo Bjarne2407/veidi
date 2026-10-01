@@ -5,6 +5,7 @@ import { useEffect } from "react";
 
 import { authClient } from "@/client/auth-client";
 import type { UseProgress } from "@/client/use-progress";
+import { LoadingSkeleton } from "@/components/settings/loading-skeleton";
 
 import { Learner } from "../_learner/learner";
 import { useMinutes } from "../_learner/use-minutes";
@@ -36,7 +37,7 @@ function BackHome() {
 // Waits for the saved session length, so the session starts with it and not the default.
 function Ready({ progress, isGuest }: { progress: UseProgress; isGuest: boolean }) {
   const { minutes, isLoaded } = useMinutes();
-  if (!isLoaded) return null;
+  if (!isLoaded) return <LoadingSkeleton />;
   return <SessionLoop progress={progress} minutes={minutes} isGuest={isGuest} />;
 }
 

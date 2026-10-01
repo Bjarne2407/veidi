@@ -37,8 +37,6 @@ export function HomeScreen({ progress }: { progress: UseProgress }) {
       todayHref="/"
       progressHref="/progress"
       settingsHref="/settings"
-      privacyHref="/privacy"
-      impressumHref="/impressum"
     />
   );
 }
