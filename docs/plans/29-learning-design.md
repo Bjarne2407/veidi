@@ -20,7 +20,9 @@ A deep check, asked by Bjarne on 2026-10-01, of two things:
 `scripts/simulate-learner.ts` (the simulation, pure, uses `src/domain`),
 its test `scripts/simulate-learner.test.ts`, and the script's entry line in `knip.json` (`"scripts/simulate-learner.ts"` in
 `entry`, nothing else in that file),
-`src/domain/planner.ts` and `src/domain/planner*.test.ts`, and the P4 row
+`src/domain/planner.ts` and `src/domain/planner*.test.ts`,
+`src/domain/stats.ts` (`lessonStatus` and `dailyCapacity` only) and
+`src/domain/stats*.test.ts`, and the P4 row
 in `docs/decisions.md` if the planner changes. UI for a choice on home
 (`src/components/home/**`, `src/app/_learner/home-screen.tsx`) only after
 27 has merged; until then a UI part is an `/escalate`, not an edit.
@@ -58,7 +60,11 @@ in `docs/decisions.md` if the planner changes. UI for a choice on home
    aren't answers advance `at` by fixed, printed durations: a lesson
    intro by `LESSON_BASE_MS + items × LESSON_ITEM_MS` (the non-answer
    part of `estimateLessonMs`), a sound pick and a dialogue question by
-   the profile's seconds per answer. Fixed inputs: every
+   the profile's seconds per answer. Each accuracy draw maps to a fixed,
+   printed grade: a hit is `ok`, rated as `ratingFor` rates it but never
+   Easy (Good, or Hard for a tile answer after a fallback, P6); a miss
+   is `wrong`, rated Again; tiles or typing follow the reducer's
+   `inputMode`. Fixed inputs: every
    session starts at 19:00 local with `offsetMin` 180 (Tallinn summer
    time), so the 4 am day key never moves; accuracy draws use a seeded
    PRNG in the script (a fixed seed, printed); `src/domain` stays pure.
@@ -84,7 +90,10 @@ in `docs/decisions.md` if the planner changes. UI for a choice on home
    one). If any profile starves, compare the options (review cap per session, a
    guaranteed new lesson every N days, load-based pacing, "Review only" /
    "New lesson" choice on home) and pick the one the evidence supports,
-   preferring a planner-only fix → verify: the report's decision section
+   preferring a planner-only fix. A rule that changes whether a lesson
+   may start lives in `lessonStatus` (`src/domain/stats.ts`), which the
+   planner and home's `hasNewLesson` both read, so home and the session
+   agree → verify: the report's decision section
    names the option and why.
 5. Build it if step 4 says so: planner change with a test named for the
    rule that fails on the pre-fix planner (show the failing run) and
