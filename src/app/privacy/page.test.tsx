@@ -151,4 +151,20 @@ describe("privacy page", () => {
     }
     expect(text).not.toContain("three processors");
   });
+
+  it("names the install and sign-in storage keys and promises no clearing on log out or delete", () => {
+    const { container } = render(<PrivacyPage />);
+    const section = container.querySelector("#cookies-storage")?.parentElement?.textContent;
+    expect(section).toContain("veidi.installShown");
+    expect(section).toContain("better-auth.message");
+    expect(section ?? "").not.toMatch(/log(ging)? out|delet/i);
+  });
+
+  it("shows the date of the last wording change", () => {
+    const { container } = render(<PrivacyPage />);
+    const line = Array.from(container.querySelectorAll("p")).find((p) =>
+      p.textContent.startsWith("Last updated"),
+    )?.textContent;
+    expect(line).toBe("Last updated October 2, 2026");
+  });
 });

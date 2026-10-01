@@ -24,7 +24,7 @@ export default function PrivacyPage() {
     <main className="min-h-screen bg-paper px-5 py-8 text-ink-2">
       <article className="mx-auto max-w-(--w-reading) [&_a]:underline [&_p]:leading-relaxed">
         <h1 className="text-3xl font-semibold text-ink">Privacy</h1>
-        <p className="mt-2 text-ink-3">Last updated October 1, 2026</p>
+        <p className="mt-2 text-ink-3">Last updated October 2, 2026</p>
         <ControllerSection operator={operator} />
         <PurposesSection />
         <RecipientsSection />
