@@ -60,6 +60,7 @@ graph LR
   P36[36 dev-commands]
   P37[37 postgres-18]
   P28 --> P33[33 legal-wording]
+  P28 --> P34[34 client-cleanup]
   P32[32 mail-cap] -. merges after .-> P33
   P19 --> P38[38 post-deploy-check]
   P28 --> P32[32 mail-cap]
@@ -117,6 +118,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 31 | [deps-and-ignore](31-deps-and-ignore.md) | 28 | server |
 | 32 | [mail-cap](32-mail-cap.md) | 28 | server + client |
 | 33 | [legal-wording](33-legal-wording.md) | 28 (merges after 32) | legal |
+| 34 | [client-cleanup](34-client-cleanup.md) | 28 | client |
 | 35 | [no-db-secret](35-no-db-secret.md) | 28 | server |
 | 36 | [dev-commands](36-dev-commands.md) | nothing | tooling |
 | 37 | [postgres-18](37-postgres-18.md) | every other day-run lead finished (30 to 36, C9); not 19 or 38 | tooling |
