@@ -47,6 +47,16 @@ export async function playLessonOne(page: Page): Promise<void> {
 }
 
 /**
+ * Opens the log-in screen by its address. Waits for the page's scripts: until they run, "Send
+ * code" submits the form the browser's way and the code step never shows.
+ */
+export async function openLogIn(page: Page): Promise<void> {
+  await page.goto("/save?mode=login");
+  await expect(page.getByRole("heading", { name: "Log in" })).toBeVisible();
+  await page.waitForLoadState("networkidle");
+}
+
+/**
  * Fills the email on the screen showing the email field, clicks "Send code" and types the code
  * mailed for that click. Mails logged before the click are older sign-ins and are ignored.
  */

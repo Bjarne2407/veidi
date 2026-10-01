@@ -6,7 +6,7 @@ import { db } from "@/server/db/client";
 import { invite, user } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
 
-import { signInWithCode } from "./accounts";
+import { openLogIn, signInWithCode } from "./accounts";
 import { adminContext, createAdmin } from "./admin";
 import { expectNoSeriousViolations } from "./axe";
 
@@ -111,8 +111,7 @@ test("an unknown email on the log-in screen is told plainly once the code is ent
   page,
 }) => {
   const email = "nobody@example.com";
-  await page.goto("/save?mode=login");
-  await expect(page.getByRole("heading", { name: "Log in" })).toBeVisible();
+  await openLogIn(page);
 
   // The gate is on creating the user, so the code is still mailed and the refusal comes with it.
   await signInWithCode(page, email);

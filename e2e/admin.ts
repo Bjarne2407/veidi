@@ -9,7 +9,7 @@ import {
 import { db } from "@/server/db/client";
 import { user } from "@/server/db/schema";
 
-import { signInWithCode } from "./accounts";
+import { openLogIn, signInWithCode } from "./accounts";
 import { ADMIN_ID } from "./server-log";
 
 export const ADMIN_EMAIL = "admin@example.com";
@@ -35,8 +35,7 @@ export async function adminContext(
 ): Promise<BrowserContext> {
   const context = await browser.newContext(options);
   const page = await context.newPage();
-  await page.goto("/save?mode=login");
-  await expect(page.getByRole("heading", { name: "Log in" })).toBeVisible();
+  await openLogIn(page);
   await signInWithCode(page, ADMIN_EMAIL);
   await expect(page).not.toHaveURL(/\/save/);
   return context;
