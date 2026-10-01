@@ -2,52 +2,76 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { authClient } from "@/client/auth-client";
 import { DEVICE_SETTINGS_KEY } from "@/client/device-settings";
-import * as sound from "@/client/sound";
-import { type UseProgress, useProgress } from "@/client/use-progress";
+import type * as SoundModule from "@/client/sound";
 import type { ProgressState } from "@/contracts/progress";
 import { addDaysKey, dayKey } from "@/domain/days";
 import { emptyState } from "@/domain/reducer";
 
 import { deviceOffsetMin, GATE_TITLE, isGateDue } from "../_learner/save-gate";
-import { SettingsEntry } from "./settings-entry";
+import { hookValue, progressOf, SAVED, SIGN_OUT_OK, tapLogOut } from "./settings-entry.fixtures";
 
-const replace = vi.fn();
-vi.mock("next/navigation", () => ({ useRouter: () => ({ replace, push: vi.fn() }) }));
+// Hoisted, so the factories keep the same mocks across vi.resetModules().
+const m = vi.hoisted(() => ({
+  replace: vi.fn(),
+  useSession: vi.fn(),
+  signOut: vi.fn(),
+  getSession: vi.fn(),
+  clearLocalData: vi.fn(),
+  prepareLogOut: vi.fn(),
+  useProgress: vi.fn(),
+  calls: [] as string[],
+  locationReplace: vi.fn(),
+}));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: m.replace, push: vi.fn() }) }));
 vi.mock("@/client/env", () => ({ clientEnv: { NEXT_PUBLIC_COMMIT: "abcdef1234" } }));
 vi.mock("@/client/auth-client", () => ({
-  authClient: { useSession: vi.fn(), signOut: vi.fn() },
+  authClient: { useSession: m.useSession, signOut: m.signOut, getSession: m.getSession },
 }));
+vi.mock("@/client/local-data", () => ({
+  clearLocalData: m.clearLocalData,
+  prepareLogOut: m.prepareLogOut,
+}));
+vi.mock("@/client/use-progress", () => ({ useProgress: m.useProgress }));
 
-vi.mock("@/client/use-progress", () => ({ useProgress: vi.fn() }));
-
-const useSession = vi.mocked(authClient.useSession);
+let SettingsEntry: () => React.JSX.Element | null;
+let sound: typeof SoundModule;
 
 function signedIn(user: object | null) {
-  useSession.mockReturnValue({
-    data: user && { user: { id: "u1", ...user } },
-    isPending: false,
-  } as unknown as ReturnType<typeof authClient.useSession>);
-}
-
-function progressOf(state: ProgressState): UseProgress {
-  return {
-    state,
-    isLoaded: true,
-    isServerLoaded: true,
-    status: { state: "idle", pending: 0 },
-    record: vi.fn(),
-  };
+  m.useSession.mockReturnValue(hookValue(user));
 }
 
 const puts: unknown[] = [];
 
-beforeEach(() => {
+beforeEach(async () => {
+  // A fresh module per test resets the once-per-module log out flag.
+  vi.resetModules();
+  ({ SettingsEntry } = await import("./settings-entry"));
+  sound = await import("@/client/sound");
   localStorage.clear();
-  replace.mockReset();
+  m.replace.mockReset();
+  m.calls.length = 0;
   puts.length = 0;
-  vi.mocked(useProgress).mockReturnValue(progressOf(emptyState()));
+  m.useProgress.mockReturnValue(progressOf(emptyState()));
+  m.signOut.mockReset().mockImplementation(() => {
+    m.calls.push("signOut");
+    return Promise.resolve(SIGN_OUT_OK);
+  });
+  m.getSession.mockReset();
+  m.clearLocalData.mockReset().mockImplementation((id: string) => {
+    m.calls.push(`clear:${id}`);
+    return Promise.resolve({
+      rowsCleared: true,
+      settingsCleared: true,
+      deleted: Promise.resolve("success"),
+      deleteDone: Promise.resolve("success"),
+    });
+  });
+  m.prepareLogOut.mockReset().mockResolvedValue({ unsent: { total: 0, answers: 0 } });
+  m.locationReplace.mockReset().mockImplementation((url: string) => {
+    m.calls.push(`replace:${url}`);
+  });
+  vi.stubGlobal("location", { replace: m.locationReplace });
   vi.stubGlobal(
     "fetch",
     vi.fn((_url: string, init?: RequestInit) => {
@@ -68,9 +92,7 @@ afterEach(() => {
 describe("settings route", () => {
   it("shows the skeleton after 300 ms while the session is pending", () => {
     vi.useFakeTimers();
-    useSession.mockReturnValue({ data: null, isPending: true } as unknown as ReturnType<
-      typeof authClient.useSession
-    >);
+    m.useSession.mockReturnValue({ data: null, isPending: true });
     render(<SettingsEntry />);
     expect(screen.queryByRole("status", { name: "Loading" })).toBeNull();
     act(() => {
@@ -111,14 +133,14 @@ describe("settings route", () => {
   });
 
   it("shows the email of a saved account and logs out to the start", async () => {
-    vi.mocked(authClient.signOut).mockResolvedValue({});
-    signedIn({ isAnonymous: false, email: "alex@example.com" });
+    signedIn(SAVED);
     render(<SettingsEntry />);
     expect(screen.getByText("alex@example.com")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /Log out/ }));
+    tapLogOut();
     await waitFor(() => {
-      expect(replace).toHaveBeenCalledWith("/");
+      expect(m.calls).toEqual(["signOut", "clear:u1", "replace:/"]);
     });
+    expect(m.replace).not.toHaveBeenCalled();
   });
 
   it("offers a guest the save link instead", () => {
@@ -143,7 +165,7 @@ describe("settings route", () => {
     const click = vi
       .spyOn(HTMLAnchorElement.prototype, "click")
       .mockImplementation(() => undefined);
-    vi.mocked(useProgress).mockReturnValue(progressOf(dayTwo));
+    m.useProgress.mockReturnValue(progressOf(dayTwo));
     signedIn({ isAnonymous: true, email: "guest@x.y" });
     render(<SettingsEntry />);
     expect(screen.queryByText(GATE_TITLE)).toBeNull();
@@ -159,6 +181,6 @@ describe("settings route", () => {
   it("goes home when nobody is signed in", () => {
     signedIn(null);
     render(<SettingsEntry />);
-    expect(replace).toHaveBeenCalledWith("/");
+    expect(m.replace).toHaveBeenCalledWith("/");
   });
 });

@@ -6,9 +6,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { lesson } from "@/client/__fixtures__/sync";
 import { DEVICE_SETTINGS_KEY } from "@/client/device-settings";
-import { clearLocalData } from "@/client/local-data";
+import { clearLocalData, prepareLogOut } from "@/client/local-data";
 import type * as QueueModule from "@/client/queue";
 import { emptyQueue, openQueue, queueFor } from "@/client/queue";
+
+const getSession = vi.hoisted(() => vi.fn());
+vi.mock("./auth-client", () => ({ authClient: { getSession } }));
 
 // Only the failure cases swap in a broken queue; the rest run against the real one.
 vi.mock("./queue", async (importActual) => {
@@ -105,11 +108,15 @@ async function expectQueueWorks(userId: string): Promise<void> {
 
 beforeEach(() => {
   localStorage.clear();
+  getSession.mockReset();
+  getSession.mockRejectedValue(new TypeError("offline"));
 });
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
+  vi.mocked(queueFor).mockReset();
 });
 
 describe("clearLocalData", () => {
@@ -321,10 +328,11 @@ describe("clearLocalData", () => {
   it("empties the rows even when queueFor holds a queue whose open failed", async () => {
     const userId = freshUser();
     await seedRaw(userId, 2);
-    // Step 2 swaps this for prepareLogOut, which caches the rejected queue the same way.
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const open = vi.spyOn(indexedDB, "open");
     failOpen();
-    await expect(queueFor(userId).pending()).rejects.toBeDefined();
+    // Caches the rejected queue in queueFor.
+    expect((await prepareLogOut(userId)).unsent).toBe("unreachable");
     open.mockRestore();
     const held = await openRaw(userId);
 
