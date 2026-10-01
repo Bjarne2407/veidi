@@ -12,6 +12,7 @@ import {
   lt,
   lte,
   or,
+  type SQL,
   sql,
 } from "drizzle-orm";
 
@@ -44,6 +45,11 @@ const lastActivity =
 const isGuest = sql`${user.isAnonymous} is true`;
 // A null is_anonymous is an account.
 const isAccount = sql`${user.isAnonymous} is not true`;
+// Bans outlive retention: a banned account is never warned or deleted, or its
+// address could sign up again with no ban. The ban is checked here, in the two
+// account conditions below, not in retentionAction. A banned guest goes like
+// any other guest. A null banned is not banned.
+const notBanned = sql`${user.banned} is not true`;
 
 // A cutoff as an instant, independent of how the driver would format a Date.
 const instant = (date: Date) => sql`${date.toISOString()}::timestamptz`;
@@ -51,18 +57,43 @@ const instant = (date: Date) => sql`${date.toISOString()}::timestamptz`;
 // Oldest first, so a batch is the same rows until they are handled.
 const oldestFirst = [asc(lastActivity), asc(user.id)];
 
+interface DeleteCutoffs {
+  inactiveSince: Date;
+  warnedBefore: Date;
+}
+
+// Each rule's condition, written once: its select takes it, and a delete rule's
+// delete statement takes it again (deleteInBatches).
+const staleGuest = (inactiveSince: Date) => and(isGuest, lte(lastActivity, instant(inactiveSince)));
+const accountToWarn = (inactiveSince: Date) =>
+  and(
+    isAccount,
+    notBanned,
+    lte(lastActivity, instant(inactiveSince)),
+    or(isNull(user.retentionWarnedAt), lt(user.retentionWarnedAt, lastActivity)),
+  );
+const accountToDelete = ({ inactiveSince, warnedBefore }: DeleteCutoffs) =>
+  and(
+    isAccount,
+    notBanned,
+    lte(lastActivity, instant(inactiveSince)),
+    gte(user.retentionWarnedAt, lastActivity),
+    lte(user.retentionWarnedAt, instant(warnedBefore)),
+  );
+
 // Guests whose last activity is at or before `inactiveSince`.
 export async function findStaleGuests(database: Database, inactiveSince: Date, limit: number) {
   return database
     .select({ id: user.id, lastActivity })
     .from(user)
-    .where(and(isGuest, lte(lastActivity, instant(inactiveSince))))
+    .where(staleGuest(inactiveSince))
     .orderBy(...oldestFirst)
     .limit(limit);
 }
 
-// Accounts whose last activity is at or before `inactiveSince` and that have
-// not been warned since: activity after a warning makes the warning void.
+// Accounts, not banned, whose last activity is at or before `inactiveSince` and
+// that have not been warned since: activity after a warning makes the warning
+// void.
 export async function findAccountsToWarn(database: Database, inactiveSince: Date, limit: number) {
   return database
     .select({
@@ -72,35 +103,22 @@ export async function findAccountsToWarn(database: Database, inactiveSince: Date
       retentionWarnedAt: user.retentionWarnedAt,
     })
     .from(user)
-    .where(
-      and(
-        isAccount,
-        lte(lastActivity, instant(inactiveSince)),
-        or(isNull(user.retentionWarnedAt), lt(user.retentionWarnedAt, lastActivity)),
-      ),
-    )
+    .where(accountToWarn(inactiveSince))
     .orderBy(...oldestFirst)
     .limit(limit);
 }
 
-// Accounts whose last activity is at or before `inactiveSince`, warned at or
-// before `warnedBefore`, and not active since that warning.
+// Accounts, not banned, whose last activity is at or before `inactiveSince`,
+// warned at or before `warnedBefore`, and not active since that warning.
 export async function findAccountsToDelete(
   database: Database,
-  cutoffs: { inactiveSince: Date; warnedBefore: Date },
+  cutoffs: DeleteCutoffs,
   limit: number,
 ) {
   return database
     .select({ id: user.id, lastActivity, retentionWarnedAt: user.retentionWarnedAt })
     .from(user)
-    .where(
-      and(
-        isAccount,
-        lte(lastActivity, instant(cutoffs.inactiveSince)),
-        gte(user.retentionWarnedAt, lastActivity),
-        lte(user.retentionWarnedAt, instant(cutoffs.warnedBefore)),
-      ),
-    )
+    .where(accountToDelete(cutoffs))
     .orderBy(...oldestFirst)
     .limit(limit);
 }
@@ -184,15 +202,21 @@ interface DeleteCandidate {
   warnedAt: Date | null;
 }
 
+interface DeleteRule {
+  name: string;
+  isGuest: boolean;
+  // The condition `find` selects by.
+  due: SQL | undefined;
+  find: (limit: number) => Promise<DeleteCandidate[]>;
+}
+
 // One delete rule: fetch a batch, look at every candidate a second time, delete
-// the batch's users in one statement. Deleting the user row is the whole
-// delete, as in "delete my account": sessions, accounts, events, settings and
-// reports go by cascade.
-async function deleteInBatches(
-  database: Database,
-  now: Date,
-  rule: { name: string; isGuest: boolean; find: (limit: number) => Promise<DeleteCandidate[]> },
-) {
+// the batch's users in one statement. The statement carries the rule's
+// condition as well as the ids: a user who logged in, or an account that was
+// banned, between the select and the delete stays. Deleting the user row is the
+// whole delete, as in "delete my account": sessions, accounts, events, settings
+// and reports go by cascade.
+async function deleteInBatches(database: Database, now: Date, rule: DeleteRule) {
   let deleted = 0;
   let skipped = 0;
   for (let batch = 0; batch < RETENTION_MAX_BATCHES; batch += 1) {
@@ -213,7 +237,7 @@ async function deleteInBatches(
     if (ids.length > 0) {
       const gone = await database
         .delete(user)
-        .where(inArray(user.id, ids))
+        .where(and(inArray(user.id, ids), rule.due))
         .returning({ id: user.id });
       deleted += gone.length;
     }
@@ -225,6 +249,13 @@ async function deleteInBatches(
   return { deleted, skipped };
 }
 
+// What a failed run may log. Drizzle's message quotes the statement's
+// parameters, user ids among them; the driver's reason underneath does not.
+function failureReason(error: unknown) {
+  const source = error instanceof DrizzleQueryError ? error.cause : error;
+  return source instanceof Error ? source.message : "unknown";
+}
+
 // Warnings are one batch per run, and a small one: every warning is a mail, a
 // Workers Free run gets 50 subrequests, and Brevo Free sends 300 mails a day,
 // login codes included. A backlog drains over the next days.
@@ -232,10 +263,20 @@ export const RETENTION_MAX_WARNINGS = 20;
 
 // The warning rule: mail every account that is due, then mark it warned. In
 // that order: a mail that fails leaves the account unwarned, so the next run
-// tries again and nobody is deleted without a mail. No second batch, which
-// would fetch the failed ones again.
+// tries again and nobody is deleted without a mail. A mark that fails after its
+// mail leaves the account unwarned too, and the next run mails it a second
+// time: the safe direction. No second batch, which would fetch the failed ones
+// again.
 async function warnAccounts(database: Database, now: Date, inactiveSince: Date) {
   const candidates = await findAccountsToWarn(database, inactiveSince, RETENTION_MAX_WARNINGS);
+  // Without a key sendMail logs the mail and returns: that is no mail, and the
+  // address would be in the log. Nobody is mailed or marked.
+  if (env.BREVO_API_KEY === undefined) {
+    if (candidates.length > 0) {
+      console.error("[retention] no BREVO_API_KEY, nobody warned", { due: candidates.length });
+    }
+    return { warned: 0, failed: candidates.length, skipped: 0 };
+  }
   const mail = retentionWarningMail(deletionDateAfterWarning(now), env.CONTACT_EMAIL);
   const counts = { warned: 0, failed: 0, skipped: 0 };
   for (const { id, email, lastActivity, retentionWarnedAt: warnedAt } of candidates) {
@@ -248,12 +289,19 @@ async function warnAccounts(database: Database, now: Date, inactiveSince: Date) 
     } catch (error) {
       counts.failed += 1;
       console.error("[retention] warning mail not sent, the next run tries again", {
-        reason: error instanceof Error ? error.message : "unknown",
+        reason: failureReason(error),
       });
       continue;
     }
-    await database.update(user).set({ retentionWarnedAt: now }).where(eq(user.id, id));
-    counts.warned += 1;
+    try {
+      await database.update(user).set({ retentionWarnedAt: now }).where(eq(user.id, id));
+      counts.warned += 1;
+    } catch (error) {
+      counts.failed += 1;
+      console.error("[retention] warning mailed but not marked, the next run mails again", {
+        reason: failureReason(error),
+      });
+    }
   }
   if (counts.skipped > 0) {
     console.error("[retention] the select and the rule disagree, rows skipped", {
@@ -272,6 +320,7 @@ export async function runRetention(database: Database, now: Date) {
   const guests = await deleteInBatches(database, now, {
     name: "guests",
     isGuest: true,
+    due: staleGuest(cutoffs.guestInactiveSince),
     find: async (limit) => {
       const rows = await findStaleGuests(database, cutoffs.guestInactiveSince, limit);
       return rows.map((row) => ({ ...row, warnedAt: null }));
@@ -282,15 +331,16 @@ export async function runRetention(database: Database, now: Date) {
   // deleted in it: its 14 days start now.
   const warnings = await warnAccounts(database, now, cutoffs.warnInactiveSince);
 
+  const accountCutoffs = {
+    inactiveSince: cutoffs.deleteInactiveSince,
+    warnedBefore: cutoffs.warnedBefore,
+  };
   const accounts = await deleteInBatches(database, now, {
     name: "accounts",
     isGuest: false,
+    due: accountToDelete(accountCutoffs),
     find: async (limit) => {
-      const rows = await findAccountsToDelete(
-        database,
-        { inactiveSince: cutoffs.deleteInactiveSince, warnedBefore: cutoffs.warnedBefore },
-        limit,
-      );
+      const rows = await findAccountsToDelete(database, accountCutoffs, limit);
       return rows.map((row) => ({ ...row, warnedAt: row.retentionWarnedAt }));
     },
   });
@@ -302,13 +352,6 @@ export async function runRetention(database: Database, now: Date) {
     accountsDeleted: accounts.deleted,
     skipped: guests.skipped + warnings.skipped + accounts.skipped,
   };
-}
-
-// What a failed run may log. Drizzle's message quotes the statement's
-// parameters, user ids among them; the driver's reason underneath does not.
-function failureReason(error: unknown) {
-  const source = error instanceof DrizzleQueryError ? error.cause : error;
-  return source instanceof Error ? source.message : "unknown";
 }
 
 // One scheduled run (worker.ts): the job as of the trigger's time, its counts

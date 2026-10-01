@@ -196,8 +196,11 @@ describe("deletionDateAfterWarning", () => {
   });
 });
 
-// The selects in retention.ts as predicates over one user, fed the cutoffs
-// the job will pass them: the decision has to pick exactly what they pick.
+// The three rules written a second time, as predicates over one user and fed
+// the cutoffs the job passes: the test's own model, copied by hand from the
+// SQL conditions and not the SQL itself (retention.int.test.ts runs that). So
+// this compares retentionAction with the model. Bans are in neither: the SQL
+// conditions check them, retentionAction never sees a banned account.
 describe("retentionAction and the candidate selects", () => {
   const cutoffs = retentionCutoffs(NOW);
   const at = (date: Date) => date.getTime();

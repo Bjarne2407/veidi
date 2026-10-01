@@ -1,16 +1,7 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
-import {
-  afterAll,
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  type MockInstance,
-  vi,
-} from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as schema from "@/server/db/schema";
 import { session, user } from "@/server/db/schema";
@@ -20,10 +11,11 @@ import { resetDatabase } from "@/test/db";
 
 import { retentionCutoffs, runRetention } from "./retention";
 
-// No Brevo key whatever the machine has: every mail goes to the dev logger.
+// A Brevo key whatever the machine has, and a stubbed fetch for Brevo: without
+// a key nobody is warned.
 vi.mock("@/server/env", async (importOriginal) => {
   const actual = await importOriginal<typeof Env>();
-  return { ...actual, env: { ...actual.env, BREVO_API_KEY: undefined } };
+  return { ...actual, env: { ...actual.env, BREVO_API_KEY: "xkeysib-test" } };
 });
 
 const plus = (date: Date, ms: number) => new Date(date.getTime() + ms);
@@ -54,9 +46,12 @@ describe("the retention job after a login that left no session row", () => {
     skipped: 0,
   };
 
-  // The dev logger prints one console.info per mail.
-  let devLogger: MockInstance<typeof console.info>;
-  const mailsTo = () => devLogger.mock.calls.map(([line]) => /to: (.*)\n/.exec(String(line))?.[1]);
+  // Brevo gets one request per mail.
+  const brevo = vi.fn<typeof fetch>();
+  const mailsTo = () =>
+    brevo.mock.calls.map(
+      ([, init]) => (JSON.parse(init?.body as string) as { to: { email: string }[] }).to[0]?.email,
+    );
 
   // Accounts with nothing but a sign-up date, warned in a first run at NOW.
   async function warnAtNow(...ids: string[]) {
@@ -69,7 +64,7 @@ describe("the retention job after a login that left no session row", () => {
       })),
     );
     expect(await runRetention(database, NOW)).toEqual({ ...NONE, accountsWarned: ids.length });
-    devLogger.mockClear();
+    brevo.mockClear();
   }
 
   const loggedInAndOut = (id: string, at: Date) =>
@@ -83,9 +78,12 @@ describe("the retention job after a login that left no session row", () => {
 
   beforeEach(async () => {
     await resetDatabase();
-    devLogger = vi.spyOn(console, "info").mockImplementation(() => undefined);
+    brevo.mockReset();
+    brevo.mockImplementation(() => Promise.resolve(new Response("{}", { status: 201 })));
+    vi.stubGlobal("fetch", brevo);
   });
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 

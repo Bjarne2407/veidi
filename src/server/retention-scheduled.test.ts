@@ -56,4 +56,28 @@ describe("a scheduled retention run", () => {
     expect(JSON.stringify([error.mock.calls, String(thrown)])).not.toContain("user-id-1");
     expect(info).not.toHaveBeenCalled();
   });
+
+  it("fails with a plain error's own message", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const database = databaseWhere(() => Promise.reject(new Error("getaddrinfo ENOTFOUND db")));
+
+    const run = runScheduledRetention(database, SCHEDULED);
+
+    await expect(run).rejects.toThrow("retention run failed: getaddrinfo ENOTFOUND db");
+    expect(error.mock.calls).toEqual([
+      [expect.any(String), { reason: "getaddrinfo ENOTFOUND db" }],
+    ]);
+  });
+
+  it("fails with unknown as the reason when what was thrown is no Error", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const database = databaseWhere(
+      vi.fn<() => Promise<unknown[]>>().mockRejectedValue("user-id-1 went wrong"),
+    );
+
+    const run = runScheduledRetention(database, SCHEDULED);
+
+    await expect(run).rejects.toThrow(/^retention run failed: unknown$/);
+    expect(error.mock.calls).toEqual([[expect.any(String), { reason: "unknown" }]]);
+  });
 });

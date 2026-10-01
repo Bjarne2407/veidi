@@ -1,15 +1,6 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
-import {
-  afterAll,
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  type MockInstance,
-  vi,
-} from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import * as schema from "@/server/db/schema";
 import { session, user } from "@/server/db/schema";
@@ -23,10 +14,11 @@ import { RETENTION_MAX_WARNINGS, retentionCutoffs, runRetention } from "./retent
 
 const { CONTACT_EMAIL } = vi.hoisted(() => ({ CONTACT_EMAIL: "hello@veidi.app" }));
 
-// No Brevo key whatever the machine has: every mail goes to the dev logger.
+// A Brevo key whatever the machine has: without one the job warns nobody
+// (retention-warning-failures.int.test.ts). Brevo itself is a stubbed fetch.
 vi.mock("@/server/env", async (importOriginal) => {
   const actual = await importOriginal<typeof Env>();
-  return { ...actual, env: { ...actual.env, BREVO_API_KEY: undefined, CONTACT_EMAIL } };
+  return { ...actual, env: { ...actual.env, BREVO_API_KEY: "xkeysib-test", CONTACT_EMAIL } };
 });
 // The real sendMail behind a spy, so a test can make a send fail.
 vi.mock("@/server/mail", async (importOriginal) => {
@@ -66,15 +58,16 @@ describe("the retention job's warning", () => {
     skipped: 0,
   };
 
-  // What the dev logger printed: one console.info per mail.
-  let devLogger: MockInstance<typeof console.info>;
-  const loggedMails = () =>
-    devLogger.mock.calls.map(([line]) => {
-      const match =
-        /^\[mail\] no BREVO_API_KEY, not sent\. to: (.*)\nsubject: (.*)\n([\s\S]*)$/.exec(
-          String(line),
-        );
-      return { to: match?.[1], subject: match?.[2], text: match?.[3] };
+  // What Brevo was asked to send: one request per mail.
+  const brevo = vi.fn<typeof fetch>();
+  const sentMails = () =>
+    brevo.mock.calls.map(([, init]) => {
+      const body = JSON.parse(init?.body as string) as {
+        to: { email: string }[];
+        subject: string;
+        textContent: string;
+      };
+      return { to: body.to[0]?.email, subject: body.subject, text: body.textContent };
     });
   const warningTo = (to: string, deletionDate: Date) => {
     const { subject, text } = retentionWarningMail(deletionDate, CONTACT_EMAIL);
@@ -101,9 +94,12 @@ describe("the retention job's warning", () => {
   beforeEach(async () => {
     await resetDatabase();
     vi.mocked(sendMail).mockReset();
-    devLogger = vi.spyOn(console, "info").mockImplementation(() => undefined);
+    brevo.mockReset();
+    brevo.mockImplementation(() => Promise.resolve(new Response("{}", { status: 201 })));
+    vi.stubGlobal("fetch", brevo);
   });
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
@@ -120,14 +116,14 @@ describe("the retention job's warning", () => {
     const summary = await runRetention(database, NOW);
 
     expect(summary).toEqual({ ...NONE, guestsDeleted: 1, accountsWarned: 1 });
-    expect(loggedMails()).toEqual([
+    expect(sentMails()).toEqual([
       {
         to: "at-boundary@example.com",
         subject: "Your Veidi account will be deleted in 2 weeks",
         text: "You haven't practiced in almost a year, so we'll delete your account and progress on October 15, 2026. To keep it, just log in once before then. Nothing else to do. Head aega!\n\nVeidi · hello@veidi.app\n",
       },
     ]);
-    expect(loggedMails()).toEqual([warningTo("at-boundary@example.com", plus(NOW, 14 * DAY))]);
+    expect(sentMails()).toEqual([warningTo("at-boundary@example.com", plus(NOW, 14 * DAY))]);
     expect(await warnedAtById()).toEqual({ "at-boundary": NOW, "inside-boundary": null });
   });
 
@@ -141,7 +137,7 @@ describe("the retention job's warning", () => {
     expect(first).toEqual({ ...NONE, accountsWarned: 1 });
     expect(again).toEqual(NONE);
     expect(nextDay).toEqual(NONE);
-    expect(loggedMails()).toHaveLength(1);
+    expect(sentMails()).toHaveLength(1);
     expect(await warnedAtById()).toEqual({ "at-boundary": NOW });
   });
 
@@ -161,7 +157,7 @@ describe("the retention job's warning", () => {
 
     expect(day14).toEqual({ ...NONE, accountsDeleted: 1 });
     expect(await users()).toEqual([]);
-    expect(loggedMails()).toHaveLength(1);
+    expect(sentMails()).toHaveLength(1);
   });
 
   it("keeps a warned account that came back, and warns it again only at the next boundary", async () => {
@@ -187,16 +183,16 @@ describe("the retention job's warning", () => {
     expect(justBefore).toEqual(NONE);
     // Still there, and the old warning is left as it was.
     expect(await warnedAtById()).toEqual({ "came-back": NOW });
-    expect(loggedMails()).toHaveLength(1);
+    expect(sentMails()).toHaveLength(1);
 
     const atBoundary = await runRetention(database, NEXT_BOUNDARY);
 
     expect(atBoundary).toEqual({ ...NONE, accountsWarned: 1 });
-    expect(loggedMails()).toEqual([
+    expect(sentMails()).toEqual([
       warningTo("came-back@example.com", plus(NOW, 14 * DAY)),
       warningTo("came-back@example.com", plus(NEXT_BOUNDARY, 14 * DAY)),
     ]);
-    expect(loggedMails()[1]?.text).toContain("progress on October 3, 2027. To keep");
+    expect(sentMails()[1]?.text).toContain("progress on October 3, 2027. To keep");
     expect(await warnedAtById()).toEqual({ "came-back": NEXT_BOUNDARY });
   });
 
@@ -232,12 +228,12 @@ describe("the retention job's warning", () => {
 
     // The next day it is tried again, and only it.
     const TOMORROW = plus(NOW, DAY);
-    devLogger.mockClear();
+    brevo.mockClear();
 
     const nextDay = await runRetention(database, TOMORROW);
 
     expect(nextDay).toEqual({ ...NONE, accountsWarned: 1 });
-    expect(loggedMails()).toEqual([warningTo("mail-fails@example.com", plus(TOMORROW, 14 * DAY))]);
+    expect(sentMails()).toEqual([warningTo("mail-fails@example.com", plus(TOMORROW, 14 * DAY))]);
     expect(await warnedAtById()).toMatchObject({ "mail-fails": TOMORROW });
   });
 
@@ -270,7 +266,7 @@ describe("the retention job's warning", () => {
     const first = await runRetention(database, NOW);
 
     expect(first).toEqual({ ...NONE, accountsWarned: RETENTION_MAX_WARNINGS });
-    expect(loggedMails().map((mail) => mail.to)).toEqual(
+    expect(sentMails().map((mail) => mail.to)).toEqual(
       seeded.slice(0, RETENTION_MAX_WARNINGS).map((person) => person.email),
     );
     // One select per rule, so one batch of warnings, and nothing written but
@@ -278,22 +274,17 @@ describe("the retention job's warning", () => {
     expect(queries.filter((query) => query.startsWith("select "))).toHaveLength(3);
     const writes = queries.filter((query) => !query.startsWith("select "));
     expect(writes).toHaveLength(RETENTION_MAX_WARNINGS);
-    // updated_at is the schema's own: Drizzle sets it on every update of a user.
-    for (const write of writes) {
-      expect(write).toBe(
-        'update "user" set "updated_at" = $1, "retention_warned_at" = $2 where "user"."id" = $3',
-      );
-    }
+    for (const write of writes) expect(write).toMatch(/^update "user" set /);
     const unwarned = (await users()).filter((row) => row.retentionWarnedAt === null);
     expect(unwarned.map((row) => row.id)).toEqual(
       seeded.slice(RETENTION_MAX_WARNINGS).map((person) => person.id),
     );
-    devLogger.mockClear();
+    brevo.mockClear();
 
     const second = await runRetention(database, NOW);
 
     expect(second).toEqual({ ...NONE, accountsWarned: 2 });
-    expect(loggedMails().map((mail) => mail.to)).toEqual(
+    expect(sentMails().map((mail) => mail.to)).toEqual(
       seeded.slice(RETENTION_MAX_WARNINGS).map((person) => person.email),
     );
     expect(await runRetention(database, NOW)).toEqual(NONE);

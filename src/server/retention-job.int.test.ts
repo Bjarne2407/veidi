@@ -16,11 +16,11 @@ import {
   runRetention,
 } from "./retention";
 
-// No Brevo key whatever the machine has: a warning goes to the dev logger.
-// retention-warning.int.test.ts covers the warnings.
+// A Brevo key whatever the machine has, and a stubbed fetch for Brevo: without
+// a key nobody is warned. retention-warning.int.test.ts covers the warnings.
 vi.mock("@/server/env", async (importOriginal) => {
   const actual = await importOriginal<typeof Env>();
-  return { ...actual, env: { ...actual.env, BREVO_API_KEY: undefined } };
+  return { ...actual, env: { ...actual.env, BREVO_API_KEY: "xkeysib-test" } };
 });
 
 const plus = (date: Date, ms: number) => new Date(date.getTime() + ms);
@@ -211,8 +211,10 @@ describe("the retention job", () => {
   beforeEach(async () => {
     await resetDatabase();
     vi.spyOn(console, "info").mockImplementation(() => undefined);
+    vi.stubGlobal("fetch", () => Promise.resolve(new Response("{}", { status: 201 })));
   });
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
