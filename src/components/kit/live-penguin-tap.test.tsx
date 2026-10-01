@@ -120,7 +120,7 @@ describe("tap", () => {
     expect(screen.getByRole("status").textContent).toBe("");
   });
 
-  it("speaks the word only when an Estonian voice exists", () => {
+  it("speaks the word only when an on-device Estonian voice exists", () => {
     const speak = vi.fn();
     const utterances: { text: string; lang: string }[] = [];
     vi.stubGlobal(
@@ -140,7 +140,7 @@ describe("tap", () => {
     tapPenguin();
     expect(speak).not.toHaveBeenCalled();
     vi.stubGlobal("speechSynthesis", {
-      getVoices: () => [{ lang: "en-GB" }, { lang: "et-EE" }],
+      getVoices: () => [{ lang: "en-GB" }, { lang: "et-EE", localService: true }],
       cancel: vi.fn(),
       speak,
     });
