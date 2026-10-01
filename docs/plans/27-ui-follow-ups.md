@@ -4,8 +4,8 @@ Wave 6 · depends on 18 · lane `ui` · branch `pr/27-ui-follow-ups` · coder `s
 
 ## Goal
 
-The small UI answers Bjarne gave on 2026-10-01 for questions plans 18, 23
-and 24 left as built, in one PR, one commit per item.
+The small UI answers Bjarne gave on 2026-10-01 for questions plans 17, 18,
+23 and 24 left as built, in one PR, one commit per item.
 
 ## Owns
 
@@ -17,14 +17,16 @@ and 24 left as built, in one PR, one commit per item.
 `prompt-panel.tsx` and `answer-box.tsx` (the compact state and focus
 only), `src/components/kit/audio-button.tsx` (a 56 px size only),
 `src/app/_learner/penguin-talk.ts` (`homePenguinWords`, the length
-filter), `src/components/kit/live-penguin.tsx` (bubble wrap only), `e2e/axe.ts` (the minutes-option exclusion only), and the
+filter), `src/components/kit/live-penguin.tsx` (bubble wrap only), `e2e/axe.ts` (the minutes-option exclusion only),
+`src/app/admin/admin-nav.tsx` (the two links and the wrap only), and the
 tests next to each.
 
 ## Read first
 
 - blocked.md State lines: "23 save-login · 2026-10-01 02:52",
   "18 e2e · 2026-10-01 03:32", the five "24 ui-pass · 2026-10-01 04:06"
-  entries. They are the spec.
+  entries, "17 admin-analytics nav links · 2026-10-01 06:54". They are
+  the spec.
 - `docs/design/spec.md`, `docs/design/mockups/round-5.html` (dictation
   `.compact`).
 
@@ -57,16 +59,25 @@ tests next to each.
    come back), an all-long pool (falls back to `PENGUIN_WORDS`, never
    `[]`), and that the slice still keeps the latest 10; screenshot at
    375 px.
+7. Admin nav: `LINKS` in `admin-nav.tsx` gains "Analytics"
+   (`/admin/analytics`) and "Content" (`/admin/content`) after "Users",
+   and the `<nav>` gets `flex-wrap` so the five links wrap to a second
+   row on a phone instead of overflowing → verify: `admin-nav.test.tsx`
+   finds all five links with their hrefs, `aria-current="page"` on
+   `/admin/analytics` and on `/admin/content` when the pathname matches,
+   and `flex-wrap` on the nav; screenshot of `/admin` at 375 px with no
+   horizontal scroll.
 
 "Sep 7" on progress stays (P14); no change.
 
 ## Done when
 
-- All six verifies pass; `bash scripts/ci-local.sh` green.
+- All seven verifies pass; `bash scripts/ci-local.sh` green.
 
 ## Commits
 
 `feat(ui): log-in sub-line` · `fix(ui): minutes option contrast` ·
 `fix(ui): one day of streak` · `fix(ui): grammar-note tables` ·
 `feat(ui): compact dictation panel with the keyboard` · `fix(ui): short
-phrases in the home penguin bubble`.
+phrases in the home penguin bubble` · `feat(admin): analytics and content
+in the admin nav`.
