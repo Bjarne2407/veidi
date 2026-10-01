@@ -2,6 +2,8 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { CREDIT_TEXT, DISCLAIMER } from "@/components/footer/credit";
+
 import { FirstVisit } from "./first-visit";
 
 beforeEach(() => {
@@ -29,18 +31,14 @@ describe("FirstVisit", () => {
     setup();
     expect(screen.getByRole("heading", { level: 1, name: "Tere!" })).toBeTruthy();
     expect(screen.getByText(/That's hello in Estonian/)).toBeTruthy();
-    expect(
-      screen.getByText(
-        "Phrases are written with AI help and checked automatically, not by a native speaker.",
-      ),
-    ).toBeTruthy();
+    expect(screen.getByText(DISCLAIMER)).toBeTruthy();
   });
 
   it("links Privacy and Impressum under the disclaimer, without the audio credit", () => {
     setup();
     expect(screen.getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe("/privacy");
     expect(screen.getByRole("link", { name: "Impressum" }).getAttribute("href")).toBe("/impressum");
-    expect(screen.queryByText(/Neurokõne/)).toBeNull();
+    expect(screen.queryByText(CREDIT_TEXT)).toBeNull();
   });
 
   it("calls onStart when Start is pressed", () => {

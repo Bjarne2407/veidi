@@ -2,6 +2,8 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { CREDIT_TEXT, CREDIT_URL, DISCLAIMER } from "@/components/footer/credit";
+
 import { SettingsPage, type SettingsPageProps } from "./settings-page";
 
 afterEach(cleanup);
@@ -125,10 +127,10 @@ describe("SettingsPage", () => {
 
   it("shows the version in the credit", () => {
     setup();
-    expect(
-      screen.getByText(
-        "Veidi 0.1 (a1b2c3d). Audio: Neurokõne (TartuNLP). Phrases are written with AI help and checked automatically, not by a native speaker.",
-      ),
-    ).toBeTruthy();
+    const link = screen.getByRole("link", { name: CREDIT_TEXT });
+    expect(link.getAttribute("href")).toBe(CREDIT_URL);
+    expect(link.parentElement?.textContent).toBe(
+      `Veidi 0.1 (a1b2c3d). ${CREDIT_TEXT}. ${DISCLAIMER}`,
+    );
   });
 });

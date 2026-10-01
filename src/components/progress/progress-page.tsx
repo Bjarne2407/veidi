@@ -1,3 +1,4 @@
+import { CreditAndDisclaimer } from "@/components/footer/credit-and-disclaimer";
 import { ProgressStats } from "@/components/progress/progress-stats";
 import { ProgressTopBar } from "@/components/progress/progress-top-bar";
 import type {
@@ -66,7 +67,7 @@ export function ProgressPage(props: ProgressPageProps) {
             </a>
           </nav>
           <p className="text-ink-3 m-0 text-center text-xs">
-            Audio: Neurokõne (TartuNLP). Phrases may contain mistakes, please report them.
+            <CreditAndDisclaimer />
           </p>
         </footer>
       </main>

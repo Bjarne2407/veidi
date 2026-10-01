@@ -1,6 +1,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
+import { CREDIT_TEXT } from "@/components/footer/credit";
+
 import ClosedPage, { metadata } from "./page";
 
 describe("closed beta page", () => {
@@ -22,7 +24,7 @@ describe("closed beta page", () => {
     render(<ClosedPage />);
     expect(screen.getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe("/privacy");
     expect(screen.getByRole("link", { name: "Impressum" }).getAttribute("href")).toBe("/impressum");
-    expect(screen.queryByText(/Neurokõne/)).toBeNull();
+    expect(screen.queryByText(CREDIT_TEXT)).toBeNull();
     expect(screen.queryByText(/written with AI help/)).toBeNull();
   });
 

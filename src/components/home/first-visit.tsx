@@ -1,3 +1,4 @@
+import { DISCLAIMER } from "@/components/footer/credit";
 import { FooterLinks } from "@/components/footer/footer-links";
 import { Penguin } from "@/components/kit/penguin";
 import type { PenguinWord } from "@/components/kit/use-penguin-taps";
@@ -64,9 +65,7 @@ export function FirstVisit({
               I already have progress
             </Button>
           </div>
-          <p className="text-ink-3 m-0 mt-3 text-center text-xs">
-            Phrases are written with AI help and checked automatically, not by a native speaker.
-          </p>
+          <p className="text-ink-3 m-0 mt-3 text-center text-xs">{DISCLAIMER}</p>
           <div className="mt-1">
             <FooterLinks />
           </div>

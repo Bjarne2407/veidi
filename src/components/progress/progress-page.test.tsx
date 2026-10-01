@@ -2,6 +2,8 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { CREDIT_TEXT, CREDIT_URL, DISCLAIMER } from "@/components/footer/credit";
+
 import { brokenStreak, dayOne, returningLearner } from "./__fixtures__/progress-fixtures";
 import { ProgressPage } from "./progress-page";
 
@@ -77,7 +79,8 @@ describe("ProgressPage for a returning learner", () => {
     for (const n of ["Privacy", "Delete my data"]) {
       expect(screen.getByRole("link", { name: n })).toBeTruthy();
     }
-    expect(screen.getByText(/Audio: Neurokõne/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: CREDIT_TEXT }).getAttribute("href")).toBe(CREDIT_URL);
+    expect(screen.getByRole("contentinfo").textContent).toContain(DISCLAIMER);
   });
 });
 

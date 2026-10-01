@@ -1,3 +1,4 @@
+import { CreditAndDisclaimer } from "@/components/footer/credit-and-disclaimer";
 import type { Minutes } from "@/components/home/minutes-picker";
 import { ReportRow } from "@/components/settings/report-row";
 import { SessionsGroup } from "@/components/settings/sessions-group";
@@ -85,8 +86,7 @@ export function SettingsPage(props: SettingsPageProps) {
           <SettingsTapRow label="Impressum" href={props.impressumHref} />
         </SettingsGroup>
         <p className="text-ink-3 m-0 mt-2 text-xs">
-          Veidi {props.version}. Audio: Neurokõne (TartuNLP). Phrases are written with AI help and
-          checked automatically, not by a native speaker.
+          Veidi {props.version}. <CreditAndDisclaimer />
         </p>
       </main>
     </div>

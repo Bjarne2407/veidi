@@ -2,6 +2,8 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { CREDIT_TEXT, CREDIT_URL, DISCLAIMER } from "@/components/footer/credit";
+
 import { Home, type HomeProps } from "./home";
 import { DEFAULT_MINUTES } from "./minutes-picker";
 
@@ -85,8 +87,10 @@ describe("Home", () => {
   it("shows the footer with the credit and the disclaimer", () => {
     render(<Home {...props} />);
     const footer = screen.getByRole("contentinfo");
-    expect(footer.textContent).toContain("Audio: Neurokõne (TartuNLP)");
-    expect(footer.textContent).toContain("not by a native speaker");
+    expect(within(footer).getByRole("link", { name: CREDIT_TEXT }).getAttribute("href")).toBe(
+      CREDIT_URL,
+    );
+    expect(footer.textContent).toContain(DISCLAIMER);
   });
 
   it("leaves out the word of the day when there is none", () => {
