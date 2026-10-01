@@ -24,7 +24,7 @@ The rerun of 2026-09-30 (blocked.md "C7 coverage-open 09:10") ran coverage, the 
 
 - **Coverage, all 12 units**: done. Numbers and missing A1 words are only in the gitignored `content/_internal/coverage.md`. Adding vocabulary is a later content decision.
 - **Cast**: done, no match (see Across units).
-- **Verbatim, open-web layer**: run on units 01, 03–09, 11 and 12, but still partial. Unit 09 got a live search of nearly every string. For the others, most English note sentences and some items were checked only against fetched pages, because the search budget ran out. Each unit's Verbatim section lists what was searched. To finish: one fresh session per unit with a fresh search budget, notes first.
+- **Verbatim, open-web layer**: done in stage C8 on 2026-10-01 for units 01, 03–08, 11 and 12 (unit 09 was done in the rerun). Every note sentence, item, shadow and dialogue line got a live exact-phrase search; each unit's Verbatim section ends with a "C8 2026-10-01" line that lists what was searched. No blocking match, six new minor ones (units 01, 04 and 11). Most searches ran on Seznam, whose index is smaller than Google's, so an empty result is fair evidence, not proof (see Verbatim: method).
 
 How each check ran, one fresh session each:
 
@@ -47,23 +47,23 @@ wording of the check that found it.
 
 ## Summary
 
-Findings per unit, all checks together (blocking / minor / judgement). The counts include the rerun of 2026-09-30 (one new blocking, four new minor; the blocking one, `c12-2-09`, was downgraded to minor by the owner's decision). The first five blocking findings were fixed in #35, #37, #39 and #40; their rows stay as the record of what C7 found.
+Findings per unit, all checks together (blocking / minor / judgement). The counts include the rerun of 2026-09-30 (one new blocking, four new minor; the blocking one, `c12-2-09`, was downgraded to minor by the owner's decision) and stage C8 of 2026-10-01 (six new minor: two in unit 01, one in unit 04, three in unit 11). The first five blocking findings were fixed in #35, #37, #39 and #40; their rows stay as the record of what C7 found.
 
 | Unit                               | Blocking | Minor   | Judgement |
 | ---------------------------------- | -------- | ------- | --------- |
-| 01 Hello and how Estonian sounds   | 0        | 13      | 1         |
+| 01 Hello and how Estonian sounds   | 0        | 15      | 1         |
 | 02 Who I am and who you are        | 0        | 10      | 4         |
 | 03 Asking and answering            | 0        | 4       | 0         |
-| 04 What I do every day             | 0        | 9       | 2         |
+| 04 What I do every day             | 0        | 10      | 2         |
 | 05 Things, plurals and describing  | 0        | 4       | 2         |
 | 06 Numbers, prices and food        | 0        | 8       | 1         |
 | 07 Wanting, being able, having to  | 1        | 13      | 2         |
 | 08 My home and my town             | 2        | 9       | 0         |
 | 09 Places, people and what I have  | 1        | 11      | 1         |
 | 10 Likes, feelings and the weather | 0        | 7       | 1         |
-| 11 Time, days and dates            | 1        | 11      | 4         |
+| 11 Time, days and dates            | 1        | 14      | 4         |
 | 12 Plans and what happened         | 0        | 12      | 1         |
-| **All**                            | **5**    | **111** | **19**    |
+| **All**                            | **5**    | **117** | **19**    |
 
 Checks in this file: Morphology, Sequencing, Coverage, English-speaker fit, Back-translation, Verbatim, Cast (across units only).
 
@@ -113,6 +113,8 @@ The grep from `docs/content.md` ("Validation checks", English-speaker fit) over 
 - Rerun 2026-09-30, units 01, 03–09, 11, 12 (the unfinished ones and every unit changed since C7), one fresh session per unit, then a gap pass per unit. The session's WebSearch budget (200) ran out during the gap passes and Brave, DuckDuckGo, Mojeek, Startpage and Bing then blocked or degraded scripted queries, so most note sentences got only the fetched-page check. Each unit's Verbatim section says what went through a live search.
 - New source in the rerun: the 50languages / Goethe-Verlag "book2" EN–ET phrasebook. A separate session fetched all 100 lessons (1,800 pairs) and matched every item, alt, shadow and dialogue line of all 12 units against it: one copied pair (`c12-2-09`, kept as a stock phrase, minor), one 5-word stock question (unit 03), no shared 6-word run anywhere.
 - Content after the rerun: #58 (American English) changed only English fields, so the Estonian results hold on current `main`.
+- C8, 2026-10-01, units 01, 03–08, 11 and 12, one fresh web-capable session per unit, notes first. The WebSearch budget (200) is per session and was shared by all nine unit sessions, so it covered only the unit 01 notes, 31 unit 05 notes and 7 unit 11 notes. Everything else went through Seznam (search.seznam.cz), which honours exact-phrase quotes and shows snippets when queried about every 10 seconds, with a known phrase as a control every 10 queries. Units 04 and 08 also used Naver and Marginalia, unit 11 also the Internet Archive full-text book search, unit 05 also the MediaWiki search on Wikibooks, Wikipedia and Wikivoyage. Limit: Seznam's index is smaller than Google's; in the sensitivity checks it found most known phrases and Wikipedia sentences but missed some Wikibooks, Tatoeba and LearningApps pages. A "none" from C8 therefore means not found by exact phrase in Seznam's index.
+- C8 result: no blocking match. New minor matches: two English note sentences in unit 01, one 5-word item in unit 04, two shadow lines and the clock table rows in unit 11 (printed phrasebooks and one textbook on the Internet Archive). Hits on pages that are not teaching sources, and runs under the word limits, are named as dismissed in each unit's C8 line.
 
 ### Cast: against other courses
 
