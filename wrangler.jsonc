@@ -35,6 +35,9 @@
         "CONTACT_EMAIL": "hello@veidi.app",
       },
       "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "veidi" }],
+      // Config `veidi-db`: Cloudflare's pooler in front of Neon, query caching
+      // off. It holds the database password; the id is not a secret.
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "8f7b1d3faf234c09a12822cff3b31cc4" }],
     },
   },
 }
