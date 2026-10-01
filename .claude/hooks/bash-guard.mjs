@@ -40,6 +40,9 @@ for (const segment of segments) {
   if (isGit && /\bpush\b/.test(segment)) {
     if (/(\s|:|\/)main\b/.test(segment))
       deny("Never push to main. Open a PR; scripts/merge-when-green.sh merges it.");
+    // Moving `production` migrates Neon and deploys (decision A16).
+    if (/(\s|:|\/)production\b/.test(segment))
+      deny("Never push to production. Bjarne releases with scripts/release.sh.");
     const branch = git(["branch", "--show-current"], cwd);
     if (branch === "main" && !/\bpr\/\S+/.test(segment))
       deny("You are on main: never push from main. Work on a pr/NN-slug branch.");
@@ -53,6 +56,10 @@ for (const segment of segments) {
   ) {
     deny("git reset --hard on main is not allowed.");
   }
+
+  // A release is Bjarne's choice (A16): he runs the script in his own shell.
+  if (/^((ba|z)?sh\s+)?\S*release\.sh\b/.test(segment))
+    deny("scripts/release.sh deploys to production: only Bjarne runs it.");
 
   // rm -rf only inside this worktree, and never the worktree itself.
   const rm = /^rm\s+(-[a-zA-Z]*[rR][a-zA-Z]*\s+)+(.+)$/.exec(segment);

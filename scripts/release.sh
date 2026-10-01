@@ -3,7 +3,8 @@
 # to a commit of main whose `ci` and `e2e` checks are green. Cloudflare then
 # migrates Neon, builds and deploys that commit. Never a merge or a squash, so
 # production is always a commit of main.
-# Stands in for branch protection until the account has GitHub Pro.
+# Stands in for branch protection until the account has GitHub Pro: agents
+# are kept off this script and off the branch by .claude/hooks/bash-guard.mjs.
 set -euo pipefail
 usage="usage: scripts/release.sh [--yes] [commit on main, default origin/main]"
 
@@ -44,7 +45,7 @@ fi
 # Both jobs of the ci workflow must have passed on this exact commit. A push
 # to main cancels the run of the commit before it, so an older commit can be
 # without a green run; release the newest green one instead.
-checks=$(gh api "repos/{owner}/{repo}/commits/$sha/check-runs" --jq '.check_runs')
+checks=$(gh api "repos/{owner}/{repo}/commits/$sha/check-runs?per_page=100" --jq '.check_runs')
 for name in ci e2e; do
   result=$(jq -r --arg name "$name" \
     '[.[] | select(.name == $name)] | sort_by(.started_at) | last | .conclusion // .status // "missing"' <<<"$checks")

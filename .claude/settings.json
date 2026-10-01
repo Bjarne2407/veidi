@@ -43,6 +43,12 @@
       "Edit(./docs/design/**)",
       "Bash(git push origin main *)",
       "Bash(git push origin main)",
+      "Bash(git push origin production *)",
+      "Bash(git push origin production)",
+      "Bash(scripts/release.sh *)",
+      "Bash(scripts/release.sh)",
+      "Bash(bash scripts/release.sh *)",
+      "Bash(bash scripts/release.sh)",
       "Bash(git push --force *)",
       "Bash(git push -f *)",
       "Bash(git commit --no-verify *)"

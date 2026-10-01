@@ -93,8 +93,14 @@ yet.
   `ci` and `e2e`, lists what ships and names new migrations, then
   fast-forwards.
 - Neon runs Postgres 18 (no in-place major upgrade there); `docker-compose.yml`
-  and CI move from 17 to 18 in this PR once no other worktree uses the
-  local container, with the full test suite as the check.
+  and CI move from 17 to 18 in plan 37, not here, because that recreates
+  the local volume every worktree shares.
+- Builds for other branches stay off in Workers Builds: the build command
+  migrates Neon, so a build of a `pr/` branch would apply unmerged
+  migrations to production. Step 4's verify includes "a push to a `pr/`
+  branch starts no build".
+- Agents cannot release: `.claude/hooks/bash-guard.mjs` refuses a push that
+  names `production` and any run of `scripts/release.sh`.
 - Brevo must not block unknown IPs for the API keys (Workers have no fixed
   address). It is off; Brevo's help says it can switch on by itself after
   30 days without a new IP, so check Security → Authorized IPs first when
