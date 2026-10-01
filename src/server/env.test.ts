@@ -62,4 +62,26 @@ describe("parseEnv", () => {
   it("accepts a complete production env and splits admin ids", () => {
     expect(parseEnv(production).ADMIN_USER_IDS).toEqual(["usr_1", "usr_2"]);
   });
+
+  it("accepts production without a database url", () => {
+    const { DATABASE_URL: _unused, ...withoutDb } = production;
+    expect(parseEnv(withoutDb).DATABASE_URL).toBeUndefined();
+  });
+
+  it("rejects a database url that is not postgres in production", () => {
+    expect(() => parseEnv({ ...production, DATABASE_URL: "mysql://localhost/veidi" })).toThrow(
+      /DATABASE_URL/,
+    );
+  });
+
+  it.each([
+    ["local", { DEPLOY_ENV: "local" }],
+    ["unset", {}],
+    ["empty", { DEPLOY_ENV: "" }],
+    ["unknown", { DEPLOY_ENV: "staging" }],
+  ])("still requires a database url when DEPLOY_ENV is %s", (_name, extra) => {
+    expect(() => parseEnv({ BETTER_AUTH_SECRET: "x".repeat(32), ...extra })).toThrow(
+      /DATABASE_URL: missing/,
+    );
+  });
 });
