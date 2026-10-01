@@ -41,6 +41,8 @@ export const user = pgTable("user", {
   banExpires: timestamp("ban_expires"),
   // Ours: which invite link the user came through (access control, plan 07).
   inviteCode: text("invite_code").references(() => invite.code, { onDelete: "set null" }),
+  // Ours: when the retention job last warned this account (plan 25).
+  retentionWarnedAt: timestamp("retention_warned_at", { withTimezone: true }),
 });
 
 export const session = pgTable(
