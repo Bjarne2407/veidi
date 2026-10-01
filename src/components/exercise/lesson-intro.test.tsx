@@ -49,6 +49,28 @@ describe("lesson intro", () => {
     expect(screen.queryByLabelText("Sound")).toBeNull();
   });
 
+  it("lays out grammar-note tables left-aligned with a fixed first column and a row gap", () => {
+    const grammar =
+      "<p>Vowels</p><table><tr><td><b>ä</b></td><td>like the <i>a</i> in <i>cat</i></td>" +
+      "<td><i>päev</i>, <i>aitäh</i></td></tr><tr><td><b>õ</b></td><td>no English match</td>" +
+      "<td><i>õde</i></td></tr></table>";
+    setup({ ...LESSON_FIXTURE, grammar });
+    const note = screen.getByLabelText("Grammar");
+    expect(within(note).getByRole("table")).toBeTruthy();
+    for (const rule of [
+      "[&_table]:w-full",
+      "[&_td]:text-left",
+      "[&_td]:align-top",
+      "[&_td]:py-1",
+      "[&_td:not(:last-child)]:pr-3",
+      "[&_td:first-child]:min-w-8",
+    ]) {
+      expect(note.className).toContain(rule);
+    }
+    expect(screen.getByLabelText("Sound").innerHTML).not.toContain("[&_td]:text-left");
+    expect(note.className).not.toContain("whitespace-nowrap");
+  });
+
   it("starts the recall exercises from Practice these", () => {
     const { onPractise } = setup();
     fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
