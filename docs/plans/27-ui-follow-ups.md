@@ -59,8 +59,8 @@ tests next to each.
    `typing-card.test.tsx`) stays tall on focus on a phone, so the compact
    state can't leak from the shared `TypingCard`/`AnswerBox` code to
    other typed exercises, and that with the box focused on a phone
-   width, pressing Play leaves the box focused, the panel compact and
-   the clip playing; screenshot of the compact state.
+   width, pressing Play, and pressing "slow", each leaves the box focused,
+   the panel compact and the clip playing; screenshot of the compact state.
 6. Home penguin: in `homePenguinWords`, drop phrases over about 20
    characters from the pool before the last-10 slice, and fall back to
    `PENGUIN_WORDS` when the filtered pool is empty; the bubble may wrap at
