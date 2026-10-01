@@ -19,8 +19,9 @@ vi.mock("next/navigation", async () => (await import("../test-helpers")).navigat
 // Call through to the real queries.
 const spy = vi.spyOn(queryModule, "analyticsTiles");
 const funnelSpy = vi.spyOn(queryModule, "analyticsFunnel");
+const dailySpy = vi.spyOn(queryModule, "dailyActiveUsers");
 const queries = () => spy.mock.calls.length;
-const allQueries = () => queries() + funnelSpy.mock.calls.length;
+const allQueries = () => queries() + funnelSpy.mock.calls.length + dailySpy.mock.calls.length;
 
 describe("AdminAnalyticsPage", () => {
   beforeEach(async () => {
@@ -28,6 +29,7 @@ describe("AdminAnalyticsPage", () => {
     await setSignupMode("public");
     spy.mockClear();
     funnelSpy.mockClear();
+    dailySpy.mockClear();
   });
 
   it("returns no data to a guest, a plain user, a signed-out caller or an admin signed in 13 hours ago", async () => {
@@ -37,5 +39,6 @@ describe("AdminAnalyticsPage", () => {
   it("serves a fresh admin and runs each query once", async () => {
     await expectFreshAdminServed(() => AdminAnalyticsPage(), queries);
     expect(funnelSpy).toHaveBeenCalledTimes(1);
+    expect(dailySpy).toHaveBeenCalledTimes(1);
   });
 });

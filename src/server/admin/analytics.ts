@@ -135,3 +135,32 @@ export async function analyticsFunnel(firstLessonId: string): Promise<AnalyticsF
     activeAfter7Days: row.active_after_7_days,
   };
 }
+
+export interface DailyActiveUsers {
+  day: string;
+  users: number;
+}
+
+interface DailyActiveRow extends Record<string, unknown> {
+  day: string;
+  users: number;
+}
+
+// Distinct users with an event on each app day, the 30 days ending on today (the same
+// `today` as the tiles), oldest first. Days without events come back as 0. `day` is
+// formatted in SQL so it never passes through a JS Date.
+export async function dailyActiveUsers(now: Date): Promise<DailyActiveUsers[]> {
+  const result = await db.execute<DailyActiveRow>(sql`
+    with ${todayCte(now)}, active as (
+      select ${EVENT_DAY} as day, count(distinct user_id)::int as users
+      from event
+      group by 1
+    )
+    select to_char(s.day, 'YYYY-MM-DD') as day, coalesce(a.users, 0)::int as users
+    from today t
+    cross join generate_series(t.day - 29, t.day, interval '1 day') as s(day)
+    left join active a on a.day = s.day::date
+    order by s.day
+  `);
+  return result.rows.map((row) => ({ day: row.day, users: row.users }));
+}
