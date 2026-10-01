@@ -50,23 +50,26 @@ export function ActiveUsersBars({ data }: { data: DailyActiveUsers[] }) {
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <table className="sr-only">
-        <caption>{LABEL}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Day</th>
-            <th scope="col">Users</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((row) => (
-            <tr key={row.day}>
-              <th scope="row">{formatDay(row.day)}</th>
-              <td>{row.users}</td>
+      {/* A div carries sr-only: overflow and height don't clip a table itself. */}
+      <div className="sr-only">
+        <table>
+          <caption>{LABEL}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Users</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.map((row) => (
+              <tr key={row.day}>
+                <th scope="row">{formatDay(row.day)}</th>
+                <td>{row.users}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
