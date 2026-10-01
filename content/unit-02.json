@@ -159,6 +159,7 @@
           "id": "c02-1-07",
           "et": "Tšau! Mina olen Kai.",
           "en": "Hi! I'm Kai. (casual)",
+          "alt": ["Tšau! Ma olen Kai."],
           "note": "Tšau is for a classmate or a friend. With a teacher, stay with Tere.",
           "cloze": "Tšau",
           "hint": "hi (casual)",
@@ -320,7 +321,7 @@
           "alt": ["Aitäh, nägemist!", "Tänan, head aega!", "Aitäh, head aega!"],
           "note": "What you say on the way out. Nägemist works with sina and with teie.",
           "cloze": "nägemist",
-          "hint": "goodbye, see you",
+          "hint": "bye, see you",
           "tags": ["t:greetings", "g:formal-informal-address"],
           "words": ["tänama", "nägemist"]
         }

@@ -1179,6 +1179,9 @@ export const content = {
               "et": "Tšau! Mina olen Kai.",
               "en": "Hi! I'm Kai. (casual)",
               "note": "Tšau is for a classmate or a friend. With a teacher, stay with Tere.",
+              "alt": [
+                "Tšau! Ma olen Kai."
+              ],
               "cloze": "Tšau",
               "hint": "hi (casual)",
               "tags": [
@@ -1457,7 +1460,7 @@ export const content = {
                 "Aitäh, head aega!"
               ],
               "cloze": "nägemist",
-              "hint": "goodbye, see you",
+              "hint": "bye, see you",
               "tags": [
                 "t:greetings",
                 "g:formal-informal-address"
