@@ -1,7 +1,7 @@
 import type { AnswerResult } from "@/components/exercise/answer-result-sheet";
 import type { Content, Item } from "@/contracts/content";
 import type { AnswerMode, AnswerResult as Graded } from "@/contracts/events";
-import { norm } from "@/domain/grading";
+import { grade, norm } from "@/domain/grading";
 
 import { CONTENT } from "../_learner/content";
 import { markAnswer, type Segment } from "./mark-answer";
@@ -37,8 +37,22 @@ function distractorCount(item: Item, words: string[]): number {
   return words.length === 1 ? 3 : 2 + (hash(`${item.id}:count`) % 2);
 }
 
-// Words from the lesson's other live phrases, as written there, that do not also fit the answer.
-// Compared case- and punctuation-insensitively; no two that normalise to the same word.
+// Whether the wrong tile could be built into an answer that is not graded wrong: in place of any
+// answer word, or added anywhere. Tiles get the typo slack, so "oled" for "olen" would pass.
+function alsoFits(candidate: string, item: Item, words: string[]): boolean {
+  const builds = [
+    ...words.map((_, i) => [...words.slice(0, i), candidate, ...words.slice(i + 1)]),
+    ...Array.from({ length: words.length + 1 }, (_, i) => [
+      ...words.slice(0, i),
+      candidate,
+      ...words.slice(i),
+    ]),
+  ];
+  return builds.some((built) => grade(built.join(" "), item, "tiles") !== "wrong");
+}
+
+// Words from the lesson's other live phrases, as written there, that do not also fit the answer
+// (P15). Compared case- and punctuation-insensitively; no two that normalise to the same word.
 function distractors(item: Item, words: string[], content: Content): string[] {
   const lesson = content.units
     .flatMap((unit) => unit.lessons)
@@ -55,7 +69,13 @@ function distractors(item: Item, words: string[], content: Content): string[] {
     }
   }
   pool.sort((a, b) => a.key - b.key);
-  return pool.slice(0, distractorCount(item, words)).map((p) => p.word);
+  const count = distractorCount(item, words);
+  const picked: string[] = [];
+  for (const { word } of pool) {
+    if (picked.length === count) break;
+    if (!alsoFits(word, item, words)) picked.push(word);
+  }
+  return picked;
 }
 
 /**

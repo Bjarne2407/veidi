@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { Content, Item } from "@/contracts/content";
 import { grade, norm } from "@/domain/grading";
 
+import { CONTENT } from "../_learner/content";
 import { tileWords } from "./card-model";
 
 function item(id: string, et: string, extra: Partial<Item> = {}): Item {
@@ -82,11 +83,18 @@ describe("tileWords", () => {
     expect(own.join(" ")).not.toBe(FIVE.et);
   });
 
-  it("grades the answer's own tiles as right with the wrong tiles left in the bank", () => {
-    const bank = tileWords(FIVE, LESSON);
-    const built = FIVE.et.split(/\s+/).filter((word) => bank.includes(word));
-    expect(bank.length).toBeGreaterThan(built.length);
-    expect(grade(built.join(" "), FIVE, "tiles")).toBe("ok");
+  it("holds every word of the answer, as often as the answer has it, next to the wrong tiles", () => {
+    const twice = item("l1-twice", "Tere, tere, ma olen siin.");
+    const lesson = content([twice, ...LESSON.units[0]!.lessons[0]!.items]);
+    for (const [answer, inLesson] of [[FIVE, LESSON] as const, [twice, lesson] as const]) {
+      const bank = tileWords(answer, inLesson);
+      const words = answer.et.split(/\s+/);
+      for (const word of new Set(words)) {
+        const times = words.filter((w) => w === word).length;
+        expect(bank.filter((w) => w === word).length).toBeGreaterThanOrEqual(times);
+      }
+      expect(bank.length).toBeGreaterThan(words.length);
+    }
   });
 
   it("shows the same bank for the same item every time", () => {
@@ -94,12 +102,25 @@ describe("tileWords", () => {
   });
 
   it("never takes a word from a removed phrase or two tiles that are the same word", () => {
-    for (const answer of [ONE, TWO, FIVE]) {
-      const wrong = extras(tileWords(answer, LESSON), answer);
-      expect(wrong).not.toContain("Kadunud");
-      expect(wrong).not.toContain("sõna");
-      expect(new Set(wrong.map(norm)).size).toBe(wrong.length);
-    }
+    const lesson = content([
+      ONE,
+      item("l1-a", "Aitäh, aitäh!"),
+      item("l1-gone", "Kadunud", { removed: true }),
+    ]);
+    expect(extras(tileWords(ONE, lesson), ONE)).toEqual(["Aitäh,"]);
+  });
+
+  it("leaves out a word that is only a typo away from a word of the answer", () => {
+    // 20 letters, so two edits of slack: "Ma oled teie õpetaja" or "Sa olen …" would pass as right.
+    const teacher = item("l1-teacher", "Ma olen teie õpetaja.");
+    const lesson = content([teacher, item("l1-a", "Sa oled"), item("l1-b", "on Aitäh")]);
+    expect(extras(tileWords(teacher, lesson), teacher)).toEqual(["Aitäh"]);
+  });
+
+  it("leaves out a word that would build an accepted other answer, or be a typo away from one", () => {
+    const name = item("l1-name", "Mis sinu nimi on?", { alt: ["Mis su nimi on?"] });
+    const lesson = content([name, item("l1-a", "Sa su"), item("l1-b", "Aitäh")]);
+    expect(extras(tileWords(name, lesson), name)).toEqual(["Aitäh"]);
   });
 
   it("adds fewer wrong tiles when the lesson has too few other words", () => {
@@ -110,5 +131,32 @@ describe("tileWords", () => {
   it("adds no wrong tiles for an item outside the content", () => {
     const stray = item("elsewhere", "Ma ei saa aru.");
     expect(tileWords(stray, LESSON).toSorted()).toEqual(["Ma", "ei", "saa", "aru."].toSorted());
+  });
+});
+
+// Every sentence the bank allows with one wrong tile in it: in place of a word, or added.
+function buildsWith(wrong: string, words: string[]): string[] {
+  return [
+    ...words.map((_, i) => words.with(i, wrong)),
+    ...Array.from({ length: words.length + 1 }, (_, i) => words.toSpliced(i, 0, wrong)),
+  ].map((built) => built.join(" "));
+}
+
+describe("tileWords over the real content", () => {
+  const lessons = CONTENT.units.flatMap((unit) => unit.lessons);
+  const live = lessons.flatMap((lesson) => lesson.items.filter((i) => !i.removed));
+
+  it("never offers a wrong tile that grades as right or almost in any phrase", () => {
+    const passing: string[] = [];
+    for (const answer of live) {
+      const words = answer.et.split(/\s+/);
+      for (const wrong of extras(tileWords(answer), answer)) {
+        for (const built of buildsWith(wrong, words)) {
+          if (grade(built, answer, "tiles") !== "wrong") passing.push(`${answer.id}: ${built}`);
+        }
+      }
+    }
+    expect(live.length).toBeGreaterThan(0);
+    expect(passing).toEqual([]);
   });
 });
