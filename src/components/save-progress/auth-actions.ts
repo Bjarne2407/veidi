@@ -1,6 +1,8 @@
 // The account calls behind the save-progress and delete-account UI, turned into
 // plain results so the screens never see the auth client or fetch.
 import { authClient } from "@/client/auth-client";
+import { queueFor } from "@/client/queue";
+import { createSync } from "@/client/sync";
 import { deleteAccountResponseSchema } from "@/contracts/api";
 
 import type { SaveErrorKind, SaveResult } from "./copy";
@@ -13,12 +15,14 @@ interface AuthError {
 // Codes from better-auth's email-otp plugin (EMAIL_OTP_ERROR_CODES): OTP_EXPIRED
 // and INVALID_OTP are 400, TOO_MANY_ATTEMPTS is 403. 429 comes from Better Auth's
 // rate limiter and from our per-email send limit. Any other failed response is
-// "unknown"; "network" is only for a fetch that rejects (see run).
+// "unknown"; "signup-closed" is the invite gate (user.create.before), so it only
+// shows once a correct code is verified; "network" is only for a fetch that rejects (see run).
 export function errorKind(error: AuthError): SaveErrorKind {
   if (error.status === 429) return "rate-limited";
   if (error.code === "OTP_EXPIRED") return "expired";
   if (error.code === "TOO_MANY_ATTEMPTS") return "too-many-tries";
   if (error.code === "INVALID_OTP") return "wrong";
+  if (error.status === 403 && error.code === "signup_closed") return "signup-closed";
   return "unknown";
 }
 
@@ -41,6 +45,30 @@ export function sendCode(email: string): Promise<SaveResult> {
 /** Signs in with the code. The guest cookie goes along, so the server links the guest's progress. */
 export function verifyCode(email: string, otp: string): Promise<SaveResult> {
   return run(() => authClient.signIn.emailOtp({ email, otp }));
+}
+
+/**
+ * Sends what is left in a guest's outbox, so linking cannot strand answers that
+ * only exist on this device. True only when the queue reads back empty; an
+ * unreadable queue counts as not flushed.
+ */
+export async function flushGuestOutbox(
+  guestId: string,
+  options: { fetch?: typeof fetch } = {},
+): Promise<boolean> {
+  try {
+    // One-shot engine: never started, so no retry timer outlives the call.
+    const queue = queueFor(guestId);
+    const sync = createSync({ queue, userId: guestId, ...options });
+    await sync.flush();
+    sync.stop();
+    // Re-read the queue itself: the engine falls back to an empty snapshot when
+    // the read fails, which would look like "nothing left". A failed read throws here.
+    return (await queue.pending()).length === 0;
+  } catch (error) {
+    console.warn("Guest outbox flush failed", error);
+    return false;
+  }
 }
 
 /**

@@ -111,6 +111,14 @@ describe("session loop", () => {
     vi.useRealTimers();
   });
 
+  it("sends a guest who ends early to the save prompt", () => {
+    setup(true);
+    practise();
+    fireEvent.click(screen.getByRole("button", { name: "End session" }));
+    fireEvent.click(screen.getByRole("button", { name: "End session" }));
+    expect(push).toHaveBeenCalledWith("/save");
+  });
+
   it("opens the report sheet for the card from the top bar flag", async () => {
     const { postReport } = await import("@/components/report/post-report");
     vi.mocked(postReport).mockResolvedValue({ id: "6f9619ff-8b86-4d11-b42d-00c04fc964ff" });

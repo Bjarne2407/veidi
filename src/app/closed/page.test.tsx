@@ -11,9 +11,11 @@ describe("closed beta page", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("This is a closed beta");
   });
 
-  it("links Log in to the save screen", () => {
+  it("links Log in to the log-in screen", () => {
     render(<ClosedPage />);
-    expect(screen.getByRole("link", { name: "Log in" }).getAttribute("href")).toBe("/save");
+    expect(screen.getByRole("link", { name: "Log in" }).getAttribute("href")).toBe(
+      "/save?mode=login",
+    );
   });
 
   it("is marked noindex and nofollow", () => {

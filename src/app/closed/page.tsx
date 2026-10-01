@@ -13,7 +13,7 @@ export default function ClosedPage() {
         This is a closed beta
       </h1>
       <Link
-        href="/save"
+        href="/save?mode=login"
         className="rounded-btn bg-brand text-brand-ink hover:bg-brand-hover mt-6 inline-flex min-h-11 w-full items-center justify-center px-5 py-[15px] text-base leading-[1.2] font-semibold transition-[transform,background-color] duration-(--dur-fast) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98]"
       >
         Log in

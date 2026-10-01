@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 
-import { SaveProgressWithAuth } from "@/components/save-progress/save-progress-with-auth";
+import { SaveEntry } from "./save-entry";
 
-export const metadata: Metadata = {
-  title: "Save your progress",
-};
+interface SavePageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
 
-// The phrase count comes with replay (plan 14); until then the sub-line has none.
-export default function SavePage() {
-  return <SaveProgressWithAuth />;
+async function isLogin({ searchParams }: SavePageProps) {
+  return (await searchParams).mode === "login";
+}
+
+export async function generateMetadata(props: SavePageProps): Promise<Metadata> {
+  return { title: (await isLogin(props)) ? "Log in" : "Save your progress" };
+}
+
+// The phrase count in the sub-line is read on the client, from the guest's replayed progress.
+export default async function SavePage(props: SavePageProps) {
+  return <SaveEntry login={await isLogin(props)} />;
 }

@@ -106,4 +106,62 @@ describe("email OTP", () => {
     expect(ms).toBeGreaterThan(9 * 60_000);
     expect(ms).toBeLessThanOrEqual(10 * 60_000);
   });
+
+  describe("while invite-only", () => {
+    const UNKNOWN = "stranger@example.com";
+
+    async function requestFor(email: string) {
+      const res = await post("email-otp/send-verification-otp", { email, type: "sign-in" });
+      return { status: res.status, body: await res.text() };
+    }
+
+    function codeMailedTo(email: string): string {
+      const mail = vi
+        .mocked(sendMail)
+        .mock.calls.map((c) => c[0])
+        .find((m) => m.to === email);
+      return /\b(\d{6})\b/.exec(mail?.text ?? "")?.[1] ?? "";
+    }
+
+    beforeEach(async () => {
+      await db.insert(user).values({
+        id: "known-user",
+        name: "Known",
+        email: EMAIL,
+        emailVerified: true,
+      });
+      await setSignupMode("invite");
+    });
+
+    it("answers a code request the same for a known and an unknown email and mails both", async () => {
+      const known = await requestFor(EMAIL);
+      const unknown = await requestFor(UNKNOWN);
+      expect(known.status).toBe(200);
+      expect(unknown).toEqual(known);
+      const recipients = vi.mocked(sendMail).mock.calls.map((c) => c[0].to);
+      expect(recipients).toEqual([EMAIL, UNKNOWN]);
+    });
+
+    it("refuses a correct code for an unknown email with 403 signup_closed and creates no user", async () => {
+      await requestFor(UNKNOWN);
+      const code = codeMailedTo(UNKNOWN);
+      expect(code).toMatch(/^\d{6}$/);
+      const res = await post("sign-in/email-otp", { email: UNKNOWN, otp: code });
+      expect(res.status).toBe(403);
+      expect(((await res.json()) as { code: string }).code).toBe("signup_closed");
+      const users = await db.select().from(user);
+      expect(users.map((u) => u.email)).toEqual([EMAIL]);
+    });
+
+    it("answers a wrong code for an unknown email with 400 INVALID_OTP, not signup_closed", async () => {
+      await requestFor(UNKNOWN);
+      const code = codeMailedTo(UNKNOWN);
+      const wrong = code === "000000" ? "111111" : "000000";
+      const res = await post("sign-in/email-otp", { email: UNKNOWN, otp: wrong });
+      expect(res.status).toBe(400);
+      expect(((await res.json()) as { code: string }).code).toBe("INVALID_OTP");
+      const users = await db.select().from(user);
+      expect(users.map((u) => u.email)).toEqual([EMAIL]);
+    });
+  });
 });

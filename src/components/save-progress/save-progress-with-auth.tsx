@@ -3,30 +3,54 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { sendCode, verifyCode } from "./auth-actions";
+import { authClient } from "@/client/auth-client";
+
+import { flushGuestOutbox, sendCode, verifyCode } from "./auth-actions";
+import type { SaveResult } from "./copy";
 import { SaveProgress } from "./save-progress";
 
 export interface SaveProgressWithAuthProps {
   /** Set for the day-one gate: this heading, no "Not now", a quiet "I already have an account". */
   gateTitle?: string;
+  /** Start in log-in mode: title "Log in", no "Not now", no secondary action. */
+  login?: boolean;
+  /** Phrases learned so far; the sub-line names them when given. */
+  phraseCount?: number | undefined;
 }
 
 /** The save-progress flow on the real Better Auth client. */
-export function SaveProgressWithAuth({ gateTitle }: SaveProgressWithAuthProps = {}) {
+export function SaveProgressWithAuth({
+  gateTitle,
+  login: startInLogin = false,
+  phraseCount,
+}: SaveProgressWithAuthProps = {}) {
   const router = useRouter();
   // The same email-code flow serves new and existing accounts; only the words change.
-  const [login, setLogin] = useState(false);
+  const [login, setLogin] = useState(startInLogin);
+  const { data } = authClient.useSession();
+  const guestId = data?.user.isAnonymous === true ? data.user.id : null;
+
+  // Linking happens at verify, and the guest's outbox is a separate local database
+  // the server cannot see: send it first, and do not link while that fails. The
+  // code is not used up, so the learner can type it again.
+  const verifyAndLink = async (email: string, otp: string): Promise<SaveResult> => {
+    if (guestId !== null && !(await flushGuestOutbox(guestId))) {
+      return { ok: false, error: "unknown" };
+    }
+    return verifyCode(email, otp);
+  };
   return (
     <SaveProgress
       sendCode={sendCode}
-      verifyCode={verifyCode}
+      verifyCode={verifyAndLink}
       onSaved={() => {
         // Replace, so Back from home does not land on a used code.
         router.replace("/");
       }}
+      phraseCount={phraseCount}
       notNowHref="/"
       privacyHref="/privacy"
-      {...(gateTitle !== undefined && {
+      {...((gateTitle !== undefined || startInLogin) && {
         title: login ? "Log in" : gateTitle,
         hideNotNow: true,
         secondaryAction: login

@@ -2,7 +2,7 @@
 // (round 5, screen 9) where they exist; the rest were set by the plan lead.
 
 export type SaveErrorKind =
-  "wrong" | "expired" | "too-many-tries" | "rate-limited" | "network" | "unknown";
+  "wrong" | "expired" | "too-many-tries" | "rate-limited" | "signup-closed" | "network" | "unknown";
 
 export type SaveResult = { ok: true } | { ok: false; error: SaveErrorKind };
 
@@ -45,6 +45,8 @@ export const ERROR_COPY: Record<SaveErrorKind, string> = {
   expired: "This code has expired. Send a new code.",
   "too-many-tries": "Too many tries with this code. Send a new code.",
   "rate-limited": "Too many codes sent. Try again in a few minutes.",
+  "signup-closed":
+    "There's no account with this email yet. Veidi is invite-only for now, ask the person who shared it for a link.",
   network: "No connection. Check your internet and try again.",
   unknown: "That didn't work. Try again in a moment.",
 };

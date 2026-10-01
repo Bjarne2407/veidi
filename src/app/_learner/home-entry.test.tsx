@@ -98,10 +98,10 @@ describe("HomeEntry without a session", () => {
     expect(push).not.toHaveBeenCalled();
   });
 
-  it("sends 'I already have progress' to /save", () => {
+  it("sends 'I already have progress' to the log-in screen", () => {
     render(<HomeEntry />);
     fireEvent.click(screen.getByRole("button", { name: "I already have progress" }));
-    expect(push).toHaveBeenCalledWith("/save");
+    expect(push).toHaveBeenCalledWith("/save?mode=login");
   });
 });
 

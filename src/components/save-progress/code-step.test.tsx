@@ -120,21 +120,25 @@ describe("CodeStep", () => {
     expect(props.verifyCode).not.toHaveBeenCalled();
   });
 
-  it.each<SaveErrorKind>(["wrong", "expired", "too-many-tries", "network", "unknown"])(
-    "shows the %s message, clears the boxes and keeps focus",
-    async (kind) => {
-      const { input } = setup({
-        verifyCode: vi.fn().mockResolvedValue({ ok: false, error: kind }),
-      });
-      await settled(() => {
-        type(input, "000000");
-      });
-      expect(note()).toBe(ERROR_COPY[kind]);
-      expect(input.value).toBe("");
-      expect(boxes().every((b) => b === "")).toBe(true);
-      expect(document.activeElement).toBe(input);
-    },
-  );
+  it.each<SaveErrorKind>([
+    "wrong",
+    "expired",
+    "too-many-tries",
+    "signup-closed",
+    "network",
+    "unknown",
+  ])("shows the %s message, clears the boxes and keeps focus", async (kind) => {
+    const { input } = setup({
+      verifyCode: vi.fn().mockResolvedValue({ ok: false, error: kind }),
+    });
+    await settled(() => {
+      type(input, "000000");
+    });
+    expect(note()).toBe(ERROR_COPY[kind]);
+    expect(input.value).toBe("");
+    expect(boxes().every((b) => b === "")).toBe(true);
+    expect(document.activeElement).toBe(input);
+  });
 
   it("says the check failed, not that the connection is gone, on an unknown error", async () => {
     const { input } = setup({
