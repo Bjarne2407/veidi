@@ -4,7 +4,7 @@
 // (offsetMin), and so are card dates, which don't store their own (decision
 // A15). Items marked removed count as absent everywhere.
 import type { Content, Item, Lesson } from "@/contracts/content";
-import type { ProgressState } from "@/contracts/progress";
+import type { DayKey, ProgressState } from "@/contracts/progress";
 import { addDaysKey, dayKey, dayNumber } from "@/domain/days";
 import { retrievability } from "@/domain/srs";
 
@@ -19,6 +19,11 @@ const REVIEW_TIME_SHARE = 0.8;
 // A unit is solid once this share of its items is in review with S ≥ 3 days.
 const UNIT_GATE = 0.7;
 const READY_STABILITY_DAYS = 3;
+// Decision P4, the lesson floor: after this many practised days without a new
+// lesson the next one is overdue. 5, so a learner who practises every day
+// never goes more than 5 days without a new lesson. Days off don't count, so
+// with days off the calendar gap is longer.
+const LESSON_FLOOR_PRACTISED_DAYS = 5;
 const FORECAST_DAYS = 7;
 const WEAKEST_MIN_COUNT = 5;
 const LEECH_LAPSES = 5;
@@ -135,13 +140,31 @@ export function unitStatus(content: Content, progress: ProgressState, unit: numb
 }
 
 export type LessonStatus =
-  | { ok: true; lesson: Lesson }
+  // Overdue: it may start whatever the gate and the load check say, and it
+  // opens the session, before due learning cards and reviews.
+  | { ok: true; lesson: Lesson; overdue?: true }
   | { ok: false; reason: "finished" }
   | { ok: false; reason: "gate"; lesson: Lesson; unit: number; ready: number; need: number }
   | { ok: false; reason: "load"; lesson: Lesson; projected: number; cap: number };
 
+// Whether the learner practised on 5 or more days after the day the last
+// lesson was started and before `today`. Days off don't count, so a long break
+// makes nothing overdue, and neither does today, so the answer holds all day.
+function isLessonOverdue(progress: ProgressState, today: DayKey): boolean {
+  const lastLessonDay = Object.values(progress.lessons).reduce<DayKey | null>(
+    (latest, started) => (latest === null || started > latest ? started : latest),
+    null,
+  );
+  if (lastLessonDay === null) return false;
+  const practised = Object.entries(progress.days).filter(
+    ([key, day]) => key > lastLessonDay && key < today && day.practiceMs > 0,
+  );
+  return practised.length >= LESSON_FLOOR_PRACTISED_DAYS;
+}
+
 // Whether the next lesson may start now: the previous unit must be solid, and
 // its items must not push a coming day's reviews over the daily capacity.
+// Neither holds back a lesson that is overdue (decision P4).
 export function lessonStatus(
   content: Content,
   progress: ProgressState,
@@ -151,6 +174,8 @@ export function lessonStatus(
   const next = indexOf(content).lessons.find((l) => progress.lessons[l.lesson.id] === undefined);
   if (!next) return { ok: false, reason: "finished" };
   const lesson = next.lesson;
+  const today = dayKey(nowMs, offsetMin);
+  if (isLessonOverdue(progress, today)) return { ok: true, lesson, overdue: true };
   if (next.unit > 1) {
     const prev = unitStatus(content, progress, next.unit - 1);
     if (!prev.solid) {
@@ -159,7 +184,6 @@ export function lessonStatus(
     }
   }
   const forecast = dueForecast(content, progress, nowMs, offsetMin);
-  const today = dayKey(nowMs, offsetMin);
   const items = indexOf(content).items;
   const newToday = Object.entries(progress.cards).filter(
     ([id, card]) => items.has(id) && dayKey(card.introducedAtMs, offsetMin) === today,

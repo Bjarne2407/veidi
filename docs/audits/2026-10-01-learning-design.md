@@ -264,8 +264,132 @@ Plans with the present tense, the simple past, and a postcard. Load: `u12-1` 16 
 
 ## 3. Backlog simulation
 
-(to be written in step 3)
+[`scripts/simulate-learner.ts`](../../scripts/simulate-learner.ts) lets 18 synthetic learners practice for 12 weeks. It drives the app's own session controller, planner, reducer and FSRS on a simulated clock, so the events are the ones the app would log. Run it with `pnpm tsx scripts/simulate-learner.ts` (add `--summary` for the tables below only). The output is the same on every run.
+
+### 3.1 Inputs
+
+| Input | Value |
+| --- | --- |
+| Learners | accuracy 70, 85 or 95%, times 5 s (fast), 9 s (typical) or 15 s (slow) per answer, times two schedules |
+| Schedules | `daily`: every day. `gaps`: Saturday and Sunday off every week |
+| Length | 84 days from Monday 2026-06-01, one 10-minute session per practiced day at 19:00, `offsetMin` 180, no "keep going" round |
+| Course | the real content: 12 units, 36 lessons, 472 items |
+| Answers | each takes the profile's seconds, as `data.ms` and on the clock. A hit is graded `ok` and rated Good (Hard for a tile answer after a fallback), never Easy. A miss is `wrong`, rated Again. Tiles or typing as the reducer's `inputMode` says |
+| Other activities | a lesson intro takes 60 s + 15 s per item, a sound pick and a dialogue question the profile's seconds per answer, right with the profile's accuracy |
+| Randomness | seed 20261001, per profile FNV-1a of the seed and the profile name into mulberry32 |
+| Gap | the longest run of calendar days without a new lesson while lessons remain. Days off count. Starved means more than 7 |
+
+The time model holds: on day 3 the three 85% daily learners show `secPerReview` 5, 9 and 15 and a `dailyCapacity` of 96, 53 and 32, which is 10 minutes at 80%, not the 5-minute floor (48, 26, 16). A lesson costs reviews: `acc85-typical-daily` does 10 reviews on day 7, when `u02-3` starts, and 35 on day 8 without a lesson.
+
+What the model leaves out: a learner's accuracy is the same for every card on every day. A real learner gets better at a card with each repetition, so the 70% learners are a pessimistic case, somebody who misses three answers in ten forever. Nobody quits, nobody uses "keep going", and every session is 10 minutes.
+
+### 3.2 Before the change
+
+Gate, load and ok days are practiced days without a new lesson while lessons remain, by what `lessonStatus` said when the session started.
+
+| Profile | Lessons started | Last lesson on day | Longest gap | Starved | Gate days | Load days | Ok days | Most cards due | Reviews per day |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `acc70-fast-daily` | 3 | 3 | 81 | yes | 81 | 0 | 0 | 16 | 28.9 |
+| `acc70-fast-gaps` | 3 | 3 | 81 | yes | 57 | 0 | 0 | 28 | 27.4 |
+| `acc70-typical-daily` | 6 | 9 | 75 | yes | 78 | 0 | 0 | 35 | 29.0 |
+| `acc70-typical-gaps` | 3 | 3 | 81 | yes | 57 | 0 | 0 | 24 | 26.3 |
+| `acc70-slow-daily` | 3 | 5 | 79 | yes | 79 | 0 | 2 | 17 | 17.5 |
+| `acc70-slow-gaps` | 3 | 4 | 80 | yes | 56 | 0 | 1 | 22 | 18.1 |
+| `acc85-fast-daily` | 36 | 51 | 2 | no | 14 | 0 | 1 | 85 | 50.1 |
+| `acc85-fast-gaps` | 36 | 65 | 3 | no | 10 | 0 | 1 | 98 | 42.7 |
+| `acc85-typical-daily` | 36 | 76 | 6 | no | 18 | 0 | 22 | 59 | 26.6 |
+| `acc85-typical-gaps` | 33 | 80 | 4 | no | 12 | 0 | 15 | 81 | 23.4 |
+| `acc85-slow-daily` | 26 | 83 | 8 | yes | 18 | 4 | 36 | 34 | 16.3 |
+| `acc85-slow-gaps` | 22 | 82 | 8 | yes | 9 | 0 | 29 | 46 | 15.5 |
+| `acc95-fast-daily` | 36 | 40 | 1 | no | 4 | 0 | 0 | 40 | 35.6 |
+| `acc95-fast-gaps` | 36 | 54 | 3 | no | 4 | 0 | 0 | 85 | 36.7 |
+| `acc95-typical-daily` | 36 | 50 | 2 | no | 7 | 0 | 7 | 53 | 24.0 |
+| `acc95-typical-gaps` | 36 | 72 | 4 | no | 6 | 0 | 10 | 49 | 21.4 |
+| `acc95-slow-daily` | 35 | 81 | 4 | no | 12 | 7 | 30 | 33 | 13.5 |
+| `acc95-slow-gaps` | 30 | 82 | 4 | no | 8 | 0 | 22 | 36 | 12.3 |
+
+Four of the nine daily learners starve, and so do four of the nine with days off. Three things hold lessons back, and the review backlog in the plain sense (too many cards due) is the smallest of them.
+
+1. **The unit gate.** The 70% learners never get past unit 1, one reaches unit 2. With three misses in ten, fewer than 70% of a unit's items ever hold a stability of 3 days at the same time: the ready count hovers at 11 to 17 of the 26 needed. They are gated on 56 to 81 days. Their pile is small (16 to 35 cards due at most) and on gate days the fast ones run out of things to do after 4 to 8 minutes.
+2. **The lesson does not fit.** When a lesson may start, reviews go first for half the session, and the lesson then needs 60% of its estimated time in what is left. At 15 s per answer no lesson fits into the remaining 300 s, at 9 s the 15 lessons with 14 or more items don't (section 2.1, finding 2). Such a learner gets a lesson only on a day when the due cards run out early. These are the ok days: 22 to 36 for the typical and slow learners at 85 and 95%. `acc85-slow-daily` goes days 60 to 67 without a lesson this way.
+3. **The load check.** It blocks only slow learners (capacity 32), on 4 to 7 days, from unit 5 on.
+
+A learner at 85 or 95% who answers in 5 or 9 s is fine: all 36 lessons in 40 to 76 days, longest gap 1 to 6 days. `acc95-fast-daily` finishes the course on day 40, almost a lesson a day.
+
+### 3.3 After the change
+
+With the lesson floor of section 4 (after 5 practiced days without a new lesson, the next session starts with one):
+
+| Profile | Lessons started | Last lesson on day | Longest gap | Starved | Gate days | Load days | Ok days | Most cards due | Reviews per day |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `acc70-fast-daily` | 16 | 79 | 5 | no | 68 | 0 | 0 | 46 | 46.8 |
+| `acc70-fast-gaps` | 13 | 82 | 9 | yes | 47 | 0 | 0 | 74 | 44.5 |
+| `acc70-typical-daily` | 24 | 82 | 5 | no | 47 | 0 | 13 | 107 | 27.6 |
+| `acc70-typical-gaps` | 17 | 78 | 9 | yes | 39 | 0 | 4 | 95 | 25.8 |
+| `acc70-slow-daily` | 16 | 80 | 5 | no | 42 | 2 | 24 | 67 | 17.5 |
+| `acc70-slow-gaps` | 13 | 81 | 9 | yes | 32 | 1 | 14 | 67 | 16.3 |
+| `acc85-fast-daily` | 36 | 51 | 2 | no | 14 | 0 | 1 | 85 | 50.1 |
+| `acc85-fast-gaps` | 36 | 65 | 3 | no | 10 | 0 | 1 | 98 | 42.7 |
+| `acc85-typical-daily` | 36 | 74 | 5 | no | 20 | 0 | 18 | 60 | 26.3 |
+| `acc85-typical-gaps` | 33 | 80 | 4 | no | 12 | 0 | 15 | 81 | 23.4 |
+| `acc85-slow-daily` | 27 | 79 | 5 | no | 20 | 5 | 32 | 42 | 16.3 |
+| `acc85-slow-gaps` | 22 | 81 | 7 | no | 9 | 0 | 29 | 46 | 15.3 |
+| `acc95-fast-daily` | 36 | 40 | 1 | no | 4 | 0 | 0 | 40 | 35.6 |
+| `acc95-fast-gaps` | 36 | 54 | 3 | no | 4 | 0 | 0 | 85 | 36.7 |
+| `acc95-typical-daily` | 36 | 50 | 2 | no | 7 | 0 | 7 | 53 | 24.0 |
+| `acc95-typical-gaps` | 36 | 72 | 4 | no | 6 | 0 | 10 | 49 | 21.4 |
+| `acc95-slow-daily` | 35 | 81 | 4 | no | 12 | 7 | 30 | 33 | 13.5 |
+| `acc95-slow-gaps` | 30 | 82 | 4 | no | 8 | 0 | 22 | 36 | 12.3 |
+
+No daily learner starves: the longest gap of any daily profile is 5 days. The 70% daily learners go from 3 to 6 lessons in 12 weeks to 16 to 24. Nine rows are unchanged to the digit: all six at 95%, both fast ones at 85% and `acc85-typical-gaps`. They never waited 5 practiced days.
+
+Three things the after table also shows, none of them hidden by the rule:
+
+- **Three learners with weekends off still show 9 days**, all at 70%. The floor counts practiced days. A lesson started on a Friday is followed by two days off, five practiced days and two more days off, so the next one comes on the Monday after, 9 calendar days later. From any other weekday it is 7. The plan's bar is for learners who practice every day.
+- **The 70% learners now carry a pile.** In the last week `acc70-typical-daily` starts its sessions with 45 to 107 cards due against a capacity of 53, and `acc70-slow-daily` with 37 to 67 against 32. `acc70-fast-daily` stays at 33 to 44 against 96. The floor trades "no new lessons" for "a pile that is not cleared" for a learner who keeps missing three in ten, which is the ceiling of 1.7 showing itself.
+- **A slow learner's lesson day is close to a day without reviews.** On the days the floor starts a lesson, `acc70-slow-daily` does 0 to 6 reviews (mean 2.2, against 20.8 on days without a lesson) and `acc85-slow-daily` 1 to 3, because at 15 s per answer the lesson takes most of the 10 minutes. The floor fires 12 times in 84 days for the first and 3 times for the second.
 
 ## 4. Decision
 
-(to be written in step 4)
+**The bar.** New lessons starve when a learner who practices every day goes more than 7 days in a row without a new lesson while lessons remain. By that bar four of nine daily profiles starve today (3.2), so the planner changes.
+
+**Answers to the two questions.**
+
+1. The unit design is sound in what the evidence can judge: phrases first, typed recall at the end, grammar in the order Estonian courses use, A1 scope. It is not yet the most efficient version of itself. The three things that would help most are recycling words into later phrases, smaller lessons in units 6 to 12, and bringing the patterns of units 7, 8 and 10 back (2.1, findings 1 to 3). Those are content changes and stay with Bjarne.
+2. A learner at 85% or better who answers in under 10 s keeps getting lessons. A weaker or slower learner does not, and the cause is mostly the unit gate and the fit rule, less the pile of due cards.
+
+**Options compared.**
+
+| Option | What it would do here | Verdict |
+| --- | --- | --- |
+| Review cap per session | Reviews already stop at half the session when a lesson is waiting. The starved learners are not short of review time: the 70% ones are held by the gate with small piles, the slow one by a lesson that does not fit the other half | Does not reach the cause |
+| Load-based pacing | Exists as the load check. It blocks on 4 to 7 days and only slow learners. Making it stricter means fewer lessons, looser changes almost nothing | Does not reach the cause |
+| "Review only" or "New lesson" choice on home | Hands the pacing decision to a beginner. Where learners could choose, many repaired decay at the cost of new material (1.7, Duolingo). It needs new UI and copy, and a lesson chosen on home would still have to pass the gate | Not needed, and the evidence is against it |
+| A guaranteed new lesson every N days | One rule that covers all three causes, in `lessonStatus`, so home and the session agree without a UI change | Chosen |
+
+**The rule.** After 5 practiced days without a new lesson, the next lesson is overdue: it may start whatever the unit gate and the load check say, and it opens the session, before carried-over learning cards and before reviews. Everything else stays: one lesson per timed session (P4), the fit rule (a 5-minute session still gets a lesson only when it fits, as decided in blocked.md "09 five-minute lessons"), and a lesson that is not overdue waits for the gate, the load check and the reviews' half as before. The rule lives in `lessonStatus` in [`src/domain/stats.ts`](../../src/domain/stats.ts), the order in `planNext` in [`src/domain/planner.ts`](../../src/domain/planner.ts). P4 in [`docs/decisions.md`](../decisions.md) has the sentence.
+
+**Why this one.**
+
+- It is the smallest change that meets the bar. The gate, the load check and the reviews-first order keep doing their work on every day the learner is not stuck, and the nine profiles that were never stuck come out identical.
+- It follows the split in the sources (1.8, principle 9). Anki holds new material back, Duolingo, Clozemaster and SuperMemo keep it coming and bound the review. A floor of one lesson per six days is far below any app's default rate (Anki's is 20 new cards a day) and far below the ceiling of 1.7, so it keeps the Anki-like caution and removes the dead end.
+- Practiced days, not calendar days. Somebody back from a three-week break has a real backlog, and the Anki manual's advice for that is reviews first (1.7). A calendar rule would open that first session with a new lesson. Days off do not count toward the 5.
+- The lesson goes first because otherwise it would not happen. With reviews or carried-over learning cards ahead of it, a slow learner's lesson fails the fit rule on the very day it is overdue. That was tried: `acc70-slow-daily` still had a gap of 8.
+- Why 5: with the lesson on the sixth practiced day, a daily learner's gap is 5, inside the bar with room for a stricter one.
+
+**What it costs**, from 3.3: a learner who keeps missing three answers in ten now builds a pile above the daily capacity, a slow learner's overdue-lesson day has almost no reviews, and with weekends off the gap can reach 9 calendar days.
+
+**For Bjarne to judge.**
+
+- A stricter bar or a different number. The constant is `LESSON_FLOOR_PRACTISED_DAYS` in `stats.ts`, and the simulation answers a change in 12 seconds. Both smaller values were run:
+
+  | Floor | Longest gap, daily | Longest gap, weekends off | Most cards due, `acc70-fast-daily` | `acc70-typical-daily` | `acc70-slow-daily` |
+  | --- | --- | --- | --- | --- | --- |
+  | 5 (built) | 5 | 9 | 46 | 107 | 67 |
+  | 4 | 4 | 6 | 114 | 121 | 101 |
+  | 3 | 3 | 5 | 161 | 136 | 152 |
+
+  A floor of 4 brings every one of the 18 profiles inside 7 days, and the price is a larger pile for the 70% learners. 5 was built because it meets the plan's bar with the smaller pile.
+- The unit gate itself. At a steady 70% it never opens, with or without the floor, and the floor is what moves such a learner on. Whether 70% of a unit at 3 days of stability is the right gate is a product question this plan did not touch.
+- Lesson size (2.1, finding 2). Lessons near 12 items would fit a typical learner's half session in every unit, and the fit rule would hold back far fewer lessons. That is the content-side fix for the same problem.
+- `docs/product.md` still describes the adaptation without the floor ("new lessons only when the reviews fit the learner's measured daily capacity, unit gate"). It is outside this plan's paths, so the sentence there is not updated.
