@@ -87,6 +87,36 @@ describe("privacy page", () => {
     expect(container.textContent).not.toContain("Delete my data");
   });
 
+  it("says what Download my data holds and what it leaves out", () => {
+    const { container } = render(<PrivacyPage />);
+    const paragraphs = container.querySelector("#rights")?.parentElement?.querySelectorAll("p");
+    const text =
+      Array.from(paragraphs ?? []).find((p) => p.textContent.includes("Download my data"))
+        ?.textContent ?? "";
+    const cut = text.indexOf("It leaves out");
+    const first = text.slice(0, cut);
+    const second = text.slice(cut);
+    const leftOut = [
+      "abuse counters",
+      "pending codes",
+      "provider logs",
+      "last sign-in",
+      "retention warning",
+      "ban flag",
+    ];
+    expect(cut).toBeGreaterThan(0);
+    expect(text).not.toContain("all your data");
+    expect(text).toContain("two days");
+    expect(text).toContain("about a day");
+    expect(text).not.toContain("about an hour");
+    expect(first).toContain("invite link");
+    expect(first).toMatch(/account.*settings.*events.*reports.*sessions/);
+    for (const phrase of leftOut) {
+      expect(first, phrase).not.toContain(phrase);
+      expect(second, phrase).toContain(phrase);
+    }
+  });
+
   it("says abuse counters are pseudonymised and deleted within two days, in the security purpose and the retention list", () => {
     const sentence =
       "Abuse counters hold a pseudonymised form of the email address and network, deleted within two days";
