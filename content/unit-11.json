@@ -215,7 +215,7 @@
           "note": "algama = to start, to begin.",
           "cloze": "Millal",
           "hint": "when",
-          "tags": ["g:questions", "g:time-expressions-cases", "t:culture-events"],
+          "tags": ["g:questions", "g:time-expressions-cases", "t:free-time"],
           "words": ["millal", "kontsert", "algama"]
         },
         {
@@ -225,7 +225,7 @@
           "note": "At seven: just kell and the number.",
           "cloze": "kell",
           "hint": "at (o'clock)",
-          "tags": ["g:time-expressions-cases", "g:clock-days-months", "t:culture-events"],
+          "tags": ["g:time-expressions-cases", "g:clock-days-months", "t:free-time"],
           "words": ["kontsert", "algama", "kell", "seitse"]
         },
         {
@@ -278,7 +278,12 @@
           "cloze": "Laupäeval",
           "hint": "on Saturday",
           "strict": true,
-          "tags": ["g:time-expressions-cases", "g:word-order-v2", "g:outer-place-cases"],
+          "tags": [
+            "g:time-expressions-cases",
+            "g:word-order-v2",
+            "g:outer-place-cases",
+            "t:shopping"
+          ],
           "words": ["laupäev", "minema", "mina", "turg"]
         },
         {
@@ -486,7 +491,7 @@
           "cloze": "Mitmendal",
           "hint": "on which (date)",
           "strict": true,
-          "tags": ["g:ordinals-dates", "g:questions", "t:culture-events"],
+          "tags": ["g:ordinals-dates", "g:questions", "t:free-time"],
           "words": ["mitmes", "mai", "kontsert", "olema"]
         },
         {
@@ -496,7 +501,7 @@
           "cloze": "üheksandal",
           "hint": "on the ninth",
           "strict": true,
-          "tags": ["g:ordinals-dates", "g:time-expressions-cases", "t:culture-events"],
+          "tags": ["g:ordinals-dates", "g:time-expressions-cases", "t:free-time"],
           "words": ["kontsert", "olema", "üheksas", "mai"]
         },
         {
@@ -506,7 +511,7 @@
           "note": "Literally: a lot of luck.",
           "cloze": "õnne",
           "hint": "luck",
-          "tags": ["t:holidays", "t:social"],
+          "tags": ["t:holidays", "t:social", "g:partitive-uses"],
           "words": ["palju", "õnn"]
         },
         {
@@ -546,7 +551,7 @@
           "et": "Häid jõule!",
           "en": "Merry Christmas!",
           "note": "A set phrase. Learn it whole.",
-          "tags": ["t:holidays", "t:social"],
+          "tags": ["t:holidays", "t:social", "g:partitive-uses"],
           "words": ["hea", "jõulud"]
         },
         {
@@ -556,7 +561,7 @@
           "note": "A set phrase. Learn it whole.",
           "cloze": "aastat",
           "hint": "year",
-          "tags": ["t:holidays", "t:social"],
+          "tags": ["t:holidays", "t:social", "g:partitive-uses"],
           "words": ["hea", "uus", "aasta"]
         },
         {

@@ -304,7 +304,7 @@
           "cloze": "autot",
           "hint": "car (after ei ole)",
           "strict": true,
-          "tags": ["g:having-adessive", "g:negation", "g:partitive-uses"],
+          "tags": ["g:having-adessive", "g:negation", "g:partitive-uses", "t:transport-directions"],
           "words": ["mina", "ei", "olema", "auto"]
         },
         {
@@ -336,7 +336,7 @@
           "cloze": "Kellel",
           "hint": "who (has)",
           "strict": true,
-          "tags": ["g:having-adessive", "g:questions"],
+          "tags": ["g:having-adessive", "g:questions", "t:home"],
           "words": ["kes", "olema", "võti"]
         },
         {
@@ -398,7 +398,7 @@
           "cloze": "mind",
           "hint": "me",
           "strict": true,
-          "tags": ["g:pronoun-object-allative", "g:modal-verbs", "g:questions"],
+          "tags": ["g:pronoun-object-allative", "g:modal-verbs", "g:questions", "t:social"],
           "words": ["kas", "sina", "saama", "mina", "aitama"]
         },
         {
@@ -429,7 +429,7 @@
           "cloze": "mind",
           "hint": "me",
           "strict": true,
-          "tags": ["g:pronoun-object-allative", "g:imperative"],
+          "tags": ["g:pronoun-object-allative", "g:imperative", "t:family-people"],
           "words": ["kuulama", "mina"]
         },
         {
@@ -439,7 +439,7 @@
           "cloze": "teid",
           "hint": "you (object, several)",
           "strict": true,
-          "tags": ["g:pronoun-object-allative", "g:formal-informal-address"],
+          "tags": ["g:pronoun-object-allative", "g:formal-informal-address", "t:free-time"],
           "words": ["meie", "ootama", "teie"]
         },
         {
@@ -450,7 +450,7 @@
           "cloze": "mulle",
           "hint": "to me",
           "strict": true,
-          "tags": ["g:pronoun-object-allative", "g:imperative"],
+          "tags": ["g:pronoun-object-allative", "g:imperative", "t:work-study"],
           "words": ["andma", "mina", "see", "raamat", "palun"]
         },
         {
@@ -523,7 +523,7 @@
           "cloze": "Omarile",
           "hint": "to Omar",
           "strict": true,
-          "tags": ["g:outer-place-cases", "g:imperative"],
+          "tags": ["g:outer-place-cases", "g:imperative", "t:family-people"],
           "words": ["andma", "see"]
         }
       ],

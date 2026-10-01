@@ -56,7 +56,7 @@
           "cloze": "elate",
           "hint": "live (polite)",
           "strict": true,
-          "tags": ["g:verb-present-regular", "g:formal-informal-address"],
+          "tags": ["g:verb-present-regular", "g:formal-informal-address", "t:personal-data"],
           "words": ["kas", "teie", "elama", "siin"]
         },
         {
@@ -213,7 +213,7 @@
           "cloze": "räägi",
           "hint": "speak (after ei)",
           "strict": true,
-          "tags": ["g:negation", "g:irregular-verb-forms"],
+          "tags": ["g:negation", "g:irregular-verb-forms", "t:not-understanding"],
           "words": ["tema", "ei", "rääkima", "inglise", "keel"]
         },
         {
@@ -267,7 +267,7 @@
           "cloze": "lähed",
           "hint": "go (one friend)",
           "strict": true,
-          "tags": ["g:irregular-verb-forms", "g:questions"],
+          "tags": ["g:irregular-verb-forms", "g:questions", "t:daily-routine"],
           "words": ["kuhu", "sina", "minema"]
         },
         {
@@ -424,7 +424,7 @@
           "cloze": "Mine",
           "hint": "go! (one friend)",
           "strict": true,
-          "tags": ["g:imperative", "g:irregular-verb-forms"],
+          "tags": ["g:imperative", "g:irregular-verb-forms", "t:daily-routine"],
           "words": ["minema", "kodu", "ja", "puhkama"]
         }
       ],

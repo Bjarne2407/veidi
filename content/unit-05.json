@@ -35,7 +35,7 @@
           "note": "raamat is the base form. Its stem form is raamatu.",
           "cloze": "raamat",
           "hint": "book",
-          "tags": ["g:noun-forms-basic", "g:olema-present"],
+          "tags": ["g:noun-forms-basic", "g:olema-present", "t:home"],
           "words": ["see", "olema", "mina", "raamat"]
         },
         {
@@ -46,7 +46,7 @@
           "cloze": "raamatud",
           "hint": "books",
           "strict": true,
-          "tags": ["g:plural-nominative", "g:noun-forms-basic"],
+          "tags": ["g:plural-nominative", "g:noun-forms-basic", "t:home"],
           "words": ["see", "olema", "raamat"]
         },
         {
@@ -57,7 +57,7 @@
           "cloze": "need",
           "hint": "these",
           "strict": true,
-          "tags": ["g:plural-nominative", "g:questions"],
+          "tags": ["g:plural-nominative", "g:questions", "t:home"],
           "words": ["mis", "see", "olema"]
         },
         {
@@ -67,7 +67,7 @@
           "cloze": "raamatud",
           "hint": "books",
           "strict": true,
-          "tags": ["g:plural-nominative", "g:questions"],
+          "tags": ["g:plural-nominative", "g:questions", "t:home"],
           "words": ["kas", "see", "olema", "sina", "raamat"]
         },
         {
@@ -78,7 +78,7 @@
           "cloze": "Kotid",
           "hint": "bags",
           "strict": true,
-          "tags": ["g:plural-nominative", "g:noun-forms-basic"],
+          "tags": ["g:plural-nominative", "g:noun-forms-basic", "t:home"],
           "words": ["kott", "olema", "seal"]
         },
         {
@@ -89,7 +89,7 @@
           "cloze": "võtmed",
           "hint": "keys",
           "strict": true,
-          "tags": ["g:plural-nominative", "g:noun-forms-basic"],
+          "tags": ["g:plural-nominative", "g:noun-forms-basic", "t:home"],
           "words": ["kus", "olema", "võti"]
         },
         {
@@ -99,7 +99,7 @@
           "cloze": "Võtmed",
           "hint": "keys",
           "strict": true,
-          "tags": ["g:plural-nominative", "g:word-order-v2"],
+          "tags": ["g:plural-nominative", "g:word-order-v2", "t:home"],
           "words": ["võti", "olema", "siin"]
         },
         {
@@ -210,7 +210,7 @@
           "en": "Is this book new?",
           "cloze": "uus",
           "hint": "new",
-          "tags": ["g:adjectives-basic", "g:questions"],
+          "tags": ["g:adjectives-basic", "g:questions", "t:shopping"],
           "words": ["kas", "see", "raamat", "olema", "uus"]
         },
         {
@@ -221,7 +221,7 @@
           "cloze": "uued",
           "hint": "new (plural)",
           "strict": true,
-          "tags": ["g:adjectives-basic", "g:plural-nominative"],
+          "tags": ["g:adjectives-basic", "g:plural-nominative", "t:shopping"],
           "words": ["see", "raamat", "olema", "uus"]
         },
         {
@@ -250,7 +250,7 @@
           "cloze": "suured",
           "hint": "big (plural)",
           "strict": true,
-          "tags": ["g:adjectives-basic", "g:plural-nominative"],
+          "tags": ["g:adjectives-basic", "g:plural-nominative", "t:shopping"],
           "words": ["kott", "olema", "suur", "ja", "raske"]
         },
         {
@@ -261,7 +261,7 @@
           "cloze": "Ilusad",
           "hint": "beautiful (plural)",
           "strict": true,
-          "tags": ["g:adjectives-basic", "g:plural-nominative"],
+          "tags": ["g:adjectives-basic", "g:plural-nominative", "t:shopping"],
           "words": ["ilus", "lill"]
         },
         {

@@ -155,7 +155,12 @@
           "cloze": "aastal",
           "hint": "year (next ...)",
           "strict": true,
-          "tags": ["g:future-with-present", "g:time-expressions-cases", "g:word-order-v2"],
+          "tags": [
+            "g:future-with-present",
+            "g:time-expressions-cases",
+            "g:word-order-v2",
+            "t:personal-data"
+          ],
           "words": ["järgmine", "aasta", "elama", "mina", "Tallinn"]
         },
         {
@@ -270,7 +275,7 @@
           "cloze": "elasid",
           "hint": "they lived",
           "strict": true,
-          "tags": ["g:simple-past", "g:partitive-uses", "g:inner-place-cases"],
+          "tags": ["g:simple-past", "g:partitive-uses", "g:inner-place-cases", "t:personal-data"],
           "words": ["nemad", "elama", "kaks", "aasta", "Soome"]
         },
         {
@@ -561,7 +566,7 @@
           "note": "How a card or letter to a friend starts. An exclamation mark is usual here.",
           "cloze": "Kallis",
           "hint": "dear",
-          "tags": ["t:writing"],
+          "tags": ["t:writing", "g:adjectives-basic"],
           "words": ["kallis", "Liis"]
         },
         {
@@ -600,7 +605,7 @@
           "note": "Literally: until we meet. A friendly way to end a card or message.",
           "cloze": "Kohtumiseni",
           "hint": "see you (until we meet)",
-          "tags": ["t:writing", "t:greetings"],
+          "tags": ["t:writing", "t:greetings", "g:sounds-alphabet"],
           "words": ["kohtumine"]
         }
       ],

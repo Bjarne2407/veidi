@@ -35,7 +35,7 @@
           "note": "kelle = whose, the genitive of kes.",
           "cloze": "Kelle",
           "hint": "whose",
-          "tags": ["g:genitive-possession", "g:questions"],
+          "tags": ["g:genitive-possession", "g:questions", "t:home"],
           "words": ["kes", "kott", "see", "olema"]
         },
         {
@@ -46,7 +46,7 @@
           "cloze": "Omari",
           "hint": "Omar's",
           "strict": true,
-          "tags": ["g:genitive-possession"],
+          "tags": ["g:genitive-possession", "t:home"],
           "words": ["see", "olema", "kott"]
         },
         {
@@ -56,7 +56,7 @@
           "note": "minu oma = mine, literally my own.",
           "cloze": "oma",
           "hint": "own",
-          "tags": ["g:genitive-possession"],
+          "tags": ["g:genitive-possession", "t:home"],
           "words": ["see", "olema", "mina", "oma"]
         },
         {
@@ -248,7 +248,7 @@
           "note": "kust = where from. kuhu = where to.",
           "cloze": "Kust",
           "hint": "where from",
-          "tags": ["g:inner-place-cases", "g:questions"],
+          "tags": ["g:inner-place-cases", "g:questions", "t:transport-directions"],
           "words": ["kust", "sina", "tulema"]
         },
         {
@@ -446,7 +446,7 @@
           "cloze": "ukse",
           "hint": "the door",
           "strict": true,
-          "tags": ["g:place-words", "g:genitive-possession"],
+          "tags": ["g:place-words", "g:genitive-possession", "t:home"],
           "words": ["mina", "ootama", "uks", "juures"]
         },
         {
@@ -457,7 +457,7 @@
           "cloze": "minu",
           "hint": "me",
           "strict": true,
-          "tags": ["g:place-words", "g:pronouns"],
+          "tags": ["g:place-words", "g:pronouns", "t:family-people"],
           "words": ["tema", "istuma", "mina", "kõrval"]
         },
         {

@@ -931,7 +931,8 @@ export const content = {
               "strict": true,
               "tags": [
                 "g:olema-present",
-                "g:pronouns"
+                "g:pronouns",
+                "t:personal-data"
               ],
               "words": [
                 "mina",
@@ -948,7 +949,8 @@ export const content = {
               "strict": true,
               "tags": [
                 "g:olema-present",
-                "g:pronouns"
+                "g:pronouns",
+                "t:personal-data"
               ],
               "words": [
                 "sina",
@@ -966,7 +968,8 @@ export const content = {
               "strict": true,
               "tags": [
                 "g:olema-present",
-                "g:pronouns"
+                "g:pronouns",
+                "t:personal-data"
               ],
               "words": [
                 "tema",
@@ -1180,7 +1183,8 @@ export const content = {
               "strict": true,
               "tags": [
                 "g:olema-present",
-                "g:formal-informal-address"
+                "g:formal-informal-address",
+                "t:personal-data"
               ],
               "words": [
                 "teie",
@@ -1264,7 +1268,8 @@ export const content = {
               "hint": "to get acquainted",
               "tags": [
                 "t:greetings",
-                "t:social"
+                "t:social",
+                "g:sounds-alphabet"
               ],
               "words": [
                 "meeldiv",
@@ -1411,7 +1416,8 @@ export const content = {
               "strict": true,
               "tags": [
                 "g:olema-present",
-                "g:pronouns"
+                "g:pronouns",
+                "t:personal-data"
               ],
               "words": [
                 "meie",
@@ -1428,7 +1434,8 @@ export const content = {
               "strict": true,
               "tags": [
                 "g:olema-present",
-                "g:pronouns"
+                "g:pronouns",
+                "t:personal-data"
               ],
               "words": [
                 "nemad",
@@ -1445,7 +1452,8 @@ export const content = {
               "hint": "are (we)",
               "tags": [
                 "g:olema-present",
-                "g:pronouns"
+                "g:pronouns",
+                "t:daily-routine"
               ],
               "words": [
                 "meie",
@@ -1461,7 +1469,8 @@ export const content = {
               "hint": "here",
               "tags": [
                 "g:olema-present",
-                "g:pronouns"
+                "g:pronouns",
+                "t:daily-routine"
               ],
               "words": [
                 "nemad",
@@ -1773,7 +1782,8 @@ export const content = {
               "hint": "are (polite)",
               "tags": [
                 "g:questions",
-                "g:formal-informal-address"
+                "g:formal-informal-address",
+                "t:personal-data"
               ],
               "words": [
                 "kas",
@@ -1792,7 +1802,8 @@ export const content = {
               "hint": "am",
               "tags": [
                 "g:questions",
-                "g:olema-present"
+                "g:olema-present",
+                "t:personal-data"
               ],
               "words": [
                 "jah",
@@ -1862,7 +1873,8 @@ export const content = {
               "strict": true,
               "tags": [
                 "g:questions",
-                "g:olema-present"
+                "g:olema-present",
+                "t:social"
               ],
               "words": [
                 "jah",
@@ -1894,7 +1906,8 @@ export const content = {
               "hint": "your (one friend)",
               "tags": [
                 "g:questions",
-                "g:formal-informal-address"
+                "g:formal-informal-address",
+                "t:personal-data"
               ],
               "words": [
                 "kas",
@@ -1912,7 +1925,8 @@ export const content = {
               "hint": "your (polite)",
               "tags": [
                 "g:questions",
-                "g:formal-informal-address"
+                "g:formal-informal-address",
+                "t:personal-data"
               ],
               "words": [
                 "kas",
@@ -1930,7 +1944,8 @@ export const content = {
               "hint": "bag",
               "tags": [
                 "g:questions",
-                "g:olema-present"
+                "g:olema-present",
+                "t:personal-data"
               ],
               "words": [
                 "jah",
@@ -1953,7 +1968,8 @@ export const content = {
               "hint": "are (one friend)",
               "tags": [
                 "g:questions",
-                "g:word-order-v2"
+                "g:word-order-v2",
+                "t:daily-routine"
               ],
               "words": [
                 "sina",
@@ -2091,7 +2107,8 @@ export const content = {
               "hint": "where",
               "tags": [
                 "g:questions",
-                "g:word-order-v2"
+                "g:word-order-v2",
+                "t:transport-directions"
               ],
               "words": [
                 "kus",
@@ -2107,7 +2124,8 @@ export const content = {
               "hint": "there",
               "tags": [
                 "g:word-order-v2",
-                "g:olema-present"
+                "g:olema-present",
+                "t:transport-directions"
               ],
               "words": [
                 "tualett",
@@ -2125,7 +2143,8 @@ export const content = {
               "hint": "are (one friend)",
               "tags": [
                 "g:questions",
-                "g:word-order-v2"
+                "g:word-order-v2",
+                "t:personal-data"
               ],
               "words": [
                 "kus",
@@ -2158,7 +2177,8 @@ export const content = {
               "hint": "when",
               "tags": [
                 "g:questions",
-                "g:word-order-v2"
+                "g:word-order-v2",
+                "t:work-study"
               ],
               "words": [
                 "millal",
@@ -2174,7 +2194,8 @@ export const content = {
               "hint": "tomorrow",
               "tags": [
                 "g:word-order-v2",
-                "g:olema-present"
+                "g:olema-present",
+                "t:work-study"
               ],
               "words": [
                 "eksam",
@@ -2192,7 +2213,8 @@ export const content = {
               "hint": "is",
               "tags": [
                 "g:word-order-v2",
-                "g:olema-present"
+                "g:olema-present",
+                "t:work-study"
               ],
               "words": [
                 "homme",
@@ -2250,7 +2272,8 @@ export const content = {
               "en": "1, 2, 3",
               "tags": [
                 "t:numbers-prices",
-                "t:personal-data"
+                "t:personal-data",
+                "g:sounds-alphabet"
               ],
               "words": [
                 "üks",
@@ -2266,7 +2289,8 @@ export const content = {
               "strict": true,
               "tags": [
                 "t:numbers-prices",
-                "t:personal-data"
+                "t:personal-data",
+                "g:sound-length"
               ],
               "words": [
                 "neli",
@@ -2280,7 +2304,8 @@ export const content = {
               "en": "7, 8",
               "tags": [
                 "t:numbers-prices",
-                "t:personal-data"
+                "t:personal-data",
+                "g:sounds-alphabet"
               ],
               "words": [
                 "seitse",
@@ -2293,7 +2318,8 @@ export const content = {
               "en": "9, 10",
               "tags": [
                 "t:numbers-prices",
-                "t:personal-data"
+                "t:personal-data",
+                "g:sound-length"
               ],
               "words": [
                 "üheksa",
@@ -2330,7 +2356,8 @@ export const content = {
               "hint": "zero",
               "tags": [
                 "t:personal-data",
-                "t:numbers-prices"
+                "t:numbers-prices",
+                "g:olema-present"
               ],
               "words": [
                 "mina",
@@ -2373,7 +2400,8 @@ export const content = {
               "hint": "six",
               "tags": [
                 "t:personal-data",
-                "t:numbers-prices"
+                "t:numbers-prices",
+                "g:olema-present"
               ],
               "words": [
                 "tema",
@@ -2671,7 +2699,8 @@ export const content = {
               "hint": "live (polite)",
               "tags": [
                 "g:verb-present-regular",
-                "g:formal-informal-address"
+                "g:formal-informal-address",
+                "t:personal-data"
               ],
               "words": [
                 "kas",
@@ -2933,7 +2962,8 @@ export const content = {
               "hint": "speak (after ei)",
               "tags": [
                 "g:negation",
-                "g:irregular-verb-forms"
+                "g:irregular-verb-forms",
+                "t:not-understanding"
               ],
               "words": [
                 "tema",
@@ -3027,7 +3057,8 @@ export const content = {
               "hint": "go (one friend)",
               "tags": [
                 "g:irregular-verb-forms",
-                "g:questions"
+                "g:questions",
+                "t:daily-routine"
               ],
               "words": [
                 "kuhu",
@@ -3275,7 +3306,8 @@ export const content = {
               "hint": "go! (one friend)",
               "tags": [
                 "g:imperative",
-                "g:irregular-verb-forms"
+                "g:irregular-verb-forms",
+                "t:daily-routine"
               ],
               "words": [
                 "minema",
@@ -3443,7 +3475,8 @@ export const content = {
               "hint": "book",
               "tags": [
                 "g:noun-forms-basic",
-                "g:olema-present"
+                "g:olema-present",
+                "t:home"
               ],
               "words": [
                 "see",
@@ -3462,7 +3495,8 @@ export const content = {
               "hint": "books",
               "tags": [
                 "g:plural-nominative",
-                "g:noun-forms-basic"
+                "g:noun-forms-basic",
+                "t:home"
               ],
               "words": [
                 "see",
@@ -3480,7 +3514,8 @@ export const content = {
               "hint": "these",
               "tags": [
                 "g:plural-nominative",
-                "g:questions"
+                "g:questions",
+                "t:home"
               ],
               "words": [
                 "mis",
@@ -3497,7 +3532,8 @@ export const content = {
               "hint": "books",
               "tags": [
                 "g:plural-nominative",
-                "g:questions"
+                "g:questions",
+                "t:home"
               ],
               "words": [
                 "kas",
@@ -3517,7 +3553,8 @@ export const content = {
               "hint": "bags",
               "tags": [
                 "g:plural-nominative",
-                "g:noun-forms-basic"
+                "g:noun-forms-basic",
+                "t:home"
               ],
               "words": [
                 "kott",
@@ -3535,7 +3572,8 @@ export const content = {
               "hint": "keys",
               "tags": [
                 "g:plural-nominative",
-                "g:noun-forms-basic"
+                "g:noun-forms-basic",
+                "t:home"
               ],
               "words": [
                 "kus",
@@ -3552,7 +3590,8 @@ export const content = {
               "hint": "keys",
               "tags": [
                 "g:plural-nominative",
-                "g:word-order-v2"
+                "g:word-order-v2",
+                "t:home"
               ],
               "words": [
                 "võti",
@@ -3736,7 +3775,8 @@ export const content = {
               "hint": "new",
               "tags": [
                 "g:adjectives-basic",
-                "g:questions"
+                "g:questions",
+                "t:shopping"
               ],
               "words": [
                 "kas",
@@ -3756,7 +3796,8 @@ export const content = {
               "hint": "new (plural)",
               "tags": [
                 "g:adjectives-basic",
-                "g:plural-nominative"
+                "g:plural-nominative",
+                "t:shopping"
               ],
               "words": [
                 "see",
@@ -3810,7 +3851,8 @@ export const content = {
               "hint": "big (plural)",
               "tags": [
                 "g:adjectives-basic",
-                "g:plural-nominative"
+                "g:plural-nominative",
+                "t:shopping"
               ],
               "words": [
                 "kott",
@@ -3830,7 +3872,8 @@ export const content = {
               "hint": "beautiful (plural)",
               "tags": [
                 "g:adjectives-basic",
-                "g:plural-nominative"
+                "g:plural-nominative",
+                "t:shopping"
               ],
               "words": [
                 "ilus",
@@ -4967,7 +5010,8 @@ export const content = {
               "et": "Kaasa, palun.",
               "en": "To go, please.",
               "tags": [
-                "t:food-drink"
+                "t:food-drink",
+                "g:sound-length"
               ],
               "words": [
                 "kaasa",
@@ -4984,7 +5028,8 @@ export const content = {
               "hint": "with me",
               "tags": [
                 "g:comitative-abessive",
-                "g:imperative"
+                "g:imperative",
+                "t:daily-routine"
               ],
               "words": [
                 "tulema",
@@ -5018,7 +5063,8 @@ export const content = {
               "hint": "check",
               "tags": [
                 "t:food-drink",
-                "t:numbers-prices"
+                "t:numbers-prices",
+                "g:noun-forms-basic"
               ],
               "words": [
                 "arve",
@@ -5569,7 +5615,8 @@ export const content = {
               "hint": "have to",
               "tags": [
                 "g:modal-verbs",
-                "g:negation"
+                "g:negation",
+                "t:daily-routine"
               ],
               "words": [
                 "sina",
@@ -5683,7 +5730,8 @@ export const content = {
               "tags": [
                 "g:infinitives",
                 "g:modal-verbs",
-                "g:negation"
+                "g:negation",
+                "t:phone-messages"
               ],
               "words": [
                 "mina",
@@ -5704,7 +5752,8 @@ export const content = {
               "tags": [
                 "g:infinitives",
                 "g:modal-verbs",
-                "g:questions"
+                "g:questions",
+                "t:social"
               ],
               "words": [
                 "kas",
@@ -5723,7 +5772,8 @@ export const content = {
               "tags": [
                 "g:infinitives",
                 "g:modal-verbs",
-                "g:questions"
+                "g:questions",
+                "t:social"
               ],
               "words": [
                 "kas",
@@ -6002,7 +6052,8 @@ export const content = {
               "cloze": "Hetk",
               "hint": "moment",
               "tags": [
-                "t:phone-messages"
+                "t:phone-messages",
+                "g:noun-forms-basic"
               ],
               "words": [
                 "hetk",
@@ -6236,7 +6287,8 @@ export const content = {
               "hint": "whose",
               "tags": [
                 "g:genitive-possession",
-                "g:questions"
+                "g:questions",
+                "t:home"
               ],
               "words": [
                 "kes",
@@ -6254,7 +6306,8 @@ export const content = {
               "cloze": "Omari",
               "hint": "Omar's",
               "tags": [
-                "g:genitive-possession"
+                "g:genitive-possession",
+                "t:home"
               ],
               "words": [
                 "see",
@@ -6270,7 +6323,8 @@ export const content = {
               "cloze": "oma",
               "hint": "own",
               "tags": [
-                "g:genitive-possession"
+                "g:genitive-possession",
+                "t:home"
               ],
               "words": [
                 "see",
@@ -6591,7 +6645,8 @@ export const content = {
               "hint": "where from",
               "tags": [
                 "g:inner-place-cases",
-                "g:questions"
+                "g:questions",
+                "t:transport-directions"
               ],
               "words": [
                 "kust",
@@ -6922,7 +6977,8 @@ export const content = {
               "hint": "the door",
               "tags": [
                 "g:place-words",
-                "g:genitive-possession"
+                "g:genitive-possession",
+                "t:home"
               ],
               "words": [
                 "mina",
@@ -6941,7 +6997,8 @@ export const content = {
               "hint": "me",
               "tags": [
                 "g:place-words",
-                "g:pronouns"
+                "g:pronouns",
+                "t:family-people"
               ],
               "words": [
                 "tema",
@@ -7700,7 +7757,8 @@ export const content = {
               "tags": [
                 "g:having-adessive",
                 "g:negation",
-                "g:partitive-uses"
+                "g:partitive-uses",
+                "t:transport-directions"
               ],
               "words": [
                 "mina",
@@ -7760,7 +7818,8 @@ export const content = {
               "hint": "who (has)",
               "tags": [
                 "g:having-adessive",
-                "g:questions"
+                "g:questions",
+                "t:home"
               ],
               "words": [
                 "kes",
@@ -7856,7 +7915,8 @@ export const content = {
               "tags": [
                 "g:pronoun-object-allative",
                 "g:modal-verbs",
-                "g:questions"
+                "g:questions",
+                "t:social"
               ],
               "words": [
                 "kas",
@@ -7912,7 +7972,8 @@ export const content = {
               "hint": "me",
               "tags": [
                 "g:pronoun-object-allative",
-                "g:imperative"
+                "g:imperative",
+                "t:family-people"
               ],
               "words": [
                 "kuulama",
@@ -7928,7 +7989,8 @@ export const content = {
               "hint": "you (object, several)",
               "tags": [
                 "g:pronoun-object-allative",
-                "g:formal-informal-address"
+                "g:formal-informal-address",
+                "t:free-time"
               ],
               "words": [
                 "meie",
@@ -7946,7 +8008,8 @@ export const content = {
               "hint": "to me",
               "tags": [
                 "g:pronoun-object-allative",
-                "g:imperative"
+                "g:imperative",
+                "t:work-study"
               ],
               "words": [
                 "andma",
@@ -8075,7 +8138,8 @@ export const content = {
               "hint": "to Omar",
               "tags": [
                 "g:outer-place-cases",
-                "g:imperative"
+                "g:imperative",
+                "t:family-people"
               ],
               "words": [
                 "andma",
@@ -8488,7 +8552,8 @@ export const content = {
               "tags": [
                 "g:liking",
                 "g:questions",
-                "g:formal-informal-address"
+                "g:formal-informal-address",
+                "t:social"
               ],
               "words": [
                 "kas",
@@ -8505,7 +8570,8 @@ export const content = {
               "cloze": "meeldib",
               "hint": "like(s)",
               "tags": [
-                "g:liking"
+                "g:liking",
+                "t:social"
               ],
               "words": [
                 "jah",
@@ -8672,7 +8738,8 @@ export const content = {
               "cloze": "meel",
               "hint": "mind (glad)",
               "tags": [
-                "g:feelings-states"
+                "g:feelings-states",
+                "t:social"
               ],
               "words": [
                 "mina",
@@ -8847,7 +8914,8 @@ export const content = {
               "en": "Get well soon!",
               "tags": [
                 "t:health",
-                "t:social"
+                "t:social",
+                "g:partitive-uses"
               ],
               "words": [
                 "paranemine"
@@ -9675,7 +9743,7 @@ export const content = {
               "tags": [
                 "g:questions",
                 "g:time-expressions-cases",
-                "t:culture-events"
+                "t:free-time"
               ],
               "words": [
                 "millal",
@@ -9693,7 +9761,7 @@ export const content = {
               "tags": [
                 "g:time-expressions-cases",
                 "g:clock-days-months",
-                "t:culture-events"
+                "t:free-time"
               ],
               "words": [
                 "kontsert",
@@ -9792,7 +9860,8 @@ export const content = {
               "tags": [
                 "g:time-expressions-cases",
                 "g:word-order-v2",
-                "g:outer-place-cases"
+                "g:outer-place-cases",
+                "t:shopping"
               ],
               "words": [
                 "laupäev",
@@ -10163,7 +10232,7 @@ export const content = {
               "tags": [
                 "g:ordinals-dates",
                 "g:questions",
-                "t:culture-events"
+                "t:free-time"
               ],
               "words": [
                 "mitmes",
@@ -10182,7 +10251,7 @@ export const content = {
               "tags": [
                 "g:ordinals-dates",
                 "g:time-expressions-cases",
-                "t:culture-events"
+                "t:free-time"
               ],
               "words": [
                 "kontsert",
@@ -10200,7 +10269,8 @@ export const content = {
               "hint": "luck",
               "tags": [
                 "t:holidays",
-                "t:social"
+                "t:social",
+                "g:partitive-uses"
               ],
               "words": [
                 "palju",
@@ -10275,7 +10345,8 @@ export const content = {
               "note": "A set phrase. Learn it whole.",
               "tags": [
                 "t:holidays",
-                "t:social"
+                "t:social",
+                "g:partitive-uses"
               ],
               "words": [
                 "hea",
@@ -10291,7 +10362,8 @@ export const content = {
               "hint": "year",
               "tags": [
                 "t:holidays",
-                "t:social"
+                "t:social",
+                "g:partitive-uses"
               ],
               "words": [
                 "hea",
@@ -10748,7 +10820,8 @@ export const content = {
               "tags": [
                 "g:future-with-present",
                 "g:time-expressions-cases",
-                "g:word-order-v2"
+                "g:word-order-v2",
+                "t:personal-data"
               ],
               "words": [
                 "järgmine",
@@ -10948,7 +11021,8 @@ export const content = {
               "tags": [
                 "g:simple-past",
                 "g:partitive-uses",
-                "g:inner-place-cases"
+                "g:inner-place-cases",
+                "t:personal-data"
               ],
               "words": [
                 "nemad",
@@ -11483,7 +11557,8 @@ export const content = {
               "cloze": "Kallis",
               "hint": "dear",
               "tags": [
-                "t:writing"
+                "t:writing",
+                "g:adjectives-basic"
               ],
               "words": [
                 "kallis",
@@ -11555,7 +11630,8 @@ export const content = {
               "hint": "see you (until we meet)",
               "tags": [
                 "t:writing",
-                "t:greetings"
+                "t:greetings",
+                "g:sounds-alphabet"
               ],
               "words": [
                 "kohtumine"

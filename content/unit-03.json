@@ -46,7 +46,7 @@
           "cloze": "olete",
           "hint": "are (polite)",
           "strict": true,
-          "tags": ["g:questions", "g:formal-informal-address"],
+          "tags": ["g:questions", "g:formal-informal-address", "t:personal-data"],
           "words": ["kas", "teie", "olema", "tudeng"]
         },
         {
@@ -57,7 +57,7 @@
           "cloze": "olen",
           "hint": "am",
           "strict": true,
-          "tags": ["g:questions", "g:olema-present"],
+          "tags": ["g:questions", "g:olema-present", "t:personal-data"],
           "words": ["jah", "olema"]
         },
         {
@@ -97,7 +97,7 @@
           "en": "Yes, it is.",
           "note": "The answer repeats the verb from the question.",
           "strict": true,
-          "tags": ["g:questions", "g:olema-present"],
+          "tags": ["g:questions", "g:olema-present", "t:social"],
           "words": ["jah", "olema"]
         },
         {
@@ -115,7 +115,7 @@
           "en": "Is this your phone? (to a friend)",
           "cloze": "sinu",
           "hint": "your (one friend)",
-          "tags": ["g:questions", "g:formal-informal-address"],
+          "tags": ["g:questions", "g:formal-informal-address", "t:personal-data"],
           "words": ["kas", "see", "olema", "sina", "telefon"]
         },
         {
@@ -124,7 +124,7 @@
           "en": "Is this your bag? (polite)",
           "cloze": "teie",
           "hint": "your (polite)",
-          "tags": ["g:questions", "g:formal-informal-address"],
+          "tags": ["g:questions", "g:formal-informal-address", "t:personal-data"],
           "words": ["kas", "see", "olema", "teie", "kott"]
         },
         {
@@ -133,7 +133,7 @@
           "en": "Yes, that's my bag.",
           "cloze": "kott",
           "hint": "bag",
-          "tags": ["g:questions", "g:olema-present"],
+          "tags": ["g:questions", "g:olema-present", "t:personal-data"],
           "words": ["jah", "see", "olema", "mina", "kott"]
         },
         {
@@ -145,7 +145,7 @@
           "cloze": "Oled",
           "hint": "are (one friend)",
           "strict": true,
-          "tags": ["g:questions", "g:word-order-v2"],
+          "tags": ["g:questions", "g:word-order-v2", "t:daily-routine"],
           "words": ["sina", "olema", "valmis"]
         }
       ],
@@ -229,7 +229,7 @@
           "en": "Where is the restroom?",
           "cloze": "Kus",
           "hint": "where",
-          "tags": ["g:questions", "g:word-order-v2"],
+          "tags": ["g:questions", "g:word-order-v2", "t:transport-directions"],
           "words": ["kus", "olema", "tualett"]
         },
         {
@@ -238,7 +238,7 @@
           "en": "The restroom is over there.",
           "cloze": "seal",
           "hint": "there",
-          "tags": ["g:word-order-v2", "g:olema-present"],
+          "tags": ["g:word-order-v2", "g:olema-present", "t:transport-directions"],
           "words": ["tualett", "olema", "seal"]
         },
         {
@@ -249,7 +249,7 @@
           "cloze": "oled",
           "hint": "are (one friend)",
           "strict": true,
-          "tags": ["g:questions", "g:word-order-v2"],
+          "tags": ["g:questions", "g:word-order-v2", "t:personal-data"],
           "words": ["kus", "sina", "olema"]
         },
         {
@@ -268,7 +268,7 @@
           "en": "When is the exam?",
           "cloze": "Millal",
           "hint": "when",
-          "tags": ["g:questions", "g:word-order-v2"],
+          "tags": ["g:questions", "g:word-order-v2", "t:work-study"],
           "words": ["millal", "olema", "eksam"]
         },
         {
@@ -277,7 +277,7 @@
           "en": "The exam is tomorrow.",
           "cloze": "homme",
           "hint": "tomorrow",
-          "tags": ["g:word-order-v2", "g:olema-present"],
+          "tags": ["g:word-order-v2", "g:olema-present", "t:work-study"],
           "words": ["eksam", "olema", "homme"]
         },
         {
@@ -288,7 +288,7 @@
           "cloze": "on",
           "hint": "is",
           "strict": true,
-          "tags": ["g:word-order-v2", "g:olema-present"],
+          "tags": ["g:word-order-v2", "g:olema-present", "t:work-study"],
           "words": ["homme", "olema", "eksam"]
         }
       ],
@@ -327,7 +327,7 @@
           "id": "u05-1-01",
           "et": "üks, kaks, kolm",
           "en": "1, 2, 3",
-          "tags": ["t:numbers-prices", "t:personal-data"],
+          "tags": ["t:numbers-prices", "t:personal-data", "g:sounds-alphabet"],
           "words": ["üks", "kaks", "kolm"]
         },
         {
@@ -336,21 +336,21 @@
           "en": "4, 5, 6",
           "note": "kuus (six) has a long u; kus (where) has a short one.",
           "strict": true,
-          "tags": ["t:numbers-prices", "t:personal-data"],
+          "tags": ["t:numbers-prices", "t:personal-data", "g:sound-length"],
           "words": ["neli", "viis", "kuus"]
         },
         {
           "id": "u05-1-03",
           "et": "seitse, kaheksa",
           "en": "7, 8",
-          "tags": ["t:numbers-prices", "t:personal-data"],
+          "tags": ["t:numbers-prices", "t:personal-data", "g:sounds-alphabet"],
           "words": ["seitse", "kaheksa"]
         },
         {
           "id": "u05-1-04",
           "et": "üheksa, kümme",
           "en": "9, 10",
-          "tags": ["t:numbers-prices", "t:personal-data"],
+          "tags": ["t:numbers-prices", "t:personal-data", "g:sound-length"],
           "words": ["üheksa", "kümme"]
         },
         {
@@ -371,7 +371,7 @@
           "note": "Say a phone number one digit at a time.",
           "cloze": "null",
           "hint": "zero",
-          "tags": ["t:personal-data", "t:numbers-prices"],
+          "tags": ["t:personal-data", "t:numbers-prices", "g:olema-present"],
           "words": [
             "mina",
             "number",
@@ -403,7 +403,7 @@
           "cloze": "kuus",
           "hint": "six",
           "strict": true,
-          "tags": ["t:personal-data", "t:numbers-prices"],
+          "tags": ["t:personal-data", "t:numbers-prices", "g:olema-present"],
           "words": ["tema", "olema", "kuus", "aasta", "vana"]
         },
         {

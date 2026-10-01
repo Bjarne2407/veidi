@@ -447,7 +447,7 @@
           "id": "d02-05",
           "et": "Kaasa, palun.",
           "en": "To go, please.",
-          "tags": ["t:food-drink"],
+          "tags": ["t:food-drink", "g:sound-length"],
           "words": ["kaasa", "palun"]
         },
         {
@@ -458,7 +458,7 @@
           "cloze": "minuga",
           "hint": "with me",
           "strict": true,
-          "tags": ["g:comitative-abessive", "g:imperative"],
+          "tags": ["g:comitative-abessive", "g:imperative", "t:daily-routine"],
           "words": ["tulema", "mina"]
         },
         {
@@ -478,7 +478,7 @@
           "en": "The check, please.",
           "cloze": "Arve",
           "hint": "check",
-          "tags": ["t:food-drink", "t:numbers-prices"],
+          "tags": ["t:food-drink", "t:numbers-prices", "g:noun-forms-basic"],
           "words": ["arve", "palun"]
         },
         {

@@ -150,7 +150,7 @@
           "cloze": "teile",
           "hint": "to you (polite)",
           "strict": true,
-          "tags": ["g:liking", "g:questions", "g:formal-informal-address"],
+          "tags": ["g:liking", "g:questions", "g:formal-informal-address", "t:social"],
           "words": ["kas", "teie", "meeldima", "Eesti"]
         },
         {
@@ -160,7 +160,7 @@
           "note": "The short answer repeats the verb, as with Jah, on.",
           "cloze": "meeldib",
           "hint": "like(s)",
-          "tags": ["g:liking"],
+          "tags": ["g:liking", "t:social"],
           "words": ["jah", "meeldima"]
         },
         {
@@ -262,7 +262,7 @@
           "note": "A set phrase: literally, on me is a good mind.",
           "cloze": "meel",
           "hint": "mind (glad)",
-          "tags": ["g:feelings-states"],
+          "tags": ["g:feelings-states", "t:social"],
           "words": ["mina", "olema", "hea", "meel"]
         },
         {
@@ -358,7 +358,7 @@
           "id": "c10-2-15",
           "et": "Paranemist!",
           "en": "Get well soon!",
-          "tags": ["t:health", "t:social"],
+          "tags": ["t:health", "t:social", "g:partitive-uses"],
           "words": ["paranemine"]
         }
       ],

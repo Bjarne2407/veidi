@@ -234,7 +234,7 @@
           "note": "ei pea = don't have to, not mustn't.",
           "cloze": "pea",
           "hint": "have to",
-          "tags": ["g:modal-verbs", "g:negation"],
+          "tags": ["g:modal-verbs", "g:negation", "t:daily-routine"],
           "words": ["sina", "ei", "pidama", "ootama"]
         },
         {
@@ -297,7 +297,7 @@
           "cloze": "tulla",
           "hint": "to come",
           "strict": true,
-          "tags": ["g:infinitives", "g:modal-verbs", "g:negation"],
+          "tags": ["g:infinitives", "g:modal-verbs", "g:negation", "t:phone-messages"],
           "words": ["mina", "ei", "saama", "täna", "tulema"]
         },
         {
@@ -308,7 +308,7 @@
           "cloze": "aidata",
           "hint": "to help",
           "strict": true,
-          "tags": ["g:infinitives", "g:modal-verbs", "g:questions"],
+          "tags": ["g:infinitives", "g:modal-verbs", "g:questions", "t:social"],
           "words": ["kas", "mina", "saama", "aitama"]
         },
         {
@@ -318,7 +318,7 @@
           "note": "võima = may. istuma, istuda.",
           "cloze": "võin",
           "hint": "may",
-          "tags": ["g:infinitives", "g:modal-verbs", "g:questions"],
+          "tags": ["g:infinitives", "g:modal-verbs", "g:questions", "t:social"],
           "words": ["kas", "mina", "võima", "siin", "istuma"]
         },
         {
@@ -478,7 +478,7 @@
           "note": "What people say on the phone before they pass it on.",
           "cloze": "Hetk",
           "hint": "moment",
-          "tags": ["t:phone-messages"],
+          "tags": ["t:phone-messages", "g:noun-forms-basic"],
           "words": ["hetk", "palun"]
         },
         {

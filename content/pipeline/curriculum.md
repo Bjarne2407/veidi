@@ -9,7 +9,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 ## Unit 1: Hello and how Estonian sounds (A1)
 
 - Goal: You can read Estonian words aloud, greet someone and hear short, long and overlong sounds.
-- Topics: t-greetings, t-not-understanding
+- Topics: t-greetings, t-survival, t-not-understanding
 - Grammar: g-sounds-alphabet, g-sound-length, g-no-articles-gender
 - Vocabulary: Greetings for the time of day, thanks, sorry, please, yes and no, and the words for asking someone to repeat.
 - Situation idea: Arriving at a hostel reception and saying hello, then asking the receptionist to say it again more slowly.
@@ -17,7 +17,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 ## Unit 2: Who I am and who you are (A1)
 
 - Goal: You can say who you are, where you come from and address one person or several politely.
-- Topics: t-greetings, t-personal-data
+- Topics: t-greetings, t-personal-data, t-social
 - Grammar: g-pronouns, g-formal-informal-address, g-olema-present
 - Vocabulary: Names, countries and nationalities, jobs, the pronouns, and the you forms for friends and strangers.
 - Situation idea: Meeting a new classmate and then a teacher on the first day of a course.
@@ -222,12 +222,12 @@ units:
     level: A1
     title: Hello and how Estonian sounds
     grammar: [g-sounds-alphabet, g-sound-length, g-no-articles-gender]
-    topics: [t-greetings, t-not-understanding]
+    topics: [t-greetings, t-survival, t-not-understanding]
   - unit: 2
     level: A1
     title: Who I am and who you are
     grammar: [g-pronouns, g-formal-informal-address, g-olema-present]
-    topics: [t-greetings, t-personal-data]
+    topics: [t-greetings, t-personal-data, t-social]
   - unit: 3
     level: A1
     title: Asking and answering
