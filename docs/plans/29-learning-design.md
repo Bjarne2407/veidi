@@ -17,8 +17,8 @@ A deep check, asked by Bjarne on 2026-10-01, of two things:
 ## Owns
 
 `docs/audits/2026-10-01-learning-design.md` (the report),
-`scripts/simulate-learner.ts` (the simulation, pure, uses `src/domain`)
-and its entry line in `knip.json` (`"scripts/simulate-learner.ts"` in
+`scripts/simulate-learner.ts` (the simulation, pure, uses `src/domain`),
+its test `scripts/simulate-learner.test.ts`, and the script's entry line in `knip.json` (`"scripts/simulate-learner.ts"` in
 `entry`, nothing else in that file),
 `src/domain/planner.ts` and `src/domain/planner*.test.ts`, and the P4 row
 in `docs/decisions.md` if the planner changes. UI for a choice on home
@@ -46,19 +46,30 @@ in `docs/decisions.md` if the planner changes. UI for a choice on home
    across units. Findings ranked, each with the unit and item ids. No
    content edits → verify: the report has a section per unit.
 3. Backlog simulation: `scripts/simulate-learner.ts` replays synthetic
-   learners for 12 weeks through the real planner and SRS. Profiles are
-   accuracy (70/85/95%) × seconds per answer (fast 5 s, typical 9 s,
-   slow 15 s; the time per answer feeds the event times, so
-   `secPerReview` and `estimateLessonMs` see it) × schedule (10 minutes
-   every day, and with gaps: 2 days off every week). Fixed inputs: every
+   learners for 12 weeks through the real reducer, planner and SRS.
+   Profiles are accuracy (70/85/95%) × seconds per answer (fast 5 s,
+   typical 9 s, slow 15 s) × schedule (10 minutes every day, and with
+   gaps: 2 days off every week). Each answer event carries `data.ms` =
+   the profile's seconds × 1000 and its `at` advances by the same amount
+   (`secPerReview` reads `recentAnswerMs`, filled from `data.ms`), and
+   each session logs `time` events (`ref: "session"`, `data.ms` =
+   elapsed) the way `src/client/session-controller.ts` does, so
+   `practiceMs` and `dailyCapacity` see real minutes. Fixed inputs: every
    session starts at 19:00 local with `offsetMin` 180 (Tallinn summer
    time), so the 4 am day key never moves; accuracy draws use a seeded
    PRNG in the script (a fixed seed, printed); `src/domain` stays pure.
    It prints the inputs, then per profile and day: due cards, reviews
    done, new lessons started, and per profile the longest run of days
-   without a new lesson while lessons remain → verify: it runs with
-   `pnpm tsx scripts/simulate-learner.ts`, deterministic (same output
-   twice, compare with `diff`), inputs and numbers in the report.
+   without a new lesson while lessons remain. The gap counter is its own
+   exported function with a test in `scripts/simulate-learner.test.ts`
+   → verify: it runs with `pnpm tsx scripts/simulate-learner.ts`,
+   deterministic (same output twice, compare with `diff`); the output
+   shows per profile on one day `secPerReview` at 5, 9 and 15 s and a
+   `dailyCapacity` that reflects 10 minutes, not the 5-minute floor; a
+   behavior-named test of the gap function on hand-built day lists (7
+   days without a lesson is not starved, 8 is, a day with no due cards
+   still counts, days after the last lesson was started don't count);
+   inputs and numbers in the report.
 4. Decide from steps 1–3. New lessons starve when any profile that
    practises every day goes more than 7 days in a row without a new
    lesson while lessons remain (the bar for this plan; the report also
