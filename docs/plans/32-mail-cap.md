@@ -68,17 +68,17 @@ for Bjarne in the PR body, not a change here.
 
 ## Owns
 
-- `src/server/auth/rate-limit.ts` and `rate-limit.int.test.ts`: the
+- `src/server/auth/rate-limit.ts` and `src/server/auth/rate-limit.int.test.ts`: the
   counter primitive, the HMAC keys, L2 and L4's counters, and the
   `customStorage` that Better Auth's limiter uses.
-- `src/server/auth/proof-of-work.ts` (new) and `proof-of-work.test.ts`
+- `src/server/auth/proof-of-work.ts` (new) and `src/server/auth/proof-of-work.test.ts`
   (new): issue and verify challenges (pure, Web Crypto), plus
-  `proof-of-work.int.test.ts` (new) for the used-challenge row.
-- `src/server/auth/send-budget.ts` (new) and `send-budget.int.test.ts`
+  `src/server/auth/proof-of-work.int.test.ts` (new) for the used-challenge row.
+- `src/server/auth/send-budget.ts` (new) and `src/server/auth/send-budget.int.test.ts`
   (new): L3 and the alert.
-- `src/server/auth/send-gate.ts` (new) and `send-gate.int.test.ts` (new):
+- `src/server/auth/send-gate.ts` (new) and `src/server/auth/send-gate.int.test.ts` (new):
   L0's decision.
-- `src/server/background.ts` (new) and `background.test.ts` (new): the
+- `src/server/background.ts` (new) and `src/server/background.test.ts` (new): the
   background-task handler (`waitUntil` on Workers, tracked promises
   elsewhere, `flushBackground()` for tests).
 - `src/server/auth/index.ts`: the `rateLimit` block (the
@@ -94,7 +94,10 @@ for Bjarne in the PR body, not a change here.
   those expectations only: `src/server/auth/email-otp.int.test.ts`,
   `src/server/auth/index.int.test.ts`, `src/app/api/account/route.int.test.ts`
   (the leftovers case, `rowsNaming()`), `src/server/retention-leftovers.int.test.ts`,
-  `src/server/retention-prune.int.test.ts` (new cases only), and three
+  `src/server/retention-prune.int.test.ts` (new cases only),
+  `src/server/auth/closed-paths.int.test.ts` and
+  `src/app/api/admin/users/[id]/route.int.test.ts` (their `email-otp:`
+  prefix filters on `rate_limit` only), and three
   e2e files: `e2e/delete-account.test.ts` (the second send at :139, its
   `rate_limit` assertions at :140 and :158, and `OTP_COUNTER`),
   `e2e/second-device.test.ts` (the lines before the second send at :55)
@@ -105,7 +108,7 @@ for Bjarne in the PR body, not a change here.
   start with a main-thread fallback), `src/client/proof-of-work.worker.ts`
   (new), `src/client/proof-of-work.test.ts` (new);
   `src/components/save-progress/auth-actions.ts` (`sendCode` and
-  `errorKind` only) and `auth-actions.test.ts` (their cases only).
+  `errorKind` only) and `src/components/save-progress/auth-actions.test.ts` (their cases only).
 - `next.config.ts`: a `worker-src 'self'` directive only, and only if the
   CSP blocks the solver's Worker (step 3), with a case in
   `src/server/security-headers.test.ts`.
@@ -113,13 +116,15 @@ for Bjarne in the PR body, not a change here.
   hour)" parenthetical of L11 only. Plan 33 takes its counter sentence
   from these rows and does not edit them.
 - `src/app/api/export/route.ts`: the comment on line 2 only.
-- `src/app/invite/[code]/route.ts` and `route.int.test.ts` beside it;
+- `src/app/invite/[code]/route.ts` and `src/app/invite/[code]/route.int.test.ts`;
   `src/server/access.ts` (`INVITE_COOKIE` only); `src/server/auth/invite-gate.ts`
-  and `invite-gate.int.test.ts` (the cookie name only).
+  and `src/server/auth/invite-gate.int.test.ts` (the cookie name only).
 - `scripts/content/validate.ts` and `scripts/content/validate.test.ts`.
 - `eslint/veidi-plugin.mjs` (`route-handler-guard` only) and
   `eslint/veidi-plugin.test.ts`.
-- Off limits, other open plans: 30 (`src/server/db/client.ts`,
+## Off limits
+
+- Other open plans: 30 (`src/server/db/client.ts`,
   `src/client/auth-client.ts`, `src/client/sync.ts`,
   `src/client/use-progress.ts`, `src/app/_learner/learner.tsx`,
   `src/app/session/session-entry.tsx`), 31 (`package.json`, the lockfile,
