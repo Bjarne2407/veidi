@@ -125,7 +125,7 @@ describe("prepareLogOut timing and probe", () => {
     expect(out.result).toEqual({ unsent: "unknown" });
   });
 
-  it("probes when a re-read at 0.4 s finds rows with no fetch started: a session gives the counts", async () => {
+  it("returns the counts of a re-read at 0.4 s with no fetch started, and never probes", async () => {
     installQueue(
       vi
         .fn()
@@ -140,38 +140,15 @@ describe("prepareLogOut timing and probe", () => {
         ),
     );
     useFakeTimers();
-    getSession.mockResolvedValue(SESSION);
+    getSession.mockRejectedValue(new TypeError("offline"));
     const server = stubFetch(accepting);
 
     const out = start();
     await vi.advanceTimersByTimeAsync(400);
 
     expect(out.result).toEqual({ unsent: { total: 1, answers: 1 } });
-    expect(getSession).toHaveBeenCalledTimes(1);
+    expect(getSession).not.toHaveBeenCalled();
     expect(server.fn).not.toHaveBeenCalled();
-  });
-
-  it("reports unreachable when a re-read at 0.4 s finds rows with no fetch started and the probe rejects", async () => {
-    installQueue(
-      vi
-        .fn()
-        .mockResolvedValueOnce([])
-        .mockImplementation(
-          () =>
-            new Promise<ProgressEvent[]>((resolve) => {
-              setTimeout(() => {
-                resolve([answer(1)]);
-              }, 400);
-            }),
-        ),
-    );
-    useFakeTimers();
-
-    const out = start();
-    await vi.advanceTimersByTimeAsync(400);
-
-    expect(out.result).toEqual({ unsent: "unreachable" });
-    expect(getSession).toHaveBeenCalledTimes(1);
   });
 
   describe("rows that were read once and then fail to read", () => {

@@ -142,8 +142,9 @@ function countRows(rows: readonly { kind: string }[]): Unsent {
 /**
  * Sends what is pending, then says what is still unsent. Settles within 7.5 s (5 s
  * flush, 0.5 s re-read, 2 s probe) and never throws; clears nothing itself.
- * The server is probed whenever rows are left (or unreadable) and the last request
- * got no response, so a device that is offline never reaches the dialog.
+ * The server is probed when rows are left (or unreadable) and a request was sent but got
+ * no response, or when the outbox is unreadable and nothing was sent. Counts read with no
+ * request started are returned as they are.
  */
 export async function prepareLogOut(userId: string): Promise<LogOutCheck> {
   // The state of the last wrapped fetch call: no call, still open, a response, or a rejection.
@@ -180,6 +181,8 @@ export async function prepareLogOut(userId: string): Promise<LogOutCheck> {
 
   if (typeof unsent !== "string" && unsent.total === 0) return { unsent };
   if (last.call === "response") return { unsent };
+  // Counts read with nothing sent say nothing about the server: return them as they are.
+  if (last.call === "none" && unsent !== "unknown") return { unsent };
   const probe = await settleWithin(() => authClient.getSession(), PROBE_LIMIT_MS);
   return { unsent: probe.status === "value" ? unsent : "unreachable" };
 }
