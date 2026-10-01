@@ -1,6 +1,6 @@
 // Client helper for the admin leaves: call an /api/admin route and handle a stale sign-in.
 // Returns the response, or null when the browser is being sent to log in again or the
-// request never got an answer (offline), which is logged.
+// request never got an answer (offline). Both of those and any other non-ok status are logged.
 import { ADMIN_REASON_HEADER, ADMIN_REASON_STALE_SIGN_IN } from "@/server/admin/guard-reasons";
 
 export async function sendAdminRequest(
@@ -25,5 +25,6 @@ export async function sendAdminRequest(
     router.push("/save?mode=login");
     return null;
   }
+  if (!res.ok) console.error(`admin request ${method} ${url} failed: status ${res.status}`);
   return res;
 }

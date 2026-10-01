@@ -58,11 +58,32 @@ describe("sendAdminRequest", () => {
     log.mockRestore();
   });
 
-  it("returns a plain 401 without redirecting", async () => {
+  it("returns a plain 401 without redirecting, and logs its status", async () => {
     const res = Response.json({ error: "unauthorized" }, { status: 401 });
     stubFetch(res);
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
     const router = { push: vi.fn() };
     expect(await sendAdminRequest(router, "/api/admin/access", "PUT", {})).toBe(res);
     expect(router.push).not.toHaveBeenCalled();
+    expect(log).toHaveBeenCalledWith("admin request PUT /api/admin/access failed: status 401");
+  });
+
+  it("logs the status, method and url of a non-ok response and still returns it", async () => {
+    const res = Response.json({ error: "conflict" }, { status: 409 });
+    stubFetch(res);
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    expect(await sendAdminRequest({ push: vi.fn() }, "/api/admin/invites/x", "DELETE")).toBe(res);
+    expect(log).toHaveBeenCalledWith(
+      "admin request DELETE /api/admin/invites/x failed: status 409",
+    );
+  });
+
+  it("does not log a stale sign-in or an ok response", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    stubFetch(Response.json({}, { status: 401, headers: { "X-Admin-Reason": "stale_sign_in" } }));
+    await sendAdminRequest({ push: vi.fn() }, "/api/admin/access", "PUT", {});
+    stubFetch(Response.json({ ok: true }));
+    await sendAdminRequest({ push: vi.fn() }, "/api/admin/access", "PUT", {});
+    expect(log).not.toHaveBeenCalled();
   });
 });

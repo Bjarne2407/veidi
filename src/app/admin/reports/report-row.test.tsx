@@ -71,7 +71,12 @@ describe("ReportRow", () => {
     expect(screen.getByText("Resolved")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Mark resolved" })).toBeNull();
     expect(screen.getByText("Tere!").className).toContain("text-ink-2");
-    expect(screen.getByText("tere").className).not.toContain("text-ink");
-    expect(screen.getByText("Typed").className).toContain("text-ink-2");
+    expect(screen.getByRole("listitem").className).toContain("text-ink-2");
+  });
+
+  it("keeps an open report in the normal ink colour", () => {
+    renderRow(open);
+    expect(screen.getByText("Tere!").className).not.toContain("text-ink-2");
+    expect(screen.getByRole("listitem").className).not.toContain("text-ink-2");
   });
 });

@@ -23,6 +23,7 @@ describe("AdminNav", () => {
     nav.pathname = "/admin";
     render(<AdminNav />);
     expect(screen.getByRole("link", { name: "Access" }).getAttribute("aria-current")).toBe("page");
-    expect(screen.getByRole("link", { name: "Access" }).className).toContain("text-ink");
+    expect(screen.getByRole("link", { name: "Access" }).className).toContain("bg-paper-2");
+    expect(screen.getByRole("link", { name: "Users" }).className).not.toContain("bg-paper-2");
   });
 });

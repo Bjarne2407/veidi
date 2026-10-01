@@ -15,7 +15,7 @@ export function InviteActions({ code, revoked }: { code: string; revoked: boolea
     try {
       await navigator.clipboard.writeText(`${window.location.origin}/invite/${code}`);
     } catch (error) {
-      console.error(`copying the invite link for ${code} failed: clipboard refused`, error);
+      console.error(`copying the invite link failed: clipboard refused`, error);
     }
   }
 
