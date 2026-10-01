@@ -7,7 +7,7 @@
       "id": "u06-1",
       "title": "Eleven to a hundred: numbers and prices",
       "situation": "You are at a Saturday market with a few euros in your pocket. You ask what things cost and listen for the numbers in the answer.",
-      "grammar": "<p>You know <i>üks</i> to <i>kümme</i>. Every number up to a hundred is built from those ten words and two endings.</p><p><b>11 to 19</b>: add <b>-teist</b> to the small number. There are no special words like English <i>eleven</i> and <i>twelve</i>.</p><table><tr><td><i>üks<b>teist</b></i></td><td>11</td><td><i>kuus<b>teist</b></i></td><td>16</td></tr><tr><td><i>kaks<b>teist</b></i></td><td>12</td><td><i>seitse<b>teist</b></i></td><td>17</td></tr><tr><td><i>kolm<b>teist</b></i></td><td>13</td><td><i>kaheksa<b>teist</b></i></td><td>18</td></tr><tr><td><i>neli<b>teist</b></i></td><td>14</td><td><i>üheksa<b>teist</b></i></td><td>19</td></tr><tr><td><i>viis<b>teist</b></i></td><td>15</td><td></td><td></td></tr></table><p><b>Tens</b>: add <b>-kümmend</b>. <i>kaks<b>kümmend</b></i> (20), <i>kolm<b>kümmend</b></i> (30), <i>neli<b>kümmend</b></i> (40), <i>viis<b>kümmend</b></i> (50), up to <i>üheksa<b>kümmend</b></i> (90). Watch the spelling: on its own, ten is <i>kümme</i>; as part of a bigger number it is <i>-kümmend</i>.</p><p><b>In between</b>: say the ten, then the small number, as two words. <i>kakskümmend viis</i> is 25, <i>nelikümmend kaks</i> is 42. A hundred is <b>sada</b>.</p><p><b>Prices.</b> The money words are <i>euro</i> and <i>sent</i> (cent). After <i>üks</i> nothing changes: <i>üks euro</i>. After any number from two up, the word changes its ending: <i>kaks euro<b>t</b></i>, <i>viiskümmend sen<b>ti</b></i>. This form is the <b>partitive</b>, and lesson 2 is all about it. You have already met it in <i>kuus aasta<b>t</b> vana</i>.</p><p>To ask a price, say <b>Kui palju see maksab?</b>, how much does it cost. <i>maksma</i> means both to cost and to pay: <i>see maksab</i>, it costs; <i>ma maksan</i>, I pay. In speech the word for cents is often dropped: <i>kaheksa eurot viiskümmend</i>, eight fifty. In writing, Estonian uses a comma: 8,50 €.</p>",
+      "grammar": "<p>You know <i>üks</i> to <i>kümme</i>. Every number up to a hundred is built from those ten words and two endings.</p><p><b>11 to 19</b>: add <b>-teist</b> to the small number. There are no special words like English <i>eleven</i> and <i>twelve</i>.</p><table><tr><td><i>üks<b>teist</b></i></td><td>11</td><td><i>kuus<b>teist</b></i></td><td>16</td></tr><tr><td><i>kaks<b>teist</b></i></td><td>12</td><td><i>seitse<b>teist</b></i></td><td>17</td></tr><tr><td><i>kolm<b>teist</b></i></td><td>13</td><td><i>kaheksa<b>teist</b></i></td><td>18</td></tr><tr><td><i>neli<b>teist</b></i></td><td>14</td><td><i>üheksa<b>teist</b></i></td><td>19</td></tr><tr><td><i>viis<b>teist</b></i></td><td>15</td><td></td><td></td></tr></table><p><b>Tens</b>: add <b>-kümmend</b>. <i>kaks<b>kümmend</b></i> (20), <i>kolm<b>kümmend</b></i> (30), <i>neli<b>kümmend</b></i> (40), <i>viis<b>kümmend</b></i> (50), up to <i>üheksa<b>kümmend</b></i> (90). Watch the spelling: on its own, ten is <i>kümme</i>; as part of a bigger number it is <i>-kümmend</i>.</p><p><b>In between</b>: say the ten, then the small number, as two words. <i>kakskümmend viis</i> is 25, <i>nelikümmend kaks</i> is 42. A hundred is <b>sada</b>.</p><p><b>Prices.</b> The money words are <i>euro</i> and <i>sent</i> (cent). After <i>üks</i> nothing changes: <i>üks euro</i>. After any number from two up, the word changes its ending: <i>kaks euro<b>t</b></i>, <i>viiskümmend sen<b>ti</b></i>. This form is the <b>partitive</b>, and lesson 3 is all about it. You have already met it in <i>kuus aasta<b>t</b> vana</i>.</p><p>To ask a price, say <b>Kui palju see maksab?</b>, how much does it cost. <i>maksma</i> means both to cost and to pay: <i>see maksab</i>, it costs; <i>ma maksan</i>, I pay. In speech the word for cents is often dropped: <i>kaheksa eurot viiskümmend</i>, eight fifty. In writing, Estonian uses a comma: 8,50 €.</p>",
       "sound": {
         "note": "<p>Stress stays on the very first syllable, however long the number gets: <i>KAKS-küm-mend</i>, <i>Ü-hek-sa-teist</i>. Say the rest lightly and quickly. <i>euro</i> starts with <i>e</i> gliding into <i>u</i>, <i>EU-ro</i>, not English <i>yoo-ro</i>.</p><p><b>ö</b> is an <i>e</i> said with rounded lips, with the tongue staying forward. Let the tongue slide back and you get <b>o</b>, and a different word. That is the first pair. The second pair differs only in length: <i>juust</i> (cheese) has a long <i>uu</i>, <i>just</i> (exactly) a short <i>u</i>.</p>",
         "pairs": [
@@ -28,14 +28,6 @@
         ]
       },
       "items": [
-        {
-          "id": "u05-2-01",
-          "et": "üksteist, kaksteist",
-          "en": "11, 12",
-          "note": "üks + teist, kaks + teist.",
-          "tags": ["g:numbers-cardinal", "t:numbers-prices"],
-          "words": ["üksteist", "kaksteist"]
-        },
         {
           "id": "c06-1-01",
           "et": "kolmteist, neliteist, viisteist",
@@ -99,7 +91,7 @@
           "id": "u05-3-01",
           "et": "See maksab kaks eurot.",
           "en": "It costs two euros.",
-          "note": "After kaks, euro becomes eurot. Lesson 2 explains why.",
+          "note": "After kaks, euro becomes eurot. Lesson 3 explains why.",
           "cloze": "eurot",
           "hint": "euros",
           "strict": true,
@@ -146,12 +138,177 @@
           "hint": "in total",
           "tags": ["g:numbers-cardinal", "t:numbers-prices"],
           "words": ["kokku", "kaheksa", "euro", "viiskümmend"]
+        },
+        {
+          "id": "u07-2-07",
+          "et": "Me maksame eraldi.",
+          "en": "We'll pay separately.",
+          "cloze": "eraldi",
+          "hint": "separately",
+          "tags": ["g:verb-present-regular", "t:numbers-prices"],
+          "words": ["meie", "maksma", "eraldi"]
         }
       ],
       "shadow": [
         "Kui palju see maksab? See maksab kaks eurot.",
         "Kokku kaheksa eurot viiskümmend.",
         "kakskümmend viis, kolmkümmend, sada"
+      ]
+    },
+    {
+      "id": "u06-4",
+      "title": "What time is it? Clock and days",
+      "situation": "Your phone is dead and a classmate has no watch either. You ask a stranger the time, then work out with your classmate what day it is and how long until the weekend.",
+      "grammar": "<p><b>11 to 19</b>: add <b>-teist</b> to the small number. There are no special words like English <i>eleven</i> and <i>twelve</i>.</p><table><tr><td><i>üks<b>teist</b></i></td><td>11</td><td><i>kaks<b>teist</b></i></td><td>12</td></tr></table><p>To ask the time, say <i>Mis kell on?</i> <b>kell</b> means a clock or a watch, and it is also the word for <i>o'clock</i>. The answer is literally <i>the clock is three</i>: <i>Kell on kolm.</i></p><p>Half hours work differently from English. Estonian counts <b>toward</b> the next hour. <i>pool kolm</i> is half of the way to three, so <b>2:30</b>. If you know British English, be careful: <i>half three</i> there means 3:30, but <i>pool kolm</i> is 2:30. Quarters follow the same idea:</p><table><tr><td><i>Kell on kaks.</i></td><td>2:00</td></tr><tr><td><i>Kell on veerand kolm.</i></td><td>2:15, a quarter of the way to three</td></tr><tr><td><i>Kell on pool kolm.</i></td><td>2:30, half of the way to three</td></tr><tr><td><i>Kell on kolmveerand kolm.</i></td><td>2:45, three quarters of the way to three</td></tr><tr><td><i>Kell on täpselt kolm.</i></td><td>exactly 3:00</td></tr></table><p>Schedules, stores and tickets use the 24-hour clock, written with a dot: <i>18.00</i>. You say it as a plain number, <i>kell kaheksateist</i>.</p><p>The days of the week all end in <b>päev</b>, day, except Friday. The first four simply count: Monday is the first day, Tuesday the second, and so on.</p><table><tr><td><i>esmaspäev</i></td><td>Monday (the first day)</td></tr><tr><td><i>teisipäev</i></td><td>Tuesday (the second day)</td></tr><tr><td><i>kolmapäev</i></td><td>Wednesday (the third day)</td></tr><tr><td><i>neljapäev</i></td><td>Thursday (the fourth day)</td></tr><tr><td><i>reede</i></td><td>Friday</td></tr><tr><td><i>laupäev</i></td><td>Saturday</td></tr><tr><td><i>pühapäev</i></td><td>Sunday (the holy day)</td></tr></table><p>Days are written with a small letter, unlike English. To ask the day, say <i>Mis päev täna on?</i> Answer with <i>täna</i> (today) or <i>homme</i> (tomorrow): <i>Täna on reede.</i></p>",
+      "sound": {
+        "note": "<p>Stress stays on the very first syllable, however long the number gets: <i>KAKS-küm-mend</i>, <i>Ü-hek-sa-teist</i>. Say the rest lightly and quickly. <i>euro</i> starts with <i>e</i> gliding into <i>u</i>, <i>EU-ro</i>, not English <i>yoo-ro</i>.</p><p><b>ö</b> is an <i>e</i> said with rounded lips, with the tongue staying forward. Let the tongue slide back and you get <b>o</b>, and a different word. That is the first pair. The second pair differs only in length: <i>juust</i> (cheese) has a long <i>uu</i>, <i>just</i> (exactly) a short <i>u</i>.</p>",
+        "pairs": [
+          {
+            "tag": "s:umlaut",
+            "words": [
+              { "et": "töö", "en": "work" },
+              { "et": "too", "en": "bring!" }
+            ]
+          },
+          {
+            "tag": "s:length",
+            "words": [
+              { "et": "juust", "en": "cheese" },
+              { "et": "just", "en": "exactly, just" }
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "u05-2-01",
+          "et": "üksteist, kaksteist",
+          "en": "11, 12",
+          "note": "üks + teist, kaks + teist.",
+          "tags": ["g:numbers-cardinal", "t:numbers-prices"],
+          "words": ["üksteist", "kaksteist"]
+        },
+        {
+          "id": "c11-1-01",
+          "et": "Mis kell on?",
+          "en": "What time is it?",
+          "note": "kell = a clock, a watch, and o'clock.",
+          "cloze": "kell",
+          "hint": "clock (time)",
+          "tags": ["g:clock-days-months", "g:questions", "t:time-calendar"],
+          "words": ["mis", "kell", "olema"]
+        },
+        {
+          "id": "c11-1-02",
+          "et": "Kell on kolm.",
+          "en": "It's three o'clock.",
+          "note": "Literally: the clock is three.",
+          "cloze": "kolm",
+          "hint": "three",
+          "tags": ["g:clock-days-months", "g:numbers-cardinal", "t:time-calendar"],
+          "words": ["kell", "olema", "kolm"]
+        },
+        {
+          "id": "c11-1-03",
+          "et": "Kell on pool kolm.",
+          "en": "It's half past two.",
+          "note": "Half of the way to three: 2:30, not 3:30.",
+          "cloze": "pool",
+          "hint": "half",
+          "strict": true,
+          "tags": ["g:clock-days-months", "t:time-calendar"],
+          "words": ["kell", "olema", "pool", "kolm"]
+        },
+        {
+          "id": "c11-1-04",
+          "et": "Kell on veerand kaheksa.",
+          "en": "It's a quarter past seven.",
+          "note": "A quarter of the way to eight: 7:15.",
+          "cloze": "veerand",
+          "hint": "a quarter",
+          "strict": true,
+          "tags": ["g:clock-days-months", "t:time-calendar"],
+          "words": ["kell", "olema", "veerand", "kaheksa"]
+        },
+        {
+          "id": "c11-1-05",
+          "et": "Kell on kolmveerand kümme.",
+          "en": "It's a quarter to ten.",
+          "note": "Three quarters of the way to ten: 9:45.",
+          "cloze": "kolmveerand",
+          "hint": "three quarters",
+          "strict": true,
+          "tags": ["g:clock-days-months", "t:time-calendar"],
+          "words": ["kell", "olema", "kolmveerand", "kümme"]
+        },
+        {
+          "id": "c11-1-06",
+          "et": "Kell on täpselt kaksteist.",
+          "en": "It's exactly twelve o'clock.",
+          "cloze": "täpselt",
+          "hint": "exactly",
+          "tags": ["g:clock-days-months", "g:numbers-cardinal", "t:time-calendar"],
+          "words": ["kell", "olema", "täpselt", "kaksteist"]
+        },
+        {
+          "id": "c11-1-07",
+          "et": "Kell on juba pool üksteist!",
+          "en": "It's already half past ten!",
+          "cloze": "üksteist",
+          "hint": "eleven",
+          "tags": ["g:clock-days-months", "g:numbers-cardinal", "t:time-calendar"],
+          "words": ["kell", "olema", "juba", "pool", "üksteist"]
+        },
+        {
+          "id": "c11-1-09",
+          "et": "Mis päev täna on?",
+          "en": "What day is it today?",
+          "cloze": "päev",
+          "hint": "day",
+          "tags": ["g:clock-days-months", "g:questions", "t:time-calendar"],
+          "words": ["mis", "päev", "täna", "olema"]
+        },
+        {
+          "id": "c11-1-10",
+          "et": "Täna on esmaspäev.",
+          "en": "Today is Monday.",
+          "note": "Days are written with a small letter.",
+          "cloze": "esmaspäev",
+          "hint": "Monday",
+          "tags": ["g:clock-days-months", "t:time-calendar"],
+          "words": ["täna", "olema", "esmaspäev"]
+        },
+        {
+          "id": "c11-1-11",
+          "et": "Homme on teisipäev.",
+          "en": "Tomorrow is Tuesday.",
+          "cloze": "teisipäev",
+          "hint": "Tuesday",
+          "tags": ["g:clock-days-months", "t:time-calendar"],
+          "words": ["homme", "olema", "teisipäev"]
+        },
+        {
+          "id": "c11-1-12",
+          "et": "Täna on neljapäev, homme on reede.",
+          "en": "Today is Thursday, tomorrow is Friday.",
+          "cloze": "reede",
+          "hint": "Friday",
+          "tags": ["g:clock-days-months", "t:time-calendar"],
+          "words": ["täna", "olema", "neljapäev", "homme", "reede"]
+        },
+        {
+          "id": "c11-1-13",
+          "et": "Laupäev ja pühapäev on vabad päevad.",
+          "en": "Saturday and Sunday are days off.",
+          "cloze": "pühapäev",
+          "hint": "Sunday",
+          "tags": ["g:clock-days-months", "g:plural-nominative", "t:time-calendar"],
+          "words": ["laupäev", "ja", "pühapäev", "olema", "vaba", "päev"]
+        }
+      ],
+      "shadow": [
+        "Mis kell on? Kell on pool kolm.",
+        "Mis päev täna on? Täna on neljapäev, homme on reede."
       ]
     },
     {
@@ -425,15 +582,6 @@
           "words": ["mina", "maksma", "kaart"]
         },
         {
-          "id": "u07-2-07",
-          "et": "Me maksame eraldi.",
-          "en": "We'll pay separately.",
-          "cloze": "eraldi",
-          "hint": "separately",
-          "tags": ["g:verb-present-regular", "t:numbers-prices"],
-          "words": ["meie", "maksma", "eraldi"]
-        },
-        {
           "id": "d02-04",
           "et": "Siin või kaasa?",
           "en": "For here or to go?",
@@ -447,7 +595,7 @@
           "id": "d02-05",
           "et": "Kaasa, palun.",
           "en": "To go, please.",
-          "tags": ["t:food-drink"],
+          "tags": ["t:food-drink", "g:sound-length"],
           "words": ["kaasa", "palun"]
         },
         {
@@ -458,7 +606,7 @@
           "cloze": "minuga",
           "hint": "with me",
           "strict": true,
-          "tags": ["g:comitative-abessive", "g:imperative"],
+          "tags": ["g:comitative-abessive", "g:imperative", "t:daily-routine"],
           "words": ["tulema", "mina"]
         },
         {
@@ -478,7 +626,7 @@
           "en": "The check, please.",
           "cloze": "Arve",
           "hint": "check",
-          "tags": ["t:food-drink", "t:numbers-prices"],
+          "tags": ["t:food-drink", "t:numbers-prices", "g:noun-forms-basic"],
           "words": ["arve", "palun"]
         },
         {

@@ -41,7 +41,7 @@
           "en": "I am",
           "alt": ["mina olen"],
           "strict": true,
-          "tags": ["g:olema-present", "g:pronouns"],
+          "tags": ["g:olema-present", "g:pronouns", "t:personal-data"],
           "words": ["mina", "olema"]
         },
         {
@@ -50,7 +50,7 @@
           "en": "you are (one friend)",
           "alt": ["sina oled"],
           "strict": true,
-          "tags": ["g:olema-present", "g:pronouns"],
+          "tags": ["g:olema-present", "g:pronouns", "t:personal-data"],
           "words": ["sina", "olema"]
         },
         {
@@ -60,7 +60,7 @@
           "alt": ["tema on"],
           "note": "One word for he and she.",
           "strict": true,
-          "tags": ["g:olema-present", "g:pronouns"],
+          "tags": ["g:olema-present", "g:pronouns", "t:personal-data"],
           "words": ["tema", "olema"]
         },
         {
@@ -190,7 +190,7 @@
           "en": "you are (several, or polite)",
           "alt": ["teie olete"],
           "strict": true,
-          "tags": ["g:olema-present", "g:formal-informal-address"],
+          "tags": ["g:olema-present", "g:formal-informal-address", "t:personal-data"],
           "words": ["teie", "olema"]
         },
         {
@@ -236,7 +236,7 @@
           "note": "A fixed phrase. Literally: pleasant to get acquainted.",
           "cloze": "tutvuda",
           "hint": "to get acquainted",
-          "tags": ["t:greetings", "t:social"],
+          "tags": ["t:greetings", "t:social", "g:sounds-alphabet"],
           "words": ["meeldiv", "tutvuma"]
         },
         {
@@ -325,7 +325,7 @@
           "en": "we are",
           "alt": ["meie oleme"],
           "strict": true,
-          "tags": ["g:olema-present", "g:pronouns"],
+          "tags": ["g:olema-present", "g:pronouns", "t:personal-data"],
           "words": ["meie", "olema"]
         },
         {
@@ -334,7 +334,7 @@
           "en": "they are",
           "alt": ["nemad on"],
           "strict": true,
-          "tags": ["g:olema-present", "g:pronouns"],
+          "tags": ["g:olema-present", "g:pronouns", "t:personal-data"],
           "words": ["nemad", "olema"]
         },
         {
@@ -345,7 +345,7 @@
           "cloze": "oleme",
           "hint": "are (we)",
           "strict": true,
-          "tags": ["g:olema-present", "g:pronouns"],
+          "tags": ["g:olema-present", "g:pronouns", "t:daily-routine"],
           "words": ["meie", "olema", "valmis"]
         },
         {
@@ -354,7 +354,7 @@
           "en": "They're here.",
           "cloze": "siin",
           "hint": "here",
-          "tags": ["g:olema-present", "g:pronouns"],
+          "tags": ["g:olema-present", "g:pronouns", "t:daily-routine"],
           "words": ["nemad", "olema", "siin"]
         },
         {
