@@ -227,8 +227,11 @@ describe("card mode", () => {
     return activity?.kind === "card" ? activity.mode : null;
   };
 
-  it("uses fill-the-gap for an item with a gap", () => {
-    expect(review("u02-vesi", NOW)).toMatchObject({ id: "u02-vesi", mode: "cloze" });
+  it("fills the gap on a learning card whose item has a gap", () => {
+    const state = extras({
+      cards: { "u02-vesi": card({ state: "learning", step: 0, dueAtMs: NOW }) },
+    });
+    expect(plan(state).activity).toMatchObject({ id: "u02-vesi", mode: "cloze" });
   });
 
   it("produces a learning card", () => {

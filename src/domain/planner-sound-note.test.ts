@@ -74,6 +74,29 @@ describe("planNext: sound drill after the lesson's sound note", () => {
     expect(plan(justU011(), session).activity).toMatchObject({ kind: "card", id: "u01-w0" });
   });
 
+  it("skips the note drill when an earlier lesson's drill already took that sound this session", () => {
+    // An open session: u01-1's note drilled s:length, then u01-2 (note: s:length only) came in.
+    const state = progress({
+      lessons: { "u01-1": TODAY, "u01-2": TODAY },
+      cards: {
+        ...Object.fromEntries(UNIT1_ITEMS.slice(0, 5).map((id) => [id, card()])),
+        ...freshCards(UNIT1_ITEMS.slice(5)),
+      },
+    });
+    const session: Session = {
+      ...newSession(NOW - 2 * 60_000, null),
+      lessons: ["u01-1", "u01-2"],
+      soundDone: new Set(["s:length"]),
+      seen: new Set(UNIT1_ITEMS.slice(0, 5)),
+    };
+    expect(plan(state, session).activity).toMatchObject({ kind: "card", id: "u01-w5" });
+    // Without that earlier drill the note drill comes first.
+    expect(plan(state, { ...session, soundDone: new Set() }).activity).toMatchObject({
+      kind: "sound",
+      tag: "s:length",
+    });
+  });
+
   it("does not put the drill mid-lesson once the lesson's cards have started", () => {
     const session = afterLesson("u01-1", { seen: new Set(["u01-w0"]) });
     expect(plan(justU011(), session).activity).toMatchObject({ kind: "card", id: "u01-w0" });

@@ -1,5 +1,5 @@
 // Decision P4 against the 2026-10-01 diagnosis: a fast guest in a 10-minute
-// session got three lessons in 3.6 minutes. Replayed through the reducer at
+// session got three lessons in 3.6 minutes. Re-run through the planner and reducer at
 // the guest's pace, a timed session now introduces one lesson.
 import { describe, expect, it } from "vitest";
 
@@ -114,18 +114,20 @@ const fresh = (minutes: 10 | null): Run => ({
 const U01_1 = PACE_CONTENT.units[0]!.lessons[0]!.items.map((i) => i.id);
 
 describe("one new lesson per timed session", () => {
-  it("replays the 2026-10-01 guest: one lesson, its cards twice, then extras", () => {
-    const make = paceEventMaker();
-    const dump = paceDump(make);
-    // The guest answered u01-1's 13 cards once, then took u01-2, all in 3.6 minutes.
+  it("has a dump of the 2026-10-01 guest: three lessons in 3.6 minutes", () => {
+    const dump = paceDump(paceEventMaker());
+    // The guest answered u01-1's 13 cards once, then took u01-2, then u01-3.
     expect(dump.slice(0, 15).map((e) => `${e.kind} ${e.ref}`)).toEqual([
       "lesson u01-1",
       ...U01_1.map((id) => `answer ${id}`),
       "lesson u01-2",
     ]);
+    expect(dump.at(-1)!.ref).toBe("u01-3");
     expect(dump.at(-1)!.at + PACE_INTRO_MS - PACE_START).toBe(3.6 * MIN);
+  });
 
-    const { lines } = runSession(make, fresh(10));
+  it("re-runs the 2026-10-01 guest's pace: one lesson, its cards twice, then extras", () => {
+    const { lines } = runSession(paceEventMaker(), fresh(10));
     const cards = U01_1.map((id) => `card ${id} tiles`);
     // The sound note is followed by a drill on one of its sounds. Where the
     // dump took u01-2 after the cards, they come round again (learn-ahead),

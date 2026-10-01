@@ -321,8 +321,9 @@ function planExtra(
 
 // Blocked.md "09 sound drill placement": the lesson just introduced has a
 // sound note, so the next activity drills one of its sounds. Not once one of
-// them is drilled or the lesson's cards have started, so a re-plan never
-// puts it mid-lesson. Its other sounds are left to the leftover-time drills.
+// them is drilled (a tag is drilled once per session, whichever lesson or
+// leftover round did it) or the lesson's cards have started, so a re-plan
+// never puts it mid-lesson. Its other sounds are left to the leftover drills.
 function soundAfterNote(
   content: Content,
   progress: ProgressState,

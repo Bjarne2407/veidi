@@ -18,7 +18,7 @@ import {
   progress,
 } from "@/domain/__fixtures__/planner-content";
 import { lessonEvent } from "@/domain/__fixtures__/reducer-content";
-import { newSession, planNext } from "@/domain/planner";
+import { modeFor, newSession, planNext } from "@/domain/planner";
 import { replay } from "@/domain/reducer";
 
 const MIN = 60_000;
@@ -48,6 +48,14 @@ function modeOf(state: ProgressState, id: string): string | undefined {
   return activity?.kind === "card" && activity.id === id ? activity.mode : undefined;
 }
 
+// The typed mode the planner's own rule gives that card: by its state, gap and review count.
+function typedModeOf(state: ProgressState, id: string): string {
+  const items = PLANNER_CONTENT.units.flatMap((u) => u.lessons).flatMap((l) => l.items);
+  const mode = modeFor({ id, item: items.find((i) => i.id === id)!, card: state.cards[id]! });
+  expect(mode).not.toBe("tiles");
+  return mode;
+}
+
 const TILE_OK: Answer = ["tiles", "ok", RATING.good];
 const TILE_OK_AFTER_FALLBACK: Answer = ["tiles", "ok", RATING.hard];
 const TYPED_WRONG: Answer = ["produce", "wrong", RATING.again];
@@ -66,7 +74,7 @@ describe("card mode: tiles before typing", () => {
   it("types a card settled by two correct tile answers", () => {
     const state = answered("u01-1", "u01-w0", [TILE_OK, TILE_OK]);
     expect(state.cards["u01-w0"]!.inputMode).toBe("typing");
-    expect(["produce", "dictate"]).toContain(modeOf(state, "u01-w0"));
+    expect(modeOf(state, "u01-w0")).toBe(typedModeOf(state, "u01-w0"));
   });
 
   it("gives a card that fell back after two wrong typed answers tiles again", () => {
@@ -83,14 +91,13 @@ describe("card mode: tiles before typing", () => {
       TYPED_WRONG,
       TILE_OK_AFTER_FALLBACK,
     ]);
-    expect(["produce", "dictate"]).toContain(modeOf(state, "u01-w0"));
+    expect(modeOf(state, "u01-w0")).toBe(typedModeOf(state, "u01-w0"));
   });
 
   it("gives a gap item on tiles tiles, and a typed mode once it is typed", () => {
     expect(modeOf(answered("u02-1", "u02-vesi", []), "u02-vesi")).toBe("tiles");
-    expect(["cloze", "produce", "dictate"]).toContain(
-      modeOf(answered("u02-1", "u02-vesi", [TILE_OK, TILE_OK]), "u02-vesi"),
-    );
+    const typed = answered("u02-1", "u02-vesi", [TILE_OK, TILE_OK]);
+    expect(modeOf(typed, "u02-vesi")).toBe(typedModeOf(typed, "u02-vesi"));
   });
 
   it("can pick a weak-spot card for a weak tiles mode", () => {
