@@ -3,7 +3,9 @@ import "fake-indexeddb/auto";
 import { openDB } from "idb";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { type EventQueue, openQueue, queueFor } from "@/client/queue";
+import { fakeTarget, ok } from "@/client/__fixtures__/sync";
+import { emptyQueue, type EventQueue, forgetQueue, openQueue, queueFor } from "@/client/queue";
+import { createSync } from "@/client/sync";
 import type { ProgressEvent } from "@/contracts/events";
 
 function id(n: number): string {
@@ -32,6 +34,7 @@ function freshQueue(): { name: string; queue: EventQueue } {
 }
 
 afterEach(() => {
+  vi.useRealTimers();
   opened.splice(0).forEach((q) => {
     q.close();
   });
@@ -123,4 +126,85 @@ describe("event queue", () => {
   it("rejects an empty user id", () => {
     expect(() => queueFor("")).toThrow();
   });
+
+  it("returns a new queue after forgetQueue", () => {
+    const first = queueFor("queue-test-forget");
+    forgetQueue("queue-test-forget");
+    const second = queueFor("queue-test-forget");
+    opened.push(second);
+    expect(second).not.toBe(first);
+  });
+
+  it("leaves nothing pending after emptyQueue", async () => {
+    const q = queueFor("queue-test-empty");
+    opened.push(q);
+    await q.enqueue(lesson(1, 1000));
+    await q.enqueue(lesson(2, 2000));
+    await emptyQueue("queue-test-empty");
+    expect(await q.pending()).toEqual([]);
+  });
 });
+
+describe("a queue another tab deletes", () => {
+  it("lets deleteDatabase succeed, and the next queueFor opens afresh", async () => {
+    const userId = "queue-test-delete";
+    const held = queueFor(userId);
+    await held.enqueue(lesson(1, 1000));
+
+    const outcome = await deleteDatabase(userId);
+    expect(outcome).toBe("success");
+
+    const fresh = queueFor(userId);
+    opened.push(fresh);
+    expect(fresh).not.toBe(held);
+    await fresh.enqueue(lesson(2, 2000));
+    expect((await fresh.pending()).map((e) => e.id)).toEqual([id(2)]);
+  });
+
+  it("drives a live engine to retrying with nothing pending, then idle, and keeps a later answer in the new queue", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"] });
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const userId = "queue-test-engine";
+    const captured = queueFor(userId);
+    await captured.enqueue(lesson(1, 1000));
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockImplementationOnce(async () => {
+        await deleteDatabase(userId);
+        return ok();
+      })
+      .mockImplementation(() => Promise.resolve(ok()));
+    const sync = createSync({ queue: captured, userId, fetch: fetchMock, target: fakeTarget() });
+    sync.start();
+
+    await sync.flush();
+    expect(sync.status()).toEqual({ state: "retrying", pending: 0 });
+
+    await vi.advanceTimersByTimeAsync(2000);
+    await vi.waitFor(() => {
+      expect(sync.status()).toEqual({ state: "idle", pending: 0 });
+    });
+
+    // The captured queue is dead, so ack() cannot remove a later answer from the reopened one.
+    const reopened = queueFor(userId);
+    opened.push(reopened);
+    const event = lesson(2, 2000);
+    await reopened.enqueue(event);
+    sync.notify(event);
+    await sync.flush();
+    expect(sync.status().state).toBe("retrying");
+    expect(await queueFor(userId).pending()).toEqual([event]);
+    sync.stop();
+  });
+});
+
+function deleteDatabase(userId: string): Promise<"success" | "error" | "blocked"> {
+  const request = indexedDB.deleteDatabase(`veidi-queue-${userId}`);
+  return new Promise((resolve) => {
+    for (const type of ["success", "error", "blocked"] as const) {
+      request.addEventListener(type, () => {
+        resolve(type);
+      });
+    }
+  });
+}
