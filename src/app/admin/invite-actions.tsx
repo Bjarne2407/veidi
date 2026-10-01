@@ -10,7 +10,11 @@ export function InviteActions({ code, revoked }: { code: string; revoked: boolea
   const router = useRouter();
 
   async function copy() {
-    await navigator.clipboard.writeText(`${window.location.origin}/invite/${code}`);
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/invite/${code}`);
+    } catch (error) {
+      console.error(`copying the invite link for ${code} failed: clipboard refused`, error);
+    }
   }
 
   async function revoke() {

@@ -15,8 +15,12 @@ interface AdminSession {
   createdAt: Date;
 }
 
+// A sign-in dated in the future (beyond a minute of clock skew) is not fresh.
+const CLOCK_SKEW_MS = 60 * 1000;
+
 function isFresh(createdAt: Date, now: Date): boolean {
-  return now.getTime() - createdAt.getTime() <= ADMIN_SIGN_IN_MAX_AGE_MS;
+  const age = now.getTime() - createdAt.getTime();
+  return age >= -CLOCK_SKEW_MS && age <= ADMIN_SIGN_IN_MAX_AGE_MS;
 }
 
 async function readSession(headers: Headers): Promise<AdminSession | null> {

@@ -12,6 +12,7 @@ import {
   ADMIN_ID,
   adminRequest,
   expectGuardDenials,
+  plainTextRequest,
   userWithCookie,
 } from "@/server/admin/test-helpers";
 import { auth } from "@/server/auth";
@@ -128,6 +129,19 @@ describe("/api/admin/users/[id]", () => {
       expect((await userRow("victim"))?.banned).toBe(false);
     });
 
+    it("answers 400 for a non-JSON content type and bans nobody", async () => {
+      await userWithCookie("victim", "victim@example.com");
+      const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
+      const req = plainTextRequest("PATCH", `${ORIGIN}/api/admin/users/victim`, cookie, {
+        isBanned: true,
+      });
+      const res = await PATCH(req, { params: Promise.resolve({ id: "victim" }) });
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ error: "bad_request" });
+      expect((await userRow("victim"))?.banned).toBe(false);
+      expect(await sessionCount("victim")).toBe(1);
+    });
+
     it("answers 404 for an unknown id", async () => {
       const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
       const res = await patch(cookie, UNKNOWN_ID, { isBanned: true });
@@ -196,6 +210,20 @@ describe("/api/admin/users/[id]", () => {
       });
       const allowed = await signInWithCode("victim@example.com");
       expect(allowed.status).toBe(200);
+      expect(await sessionCount("victim")).toBe(1);
+    });
+  });
+
+  describe("PATCH unban", () => {
+    it("leaves the sessions of a user who is unbanned", async () => {
+      const adminCookie = await userWithCookie(ADMIN_ID, "admin@example.com");
+      await userWithCookie("victim", "victim@example.com");
+      await db.update(user).set({ banned: true }).where(eq(user.id, "victim"));
+      expect(await sessionCount("victim")).toBe(1);
+
+      const res = await patch(adminCookie, "victim", { isBanned: false });
+      expect(res.status).toBe(200);
+      expect((await userRow("victim"))?.banned).toBe(false);
       expect(await sessionCount("victim")).toBe(1);
     });
   });

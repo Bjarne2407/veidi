@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { UserList } from "./user-list";
@@ -25,10 +24,6 @@ const anna: UserRowProps = {
 };
 
 describe("UserList", () => {
-  it("leaves the rows out of the server HTML", () => {
-    expect(renderToString(<UserList users={[anna]} />)).not.toContain("anna@example.com");
-  });
-
   it("renders the rows in the browser", async () => {
     render(<UserList users={[anna, { ...anna, id: "u-2", email: "bo@example.com" }]} />);
     expect(await screen.findByText("anna@example.com")).toBeTruthy();

@@ -6,6 +6,7 @@ import {
   ADMIN_ID,
   adminRequest,
   expectGuardDenials,
+  plainTextRequest,
   userWithCookie,
 } from "@/server/admin/test-helpers";
 import { setSignupMode } from "@/server/auth/test-helpers";
@@ -47,6 +48,22 @@ describe("PUT /api/admin/access", () => {
       expect(await res.json()).toEqual({ error: "bad_request" });
     }
     expect(await getSignupMode(db)).toBe("public");
+  });
+
+  it("answers 400 for a non-JSON content type and leaves the mode alone", async () => {
+    const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
+    const res = await PUT(plainTextRequest("PUT", URL_, cookie, { signupMode: "invite" }));
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: "bad_request" });
+    expect(await getSignupMode(db)).toBe("public");
+  });
+
+  it("accepts a JSON content type with a charset", async () => {
+    const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
+    const req = adminRequest("PUT", URL_, cookie, { signupMode: "invite" });
+    req.headers.set("content-type", "application/json; charset=utf-8");
+    expect((await PUT(req)).status).toBe(200);
+    expect(await getSignupMode(db)).toBe("invite");
   });
 
   it("switches the signup mode both ways and stores it", async () => {

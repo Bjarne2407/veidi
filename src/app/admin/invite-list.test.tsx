@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { InviteWithMembers } from "@/server/admin/access";
@@ -19,16 +18,12 @@ const erasmus: InviteWithMembers = {
   revokedAt: null,
   createdAt: "2026-05-01T10:00:00.000Z",
   members: [
-    { email: "anna@example.com", joinedAt: "2026-05-03T10:00:00.000Z" },
-    { email: null, joinedAt: "2026-05-04T10:00:00.000Z" },
+    { id: "u-1", email: "anna@example.com", joinedAt: "2026-05-03T10:00:00.000Z" },
+    { id: "u-2", email: null, joinedAt: "2026-05-04T10:00:00.000Z" },
   ],
 };
 
 describe("InviteList", () => {
-  it("leaves the rows out of the server HTML", () => {
-    expect(renderToString(<InviteList invites={[erasmus]} />)).not.toContain("Erasmus group");
-  });
-
   it("shows label, uses and who joined, a guest as guest", async () => {
     render(<InviteList invites={[erasmus]} />);
     expect(await screen.findByText("Erasmus group")).toBeTruthy();

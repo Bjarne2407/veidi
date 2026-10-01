@@ -21,7 +21,7 @@ export function InviteRows({ invites }: { invites: InviteWithMembers[] }) {
           {invite.members.length > 0 ? (
             <ul className="mt-2 flex flex-col gap-1 text-ink-2">
               {invite.members.map((member) => (
-                <li key={`${member.joinedAt}-${member.email ?? "guest"}`} className="break-words">
+                <li key={member.id} className="break-words">
                   {member.email ?? "guest"}
                   {" · Joined "}
                   {JOINED.format(new Date(member.joinedAt))}

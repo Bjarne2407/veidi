@@ -63,6 +63,18 @@ export function adminRequest(
   return new Request(url, init);
 }
 
+// A request as a cross-site form post would send it: valid JSON text, but `text/plain`.
+export function plainTextRequest(
+  method: string,
+  url: string,
+  cookie: string | undefined,
+  body: unknown,
+): Request {
+  const headers = new Headers({ "content-type": "text/plain" });
+  if (cookie) headers.set("cookie", cookie);
+  return new Request(url, { method, headers, body: JSON.stringify(body) });
+}
+
 async function expectDenied(res: Response, status: 401 | 403, reason?: string) {
   expect(res.status).toBe(status);
   expect(res.headers.get("cache-control")).toBe("no-store");

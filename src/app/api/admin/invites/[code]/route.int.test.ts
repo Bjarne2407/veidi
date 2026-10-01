@@ -66,9 +66,10 @@ describe("DELETE /api/admin/invites/[code]", () => {
 
   it("keeps the first revokedAt when an invite is revoked twice", async () => {
     const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
-    const first = inviteSchema.parse(await (await del(cookie, "code-1")).json());
+    const firstRevokedAt = new Date("2026-01-01T00:00:00Z");
+    await db.update(invite).set({ revokedAt: firstRevokedAt }).where(eq(invite.code, "code-1"));
     const second = await del(cookie, "code-1");
     expect(second.status).toBe(200);
-    expect(inviteSchema.parse(await second.json()).revokedAt).toBe(first.revokedAt);
+    expect(inviteSchema.parse(await second.json()).revokedAt).toBe(firstRevokedAt.toISOString());
   });
 });

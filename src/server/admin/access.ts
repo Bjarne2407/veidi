@@ -7,6 +7,7 @@ import { db } from "@/server/db/client";
 import { appSettings, invite, user } from "@/server/db/schema";
 
 interface InviteMember {
+  id: string;
   // Null for a guest, who has no real email.
   email: string | null;
   joinedAt: string;
@@ -70,13 +71,14 @@ export async function listInvitesWithMembers(): Promise<InviteWithMembers[]> {
   const rows = await db
     .select({
       invite,
+      memberId: user.id,
       email: user.email,
       isAnonymous: user.isAnonymous,
       joinedAt: user.createdAt,
     })
     .from(invite)
     .leftJoin(user, eq(user.inviteCode, invite.code))
-    .orderBy(desc(invite.createdAt), invite.code, user.createdAt);
+    .orderBy(desc(invite.createdAt), invite.code, user.createdAt, user.id);
 
   const byCode = new Map<string, InviteWithMembers>();
   for (const row of rows) {
@@ -85,8 +87,9 @@ export async function listInvitesWithMembers(): Promise<InviteWithMembers[]> {
       entry = { ...toInvite(row.invite), members: [] };
       byCode.set(row.invite.code, entry);
     }
-    if (row.joinedAt && row.email !== null) {
+    if (row.joinedAt && row.memberId && row.email !== null) {
       entry.members.push({
+        id: row.memberId,
         email: row.isAnonymous ? null : row.email,
         joinedAt: row.joinedAt.toISOString(),
       });

@@ -39,6 +39,11 @@ interface UserRow extends Record<string, unknown> {
 // 4 am rollover, read in UTC.
 const EVENT_DAY = sql`((at at time zone 'UTC') + offset_min * interval '1 minute' - interval '4 hours')::date`;
 
+// The app's "today" for a user: `now` read at the offset of the user's latest event.
+const TODAY = (now: Date) =>
+  sql`((cast(${now.toISOString()} as timestamptz) at time zone 'UTC')
+    + p.last_offset * interval '1 minute' - interval '4 hours')::date`;
+
 // The per-user numbers of the progress log, as CTEs of the list query.
 const USER_STATS = sql`
     with per_user as (
@@ -78,6 +83,8 @@ const USER_STATS = sql`
 //
 // Streak follows stats.ts streak(): consecutive days with practice (a `time` event,
 // which is what adds practiceMs), alive while the last such day is today or yesterday.
+// A practice day after "today" (clock ahead, changed offset) gives 0, as the domain's
+// streak() only counts back from today or yesterday.
 // Gaps and islands over the distinct practice days: day minus its row number is
 // constant inside a run. Days active counts distinct days with any event.
 //
@@ -92,8 +99,7 @@ export async function listUsers(now: Date): Promise<AdminUser[]> {
       u.created_at at time zone 'UTC' as joined_at,
       p.last_at,
       case
-        when r.last_day >= ((cast(${now.toISOString()} as timestamptz) at time zone 'UTC')
-          + p.last_offset * interval '1 minute' - interval '4 hours')::date - 1
+        when r.last_day between ${TODAY(now)} - 1 and ${TODAY(now)}
         then r.len else 0
       end as streak,
       coalesce(d.days_active, 0) as days_active,

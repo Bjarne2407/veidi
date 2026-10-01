@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { patchReportRequestSchema } from "@/contracts/api";
 import { requireFreshAdmin } from "@/server/admin/guard";
+import { readJsonBody } from "@/server/admin/read-json-body";
 import { setReportResolved } from "@/server/admin/reports";
 import { requireAdmin } from "@/server/auth/guard";
 import { errorResponse } from "@/server/events";
@@ -15,12 +16,8 @@ export async function PATCH(
   const user = await requireFreshAdmin(req, await requireAdmin(req));
   if (user instanceof Response) return user;
 
-  let raw: unknown;
-  try {
-    raw = JSON.parse(await req.text());
-  } catch {
-    return errorResponse(400, "bad_request");
-  }
+  const raw = await readJsonBody(req);
+  if (raw instanceof Response) return raw;
   const body = patchReportRequestSchema.safeParse(raw);
   if (!body.success) return errorResponse(400, "bad_request");
 

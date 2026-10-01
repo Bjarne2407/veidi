@@ -6,6 +6,7 @@ import {
   ADMIN_ID,
   adminRequest,
   expectGuardDenials,
+  plainTextRequest,
   userWithCookie,
 } from "@/server/admin/test-helpers";
 import { setSignupMode } from "@/server/auth/test-helpers";
@@ -61,6 +62,18 @@ describe("PATCH /api/admin/reports/[id]", () => {
   it("rejects callers who are not a fresh admin", async () => {
     const id = await seedReport();
     await expectGuardDenials((cookie) => patch(cookie, id, { isResolved: true }));
+    expect(await resolvedAtOf(id)).toBeNull();
+  });
+
+  it("answers 400 for a non-JSON content type and resolves nothing", async () => {
+    const id = await seedReport();
+    const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
+    const req = plainTextRequest("PATCH", `http://localhost:3000/api/admin/reports/${id}`, cookie, {
+      isResolved: true,
+    });
+    const res = await PATCH(req, { params: Promise.resolve({ id }) });
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: "bad_request" });
     expect(await resolvedAtOf(id)).toBeNull();
   });
 

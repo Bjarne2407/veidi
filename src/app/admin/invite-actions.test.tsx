@@ -24,6 +24,19 @@ describe("InviteActions", () => {
     });
   });
 
+  it("logs a refused clipboard write instead of leaving it unhandled", async () => {
+    const failure = new DOMException("denied", "NotAllowedError");
+    const writeText = vi.fn().mockRejectedValue(failure);
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    render(<InviteActions code="abc" revoked={false} />);
+    fireEvent.click(screen.getByRole("button", { name: "Copy link" }));
+    await waitFor(() => {
+      expect(log).toHaveBeenCalledWith(expect.stringContaining("clipboard refused"), failure);
+    });
+    log.mockRestore();
+  });
+
   it("revokes through the route and refreshes the page", async () => {
     const fetchMock = vi.fn().mockResolvedValue(Response.json({}));
     vi.stubGlobal("fetch", fetchMock);

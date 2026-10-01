@@ -89,6 +89,23 @@ describe("admin guards", () => {
     );
   });
 
+  it("refuses an admin whose sign-in is dated an hour in the future, on route and page", async () => {
+    const cookie = await userWithCookie(ADMIN_ID, "admin@example.com", -HOUR, NOW);
+    await expectDenied(
+      await freshAdmin(reqWith(cookie), NOW),
+      401,
+      "unauthorized",
+      ADMIN_REASON_STALE_SIGN_IN,
+    );
+    expect(await adminPageAccess(headersWith(cookie), NOW)).toBe("login");
+  });
+
+  it("allows for a few seconds of clock skew in a sign-in dated ahead", async () => {
+    const cookie = await userWithCookie(ADMIN_ID, "admin@example.com", -30_000, NOW);
+    expect(await freshAdmin(reqWith(cookie), NOW)).toMatchObject({ id: ADMIN_ID });
+    expect(await adminPageAccess(headersWith(cookie), NOW)).toBe("ok");
+  });
+
   it("sends an admin who signed in 13 hours ago to the log-in screen", async () => {
     const cookie = await userWithCookie(ADMIN_ID, "admin@example.com", 13 * HOUR, NOW);
     expect(await adminPageAccess(headersWith(cookie), NOW)).toBe("login");

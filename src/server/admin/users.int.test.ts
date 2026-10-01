@@ -18,8 +18,8 @@ const OFFSET = 120;
 const NOW = new Date(Date.UTC(2026, 2, 10, 10, 0));
 
 // A moment on local calendar day 2026-03-(10 + day) at hour:minute, at OFFSET.
-function local(day: number, hour: number, minute = 0): number {
-  return Date.UTC(2026, 2, 10 + day, hour, minute) - OFFSET * 60_000;
+function local(day: number, hour: number, minute = 0, offsetMin = OFFSET): number {
+  return Date.UTC(2026, 2, 10 + day, hour, minute) - offsetMin * 60_000;
 }
 
 async function addUser(id: string, extra: Partial<typeof user.$inferInsert> = {}): Promise<void> {
@@ -38,19 +38,23 @@ function eventRow(userId: string, atMs: number, kind: ProgressEvent["kind"], ref
   } as typeof event.$inferInsert;
 }
 
-function timeEvent(atMs: number): ProgressEvent {
+function timeEvent(atMs: number, offsetMin: number): ProgressEvent {
   return {
     id: randomUUID(),
     at: atMs,
-    offsetMin: OFFSET,
+    offsetMin,
     kind: "time",
     ref: "session",
     data: { ms: 60_000 },
   };
 }
 
-async function seedTime(userId: string, ats: number[]): Promise<ProgressEvent[]> {
-  const events = ats.map(timeEvent);
+async function seedTime(
+  userId: string,
+  ats: number[],
+  offsetMin = OFFSET,
+): Promise<ProgressEvent[]> {
+  const events = ats.map((at) => timeEvent(at, offsetMin));
   await db.insert(event).values(
     events.map((e) => ({
       id: e.id,
@@ -65,8 +69,18 @@ async function seedTime(userId: string, ats: number[]): Promise<ProgressEvent[]>
   return events;
 }
 
-async function byId() {
-  return new Map((await listUsers(NOW)).map((u) => [u.id, u]));
+async function byId(now = NOW) {
+  return new Map((await listUsers(now)).map((u) => [u.id, u]));
+}
+
+// Seeds time events for a new user and returns the domain's streak and days active for them.
+async function seedAndReplay(id: string, ats: number[], offsetMin: number, now: Date) {
+  await addUser(id);
+  const state = replay(await seedTime(id, ats, offsetMin), NO_CONTENT);
+  return {
+    streak: streak(state, now.getTime(), offsetMin),
+    daysActive: Object.keys(state.days).length,
+  };
 }
 
 describe("listUsers", () => {
@@ -74,7 +88,7 @@ describe("listUsers", () => {
     await resetDatabase();
   });
 
-  it("matches the domain's streak and days active in four shapes", async () => {
+  it("gives the domain's streak and days active for runs of practice days at +2 h", async () => {
     const shapes: Record<string, number[]> = {
       // Unbroken, ends today. The 01:30 event on calendar day -2 belongs to app day -3
       // and extends the run to four days.
@@ -98,12 +112,7 @@ describe("listUsers", () => {
 
     const domain = new Map<string, { streak: number; daysActive: number }>();
     for (const [id, ats] of Object.entries(shapes)) {
-      await addUser(id);
-      const state = replay(await seedTime(id, ats), NO_CONTENT);
-      domain.set(id, {
-        streak: streak(state, NOW.getTime(), OFFSET),
-        daysActive: Object.keys(state.days).length,
-      });
+      domain.set(id, await seedAndReplay(id, ats, OFFSET, NOW));
     }
 
     const rows = await byId();
@@ -112,6 +121,43 @@ describe("listUsers", () => {
       expect({ streak: row?.streak, daysActive: row?.daysActive }).toEqual(domain.get(id));
       expect(row?.streak).toBe(expected[id]);
     }
+  });
+
+  it("gives the domain's streak for a user at a negative offset", async () => {
+    const offset = -300;
+    // 20:00 local on 2026-03-10 at -5 h; the app's day is 2026-03-10.
+    const now = new Date(Date.UTC(2026, 2, 11, 1, 0));
+    const ats = [local(0, 12, 0, offset), local(-1, 12, 0, offset), local(-2, 12, 0, offset)];
+    const expected = await seedAndReplay("west", ats, offset, now);
+    expect(expected.streak).toBe(3);
+    const row = (await byId(now)).get("west");
+    expect({ streak: row?.streak, daysActive: row?.daysActive }).toEqual(expected);
+  });
+
+  it("gives the domain's streak between midnight and 4 am, when yesterday is still today", async () => {
+    // 02:00 local on 2026-03-11; the app's day is still 2026-03-10.
+    const now = new Date(Date.UTC(2026, 2, 11, 0, 0));
+    const ats = [local(0, 12), local(-1, 12), local(-2, 12)];
+    const expected = await seedAndReplay("night", ats, OFFSET, now);
+    expect(expected.streak).toBe(3);
+    // Practice at 01:00 local on calendar day 11 belongs to app day 10 too.
+    const late = await seedAndReplay("night-late", [local(1, 1), local(-1, 12)], OFFSET, now);
+    expect(late.streak).toBe(2);
+    const rows = await byId(now);
+    for (const [id, want] of [
+      ["night", expected],
+      ["night-late", late],
+    ] as const) {
+      expect({ streak: rows.get(id)?.streak, daysActive: rows.get(id)?.daysActive }).toEqual(want);
+    }
+  });
+
+  it("gives no streak when the latest practice day is after today, as the domain does", async () => {
+    // Clock ahead: practice two app days after the day of NOW.
+    const ats = [local(2, 12), local(1, 12)];
+    const expected = await seedAndReplay("ahead", ats, OFFSET, NOW);
+    expect(expected.streak).toBe(0);
+    expect((await byId()).get("ahead")?.streak).toBe(0);
   });
 
   it("counts a day for any event but only practice time keeps the streak", async () => {

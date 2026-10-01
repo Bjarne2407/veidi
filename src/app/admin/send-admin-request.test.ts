@@ -4,6 +4,7 @@ import { sendAdminRequest } from "./send-admin-request";
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 function stubFetch(res: Response) {
@@ -44,6 +45,17 @@ describe("sendAdminRequest", () => {
     const router = { push: vi.fn() };
     expect(await sendAdminRequest(router, "/api/admin/access", "PUT", {})).toBeNull();
     expect(router.push).toHaveBeenCalledWith("/save?mode=login");
+  });
+
+  it("logs and returns null when the request never gets an answer", async () => {
+    const failure = new TypeError("Failed to fetch");
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(failure));
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const router = { push: vi.fn() };
+    expect(await sendAdminRequest(router, "/api/admin/access", "PUT", {})).toBeNull();
+    expect(log).toHaveBeenCalledWith(expect.stringContaining("no response"), failure);
+    expect(router.push).not.toHaveBeenCalled();
+    log.mockRestore();
   });
 
   it("returns a plain 401 without redirecting", async () => {

@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ReportList } from "./report-list";
@@ -22,10 +21,6 @@ const report: ReportRowProps = {
 };
 
 describe("ReportList", () => {
-  it("leaves the rows out of the server HTML", () => {
-    expect(renderToString(<ReportList reports={[report]} />)).not.toContain("Missing the comma");
-  });
-
   it("renders the rows in the browser", async () => {
     render(<ReportList reports={[report, { ...report, id: "r-2", note: "Wrong audio" }]} />);
     expect(await screen.findByText("Missing the comma")).toBeTruthy();

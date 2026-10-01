@@ -5,6 +5,7 @@ import {
   ADMIN_ID,
   adminRequest,
   expectGuardDenials,
+  plainTextRequest,
   userWithCookie,
 } from "@/server/admin/test-helpers";
 import { setSignupMode } from "@/server/auth/test-helpers";
@@ -55,6 +56,14 @@ describe("POST /api/admin/invites", () => {
       expect(res.status).toBe(400);
       expect(await res.json()).toEqual({ error: "bad_request" });
     }
+    expect(await db.select().from(invite)).toHaveLength(0);
+  });
+
+  it("answers 400 for a non-JSON content type and creates nothing", async () => {
+    const cookie = await userWithCookie(ADMIN_ID, "admin@example.com");
+    const res = await POST(plainTextRequest("POST", URL_, cookie, { label: "Anna" }));
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: "bad_request" });
     expect(await db.select().from(invite)).toHaveLength(0);
   });
 

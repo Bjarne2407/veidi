@@ -42,15 +42,27 @@ describe("listInvitesWithMembers", () => {
     expect(list.map((i) => i.code)).toEqual(["new", "empty", "old"]);
     expect(list.find((i) => i.code === "empty")?.members).toEqual([]);
     expect(list.find((i) => i.code === "new")?.members).toEqual([
-      { email: "new@example.com", joinedAt: "2026-09-21T00:00:00.000Z" },
+      { id: "u3", email: "new@example.com", joinedAt: "2026-09-21T00:00:00.000Z" },
     ]);
     const old = list.find((i) => i.code === "old");
     expect(old).toMatchObject({ label: "Old", maxUses: 5, uses: 2, revokedAt: null });
     expect(old?.members).toEqual([
-      { email: "first@example.com", joinedAt: "2026-09-03T00:00:00.000Z" },
-      { email: null, joinedAt: "2026-09-04T00:00:00.000Z" },
-      { email: "later@example.com", joinedAt: "2026-09-05T00:00:00.000Z" },
+      { id: "u1", email: "first@example.com", joinedAt: "2026-09-03T00:00:00.000Z" },
+      { id: "g1", email: null, joinedAt: "2026-09-04T00:00:00.000Z" },
+      { id: "u2", email: "later@example.com", joinedAt: "2026-09-05T00:00:00.000Z" },
     ]);
+  });
+
+  it("gives two guests who joined in the same millisecond their own ids", async () => {
+    await db.insert(invite).values({ code: "c", label: "C" });
+    await db
+      .insert(user)
+      .values([
+        member("g2", "temp-2@guest.invalid", "c", "2026-09-04T00:00:00Z", true),
+        member("g1", "temp-1@guest.invalid", "c", "2026-09-04T00:00:00Z", true),
+      ]);
+    const [row] = await listInvitesWithMembers();
+    expect(row?.members.map((m) => m.id)).toEqual(["g1", "g2"]);
   });
 
   it("keeps a revoked invite in the list with its revoked time", async () => {

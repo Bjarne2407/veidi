@@ -1,5 +1,6 @@
 import { type DeleteAccountResponse, patchUserRequestSchema } from "@/contracts/api";
 import { requireFreshAdmin } from "@/server/admin/guard";
+import { readJsonBody } from "@/server/admin/read-json-body";
 import { deleteUser, setUserBanned } from "@/server/admin/users";
 import { requireAdmin } from "@/server/auth/guard";
 import { errorResponse } from "@/server/events";
@@ -14,12 +15,8 @@ export async function PATCH(req: Request, ctx: Context): Promise<Response> {
   const user = await requireFreshAdmin(req, await requireAdmin(req));
   if (user instanceof Response) return user;
 
-  let raw: unknown;
-  try {
-    raw = JSON.parse(await req.text());
-  } catch {
-    return errorResponse(400, "bad_request");
-  }
+  const raw = await readJsonBody(req);
+  if (raw instanceof Response) return raw;
   const body = patchUserRequestSchema.safeParse(raw);
   if (!body.success) return errorResponse(400, "bad_request");
 
