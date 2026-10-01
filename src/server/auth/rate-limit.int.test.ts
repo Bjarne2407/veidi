@@ -193,7 +193,7 @@ describe("code send limits per address", () => {
       expect(key).toMatch(/^addr-(min|hour|day):[0-9a-f]{64}$/);
     const rows = await stored();
     const ends = rows
-      .filter((row) => !row.key.startsWith("ba:"))
+      .filter((row) => row.key.startsWith("addr-"))
       .map((r) => [r.key, r.lastRequest]);
     expect(Object.fromEntries(ends)).toEqual({
       [keys.minute]: T0 + MINUTE,
@@ -225,8 +225,10 @@ describe("Better Auth's limiter on the hashed store", () => {
       const keys = rows.map((row) => row.key);
       expect(keys).toContain(await betterAuthKey(`${counted}|${SEND_OTP_PATH}`));
       expect(keys).toContain(await betterAuthKey(`${counted}|${GUEST_SIGN_IN_PATH}`));
-      expect(keys).toHaveLength(5);
-      for (const key of keys) expect(key).toMatch(/^(ba|addr-(min|hour|day)):[0-9a-f]{64}$/);
+      // Two of Better Auth's, three of the address, two of the network.
+      expect(keys).toHaveLength(7);
+      const hashed = /^(ba|addr-(min|hour|day)|net-(hour|day)):[0-9a-f]{64}$/;
+      for (const key of keys) expect(key).toMatch(hashed);
       for (const plain of [ip, counted, "email-otp", "sign-in", "|"]) {
         expect(JSON.stringify(rows)).not.toContain(plain);
       }
@@ -312,8 +314,9 @@ describe("requests that are not counted for an address", () => {
   });
 
   it("counts a Kelvin-sign spelling under the same keys as its lowercase form", async () => {
-    await send("kate@example.com");
-    await send("Kate@example.com");
+    // From one IP, so the network has one key per kind too.
+    await send("kate@example.com", "6.6.6.2");
+    await send("Kate@example.com", "6.6.6.2");
     const own = (await storedKeys()).filter((key) => OWN_COUNTER.test(key));
     expect(own.length).toBeGreaterThan(0);
     // One key per kind of counter: the second spelling made no key of its own.

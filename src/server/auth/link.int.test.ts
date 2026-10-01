@@ -57,14 +57,19 @@ async function endSendWait(email: string): Promise<void> {
   await db.delete(rateLimit).where(eq(rateLimit.key, (await addressKeys(email)).minute));
 }
 
-// Requests a code for EMAIL and signs in with it, as the guest when a cookie is given.
-async function signInWithEmail(cookie?: string): Promise<Response> {
+// Requests a code for EMAIL and returns it.
+async function requestCode(): Promise<string> {
   await endSendWait(EMAIL);
   vi.mocked(sendMail).mockClear();
   const sent = await post("email-otp/send-verification-otp", { email: EMAIL, type: "sign-in" });
   expect(sent.status).toBe(200);
   const text = vi.mocked(sendMail).mock.calls[0]?.[0].text ?? "";
-  const otp = /\b(\d{6})\b/.exec(text)?.[1] ?? "";
+  return /\b(\d{6})\b/.exec(text)?.[1] ?? "";
+}
+
+// Requests a code for EMAIL and signs in with it, as the guest when a cookie is given.
+async function signInWithEmail(cookie?: string): Promise<Response> {
+  const otp = await requestCode();
   return post("sign-in/email-otp", { email: EMAIL, otp }, cookie);
 }
 
@@ -175,9 +180,12 @@ describe("linking a guest to an account", () => {
   it("fails the sign-in and keeps the guest with its events when the move fails", async () => {
     const guest = await signInGuest();
     const ids = await addEvents(guest.id, GUEST_EVENTS);
+    // The code send counts its network in a transaction of its own, so the code
+    // is requested first: the transaction that fails is the move.
+    const otp = await requestCode();
     vi.spyOn(db, "transaction").mockRejectedValueOnce(new Error("connection lost"));
 
-    const res = await signInWithEmail(guest.cookie);
+    const res = await post("sign-in/email-otp", { email: EMAIL, otp }, guest.cookie);
     expect(res.status).toBe(500);
     expect(sessionCookie(res)).toBeUndefined();
 

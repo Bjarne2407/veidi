@@ -20,6 +20,7 @@ import { onLinkAccount } from "./link";
 import { OTP_ALLOWED_ATTEMPTS, OTP_LENGTH, OTP_TTL_SECONDS, otpEmail } from "./otp-email";
 import {
   consumeAddressSend,
+  consumeNetworkSend,
   GUEST_SIGN_IN_MAX,
   GUEST_SIGN_IN_PATH,
   GUEST_SIGN_IN_WINDOW_SECONDS,
@@ -84,9 +85,14 @@ export const auth = betterAuth({
       if (!raw.success) return;
       const email = raw.data.email.toLowerCase();
       if (!z.email().safeParse(email).success) return;
-      // Returned, not thrown: a hook's own response ends the request, and an
-      // APIError could not have the limiter's body and X-Retry-After.
-      const retryAfter = await consumeAddressSend(email, Date.now());
+      // The network counts first, then the address. A 429 is returned, not thrown:
+      // a hook's own response ends the request, and an APIError could not have
+      // the limiter's body and X-Retry-After. A send that needs a proof of work
+      // gets a 403 instead, which consumeNetworkSend throws.
+      const now = Date.now();
+      const networkFull = await consumeNetworkSend(ctx.headers, email, now);
+      if (networkFull) return networkFull;
+      const retryAfter = await consumeAddressSend(email, now);
       if (retryAfter !== null) return tooManyRequests(retryAfter);
     }),
   },
