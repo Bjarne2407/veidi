@@ -1,0 +1,34 @@
+tere # greeting (interjection)
+hea # adjective: good
+mina # pronoun: I
+natuke # adverb: a little
+sina # pronoun: you
+siin # adverb: here
+kõik # pronoun: everything
+vana # adjective: old
+viis # numeral: five (the noun is "tune")
+null # numeral: zero
+vale # adjective: wrong (the noun is "lie")
+koos # adverb: together, with
+vara # adverb: early (the noun is "property")
+liiga # adverb: too (the noun is "league")
+värske # adjective: fresh
+valge # adjective: white (the noun is "light")
+pikk # adjective: tall, long
+noor # adjective: young
+sinine # adjective: blue
+punane # adjective: red
+must # adjective: black
+hall # adjective: gray (the noun is "hall" or "frost")
+või # conjunction: or (the noun is "butter")
+pruun # adjective: brown
+pool # numeral: half, in clock times and "pool tundi"
+veerand # numeral: a quarter, in clock times
+kolmveerand # numeral: three quarters, in clock times
+kaasa # adverb: along, to go (the noun is "spouse")
+miski # pronoun: something
+oma # pronoun: own, "minu oma"
+haige # adjective: sick (the noun is "patient")
+paha # adjective: bad, unwell
+pime # adjective: dark (the noun is "blind person")
+iga # pronoun: every (the noun is "age")

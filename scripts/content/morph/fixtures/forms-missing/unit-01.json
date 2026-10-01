@@ -1,0 +1,46 @@
+{
+  "unit": 1,
+  "title": "Missing: nouns without a triple in their first live item",
+  "lessons": [
+    {
+      "id": "u01-1",
+      "title": "Missing: nouns without a triple in their first live item",
+      "items": [
+        {
+          "id": "f01-1-01",
+          "et": "Buss on siin.",
+          "en": "The bus is here.",
+          "note": "A noun with its triple, not listed. Forms: buss, bussi, bussi.",
+          "tags": ["t:places"],
+          "words": ["buss", "olema", "siin"]
+        },
+        {
+          "id": "f01-1-02",
+          "et": "See on raamat.",
+          "en": "This is a book.",
+          "note": "Deliberate gap: raamat is introduced here and the note has no triple for it.",
+          "tags": ["t:things"],
+          "words": ["see", "olema", "raamat"]
+        },
+        {
+          "id": "f01-1-03",
+          "et": "Maja on suur.",
+          "en": "The house is big.",
+          "note": "Removed, so its triple does not count. Forms: maja, maja, maja.",
+          "tags": ["t:places"],
+          "words": ["maja", "olema", "suur"],
+          "removed": true
+        },
+        {
+          "id": "f01-1-04",
+          "et": "See maja on uus.",
+          "en": "This house is new.",
+          "note": "Deliberate gap: the first live item with maja, and the note has no triple for it.",
+          "tags": ["t:places"],
+          "words": ["see", "maja", "olema", "uus"]
+        }
+      ],
+      "shadow": ["Buss on siin."]
+    }
+  ]
+}

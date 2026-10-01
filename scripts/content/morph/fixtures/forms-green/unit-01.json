@@ -10,7 +10,7 @@
           "id": "f01-1-01",
           "et": "See buss on aeglasem.",
           "en": "This bus is slower.",
-          "note": "Alias: the comparative aeglasem counts for the base form aeglane.",
+          "note": "Alias: the comparative aeglasem counts for the base form aeglane. Forms: buss, bussi, bussi.",
           "tags": ["t:places"],
           "words": ["see", "buss", "olema", "aeglane"]
         },
@@ -18,7 +18,7 @@
           "id": "f01-1-02",
           "et": "Öösel on linn vaikne.",
           "en": "At night the town is quiet.",
-          "note": "Alias: the adverb öösel counts for the base form öö.",
+          "note": "Alias: the adverb öösel counts for the base form öö. Forms: öö, öö, ööd; linn, linna, linna.",
           "tags": ["t:time"],
           "words": ["öö", "olema", "linn", "vaikne"]
         },
@@ -93,6 +93,31 @@
           "note": "Two triples in one note. Forms: pood, poe, poodi; maja, maja, maja.",
           "tags": ["t:places"],
           "words": ["pood", "ja", "maja", "olema", "siin"]
+        },
+        {
+          "id": "f01-1-12",
+          "et": "Kass on siin.",
+          "en": "The cat is here.",
+          "note": "Removed and without a triple: it does not introduce kass.",
+          "tags": ["t:things"],
+          "words": ["kass", "olema", "siin"],
+          "removed": true
+        },
+        {
+          "id": "f01-1-13",
+          "et": "Kass on väike.",
+          "en": "The cat is small.",
+          "note": "The first live item with kass has its triple. Forms: kass, kassi, kassi.",
+          "tags": ["t:things"],
+          "words": ["kass", "olema", "väike"]
+        },
+        {
+          "id": "f01-1-14",
+          "et": "Mul on viis raamatut.",
+          "en": "I have five books.",
+          "note": "The numeral viis is in not-nouns.txt, so it needs no triple although Vabamorf also reads it as a noun.",
+          "tags": ["t:things"],
+          "words": ["mina", "olema", "viis", "raamat"]
         }
       ],
       "shadow": ["Öö on pikk.", "Omar on siin."]
