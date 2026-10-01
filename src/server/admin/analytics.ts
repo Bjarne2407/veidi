@@ -62,3 +62,76 @@ export async function analyticsTiles(now: Date): Promise<AnalyticsTiles> {
     openReports: row?.open_reports ?? 0,
   };
 }
+
+export interface AnalyticsFunnel {
+  invited: number;
+  started: number;
+  lessonOneDone: number;
+  saved: number;
+  backNextDay: number;
+  activeAfter7Days: number;
+}
+
+interface FunnelRow extends Record<string, unknown> {
+  invited: number;
+  started: number;
+  lesson_one_done: number;
+  saved: number;
+  back_next_day: number;
+  active_after_7_days: number;
+}
+
+// A nested funnel: each stage counts only users who also meet every earlier stage, so the
+// numbers never go up. Invited: a `user` row with invite_code set. Started: at least one
+// event. Lesson 1 done: a `lesson` event whose ref is firstLessonId. Saved: not a guest
+// (is_anonymous false or null). Back next day: an event on exactly the user's first app
+// day + 1. Active after 7 days: an event on or after the user's first app day + 7.
+export async function analyticsFunnel(firstLessonId: string): Promise<AnalyticsFunnel> {
+  const result = await db.execute<FunnelRow>(sql`
+    with daily as (
+      select user_id, kind, ref, ${EVENT_DAY} as day
+      from event
+    ), first as (
+      select user_id, min(day) as first_day from daily group by user_id
+    ), per_user as (
+      select
+        f.first_day is not null as started,
+        coalesce(bool_or(d.kind = 'lesson' and d.ref = ${firstLessonId}), false) as lesson_one,
+        coalesce(u.is_anonymous, false) = false as saved,
+        coalesce(bool_or(d.day = f.first_day + 1), false) as next_day,
+        coalesce(bool_or(d.day >= f.first_day + 7), false) as week
+      from "user" u
+      left join first f on f.user_id = u.id
+      left join daily d on d.user_id = u.id
+      where u.invite_code is not null
+      group by u.id, u.is_anonymous, f.first_day
+    )
+    select
+      count(*)::int as invited,
+      count(*) filter (where started)::int as started,
+      count(*) filter (where started and lesson_one)::int as lesson_one_done,
+      count(*) filter (where started and lesson_one and saved)::int as saved,
+      count(*) filter (where started and lesson_one and saved and next_day)::int as back_next_day,
+      count(*) filter (
+        where started and lesson_one and saved and next_day and week
+      )::int as active_after_7_days
+    from per_user
+  `);
+  // An aggregate without group by always returns one row.
+  const row = result.rows[0] ?? {
+    invited: 0,
+    started: 0,
+    lesson_one_done: 0,
+    saved: 0,
+    back_next_day: 0,
+    active_after_7_days: 0,
+  };
+  return {
+    invited: row.invited,
+    started: row.started,
+    lessonOneDone: row.lesson_one_done,
+    saved: row.saved,
+    backNextDay: row.back_next_day,
+    activeAfter7Days: row.active_after_7_days,
+  };
+}

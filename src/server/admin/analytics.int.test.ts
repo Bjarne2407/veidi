@@ -3,10 +3,10 @@ import { randomUUID } from "node:crypto";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { db } from "@/server/db/client";
-import { event, report, user } from "@/server/db/schema";
+import { event, invite, report, user } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
 
-import { analyticsTiles } from "./analytics";
+import { analyticsFunnel, analyticsTiles } from "./analytics";
 
 const OFFSET = 120;
 // 12:00 local on 2026-03-10 at +2 h; the app's day is 2026-03-10.
@@ -21,14 +21,20 @@ async function addUser(id: string, extra: Partial<typeof user.$inferInsert> = {}
   await db.insert(user).values({ id, name: id, email: `${id}@example.com`, ...extra });
 }
 
-async function addEvent(userId: string, atMs: number, kind = "time", offsetMin = OFFSET) {
+async function addEvent(
+  userId: string,
+  atMs: number,
+  kind = "time",
+  offsetMin = OFFSET,
+  ref = kind === "answer" ? "c01-1-01" : "session",
+) {
   await db.insert(event).values({
     id: randomUUID(),
     userId,
     at: new Date(atMs),
     offsetMin,
     kind,
-    ref: kind === "answer" ? "c01-1-01" : "session",
+    ref,
     data: kind === "time" ? { ms: 60_000 } : {},
   } as typeof event.$inferInsert);
 }
@@ -116,5 +122,132 @@ describe("analyticsTiles", () => {
     await addReport("a", null);
     await addReport("a", new Date(Date.UTC(2026, 2, 9)));
     expect((await analyticsTiles(NOW)).openReports).toBe(2);
+  });
+});
+
+const L1 = "u01-1";
+const ZERO = {
+  invited: 0,
+  started: 0,
+  lessonOneDone: 0,
+  saved: 0,
+  backNextDay: 0,
+  activeAfter7Days: 0,
+};
+
+// An invited guest by default; `saved` makes it an account.
+async function addInvited(id: string, saved = false) {
+  await db
+    .insert(invite)
+    .values({ code: `code-${id}`, label: id })
+    .onConflictDoNothing();
+  await addUser(id, { inviteCode: `code-${id}`, isAnonymous: !saved });
+}
+
+const lesson1 = (id: string, atMs: number, ref = L1) => addEvent(id, atMs, "lesson", OFFSET, ref);
+
+describe("analyticsFunnel", () => {
+  beforeEach(async () => {
+    await resetDatabase();
+  });
+
+  it("gives zeros for an empty database", async () => {
+    expect(await analyticsFunnel(L1)).toEqual(ZERO);
+  });
+
+  it("steps down one user per stage across a cohort of six", async () => {
+    await addInvited("u1");
+    await addInvited("u2");
+    await addInvited("u3");
+    await addInvited("u4", true);
+    await addInvited("u5", true);
+    await addInvited("u6", true);
+    await addEvent("u2", local(0, 9));
+    await lesson1("u3", local(0, 9));
+    for (const id of ["u4", "u5", "u6"]) await lesson1(id, local(0, 9));
+    await addEvent("u5", local(1, 9));
+    await addEvent("u6", local(1, 9));
+    await addEvent("u6", local(7, 9));
+    expect(await analyticsFunnel(L1)).toEqual({
+      invited: 6,
+      started: 5,
+      lessonOneDone: 4,
+      saved: 3,
+      backNextDay: 2,
+      activeAfter7Days: 1,
+    });
+  });
+
+  it("counts a user without an invite code nowhere", async () => {
+    await addUser("walkin");
+    await lesson1("walkin", local(0, 9));
+    await addEvent("walkin", local(1, 9));
+    await addEvent("walkin", local(7, 9));
+    expect(await analyticsFunnel(L1)).toEqual(ZERO);
+  });
+
+  it("stops an invited guest who came back but never saved at lesson 1 done", async () => {
+    await addInvited("guest");
+    await lesson1("guest", local(0, 9));
+    await addEvent("guest", local(1, 9));
+    await addEvent("guest", local(7, 9));
+    expect(await analyticsFunnel(L1)).toEqual({
+      ...ZERO,
+      invited: 1,
+      started: 1,
+      lessonOneDone: 1,
+    });
+  });
+
+  it("does not count a user back on day 2 but not day 1 as back next day", async () => {
+    await addInvited("late", true);
+    await lesson1("late", local(0, 9));
+    await addEvent("late", local(2, 9));
+    expect(await analyticsFunnel(L1)).toMatchObject({ saved: 1, backNextDay: 0 });
+  });
+
+  it("counts an event 7 days after the first and not 6", async () => {
+    await addInvited("six", true);
+    await addInvited("seven", true);
+    for (const id of ["six", "seven"]) {
+      await lesson1(id, local(0, 9));
+      await addEvent(id, local(1, 9));
+    }
+    await addEvent("six", local(6, 9));
+    await addEvent("seven", local(7, 9));
+    expect(await analyticsFunnel(L1)).toMatchObject({ backNextDay: 2, activeAfter7Days: 1 });
+  });
+
+  it("does not count active after 7 days without the next-day return", async () => {
+    await addInvited("skip", true);
+    await lesson1("skip", local(0, 9));
+    await addEvent("skip", local(7, 9));
+    expect(await analyticsFunnel(L1)).toMatchObject({ backNextDay: 0, activeAfter7Days: 0 });
+  });
+
+  it("reads next day across the 4 am rollover with the event's own offset", async () => {
+    await addInvited("night", true);
+    // 01:00 local on day 1 is still app day 0: not a next-day return.
+    await lesson1("night", local(0, 22));
+    await addEvent("night", local(1, 1));
+    expect(await analyticsFunnel(L1)).toMatchObject({ saved: 1, backNextDay: 0 });
+    // 04:00 local on day 1 is app day 1.
+    await addEvent("night", local(1, 4));
+    expect(await analyticsFunnel(L1)).toMatchObject({ backNextDay: 1 });
+  });
+
+  it("reads each event at its own offset, not the latest one", async () => {
+    await addInvited("travel", true);
+    await lesson1("travel", local(0, 9));
+    // 22:00 local on the 11th at -5 h is 03:00 UTC on the 12th: read at UTC or at +2 h it
+    // would be the 12th, read at its own offset it is the 11th, day 1 of the cohort.
+    await addEvent("travel", Date.UTC(2026, 2, 12, 3, 0), "time", -300);
+    expect(await analyticsFunnel(L1)).toMatchObject({ backNextDay: 1 });
+  });
+
+  it("does not count a lesson event for another lesson as lesson 1", async () => {
+    await addInvited("other", true);
+    await lesson1("other", local(0, 9), "u01-2");
+    expect(await analyticsFunnel(L1)).toEqual({ ...ZERO, invited: 1, started: 1 });
   });
 });
