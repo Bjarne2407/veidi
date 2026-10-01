@@ -143,8 +143,8 @@ describe("database in a Worker request", () => {
   });
 
   // Stands in for Hyperdrive: the same database, told apart by the name the
-  // connection gives itself.
-  const viaHyperdrive = new URL(env.DATABASE_URL);
+  // connection gives itself. DATABASE_URL is only optional in production.
+  const viaHyperdrive = new URL(env.DATABASE_URL ?? "");
   viaHyperdrive.searchParams.set("application_name", "via-hyperdrive");
   const applicationName = async () => {
     const { rows } = await db.execute(sql`select current_setting('application_name') as name`);
