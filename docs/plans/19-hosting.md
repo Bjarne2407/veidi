@@ -87,7 +87,10 @@ yet.
   not the `-pooler` one. `src/server/db/client.ts` changes last, after plan
   30 (which may edit it) has merged.
 - Releases (A16, 2026-10-01): the branch `production` exists on GitHub
-  (created at 8a517cb). A release fast-forwards it to a green `main` commit.
+  (created at 8a517cb). A release is `scripts/release.sh`: it refuses a
+  commit that is not on `main`, is behind `production`, or lacks a green
+  `ci` and `e2e`, lists what ships and names new migrations, then
+  fast-forwards.
 - Neon runs Postgres 18 (no in-place major upgrade there); `docker-compose.yml`
   and CI move from 17 to 18 in this PR once no other worktree uses the
   local container, with the full test suite as the check.
