@@ -76,6 +76,8 @@ test("a report sent from an answer sheet is stored with the phrase and shows in 
   // The learner is not an admin: the inbox does not reveal itself to them.
   const refused = await page.goto("/admin/reports");
   expect(refused?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Seda lehte pole" })).toBeVisible();
+  await expectNoSeriousViolations(page);
 
   // The admin, in their own browser, finds the report with its note and the phrase.
   const phrase = phraseOf(itemId);
