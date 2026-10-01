@@ -62,6 +62,7 @@ graph LR
   P28 --> P33[33 legal-wording]
   P32[32 mail-cap] -. merges after .-> P33
   P19 --> P38[38 post-deploy-check]
+  P28 --> P32[32 mail-cap]
   C8[C8 verbatim gaps]
   P29[29 learning-design] --> C9[C9 content refactor]
 ```
@@ -114,6 +115,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 29 | [learning-design](29-learning-design.md) | nothing (UI part after 27) | domain |
 | 30 | [loading-hang](30-loading-hang.md) | 18 | server + client |
 | 31 | [deps-and-ignore](31-deps-and-ignore.md) | 28 | server |
+| 32 | [mail-cap](32-mail-cap.md) | 28 | server + client |
 | 33 | [legal-wording](33-legal-wording.md) | 28 (merges after 32) | legal |
 | 35 | [no-db-secret](35-no-db-secret.md) | 28 | server |
 | 36 | [dev-commands](36-dev-commands.md) | nothing | tooling |
