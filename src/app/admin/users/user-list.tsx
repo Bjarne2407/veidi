@@ -1,0 +1,13 @@
+"use client";
+
+import dynamic from "next/dynamic";
+
+import type { UserRowProps } from "./user-row";
+
+// The rows render in the browser only: server-rendering 500 of them costs more CPU
+// than a Workers Free request may use (plan 16 step 5).
+const UserRows = dynamic(() => import("./user-rows").then((m) => m.UserRows), { ssr: false });
+
+export function UserList({ users }: { users: UserRowProps[] }) {
+  return <UserRows users={users} />;
+}

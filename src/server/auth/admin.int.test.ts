@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { auth } from "@/server/auth";
+import { isAdmin } from "@/server/auth/guard";
 import { db } from "@/server/db/client";
 import { user } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
@@ -27,10 +28,17 @@ async function userWithCookie(id: string, email: string) {
   return { user, cookie: `${ctx.authCookies.sessionToken.name}=${value}` };
 }
 
-function listUsers(cookie: string, ip: string) {
+function adminCall(path: string, method: "GET" | "POST", cookie: string, ip: string) {
   return auth.handler(
-    new Request("http://localhost:3000/api/auth/admin/list-users", {
-      headers: { cookie, origin: "http://localhost:3000", "cf-connecting-ip": ip },
+    new Request(`http://localhost:3000/api/auth/admin/${path}`, {
+      method,
+      headers: {
+        cookie,
+        origin: "http://localhost:3000",
+        "cf-connecting-ip": ip,
+        "content-type": "application/json",
+      },
+      ...(method === "POST" ? { body: "{}" } : {}),
     }),
   );
 }
@@ -41,22 +49,30 @@ describe("admin plugin", () => {
     await setSignupMode("public");
   });
 
-  it("lets a user in ADMIN_USER_IDS list users and refuses everyone else", async () => {
+  it("answers 404 on every plugin admin endpoint, for an admin and for anyone else", async () => {
     const admin = await userWithCookie(ADMIN_ID, "admin@example.com");
     const other = await userWithCookie("other-user-id", "other@example.com");
+    const calls = [
+      ["list-users", "GET"],
+      ["remove-user", "POST"],
+      ["ban-user", "POST"],
+      ["impersonate-user", "POST"],
+    ] as const;
 
-    expect((await listUsers(admin.cookie, "203.0.113.1")).status).toBe(200);
-    expect((await listUsers(other.cookie, "203.0.113.2")).status).toBe(403);
+    let n = 0;
+    for (const [path, method] of calls) {
+      n += 1;
+      expect((await adminCall(path, method, admin.cookie, `203.0.113.${n}`)).status).toBe(404);
+      expect((await adminCall(path, method, other.cookie, `203.0.114.${n}`)).status).toBe(404);
+    }
   });
 
-  it("grants permission at check time without writing role admin to the user row", async () => {
+  it("treats a user in ADMIN_USER_IDS as admin without writing role admin to the user row", async () => {
     const admin = await userWithCookie(ADMIN_ID, "admin@example.com");
     const other = await userWithCookie("other-user-id", "other@example.com");
-    const check = (userId: string) =>
-      auth.api.userHasPermission({ body: { userId, permissions: { user: ["list"] } } });
 
-    expect((await check(admin.user.id)).success).toBe(true);
-    expect((await check(other.user.id)).success).toBe(false);
+    expect(isAdmin(admin.user)).toBe(true);
+    expect(isAdmin(other.user)).toBe(false);
     const [row] = await db.select().from(user).where(eq(user.id, ADMIN_ID));
     expect(row?.role).toBe("user");
   });
