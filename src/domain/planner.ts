@@ -10,6 +10,7 @@ import type { CardState, ProgressState } from "@/contracts/progress";
 import { dayKey } from "@/domain/days";
 import { retrievability } from "@/domain/srs";
 import {
+  type LessonStatus,
   lessonStatus,
   secPerReview,
   type TagStat,
@@ -143,21 +144,22 @@ function pickReview(
   );
 }
 
-// The next lesson if it may start and fits the time left. The first lesson of
-// a session may run a little over; a second one must fit completely.
+// The next lesson, and whether it is overdue, if it may start and fits the time
+// left. The first lesson of a session may run a little over; a second one must
+// fit completely.
 function lessonThatFits(
   content: Content,
   progress: ProgressState,
   session: Session,
   nowMs: number,
   offsetMin: number,
-): Lesson | null {
+): Extract<LessonStatus, { ok: true }> | null {
   const ls = lessonStatus(content, progress, nowMs, offsetMin);
   if (!ls.ok) return null;
   const leftMs = session.budgetMs - (nowMs - session.startMs);
   const share = session.lessons.length ? 1 : FIRST_LESSON_FIT;
   const fits = leftMs === Infinity || leftMs >= share * estimateLessonMs(ls.lesson, progress);
-  return fits ? ls.lesson : null;
+  return fits ? ls : null;
 }
 
 // A timed session introduces one lesson; another only once nothing else is
@@ -165,9 +167,9 @@ function lessonThatFits(
 const hadItsLesson = (session: Session): boolean =>
   session.budgetMs !== Infinity && session.lessons.length > 0;
 
-// A sound drill right after a lesson's sound note, then learning due, then the
-// lesson or due reviews, then learning due soon, then extras, then (P4) a
-// timed session's next lesson.
+// A sound drill right after a lesson's sound note, then an overdue lesson (P4),
+// then learning due, then the lesson or due reviews, then learning due soon,
+// then extras, then (P4) a timed session's next lesson.
 export function planNext(
   content: Content,
   progress: ProgressState,
@@ -184,6 +186,12 @@ export function planNext(
   const noteDrill = soundAfterNote(content, progress, session, nowMs, offsetMin);
   if (noteDrill) return { activity: noteDrill, session };
 
+  const next = hadItsLesson(session)
+    ? null
+    : lessonThatFits(content, progress, session, nowMs, offsetMin);
+  const lessonPlan = (lesson: Lesson): Plan => ({ activity: { kind: "lesson", lesson }, session });
+  if (next?.overdue) return lessonPlan(next.lesson);
+
   const learningDue = learningDueBy(all, nowMs)[0];
   if (learningDue) return cardPlan(learningDue);
 
@@ -194,14 +202,9 @@ export function planNext(
       e.card.dueAtMs !== null &&
       dayKey(e.card.dueAtMs, offsetMin) <= today,
   );
-  const lesson = hadItsLesson(session)
-    ? null
-    : lessonThatFits(content, progress, session, nowMs, offsetMin);
-  const reviewsHadTheirShare =
-    session.budgetMs !== Infinity && elapsedMs >= REVIEW_SHARE_WITH_LESSON * session.budgetMs;
-  if (lesson && (!reviewsDue.length || reviewsHadTheirShare)) {
-    return { activity: { kind: "lesson", lesson }, session };
-  }
+  // Never in an open session: its budget is Infinity.
+  const reviewsHadTheirShare = elapsedMs >= REVIEW_SHARE_WITH_LESSON * session.budgetMs;
+  if (next && (!reviewsDue.length || reviewsHadTheirShare)) return lessonPlan(next.lesson);
 
   const review = pickReview(reviewsDue, session, nowMs, offsetMin);
   if (review) return cardPlan(review);
@@ -224,8 +227,8 @@ function planLast(
 ): Plan {
   const extra = planExtra(content, progress, session, nowMs, offsetMin, all);
   if (extra.activity || !hadItsLesson(session)) return extra;
-  const lesson = lessonThatFits(content, progress, session, nowMs, offsetMin);
-  return lesson ? { activity: { kind: "lesson", lesson }, session } : extra;
+  const next = lessonThatFits(content, progress, session, nowMs, offsetMin);
+  return next ? { activity: { kind: "lesson", lesson: next.lesson }, session } : extra;
 }
 
 const topicOf = (item: Item): string | null => item.tags.find((t) => t.startsWith("t:")) ?? null;
