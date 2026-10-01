@@ -9,6 +9,7 @@ import { lessonStatus, streak } from "@/domain/stats";
 
 import { AUDIO, CONTENT } from "./content";
 import { dueCount, petalsThisWeek } from "./home-stats";
+import { homePenguinWords, playPenguinDrop, playPenguinTap } from "./penguin-talk";
 import { deviceOffsetMin } from "./save-gate";
 import { useMinutes } from "./use-minutes";
 import { wordOfTheDay } from "./word-of-the-day";
@@ -31,6 +32,9 @@ export function HomeScreen({ progress }: { progress: UseProgress }) {
       minutes={minutes}
       onMinutesChange={setMinutes}
       {...(word ? { wordOfTheDay: word } : {})}
+      penguinWords={homePenguinWords(CONTENT, state)}
+      onPenguinTap={playPenguinTap}
+      onFlowerDrop={playPenguinDrop}
       onStart={() => {
         router.push("/session");
       }}

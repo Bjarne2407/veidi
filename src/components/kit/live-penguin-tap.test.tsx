@@ -149,3 +149,23 @@ describe("tap", () => {
     expect(utterances[0]).toMatchObject({ text: "Aitäh!", lang: "et-EE" });
   });
 });
+
+describe("inert", () => {
+  it("exposes no button, keeps the drawing's name and stays out of the tab order", () => {
+    render(<Penguin pose="neutral" size={96} alive title="Veidi" />);
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByRole("img", { name: "Veidi" })).toBeTruthy();
+    const button = svg().parentElement as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    expect(button.tabIndex).toBe(-1);
+    expect(button.getAttribute("role")).toBeNull();
+  });
+
+  it("keeps the same svg node when quiet flips", () => {
+    const words = [{ et: "Tere!", en: "Hello!" }];
+    const view = render(<Penguin pose="neutral" size={96} alive words={words} />);
+    const node = svg();
+    view.rerender(<Penguin pose="neutral" size={96} alive words={words} quiet />);
+    expect(svg()).toBe(node);
+  });
+});

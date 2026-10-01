@@ -1,5 +1,6 @@
 import { FooterLinks } from "@/components/footer/footer-links";
 import { Penguin } from "@/components/kit/penguin";
+import type { PenguinWord } from "@/components/kit/use-penguin-taps";
 import { Wordmark } from "@/components/kit/wordmark";
 import { Button } from "@/components/ui/button";
 
@@ -8,10 +9,22 @@ export interface FirstVisitProps {
   onHaveProgress: () => void;
   /** Shown just above Start, so it stays on screen on a phone. */
   error?: string | undefined;
+  /** What the penguin says when tapped; without words it is not a button. */
+  words?: readonly PenguinWord[];
+  onPenguinTap?: (word: PenguinWord) => void;
+  /** Five quick taps. */
+  onFlowerDrop?: () => void;
 }
 
 /** Round 5 screen 1: welcome, one main action, a quiet way back in, the disclaimer. */
-export function FirstVisit({ onStart, onHaveProgress, error }: FirstVisitProps) {
+export function FirstVisit({
+  onStart,
+  onHaveProgress,
+  error,
+  words,
+  onPenguinTap,
+  onFlowerDrop,
+}: FirstVisitProps) {
   return (
     <div className="bg-paper text-ink flex min-h-dvh flex-col">
       <header className="py-2 pr-3 pl-4 md:px-5 md:py-4 lg:px-6">
@@ -19,7 +32,15 @@ export function FirstVisit({ onStart, onHaveProgress, error }: FirstVisitProps) 
       </header>
       <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-5 py-4 md:justify-center lg:max-w-230 lg:flex-row lg:items-center lg:gap-12">
         <div className="mt-5 grid justify-items-center lg:mt-0 lg:flex-1">
-          <Penguin pose="neutral" alive size={160} className="size-40 md:size-55 lg:size-65" />
+          <Penguin
+            pose="neutral"
+            alive
+            size={160}
+            className="size-40 md:size-55 lg:size-65"
+            {...(words ? { words } : {})}
+            {...(onPenguinTap ? { onTap: onPenguinTap } : {})}
+            {...(onFlowerDrop ? { onFlowerDrop } : {})}
+          />
           <div className="bg-paper-3 -mt-2.5 h-4.5 w-45 rounded-[50%] md:h-5 md:w-60 lg:h-6 lg:w-75" />
         </div>
         <div className="flex flex-1 flex-col text-center lg:text-left">

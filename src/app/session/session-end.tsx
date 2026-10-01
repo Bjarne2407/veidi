@@ -26,13 +26,15 @@ export function SessionEnd({
   const line = lines[at];
   if (!line) return <SessionSummaryScreen run={run} onDone={onFinish} onKeepGoing={onKeepGoing} />;
   return (
-    <ShadowingCard
-      key={line.et}
-      line={line}
-      autoplay={settings.autoPlay}
-      onDone={() => {
-        setAt(at + 1);
-      }}
-    />
+    <main>
+      <ShadowingCard
+        key={line.et}
+        line={line}
+        autoplay={settings.autoPlay}
+        onDone={() => {
+          setAt(at + 1);
+        }}
+      />
+    </main>
   );
 }

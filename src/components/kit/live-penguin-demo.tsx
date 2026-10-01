@@ -4,18 +4,11 @@ import { useRef, useState } from "react";
 
 import { kannel } from "@/client/sound";
 import { Penguin } from "@/components/kit/penguin";
+import { PENGUIN_WORDS } from "@/components/kit/penguin-words";
 import type { GlanceRequest } from "@/components/kit/use-live-eyes";
-import type { PenguinWord } from "@/components/kit/use-penguin-taps";
 import { WordTile } from "@/components/kit/word-tile";
 
-// Words and tiles are the round 6 mockup's.
-const WORDS: PenguinWord[] = [
-  { et: "Tere!", en: "Hello!" },
-  { et: "Aitäh!", en: "Thank you!" },
-  { et: "Pingviin", en: "Penguin" },
-  { et: "Kohv?", en: "Coffee?" },
-  { et: "Tubli!", en: "Well done!" },
-];
+// Tiles are the round 6 mockup's.
 const TILES = ["saa", "on", "Ma", "aru", "sa", "ei"];
 const quietBtn = "border-rule text-ink min-h-11 rounded-btn border-2 px-4 font-semibold";
 
@@ -39,7 +32,7 @@ export function LivePenguinDemo() {
           alive
           caretRef={caretRef}
           {...(glance ? { glance } : {})}
-          words={WORDS}
+          words={PENGUIN_WORDS}
           quiet={quiet}
           onTap={tapSound}
           onFlowerDrop={() => {

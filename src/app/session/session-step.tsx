@@ -45,18 +45,20 @@ export function SessionStep({ activity, item, run, minutes, progress, onEnd }: S
   const online = useOnline();
   return (
     <>
-      <ExerciseScreen
-        progress={progress}
-        minutes={minutes}
-        offline={!online}
-        onEnd={onEnd}
-        onReport={() => {
-          setReporting(true);
-        }}
-        className="min-h-full"
-      >
-        <StepBody activity={activity} item={item} run={run} />
-      </ExerciseScreen>
+      <main className="flex min-h-full flex-col">
+        <ExerciseScreen
+          progress={progress}
+          minutes={minutes}
+          offline={!online}
+          onEnd={onEnd}
+          onReport={() => {
+            setReporting(true);
+          }}
+          className="flex-1"
+        >
+          <StepBody activity={activity} item={item} run={run} />
+        </ExerciseScreen>
+      </main>
       <ReportSheet
         open={reporting}
         onOpenChange={setReporting}
