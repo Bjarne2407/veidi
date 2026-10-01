@@ -44,7 +44,27 @@ async function typeCode(code: string) {
   });
 }
 
+const LOGIN = "Enter the email you saved your progress with. We'll send you a 6-digit code.";
+
 describe("SaveProgressWithAuth", () => {
+  it("keeps the save sub-line in save mode and in the gate's sign-up state", () => {
+    const { unmount } = render(<SaveProgressWithAuth />);
+    expect(screen.getByText(/saved on this device only/)).toBeTruthy();
+    expect(screen.queryByText(LOGIN)).toBeNull();
+    unmount();
+    render(<SaveProgressWithAuth gateTitle="Save your start" />);
+    expect(screen.getByText(/saved on this device only/)).toBeTruthy();
+    expect(screen.queryByText(LOGIN)).toBeNull();
+  });
+
+  it("swaps to the log-in sub-line after I already have an account in the gate", () => {
+    render(<SaveProgressWithAuth gateTitle="Save your start" />);
+    fireEvent.click(screen.getByRole("button", { name: "I already have an account" }));
+    expect(screen.getByRole("heading", { name: "Log in" })).toBeTruthy();
+    expect(screen.getByText(LOGIN)).toBeTruthy();
+    expect(screen.queryByText(/saved on this device only/)).toBeNull();
+  });
+
   it("signs in with the code and replaces the page with home", async () => {
     render(<SaveProgressWithAuth />);
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "alex@example.com" } });
@@ -65,6 +85,8 @@ describe("SaveProgressWithAuth", () => {
     expect(screen.getByRole("heading", { name: "Log in" })).toBeTruthy();
     expect(screen.queryByText("Not now")).toBeNull();
     expect(screen.queryByText("I already have an account")).toBeNull();
+    expect(screen.getByText(LOGIN)).toBeTruthy();
+    expect(screen.queryByText(/saved on this device only/)).toBeNull();
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "alex@example.com" } });
     await settled(() => {
       fireEvent.click(screen.getByRole("button", { name: "Send code" }));
