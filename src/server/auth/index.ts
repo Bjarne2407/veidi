@@ -14,11 +14,11 @@ import * as schema from "@/server/db/schema";
 import { env } from "@/server/env";
 import { sendMail } from "@/server/mail";
 
+import { ALLOWED_AUTH_PATHS, SIGN_IN_OTP_PATH } from "./allowed-paths";
 import { consumeCookieInvite, gateUserCreate } from "./invite-gate";
 import { onLinkAccount } from "./link";
 import { OTP_ALLOWED_ATTEMPTS, OTP_LENGTH, OTP_TTL_SECONDS, otpEmail } from "./otp-email";
 import {
-  CLOSED_OTP_PATHS,
   consumeEmailSend,
   GUEST_SIGN_IN_MAX,
   GUEST_SIGN_IN_PATH,
@@ -29,6 +29,9 @@ import {
 } from "./rate-limit";
 
 const DAY_SECONDS = 60 * 60 * 24;
+// What the log-in form sends. The endpoint would also take `name`, `image` and
+// any other field for a new user; nothing in Veidi sets those.
+const signInBody = z.strictObject({ email: z.string(), otp: z.string() });
 
 export const auth = betterAuth({
   secret: env.BETTER_AUTH_SECRET,
@@ -54,10 +57,14 @@ export const auth = betterAuth({
   },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
-      if (CLOSED_OTP_PATHS.includes(ctx.path)) throw new APIError("NOT_FOUND");
-      // The admin UI lives under /api/admin and needs a sign-in under 12 hours old.
-      // The plugin's own /admin/* endpoints would skip that rule, so they stay closed.
-      if (ctx.path.startsWith("/admin/")) throw new APIError("NOT_FOUND");
+      // An allowlist: everything else Better Auth and its plugins mount is closed.
+      // That covers the admin plugin's /admin/* endpoints, which would skip the
+      // 12-hour rule of the admin UI under /api/admin, and the OTP endpoints that
+      // reset a password, change an email or check a code without consuming it.
+      if (!ALLOWED_AUTH_PATHS.has(ctx.path)) throw new APIError("NOT_FOUND");
+      if (ctx.path === SIGN_IN_OTP_PATH && !signInBody.safeParse(ctx.body).success) {
+        throw new APIError("BAD_REQUEST", { message: "Invalid body" });
+      }
       if (ctx.path !== SEND_OTP_PATH) return;
       // Only sign-in codes are mailed: the code proves the address, so there is no
       // separate verification. Rejected before the email is looked at, so the
