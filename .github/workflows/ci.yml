@@ -1,5 +1,6 @@
 # Every gate from docs/plans/00-foundation.md (Gates table, CI column).
-# The orchestrator merges a PR only when this job is green (decision B5).
+# The orchestrator merges a PR only when both jobs are green (decision B5):
+# `ci` runs the checks, `e2e` runs Playwright + axe (plan 18) in parallel.
 name: ci
 
 on:
@@ -79,3 +80,60 @@ jobs:
         run: pnpm build
       - name: OpenNext build
         run: pnpm build:worker
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: veidi
+          POSTGRES_PASSWORD: veidi
+          POSTGRES_DB: veidi
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U veidi -d veidi"
+          --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL: postgres://veidi:veidi@localhost:5432/veidi
+      # Not a secret: CI only, never used outside this job.
+      BETTER_AUTH_SECRET: ci-only-placeholder-value-for-tests-000000
+      NEXT_PUBLIC_COMMIT: ${{ github.sha }}
+      NEXT_TELEMETRY_DISABLED: "1"
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: install browsers
+        run: pnpm exec playwright install --with-deps chromium webkit
+
+      # The job's env does not reach the preview Worker; wrangler reads its vars from .dev.vars.
+      - name: worker vars
+        run: printf 'DATABASE_URL=%s\nBETTER_AUTH_SECRET=%s\n' "$DATABASE_URL" "$BETTER_AUTH_SECRET" > .dev.vars
+
+      # playwright.config.ts migrates the database, builds the Worker and starts the preview.
+      - name: playwright
+        run: pnpm exec playwright test
+
+      # The server log holds the mails of the throwaway database (sign-in codes for example.com).
+      - name: upload report and logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright
+          path: |
+            playwright-report/
+            test-results/
+            .wrangler/e2e-server.log
+            .wrangler/e2e-build.log
+          # .wrangler/ is a hidden directory.
+          include-hidden-files: true
+          retention-days: 7
