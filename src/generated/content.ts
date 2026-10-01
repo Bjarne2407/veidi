@@ -225,37 +225,6 @@ export const content = {
               ]
             },
             {
-              "id": "d01-08",
-              "et": "Kuidas läheb?",
-              "en": "How's it going?",
-              "note": "A fixed question. The usual answer: Hästi, aitäh!",
-              "cloze": "läheb",
-              "hint": "goes",
-              "tags": [
-                "t:greetings",
-                "g:sounds-alphabet"
-              ],
-              "words": [
-                "kuidas",
-                "minema"
-              ]
-            },
-            {
-              "id": "c01-1-08",
-              "et": "Hästi, aitäh!",
-              "en": "Fine, thanks!",
-              "cloze": "Hästi",
-              "hint": "well, fine",
-              "tags": [
-                "t:greetings",
-                "g:sounds-alphabet"
-              ],
-              "words": [
-                "hästi",
-                "aitäh"
-              ]
-            },
-            {
               "id": "u01-2-08",
               "et": "Head aega!",
               "en": "Goodbye!",
@@ -302,7 +271,6 @@ export const content = {
           ],
           "shadow": [
             "Tere õhtust! Minu nimi on Anna.",
-            "Kuidas läheb? Hästi, aitäh!",
             "Head ööd! Nägemist!"
           ]
         },
@@ -524,19 +492,6 @@ export const content = {
               ]
             },
             {
-              "id": "c01-2-08",
-              "et": "Jah, palun.",
-              "en": "Yes, please.",
-              "tags": [
-                "t:survival",
-                "g:sounds-alphabet"
-              ],
-              "words": [
-                "jah",
-                "palun"
-              ]
-            },
-            {
               "id": "c01-2-09",
               "et": "Ei, aitäh.",
               "en": "No, thank you.",
@@ -581,12 +536,43 @@ export const content = {
                 "pole",
                 "probleem"
               ]
+            },
+            {
+              "id": "d01-08",
+              "et": "Kuidas läheb?",
+              "en": "How's it going?",
+              "note": "A fixed question. The usual answer: Hästi, aitäh!",
+              "cloze": "läheb",
+              "hint": "goes",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "kuidas",
+                "minema"
+              ]
+            },
+            {
+              "id": "c01-1-08",
+              "et": "Hästi, aitäh!",
+              "en": "Fine, thanks!",
+              "cloze": "Hästi",
+              "hint": "well, fine",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "hästi",
+                "aitäh"
+              ]
             }
           ],
           "shadow": [
             "Suur aitäh! Palun väga!",
             "Vabandust! Pole probleemi.",
-            "Jah, palun. Ei, aitäh."
+            "Kuidas läheb? Hästi, aitäh!"
           ]
         },
         {
@@ -747,6 +733,19 @@ export const content = {
               ]
             },
             {
+              "id": "c01-2-08",
+              "et": "Jah, palun.",
+              "en": "Yes, please.",
+              "tags": [
+                "t:survival",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "jah",
+                "palun"
+              ]
+            },
+            {
               "id": "c01-3-04",
               "et": "Jah, natuke.",
               "en": "Yes, a little.",
@@ -776,7 +775,8 @@ export const content = {
           "shadow": [
             "Vabandust, ma ei saa aru. Palun korrake.",
             "Palun rääkige aeglasemalt.",
-            "Ma räägin natuke eesti keelt."
+            "Ma räägin natuke eesti keelt.",
+            "Jah, palun. Ei, aitäh."
           ]
         }
       ],
@@ -1956,6 +1956,23 @@ export const content = {
               ]
             },
             {
+              "id": "c03-3-05",
+              "et": "Kas kõik on selge?",
+              "en": "Is everything clear?",
+              "cloze": "selge",
+              "hint": "clear",
+              "tags": [
+                "g:questions",
+                "t:not-understanding"
+              ],
+              "words": [
+                "kas",
+                "kõik",
+                "olema",
+                "selge"
+              ]
+            },
+            {
               "id": "c03-1-06",
               "et": "Oled sa valmis?",
               "en": "Are you ready? (to a friend)",
@@ -1981,14 +1998,15 @@ export const content = {
           "shadow": [
             "Kas sa oled eestlane? Ei, ma olen hispaanlane.",
             "Kas siin on vaba? Jah, on.",
-            "Kas see on teie kott? Jah, see on minu kott."
+            "Kas see on teie kott? Jah, see on minu kott.",
+            "Kas kõik on selge? Jah, kõik on selge."
           ]
         },
         {
           "id": "u03-2",
           "title": "Who, what, where, when",
           "situation": "At the club you look around, ask who people are, where things are and when the first practice is.",
-          "grammar": "<p>Questions that ask for information start with a question word. You already know <i>mis</i> from <i>Mis teie nimi on?</i> and <i>kust</i> from <i>Kust sa pärit oled?</i> Here are the rest for now:</p><table><tr><td><b>kes</b></td><td>who</td><td><i>Kes see on?</i></td></tr><tr><td><b>mis</b></td><td>what</td><td><i>Mis see on?</i></td></tr><tr><td><b>kus</b></td><td>where</td><td><i>Kus on tualett?</i></td></tr><tr><td><b>kust</b></td><td>where from</td><td><i>Kust sa pärit oled?</i></td></tr><tr><td><b>millal</b></td><td>when</td><td><i>Millal on eksam?</i></td></tr><tr><td><b>kuidas</b></td><td>how</td><td><i>Kuidas läheb?</i></td></tr></table><p>A question word never needs <i>kas</i> as well. Pick one or the other.</p><p><b>Word order.</b> The question word comes first, and usually the verb comes straight after it: <i>Kus on tualett?</i> With a short pronoun (<i>ma</i>, <i>sa</i>, <i>ta</i>, <i>su</i>) the pronoun often slips in first and the verb goes to the end: <i>Kus sa oled?</i>, <i>Mis su nimi on?</i> Learn both patterns as you meet them.</p><p>The answer is an ordinary sentence. Here Estonian has one firm rule: <b>the verb is the second part of the sentence</b>. Usually the person or thing comes first: <i>Eksam on homme</i>, the exam is tomorrow. If you start with something else, such as <i>homme</i> (tomorrow) or <i>täna</i> (today), the verb still stays in second place and the rest moves behind it: <i>Homme on eksam</i>. Never <i>Homme eksam on</i>. English does this only in a few set phrases, such as <i>here comes the bus</i>.</p>",
+          "grammar": "<p>Questions that ask for information start with a question word. You already know <i>mis</i> from <i>Mis teie nimi on?</i> and <i>kust</i> from <i>Kust sa pärit oled?</i> Here are the rest for now:</p><table><tr><td><b>kes</b></td><td>who</td><td><i>Kes see on?</i></td></tr><tr><td><b>mis</b></td><td>what</td><td><i>Mis see on?</i></td></tr><tr><td><b>kus</b></td><td>where</td><td><i>Kus on tualett?</i></td></tr><tr><td><b>kust</b></td><td>where from</td><td><i>Kust sa pärit oled?</i></td></tr><tr><td><b>millal</b></td><td>when</td><td><i>Millal on eksam?</i></td></tr><tr><td><b>kuidas</b></td><td>how</td><td><i>Kuidas läheb?</i></td></tr></table><p>A question word never needs <i>kas</i> as well. Pick one or the other.</p><p>Age is asked just like in English: <i>Kui vana sa oled?</i>, literally how old are you. <i>kui</i> means how, before a describing word.</p><p><b>Word order.</b> The question word comes first, and usually the verb comes straight after it: <i>Kus on tualett?</i> With a short pronoun (<i>ma</i>, <i>sa</i>, <i>ta</i>, <i>su</i>) the pronoun often slips in first and the verb goes to the end: <i>Kus sa oled?</i>, <i>Mis su nimi on?</i> Learn both patterns as you meet them.</p><p>The answer is an ordinary sentence. Here Estonian has one firm rule: <b>the verb is the second part of the sentence</b>. Usually the person or thing comes first: <i>Eksam on homme</i>, the exam is tomorrow. If you start with something else, such as <i>homme</i> (tomorrow) or <i>täna</i> (today), the verb still stays in second place and the rest moves behind it: <i>Homme on eksam</i>. Never <i>Homme eksam on</i>. English does this only in a few set phrases, such as <i>here comes the bus</i>.</p>",
           "sound": {
             "note": "<p>Several question words are short, one-syllable words, and length matters around them. <i>kus</i> (where) has a short <i>u</i>; stretch it and you say <i>kuus</i>, six. The same goes for the pronoun <i>te</i> and the word <i>tee</i> (tea, or road). Each pair below differs only in length.</p>",
             "pairs": [
@@ -2221,6 +2239,45 @@ export const content = {
                 "olema",
                 "eksam"
               ]
+            },
+            {
+              "id": "u05-2-08",
+              "et": "Mis su telefoninumber on?",
+              "en": "What's your phone number? (to a friend)",
+              "note": "su is the short spoken form of sinu.",
+              "alt": [
+                "Mis sinu telefoninumber on?"
+              ],
+              "cloze": "telefoninumber",
+              "hint": "phone number",
+              "tags": [
+                "g:questions",
+                "t:personal-data"
+              ],
+              "words": [
+                "mis",
+                "sina",
+                "telefoninumber",
+                "olema"
+              ]
+            },
+            {
+              "id": "u06-3-07",
+              "et": "Kui vana sa oled?",
+              "en": "How old are you? (to a friend)",
+              "note": "Built just like the English: how old are you.",
+              "cloze": "vana",
+              "hint": "old",
+              "tags": [
+                "g:questions",
+                "t:personal-data"
+              ],
+              "words": [
+                "kui",
+                "vana",
+                "sina",
+                "olema"
+              ]
             }
           ],
           "shadow": [
@@ -2233,7 +2290,7 @@ export const content = {
           "id": "u03-3",
           "title": "Numbers, age and class questions",
           "situation": "The organizer fills out your sign-up form: phone number, age, and a check that everything is right.",
-          "grammar": "<p>The numbers up to ten are enough for a phone number:</p><table><tr><td>0 <i>null</i></td><td>1 <i>üks</i></td><td>2 <i>kaks</i></td><td>3 <i>kolm</i></td></tr><tr><td>4 <i>neli</i></td><td>5 <i>viis</i></td><td>6 <i>kuus</i></td><td>7 <i>seitse</i></td></tr><tr><td>8 <i>kaheksa</i></td><td>9 <i>üheksa</i></td><td>10 <i>kümme</i></td><td></td></tr></table><p>Give a phone number one digit at a time: <i>viis kaks null …</i>. Estonian cell phone numbers usually start with 5. The question is <i>Mis su telefoninumber on?</i>, with the verb at the end as in <i>Mis su nimi on?</i> Politely: <i>Mis teie telefoninumber on?</i></p><p>Age is asked just like in English: <i>Kui vana sa oled?</i>, literally how old are you. <i>kui</i> means how, before a describing word. The answer can be the bare number, or the number plus <i>aastat vana</i>, years old: <i>Ta on kuus aastat vana.</i> Take <i>aastat vana</i> as a chunk. Numbers above ten come in unit 6.</p><p>A few questions keep a class or a form moving. All of them follow the pattern from lesson 1: <i>Kas see on õige?</i> (is this right?), <i>Kas kõik on selge?</i> (is everything clear?). The opposite of <i>õige</i> is <i>vale</i>, wrong. To ask for a word, say <i>Kuidas see eesti keeles on?</i>, literally how is that in Estonian.</p>",
+          "grammar": "<p>The numbers up to ten are enough for a phone number:</p><table><tr><td>0 <i>null</i></td><td>1 <i>üks</i></td><td>2 <i>kaks</i></td><td>3 <i>kolm</i></td></tr><tr><td>4 <i>neli</i></td><td>5 <i>viis</i></td><td>6 <i>kuus</i></td><td>7 <i>seitse</i></td></tr><tr><td>8 <i>kaheksa</i></td><td>9 <i>üheksa</i></td><td>10 <i>kümme</i></td><td></td></tr></table><p>Give a phone number one digit at a time: <i>viis kaks null …</i>. Estonian cell phone numbers usually start with 5. The question is <i>Mis su telefoninumber on?</i>, with the verb at the end as in <i>Mis su nimi on?</i> Politely: <i>Mis teie telefoninumber on?</i></p><p>Age is asked just like in English: <i>Kui vana sa oled?</i>, literally how old are you. The answer can be the bare number, or the number plus <i>aastat vana</i>, years old: <i>Ta on kuus aastat vana.</i> Take <i>aastat vana</i> as a chunk. Numbers above ten come in unit 6.</p><p>A few questions keep a class or a form moving. All of them follow the pattern from lesson 1: <i>Kas see on õige?</i> (is this right?), <i>Kas kõik on selge?</i> (is everything clear?). The opposite of <i>õige</i> is <i>vale</i>, wrong. To ask for a word, say <i>Kuidas see eesti keeles on?</i>, literally how is that in Estonian.</p>",
           "sound": {
             "note": "<p>Two numbers start with <b>ü</b>: <i>üks</i> and <i>üheksa</i>. Say <i>ee</i> as in <i>see</i> and round your lips as for <i>oo</i>. If the lips round but the tongue slides back, you get <b>u</b>, and a different word. Each pair below differs only in <b>ü</b> against <b>u</b>.</p><p>Stress stays on the first syllable, even in longer numbers: <i>KA-hek-sa</i>, <i>Ü-hek-sa</i>, <i>SEIT-se</i>.</p>",
             "pairs": [
@@ -2327,27 +2384,6 @@ export const content = {
               ]
             },
             {
-              "id": "u05-2-08",
-              "et": "Mis su telefoninumber on?",
-              "en": "What's your phone number? (to a friend)",
-              "note": "su is the short spoken form of sinu.",
-              "alt": [
-                "Mis sinu telefoninumber on?"
-              ],
-              "cloze": "telefoninumber",
-              "hint": "phone number",
-              "tags": [
-                "g:questions",
-                "t:personal-data"
-              ],
-              "words": [
-                "mis",
-                "sina",
-                "telefoninumber",
-                "olema"
-              ]
-            },
-            {
               "id": "c03-3-01",
               "et": "Minu number on viis kaks null kuus üheksa kolm neli.",
               "en": "My number is 520 6934.",
@@ -2370,24 +2406,6 @@ export const content = {
                 "üheksa",
                 "kolm",
                 "neli"
-              ]
-            },
-            {
-              "id": "u06-3-07",
-              "et": "Kui vana sa oled?",
-              "en": "How old are you? (to a friend)",
-              "note": "Built just like the English: how old are you.",
-              "cloze": "vana",
-              "hint": "old",
-              "tags": [
-                "g:questions",
-                "t:personal-data"
-              ],
-              "words": [
-                "kui",
-                "vana",
-                "sina",
-                "olema"
               ]
             },
             {
@@ -2463,29 +2481,11 @@ export const content = {
                 "olema",
                 "vale"
               ]
-            },
-            {
-              "id": "c03-3-05",
-              "et": "Kas kõik on selge?",
-              "en": "Is everything clear?",
-              "cloze": "selge",
-              "hint": "clear",
-              "tags": [
-                "g:questions",
-                "t:not-understanding"
-              ],
-              "words": [
-                "kas",
-                "kõik",
-                "olema",
-                "selge"
-              ]
             }
           ],
           "shadow": [
             "Mis su telefoninumber on? Viis kaks null kuus.",
-            "Kui vana ta on? Ta on kuus aastat vana.",
-            "Kas kõik on selge? Jah, kõik on selge."
+            "Kui vana ta on? Ta on kuus aastat vana."
           ]
         }
       ],
@@ -3717,22 +3717,6 @@ export const content = {
               ]
             },
             {
-              "id": "u05-3-02",
-              "et": "See on odav.",
-              "en": "It's cheap.",
-              "cloze": "odav",
-              "hint": "cheap",
-              "tags": [
-                "g:adjectives-basic",
-                "t:shopping"
-              ],
-              "words": [
-                "see",
-                "olema",
-                "odav"
-              ]
-            },
-            {
               "id": "u05-3-03",
               "et": "See on liiga kallis.",
               "en": "It's too expensive.",
@@ -3765,6 +3749,23 @@ export const content = {
                 "telefon",
                 "olema",
                 "vana"
+              ]
+            },
+            {
+              "id": "c05-3-08",
+              "et": "See jope on soe.",
+              "en": "This jacket is warm.",
+              "cloze": "soe",
+              "hint": "warm",
+              "tags": [
+                "g:adjectives-basic",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "see",
+                "jope",
+                "olema",
+                "soe"
               ]
             },
             {
@@ -3839,6 +3840,24 @@ export const content = {
                 "väike",
                 "aga",
                 "hea"
+              ]
+            },
+            {
+              "id": "c05-3-04",
+              "et": "Valge särk on liiga väike.",
+              "en": "The white shirt is too small.",
+              "cloze": "Valge",
+              "hint": "white",
+              "tags": [
+                "g:adjectives-basic",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "valge",
+                "särk",
+                "olema",
+                "liiga",
+                "väike"
               ]
             },
             {
@@ -4027,24 +4046,6 @@ export const content = {
               ]
             },
             {
-              "id": "c05-3-04",
-              "et": "Valge särk on liiga väike.",
-              "en": "The white shirt is too small.",
-              "cloze": "Valge",
-              "hint": "white",
-              "tags": [
-                "g:adjectives-basic",
-                "t:clothes-colours"
-              ],
-              "words": [
-                "valge",
-                "särk",
-                "olema",
-                "liiga",
-                "väike"
-              ]
-            },
-            {
               "id": "c05-3-05",
               "et": "Minu kingad on mustad.",
               "en": "My shoes are black.",
@@ -4085,6 +4086,22 @@ export const content = {
               ]
             },
             {
+              "id": "u05-3-02",
+              "et": "See on odav.",
+              "en": "It's cheap.",
+              "cloze": "odav",
+              "hint": "cheap",
+              "tags": [
+                "g:adjectives-basic",
+                "t:shopping"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "odav"
+              ]
+            },
+            {
               "id": "c05-3-07",
               "et": "Kollased mütsid on odavad.",
               "en": "The yellow hats are cheap.",
@@ -4102,23 +4119,6 @@ export const content = {
                 "müts",
                 "olema",
                 "odav"
-              ]
-            },
-            {
-              "id": "c05-3-08",
-              "et": "See jope on soe.",
-              "en": "This jacket is warm.",
-              "cloze": "soe",
-              "hint": "warm",
-              "tags": [
-                "g:adjectives-basic",
-                "t:clothes-colours"
-              ],
-              "words": [
-                "see",
-                "jope",
-                "olema",
-                "soe"
               ]
             },
             {
@@ -4268,7 +4268,7 @@ export const content = {
           "id": "u06-1",
           "title": "Eleven to a hundred: numbers and prices",
           "situation": "You are at a Saturday market with a few euros in your pocket. You ask what things cost and listen for the numbers in the answer.",
-          "grammar": "<p>You know <i>üks</i> to <i>kümme</i>. Every number up to a hundred is built from those ten words and two endings.</p><p><b>11 to 19</b>: add <b>-teist</b> to the small number. There are no special words like English <i>eleven</i> and <i>twelve</i>.</p><table><tr><td><i>üks<b>teist</b></i></td><td>11</td><td><i>kuus<b>teist</b></i></td><td>16</td></tr><tr><td><i>kaks<b>teist</b></i></td><td>12</td><td><i>seitse<b>teist</b></i></td><td>17</td></tr><tr><td><i>kolm<b>teist</b></i></td><td>13</td><td><i>kaheksa<b>teist</b></i></td><td>18</td></tr><tr><td><i>neli<b>teist</b></i></td><td>14</td><td><i>üheksa<b>teist</b></i></td><td>19</td></tr><tr><td><i>viis<b>teist</b></i></td><td>15</td><td></td><td></td></tr></table><p><b>Tens</b>: add <b>-kümmend</b>. <i>kaks<b>kümmend</b></i> (20), <i>kolm<b>kümmend</b></i> (30), <i>neli<b>kümmend</b></i> (40), <i>viis<b>kümmend</b></i> (50), up to <i>üheksa<b>kümmend</b></i> (90). Watch the spelling: on its own, ten is <i>kümme</i>; as part of a bigger number it is <i>-kümmend</i>.</p><p><b>In between</b>: say the ten, then the small number, as two words. <i>kakskümmend viis</i> is 25, <i>nelikümmend kaks</i> is 42. A hundred is <b>sada</b>.</p><p><b>Prices.</b> The money words are <i>euro</i> and <i>sent</i> (cent). After <i>üks</i> nothing changes: <i>üks euro</i>. After any number from two up, the word changes its ending: <i>kaks euro<b>t</b></i>, <i>viiskümmend sen<b>ti</b></i>. This form is the <b>partitive</b>, and lesson 2 is all about it. You have already met it in <i>kuus aasta<b>t</b> vana</i>.</p><p>To ask a price, say <b>Kui palju see maksab?</b>, how much does it cost. <i>maksma</i> means both to cost and to pay: <i>see maksab</i>, it costs; <i>ma maksan</i>, I pay. In speech the word for cents is often dropped: <i>kaheksa eurot viiskümmend</i>, eight fifty. In writing, Estonian uses a comma: 8,50 €.</p>",
+          "grammar": "<p>You know <i>üks</i> to <i>kümme</i>. Every number up to a hundred is built from those ten words and two endings.</p><p><b>11 to 19</b>: add <b>-teist</b> to the small number. There are no special words like English <i>eleven</i> and <i>twelve</i>.</p><table><tr><td><i>üks<b>teist</b></i></td><td>11</td><td><i>kuus<b>teist</b></i></td><td>16</td></tr><tr><td><i>kaks<b>teist</b></i></td><td>12</td><td><i>seitse<b>teist</b></i></td><td>17</td></tr><tr><td><i>kolm<b>teist</b></i></td><td>13</td><td><i>kaheksa<b>teist</b></i></td><td>18</td></tr><tr><td><i>neli<b>teist</b></i></td><td>14</td><td><i>üheksa<b>teist</b></i></td><td>19</td></tr><tr><td><i>viis<b>teist</b></i></td><td>15</td><td></td><td></td></tr></table><p><b>Tens</b>: add <b>-kümmend</b>. <i>kaks<b>kümmend</b></i> (20), <i>kolm<b>kümmend</b></i> (30), <i>neli<b>kümmend</b></i> (40), <i>viis<b>kümmend</b></i> (50), up to <i>üheksa<b>kümmend</b></i> (90). Watch the spelling: on its own, ten is <i>kümme</i>; as part of a bigger number it is <i>-kümmend</i>.</p><p><b>In between</b>: say the ten, then the small number, as two words. <i>kakskümmend viis</i> is 25, <i>nelikümmend kaks</i> is 42. A hundred is <b>sada</b>.</p><p><b>Prices.</b> The money words are <i>euro</i> and <i>sent</i> (cent). After <i>üks</i> nothing changes: <i>üks euro</i>. After any number from two up, the word changes its ending: <i>kaks euro<b>t</b></i>, <i>viiskümmend sen<b>ti</b></i>. This form is the <b>partitive</b>, and lesson 2 is all about it. You have already met it in <i>kuus aasta<b>t</b> vana</i>.</p><p>To ask a price, say <b>Kui palju see maksab?</b>, how much does it cost. <i>maksma</i> means both to cost and to pay: <i>see maksab</i>, it costs; <i>ma maksan</i>, I pay. In speech the word for cents is often dropped: <i>kaheksa eurot viiskümmend</i>, eight fifty. In writing, Estonian uses a comma: 8,50 €.</p><p>To ask the time, say <i>Mis kell on?</i> <b>kell</b> means a clock or a watch, and it is also the word for <i>o'clock</i>. The answer is literally <i>the clock is three</i>: <i>Kell on kolm.</i></p><p>Half hours work differently from English. Estonian counts <b>toward</b> the next hour. <i>pool kolm</i> is half of the way to three, so <b>2:30</b>. If you know British English, be careful: <i>half three</i> there means 3:30, but <i>pool kolm</i> is 2:30. Quarters follow the same idea:</p><table><tr><td><i>Kell on kaks.</i></td><td>2:00</td></tr><tr><td><i>Kell on veerand kolm.</i></td><td>2:15, a quarter of the way to three</td></tr><tr><td><i>Kell on pool kolm.</i></td><td>2:30, half of the way to three</td></tr><tr><td><i>Kell on kolmveerand kolm.</i></td><td>2:45, three quarters of the way to three</td></tr><tr><td><i>Kell on täpselt kolm.</i></td><td>exactly 3:00</td></tr></table><p>Schedules, stores and tickets use the 24-hour clock, written with a dot: <i>18.00</i>. You say it as a plain number, <i>kell kaheksateist</i>.</p><p>The days of the week all end in <b>päev</b>, day, except Friday. The first four simply count: Monday is the first day, Tuesday the second, and so on.</p><table><tr><td><i>esmaspäev</i></td><td>Monday (the first day)</td></tr><tr><td><i>teisipäev</i></td><td>Tuesday (the second day)</td></tr><tr><td><i>kolmapäev</i></td><td>Wednesday (the third day)</td></tr><tr><td><i>neljapäev</i></td><td>Thursday (the fourth day)</td></tr><tr><td><i>reede</i></td><td>Friday</td></tr><tr><td><i>laupäev</i></td><td>Saturday</td></tr><tr><td><i>pühapäev</i></td><td>Sunday (the holy day)</td></tr></table><p>Days are written with a small letter, unlike English. To ask the day, say <i>Mis päev täna on?</i> Answer with <i>täna</i> (today) or <i>homme</i> (tomorrow): <i>Täna on reede.</i></p>",
           "sound": {
             "note": "<p>Stress stays on the very first syllable, however long the number gets: <i>KAKS-küm-mend</i>, <i>Ü-hek-sa-teist</i>. Say the rest lightly and quickly. <i>euro</i> starts with <i>e</i> gliding into <i>u</i>, <i>EU-ro</i>, not English <i>yoo-ro</i>.</p><p><b>ö</b> is an <i>e</i> said with rounded lips, with the tongue staying forward. Let the tongue slide back and you get <b>o</b>, and a different word. That is the first pair. The second pair differs only in length: <i>juust</i> (cheese) has a long <i>uu</i>, <i>just</i> (exactly) a short <i>u</i>.</p>",
             "pairs": [
@@ -4516,12 +4516,233 @@ export const content = {
                 "euro",
                 "viiskümmend"
               ]
+            },
+            {
+              "id": "c11-1-01",
+              "et": "Mis kell on?",
+              "en": "What time is it?",
+              "note": "kell = a clock, a watch, and o'clock.",
+              "cloze": "kell",
+              "hint": "clock (time)",
+              "tags": [
+                "g:clock-days-months",
+                "g:questions",
+                "t:time-calendar"
+              ],
+              "words": [
+                "mis",
+                "kell",
+                "olema"
+              ]
+            },
+            {
+              "id": "c11-1-02",
+              "et": "Kell on kolm.",
+              "en": "It's three o'clock.",
+              "note": "Literally: the clock is three.",
+              "cloze": "kolm",
+              "hint": "three",
+              "tags": [
+                "g:clock-days-months",
+                "g:numbers-cardinal",
+                "t:time-calendar"
+              ],
+              "words": [
+                "kell",
+                "olema",
+                "kolm"
+              ]
+            },
+            {
+              "id": "c11-1-03",
+              "et": "Kell on pool kolm.",
+              "en": "It's half past two.",
+              "note": "Half of the way to three: 2:30, not 3:30.",
+              "strict": true,
+              "cloze": "pool",
+              "hint": "half",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "kell",
+                "olema",
+                "pool",
+                "kolm"
+              ]
+            },
+            {
+              "id": "c11-1-04",
+              "et": "Kell on veerand kaheksa.",
+              "en": "It's a quarter past seven.",
+              "note": "A quarter of the way to eight: 7:15.",
+              "strict": true,
+              "cloze": "veerand",
+              "hint": "a quarter",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "kell",
+                "olema",
+                "veerand",
+                "kaheksa"
+              ]
+            },
+            {
+              "id": "c11-1-05",
+              "et": "Kell on kolmveerand kümme.",
+              "en": "It's a quarter to ten.",
+              "note": "Three quarters of the way to ten: 9:45.",
+              "strict": true,
+              "cloze": "kolmveerand",
+              "hint": "three quarters",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "kell",
+                "olema",
+                "kolmveerand",
+                "kümme"
+              ]
+            },
+            {
+              "id": "c11-1-06",
+              "et": "Kell on täpselt kaksteist.",
+              "en": "It's exactly twelve o'clock.",
+              "cloze": "täpselt",
+              "hint": "exactly",
+              "tags": [
+                "g:clock-days-months",
+                "g:numbers-cardinal",
+                "t:time-calendar"
+              ],
+              "words": [
+                "kell",
+                "olema",
+                "täpselt",
+                "kaksteist"
+              ]
+            },
+            {
+              "id": "c11-1-07",
+              "et": "Kell on juba pool üksteist!",
+              "en": "It's already half past ten!",
+              "cloze": "üksteist",
+              "hint": "eleven",
+              "tags": [
+                "g:clock-days-months",
+                "g:numbers-cardinal",
+                "t:time-calendar"
+              ],
+              "words": [
+                "kell",
+                "olema",
+                "juba",
+                "pool",
+                "üksteist"
+              ]
+            },
+            {
+              "id": "c11-1-09",
+              "et": "Mis päev täna on?",
+              "en": "What day is it today?",
+              "cloze": "päev",
+              "hint": "day",
+              "tags": [
+                "g:clock-days-months",
+                "g:questions",
+                "t:time-calendar"
+              ],
+              "words": [
+                "mis",
+                "päev",
+                "täna",
+                "olema"
+              ]
+            },
+            {
+              "id": "c11-1-10",
+              "et": "Täna on esmaspäev.",
+              "en": "Today is Monday.",
+              "note": "Days are written with a small letter.",
+              "cloze": "esmaspäev",
+              "hint": "Monday",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "täna",
+                "olema",
+                "esmaspäev"
+              ]
+            },
+            {
+              "id": "c11-1-11",
+              "et": "Homme on teisipäev.",
+              "en": "Tomorrow is Tuesday.",
+              "cloze": "teisipäev",
+              "hint": "Tuesday",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "homme",
+                "olema",
+                "teisipäev"
+              ]
+            },
+            {
+              "id": "c11-1-12",
+              "et": "Täna on neljapäev, homme on reede.",
+              "en": "Today is Thursday, tomorrow is Friday.",
+              "cloze": "reede",
+              "hint": "Friday",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "täna",
+                "olema",
+                "neljapäev",
+                "homme",
+                "reede"
+              ]
+            },
+            {
+              "id": "c11-1-13",
+              "et": "Laupäev ja pühapäev on vabad päevad.",
+              "en": "Saturday and Sunday are days off.",
+              "cloze": "pühapäev",
+              "hint": "Sunday",
+              "tags": [
+                "g:clock-days-months",
+                "g:plural-nominative",
+                "t:time-calendar"
+              ],
+              "words": [
+                "laupäev",
+                "ja",
+                "pühapäev",
+                "olema",
+                "vaba",
+                "päev"
+              ]
             }
           ],
           "shadow": [
             "Kui palju see maksab? See maksab kaks eurot.",
             "Kokku kaheksa eurot viiskümmend.",
-            "kakskümmend viis, kolmkümmend, sada"
+            "kakskümmend viis, kolmkümmend, sada",
+            "Mis kell on? Kell on pool kolm.",
+            "Mis päev täna on? Täna on neljapäev, homme on reede."
           ]
         },
         {
@@ -9380,7 +9601,7 @@ export const content = {
           "id": "u11-1",
           "title": "What time is it? Clock and days",
           "situation": "Your phone is dead and a classmate has no watch either. You ask a stranger the time, then work out with your classmate what day it is and how long until the weekend.",
-          "grammar": "<p>To ask the time, say <i>Mis kell on?</i> <b>kell</b> means a clock or a watch, and it is also the word for <i>o'clock</i>. The answer is literally <i>the clock is three</i>: <i>Kell on kolm.</i> The numbers are the ones from unit 6, from <i>üks</i> to <i>kaksteist</i>.</p><p>Half hours work differently from English. Estonian counts <b>toward</b> the next hour. <i>pool kolm</i> is half of the way to three, so <b>2:30</b>. If you know British English, be careful: <i>half three</i> there means 3:30, but <i>pool kolm</i> is 2:30. Quarters follow the same idea:</p><table><tr><td><i>Kell on kaks.</i></td><td>2:00</td></tr><tr><td><i>Kell on veerand kolm.</i></td><td>2:15, a quarter of the way to three</td></tr><tr><td><i>Kell on pool kolm.</i></td><td>2:30, half of the way to three</td></tr><tr><td><i>Kell on kolmveerand kolm.</i></td><td>2:45, three quarters of the way to three</td></tr><tr><td><i>Kell on täpselt kolm.</i></td><td>exactly 3:00</td></tr></table><p>Schedules, stores and tickets use the 24-hour clock, written with a dot: <i>18.00</i>. You say it as a plain number, <i>kell kaheksateist</i>.</p><p>The days of the week all end in <b>päev</b>, day, except Friday. The first four simply count: Monday is the first day, Tuesday the second, and so on.</p><table><tr><td><i>esmaspäev</i></td><td>Monday (the first day)</td></tr><tr><td><i>teisipäev</i></td><td>Tuesday (the second day)</td></tr><tr><td><i>kolmapäev</i></td><td>Wednesday (the third day)</td></tr><tr><td><i>neljapäev</i></td><td>Thursday (the fourth day)</td></tr><tr><td><i>reede</i></td><td>Friday</td></tr><tr><td><i>laupäev</i></td><td>Saturday</td></tr><tr><td><i>pühapäev</i></td><td>Sunday (the holy day)</td></tr></table><p>Days and months are written with a small letter, unlike English. To ask the day, say <i>Mis päev täna on?</i> Answer with <i>täna</i> (today), <i>homme</i> (tomorrow) or <i>ülehomme</i> (the day after tomorrow): <i>Täna on reede.</i> Saturday and Sunday together are <i>nädalavahetus</i>, the weekend, literally the change of the week.</p>",
+          "grammar": "<p><b>kell</b> means a clock or a watch, and it is also the word for <i>o'clock</i>.</p><p>Days and months are written with a small letter, unlike English. <i>ülehomme</i> is the day after tomorrow. Saturday and Sunday together are <i>nädalavahetus</i>, the weekend, literally the change of the week.</p>",
           "sound": {
             "note": "<p><i>tema</i> (he, she) has a short <b>e</b>, like the vowel in <i>bed</i>. <i>teema</i> (a topic) holds the <b>e</b> long, twice as long, with the mouth in the same place. It never slides into an English <i>ay</i>. That is the first pair.</p><p><i>varu</i> (a spare, a supply) has a rolled <b>r</b>, one quick tap of the tongue tip behind the top teeth. You hear the same tap in <i>reede</i>, Friday. <i>valu</i> (pain) has a clear <b>l</b>, as in <i>lamp</i>. That is the second pair.</p>",
             "pairs": [
@@ -9414,136 +9635,6 @@ export const content = {
           },
           "items": [
             {
-              "id": "c11-1-01",
-              "et": "Mis kell on?",
-              "en": "What time is it?",
-              "note": "kell = a clock, a watch, and o'clock.",
-              "cloze": "kell",
-              "hint": "clock (time)",
-              "tags": [
-                "g:clock-days-months",
-                "g:questions",
-                "t:time-calendar"
-              ],
-              "words": [
-                "mis",
-                "kell",
-                "olema"
-              ]
-            },
-            {
-              "id": "c11-1-02",
-              "et": "Kell on kolm.",
-              "en": "It's three o'clock.",
-              "note": "Literally: the clock is three.",
-              "cloze": "kolm",
-              "hint": "three",
-              "tags": [
-                "g:clock-days-months",
-                "g:numbers-cardinal",
-                "t:time-calendar"
-              ],
-              "words": [
-                "kell",
-                "olema",
-                "kolm"
-              ]
-            },
-            {
-              "id": "c11-1-03",
-              "et": "Kell on pool kolm.",
-              "en": "It's half past two.",
-              "note": "Half of the way to three: 2:30, not 3:30.",
-              "strict": true,
-              "cloze": "pool",
-              "hint": "half",
-              "tags": [
-                "g:clock-days-months",
-                "t:time-calendar"
-              ],
-              "words": [
-                "kell",
-                "olema",
-                "pool",
-                "kolm"
-              ]
-            },
-            {
-              "id": "c11-1-04",
-              "et": "Kell on veerand kaheksa.",
-              "en": "It's a quarter past seven.",
-              "note": "A quarter of the way to eight: 7:15.",
-              "strict": true,
-              "cloze": "veerand",
-              "hint": "a quarter",
-              "tags": [
-                "g:clock-days-months",
-                "t:time-calendar"
-              ],
-              "words": [
-                "kell",
-                "olema",
-                "veerand",
-                "kaheksa"
-              ]
-            },
-            {
-              "id": "c11-1-05",
-              "et": "Kell on kolmveerand kümme.",
-              "en": "It's a quarter to ten.",
-              "note": "Three quarters of the way to ten: 9:45.",
-              "strict": true,
-              "cloze": "kolmveerand",
-              "hint": "three quarters",
-              "tags": [
-                "g:clock-days-months",
-                "t:time-calendar"
-              ],
-              "words": [
-                "kell",
-                "olema",
-                "kolmveerand",
-                "kümme"
-              ]
-            },
-            {
-              "id": "c11-1-06",
-              "et": "Kell on täpselt kaksteist.",
-              "en": "It's exactly twelve o'clock.",
-              "cloze": "täpselt",
-              "hint": "exactly",
-              "tags": [
-                "g:clock-days-months",
-                "g:numbers-cardinal",
-                "t:time-calendar"
-              ],
-              "words": [
-                "kell",
-                "olema",
-                "täpselt",
-                "kaksteist"
-              ]
-            },
-            {
-              "id": "c11-1-07",
-              "et": "Kell on juba pool üksteist!",
-              "en": "It's already half past ten!",
-              "cloze": "üksteist",
-              "hint": "eleven",
-              "tags": [
-                "g:clock-days-months",
-                "g:numbers-cardinal",
-                "t:time-calendar"
-              ],
-              "words": [
-                "kell",
-                "olema",
-                "juba",
-                "pool",
-                "üksteist"
-              ]
-            },
-            {
               "id": "c11-1-08",
               "et": "Mul ei ole kella.",
               "en": "I don't have a watch.",
@@ -9561,95 +9652,6 @@ export const content = {
                 "ei",
                 "olema",
                 "kell"
-              ]
-            },
-            {
-              "id": "c11-1-09",
-              "et": "Mis päev täna on?",
-              "en": "What day is it today?",
-              "cloze": "päev",
-              "hint": "day",
-              "tags": [
-                "g:clock-days-months",
-                "g:questions",
-                "t:time-calendar"
-              ],
-              "words": [
-                "mis",
-                "päev",
-                "täna",
-                "olema"
-              ]
-            },
-            {
-              "id": "c11-1-10",
-              "et": "Täna on esmaspäev.",
-              "en": "Today is Monday.",
-              "note": "Days are written with a small letter.",
-              "cloze": "esmaspäev",
-              "hint": "Monday",
-              "tags": [
-                "g:clock-days-months",
-                "t:time-calendar"
-              ],
-              "words": [
-                "täna",
-                "olema",
-                "esmaspäev"
-              ]
-            },
-            {
-              "id": "c11-1-11",
-              "et": "Homme on teisipäev.",
-              "en": "Tomorrow is Tuesday.",
-              "cloze": "teisipäev",
-              "hint": "Tuesday",
-              "tags": [
-                "g:clock-days-months",
-                "t:time-calendar"
-              ],
-              "words": [
-                "homme",
-                "olema",
-                "teisipäev"
-              ]
-            },
-            {
-              "id": "c11-1-12",
-              "et": "Täna on neljapäev, homme on reede.",
-              "en": "Today is Thursday, tomorrow is Friday.",
-              "cloze": "reede",
-              "hint": "Friday",
-              "tags": [
-                "g:clock-days-months",
-                "t:time-calendar"
-              ],
-              "words": [
-                "täna",
-                "olema",
-                "neljapäev",
-                "homme",
-                "reede"
-              ]
-            },
-            {
-              "id": "c11-1-13",
-              "et": "Laupäev ja pühapäev on vabad päevad.",
-              "en": "Saturday and Sunday are days off.",
-              "cloze": "pühapäev",
-              "hint": "Sunday",
-              "tags": [
-                "g:clock-days-months",
-                "g:plural-nominative",
-                "t:time-calendar"
-              ],
-              "words": [
-                "laupäev",
-                "ja",
-                "pühapäev",
-                "olema",
-                "vaba",
-                "päev"
               ]
             },
             {
@@ -9691,8 +9693,6 @@ export const content = {
             }
           ],
           "shadow": [
-            "Mis kell on? Kell on pool kolm.",
-            "Mis päev täna on? Täna on neljapäev, homme on reede.",
             "Ülehomme on nädalavahetus!"
           ]
         },
@@ -10558,7 +10558,7 @@ export const content = {
           "id": "u12-1",
           "title": "Tomorrow and next week: plans",
           "situation": "A friend asks what you are up to. You tell them about tomorrow, the weekend and a trip you have planned for the summer, and ask if they want to come along.",
-          "grammar": "<p>Estonian has no future tense and no word for <i>will</i>. The present tense from unit 4 covers the future as well. A time word tells you when. <i>Ma sõidan Tartusse</i> can mean I'm going to Tartu right now, or I'll go to Tartu. Add <i>homme</i> and it is clearly tomorrow: <i>Homme sõidan ma Tartusse.</i></p><p>So one Estonian form does the work of several English ones. <i>Ma kirjutan sulle homme</i> is I'll write to you tomorrow, I'm writing to you tomorrow and I'm going to write to you tomorrow, all at once.</p><p>These time words point forward:</p><table><tr><td><i>homme</i></td><td>tomorrow</td></tr><tr><td><i>ülehomme</i></td><td>the day after tomorrow</td></tr><tr><td><i>täna õhtul</i></td><td>this evening, tonight</td></tr><tr><td><i>nädalavahetusel</i></td><td>on the weekend</td></tr><tr><td><i>järgmisel nädalal</i></td><td>next week</td></tr><tr><td><i>järgmisel aastal</i></td><td>next year</td></tr><tr><td><i>suvel</i></td><td>in summer</td></tr><tr><td><i>varsti</i></td><td>soon</td></tr><tr><td><i>hiljem</i></td><td>later</td></tr></table><p><i>järgmine</i> means next. Like the ordinals in unit 11, it takes <b>-l</b> together with its noun: <i>järgmisel nädalal</i>, just as <i>teisel korrusel</i>. Learn these as whole chunks for now.</p><p>Remember the word order rule from unit 3: the verb comes second. When the time word starts the sentence, <i>ma</i> moves behind the verb: <i>Suvel lähen ma Pärnusse.</i> You can also leave out the pronoun, because the ending already says who, <b>-n</b> for I and <b>-me</b> for we: <i>Homme sõidame rongiga Tallinnasse.</i></p><p>Two useful verbs for trips. <b>sõitma</b> is to travel by car, bus, train or bike, anything that is not on foot: <i>ma sõidan, ta sõidab</i>. <b>minema</b>, to go, is the general word and works for walking too. To say you plan to do something, use <b>kavatsema</b> with the da-infinitive from unit 7: <i>Ma kavatsen reisida</i>, I plan to travel.</p>",
+          "grammar": "<p>Estonian has no future tense and no word for <i>will</i>. The present tense from unit 4 covers the future as well. A time word tells you when. <i>Ma sõidan Tartusse</i> can mean I'm going to Tartu right now, or I'll go to Tartu. Add <i>homme</i> and it is clearly tomorrow: <i>Homme sõidan ma Tartusse.</i></p><p>So one Estonian form does the work of several English ones. <i>Ma kirjutan sulle homme</i> is I'll write to you tomorrow, I'm writing to you tomorrow and I'm going to write to you tomorrow, all at once.</p><p>These time words point forward:</p><table><tr><td><i>homme</i></td><td>tomorrow</td></tr><tr><td><i>ülehomme</i></td><td>the day after tomorrow</td></tr><tr><td><i>täna õhtul</i></td><td>this evening, tonight</td></tr><tr><td><i>nädalavahetusel</i></td><td>on the weekend</td></tr><tr><td><i>järgmisel nädalal</i></td><td>next week</td></tr><tr><td><i>järgmisel aastal</i></td><td>next year</td></tr><tr><td><i>suvel</i></td><td>in summer</td></tr><tr><td><i>varsti</i></td><td>soon</td></tr><tr><td><i>hiljem</i></td><td>later</td></tr></table><p><i>järgmine</i> means next. Like the ordinals in unit 11, it takes <b>-l</b> together with its noun: <i>järgmisel nädalal</i>, just as <i>teisel korrusel</i>. Learn these as whole chunks for now.</p><p>Remember the word order rule from unit 3: the verb comes second. When the time word starts the sentence, <i>ma</i> moves behind the verb: <i>Suvel lähen ma Pärnusse.</i> You can also leave out the pronoun, because the ending already says who, <b>-n</b> for I and <b>-me</b> for we: <i>Homme sõidame rongiga Tallinnasse.</i></p><p>Two useful verbs for trips. <b>sõitma</b> is to travel by car, bus, train or bike, anything that is not on foot: <i>ma sõidan, ta sõidab</i>. <b>minema</b>, to go, is the general word and works for walking too.</p>",
           "sound": {
             "note": "<p><i>jama</i> (nonsense) has a short <b>a</b>. <i>jaama</i> (to the station) holds the <b>a</b> twice as long, with the mouth in the same place. In Estonian that length alone changes the word, so take your time on the double letter. That is the first pair.</p><p><i>säng</i> (a bed) has <b>ä</b>, the vowel of English <i>cat</i>, with the mouth quite open. <i>sang</i> (a handle) has a plain <b>a</b>, the vowel of <i>father</i> but short. That is the second pair.</p>",
             "pairs": [
@@ -10730,26 +10730,6 @@ export const content = {
               ]
             },
             {
-              "id": "c12-1-08",
-              "et": "Homme sõidame rongiga Tallinnasse.",
-              "en": "Tomorrow we're going to Tallinn by train.",
-              "note": "No me needed: the ending -me already says we.",
-              "strict": true,
-              "cloze": "rongiga",
-              "hint": "by train",
-              "tags": [
-                "g:future-with-present",
-                "g:comitative-abessive",
-                "t:holidays"
-              ],
-              "words": [
-                "homme",
-                "sõitma",
-                "rong",
-                "Tallinn"
-              ]
-            },
-            {
               "id": "c12-1-09",
               "et": "Ma kirjutan sulle homme.",
               "en": "I'll write to you tomorrow. (to a friend)",
@@ -10829,65 +10809,6 @@ export const content = {
                 "elama",
                 "mina",
                 "Tallinn"
-              ]
-            },
-            {
-              "id": "c12-1-13",
-              "et": "Suvel kavatsen ma Eestis reisida.",
-              "en": "In summer I plan to travel in Estonia.",
-              "note": "kavatsema + the da-infinitive: to plan to do.",
-              "strict": true,
-              "cloze": "kavatsen",
-              "hint": "I plan",
-              "tags": [
-                "g:future-with-present",
-                "g:infinitives",
-                "t:holidays"
-              ],
-              "words": [
-                "suvi",
-                "kavatsema",
-                "mina",
-                "Eesti",
-                "reisima"
-              ]
-            },
-            {
-              "id": "c12-1-14",
-              "et": "Mis kell buss homme läheb?",
-              "en": "What time does the bus leave tomorrow?",
-              "note": "minema also means to leave, for buses and trains.",
-              "cloze": "buss",
-              "hint": "bus",
-              "tags": [
-                "g:future-with-present",
-                "g:questions",
-                "t:holidays"
-              ],
-              "words": [
-                "mis",
-                "kell",
-                "buss",
-                "homme",
-                "minema"
-              ]
-            },
-            {
-              "id": "c12-1-15",
-              "et": "Varsti on suvi!",
-              "en": "Summer is coming soon!",
-              "note": "Literally: soon is summer.",
-              "cloze": "Varsti",
-              "hint": "soon",
-              "tags": [
-                "g:future-with-present",
-                "g:word-order-v2",
-                "t:holidays"
-              ],
-              "words": [
-                "varsti",
-                "olema",
-                "suvi"
               ]
             },
             {
@@ -11132,42 +11053,6 @@ export const content = {
               ]
             },
             {
-              "id": "c12-2-10",
-              "et": "Lapsed mängisid õues.",
-              "en": "The children played outside.",
-              "strict": true,
-              "cloze": "mängisid",
-              "hint": "they played",
-              "tags": [
-                "g:simple-past",
-                "g:plural-nominative",
-                "t:family-people"
-              ],
-              "words": [
-                "laps",
-                "mängima",
-                "õu"
-              ]
-            },
-            {
-              "id": "c12-2-11",
-              "et": "Me jalutasime pargis.",
-              "en": "We went for a walk in the park.",
-              "strict": true,
-              "cloze": "jalutasime",
-              "hint": "we walked",
-              "tags": [
-                "g:simple-past",
-                "g:inner-place-cases",
-                "t:free-time"
-              ],
-              "words": [
-                "meie",
-                "jalutama",
-                "park"
-              ]
-            },
-            {
               "id": "c12-2-12",
               "et": "Üleeile käisin ma kinos.",
               "en": "The day before yesterday I went to the movies.",
@@ -11208,25 +11093,6 @@ export const content = {
               ]
             },
             {
-              "id": "c12-2-14",
-              "et": "Ma kirjutasin emale kirja.",
-              "en": "I wrote a letter to my mom.",
-              "strict": true,
-              "cloze": "kirjutasin",
-              "hint": "I wrote",
-              "tags": [
-                "g:simple-past",
-                "g:outer-place-cases",
-                "t:writing"
-              ],
-              "words": [
-                "mina",
-                "kirjutama",
-                "ema",
-                "kiri"
-              ]
-            },
-            {
               "id": "c12-2-15",
               "et": "Eelmisel aastal elasin ma Mehhikos.",
               "en": "Last year I lived in Mexico.",
@@ -11254,10 +11120,10 @@ export const content = {
           ]
         },
         {
-          "id": "u12-3",
-          "title": "What did you do? A postcard from a trip",
-          "situation": "You are on a trip in Estonia and write a postcard to a friend at home: where you were, what you ate and saw, and where you are going next.",
-          "grammar": "<p>A few very common verbs do not add <b>-si-</b> in the past. They add only <b>-i-</b>, and some change their stem as well. They are everyday verbs, so you will need them often. Learn them as pairs, I form and he / she form:</p><table><tr><td><i>olema</i></td><td><i>olin, oli</i></td><td>was</td></tr><tr><td><i>tulema</i></td><td><i>tulin, tuli</i></td><td>came</td></tr><tr><td><i>minema</i></td><td><i>läksin, läks</i></td><td>went</td></tr><tr><td><i>tegema</i></td><td><i>tegin, tegi</i></td><td>did, made</td></tr><tr><td><i>nägema</i></td><td><i>nägin, nägi</i></td><td>saw</td></tr><tr><td><i>saama</i></td><td><i>sain, sai</i></td><td>got</td></tr><tr><td><i>sööma</i></td><td><i>sõin, sõi</i></td><td>ate</td></tr><tr><td><i>jooma</i></td><td><i>jõin, jõi</i></td><td>drank</td></tr></table><p>The other persons follow the I form: <i>olin, olid, oli, olime, olite, olid</i>. Note how <i>sööma</i> and <i>jooma</i> turn into <b>õi</b>: <i>me sõime, nad jõid</i>. <i>minema</i> uses a new stem, <i>läks-</i>: <i>me läksime</i>.</p><p>Some verbs have a ma-infinitive with a consonant just before <b>-ma</b>, like <i>ostma</i> (to buy) and <i>sõitma</i>. They add <b>-si-</b> as usual, but the he / she form ends in <b>-is</b>: <i>ma ostsin</i>, but <i>ta ostis</i>. <i>ma sõitsin</i>, but <i>ta sõitis</i>.</p><p><b>Writing a postcard.</b> Estonian letters and cards to friends often start with <i>Kallis</i> and the name, followed by an exclamation mark: <i>Kallis Liis!</i> (<i>kallis</i> means dear here, and expensive in a store.) A card from a trip often opens with <i>Tervitused</i> and the place with <b>-st</b>: <i>Tervitused Pärnust!</i>, greetings from Pärnu. A good friendly ending is <i>Kohtumiseni!</i>, until we meet, and then your name.</p><p>A postcard mixes the tenses freely: the past for what happened, the present for what is happening now and for what comes next. <i>Eile olime Saaremaal. Siin on soe. Homme sõidame edasi Viljandisse.</i></p>",
+          "id": "u12-4",
+          "title": "Was, went, ate: everyday verbs in the past",
+          "situation": "A friend asks what you did yesterday and how your trip was. You tell them where you were, what you ate and saw, and what the weather was like.",
+          "grammar": "<p>A few very common verbs do not add <b>-si-</b> in the past. They add only <b>-i-</b>, and some change their stem as well. They are everyday verbs, so you will need them often. Learn them as pairs, I form and he / she form:</p><table><tr><td><i>olema</i></td><td><i>olin, oli</i></td><td>was</td></tr><tr><td><i>tulema</i></td><td><i>tulin, tuli</i></td><td>came</td></tr><tr><td><i>minema</i></td><td><i>läksin, läks</i></td><td>went</td></tr><tr><td><i>tegema</i></td><td><i>tegin, tegi</i></td><td>did, made</td></tr><tr><td><i>nägema</i></td><td><i>nägin, nägi</i></td><td>saw</td></tr><tr><td><i>saama</i></td><td><i>sain, sai</i></td><td>got</td></tr><tr><td><i>sööma</i></td><td><i>sõin, sõi</i></td><td>ate</td></tr><tr><td><i>jooma</i></td><td><i>jõin, jõi</i></td><td>drank</td></tr></table><p>The other persons follow the I form: <i>olin, olid, oli, olime, olite, olid</i>. Note how <i>sööma</i> and <i>jooma</i> turn into <b>õi</b>: <i>me sõime, nad jõid</i>. <i>minema</i> uses a new stem, <i>läks-</i>: <i>me läksime</i>.</p><p>Some verbs have a ma-infinitive with a consonant just before <b>-ma</b>, like <i>ostma</i> (to buy) and <i>sõitma</i>. They add <b>-si-</b> as usual, but the he / she form ends in <b>-is</b>: <i>ma ostsin</i>, but <i>ta ostis</i>. <i>ma sõitsin</i>, but <i>ta sõitis</i>.</p>",
           "sound": {
             "note": "<p><i>sõi</i> (he / she ate) has <b>õ</b>, the unrounded vowel from lesson 2, gliding into <b>i</b>. <i>sai</i> (he / she got) has a plain <b>a</b>, close to English <i>sigh</i>. Both are past forms from this lesson. That is the first pair.</p><p><i>tegi</i> (he / she did) has a soft <b>g</b>: short and relaxed, with no voice buzz, so to English ears it sounds close to a gentle <i>k</i>. <i>teki</i> (of the blanket) has a firmer, tense <b>k</b>. Neither has the puff of air that English puts after <i>k</i>. That is the second pair.</p>",
             "pairs": [
@@ -11548,7 +11414,51 @@ export const content = {
                 "väga",
                 "tore"
               ]
-            },
+            }
+          ],
+          "shadow": [
+            "Mida sa eile tegid?",
+            "Eile olime rannas ja sõime restoranis kala.",
+            "Reis oli väga tore."
+          ]
+        },
+        {
+          "id": "u12-3",
+          "title": "What did you do? A postcard from a trip",
+          "situation": "You are on a trip in Estonia and write a postcard to a friend at home: where you were, what you ate and saw, and where you are going next.",
+          "grammar": "<p><b>Writing a postcard.</b> Estonian letters and cards to friends often start with <i>Kallis</i> and the name, followed by an exclamation mark: <i>Kallis Liis!</i> (<i>kallis</i> means dear here, and expensive in a store.) A card from a trip often opens with <i>Tervitused</i> and the place with <b>-st</b>: <i>Tervitused Pärnust!</i>, greetings from Pärnu. A good friendly ending is <i>Kohtumiseni!</i>, until we meet, and then your name.</p><p>A postcard mixes the tenses freely: the past for what happened, the present for what is happening now and for what comes next. <i>Eile olime Saaremaal. Siin on soe. Homme sõidame edasi Viljandisse.</i></p><p>To say you plan to do something, use <b>kavatsema</b> with the da-infinitive from unit 7: <i>Ma kavatsen reisida</i>, I plan to travel.</p>",
+          "sound": {
+            "note": "<p><i>sõi</i> (he / she ate) has <b>õ</b>, the unrounded vowel from lesson 2, gliding into <b>i</b>. <i>sai</i> (he / she got) has a plain <b>a</b>, close to English <i>sigh</i>. Both are past forms from this lesson. That is the first pair.</p><p><i>tegi</i> (he / she did) has a soft <b>g</b>: short and relaxed, with no voice buzz, so to English ears it sounds close to a gentle <i>k</i>. <i>teki</i> (of the blanket) has a firmer, tense <b>k</b>. Neither has the puff of air that English puts after <i>k</i>. That is the second pair.</p>",
+            "pairs": [
+              {
+                "tag": "s:o-tilde",
+                "words": [
+                  {
+                    "et": "sõi",
+                    "en": "he / she ate"
+                  },
+                  {
+                    "et": "sai",
+                    "en": "he / she got"
+                  }
+                ]
+              },
+              {
+                "tag": "s:stops",
+                "words": [
+                  {
+                    "et": "tegi",
+                    "en": "he / she did"
+                  },
+                  {
+                    "et": "teki",
+                    "en": "of the blanket"
+                  }
+                ]
+              }
+            ]
+          },
+          "items": [
             {
               "id": "c12-3-14",
               "et": "Kallis Liis!",
@@ -11603,6 +11513,101 @@ export const content = {
               ]
             },
             {
+              "id": "c12-2-11",
+              "et": "Me jalutasime pargis.",
+              "en": "We went for a walk in the park.",
+              "strict": true,
+              "cloze": "jalutasime",
+              "hint": "we walked",
+              "tags": [
+                "g:simple-past",
+                "g:inner-place-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "meie",
+                "jalutama",
+                "park"
+              ]
+            },
+            {
+              "id": "c12-2-10",
+              "et": "Lapsed mängisid õues.",
+              "en": "The children played outside.",
+              "strict": true,
+              "cloze": "mängisid",
+              "hint": "they played",
+              "tags": [
+                "g:simple-past",
+                "g:plural-nominative",
+                "t:family-people"
+              ],
+              "words": [
+                "laps",
+                "mängima",
+                "õu"
+              ]
+            },
+            {
+              "id": "c12-2-14",
+              "et": "Ma kirjutasin emale kirja.",
+              "en": "I wrote a letter to my mom.",
+              "strict": true,
+              "cloze": "kirjutasin",
+              "hint": "I wrote",
+              "tags": [
+                "g:simple-past",
+                "g:outer-place-cases",
+                "t:writing"
+              ],
+              "words": [
+                "mina",
+                "kirjutama",
+                "ema",
+                "kiri"
+              ]
+            },
+            {
+              "id": "c12-1-14",
+              "et": "Mis kell buss homme läheb?",
+              "en": "What time does the bus leave tomorrow?",
+              "note": "minema also means to leave, for buses and trains.",
+              "cloze": "buss",
+              "hint": "bus",
+              "tags": [
+                "g:future-with-present",
+                "g:questions",
+                "t:holidays"
+              ],
+              "words": [
+                "mis",
+                "kell",
+                "buss",
+                "homme",
+                "minema"
+              ]
+            },
+            {
+              "id": "c12-1-08",
+              "et": "Homme sõidame rongiga Tallinnasse.",
+              "en": "Tomorrow we're going to Tallinn by train.",
+              "note": "No me needed: the ending -me already says we.",
+              "strict": true,
+              "cloze": "rongiga",
+              "hint": "by train",
+              "tags": [
+                "g:future-with-present",
+                "g:comitative-abessive",
+                "t:holidays"
+              ],
+              "words": [
+                "homme",
+                "sõitma",
+                "rong",
+                "Tallinn"
+              ]
+            },
+            {
               "id": "c12-3-17",
               "et": "Homme sõidame edasi Viljandisse.",
               "en": "Tomorrow we're going on to Viljandi.",
@@ -11619,6 +11624,45 @@ export const content = {
                 "sõitma",
                 "edasi",
                 "Viljandi"
+              ]
+            },
+            {
+              "id": "c12-1-15",
+              "et": "Varsti on suvi!",
+              "en": "Summer is coming soon!",
+              "note": "Literally: soon is summer.",
+              "cloze": "Varsti",
+              "hint": "soon",
+              "tags": [
+                "g:future-with-present",
+                "g:word-order-v2",
+                "t:holidays"
+              ],
+              "words": [
+                "varsti",
+                "olema",
+                "suvi"
+              ]
+            },
+            {
+              "id": "c12-1-13",
+              "et": "Suvel kavatsen ma Eestis reisida.",
+              "en": "In summer I plan to travel in Estonia.",
+              "note": "kavatsema + the da-infinitive: to plan to do.",
+              "strict": true,
+              "cloze": "kavatsen",
+              "hint": "I plan",
+              "tags": [
+                "g:future-with-present",
+                "g:infinitives",
+                "t:holidays"
+              ],
+              "words": [
+                "suvi",
+                "kavatsema",
+                "mina",
+                "Eesti",
+                "reisima"
               ]
             },
             {
@@ -11640,7 +11684,7 @@ export const content = {
           ],
           "shadow": [
             "Kallis Liis! Tervitused Pärnust!",
-            "Eile olime rannas ja sõime restoranis kala.",
+            "Siin on soe ja päike paistab.",
             "Homme sõidame edasi Viljandisse. Kohtumiseni!"
           ]
         }
