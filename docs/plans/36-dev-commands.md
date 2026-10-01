@@ -21,8 +21,10 @@ the lead renames them.
   `scripts`, nothing else. Plan 31 bumps dependencies in the same file;
   whichever merges second rebases and keeps both (a one-line conflict at
   most).
-- `scripts/dev-down.sh` (new) and `scripts/dev-down.test.ts` (new,
-  vitest collects `scripts/**/*.test.ts`).
+- `scripts/dev-down.sh` (new, plain bash, no `.ts` helper) and
+  `scripts/dev-down.test.ts` (new; vitest's unit project collects
+  `scripts/**/*.test.ts`). No other new file, so `knip.json` needs no
+  change.
 - `CLAUDE.md`: two lines in the Commands block, nothing else.
 - Off limits: `scripts/dev-db.sh` (reused as is), `docker-compose.yml`
   (plan 37 postgres-18), `.env.local` (only `dev-db.sh` writes it, as
@@ -44,47 +46,83 @@ the lead renames them.
   no new script is needed.
 - `dev:down` runs `scripts/dev-down.sh`. The container serves every
   worktree, so stopping it breaks every running lead and test. The
-  script lists the worktrees from `git worktree list --porcelain` other
-  than the main checkout. If there is at least one, it prints them and
-  refuses with exit code 1 unless called with `--force`. With none, or
-  with `--force`, it runs `docker compose stop` (stop, never `down -v`:
-  the volume and every database stay). `--dry-run` prints what it would
-  do and stops nothing. The choice is a refusal, not just a warning,
-  because a lead loses its database mid-test otherwise.
-- The decision logic (worktree list in, action out) is a small function
-  the script calls through `pnpm exec tsx`, or plain bash tested by
-  running the script with `--dry-run` from the test. The lead picks one
-  and says which in the PR body.
+  script counts the **existing** worktrees other than the main checkout
+  (the first `worktree` entry of `git worktree list --porcelain`).
+  Entries marked `prunable` (their directory is gone) don't count. If at
+  least one other worktree exists, it prints their paths and exits 1
+  without touching Docker, unless called with `--force`. With none, or
+  with `--force`, it runs `docker compose stop` exactly once (stop,
+  never `down` or `-v`: the volume and every database stay).
+  `--dry-run` prints what it would do and runs no `docker` command. It
+  keys on existing worktrees, not on live database connections, so
+  while any worktree is left (for example `.claude/worktrees/19-hosting`)
+  `--force` is the expected way to stop; the refusal message says so.
+- Test seam: when `VEIDI_WORKTREE_PORCELAIN` is set, the script reads
+  the porcelain list from that variable instead of running
+  `git worktree list --porcelain`. The test always sets it to a fixture
+  and never reads the real repo's list, so it behaves the same in CI
+  (one checkout) and in a lead's worktree (many). No temporary git
+  repos (signed commits would hang on 1Password).
+- Parsing is line-wise and quoted (`while IFS= read -r line`), no
+  `eval`; paths are data, printed with `printf '%s\n'`, never spliced
+  into a command string.
+- The script runs `docker` from `PATH`, so the test puts a stub `docker`
+  first on `PATH` (a small script in a temp directory that appends its
+  arguments to a file) and the real container is never touched.
 
 ## Steps
 
 1. `dev:up` in `package.json` and its CLAUDE.md line → verify: in the
-   lead's own worktree, `pnpm dev:up` prints
+   lead's own worktree, `PORT=<port> pnpm dev:up` with a port that is
+   not 3000 prints
    `DATABASE_URL=postgres://veidi:veidi@localhost:54329/veidi_36_dev_commands (migrated)`
-   and `next dev` answers `curl -s -o /dev/null -w '%{http_code}'
-   http://localhost:<port>/` with 200 on a port that is not 3000
-   (`pnpm dev:up -- --port <port>`, or `PORT=<port>`; the lead checks
-   which form `next dev` accepts and writes it in the PR body). The main
-   checkout's database `veidi` and port 3000 are never used.
+   (the local default from `docker-compose.yml`, never a Neon or
+   production URL), and `curl -s -o /dev/null -w '%{http_code}'
+   http://localhost:<port>/` prints 200. The lead pastes both outputs
+   and the command into the PR body and stops that `next dev`
+   afterwards. The main checkout's database `veidi` and port 3000 are
+   never used.
 2. `scripts/dev-down.sh`, `dev:down` in `package.json` and its CLAUDE.md
-   line → verify: `scripts/dev-down.test.ts` covers three cases through
-   `--dry-run`: other worktrees exist and no `--force` → exit 1 and the
-   worktree paths printed; other worktrees and `--force` → "would stop
-   the postgres container"; only the main checkout → "would stop". Run
-   `bash scripts/dev-down.sh --dry-run` in the lead's worktree and show
-   its output (it lists the running worktrees and stops nothing). The
-   container is never stopped during the run: other leads use it.
+   line → verify: `pnpm exec vitest run scripts/dev-down.test.ts` green
+   with these behavior-named cases, each asserting the exit code, the
+   printed paths (not a full-output snapshot) and the stub's recorded
+   calls:
+   - "refuses and lists the worktrees when another worktree exists":
+     fixture with main plus one worktree, no flags → exit 1, the path
+     printed, the stub never called.
+   - "stops the container once with --force while worktrees exist":
+     same fixture, `--force` → exit 0, the stub called exactly once
+     with `compose stop`, never with `down` or `-v`.
+   - "stops the container when only the main checkout exists": fixture
+     with main only, no flags → exit 0, stub called once with
+     `compose stop`.
+   - "stops with --force when only the main checkout exists" → same as
+     above.
+   - "ignores prunable worktrees": main plus one `prunable` entry, no
+     flags → exit 0, stub called once.
+   - "dry run touches nothing": the refusing fixture and the main-only
+     fixture with `--dry-run` → the same exit codes as without it, "would
+     stop" printed for main-only, the stub never called.
+   - "treats paths as data": a fixture path with a space and a `$`
+     prints unchanged and runs nothing.
+   The test fails before the script exists (show the red run) and passes
+   after. Also run `bash scripts/dev-down.sh --dry-run` in the lead's
+   worktree and paste its output (it lists the existing worktrees and
+   stops nothing). The real container is never stopped during the run:
+   other leads use it.
 3. Gates → verify: `bash scripts/ci-local.sh` green; `docker compose ps`
-   after the run still shows `veidi-postgres-1` healthy.
+   after the run still shows `veidi-postgres-1` healthy. Both outputs go
+   into the PR body.
 
 ## Done when
 
-- `pnpm dev:up` and `pnpm dev:down --dry-run` behave as in steps 1 and
-  2, the test is green, CLAUDE.md lists both.
+- `PORT=<port> pnpm dev:up` and `pnpm dev:down --dry-run` behave as in
+  steps 1 and 2, every case in `scripts/dev-down.test.ts` is green, and
+  CLAUDE.md lists both commands.
 - CI green; the review has no blocking findings.
 
 ## Commits
 
 `feat(harness): pnpm dev:up starts the database and next dev` ·
-`feat(harness): pnpm dev:down stops the database only when no worktree uses it`
+`feat(harness): pnpm dev:down stops the database only when no other worktree exists`
 (`harness` is the allowed scope in `commitlint.config.mjs` for tooling).
