@@ -1,10 +1,12 @@
 // Retention (plan 25, decision L4): who the daily job deletes or warns. One
 // select per rule, a batch at a time, and the same rules as pure functions of
 // `now`. The numbers live here; the clock lives with the job.
-import { and, asc, gte, isNull, lt, lte, or, sql } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, isNull, lt, lte, or, sql } from "drizzle-orm";
 
 import type { db } from "@/server/db/client";
 import { event, session, user } from "@/server/db/schema";
+import { env } from "@/server/env";
+import { retentionWarningMail, sendMail } from "@/server/mail";
 
 // Passed in, not imported: the job runs from the Worker's scheduled handler,
 // outside a request, and picks its own connection.
@@ -154,4 +156,136 @@ export function retentionAction(
 // The day the warning mail names: from then on the delete rule can fire.
 export function deletionDateAfterWarning(warnedAt: Date) {
   return addDays(warnedAt, WARNING_DAYS);
+}
+
+// A batch is one select and one delete, and a rule stops after a few of them:
+// the job runs once a day on Workers Free, where a run gets little CPU and few
+// subrequests. A backlog drains over the next days.
+export const RETENTION_BATCH_SIZE = 100;
+export const RETENTION_MAX_BATCHES = 3;
+
+interface DeleteCandidate {
+  id: string;
+  lastActivity: Date;
+  warnedAt: Date | null;
+}
+
+// One delete rule: fetch a batch, look at every candidate a second time, delete
+// the batch's users in one statement. Deleting the user row is the whole
+// delete, as in "delete my account": sessions, accounts, events, settings and
+// reports go by cascade.
+async function deleteInBatches(
+  database: Database,
+  now: Date,
+  rule: { name: string; isGuest: boolean; find: (limit: number) => Promise<DeleteCandidate[]> },
+) {
+  let deleted = 0;
+  let skipped = 0;
+  for (let batch = 0; batch < RETENTION_MAX_BATCHES; batch += 1) {
+    const candidates = await rule.find(RETENTION_BATCH_SIZE);
+    const ids = candidates
+      .filter(
+        ({ lastActivity, warnedAt }) =>
+          retentionAction(now, { lastActivity, isGuest: rule.isGuest, warnedAt }) === "delete",
+      )
+      .map((candidate) => candidate.id);
+    const skippedHere = candidates.length - ids.length;
+    if (skippedHere > 0) {
+      console.error("[retention] the select and the rule disagree, rows skipped", {
+        rule: rule.name,
+        skipped: skippedHere,
+      });
+    }
+    if (ids.length > 0) {
+      const gone = await database
+        .delete(user)
+        .where(inArray(user.id, ids))
+        .returning({ id: user.id });
+      deleted += gone.length;
+    }
+    skipped += skippedHere;
+    // A skipped row is still there and would head the next batch too: leave
+    // the rest of this rule to the next run.
+    if (candidates.length < RETENTION_BATCH_SIZE || skippedHere > 0) break;
+  }
+  return { deleted, skipped };
+}
+
+// Warnings are one batch per run, and a small one: every warning is a mail, a
+// Workers Free run gets 50 subrequests, and Brevo Free sends 300 mails a day,
+// login codes included. A backlog drains over the next days.
+export const RETENTION_MAX_WARNINGS = 20;
+
+// The warning rule: mail every account that is due, then mark it warned. In
+// that order: a mail that fails leaves the account unwarned, so the next run
+// tries again and nobody is deleted without a mail. No second batch, which
+// would fetch the failed ones again.
+async function warnAccounts(database: Database, now: Date, inactiveSince: Date) {
+  const candidates = await findAccountsToWarn(database, inactiveSince, RETENTION_MAX_WARNINGS);
+  const mail = retentionWarningMail(deletionDateAfterWarning(now), env.CONTACT_EMAIL);
+  const counts = { warned: 0, failed: 0, skipped: 0 };
+  for (const { id, email, lastActivity, retentionWarnedAt: warnedAt } of candidates) {
+    if (retentionAction(now, { lastActivity, isGuest: false, warnedAt }) !== "warn") {
+      counts.skipped += 1;
+      continue;
+    }
+    try {
+      await sendMail({ to: email, ...mail });
+    } catch (error) {
+      counts.failed += 1;
+      console.error("[retention] warning mail not sent, the next run tries again", {
+        reason: error instanceof Error ? error.message : "unknown",
+      });
+      continue;
+    }
+    await database.update(user).set({ retentionWarnedAt: now }).where(eq(user.id, id));
+    counts.warned += 1;
+  }
+  if (counts.skipped > 0) {
+    console.error("[retention] the select and the rule disagree, rows skipped", {
+      rule: "warnings",
+      skipped: counts.skipped,
+    });
+  }
+  return counts;
+}
+
+// The daily job. Returns counts only: the scheduled handler logs them, and logs
+// must not hold ids or addresses.
+export async function runRetention(database: Database, now: Date) {
+  const cutoffs = retentionCutoffs(now);
+
+  const guests = await deleteInBatches(database, now, {
+    name: "guests",
+    isGuest: true,
+    find: async (limit) => {
+      const rows = await findStaleGuests(database, cutoffs.guestInactiveSince, limit);
+      return rows.map((row) => ({ ...row, warnedAt: null }));
+    },
+  });
+
+  // Before the account deletes, though an account warned in this run is never
+  // deleted in it: its 14 days start now.
+  const warnings = await warnAccounts(database, now, cutoffs.warnInactiveSince);
+
+  const accounts = await deleteInBatches(database, now, {
+    name: "accounts",
+    isGuest: false,
+    find: async (limit) => {
+      const rows = await findAccountsToDelete(
+        database,
+        { inactiveSince: cutoffs.deleteInactiveSince, warnedBefore: cutoffs.warnedBefore },
+        limit,
+      );
+      return rows.map((row) => ({ ...row, warnedAt: row.retentionWarnedAt }));
+    },
+  });
+
+  return {
+    guestsDeleted: guests.deleted,
+    accountsWarned: warnings.warned,
+    warningsFailed: warnings.failed,
+    accountsDeleted: accounts.deleted,
+    skipped: guests.skipped + warnings.skipped + accounts.skipped,
+  };
 }
