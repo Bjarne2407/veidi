@@ -64,7 +64,7 @@
           "id": "c03-1-03",
           "et": "Ei, ma olen hispaanlane.",
           "en": "No, I'm Spanish.",
-          "note": "The easy no: ei, then the right answer.",
+          "note": "The easy no: ei, then the right answer. Forms: hispaanlane, hispaanlase, hispaanlast.",
           "cloze": "hispaanlane",
           "hint": "a Spaniard",
           "tags": ["g:questions", "t:personal-data"],
@@ -113,6 +113,7 @@
           "id": "u06-2-06",
           "et": "Kas see on sinu telefon?",
           "en": "Is this your phone? (to a friend)",
+          "note": "Forms: telefon, telefoni, telefoni.",
           "cloze": "sinu",
           "hint": "your (one friend)",
           "tags": ["g:questions", "g:formal-informal-address", "t:personal-data"],
@@ -122,6 +123,7 @@
           "id": "u06-4-06",
           "et": "Kas see on teie kott?",
           "en": "Is this your bag? (polite)",
+          "note": "Forms: kott, koti, kotti.",
           "cloze": "teie",
           "hint": "your (polite)",
           "tags": ["g:questions", "g:formal-informal-address", "t:personal-data"],
@@ -210,6 +212,7 @@
           "id": "c03-2-01",
           "et": "See on minu kolleeg Ahmed.",
           "en": "That's my colleague Ahmed.",
+          "note": "Forms: kolleeg, kolleegi, kolleegi.",
           "cloze": "kolleeg",
           "hint": "colleague",
           "tags": ["t:personal-data", "g:olema-present"],
@@ -228,6 +231,7 @@
           "id": "c03-2-02",
           "et": "See on sõnaraamat.",
           "en": "It's a dictionary.",
+          "note": "Forms: sõnaraamat, sõnaraamatu, sõnaraamatut.",
           "cloze": "sõnaraamat",
           "hint": "dictionary",
           "tags": ["t:not-understanding", "g:olema-present"],
@@ -237,6 +241,7 @@
           "id": "c03-2-03",
           "et": "Kus on tualett?",
           "en": "Where is the restroom?",
+          "note": "Forms: tualett, tualeti, tualetti.",
           "cloze": "Kus",
           "hint": "where",
           "tags": ["g:questions", "g:word-order-v2", "t:transport-directions"],
@@ -266,7 +271,7 @@
           "id": "c03-2-06",
           "et": "Ma olen kodus.",
           "en": "I'm at home.",
-          "note": "A chunk. kodus = at home.",
+          "note": "A chunk. kodus = at home. Forms: kodu, kodu, kodu.",
           "cloze": "kodus",
           "hint": "at home",
           "tags": ["t:personal-data", "g:olema-present"],
@@ -276,6 +281,7 @@
           "id": "c03-2-07",
           "et": "Millal on eksam?",
           "en": "When is the exam?",
+          "note": "Forms: eksam, eksami, eksamit.",
           "cloze": "Millal",
           "hint": "when",
           "tags": ["g:questions", "g:word-order-v2", "t:work-study"],
@@ -306,7 +312,7 @@
           "et": "Mis su telefoninumber on?",
           "en": "What's your phone number? (to a friend)",
           "alt": ["Mis sinu telefoninumber on?"],
-          "note": "su is the short spoken form of sinu.",
+          "note": "su is the short spoken form of sinu. Forms: telefoninumber, telefoninumbri, telefoninumbrit.",
           "cloze": "telefoninumber",
           "hint": "phone number",
           "tags": ["g:questions", "t:personal-data"],
@@ -359,7 +365,39 @@
           "et": "üks, kaks, kolm",
           "en": "1, 2, 3",
           "tags": ["t:numbers-prices", "t:personal-data", "g:sounds-alphabet"],
-          "words": ["üks", "kaks", "kolm"]
+          "words": ["üks", "kaks", "kolm"],
+          "removed": true
+        },
+        {
+          "id": "c03-3-06",
+          "et": "Mul on üks väga lahke kolleeg.",
+          "en": "I have one very kind colleague.",
+          "alt": ["Minul on üks väga lahke kolleeg."],
+          "note": "A chunk. mul on = I have; having is explained in unit 9.",
+          "cloze": "üks",
+          "hint": "one",
+          "tags": ["t:numbers-prices", "t:work-study", "g:olema-present"],
+          "words": ["mina", "olema", "üks", "väga", "lahke", "kolleeg"]
+        },
+        {
+          "id": "c03-3-07",
+          "et": "Üks ja üks on kaks.",
+          "en": "One and one is two.",
+          "cloze": "kaks",
+          "hint": "two",
+          "tags": ["t:numbers-prices", "g:olema-present"],
+          "words": ["üks", "ja", "olema", "kaks"]
+        },
+        {
+          "id": "c03-3-08",
+          "et": "Mul on number kolm.",
+          "en": "I have number three.",
+          "alt": ["Minul on number kolm."],
+          "note": "A chunk with mul on, I have (unit 9). Here it is your number on a team list or in a line. Forms: number, numbri, numbrit.",
+          "cloze": "kolm",
+          "hint": "three",
+          "tags": ["t:numbers-prices", "t:personal-data", "g:olema-present"],
+          "words": ["mina", "olema", "number", "kolm"]
         },
         {
           "id": "u05-1-02",
@@ -368,7 +406,17 @@
           "note": "kuus (six) has a long u; kus (where) has a short one.",
           "strict": true,
           "tags": ["t:numbers-prices", "t:personal-data", "g:sound-length"],
-          "words": ["neli", "viis", "kuus"]
+          "words": ["neli", "viis", "kuus"],
+          "removed": true
+        },
+        {
+          "id": "c03-3-09",
+          "et": "Kes on number neli?",
+          "en": "Who is number four?",
+          "cloze": "neli",
+          "hint": "four",
+          "tags": ["g:questions", "t:numbers-prices"],
+          "words": ["kes", "olema", "number", "neli"]
         },
         {
           "id": "u05-1-03",
@@ -403,13 +451,25 @@
             "üheksa",
             "kolm",
             "neli"
-          ]
+          ],
+          "removed": true
+        },
+        {
+          "id": "c03-3-10",
+          "et": "Minu number on viis neli null üheksa.",
+          "en": "My number is 5409.",
+          "alt": ["Mu number on viis neli null üheksa."],
+          "note": "Say a phone number one digit at a time.",
+          "cloze": "null",
+          "hint": "zero",
+          "tags": ["t:personal-data", "t:numbers-prices", "g:olema-present"],
+          "words": ["mina", "number", "olema", "viis", "neli", "null", "üheksa"]
         },
         {
           "id": "c03-3-02",
           "et": "Ta on kuus aastat vana.",
           "en": "He / She is six years old.",
-          "note": "A chunk. After a number, aasta (year) becomes aastat; unit 6 explains why.",
+          "note": "A chunk. After a number, aasta (year) becomes aastat; unit 6 explains why. Forms: aasta, aasta, aastat.",
           "cloze": "kuus",
           "hint": "six",
           "strict": true,
@@ -443,6 +503,30 @@
           "hint": "wrong",
           "tags": ["g:questions", "t:not-understanding"],
           "words": ["ei", "see", "olema", "vale"]
+        },
+        {
+          "id": "c03-3-11",
+          "et": "Kas sa oled ameeriklane? Ei, ma olen kanadalane.",
+          "en": "Are you American? No, I'm Canadian. (to a friend)",
+          "alt": [
+            "Kas sa oled ameeriklane? Ei, mina olen kanadalane.",
+            "Kas sina oled ameeriklane? Ei, ma olen kanadalane.",
+            "Kas sina oled ameeriklane? Ei, mina olen kanadalane."
+          ],
+          "note": "A kas question and the easy no from lesson 1, with two nationalities from unit 2.",
+          "cloze": "kanadalane",
+          "hint": "a Canadian",
+          "tags": ["g:questions", "t:personal-data"],
+          "words": ["kas", "sina", "olema", "ameeriklane", "ei", "mina", "kanadalane"]
+        },
+        {
+          "id": "c03-3-12",
+          "et": "Kes on inglane ja kes on šotlane?",
+          "en": "Who is English and who is Scottish?",
+          "cloze": "inglane",
+          "hint": "an English person",
+          "tags": ["g:questions", "t:personal-data"],
+          "words": ["kes", "olema", "inglane", "ja", "šotlane"]
         }
       ],
       "shadow": [
