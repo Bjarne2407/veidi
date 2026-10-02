@@ -9,7 +9,7 @@ dependency order; a worker reads exactly one of them.
 |---|---|
 | `docs/plans/kickoff.md` | How to start an orchestrator run |
 | `docs/standards.md` | Every decided standard; 00 turns it into rules and lint |
-| `00`–`40`, `C-content.md` | One plan per PR |
+| `00`–`41`, `C-content.md` | One plan per PR |
 | `docs/plans/blocked.md` | Questions a run couldn't decide, and Bjarne's answers |
 | `docs/plans/runs/` | Run logs, handovers, retros and start prompts |
 
@@ -65,6 +65,7 @@ graph LR
   P19 --> P38[38 post-deploy-check]
   P37 --> P39[39 ci-local-gate] --> P38
   P39 --> P40[40 settings-offline-line]
+  P39 --> P41[41 mail-cap-hardening]
   P28 --> P32[32 mail-cap]
   C8[C8 verbatim gaps]
   P29[29 learning-design] --> C9[C9 content refactor]
@@ -127,6 +128,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 38 | [post-deploy-check](38-post-deploy-check.md) | 19, first deploy, 39 | tooling |
 | 39 | [ci-local-gate](39-ci-local-gate.md) | 37 | tooling |
 | 40 | [settings-offline-line](40-settings-offline-line.md) | 39 | ui |
+| 41 | [mail-cap-hardening](41-mail-cap-hardening.md) | 39 | server |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan
