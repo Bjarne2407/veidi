@@ -4,15 +4,18 @@ Wave 8 · depends on 39 (merged) · lane `tooling` · branch `pr/43-harness-chor
 
 This docs PR lands only the plan. The implementation PR on
 `pr/43-harness-chores` changes one ignore file, one hook helper with a new
-test, the content-stage skill and the name grep where it is written; its
+test, the content-stage skill, the name grep where it is written and one
+rule of the bash guard; its
 verifies (command output, test output, the fresh session's answers) go in
 that PR's body.
 
 ## Goal
 
 Four small things the night run of 2026-10-02 tripped over stop costing a
-lead time. Decided by Bjarne on 2026-10-02 (blocked.md "orchestrator
-morning decisions", item 3d); nothing here is reopened or widened:
+lead time, and one guard rule closes a way around the review. Items 1 to
+4 were decided by Bjarne on 2026-10-02 (blocked.md "orchestrator morning
+decisions", item 3d), item 5 the same day (blocked.md "39 ci-local-gate
+who may run merge-when-green"); nothing here is reopened or widened:
 
 1. `pnpm format:check` passes while the morphology venv exists. Prettier
    reads the root ignore files only, not the nested one under
@@ -33,8 +36,15 @@ morning decisions", item 3d); nothing here is reopened or widened:
    ends on the local gate. Today it is written for C1 to C8 and the
    orchestrator sends a pointer by hand after the slash command.
 
-The fifth chore of item 3d, the per-worktree e2e port, is plan 39's and is
-not touched here.
+5. The bash guard refuses `scripts/merge-when-green.sh` in every session
+   whose branch is not `main` (every lead, and a detached HEAD). From the
+   main checkout it stays allowed. A lead that merges its own PR skips
+   the review (an unreviewed PR has no `review:blocking` label, and
+   address-review has the lead remove the label before the next review)
+   and the orchestrator's one-at-a-time order.
+
+The per-worktree e2e port, also named in item 3d, is plan 39's and is not
+touched here.
 
 ## Owns
 
@@ -48,11 +58,18 @@ not touched here.
   of "Rules for every stage", lines 20 to 22, which holds the name grep;
   and the sentence in the C9 section, lines 113 to 116, that says the
   skill covers C1 to C8 and that updating it is a follow-up).
+- `.claude/hooks/bash-guard.mjs` (the one new rule of step 5 and its
+  comment; no existing rule changes).
+- `scripts/bash-guard.test.ts` (step 5's cases, and the one existing
+  allowed case that step 5 names).
+- `scripts/bash-guard-merge.test.ts` (new, and only if step 5's size
+  check says so).
 
 ## Off limits
 
-- `.claude/hooks/ownership.mjs` and `.claude/hooks/bash-guard.mjs`: read,
-  not changed.
+- `.claude/hooks/ownership.mjs`: read, not changed. In
+  `.claude/hooks/bash-guard.mjs` every rule that exists stays as plan 39
+  built it.
 - Every plan file other than the two places in
   `docs/plans/C-content.md`. The five plans keep their Off limits bullets
   as they are; the hook learns to read them.
@@ -60,16 +77,26 @@ not touched here.
   `scripts/content/**`, `eslint.config.mjs` (it already ignores
   `**/.venv/**`), `.gitignore`, `package.json`, `knip.json`,
   `vitest.config.ts`, `tsconfig.json`, `src/**`, `e2e/**`.
-- Everything plan 39 owns, in particular
-  `.claude/skills/implement-plan/SKILL.md`, `scripts/ci-local.sh`,
-  `scripts/local-gate.sh` and `playwright.config.ts`.
+- Everything else plan 39 built, in particular
+  `.claude/skills/implement-plan/SKILL.md`, the address-review and
+  orchestrate skills, `scripts/merge-when-green.sh`,
+  `scripts/ci-local.sh`, `scripts/local-gate.sh`, `docs/decisions.md`
+  (row B5 already says the orchestrator merges) and
+  `playwright.config.ts`.
 - No new dependency. `uv` and Python are already what `check.py` asks for.
 
 ## Read first
 
 - blocked.md in the main checkout: "orchestrator morning decisions" (item
-  3d), "36 dev-commands package.json hook", "32 mail-cap ownership hook",
-  "C7 eslint-venv".
+  3d), "39 ci-local-gate who may run merge-when-green", "36 dev-commands
+  package.json hook", "32 mail-cap ownership hook", "C7 eslint-venv".
+- `.claude/hooks/bash-guard.mjs` and `scripts/bash-guard.test.ts` as plan
+  39 merged them: the rule for the hosted workflow (the last `if` of the
+  hook, "branch is not main"), the `lines` array above it (a backslash
+  continuation is joined, then the command is split at `&&`, `||`, `;`,
+  `|` and newlines), and in the test `makeRepo`, `prRepo`, `mainRepo`,
+  `detachedRepo`, `expectDenied`, `expectAllowed` and the describe
+  "bash-guard: hosted workflow".
 - `.claude/hooks/lib.mjs` (`ownedPatterns`, lines 53 to 81) and
   `.claude/hooks/ownership.mjs`.
 - The Owns sections of `docs/plans/28-security-audit.md` (lines 13 to
@@ -476,6 +503,90 @@ not touched here.
      go in the PR body; a wrong answer or a named contradiction is fixed
      and asked again in a new session.
 
+5. Leads can't run the merge script. One new rule in
+   `.claude/hooks/bash-guard.mjs`, written like plan 39's rule for the
+   hosted workflow and placed after it: when `git branch --show-current`
+   in the session's `cwd` is not `main` (a `pr/` branch, any other
+   branch, or the empty answer of a detached HEAD), and one segment of
+   `lines` runs the script, the hook denies with the reason "Only the
+   orchestrator merges, from the main checkout (B5)." On `main` the rule
+   does nothing.
+   - "Runs the script" means the script is the segment's command, not an
+     argument: the segment starts, after any number of `NAME=value`
+     words and the shell words `then`, `do` or `else`, with an optional
+     `sh`, `bash` or `zsh` and its flags, followed by a path that ends
+     in `merge-when-green.sh` (then whitespace, a quote or the end). So
+     `bash scripts/merge-when-green.sh 5`, `scripts/merge-when-green.sh
+     5` and `./scripts/merge-when-green.sh 5` are all runs, also behind
+     `cd x &&`, on a second line and across a backslash continuation
+     (`lines` joins it before the split).
+   - A segment that only names the file stays allowed off main: `git add
+     scripts/merge-when-green.sh`, `cat scripts/merge-when-green.sh`,
+     `pnpm exec vitest run scripts/merge-when-green.test.ts`. A later
+     plan must be able to edit and commit the script. `bash -n` on it is
+     refused off main like a run; that is accepted, the rule fails
+     closed.
+   - The rule reads the branch of the session's `cwd` from the hook
+     input, as the workflow rule does, so `cd <main checkout> && bash
+     scripts/merge-when-green.sh 5` typed in a lead's session is still
+     refused.
+   - No existing rule, reason text or helper changes. The comment above
+     the new rule says in one or two lines who may merge and why.
+
+   The test, in `scripts/bash-guard.test.ts`: a constant for the reason
+   next to `MERGE` and `WORKFLOW`, and a new describe "bash-guard:
+   running the merge script" with the titles in the style of the
+   workflow describe, each denied case through `expectDenied` with the
+   new reason:
+   - `it.each` "denies %s off main", `cwd` `prRepo`: `bash
+     scripts/merge-when-green.sh 5`; `scripts/merge-when-green.sh 5`;
+     `./scripts/merge-when-green.sh 5`; `cd x && bash
+     scripts/merge-when-green.sh 5`; `cd x &&
+     scripts/merge-when-green.sh 5`; `bash` then a backslash and a
+     newline then `scripts/merge-when-green.sh 5`; `echo start` then a
+     newline then `scripts/merge-when-green.sh 5`; `FOO=1 bash
+     scripts/merge-when-green.sh 5`; `if true; then bash
+     scripts/merge-when-green.sh 5; fi`; `bash -x
+     scripts/merge-when-green.sh 5`.
+   - `it.each` "denies %s on a detached HEAD", `cwd` `detachedRepo`:
+     `bash scripts/merge-when-green.sh 5` and
+     `scripts/merge-when-green.sh 5`.
+   - `it.each` "allows %s from the main checkout", `cwd` `mainRepo`:
+     `bash scripts/merge-when-green.sh 5`, `scripts/merge-when-green.sh
+     5` and `cd x && bash scripts/merge-when-green.sh 5`.
+   - `it.each` "allows %s off main", `cwd` `prRepo`: the three segments
+     of the second bullet above that only name the file.
+   - One existing case changes. Plan 39's describe "bash-guard: reads
+     and ordinary commands stay allowed" runs its whole list with
+     `prRepo`, and the list holds `bash scripts/merge-when-green.sh 5`
+     (it is the only allowed case that runs the script; at ae8f893 line
+     207). Under the new rule that command is denied on `pr/x`, so the
+     line leaves that list; the main-checkout case above replaces it.
+     `bash scripts/local-gate.sh` stays in the list, and the denied case
+     `grep -n "gh pr merge" scripts/merge-when-green.sh` keeps its old
+     reason (the `gh pr merge` rule comes first and the new rule does
+     not match an argument).
+   - File size. `eslint` counts `max-lines` at 300 (blank lines and
+     comments skipped) as a warning, and warnings fail `pnpm lint`; the
+     file has about 200 counted lines at ae8f893 and the new cases add
+     about 40. If `pnpm lint` reports the file over the limit, the lead
+     moves the new describe, unchanged, into
+     `scripts/bash-guard-merge.test.ts` with its own copy of the helpers
+     it uses. No limit is loosened and no existing case is cut.
+
+   → verify: before the rule is written, `pnpm exec vitest run
+   --project unit scripts/bash-guard.test.ts` fails the 12 denied cases
+   (the hook prints nothing for them) and passes the rest; with the
+   rule, the whole file passes, the 6 allowed cases included, and plan
+   39's other cases unchanged (`git diff origin/main...HEAD --
+   scripts/bash-guard.test.ts` removes exactly one line, the one named
+   above). From the worktree root, on this plan's branch: `printf
+   '{"tool_input":{"command":"bash scripts/merge-when-green.sh
+   5"},"cwd":"."}' | node .claude/hooks/bash-guard.mjs` prints one JSON
+   line with `"permissionDecision":"deny"` and the reason above (the
+   command is only text on stdin, nothing is merged). `pnpm lint` and
+   `pnpm typecheck` pass.
+
 ## Done when
 
 - With a probe under `scripts/content/morph/.venv`, `pnpm format:check`
@@ -492,7 +603,15 @@ not touched here.
   answers every question as expected and names no contradiction with
   `docs/plans/C-content.md`, whose C9 section no longer says the skill
   stops at C8.
-- `git diff --stat origin/main...HEAD` lists only the six owned files.
+- On a `pr/` branch and on a detached HEAD the guard denies a run of
+  `scripts/merge-when-green.sh` in both spellings with "Only the
+  orchestrator merges, from the main checkout (B5)."; on `main` it
+  allows it; a command that only names the file is allowed; the piped
+  call of step 5 prints the deny.
+- `git diff --stat origin/main...HEAD` lists only owned files: the six of
+  steps 1 to 4, the guard and its test (and
+  `scripts/bash-guard-merge.test.ts` only if the size check asked for
+  it).
 - `bash scripts/ci-local.sh` is green.
 - The local gate is green on the pushed head (`bash
   scripts/local-gate.sh`, which also runs the full e2e suite through
@@ -506,5 +625,6 @@ not touched here.
 2. `docs(harness): content name grep leaves out validation.md`
 3. `fix(harness): ownership hook skips Off limits blocks inside Owns`
 4. `docs(harness): content-stage skill covers C9`
+5. `build(harness): guard denies merge-when-green off main`
 
-PR title: `fix(harness): venv ignore, name grep, ownership hook, C9 in the content-stage skill`.
+PR title: `fix(harness): venv ignore, name grep, ownership hook, C9 skill, leads can't merge`.
