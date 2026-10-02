@@ -6,7 +6,8 @@ This docs PR lands only the plan. The implementation PR on
 `pr/40-settings-offline-line` moves the "needs a connection" message on
 Settings from the bottom bar to a line under the Log out row and lands
 four test tightenings from plan 34's review; its verifies (test output,
-the two red runs of step 3, the screenshots' paths) go in that PR's body.
+the red runs of steps 2 and 3, the screenshots' paths) go in that PR's
+body.
 
 ## Goal
 
@@ -61,7 +62,9 @@ between the row and the line, and the line scrolls itself into view):
   with its padding would end near y 835, below the fold. So the line
   scrolls itself into view when it appears, with `scrollIntoView({ block:
   "nearest" })`, which moves nothing when the line is already in view.
-  The assertion at line 175 stays as it is.
+  The assertion at line 175 stays as it is. On the "Log out anyway" path
+  the line appears while the log out dialog is still open and holds the
+  page's scroll lock, so that path gets its own check (step 3).
 
 ## Owns
 
@@ -69,23 +72,27 @@ between the row and the line, and the line scrolls itself into view):
   line under the Log out row and its wrapper).
 - `src/components/settings/settings-page.test.tsx`.
 - `src/app/settings/settings-entry.tsx` (the offline notice component and
-  its use go; the prop is passed. The log out logic stays as it is).
+  its use go; the prop is passed. The log out logic stays as it is,
+  unless step 3's fallback is needed).
 - `src/app/settings/settings-entry.fixtures.tsx` (one stub in the reset
   helper and one assertion in the not-cleared helper, step 2).
-- `e2e/client-cleanup.test.ts` (the test "with the server unreachable log
-  out says so and clears nothing", the import it needs, and the patch's
-  one line in the stale-tab test).
+- `e2e/client-cleanup.test.ts` (the tests "with the server unreachable
+  log out says so and clears nothing" and "a failed sign-out says so and
+  keeps the user, the settings and the answer", the import they need, and
+  the patch's one line in the stale-tab test).
 - `src/app/settings/settings-entry.log-out-reload.test.tsx` (the patch's
   hunks only).
 - `src/client/local-data.log-out.test.ts` (the patch's hunks only).
-- `src/client/queue.test.ts` (the patch's hunks only).
+- `src/client/queue.test.ts` (the patch's hunk, with the matcher step 4
+  names).
 
 ## Off limits
 
 - Everything else. By name: `src/components/settings/settings-tap-row.tsx`
   and `settings-group.tsx` (not needed, see Goal),
   `src/components/save-progress/**` (the copy and the delete dialog are
-  read, not changed), `src/app/dev/screens/**`, `e2e/client-cleanup.ts`,
+  read, not changed; `log-out-dialog.tsx` too, also for step 3's
+  fallback), `src/app/dev/screens/**`, `e2e/client-cleanup.ts`,
   `e2e/axe.ts`, the other `settings-entry.*.test.tsx` files,
   `src/contracts/**` (step 4 imports a constant from it, nothing more),
   `docs/design/**`.
@@ -109,7 +116,15 @@ between the row and the line, and the line scrolls itself into view):
 - `src/components/settings/settings-page.tsx`, `settings-page.test.tsx`,
   `settings-tap-row.tsx`, `settings-group.tsx`.
 - `src/components/save-progress/delete-account-dialog.tsx` (lines 80 to
-  84) and `copy.ts` (`LOG_OUT_COPY`).
+  84), `copy.ts` (`LOG_OUT_COPY`) and `log-out-dialog.tsx` (`useConfirm`,
+  lines 35 to 55: after a failed log out it calls `onClose` only when
+  `onConfirm` has resolved, so `useLogOut` has set `offline` first).
+- `useScrollLock.mjs` in `node_modules/@base-ui/utils` (reach it through
+  `@base-ui/react`'s own `node_modules`; version 1.8.0 here): a modal
+  dialog locks the page while `open`, the release runs in a
+  `setTimeout(0)` after `open` turns false, and one branch of the cleanup
+  (classic scrollbars without stable `scrollbar-gutter`) writes the old
+  `html.scrollTop` back.
 - `e2e/client-cleanup.test.ts`, `e2e/client-cleanup.ts`, `e2e/axe.ts`.
 - `.claude/review-assets/34-client-cleanup/notes-after-merge.patch` and
   the two `log-out-needs-connection-*.png` shots next to it (the bar as
@@ -131,14 +146,17 @@ between the row and the line, and the line scrolls itself into view):
    no line. The `<p>` takes a ref callback that is one module-level
    function (not an inline arrow: React would call a new function again
    on every render, and a learner who scrolled away and flipped a switch
-   would be pulled back) calling `scrollIntoView({ block: "nearest" })`
-   on the node. `SettingsPage` is 57 lines against lint's 60 per
+   would be pulled back). It takes `HTMLParagraphElement | null` and
+   calls `node?.scrollIntoView({ block: "nearest" })`: React calls it
+   with `null` when the line unmounts, which the next tap on Log out
+   does. `SettingsPage` is 57 lines against lint's 60 per
    function: put the Account panel's rows in a non-exported component in
    the same file. The file has no `"use client"` today and both importers
    are client modules; if `pnpm build` asks for the directive, add it as
    the file's first line and change nothing else → verify: new cases in
-   `settings-page.test.tsx`, with `Element.prototype.scrollIntoView` set
-   to a `vi.fn()` in the file (jsdom has none): (a) "shows the log out
+   `settings-page.test.tsx`, where a `beforeEach` sets
+   `Element.prototype.scrollIntoView` to a fresh `vi.fn()` (jsdom has
+   none, and the config clears no mocks between tests): (a) "shows the log out
    error as an alert right under the Log out row": with `logOutError:
    "No connection."` the one `alert` is a `P` with that text, its class
    list has `text-wrong`, `m-0` and `text-sm`, it is the
@@ -146,22 +164,25 @@ between the row and the line, and the line scrolls itself into view):
    (a string name matches the whole name, so this also proves the line
    is not inside the button), their parent has exactly those two
    children, and that parent's parent is the element right after the
-   "Account" heading; (b) "shows no alert without a log out error":
-   `queryByRole("alert")` is null, the Log out button's parent has one
-   child and the button still has `min-h-14`; (c) "shows no log out
+   "Account" heading; (b) "shows no alert without a log out error", run
+   once without the prop and once with `logOutError: ""`:
+   `queryByRole("alert")` is null, the stub was never called, the Log out
+   button's parent has one child and the button still has `min-h-14`;
+   (c) "shows no log out
    error to a guest": `account: { kind: "guest" }` with `logOutError`
    set, no alert; (d) "scrolls the error into view once when it
    appears": the stub was called exactly once, on the alert element,
    with `{ block: "nearest" }`; after a rerender with `sounds: false`
-   still once; after a rerender without the error and one with it again,
-   twice; and never in case (b). The existing cases pass unchanged.
+   still once; after a rerender without the error (the `null` call must
+   not throw) and one with it again, twice. The existing cases pass
+   unchanged.
 
 2. Settings passes the message, the bar goes. In
    `src/app/settings/settings-entry.tsx`: delete `OfflineNotice` and its
    comment (lines 165 to 178) and its use (line 229); `SettingsPage` gets
    `logOutError={logOut.offline ? LOG_OUT_COPY.offline : undefined}`.
-   `useLogOut` is not changed: the line shows and clears exactly when the
-   bar did. In `settings-entry.fixtures.tsx`: `resetLogOutMocks` sets
+   `useLogOut` is not changed in this step: the line shows and clears
+   exactly when the bar did. In `settings-entry.fixtures.tsx`: `resetLogOutMocks` sets
    `Element.prototype.scrollIntoView` to a `vi.fn()` (every log out test
    file calls it), and `expectNotCleared` gains one line: the Log out
    button's `nextElementSibling` is `offlineMessage()`. `offlineMessage`
@@ -198,18 +219,48 @@ between the row and the line, and the line scrolls itself into view):
    is the e2e test that runs axe on a saved account's Settings: before
    it, only `e2e/day-one-gate.test.ts:82-84` checked Settings, as a
    guest, and `e2e/delete-account.test.ts:86-90` checked it behind the
-   open dialog. The step loop in "a failed sign-out says so…" (lines 245
-   to 250) is not changed and stays green → verify: `bash scripts/e2e.sh
-   e2e/client-cleanup.test.ts` is green in both projects
-   (`webkit-iphone-15`, `chromium-pixel-7`). Before the commit, two red
-   runs of that one test (`-g "server unreachable"`), each quoted in the
-   PR body and each undone with `git checkout HEAD -- <file>`: with
-   `settings-entry.tsx` from `origin/main` (the bar) it fails on the
-   `elementFromPoint` check or the box check; with the ref removed from
-   the `<p>` in `settings-page.tsx` it fails on line 175. If the second
-   run is green, the line fits above the fold without the scroll at this
-   size: say so in the PR body with the message's measured box, and keep
-   the scroll (case (d) of step 1 is its proof).
+   open dialog.
+
+   The dialog path, in "a failed sign-out says so and keeps the user, the
+   settings and the answer" (lines 231 to 253). There `useLogOut`'s `run`
+   sets `offline` before the dialog closes, so the line mounts and its
+   ref fires under the dialog's scroll lock. After `chooseDark` the test
+   sets the same 375 × 812 viewport. In every step of the loop: a scroll
+   to the top and the Log out button `toBeInViewport({ ratio: 1 })`
+   before the tap on the row; after "Log out anyway", the dialog is
+   `toBeHidden()` and the message is `toBeInViewport({ ratio: 1 })`. The
+   lines that are there (245 to 250, `toBeVisible` included) stay.
+
+   If that new assertion is red with the ref in place, the scroll did not
+   hold under the lock. Then the scroll has to happen after the dialog
+   has closed and the lock is released, inside
+   `src/app/settings/settings-entry.tsx` and `settings-page.tsx` only: on
+   the dialog path `useLogOut` hands the message to `SettingsPage` only
+   once the dialog is closed and the lock's `setTimeout(0)` release has
+   run, so the line mounts, and scrolls, on an unlocked page. The path
+   without a dialog stays as it is, the message still shows on every
+   failed log out, and `log-out-dialog.tsx` is not touched. The
+   `settings-entry.log-out*.test.tsx` cases stay green without an edit
+   (their `settle()` runs 0 ms timers); if one would need a change, or
+   the assertion stays red, `/escalate` with the measured boxes. Both
+   e2e projects emulate phones with overlay scrollbars, so the cleanup
+   branch that writes `html.scrollTop` back runs in neither: the PR body
+   names that as untested (an older desktop Safari with scrollbars always
+   shown), unless the fallback above was built, which covers it
+
+   → verify: `bash scripts/e2e.sh e2e/client-cleanup.test.ts` is green in
+   both projects (`webkit-iphone-15`, `chromium-pixel-7`). Before the
+   commit, two red runs of the two tests (`-g "server unreachable|failed
+   sign-out"`), each quoted in the PR body and each undone with `git
+   checkout HEAD -- <file>`: with `settings-entry.tsx` from `origin/main`
+   (the bar), "server unreachable" fails on the `elementFromPoint` check
+   or the box check; with the ref removed from the `<p>` in
+   `settings-page.tsx`, "server unreachable" fails on line 175 and
+   "failed sign-out" fails in its first step on the new `toBeInViewport`
+   line. If a test is green in the second run, the line fits above the
+   fold without the scroll on that path at this size: say so in the PR
+   body with the message's measured box, and keep the scroll (case (d)
+   of step 1 is its proof).
 
 4. The four tightenings. In the worktree: `git apply --check
    <main checkout>/.claude/review-assets/34-client-cleanup/notes-after-merge.patch`
@@ -232,9 +283,13 @@ between the row and the line, and the line scrolls itself into view):
      batch size changes.
    - `src/client/queue.test.ts`, "drives a live engine to retrying…"
      (line 166, and after the flush at line 180): the `console.warn` spy
-     is kept in a variable and `expect(warn).toHaveBeenCalled()` follows
-     the flush. The test silenced the warning without proving the failure
-     path (`src/client/sync.ts:286`) ran.
+     is kept in a variable and an assertion on it follows the flush. The
+     test silenced the warning without proving the failure path
+     (`src/client/sync.ts:286`) ran. The patch writes
+     `expect(warn).toHaveBeenCalled()`, which any warning satisfies
+     (`sync.ts:241` can warn on the deleted queue too); write the stronger
+     `expect(warn).toHaveBeenCalledWith("Event sync failed, will retry",
+     expect.anything())` instead.
 
    A hunk that no longer applies (step 3 edits the same e2e file, far
    from line 141) is made by hand: the same assertion, at the same
@@ -246,14 +301,14 @@ between the row and the line, and the line scrolls itself into view):
    src/app/settings/settings-entry.log-out-reload.test.tsx` is green
    (34 tests on main with the patch applied); `grep -c "201"
    src/client/local-data.log-out.test.ts` prints 0 (2 on main); `grep
-   -cF "expect(warn).toHaveBeenCalled()" src/client/queue.test.ts`
-   prints 1, `grep -cF "expectNotCleared(m)"
+   -cF 'toHaveBeenCalledWith("Event sync failed, will retry"'
+   src/client/queue.test.ts` prints 1, `grep -cF "expectNotCleared(m)"
    src/app/settings/settings-entry.log-out-reload.test.tsx` prints 1 and
    `grep -c "Tere tagasi" e2e/client-cleanup.test.ts` prints 1 (each 0
    on main); `bash scripts/e2e.sh e2e/client-cleanup.test.ts -g "stale
    tab"` is green in both projects. The three vitest files were run with
-   the patch on main at `e86c999` when this plan was written; the e2e
-   line was not.
+   the patch on main at `e86c999` when this plan was written, and
+   `queue.test.ts` again with the stronger matcher; the e2e line was not.
 
 ## Finish (adds to implement-plan)
 
@@ -273,6 +328,8 @@ design lens included.
   out row and the whole message are in view, the message is under the
   row inside the Account panel and nothing covers the row (step 3, both
   projects).
+- The same size, after "Log out anyway" with a failed sign-out: the whole
+  message is in view once the dialog is gone (step 3, both projects).
 - The message is a `role="alert"` paragraph with the delete dialog's
   classes, and axe finds nothing serious on Settings with it showing.
 - `src/app/settings/settings-entry.tsx` has no bar: step 2's grep prints
