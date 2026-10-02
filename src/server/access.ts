@@ -1,6 +1,7 @@
 // Access control for sign-up (plan 07). The Better Auth user-create hook calls
 // these; the hook itself lives in src/server/auth/index.ts.
 import { and, eq, isNull, lt, sql } from "drizzle-orm";
+import * as z from "zod";
 
 import type { db } from "@/server/db/client";
 import { appSettings, invite } from "@/server/db/schema";
@@ -13,6 +14,14 @@ export type Executor = Pick<typeof db, "select" | "update">;
 // sibling host can't set it for the whole domain. Deleting it needs the same.
 export const INVITE_COOKIE = "__Host-veidi_invite";
 export const INVITE_COOKIE_MAX_AGE = 7 * 24 * 60 * 60; // seconds
+
+// Postgres refuses U+0000 in a text parameter, so such a code would be a 500
+// where the cookie is read.
+export const inviteCodeSchema = z
+  .string()
+  .min(1)
+  .max(64)
+  .refine((value) => !value.includes("\u0000"));
 
 export type SignupMode = "invite" | "public";
 

@@ -5,7 +5,13 @@
 import { APIError, getSessionFromCtx } from "better-auth/api";
 import { eq } from "drizzle-orm";
 
-import { consumeInvite, getSignupMode, INVITE_COOKIE, isInviteUsable } from "@/server/access";
+import {
+  consumeInvite,
+  getSignupMode,
+  INVITE_COOKIE,
+  inviteCodeSchema,
+  isInviteUsable,
+} from "@/server/access";
 import { db } from "@/server/db/client";
 import { user as userTable } from "@/server/db/schema";
 import { failureReason } from "@/server/failure-reason";
@@ -49,10 +55,11 @@ export async function gateUserCreate(
     if (guest?.isAnonymous) return { data: { inviteCode: guest.inviteCode } };
   }
 
-  const code = ctx.getCookie(INVITE_COOKIE);
-  if (!code || !(await isInviteUsable(db, code))) throw closed();
+  // A value the invite route would not set counts as no cookie.
+  const code = inviteCodeSchema.safeParse(ctx.getCookie(INVITE_COOKIE));
+  if (!code.success || !(await isInviteUsable(db, code.data))) throw closed();
   admittedByCookie.add(ctx);
-  return { data: { inviteCode: code } };
+  return { data: { inviteCode: code.data } };
 }
 
 // The user.create.after hook. Only users admitted on the cookie consume: the
