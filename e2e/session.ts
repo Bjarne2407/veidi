@@ -1,5 +1,5 @@
 // Drives the learner's session screens by what a person sees.
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 import { content } from "@/generated/content";
 
@@ -53,6 +53,26 @@ async function buildSentence(page: Page, sentence: string): Promise<void> {
   }
 }
 
+/** The new-lesson screen: its region, whichever card of the lesson is showing. */
+export function lessonIntro(page: Page): Locator {
+  return page.getByRole("region", { name: "New lesson" });
+}
+
+/** From any card of a lesson intro: steps through the cards and presses "Practice these". */
+export async function practiseLesson(page: Page): Promise<void> {
+  const practise = page.getByRole("button", { name: "Practice these" });
+  const next = page.getByRole("button", { name: "Continue" });
+  await expect(lessonIntro(page)).toBeVisible();
+  for (let card = 0; card < 20; card++) {
+    if (await practise.isVisible()) {
+      await practise.click();
+      return;
+    }
+    await next.click();
+  }
+  throw new Error('"Practice these" did not show after 20 cards of the lesson intro');
+}
+
 export type Step = "lesson" | "sound" | "tiles" | "typing" | "cloze" | "dictation";
 
 const LABEL = {
@@ -69,16 +89,16 @@ const SOUND_LABEL = "Which word did you hear?";
  * dialogue quiz is not driven here, and fails with the text of what is showing.
  */
 export async function currentStep(page: Page): Promise<Step> {
-  const practise = page.getByRole("button", { name: "Practice these" });
+  const lesson = lessonIntro(page);
   const sound = page.getByText(SOUND_LABEL, { exact: true });
   const screens = (["tiles", "typing", "cloze", "dictation"] as const).map((step) => ({
     step,
     label: page.getByText(LABEL[step], { exact: true }),
   }));
   await expect(
-    practise.or(sound).or(page.getByText(/^(Build it|Write|Fill the)/).first()),
+    lesson.or(sound).or(page.getByText(/^(Build it|Write|Fill the)/).first()),
   ).toBeVisible();
-  if (await practise.isVisible()) return "lesson";
+  if (await lesson.isVisible()) return "lesson";
   if (await sound.isVisible()) return "sound";
   for (const { step, label } of screens) if (await label.isVisible()) return step;
   throw new Error("no known activity on screen");

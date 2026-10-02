@@ -3,7 +3,7 @@ import { expect, type Page } from "@playwright/test";
 
 import { openLogIn, signInWithCode } from "./accounts";
 import { expectNoSeriousViolations } from "./axe";
-import { answerCard, nextCard } from "./session";
+import { answerCard, nextCard, practiseLesson } from "./session";
 
 export const EMAIL = "anna@example.com";
 export const OTHER_EMAIL = "mari@example.com";
@@ -121,7 +121,7 @@ export async function failEvents(page: Page, how: Failure): Promise<void> {
 export async function answerOneCard(page: Page): Promise<void> {
   await page.goto("/");
   await page.getByRole("button", { name: /^Start/ }).click();
-  await page.getByRole("button", { name: "Practice these" }).click();
+  await practiseLesson(page);
   await answerCard(page, await nextCard(page));
 }
 

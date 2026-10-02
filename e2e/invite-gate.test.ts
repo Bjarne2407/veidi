@@ -10,6 +10,7 @@ import { openLogIn } from "./accounts";
 import { adminContext, createAdmin } from "./admin";
 import { expectNoSeriousViolations } from "./axe";
 import { mailCodes } from "./server-log";
+import { lessonIntro } from "./session";
 
 const CODE = "e2e-friend";
 
@@ -50,7 +51,7 @@ test("a visitor with an invite link gets in and the invite is used up", async ({
   await start(page);
 
   await expect(page).toHaveURL(/\/session$/);
-  await expect(page.getByRole("button", { name: "Practice these" })).toBeVisible();
+  await expect(lessonIntro(page)).toBeVisible();
   await expectNoSeriousViolations(page);
 
   const [guest] = await db.select().from(user);
@@ -75,7 +76,7 @@ test("a new visitor without a link gets in once signup is public", async ({ page
   await start(page);
 
   await expect(page).toHaveURL(/\/session$/);
-  await expect(page.getByRole("button", { name: "Practice these" })).toBeVisible();
+  await expect(lessonIntro(page)).toBeVisible();
   const [guest] = await db.select().from(user);
   expect(guest?.isAnonymous).toBe(true);
   expect(guest?.inviteCode).toBeNull();
@@ -105,7 +106,7 @@ test("a new visitor gets in once the admin switches signup to public", async ({
   await page.goto("/");
   await start(page);
   await expect(page).toHaveURL(/\/session$/);
-  await expect(page.getByRole("button", { name: "Practice these" })).toBeVisible();
+  await expect(lessonIntro(page)).toBeVisible();
 });
 
 test("an unknown email on the log-in screen reaches the code screen and is mailed no code", async ({

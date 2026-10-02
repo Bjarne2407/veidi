@@ -17,7 +17,7 @@ import {
 import { playLessonOne, saveWithCode } from "./accounts";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
-import { answerCard, nextCard } from "./session";
+import { answerCard, lessonIntro, nextCard, practiseLesson } from "./session";
 
 const EMAIL = "anna@example.com";
 const PENDING_CODE = `sign-in-otp-${EMAIL}`;
@@ -104,7 +104,7 @@ async function expectFirstVisit(page: Page): Promise<void> {
 // The first session opens on the first lesson's intro; its title tells it from a later lesson's.
 async function startFirstLesson(page: Page): Promise<string> {
   await page.getByRole("button", { name: "Start" }).click();
-  await expect(page.getByRole("button", { name: "Practice these" })).toBeVisible();
+  await expect(lessonIntro(page)).toBeVisible();
   return page.getByRole("heading", { level: 1 }).innerText();
 }
 
@@ -180,7 +180,7 @@ test("a guest can delete their data too", async ({ page }) => {
   await freshDatabase();
   await page.goto("/");
   const firstLesson = await startFirstLesson(page);
-  await page.getByRole("button", { name: "Practice these" }).click();
+  await practiseLesson(page);
   await answerCard(page, await nextCard(page));
   await page.getByRole("button", { name: "Continue" }).click();
   await expect.poll(async () => (await rowsOf(await onlyUserId())).event).toBeGreaterThan(0);
