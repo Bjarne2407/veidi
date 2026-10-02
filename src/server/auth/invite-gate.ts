@@ -84,7 +84,8 @@ export async function consumeCookieInvite(
     }
     throw closed();
   }
-  // Spent for this browser: expire the cookie on the same response.
+  // Spent for this browser: expire the cookie on the same response. A __Host-
+  // cookie only goes with Secure, Path=/ and no Domain.
   ctx.setCookie(INVITE_COOKIE, "", {
     httpOnly: true,
     secure: true,

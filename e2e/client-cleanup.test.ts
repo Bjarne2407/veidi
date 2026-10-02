@@ -1,4 +1,9 @@
 import { type BrowserContext, expect, type Page, test } from "@playwright/test";
+import { eq } from "drizzle-orm";
+
+import { addressKeys } from "@/server/auth/rate-limit";
+import { db } from "@/server/db/client";
+import { rateLimit } from "@/server/db/schema";
 
 import {
   answerOneCard,
@@ -151,6 +156,8 @@ test("a second tab on the same user never wedges the queue after a log out", asy
   await clickAndReload(page, () => logOutRow(page).click());
   await expectSignedOutStart(page);
 
+  // A second code for one address within 60 s is refused, so the wait is ended in the database.
+  await db.delete(rateLimit).where(eq(rateLimit.key, (await addressKeys(EMAIL)).minute));
   const userId = await signIn(page, EMAIL);
   await failEvents(page, "503");
   await answerOneCard(page);

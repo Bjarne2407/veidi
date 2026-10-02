@@ -69,19 +69,24 @@ const noSwallowedCatch = {
 };
 
 // Every src/app/api/**/route.ts handler checks auth, unless allowlisted.
+// Under src/app/api/admin/ only the freshness guard counts (R32).
 const HTTP_METHODS = new Set(["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]);
 const GUARDS = new Set(["requireSession", "requireAdmin"]);
+const ADMIN_GUARDS = new Set(["requireFreshAdmin"]);
+const ADMIN_ROUTES = /(^|\/)src\/app\/api\/admin\//;
+const FRESH_ADMIN_CALL = "requireFreshAdmin(req, await requireAdmin(req))";
 /** @type {import('eslint').Rule.RuleModule} */
 const routeHandlerGuard = {
   meta: {
     type: "problem",
     docs: {
       description:
-        "Route handlers call requireSession() or requireAdmin(), or are on the public allowlist",
+        "Route handlers call requireSession() or requireAdmin() (admin ones requireFreshAdmin()), or are on the public allowlist",
     },
     messages: {
-      unguarded:
-        "{{method}} handler must call requireSession() or requireAdmin(), or be added to the public allowlist.",
+      unguarded: "{{method}} handler must call {{guards}}, or be added to the public allowlist.",
+      adminNotFresh:
+        "{{method}} handler under src/app/api/admin must call requireFreshAdmin(req, await requireAdmin(req)); requireAdmin() alone doesn't check how fresh the session is.",
     },
     schema: [
       { type: "object", properties: { public: { type: "array", items: { type: "string" } } } },
@@ -92,14 +97,23 @@ const routeHandlerGuard = {
     const allowlist = context.options[0]?.public ?? [];
     if (allowlist.some((path) => filename.endsWith(path))) return {};
 
-    const isGuardCall = (n) =>
-      n.type === "CallExpression" && n.callee.type === "Identifier" && GUARDS.has(n.callee.name);
-    const callsGuard = (fn) => containsNode(fn.body, isGuardCall);
+    const isAdminRoute = ADMIN_ROUTES.test(filename);
+    const guards = isAdminRoute ? FRESH_ADMIN_CALL : "requireSession() or requireAdmin()";
+    const calls = (fn, names) =>
+      containsNode(
+        fn.body,
+        (n) =>
+          n.type === "CallExpression" && n.callee.type === "Identifier" && names.has(n.callee.name),
+      );
     const check = (name, fn, reportNode) => {
       if (!HTTP_METHODS.has(name)) return;
-      if (!fn || !("body" in fn) || !callsGuard(fn)) {
-        context.report({ node: reportNode, messageId: "unguarded", data: { method: name } });
-      }
+      const hasBody = fn && "body" in fn;
+      if (hasBody && calls(fn, isAdminRoute ? ADMIN_GUARDS : GUARDS)) return;
+      const messageId =
+        isAdminRoute && hasBody && calls(fn, new Set(["requireAdmin"]))
+          ? "adminNotFresh"
+          : "unguarded";
+      context.report({ node: reportNode, messageId, data: { method: name, guards } });
     };
     return {
       "ExportNamedDeclaration > FunctionDeclaration"(node) {

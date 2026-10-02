@@ -30,6 +30,9 @@ const fakeQueue: EventQueue = {
 const queueFor = vi.hoisted(() => vi.fn());
 vi.mock("@/client/queue", () => ({ queueFor }));
 
+const solveChallenge = vi.hoisted(() => vi.fn<(challenge: string) => Promise<string>>());
+vi.mock("@/client/proof-of-work", () => ({ POW_HEADER: "x-veidi-pow", solveChallenge }));
+
 const send = vi.mocked(authClient.emailOtp.sendVerificationOtp);
 const signIn = vi.mocked(authClient.signIn.emailOtp);
 
@@ -37,10 +40,20 @@ function fail(status: number, code?: string) {
   return { data: null, error: { status, statusText: "", code, message: "" } };
 }
 
+// The server's answer to a send that needs a proof of work; `challenge` is left out when undefined.
+function proofRequired(challenge?: string) {
+  const error = {
+    ...fail(403, "POW_REQUIRED").error,
+    ...(challenge !== undefined && { challenge }),
+  };
+  return { data: null, error };
+}
+
 beforeEach(() => {
   queueFor.mockReset().mockReturnValue(fakeQueue);
   send.mockReset();
   signIn.mockReset();
+  solveChallenge.mockReset();
   vi.spyOn(console, "warn").mockImplementation(() => undefined);
 });
 
@@ -51,6 +64,7 @@ describe("errorKind", () => {
     [403, "TOO_MANY_ATTEMPTS", "too-many-tries"],
     [403, "signup_closed", "signup-closed"],
     [403, undefined, "unknown"],
+    [403, "POW_REQUIRED", "rate-limited"],
     [429, undefined, "rate-limited"],
     [500, undefined, "unknown"],
     [400, "INVALID_EMAIL", "unknown"],
@@ -72,6 +86,69 @@ describe("sendCode", () => {
       ok: false,
       error: "rate-limited",
     });
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(solveChallenge).not.toHaveBeenCalled();
+  });
+
+  it("solves a required proof of work and asks exactly once more, with the solution in x-veidi-pow", async () => {
+    send.mockResolvedValueOnce(proofRequired("payload.signature"));
+    send.mockResolvedValueOnce({ data: { success: true }, error: null });
+    solveChallenge.mockResolvedValue("payload.signature.42");
+
+    await expect(sendCode("alex@example.com")).resolves.toEqual({ ok: true });
+    expect(solveChallenge).toHaveBeenCalledExactlyOnceWith("payload.signature");
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(send).toHaveBeenNthCalledWith(1, { email: "alex@example.com", type: "sign-in" });
+    expect(send).toHaveBeenNthCalledWith(2, {
+      email: "alex@example.com",
+      type: "sign-in",
+      fetchOptions: { headers: { "x-veidi-pow": "payload.signature.42" } },
+    });
+  });
+
+  it("reports a rate limit when the retry is asked for a proof of work again, without a third request", async () => {
+    send.mockResolvedValueOnce(proofRequired("payload.signature"));
+    send.mockResolvedValueOnce(proofRequired("another.challenge"));
+    solveChallenge.mockResolvedValue("payload.signature.42");
+
+    await expect(sendCode("alex@example.com")).resolves.toEqual({
+      ok: false,
+      error: "rate-limited",
+    });
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(solveChallenge).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports a rate limit without a retry when the proof of work cannot be solved", async () => {
+    send.mockResolvedValue(proofRequired("payload.signature"));
+    solveChallenge.mockRejectedValue(new Error("no nonce found"));
+
+    await expect(sendCode("alex@example.com")).resolves.toEqual({
+      ok: false,
+      error: "rate-limited",
+    });
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(console.warn).toHaveBeenCalledWith("Proof of work failed", expect.any(Error));
+  });
+
+  it("reports a rate limit without a retry when the proof-of-work answer has no challenge", async () => {
+    send.mockResolvedValue(proofRequired());
+
+    await expect(sendCode("alex@example.com")).resolves.toEqual({
+      ok: false,
+      error: "rate-limited",
+    });
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(solveChallenge).not.toHaveBeenCalled();
+  });
+
+  it("reports the retry's own error", async () => {
+    send.mockResolvedValueOnce(proofRequired("payload.signature"));
+    send.mockResolvedValueOnce(fail(500));
+    solveChallenge.mockResolvedValue("payload.signature.42");
+
+    await expect(sendCode("alex@example.com")).resolves.toEqual({ ok: false, error: "unknown" });
+    expect(send).toHaveBeenCalledTimes(2);
   });
 
   it("reports a server error as unknown, not as a lost connection", async () => {

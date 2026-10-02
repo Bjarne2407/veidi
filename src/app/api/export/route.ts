@@ -1,5 +1,5 @@
 // Download my data: profile, invite, settings, every event, reports and sessions, as one JSON file.
-// Not exported: rate-limit counters (they last about an hour) and Cloudflare's logs.
+// Not exported: abuse counters (pseudonymized, deleted within two days) and Cloudflare's logs.
 import { asc, eq } from "drizzle-orm";
 
 import { type ExportResponse, reportCategorySchema, SESSION_MINUTES } from "@/contracts/api";

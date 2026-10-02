@@ -115,8 +115,8 @@ describe("closed OTP paths", () => {
     expect(missing.status).toBe(400);
     expect(sendMail).not.toHaveBeenCalled();
     const after = await db.select().from(rateLimit);
-    expect(after.filter((r) => r.key.startsWith("email-otp:"))).toEqual(
-      before.filter((r) => r.key.startsWith("email-otp:")),
+    expect(after.filter((r) => r.key.startsWith("addr-"))).toEqual(
+      before.filter((r) => r.key.startsWith("addr-")),
     );
   });
 
@@ -143,8 +143,8 @@ describe("closed OTP paths", () => {
     expect(missing.status).toBe(400);
     expect(sendMail).not.toHaveBeenCalled();
     const after = await db.select().from(rateLimit);
-    expect(after.filter((r) => r.key.startsWith("email-otp:"))).toEqual(
-      before.filter((r) => r.key.startsWith("email-otp:")),
+    expect(after.filter((r) => r.key.startsWith("addr-"))).toEqual(
+      before.filter((r) => r.key.startsWith("addr-")),
     );
   });
 

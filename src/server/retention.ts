@@ -1,7 +1,7 @@
 // Retention (plan 25, decision L4): who the daily job deletes or warns. One
 // select per rule, a batch at a time, and the same rules as pure functions of
 // `now`. The numbers live here; the clock lives with the job.
-import { and, asc, eq, gte, inArray, isNull, lt, lte, or, type SQL, sql } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, isNull, lt, lte, not, or, type SQL, sql } from "drizzle-orm";
 
 import { deleteEmailLeftovers } from "@/server/auth/email-leftovers";
 import { GUEST_SIGN_IN_WINDOW_SECONDS } from "@/server/auth/rate-limit";
@@ -346,17 +346,33 @@ export async function runRetention(database: Database, now: Date) {
   };
 }
 
-// Sign-in codes past their expiry and limiter counters older than the longest
-// window, whoever they belong to: Better Auth deletes both only when somebody
-// else's request comes by, so an address typed once could stay without end.
-// The same two conditions as its own pruning, one statement each. Counts only.
+// The counters rate-limit.ts, send-budget.ts and the proof of work write, by
+// key prefix: their `lastRequest` is the end of the row's window.
+const holdsWindowEnd = sql`${rateLimit.key} ~ '^(addr-|net-|budget:|pow-used:|ba:)'`;
+
+// Sign-in codes past their expiry and limiter counters whose window is over,
+// whoever they belong to. Nothing else deletes them: Better Auth prunes codes
+// only when somebody else's request comes by, and its limiter runs on our store
+// (rate-limit.ts), so an address typed once could stay without end. A counter
+// that holds its window's end goes once that is reached, so no window is cut
+// short and none outlives the next run. Any other row is a plain one from
+// before the hashed keys, holds its last request, and goes once it is older
+// than the longest window of that time. One statement per table. Counts only.
 async function pruneExpired(database: Database, now: Date) {
   const codes = await database
     .delete(verification)
     .where(lt(sql`${verification.expiresAt} at time zone 'UTC'`, instant(now)));
   const counters = await database
     .delete(rateLimit)
-    .where(lt(rateLimit.lastRequest, now.getTime() - GUEST_SIGN_IN_WINDOW_SECONDS * 1000));
+    .where(
+      or(
+        and(holdsWindowEnd, lte(rateLimit.lastRequest, now.getTime())),
+        and(
+          not(holdsWindowEnd),
+          lt(rateLimit.lastRequest, now.getTime() - GUEST_SIGN_IN_WINDOW_SECONDS * 1000),
+        ),
+      ),
+    );
   return { codesPruned: codes.rowCount ?? 0, countersPruned: counters.rowCount ?? 0 };
 }
 

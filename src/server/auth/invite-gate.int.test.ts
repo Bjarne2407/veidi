@@ -1,14 +1,15 @@
 import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { INVITE_COOKIE } from "@/server/access";
+import { getSignupMode, INVITE_COOKIE } from "@/server/access";
 import { auth } from "@/server/auth";
 import { db } from "@/server/db/client";
-import { invite, user } from "@/server/db/schema";
+import { invite, rateLimit, user } from "@/server/db/schema";
 import { sendMail } from "@/server/mail";
 import { resetDatabase } from "@/test/db";
 
 import { gateUserCreate, SIGNUP_CLOSED } from "./invite-gate";
+import { addressKeys } from "./rate-limit";
 import { setSignupMode } from "./test-helpers";
 
 vi.mock("@/server/mail", () => ({ sendMail: vi.fn().mockResolvedValue(undefined) }));
@@ -42,9 +43,22 @@ function signInAsGuest(cookies: string[] = []) {
   return post("sign-in/anonymous", {}, cookies);
 }
 
+// The 60 s wait between two codes for one address is over. The rule itself is
+// covered in rate-limit.int.test.ts.
+async function endSendWait(email: string): Promise<void> {
+  await db.delete(rateLimit).where(eq(rateLimit.key, (await addressKeys(email)).minute));
+}
+
+// The code is requested in public mode: while invite-only it is mailed only
+// where the sign-in can succeed (send-gate.int.test.ts), and these cases are
+// about what the sign-in does with a code that is there.
 async function emailCode(email: string): Promise<string> {
+  await endSendWait(email);
   vi.mocked(sendMail).mockClear();
+  const mode = await getSignupMode(db);
+  await setSignupMode("public");
   const res = await post("email-otp/send-verification-otp", { email, type: "sign-in" });
+  await setSignupMode(mode);
   expect(res.status).toBe(200);
   const text = vi.mocked(sendMail).mock.calls[0]?.[0].text ?? "";
   const code = /\b(\d{6})\b/.exec(text)?.[1] ?? "";
@@ -174,8 +188,13 @@ describe("invite gate", () => {
     expect(res.status).toBe(200);
     const cookie = res.headers.getSetCookie().find((c) => c.startsWith(`${INVITE_COOKIE}=;`));
     expect(cookie).toBeDefined();
-    expect(cookie).toMatch(/Max-Age=0/i);
-    expect(cookie).toMatch(/Path=\//);
+    expect(INVITE_COOKIE).toBe("__Host-veidi_invite");
+    // A __Host- cookie is only deleted by a Set-Cookie with these attributes.
+    const attributes = (cookie ?? "").split("; ");
+    expect(attributes).toContain("Max-Age=0");
+    expect(attributes).toContain("Secure");
+    expect(attributes).toContain("Path=/");
+    expect(cookie).not.toMatch(/domain/i);
   });
 
   it("fails closed in invite mode when there is no request context", async () => {
@@ -200,8 +219,11 @@ describe("invite gate", () => {
       expect(users[0]?.inviteCode).toBe("abc");
       expect(await usesOf("abc")).toBe(1);
       const cookie = res.headers.getSetCookie().find((c) => c.startsWith(`${INVITE_COOKIE}=;`));
-      expect(cookie).toMatch(/Max-Age=0/i);
-      expect(cookie).toMatch(/Path=\//);
+      const attributes = (cookie ?? "").split("; ");
+      expect(attributes).toContain("Max-Age=0");
+      expect(attributes).toContain("Secure");
+      expect(attributes).toContain("Path=/");
+      expect(cookie).not.toMatch(/domain/i);
     });
 
     it("lets exactly one of two parallel addresses win a single-use invite", async () => {

@@ -191,3 +191,51 @@ describe("validateContent", () => {
     expect(errors[0]).toMatch(/^tags \/ /);
   });
 });
+
+// The lesson "hello" of unit-01 with the note in one of the two HTML fields.
+const HTML_FIELDS = [
+  { field: "grammar", withNote: (note: string): Obj => ({ grammar: note }) },
+  { field: "sound.note", withNote: (note: string): Obj => ({ sound: { note } }) },
+];
+
+// The input, then how the error line names it: from "<" to the first
+// whitespace or through the first ">".
+const BAD_HTML = [
+  { html: "<script>", named: "<script>" },
+  { html: "<img src=x>", named: "<img" },
+  { html: "<b onclick=x>", named: "<b" },
+  { html: "<IMG SRC=x ONERROR=y>", named: "<IMG" },
+  { html: "<b/onclick=x>", named: "<b/onclick=x>" },
+  { html: "<svg/onload=x>", named: "<svg/onload=x>" },
+  { html: "<img\nsrc=x onerror=y>", named: "<img" },
+  { html: "<img src=x onerror=y <p>", named: "<img" },
+  { html: "<B>", named: "<B>" },
+  { html: "</b >", named: "</b" },
+  { html: "<br>", named: "<br>" },
+  { html: "1 < 2", named: "<" },
+  { html: "<", named: "<" },
+  { html: `<a href="https://example.com/a/long/path">`, named: "<a" },
+  { html: "<averyveryverylongtagnamewithoutanend", named: "<averyveryverylongtagnam..." },
+];
+
+describe.each(HTML_FIELDS)("validateContent, HTML in $field", ({ field, withNote }) => {
+  it.each(BAD_HTML)("reports $html with the unit, the lesson id and the tag", ({ html, named }) => {
+    const note = `<p>a ${html} b</p>`;
+    expect(run([unit(1, "hello", [item("a")], withNote(note))])).toEqual([
+      `unit-01 / hello: ${field}: '${named}' is not one of the plain tags b, i, p, table, tr, td`,
+    ]);
+  });
+
+  it("reports every tag that is not allowed, in order", () => {
+    const note = "<p>a</p><script>x</script>";
+    expect(run([unit(1, "hello", [item("a")], withNote(note))])).toEqual([
+      `unit-01 / hello: ${field}: '<script>' is not one of the plain tags b, i, p, table, tr, td`,
+      `unit-01 / hello: ${field}: '</script>' is not one of the plain tags b, i, p, table, tr, td`,
+    ]);
+  });
+
+  it("accepts a note that uses all six plain tags", () => {
+    const note = "<p>a <b>b</b> and <i>i</i> > c</p><table><tr><td>d</td></tr></table>";
+    expect(run([unit(1, "hello", [item("a")], withNote(note))])).toEqual([]);
+  });
+});
