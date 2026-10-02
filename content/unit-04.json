@@ -155,6 +155,7 @@
           "note": "tubli praises effort, as in Sa oled väga tubli from unit 2.",
           "cloze": "tubli",
           "hint": "hard-working, doing well",
+          "strict": true,
           "tags": ["g:verb-present-regular", "t:daily-routine"],
           "words": ["tema", "olema", "tubli", "ärkama", "vara", "ja", "töötama"]
         },
@@ -343,6 +344,7 @@
           "note": "kuhu asks where to. ei tea is the same for every person: ma ei tea, me ei tea.",
           "cloze": "Kuhu",
           "hint": "where to",
+          "strict": true,
           "tags": ["g:irregular-verb-forms", "g:negation", "g:questions", "t:daily-routine"],
           "words": ["kuhu", "nemad", "minema", "meie", "ei", "teadma"]
         }
@@ -502,6 +504,7 @@
           "note": "On its own, Selge means got it or I see. Literally: clear, as in Kas kõik on selge? from unit 3.",
           "cloze": "Selge",
           "hint": "got it (literally: clear)",
+          "strict": true,
           "tags": ["g:imperative", "t:social"],
           "words": ["selge", "tulema", "sisse"]
         },
@@ -513,6 +516,7 @@
           "note": "A chunk. mul on = I have; having is explained in unit 9.",
           "cloze": "kõik",
           "hint": "everything",
+          "strict": true,
           "tags": ["g:imperative", "g:olema-present", "t:daily-routine"],
           "words": ["tulema", "siia", "mina", "olema", "kõik", "valmis"]
         }

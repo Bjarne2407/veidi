@@ -3163,6 +3163,7 @@ export const content = {
                 "Ta on tubli, ärkab vara ja töötab.",
                 "Tema on tubli, ärkab vara ja töötab."
               ],
+              "strict": true,
               "cloze": "tubli",
               "hint": "hard-working, doing well",
               "tags": [
@@ -3483,6 +3484,7 @@ export const content = {
                 "Kuhu nad lähevad? Meie ei tea.",
                 "Kuhu nemad lähevad? Meie ei tea."
               ],
+              "strict": true,
               "cloze": "Kuhu",
               "hint": "where to",
               "tags": [
@@ -3744,6 +3746,7 @@ export const content = {
               "et": "Selge, tulge sisse!",
               "en": "Got it, come in! (polite, or to several)",
               "note": "On its own, Selge means got it or I see. Literally: clear, as in Kas kõik on selge? from unit 3.",
+              "strict": true,
               "cloze": "Selge",
               "hint": "got it (literally: clear)",
               "tags": [
@@ -3764,6 +3767,7 @@ export const content = {
               "alt": [
                 "Tule siia, minul on kõik valmis."
               ],
+              "strict": true,
               "cloze": "kõik",
               "hint": "everything",
               "tags": [
