@@ -196,6 +196,11 @@ describe("bash-guard: running the merge script", () => {
     "FOO=1 bash scripts/merge-when-green.sh 5",
     "if true; then bash scripts/merge-when-green.sh 5; fi",
     "bash -x scripts/merge-when-green.sh 5",
+    "zsh scripts/merge-when-green.sh 5",
+    "sh scripts/merge-when-green.sh 5",
+    "for i in 1; do scripts/merge-when-green.sh 5; done",
+    "if false; then :; else scripts/merge-when-green.sh 5; fi",
+    'bash "scripts/merge-when-green.sh" 5',
   ])("denies %s off main", (command) => {
     expectDenied(command, prRepo, RUN_MERGE);
   });

@@ -130,6 +130,11 @@ describe("ownedPatterns", () => {
     expect(result).toEqual(["src/b.ts", "src/d.ts"]);
   });
 
+  it("drops an Off limits paragraph right under the heading", () => {
+    const result = owned(["Off limits: `src/a.ts`", "", "- `src/b.ts`"]);
+    expect(result).toEqual(["src/b.ts"]);
+  });
+
   it("returns nothing for a plan without an Owns section", () => {
     const file = path.join(dir, "plan.md");
     const text = [
