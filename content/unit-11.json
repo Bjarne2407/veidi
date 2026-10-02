@@ -1,7 +1,7 @@
 {
   "unit": 11,
   "title": "Time, days and dates",
-  "goal": "You can tell the time, name days and months, and say when something happens.",
+  "goal": "You can name months and say when something happens.",
   "lessons": [
     {
       "id": "u11-1",
@@ -728,8 +728,8 @@
         {
           "id": "c11-3-20",
           "et": "Meie kooli sünnipäev on viiendal oktoobril.",
-          "en": "Our school's birthday is on the fifth of October.",
-          "note": "kool, kooli: the owner comes first, in the genitive. viies, viiendal. oktoober, oktoobril: the e drops out.",
+          "en": "Our school's anniversary is on the fifth of October.",
+          "note": "kool, kooli: the owner comes first, in the genitive. viies, viiendal. oktoober, oktoobril: the e drops out. Estonian says sünnipäev, birthday, where English says anniversary.",
           "cloze": "viiendal",
           "hint": "on the fifth",
           "strict": true,
