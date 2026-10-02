@@ -6,3 +6,4 @@ public/audio/
 docs/
 .drizzle-drift/
 results.sarif
+.venv/
