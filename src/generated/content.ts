@@ -1178,7 +1178,7 @@ export const content = {
               "id": "c02-1-07",
               "et": "Tšau! Mina olen Kai.",
               "en": "Hi! I'm Kai. (casual)",
-              "note": "A new classmate arrives and greets the group. Tšau is for a classmate or a friend; with a teacher, stay with Tere.",
+              "note": "Tom has just pointed Kai out, and now Kai says hello too. Tšau is for a classmate or a friend; with a teacher, stay with Tere.",
               "alt": [
                 "Tšau! Ma olen Kai."
               ],
@@ -13064,6 +13064,27 @@ export const content = {
               ]
             },
             {
+              "id": "c12-3-19",
+              "et": "Mulle meeldis metsas jalutada.",
+              "en": "I liked walking in the forest.",
+              "note": "meeldima, meeldis. The activity is in the da-form, as in unit 10: jalutama, jalutada.",
+              "strict": true,
+              "cloze": "meeldis",
+              "hint": "liked (it pleased)",
+              "tags": [
+                "g:liking",
+                "g:infinitives",
+                "g:simple-past",
+                "t:holidays"
+              ],
+              "words": [
+                "mina",
+                "meeldima",
+                "mets",
+                "jalutama"
+              ]
+            },
+            {
               "id": "c12-2-10",
               "et": "Lapsed mängisid õues.",
               "en": "The children played outside.",
@@ -13197,27 +13218,6 @@ export const content = {
                 "mina",
                 "Eesti",
                 "reisima"
-              ]
-            },
-            {
-              "id": "c12-3-19",
-              "et": "Mulle meeldis metsas jalutada.",
-              "en": "I liked walking in the forest.",
-              "note": "meeldima, meeldis. The activity is in the da-form, as in unit 10: jalutama, jalutada.",
-              "strict": true,
-              "cloze": "meeldis",
-              "hint": "liked (it pleased)",
-              "tags": [
-                "g:liking",
-                "g:infinitives",
-                "g:simple-past",
-                "t:holidays"
-              ],
-              "words": [
-                "mina",
-                "meeldima",
-                "mets",
-                "jalutama"
               ]
             },
             {
