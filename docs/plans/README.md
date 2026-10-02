@@ -9,7 +9,7 @@ dependency order; a worker reads exactly one of them.
 |---|---|
 | `docs/plans/kickoff.md` | How to start an orchestrator run |
 | `docs/standards.md` | Every decided standard; 00 turns it into rules and lint |
-| `00`–`42`, `C-content.md` | One plan per PR |
+| `00`–`43`, `C-content.md` | One plan per PR |
 | `docs/plans/blocked.md` | Questions a run couldn't decide, and Bjarne's answers |
 | `docs/plans/runs/` | Run logs, handovers, retros and start prompts |
 
@@ -67,6 +67,7 @@ graph LR
   P39 --> P40[40 settings-offline-line]
   P39 --> P41[41 mail-cap-hardening]
   P39 --> P42[42 wrangler-flags]
+  P39 --> P43[43 harness-chores]
   P28 --> P32[32 mail-cap]
   C8[C8 verbatim gaps]
   P29[29 learning-design] --> C9[C9 content refactor]
@@ -131,6 +132,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 40 | [settings-offline-line](40-settings-offline-line.md) | 39 | ui |
 | 41 | [mail-cap-hardening](41-mail-cap-hardening.md) | 39 | server |
 | 42 | [wrangler-flags](42-wrangler-flags.md) | 39 | server |
+| 43 | [harness-chores](43-harness-chores.md) | 39 | tooling |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan
