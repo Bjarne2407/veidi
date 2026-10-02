@@ -41,11 +41,16 @@ tester.run("no-swallowed-catch", rules["no-swallowed-catch"], {
 });
 
 const routeFile = "/repo/src/app/api/events/route.ts";
+const adminRouteFile = "/repo/src/app/api/admin/users/[id]/route.ts";
 tester.run("route-handler-guard", rules["route-handler-guard"], {
   valid: [
     {
       filename: routeFile,
       code: "export async function GET() { const user = await requireSession(); return json(user); }",
+    },
+    {
+      filename: adminRouteFile,
+      code: "export async function GET(req) { const user = await requireFreshAdmin(req, await requireAdmin(req)); return json(user); }",
     },
     {
       filename: routeFile,
@@ -72,6 +77,21 @@ tester.run("route-handler-guard", rules["route-handler-guard"], {
     {
       filename: routeFile,
       code: "export const GET = handler;",
+      errors: [{ messageId: "unguarded" }],
+    },
+    {
+      filename: adminRouteFile,
+      code: "export async function PATCH(req) { const user = await requireAdmin(req); return json(user); }",
+      errors: [{ messageId: "adminNotFresh" }],
+    },
+    {
+      filename: adminRouteFile,
+      code: "export async function GET(req) { const user = await requireSession(req); return json(user); }",
+      errors: [{ messageId: "unguarded" }],
+    },
+    {
+      filename: adminRouteFile,
+      code: "export async function DELETE() { return ok(); }",
       errors: [{ messageId: "unguarded" }],
     },
   ],
