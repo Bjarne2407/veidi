@@ -26,6 +26,8 @@ const CARD_STATES = ["empty", "typing", "correct", "almost", "wrong"];
 const SCREENS = [
   "lesson-intro",
   "lesson-intro-no-sound",
+  "lesson-intro-cards",
+  "lesson-intro-wide-table",
   "word-tiles-empty",
   "word-tiles-building",
   "word-tiles-correct",

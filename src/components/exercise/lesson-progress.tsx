@@ -1,0 +1,30 @@
+interface LessonProgressProps {
+  title: string;
+  /** Zero-based index of the current screen. */
+  index: number;
+  total: number;
+}
+
+/**
+ * Where you are in a new lesson: the lesson's name (on the first screen "New lesson", because the
+ * title is on the card), the count, and one segment per screen. Segments are ink, not brand, so
+ * they don't read as a second session meter.
+ */
+export function LessonProgress({ title, index, total }: LessonProgressProps) {
+  const kicker = "text-ink-3 m-0 text-sm font-normal";
+  return (
+    <div className="grid gap-2 px-5 pt-2">
+      <div className="text-ink-3 flex justify-between gap-3 text-sm">
+        {index === 0 ? <p className={kicker}>New lesson</p> : <h1 className={kicker}>{title}</h1>}
+        <span>
+          {index + 1} of {total}
+        </span>
+      </div>
+      <div aria-hidden="true" className="flex gap-1">
+        {Array.from({ length: total }, (_, n) => (
+          <i key={n} className={`rounded-pill h-1 flex-1 ${n <= index ? "bg-ink" : "bg-rule"}`} />
+        ))}
+      </div>
+    </div>
+  );
+}

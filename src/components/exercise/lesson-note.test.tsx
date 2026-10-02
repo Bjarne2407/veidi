@@ -61,7 +61,7 @@ describe("lesson note", () => {
         "[&_table]:text-base",
         "[&_table]:bg-brand-soft",
         "[&_table]:rounded-md",
-        "[&_table]:px-4",
+        "[&_table]:px-3",
       ]),
     );
   });
@@ -72,7 +72,7 @@ describe("lesson note", () => {
         "[&_td]:text-left",
         "[&_td]:align-top",
         "[&_td]:py-3",
-        "[&_td:not(:last-child)]:pr-3",
+        "[&_td:not(:last-child)]:pr-2",
         "[&_td:first-child]:text-ink",
         "[&_td:first-child]:font-semibold",
         "[&_tr:not(:last-child)_td]:border-b",

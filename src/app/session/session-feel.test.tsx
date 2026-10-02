@@ -8,6 +8,7 @@ import type { PenguinProps } from "@/components/kit/penguin";
 import type * as Grading from "@/domain/grading";
 import { emptyState } from "@/domain/reducer";
 
+import { practiseLesson } from "./lesson-intro.fixtures";
 import { SessionLoop } from "./session-loop";
 
 const seen = vi.hoisted(() => ({ props: [] as PenguinProps[] }));
@@ -51,7 +52,7 @@ afterEach(() => {
 });
 
 function answerWrongly() {
-  fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
+  practiseLesson();
   // The lesson's sound drill comes first: pick the first word each trial and go on.
   while (screen.queryByText("Which word did you hear?")) {
     fireEvent.keyDown(screen.getByText("Which word did you hear?"), { key: "1" });

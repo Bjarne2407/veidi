@@ -114,7 +114,7 @@ describe("session route", () => {
       minutes: 15,
       content: CONTENT,
     });
-    expect(screen.getByRole("button", { name: "Practice these" })).toBeTruthy();
+    expect(screen.getByRole("region", { name: "New lesson" })).toBeTruthy();
   });
 
   it("starts with the minutes picked on home even when saving them failed", async () => {

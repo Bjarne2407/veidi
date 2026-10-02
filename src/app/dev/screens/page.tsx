@@ -62,6 +62,12 @@ function LessonIntroStates() {
       <ScreenState id="lesson-intro-no-sound" title="Lesson intro, no sound note">
         <LessonIntroDemo withSound={false} />
       </ScreenState>
+      <ScreenState id="lesson-intro-cards" title="Lesson intro, a run of cards">
+        <LessonIntroDemo fixture="cards" />
+      </ScreenState>
+      <ScreenState id="lesson-intro-wide-table" title="Lesson intro, a six-cell table">
+        <LessonIntroDemo fixture="wide-table" />
+      </ScreenState>
     </>
   );
 }
