@@ -78,8 +78,8 @@ touched here.
   nothing about the port, the child or the signals).
 - `scripts/e2e-lock.test.ts` (new, step 6's cases; the existing test file
   is at the size limit).
-- `scripts/e2e.test.ts` (only where an existing case stands a process in
-  for a live holder and step 6 says how that stand-in changes).
+- `scripts/e2e.test.ts` (only the cases that stand a process in for a
+  live holder: step 6 moves them out; nothing else in the file changes).
 
 ## Off limits
 
@@ -628,11 +628,16 @@ touched here.
      milliseconds, and it ends in a slow or red run, never in a status
      for a run that did not pass.
    - Existing cases in `scripts/e2e.test.ts` that put a live pid into the
-     lock to play a holder (the timeout case, the waiting-wrapper SIGTERM
-     case, and any other the lead finds) keep their assertions; only the
-     stand-in changes, to a process whose command line contains `e2e.sh`
-     (for example a stub script of that name that sleeps), or to a real
-     wrapper. No assertion is removed or loosened.
+     lock to play a holder (four today, the ones that write `process.pid`:
+     find them with `grep -n "process.pid" scripts/e2e.test.ts`) would
+     now see that pid as stale, because the vitest process is no e2e
+     wrapper. The file is at the lint limit of 300 counted lines, so they
+     are not edited in place: each moves into `scripts/e2e-lock.test.ts`
+     with its title and every assertion unchanged, and only its stand-in
+     changes, to a process whose command line contains `e2e.sh` (a stub
+     script of that name that sleeps, started and ended by the test, or a
+     real wrapper). The new file has its own copy of the helpers it
+     needs. No assertion is removed or loosened, and no case is dropped.
 
    → verify: `scripts/e2e-lock.test.ts`, in temp repositories with a stub
    `pnpm`, shielded from the `GIT_*` variables as plan 39's tests are (an
@@ -664,8 +669,12 @@ touched here.
    red run is the proof for `-ww`; if `ps` does not cut the command on
    this machine, the PR body says so and `-ww` stays as a harmless
    safeguard.
-   `pnpm test` shows the existing `scripts/e2e.test.ts` cases all green
-   with the same count as on main. In the worktree: `bash scripts/e2e.sh
+   The PR body lists each moved case by title with its old and new file;
+   `pnpm exec vitest run --project unit scripts/e2e.test.ts
+   scripts/e2e-lock.test.ts` is green, and the two files together hold
+   main's count of `e2e.test.ts` cases plus the five new ones (both
+   counts shown). `pnpm lint` passes with both files under the size
+   limit. In the worktree: `bash scripts/e2e.sh
    --list` exits 0 and leaves no lock and no takeover directory in the
    common git directory. `pnpm lint` and `pnpm typecheck` pass.
 
@@ -691,13 +700,14 @@ touched here.
   allows it; a command that only names the file is allowed; the piped
   call of step 5 prints the deny.
 - `scripts/e2e-lock.test.ts` passes with cases (m) to (q); the existing
-  e2e wrapper cases are green with an unchanged count; `bash
+  e2e wrapper cases are all still there and green, the moved ones in the
+  new file with unchanged titles and assertions; `bash
   scripts/e2e.sh --list` leaves no lock and no takeover directory.
 - `git diff --stat origin/main...HEAD` lists only owned files: the six of
   steps 1 to 4, the guard and its test (and
   `scripts/bash-guard-merge.test.ts` only if the size check asked for
-  it), the e2e wrapper, its new test file, and `scripts/e2e.test.ts` only
-  if a stand-in holder had to change.
+  it), the e2e wrapper, its new test file, and `scripts/e2e.test.ts` with only the moved cases
+  removed.
 - `bash scripts/ci-local.sh` is green.
 - The local gate is green on the pushed head (`bash
   scripts/local-gate.sh`, which also runs the full e2e suite through
