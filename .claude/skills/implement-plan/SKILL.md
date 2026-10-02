@@ -43,7 +43,9 @@ For every step in "Steps", in order:
 2. When it reports back, run the verify yourself and read the output. "It
    should work" is not a verify. Then `pnpm typecheck`, `pnpm lint`,
    `pnpm test` (and `pnpm test:int` for server work), one after the
-   other, never two gate runs at once.
+   other, never two gate runs at once. An e2e run goes through
+   `bash scripts/e2e.sh` (it holds the machine-wide lock and sets this
+   worktree's port), never `pnpm exec playwright test` directly.
 3. Red → send the coder back with the exact output (at most twice), then
    decide: fix a small thing yourself, or `/escalate`.
 4. Green → commit with the message from the plan's "Commits" list
@@ -53,9 +55,10 @@ For every step in "Steps", in order:
 ## Finish
 
 1. Check every "Done when" line and show the evidence.
-2. `bash scripts/ci-local.sh`: CI's steps in CI's order, including knip,
-   coverage, the migration drift check and both builds. Fix and commit
-   until it prints `ci-local: all green`.
+2. `bash scripts/ci-local.sh`: the hosted `ci` job's steps in order,
+   including knip, coverage, the migration drift check and both builds.
+   It is the first part of the local gate. Fix and commit until it prints
+   `ci-local: all green`.
 3. UI plans: screenshot every screen you changed at 375 × 812, light and
    dark, into `<main checkout>/.claude/review-assets/<slug>/` (gitignored;
    slug is the branch name without `pr/`). Take them from
@@ -70,7 +73,14 @@ For every step in "Steps", in order:
    ticked with evidence, any behaviour difference the plan asks you to
    list, and any decision from Start 2 that changed the plan. End it with
    `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
-5. `gh pr checks <n> --watch --fail-fast`. Red → fix, push, watch again.
+   The Bash guard denies a command line that names a status write, a PR
+   merge or a hosted workflow start, also inside quotes, so PR text always
+   goes through `--body-file`.
+5. `bash scripts/local-gate.sh` in the worktree on the pushed head. Red →
+   fix, commit, push, run it again. It ends by writing the `local-gate`
+   status on the pushed head commit; that status is what
+   `scripts/merge-when-green.sh` merges on. Don't watch GitHub checks: no
+   hosted run starts on a PR.
 6. Reply with exactly one last line: `PR: #<number>`. Then wait: the
    orchestrator may send `/address-review` or a rebase request.
 
@@ -78,5 +88,5 @@ For every step in "Steps", in order:
 
 `git fetch && git rebase origin/main`, resolve conflicts only inside your
 owned paths (anything else → `/escalate`), rerun typecheck and tests,
-`git push --force-with-lease origin pr/<slug>`, watch CI as in Finish 5,
-reply `REBASED: #<n>`.
+`git push --force-with-lease origin pr/<slug>`, run
+`bash scripts/local-gate.sh`, reply `REBASED: #<n>`.

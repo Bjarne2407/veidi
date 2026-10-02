@@ -145,7 +145,8 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 - No new dependencies. 00 installs everything the graph needs. A missing
   one is an escalation.
 - Every step has a verify. A PR is done when every "Done when" line holds,
-  CI is green and the fresh-session review has no blocking findings.
+  its head commit carries the `local-gate` status and the fresh-session
+  review has no blocking findings.
 - 3 to 8 commits per PR, conventional commits, each commit green on its own.
 - Blocked on a product question: write it to `docs/plans/blocked.md` with the
   plan number, the question, the options and a recommendation, then stop.

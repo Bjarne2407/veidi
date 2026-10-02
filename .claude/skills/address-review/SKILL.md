@@ -23,5 +23,6 @@ argument-hint: "<PR number>"
 5. Commit per finding or per file (`fix(<scope>): <what>`), push.
 6. Comment on the PR: one line per finding, `fixed in <sha>` or why not.
    Remove the label: `gh pr edit $ARGUMENTS --remove-label review:blocking`.
-7. `gh pr checks $ARGUMENTS --watch --fail-fast`; red → fix and push again.
+7. `bash scripts/local-gate.sh` on the pushed head; red → fix, commit,
+   push, run it again.
 8. Reply with exactly one last line: `FIXED: #$ARGUMENTS`.

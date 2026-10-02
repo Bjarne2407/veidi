@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# The CI job's steps (.github/workflows/ci.yml), in order, stopping at the
-# first red one. Leads run it before pushing so the first CI run is green.
-# NEXT_PUBLIC_COMMIT is set like CI does, so env-dependent tests see CI's value.
+# The first part of the local gate (scripts/local-gate.sh runs it, then
+# gitleaks and the e2e suite). It mirrors the hosted ci job
+# (.github/workflows/ci.yml), step for step, stopping at the first red one.
+# Leads run it as the fast loop before pushing. The two vitest steps refuse
+# focused tests (--allowOnly=false) as the hosted runner does.
+# NEXT_PUBLIC_COMMIT is set as the hosted job does, so env-dependent tests
+# see the same value.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 export NEXT_PUBLIC_COMMIT="${NEXT_PUBLIC_COMMIT:-$(git rev-parse HEAD)}"
