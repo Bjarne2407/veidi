@@ -140,6 +140,35 @@
           "strict": true,
           "tags": ["g:verb-present-regular", "t:daily-routine"],
           "words": ["nemad", "tulema", "homme"]
+        },
+        {
+          "id": "c04-1-08",
+          "et": "Ta on tubli, ta ärkab vara ja töötab.",
+          "en": "He / She is hard-working, wakes up early and works.",
+          "alt": [
+            "Tema on tubli, ta ärkab vara ja töötab.",
+            "Ta on tubli, tema ärkab vara ja töötab.",
+            "Tema on tubli, tema ärkab vara ja töötab.",
+            "Ta on tubli, ärkab vara ja töötab.",
+            "Tema on tubli, ärkab vara ja töötab."
+          ],
+          "note": "tubli praises effort, as in Sa oled väga tubli from unit 2.",
+          "cloze": "tubli",
+          "hint": "hard-working, doing well",
+          "strict": true,
+          "tags": ["g:verb-present-regular", "t:daily-routine"],
+          "words": ["tema", "olema", "tubli", "ärkama", "vara", "ja", "töötama"]
+        },
+        {
+          "id": "c04-1-09",
+          "et": "Vabandust, mul on vale number.",
+          "en": "Sorry, I have the wrong number.",
+          "alt": ["Vabandust, minul on vale number."],
+          "note": "A chunk. mul on = I have; having is explained in unit 9. For when you called or wrote down the wrong phone number.",
+          "cloze": "vale",
+          "hint": "wrong",
+          "tags": ["g:olema-present", "t:personal-data"],
+          "words": ["vabandust", "mina", "olema", "vale", "number"]
         }
       ],
       "shadow": [
@@ -290,6 +319,34 @@
           "strict": true,
           "tags": ["g:irregular-verb-forms", "t:daily-routine"],
           "words": ["meie", "minema", "välja"]
+        },
+        {
+          "id": "c04-2-05",
+          "et": "See ei ole vale, see on õige.",
+          "en": "That isn't wrong, it's right.",
+          "alt": ["See pole vale, see on õige."],
+          "note": "ei ole is the no-form of on. vale and õige are wrong and right from unit 3.",
+          "cloze": "ole",
+          "hint": "be (after ei)",
+          "strict": true,
+          "tags": ["g:negation", "t:not-understanding"],
+          "words": ["see", "ei", "olema", "vale", "õige"]
+        },
+        {
+          "id": "c04-2-06",
+          "et": "Kuhu nad lähevad? Me ei tea.",
+          "en": "Where are they going? We don't know.",
+          "alt": [
+            "Kuhu nemad lähevad? Me ei tea.",
+            "Kuhu nad lähevad? Meie ei tea.",
+            "Kuhu nemad lähevad? Meie ei tea."
+          ],
+          "note": "kuhu asks where to. ei tea is the same for every person: ma ei tea, me ei tea.",
+          "cloze": "Kuhu",
+          "hint": "where to",
+          "strict": true,
+          "tags": ["g:irregular-verb-forms", "g:negation", "g:questions", "t:daily-routine"],
+          "words": ["kuhu", "nemad", "minema", "meie", "ei", "teadma"]
         }
       ],
       "shadow": [
@@ -389,6 +446,7 @@
           "id": "c04-3-06",
           "et": "Vaata, buss tuleb!",
           "en": "Look, the bus is coming! (to a friend)",
+          "note": "Forms: buss, bussi, bussi.",
           "cloze": "Vaata",
           "hint": "look! (one friend)",
           "strict": true,
@@ -426,6 +484,41 @@
           "strict": true,
           "tags": ["g:imperative", "g:irregular-verb-forms", "t:daily-routine"],
           "words": ["minema", "kodu", "ja", "puhkama"]
+        },
+        {
+          "id": "c04-3-10",
+          "et": "Tutvuge, see on Lucas. Ta on hispaanlane.",
+          "en": "Let me introduce you: this is Lucas. He's Spanish. (to several, or polite)",
+          "alt": ["Tutvuge, see on Lucas. Tema on hispaanlane."],
+          "note": "Literally: get acquainted! Tutvuge is the command of tutvuma, the verb in Meeldiv tutvuda from unit 2.",
+          "cloze": "Tutvuge",
+          "hint": "get acquainted! (polite)",
+          "strict": true,
+          "tags": ["g:imperative", "t:social"],
+          "words": ["tutvuma", "see", "olema", "tema", "hispaanlane"]
+        },
+        {
+          "id": "c04-3-11",
+          "et": "Selge, tulge sisse!",
+          "en": "Got it, come in! (polite, or to several)",
+          "note": "On its own, Selge means got it or I see. Literally: clear, as in Kas kõik on selge? from unit 3.",
+          "cloze": "Selge",
+          "hint": "got it (literally: clear)",
+          "strict": true,
+          "tags": ["g:imperative", "t:social"],
+          "words": ["selge", "tulema", "sisse"]
+        },
+        {
+          "id": "c04-3-12",
+          "et": "Tule siia, mul on kõik valmis.",
+          "en": "Come here, I have everything ready. (to a friend)",
+          "alt": ["Tule siia, minul on kõik valmis."],
+          "note": "A chunk. mul on = I have; having is explained in unit 9.",
+          "cloze": "kõik",
+          "hint": "everything",
+          "strict": true,
+          "tags": ["g:imperative", "g:olema-present", "t:daily-routine"],
+          "words": ["tulema", "siia", "mina", "olema", "kõik", "valmis"]
         }
       ],
       "shadow": [
