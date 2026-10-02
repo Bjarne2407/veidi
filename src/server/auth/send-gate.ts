@@ -6,7 +6,7 @@
 import { getSessionFromCtx } from "better-auth/api";
 import { and, eq, sql } from "drizzle-orm";
 
-import { getSignupMode, INVITE_COOKIE, isInviteUsable } from "@/server/access";
+import { getSignupMode, INVITE_COOKIE, inviteCodeSchema, isInviteUsable } from "@/server/access";
 import { db } from "@/server/db/client";
 import { user } from "@/server/db/schema";
 
@@ -50,6 +50,7 @@ export async function admitCodeSend(
   if (await hasAccount(email)) return { isNew: false };
   if ((await getSignupMode(db)) === "public") return { isNew: true };
   if (await hasGuestSession(ctx)) return { isNew: true };
-  const code = ctx.getCookie(INVITE_COOKIE);
-  return code && (await isInviteUsable(db, code)) ? { isNew: true } : null;
+  // A value the invite route would not set counts as no cookie.
+  const code = inviteCodeSchema.safeParse(ctx.getCookie(INVITE_COOKIE));
+  return code.success && (await isInviteUsable(db, code.data)) ? { isNew: true } : null;
 }

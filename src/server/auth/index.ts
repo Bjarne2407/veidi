@@ -41,23 +41,17 @@ const signInBody = z.strictObject({ email: z.string(), otp: z.string() });
 
 type HookContext = Parameters<typeof admitCodeSend>[0];
 
-// The send route's answer for a code that is not mailed (L0). The route's own
-// CSRF check (`use: [formCsrfMiddleware]`) comes first, called as the endpoint
-// calls it: this answer skips the endpoint, and a request the check refuses
-// must get its 403 here too, not "sent". Without a request (a call from server
-// code) the middleware checks nothing.
-async function answerAsSent(ctx: HookContext) {
-  const { request, headers = request?.headers, ...rest } = ctx;
-  if (request && headers) {
-    const input = { ...rest, request, headers, returnHeaders: true, asResponse: false };
-    await formCsrfMiddleware(input);
-  }
+// The send route's answer for a code that is not mailed (L0): "sent", as the
+// endpoint would say it. The route's CSRF check has already run, in limitCodeSend,
+// so this only answers.
+function answerAsSent(ctx: HookContext) {
   return ctx.json({ success: true });
 }
 
-// The before hook of a code request: what it is, then the send limits in their
-// order. Returns the limiter's 429 when one of them refuses, the send route's
-// own answer when the code is not to be mailed (L0), nothing when it may be.
+// The before hook of a code request: what it is, the send route's CSRF check,
+// then the send limits in their order. Returns the limiter's 429 when one of them
+// refuses, the send route's own answer when the code is not to be mailed (L0),
+// nothing when it may be.
 async function limitCodeSend(ctx: HookContext) {
   const body: unknown = ctx.body;
   // Only sign-in codes are mailed: the code proves the address, so there is no
@@ -74,6 +68,16 @@ async function limitCodeSend(ctx: HookContext) {
   if (!raw.success) return;
   const email = raw.data.email.toLowerCase();
   if (!z.email().safeParse(email).success) return;
+  // The route's own CSRF check (`use: [formCsrfMiddleware]`), called as the
+  // endpoint calls it, before any counter: a request it refuses gets its 403 and
+  // counts for nothing, whichever limit it would also have met. The endpoint is
+  // skipped when a code is not mailed, so the check cannot wait for it. Without a
+  // request (a call from server code) the middleware checks nothing.
+  const { request } = ctx;
+  if (request) {
+    const headers = ctx.headers ?? request.headers;
+    await formCsrfMiddleware({ ...ctx, request, headers, returnHeaders: true, asResponse: false });
+  }
   // The network counts first, then the address. A 429 is returned, not thrown:
   // a hook's own response ends the request, and an APIError could not have
   // the limiter's body and X-Retry-After. A send that needs a proof of work
