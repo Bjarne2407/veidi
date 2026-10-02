@@ -21,6 +21,9 @@ const HOUR = 60 * 60 * 1000;
 const T0 = Date.UTC(2026, 9, 1, 12);
 const IP = "203.0.113.20";
 const A = "a@example.com";
+// A solve is about 2^17 hashes with an unbounded tail. The default 5 s is the
+// runner's speed, not the test's subject.
+const SOLVE_TIMEOUT_MS = 60_000;
 
 function at(sinceT0: number) {
   vi.setSystemTime(T0 + sinceT0);
@@ -95,7 +98,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe("a solved challenge on a code request", () => {
+describe("a solved challenge on a code request", { timeout: SOLVE_TIMEOUT_MS }, () => {
   it("is accepted once and refused the second time, which leaves the network and address counts unchanged", async () => {
     const solution = solve(await challengeOf(send(A)));
     expect(await hourCount()).toBe(10);

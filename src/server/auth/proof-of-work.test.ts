@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import {
   issueChallenge,
@@ -27,6 +27,11 @@ const VECTOR_ID = "00000000-0000-4000-8000-000000000001";
 const VECTOR_EXP = T0 + POW_TTL_MS;
 // A nonce for the vector's challenge whose digest starts with 14 zero bits, not 15.
 const VECTOR_NONCE_ONE_BIT_SHORT = "16200";
+// For payloads the test signs itself: a proof is checked against its payload's difficulty.
+const LOW_DIFFICULTY = 4;
+// A solve is about 2^17 hashes with an unbounded tail. The default 5 s is the
+// runner's speed, not the test's subject.
+const SOLVE_TIMEOUT_MS = 60_000;
 
 function testKey(secret = "proof-of-work-test-key-32-bytes!") {
   return crypto.subtle.importKey(
@@ -50,11 +55,11 @@ function zeroBits(digest: Uint8Array): number {
 
 // The first nonce that solves the challenge. With `length`, the nonce is padded
 // with zeros so that the whole header has that many characters.
-function solve(challenge: string, length = 0): string {
+function solve(challenge: string, length = 0, difficulty = POW_DIFFICULTY): string {
   for (let n = 0; ; n++) {
     const nonce = String(n).padStart(length - challenge.length - 1, "0");
     const start = sha256(`${challenge}.${nonce}`).subarray(0, 4);
-    if (zeroBits(start) >= POW_DIFFICULTY) return nonce;
+    if (zeroBits(start) >= difficulty) return nonce;
   }
 }
 
@@ -149,43 +154,42 @@ describe("a challenge", () => {
   });
 });
 
-describe("a solution", () => {
+describe("a solution", { timeout: SOLVE_TIMEOUT_MS }, () => {
+  // verifySolution is pure and stores nothing, so one solved challenge serves these tests.
+  let key: CryptoKey;
+  let header: string;
+  beforeAll(async () => {
+    key = await testKey();
+    header = await solved(key);
+  }, SOLVE_TIMEOUT_MS);
+
   it("is accepted with its challenge's id and expiry, also for another spelling of the address", async () => {
-    const key = await testKey();
-    const header = await solved(key);
     const { fields } = payloadOf(header);
     expect(await verifySolution(key, header, A, T0)).toEqual({ id: fields.id, exp: fields.exp });
     expect(await verifySolution(key, header, "A@Example.com", T0)).not.toBeNull();
   });
 
   it("is accepted 1 ms before the expiry and refused exactly 5 minutes and 5 minutes and 1 ms after the issue", async () => {
-    const key = await testKey();
-    const header = await solved(key);
     expect(await verifySolution(key, header, A, T0 + POW_TTL_MS - 1)).not.toBeNull();
     expect(await verifySolution(key, header, A, T0 + POW_TTL_MS)).toBeNull();
     expect(await verifySolution(key, header, A, T0 + POW_TTL_MS + 1)).toBeNull();
   });
 
   it("is refused for another address", async () => {
-    const key = await testKey();
-    const header = await solved(key);
     expect(await verifySolution(key, header, A, T0)).not.toBeNull();
     expect(await verifySolution(key, header, "b@example.com", T0)).toBeNull();
   });
 
   it("is refused when the payload was changed under the old signature", async () => {
-    const key = await testKey();
-    const challenge = await issueChallenge(key, A, T0);
+    const challenge = header.slice(0, header.lastIndexOf("."));
     const [, signature] = challenge.split(".");
     const later = { ...payloadOf(challenge).fields, exp: T0 + 2 * POW_TTL_MS };
     const changed = `${base64Url(JSON.stringify(later))}.${signature}`;
     expect(await verifySolution(key, `${changed}.${solve(changed)}`, A, T0)).toBeNull();
-    expect(await verifySolution(key, `${challenge}.${solve(challenge)}`, A, T0)).not.toBeNull();
+    expect(await verifySolution(key, header, A, T0)).not.toBeNull();
   });
 
   it("is refused with a wrong signature and with one made with another key", async () => {
-    const key = await testKey();
-    const header = await solved(key);
     const [payload, signature, nonce] = header.split(".");
     const flipped = (signature!.startsWith("A") ? "B" : "A") + signature!.slice(1);
     expect(await verifySolution(key, `${payload}.${signature}.${nonce}`, A, T0)).not.toBeNull();
@@ -195,8 +199,9 @@ describe("a solution", () => {
   });
 
   it("is refused without throwing when a correctly signed payload is not JSON or has the wrong shape", async () => {
-    const key = await testKey();
-    const good = payloadOf(await issueChallenge(key, A, T0)).fields;
+    const issued = payloadOf(await issueChallenge(key, A, T0)).fields;
+    const good = { ...issued, difficulty: LOW_DIFFICULTY };
+    const proof = (challenge: string) => `${challenge}.${solve(challenge, 0, LOW_DIFFICULTY)}`;
     const payloads = [
       "not json",
       "{",
@@ -212,16 +217,14 @@ describe("a solution", () => {
     ];
     for (const text of payloads) {
       const challenge = await signed(key, text);
-      expect(await verifySolution(key, `${challenge}.${solve(challenge)}`, A, T0), text).toBeNull();
+      expect(await verifySolution(key, proof(challenge), A, T0), text).toBeNull();
     }
     // The same route accepts a well-formed payload, so the refusals above are about the shape.
     const challenge = await signed(key, JSON.stringify(good));
-    expect(await verifySolution(key, `${challenge}.${solve(challenge)}`, A, T0)).not.toBeNull();
+    expect(await verifySolution(key, proof(challenge), A, T0)).not.toBeNull();
   });
 
   it("is refused without throwing when the header is missing, malformed or over 512 characters", async () => {
-    const key = await testKey();
-    const header = await solved(key);
     const [payload, signature, nonce] = header.split(".");
     const headers = [
       null,
