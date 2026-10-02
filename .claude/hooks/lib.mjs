@@ -54,10 +54,12 @@ const FILE_EXT = /\.(ts|tsx|mjs|js|json|jsonc|css|md|png|svg|yml|yaml)$/;
 
 // Paths a plan owns, from its "## Owns" section. "their tests" adds the
 // .test/.int.test siblings; a bare directory means everything under it.
+// Blocks that open with "Off limits" (bullet or paragraph) are skipped.
 export function ownedPatterns(file) {
   if (!file || !existsSync(file)) return [];
   const text = readFileSync(file, "utf8");
-  const section = /^## Owns\n([\s\S]*?)(?=^## )/m.exec(text)?.[1] ?? "";
+  const raw = /^## Owns\n([\s\S]*?)(?=^## )/m.exec(text)?.[1] ?? "";
+  const section = withoutOffLimits(raw);
   const tokens = [...section.matchAll(/`([^`\s]+)`/g)].map((m) => m[1]);
   const patterns = [];
   for (const token of tokens) {
@@ -70,6 +72,24 @@ export function ownedPatterns(file) {
     if (/their tests/.test(section)) patterns.push(...testSiblings(token));
   }
   return patterns;
+}
+
+const OFF_LIMITS = /^(?:- )?off limits(?:[:,]|$)/i;
+
+// A block starts at a "- " bullet or after a blank line, and ends at the
+// next start or blank line. Drop the blocks whose first line is "Off limits".
+function withoutOffLimits(section) {
+  const kept = [];
+  let dropping = false;
+  let afterBlank = true;
+  for (const line of section.split("\n")) {
+    const blank = line.trim() === "";
+    if (blank) dropping = false;
+    else if (afterBlank || line.startsWith("- ")) dropping = OFF_LIMITS.test(line);
+    afterBlank = blank;
+    if (!dropping) kept.push(line);
+  }
+  return kept.join("\n");
 }
 
 // x.ts → x.test.ts and x.int.test.ts (for a plan that owns "their tests").
