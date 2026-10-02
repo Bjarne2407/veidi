@@ -5,17 +5,19 @@ Wave 8 · depends on 39 (merged) · lane `tooling` · branch `pr/43-harness-chor
 This docs PR lands only the plan. The implementation PR on
 `pr/43-harness-chores` changes one ignore file, one hook helper with a new
 test, the content-stage skill, the name grep where it is written and one
-rule of the bash guard; its
+rule of the bash guard, and two staleness rules of the e2e lock; its
 verifies (command output, test output, the fresh session's answers) go in
 that PR's body.
 
 ## Goal
 
 Four small things the night run of 2026-10-02 tripped over stop costing a
-lead time, and one guard rule closes a way around the review. Items 1 to
-4 were decided by Bjarne on 2026-10-02 (blocked.md "orchestrator morning
-decisions", item 3d), item 5 the same day (blocked.md "39 ci-local-gate
-who may run merge-when-green"); nothing here is reopened or widened:
+lead time, one guard rule closes a way around the review, and the e2e
+lock stops waiting on two kinds of leftover. Items 1 to 4 were decided by
+Bjarne on 2026-10-02 (blocked.md "orchestrator morning decisions", item
+3d), item 5 the same day (blocked.md "39 ci-local-gate who may run
+merge-when-green"), item 6 the same day (blocked.md "39 ci-local-gate e2e
+lock leftovers"); nothing here is reopened or widened:
 
 1. `pnpm format:check` passes while the morphology venv exists. Prettier
    reads the root ignore files only, not the nested one under
@@ -43,6 +45,13 @@ who may run merge-when-green"); nothing here is reopened or widened:
    address-review has the lead remove the label before the next review)
    and the orchestrator's one-at-a-time order.
 
+6. The e2e lock of `scripts/e2e.sh` (plan 39) no longer waits 45 minutes
+   on two leftovers, both notes from the review of #122: a lock whose pid
+   is alive but belongs to an unrelated process (after a crash or reboot
+   the pid can be reused), and a takeover directory left behind by a
+   wrapper that was killed inside the takeover. Both end today in a slow
+   or red gate run, never in a false green.
+
 The per-worktree e2e port, also named in item 3d, is plan 39's and is not
 touched here.
 
@@ -64,6 +73,13 @@ touched here.
   allowed case that step 5 names).
 - `scripts/bash-guard-merge.test.ts` (new, and only if step 5's size
   check says so).
+- `scripts/e2e.sh` (step 6: the function that decides whether the lock is
+  held, the takeover block, the timeout message and the header comment;
+  nothing about the port, the child or the signals).
+- `scripts/e2e-lock.test.ts` (new, step 6's cases; the existing test file
+  is at the size limit).
+- `scripts/e2e.test.ts` (only where an existing case stands a process in
+  for a live holder and step 6 says how that stand-in changes).
 
 ## Off limits
 
@@ -587,6 +603,55 @@ touched here.
    command is only text on stdin, nothing is merged). `pnpm lint` and
    `pnpm typecheck` pass.
 
+6. The e2e lock and its two leftovers. Read `scripts/e2e.sh` and
+   `scripts/e2e.test.ts` as plan 39 left them first. Two rules, nothing
+   else in the wrapper changes:
+   - A lock counts as held only if its pid is alive and that process is
+     an e2e wrapper: `ps -o command= -p <pid>` contains `e2e.sh`. A live
+     pid of any other process is a stale lock, taken over the same way as
+     a dead pid (under the takeover mutex, with the pid and the command
+     read again inside it). A lock without a pid keeps its 10 second
+     rule.
+   - A takeover directory (`e2e.lock.takeover`) whose modification time
+     is more than 10 seconds back is a leftover: the takeover itself
+     lasts milliseconds. The wrapper removes it before it tries its own
+     `mkdir` of the mutex. A younger one is left alone and waited for as
+     today. The timeout message also names the takeover directory when
+     one exists.
+   - The header comment says both rules, and names the window that stays:
+     two wrappers that remove the same leftover at the same instant while
+     a third takes the lock could run two suites at once. That needs a
+     killed wrapper's leftover and three waiting runs within
+     milliseconds, and it ends in a slow or red run, never in a status
+     for a run that did not pass.
+   - Existing cases in `scripts/e2e.test.ts` that put a live pid into the
+     lock to play a holder (the timeout case, the waiting-wrapper SIGTERM
+     case, and any other the lead finds) keep their assertions; only the
+     stand-in changes, to a process whose command line contains `e2e.sh`
+     (for example a stub script of that name that sleeps), or to a real
+     wrapper. No assertion is removed or loosened.
+
+   → verify: `scripts/e2e-lock.test.ts`, in temp repositories with a stub
+   `pnpm`, shielded from the `GIT_*` variables as plan 39's tests are (an
+   explicit environment for every git call), with `E2E_LOCK_POLL` set to
+   a fraction of a second: (m) "takes over a lock whose pid is alive but
+   is not an e2e wrapper": the lock holds the pid of a plain `sleep`; the
+   wrapper runs its stub and the `sleep` is still alive afterwards (the
+   wrapper never signals a process it did not start); (n) "waits for a
+   lock whose pid is a live e2e wrapper": with `E2E_LOCK_TIMEOUT=2` it
+   exits non-zero, never calls `pnpm` and leaves the lock in place;
+   (o) "removes a takeover directory that is 11 seconds old and then
+   takes over a dead lock": the stub runs, and neither directory is left
+   afterwards; (p) "leaves a fresh takeover directory alone": with a dead
+   lock, a takeover directory made just now and `E2E_LOCK_TIMEOUT=2`, the
+   wrapper exits non-zero, the takeover directory is still there, and
+   stderr names it. Cases (m) and (o) fail against the wrapper as plan 39
+   left it (both wait and time out); (n) and (p) pass before and after.
+   `pnpm test` shows the existing `scripts/e2e.test.ts` cases all green
+   with the same count as on main. In the worktree: `bash scripts/e2e.sh
+   --list` exits 0 and leaves no lock and no takeover directory in the
+   common git directory. `pnpm lint` and `pnpm typecheck` pass.
+
 ## Done when
 
 - With a probe under `scripts/content/morph/.venv`, `pnpm format:check`
@@ -608,10 +673,14 @@ touched here.
   orchestrator merges, from the main checkout (B5)."; on `main` it
   allows it; a command that only names the file is allowed; the piped
   call of step 5 prints the deny.
+- `scripts/e2e-lock.test.ts` passes with cases (m) to (p); the existing
+  e2e wrapper cases are green with an unchanged count; `bash
+  scripts/e2e.sh --list` leaves no lock and no takeover directory.
 - `git diff --stat origin/main...HEAD` lists only owned files: the six of
   steps 1 to 4, the guard and its test (and
   `scripts/bash-guard-merge.test.ts` only if the size check asked for
-  it).
+  it), the e2e wrapper, its new test file, and `scripts/e2e.test.ts` only
+  if a stand-in holder had to change.
 - `bash scripts/ci-local.sh` is green.
 - The local gate is green on the pushed head (`bash
   scripts/local-gate.sh`, which also runs the full e2e suite through
@@ -626,5 +695,6 @@ touched here.
 3. `fix(harness): ownership hook skips Off limits blocks inside Owns`
 4. `docs(harness): content-stage skill covers C9`
 5. `build(harness): guard denies merge-when-green off main`
+6. `fix(harness): e2e lock takes over a reused pid and a leftover takeover directory`
 
-PR title: `fix(harness): venv ignore, name grep, ownership hook, C9 skill, leads can't merge`.
+PR title: `fix(harness): venv ignore, name grep, ownership hook, C9 skill, leads can't merge, e2e lock leftovers`.
