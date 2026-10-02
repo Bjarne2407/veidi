@@ -98,3 +98,66 @@ for (const segment of segments) {
     deny("docs/design/ is frozen. Design questions go to docs/plans/blocked.md.");
   }
 }
+
+// The gate status, merging and the hosted workflow belong to scripts (plan 39).
+// These rules also split at newlines (`sha=$(…)` on one line, `gh api` on the
+// next) and find `gh`/`curl` anywhere in a segment (`GH_PAGER= gh`, `then gh`).
+// They fire on a quoted mention too (a PR body, a grep pattern, a commit
+// message). That is deliberate: it fails closed. Such text goes through a file
+// (`gh pr create --body-file`, `gh pr edit --body-file`).
+// A backslash continuation is joined first, so one call over two lines is one segment.
+const lines = command
+  .replace(/\\\r?\n/g, " ")
+  .split(/&&|\|\||;|\||\n/)
+  .map((s) => s.trim());
+const some = (test) => lines.some(test);
+// `gh <word1> <word2>` with any flags (and their values) around the words:
+// `gh -R o/r pr merge`, `gh pr --repo o/r merge`. A flag may take one value.
+const flags = String.raw`(?:-\S+\s+(?:(?!-)\S+\s+)?)*`;
+const ghSub = (word1, word2) =>
+  new RegExp(String.raw`\bgh\s+${flags}${word1}\s+${flags}${word2}\b`);
+const ghPrMerge = ghSub("pr", "merge");
+const ghWorkflowRun = ghSub("workflow", "run");
+const ghRunRerun = ghSub("run", "rerun");
+const isApi = (s) => /\b(gh\s+api|curl)\b/.test(s);
+// A path token ends at whitespace, a quote, `?` or the end of the segment.
+const pathEnds = (s, re) => new RegExp(`(${re})(?=[\\s"'?]|$)`).test(s);
+const flagWrite = /\s(-f|-F|--field|--raw-field|--input)\b/;
+const curlData = /\s(-d|--data[\w-]*)\b/;
+const verbWrite = (s, verbs) => new RegExp(`(-X\\s*|--method[\\s=]+)(${verbs})\\b`, "i").test(s);
+const apiWrite = (s, verbs) =>
+  flagWrite.test(s) || (/\bcurl\b/.test(s) && curlData.test(s)) || verbWrite(s, verbs);
+
+if (
+  some(
+    (s) =>
+      isApi(s) && (/\/statuses\/\S/.test(s) || (/check-runs/.test(s) && apiWrite(s, "POST|PATCH"))),
+  )
+) {
+  deny("Only scripts/local-gate.sh writes the local-gate status (B10).");
+}
+
+if (
+  some(
+    (s) =>
+      ghPrMerge.test(s) ||
+      (isApi(s) &&
+        (pathEnds(s, "/merges?") ||
+          /mergePullRequest|enablePullRequestAutoMerge/.test(s) ||
+          (/git\/refs\/heads\/main(?=[\s"'?]|$)/.test(s) && apiWrite(s, "POST|PATCH|PUT|DELETE")))),
+  )
+) {
+  deny("Only scripts/merge-when-green.sh merges a PR (B5).");
+}
+
+if (
+  git(["branch", "--show-current"], cwd) !== "main" &&
+  some(
+    (s) =>
+      ghWorkflowRun.test(s) ||
+      ghRunRerun.test(s) ||
+      (isApi(s) && pathEnds(s, "/dispatches|/rerun|/rerun-failed-jobs")),
+  )
+) {
+  deny("Only scripts/release.sh and the orchestrator start the hosted workflow (B10).");
+}

@@ -20,6 +20,9 @@ paths:
 - `fake-indexeddb` for IndexedDB, mocked `fetch` for Brevo and Neurokõne.
 - A test that creates users calls `setSignupMode("public")` (or seeds an
   invite) first: the app is invite-only by default.
-- Env-dependent code reads its env in the test's setup: CI sets
-  `NEXT_PUBLIC_COMMIT`, a local run may not. `scripts/ci-local.sh` sets it
-  like CI.
+- E2E (`e2e/**`, Playwright) runs through `bash scripts/e2e.sh`, which
+  takes the machine-wide lock and sets the worktree's port, never through
+  `pnpm exec playwright test` directly.
+- Env-dependent code reads its env in the test's setup: the hosted run and
+  `scripts/ci-local.sh` set `NEXT_PUBLIC_COMMIT`, a plain local run may
+  not.

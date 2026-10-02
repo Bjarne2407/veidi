@@ -1,4 +1,4 @@
-# Pre-commit gates (plan 00, Gates table). CI runs the full set.
+# Pre-commit gates (plan 00, Gates table). scripts/local-gate.sh runs the full set.
 pre-commit:
   parallel: true
   jobs:

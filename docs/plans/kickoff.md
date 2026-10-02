@@ -8,8 +8,9 @@ session (plan 00) is done; its checklist is in git history.
 
 Tick these fresh each time; nothing carries over from the last run.
 
-- [ ] `main` clean and CI green; no worktrees but the main checkout
-      (`git worktree list`); `docs/plans/status.md` moved away.
+- [ ] `main` clean and the last run's gate result on its tip green; no
+      worktrees but the main checkout (`git worktree list`);
+      `docs/plans/status.md` moved away.
 - [ ] Laptop on power, lid open or clamshell with a display, and a herdr
       pane running `caffeinate -dimsu`.
 - [ ] Docker running; `scripts/dev-db.sh` works in a new worktree.

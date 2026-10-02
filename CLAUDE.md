@@ -25,6 +25,8 @@ pnpm dev:down            # stops Postgres; refuses while other worktrees exist (
 pnpm typecheck | lint | format | test | test:int | test:cov | knip
 pnpm db:generate --name <what>   # after changing src/server/db/schema.ts
 pnpm build && pnpm preview       # OpenNext Workers preview, not only next dev
+bash scripts/local-gate.sh       # the merge gate: full local run, writes the local-gate status on the pushed head
+bash scripts/e2e.sh [args]       # Playwright, one run at a time on the machine, per-worktree port
 scripts/merge-when-green.sh <pr> # the only way a PR is merged
 scripts/release.sh [commit]      # the only way production moves (A16)
 ```

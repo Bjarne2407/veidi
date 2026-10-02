@@ -29,7 +29,7 @@ one's success; never chain a merge and a cleanup with newlines.
 - `git fetch` works (it uses the same 1Password SSH agent as signing; an
   "agent refused operation" means 1Password is locked: tell Bjarne).
 - `docker compose ps` shows Postgres healthy (else `docker compose up -d --wait`).
-- `git pull --ff-only`; CI on `main` is green (`gh run list --branch main -L 1`).
+- `git pull --ff-only`.
 
 ## 1. State: `docs/plans/status.md`
 
@@ -97,7 +97,7 @@ Loop until nothing is running or ready. Watch every lead at once with a
 background watcher or the Monitor tool (one `herdr agent list` poll
 every few minutes), not a blocking wait on one lead.
 
-- A lead that ends with `PR: #<n>` (its CI is already green) → state
+- A lead that ends with `PR: #<n>` (its head carries `local-gate`) → state
   `review`, run step 5.
 - A lead that ends with `BLOCKED:` → state `blocked`, log the one-line
   reason, close its tab (step 7) but keep the worktree, pick other work.
@@ -131,10 +131,18 @@ Run `/review-pr <n>` yourself, in the background. Then:
 `bash scripts/merge-when-green.sh <n>` is the only way to merge. Then
 check `gh pr view <n> --json state --jq .state` is `MERGED` before step 7.
 If it isn't, nothing is cleaned up and the plan goes back to `fixing`:
-CI red → prompt the lead "CI is red on #<n>: fix it, push, reply FIXED: #<n>"; any other refusal (a merge conflict, a blocking label) → send the
-implement-plan Rebase request. When it replies, run step 6 again. The
-second failure on the same PR → escalate. A plan never waits in
-`merging`.
+map each refusal of the merge script.
+
+- A missing or non-success `local-gate`, or a `docs` status on a PR with
+  other files → prompt the lead "local-gate is missing on #<n>'s head: run
+  bash scripts/local-gate.sh, fix what it reports, push, reply FIXED: #<n>".
+- A title commitlint rejects → you or the lead fix it with
+  `gh pr edit <n> --title`; no new gate run.
+- A merge conflict or a blocking label → send the implement-plan Rebase
+  request.
+
+When it replies, run step 6 again. The second failure on the same PR →
+escalate. A plan never waits in `merging`.
 
 After a merge: state `merged`, log it, `git pull --ff-only`, then step 7.
 Ask a running lead to rebase only when its PR is `CONFLICTING`
@@ -176,12 +184,33 @@ Keep going until nothing is `running`, `review`, `fixing`, `merging` or
 1. Every lead is finished: merged and cleaned up (step 7), or `blocked`
    / `parked` with its PR open, its tab closed and its worktree kept.
    No herdr tab of this run is left open.
-2. One docs PR from a fresh `pr/docs-run-<date>` worktree carries the
+2. The full gate once on `main`'s tip, in a fresh detached worktree:
+
+   ```
+   git fetch -q origin && git worktree add --detach .claude/worktrees/gate-main origin/main
+   ```
+
+   Then inside it: `pnpm install --frozen-lockfile`,
+   `bash scripts/dev-db.sh`, `bash scripts/local-gate.sh`. Then remove the
+   worktree and its database, one command per Bash call:
+
+   ```
+   git worktree remove .claude/worktrees/gate-main
+   docker compose exec -T postgres psql -U veidi -d veidi -c 'drop database if exists "veidi_gate_main"'
+   ```
+
+   The result is logged with the commit. Red means `main` is broken and is
+   fixed before anything else merges. You start the hosted workflow
+   (`gh workflow run ci.yml --ref <branch>`, from the main checkout) only
+   when a plan's verify or Bjarne says so, never at the end of a night.
+
+3. One docs PR from a fresh `pr/docs-run-<date>` worktree carries the
    main checkout's `docs/plans/blocked.md` and the run log (`status.md`
    copied to `docs/plans/runs/<date>.md`, report included). After it
    merges: `git checkout -- docs/plans/blocked.md && git pull --ff-only`.
-3. `git status` on main is clean, `git worktree list` shows only the
-   main checkout and kept blocked worktrees, and CI on `main` is green.
+4. `git status` on main is clean, `git worktree list` shows only the
+   main checkout and kept blocked worktrees, and the gate result of that
+   run on `main`'s tip is green (with the commit).
 
 The report, appended to `status.md` and repeated as your last message:
 
@@ -191,7 +220,7 @@ Merged: 20 (#70), 22 (#72), …
 Open PRs: …, with why
 Blocked: NN: one line each, details in docs/plans/blocked.md
 Not started: … (what Bjarne continues with)
-Main CI: green/red (run link)
+Main gate: green/red (local-gate on <short sha>)
 Look first: anything Bjarne should check before testing
 ```
 
