@@ -340,7 +340,8 @@ the new version is detected; it never falls back to the 200 poll.
 - The check's test covers the pass cases, every fail case and
   `--read-id` in step 1, and the placement of the calls in `release.sh`.
 - Nothing in this plan deploys or touches the Cloudflare account.
-- CI green; the four-lens review has no blocking findings.
+- The head carries `local-gate` (plan 39's gate; no hosted run starts on a
+  PR any more); the four-lens review has no blocking findings.
 
 ## Commits
 

@@ -88,7 +88,8 @@ plan leaves them.
   `docker-compose.yml`, `scripts/dev-db.sh`, `wrangler.jsonc`,
   `.prettierignore`.
 - `.claude/hooks/lib.mjs`, `.claude/hooks/ownership.mjs` and
-  `.claude/skills/content-stage/SKILL.md` belong to plan 43. The
+  `.claude/skills/content-stage/SKILL.md` belong to plan 43
+  (harness-chores, whose plan file follows in the same run). The
   content-stage skill finishes "like `/implement-plan`" and names no CI
   step, so it needs no change here. `.claude/skills/review-pr/SKILL.md`
   stays as it is.
@@ -143,10 +144,11 @@ plan leaves them.
    everything else, and an empty input. It takes no arguments and reads no
    git state, so the local gate, the merge script and the hosted workflow
    share it → verify: `scripts/change-class.test.ts` covers: only
-   `docs/plans/x.md` → `docs`; `CLAUDE.md` and
+   `docs/plans/x.md` → `docs`; `docs/design/mockups/round-5.html` alone →
+   `docs` (the prefix alone is enough); `CLAUDE.md` and
    `.claude/skills/x/SKILL.md` → `docs`; `content/validation.md` alone →
    `docs`; `content/unit-01.json` with `public/audio/a.mp3`,
-   `src/generated/content.ts` and a `docs/` file → `content`; one
+   `src/generated/content.ts` and `docs/a.html` → `content`; one
    `src/domain/srs.ts` among docs paths → `full`; `docs.ts`,
    `mydocs/a.txt` and `content.json`, each alone → `full` (prefix and
    suffix are matched as written, not as substrings); empty input →
@@ -159,19 +161,26 @@ plan leaves them.
      rev-parse --path-format=absolute --git-common-dir`, the same for every
      worktree), created with `mkdir`, holding the wrapper's pid and its
      worktree path. If it exists and its pid is alive, or it holds no pid
-     yet, the lock is held: the wrapper prints once who holds it and polls
-     every 2 seconds. If the pid is dead, the wrapper takes the stale lock
-     over by renaming it to a name of its own first (`mv`, which only one
-     of two waiters can win) and then creating a fresh one. After
-     `E2E_LOCK_TIMEOUT` seconds (default 2700) it gives up, exits non-zero
-     and names the holder. The lock is removed on every exit of the
-     wrapper, a signal included, and only by the wrapper that holds it;
+     and is younger than 10 seconds (a wrapper between `mkdir` and writing
+     its pid), the lock is held: the wrapper prints once who holds it and
+     polls every 2 seconds. Otherwise the lock is stale (a dead pid, or no
+     pid after 10 seconds). Looking at a stale lock and removing it happen
+     under a second, short-lived `mkdir` mutex (`e2e.lock.takeover`,
+     removed right after), and the pid is read again inside it, so two
+     waiters can never both act on the same dead pid and remove a lock
+     that a third has just taken. After `E2E_LOCK_TIMEOUT` seconds
+     (default 2700) the wrapper gives up, exits non-zero and names the
+     holder and the lock directory. The wrapper runs Playwright as a
+     background child and waits for it; on every exit, a signal included,
+     it first ends that child and waits for it, then removes the lock, and
+     only the wrapper that holds the lock removes it;
    - exports `E2E_PORT`: 8800 plus (the `cksum` of the worktree's absolute
      top-level path, modulo 400), so 8800 to 9199, clear of wrangler's
      inspector port 9229 and Playwright's report port 9323. Two worktrees
      can land on the same port; the lock keeps them from listening at the
      same time;
-   - runs `pnpm exec playwright test "$@"` and exits with its exit code.
+   - runs `pnpm exec playwright test "$@"` (the child above) and exits
+     with its exit code.
 
    `playwright.config.ts`: the port is 8799 when `CI` is set (the hosted
    job), else `E2E_PORT`. The config never throws for a missing port,
@@ -182,16 +191,18 @@ plan leaves them.
    `retries` stay as they are → verify: `scripts/e2e.test.ts`, the
    wrapper run in temp repositories with a stub `pnpm`: the lock directory
    exists while the stub runs and is gone after it, also when the stub
-   exits 1 and when the wrapper gets SIGTERM while the stub sleeps, and
-   the wrapper's exit code is the stub's; a second wrapper started while
+   exits 1, and the wrapper's exit code is the stub's; when the wrapper
+   gets SIGTERM while the stub sleeps, the stub's process is gone before
+   the lock is, and both are gone when the wrapper has exited; a second wrapper started while
    the first holds the lock starts its stub only after the first stub
    ended (both stubs append `start` and `end` lines to one file, the test
    asserts their order); a lock whose pid is dead is taken over, and of
    two wrappers waiting on that dead lock the stubs still run one after
-   the other; a lock directory without a pid counts as held; with
+   the other; a fresh lock directory without a pid counts as held, and one
+   whose modification time is 11 seconds back is taken over; with
    `E2E_LOCK_TIMEOUT=2` and a live holder the wrapper exits non-zero,
-   names the holder, never calls `pnpm` and leaves the holder's lock in
-   place; the stub sees `E2E_PORT` equal to 8800 plus the `cksum` of the
+   names the holder and the lock directory, never calls `pnpm` and leaves
+   the holder's lock in place; the stub sees `E2E_PORT` equal to 8800 plus the `cksum` of the
    temp repository's real path modulo 400 (computed in the test), and its
    arguments are passed through unchanged. In the worktree: `pnpm knip`
    passes without the wrapper; `pnpm exec playwright test` without the
@@ -253,11 +264,13 @@ plan leaves them.
    --forbid-only` in that order, the description starts with `full`;
    (e) each of the four full-class steps red in turn, and in the docs
    class `format:check` red and gitleaks red: the later steps did not run,
-   `gh` was not called, exit non-zero; (f) the one `gh` call is a POST to
+   `gh` was not called, exit non-zero, and in both gitleaks-red cases
+   stderr says to rotate the secret; (f) the one `gh` call is a POST to
    `repos/{owner}/{repo}/statuses/` plus the full 40-character HEAD sha
    with `state=success` and `context=local-gate`, and when the stub `gh`
    exits 1 the script exits non-zero; (g) a stand-in `ci-local.sh` that
-   leaves an untracked file, and one that makes a commit: no status, exit
+   leaves an untracked file, one that makes a commit, and one that pushes
+   a new commit to the branch on the bare `origin`: each no status, exit
    non-zero, the reason on stderr; (h) detached at `origin/main` with no
    diff, and on `main` at `origin/main`: the full run and a status on that
    commit; detached at another commit: refused; (i) gitleaks got
@@ -310,7 +323,8 @@ plan leaves them.
    description that starts with neither class → refused; a `docs` status
    with `src/x.ts` among the PR's files, with `content/unit-01.json`
    among them, and with a `docs/x.md` whose `previous_filename` is
-   `src/x.ts` → each refused, names the path; a `docs` status with only
+   `src/x.ts` → each refused, names the path; the recorded
+   `pulls/<n>/files` call carries `--paginate`; a `docs` status with only
    docs files → merged; a failed and, separately, a pending other check →
    refused; a title commitlint rejects → refused; the label → refused; a
    closed PR → refused; `gh pr merge` exiting 1 → exit non-zero, no
@@ -324,7 +338,8 @@ plan leaves them.
    - The concurrency group is the commit (`ci-${{ github.sha }}`).
    - Both jobs check out with `fetch-depth: 0` and get a class step right
      after checkout: on a `pull_request` event it pipes the changed paths
-     between the PR's base and head commit (read as under "Rules"; the two
+     of the PR, base to head through their merge base (`base...head`, as
+     the local gate does; read as under "Rules"; the two
      shas come from `github.event.pull_request` through `env:`, never
      interpolated into the `run:` text) through `scripts/change-class.sh`;
      on every other event the class is `full`. An empty or failed class
@@ -343,7 +358,11 @@ plan leaves them.
      request trigger is switched back on, and that a docs-class pull
      request run would report green `ci` and `e2e` with their real steps
      skipped, which is safe for `release.sh` only because merges are
-     squashes (a PR's head commit is never a commit of `main`).
+     squashes (a PR's head commit is never a commit of `main`). It also
+     says what has to change before that trigger is switched back on: the
+     class step must run `change-class.sh` from the base commit, not from
+     the PR's own checkout, or a PR could edit the script and skip its own
+     tests.
 
    → verify: `sed -n '/^on:/,/^concurrency:/p' .github/workflows/ci.yml`
    shows `workflow_dispatch` and no other trigger; `grep -nE '^ +(- name:|-
@@ -371,8 +390,10 @@ plan leaves them.
      with a write (`-X` or `--method` POST or PATCH, `-f`, `-F`, `--field`,
      `--raw-field`, `--input`). Reason: "Only scripts/local-gate.sh writes
      the local-gate status (B10).";
-   - denied in every session: `gh pr merge`, and a `gh api` or `curl`
-     segment whose path ends in `/merge`. Reason: "Only
+   - denied in every session: `gh pr merge`, a `gh api` or `curl`
+     segment whose path ends in `/merge`, and one that names
+     `mergePullRequest` or `enablePullRequestAutoMerge` (the GraphQL
+     route). Reason: "Only
      scripts/merge-when-green.sh merges a PR (B5)." The script's own `gh pr
      merge` is a child process the hook never sees;
    - denied when the session's branch is not `main` (every lead, and a
@@ -388,14 +409,21 @@ plan leaves them.
    repos/o/r/statuses/<sha> -f state=success -f context=local-gate`; the
    same without `-X`; with `"repos/{owner}/{repo}/statuses/$sha"`; with
    `statuses/$(git rev-parse HEAD)`; as the second line after `sha=$(git
-   rev-parse HEAD)`; behind `cd x &&`; as `GH_PAGER= gh api …`; `curl -X
-   POST https://api.github.com/repos/o/r/statuses/<sha>`; `gh api
-   repos/o/r/check-runs -f name=ci`; `gh pr merge 5 --squash`; `gh api -X
-   PUT repos/o/r/pulls/5/merge`; and, with `cwd` a temp repository on a
+   rev-parse HEAD)`; behind `cd x &&`; as `GH_PAGER= gh api …`; as `if true; then gh
+   api …; fi`; `curl -X POST
+   https://api.github.com/repos/o/r/statuses/<sha>`; `gh api
+   repos/o/r/check-runs -f name=ci`, `gh api --method PATCH
+   repos/o/r/check-runs/1 -f conclusion=success` and `gh api
+   repos/o/r/check-runs --input body.json`; `gh pr merge 5 --squash`; `gh
+   api -X PUT repos/o/r/pulls/5/merge`; `curl -X PUT
+   https://api.github.com/repos/o/r/pulls/5/merge`; `gh api graphql` with
+   a `mergePullRequest` mutation and with an `enablePullRequestAutoMerge`
+   mutation; and, with `cwd` a temp repository on a
    `pr/` branch, `gh workflow run ci.yml --ref main`, `gh run rerun 1`, `gh
    api -X POST repos/o/r/actions/workflows/ci.yml/dispatches`, `gh api -X
-   POST repos/o/r/actions/runs/1/rerun` and `…/rerun-failed-jobs`; `gh
-   workflow run ci.yml --ref main` with `cwd` a temp repository on a
+   POST repos/o/r/actions/runs/1/rerun` and `…/rerun-failed-jobs`, and `curl -X
+   POST https://api.github.com/repos/o/r/actions/workflows/ci.yml/dispatches`;
+   `gh workflow run ci.yml --ref main` with `cwd` a temp repository on a
    detached HEAD. Allowed (no output): `gh api
    repos/o/r/commits/<sha>/statuses`, `gh api
    repos/o/r/commits/<sha>/status`, `gh api
@@ -425,7 +453,11 @@ plan leaves them.
      fetch and the dispatch, so the script always pushes the tag
      `release-check-<short sha>` at the commit, dispatches `ci.yml` with
      `--ref` that tag, and deletes the tag from origin when the script
-     exits, also on a failure;
+     exits, also on a failure. If the dispatch is refused, the script
+     says "Not released: could not start the hosted run on <short sha>."
+     and exits 1 (a commit from before this plan has a workflow file
+     without the on-demand trigger and can't be released this way; release
+     a newer one);
    - then it polls the commit's check runs every `RELEASE_POLL_SECONDS`
      (default 30), at most `RELEASE_MAX_POLLS` times (default 80, so 40
      minutes), until the newest `ci` and the newest `e2e` check run are
@@ -456,7 +488,9 @@ plan leaves them.
    (r7) an old `ci` success and an old `e2e` failure at the start → one
    dispatch; the same old answer once more after it, then new runs queued,
    then new runs green → `production` moves (the old completed pair did
-   not end the wait). `bash -n scripts/release.sh` passes. No real run:
+   not end the wait); (r8) the stub's `gh workflow run` exits 1 → the
+   "could not start" line, exit 1, `production` did not move, the tag is
+   gone. `bash -n scripts/release.sh` passes. No real run:
    the first real use is Bjarne's deploy session.
 
 8. Skills and docs, each changed to what the scripts now do:
