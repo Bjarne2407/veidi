@@ -139,6 +139,7 @@ test("a stale tab deleting the account of a user who is no longer signed in send
   expect(deletes()).toBe(0);
   await expect.poll(() => sessionEmail(context.request)).toBe(OTHER_EMAIL);
   expect(await sessionEmail(page.request)).toBe(OTHER_EMAIL);
+  await expect(page.getByRole("heading", { name: "Tere tagasi!" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tere!" })).toBeHidden();
   expect((await count(page, first)).answers).toBe(1);
 });

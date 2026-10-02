@@ -163,7 +163,7 @@ describe("a queue another tab deletes", () => {
 
   it("drives a live engine to retrying with nothing pending, then idle, and keeps a later answer in the new queue", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"] });
-    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const userId = "queue-test-engine";
     const captured = queueFor(userId);
     await captured.enqueue(lesson(1, 1000));
@@ -178,6 +178,7 @@ describe("a queue another tab deletes", () => {
     sync.start();
 
     await sync.flush();
+    expect(warn).toHaveBeenCalledWith("Event sync failed, will retry", expect.anything());
     expect(sync.status()).toEqual({ state: "retrying", pending: 0 });
 
     await vi.advanceTimersByTimeAsync(2000);
