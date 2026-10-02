@@ -63,11 +63,26 @@ export, impersonation.
 - The four other pages render inside the shell exactly as they are
   today. `/admin`'s old content (switch, invite form, invite list) moves
   as it is to `/admin/invites`.
+- The layout awaits `requireAdminPage()` before it calls the status
+  function, never beside it, so a caller who is refused costs no
+  statement. `/admin` and `/admin/invites` keep their own
+  `requireAdminPage()` call.
+- The admin uses the app's self-hosted font. Nothing from the mockup's
+  `<head>` is copied (L6: no third-party requests).
 
 ## The overview
 
 Top to bottom, as in the mockup. "Today" is the one app day of
 `todayCte` in `src/server/admin/analytics.ts`; a day is `EVENT_DAY`.
+
+A session (decided by Bjarne on 2026-10-02): the app writes one `time`
+event per card, lesson, sound drill or dialogue (`flushTime` in
+`src/client/session-controller.ts`), so one `time` event is a slice,
+never a session. A session is a run of one user's slices in which each
+slice starts (`at` minus `ms`) at most 5 minutes after the slice before
+it ended (its `at`); a longer break starts a new session. It runs from
+its first slice's start to its last slice's `at`, it ended at that last
+`at`, and its minutes are the sum of its slices' `ms`.
 
 1. Head: "Overview", and on the right the date and time the page was
    loaded, in the browser's zone ("Friday 30 October, 14:32").
@@ -92,9 +107,10 @@ Top to bottom, as in the mockup. "Today" is the one app day of
    with its count, a bar as a share of Invited, and from the second
    stage on "{p}% of the step before".
 5. "When people practise": 7 rows (Mon to Sun) by 24 hours. A cell is
-   the number of sessions (`time` events) of the last 30 days that ended
-   in that hour of that weekday, in the learner's own time (`at` plus
-   `offset_min`). Five shades: empty, then four equal steps up to the
+   the number of sessions (as defined above) of the last 30 days that
+   ended in that hour of that weekday, in the learner's own time (the
+   last slice's `at` plus its `offset_min`). Five shades: empty, then
+   four equal steps up to the
    busiest cell. Under it "Busiest: {weekday} around {HH}:00." for the
    busiest cell; no line while there are no sessions. Hovering a cell
    shows weekday, hour and count.
@@ -103,16 +119,23 @@ Top to bottom, as in the mockup. "Today" is the one app day of
    distinct users with a `lesson` event for it. Every lesson is drawn,
    also the ones nobody started. Line under it: "People who started
    each lesson, units 1 to {N}." Link "Content".
-7. "Hardest phrases": the three worst of `phraseErrorRates`, each with
-   the Estonian (`lang="et"`), the English, "{n} attempts", the error
-   rate and a `--wrong` bar. Empty: the existing sentence "No phrases
-   with 5 or more attempts and a wrong answer yet." Link "Content".
-8. "Latest sessions": the five newest `time` events. Per row the person
-   (email, or "Guest"), how long ago, and "{m} min, {a} answers · unit
-   {u}", plus " · started a new lesson" when the session has a `lesson`
-   event. A session's answers and lesson events are the user's events
-   between the `time` event's `at` minus its `ms` and its `at`. Minutes
-   round up to at least 1. Empty: "No sessions yet." Link "People".
+7. "Hardest phrases": the three worst of `phraseErrorRates` over the
+   last 30 days (decided by Bjarne on 2026-10-02), each with the
+   Estonian (`lang="et"`), the English, "{n} attempts", the error rate
+   and a `--wrong` bar. `phraseErrorRates` has no date filter today;
+   this plan makes it count only answers of the 30 app days ending on
+   `todayCte`'s today (step 4). The 5 attempts are counted in those 30
+   days. The Content page calls the same function, so it shows 30 days
+   too from this plan on; plan 47 adds its "All time" switch. Empty: the
+   existing sentence "No phrases with 5 or more attempts and a wrong
+   answer yet." Link "Content".
+8. "Latest sessions": the five sessions (as defined above) that ended
+   last. Per row the person (email, or "Guest"), how long ago it ended,
+   and "{m} min, {a} answers · unit {u}", plus " · started a new
+   lesson" when the session has a `lesson` event. A session's answers
+   and lesson events are the user's events between its first slice's
+   start and its last slice's `at`. Minutes round up to at least 1.
+   Empty: "No sessions yet." Link "People".
 9. "Open reports": the three newest open report groups: phrase (or, for
    a report without an item, the first line of its note), English, how
    long ago, and "{category}, {n} reports · Unit {u} · {lesson title}"
@@ -122,9 +145,9 @@ Top to bottom, as in the mockup. "Today" is the one app day of
     label, "{uses} of {max}" (", full" when used up) and a bar. Link
     "New invite" to `/admin/invites`.
 
-"How long ago": "{n} min ago" under an hour, "{n} hours ago" ("1 hour
-ago") under a day, then "Yesterday", then "{n} days ago", by the clock,
-worked out in the browser.
+"How long ago": "{n} min ago" under an hour and never less than "1 min
+ago", "{n} hours ago" ("1 hour ago") under a day, then "Yesterday", then
+"{n} days ago", by the clock, worked out in the browser.
 
 Below `lg` the tiles sit two by two without sparklines, then: Open
 reports, the answers chart, Latest sessions, the funnel, When people
@@ -150,8 +173,8 @@ strings quoted above, and:
   and the moved `create-invite-form.*`, `invite-actions.*`,
   `invite-list.*`, `invite-rows.tsx`. Moved with `git mv`, changed only
   in their imports.
-- `src/app/admin/analytics/**`: deleted, or moved into
-  `src/app/admin/overview/` where a piece is reused.
+- `src/app/admin/analytics/**`: the route goes (no `page.tsx` stays
+  there); a piece that is reused moves into `src/app/admin/overview/`.
 - `src/app/admin/overview/` (new): the overview's panels, one exported
   component per file, with their tests.
 - `src/app/admin/parts/` (new): what more than one admin page uses, one
@@ -160,10 +183,16 @@ strings quoted above, and:
   the day cell and its level function (0, 1 to 3, 4 to 7, 8 to 14, 15+
   minutes), the label-value-track row, the lesson reach chart, the "how
   long ago" and date formatters, the report grouping (pure). Plans 46
-  and 47 import these; they may add a prop, not change what is there.
+  and 47 import these. Each may add a prop only to the parts its own
+  "Owns" names (46: the day cell and the report grouping; 47: the
+  segmented control, the track row and the reach chart) and changes
+  nothing that is there. The panel, the tag and the formatters are
+  closed to both.
 - `src/server/admin/analytics.ts` and its tests, and new files in
   `src/server/admin/` with their `.int.test.ts`: the overview's queries
   and `content-items.ts` (step 2). One SQL statement per function.
+- `src/server/admin/content-quality.ts` and its test: only the 30-day
+  filter in `phraseErrorRates` (step 4).
 - `src/server/auth/send-budget.ts`: `BUDGET_MAX` becomes an export.
   Nothing else in that file.
 - `e2e/invite-gate.test.ts`: only the lines that open the admin and flip
@@ -212,8 +241,12 @@ rest of `src/app/admin/content/**`, `src/app/api/admin/**`,
    "Back to the app". The current link is marked with `aria-current`
    → verify: component tests for the nav (badge at 0 and at 3, current
    link per path), for the switch (on asks first and sends nothing on
-   Cancel, off sends at once); `layout.int.test.ts` still passes its
-   guard cases; `e2e/invite-gate.test.ts` passes through
+   Cancel, off sends at once); `layout.int.test.ts` passes its guard
+   cases and now also spies on the status function: 0 calls for each of
+   the four denied callers, 1 for a fresh admin, the way
+   `analytics/page.int.test.ts` counts with `allQueries` on main (its
+   comment "The layout has no query" goes);
+   `e2e/invite-gate.test.ts` passes through
    `bash scripts/e2e.sh e2e/invite-gate.test.ts`.
 4. Overview queries, each one statement with an integration test on
    seeded events whose expected numbers are worked out by hand in the
@@ -225,26 +258,39 @@ rest of `src/app/admin/content/**`, `src/app/api/admin/**`,
    - people: the total, joined this week, and the running total for
      each of the last 14 days.
    - practice hours: weekday (1 = Monday) and hour with a count, only
-     cells with sessions. Test: a session at 23:30 UTC with
-     `offset_min` 180 lands on the next weekday at 02:00.
-   - latest sessions: as defined above. Test: a guest and a saved user,
-     a session with a lesson event, answers just outside the window not
-     counted, more than five sessions.
+     cells with sessions. Test: a session of several slices counts
+     once, in the hour of its last slice; a session ending at 23:30 UTC
+     with `offset_min` 180 lands on the next weekday at 02:00.
+   - latest sessions: as defined above. Every seeded session has
+     several slices. Test: a guest and a saved user, a session with a
+     lesson event, answers just outside the window not counted, more
+     than five sessions, a break of 4 minutes between two slices staying
+     one session with the minutes of both, a break of 6 minutes making
+     two, and two users practising at the same time staying apart.
    - newest invites: four, newest first, revoked ones left out.
+   - `phraseErrorRates`, the 30-day filter: an answer on each side of
+     the 30-day edge, and an item with 5 attempts of which only 4 are
+     inside the 30 days left out. Its existing cases pass with their
+     answers seeded inside the 30 days.
    → verify: `pnpm test:int` output for the new files.
 5. Parts. Build `src/app/admin/parts/` as listed under Owns.
    `lessonRows` returns every lesson of the content, 0 where nobody
    started → verify: unit tests for the level function at each edge, the
    grouping (two reports on one item, one without an item, a resolved
    and an open report on the same item stay apart), the "how long ago"
-   formatter at 59 minutes, 60 minutes, 23 hours, 24 hours and 3 days,
-   and `lessonRows` with a lesson nobody started.
+   formatter at 20 seconds ("1 min ago"), 59 minutes, 60 minutes, 23
+   hours, 24 hours and 3 days, and `lessonRows` with a lesson nobody
+   started.
 6. The overview page and its panels, in the browser only where a panel
    is a chart or a grid of cells. The page runs its queries in one
    `Promise.all` → verify: component tests per panel with fixture data,
    including every empty state named above and the chart's three modes;
-   `page.int.test.ts` for the guard; `pnpm dev:up`, then screenshots of
-   `/admin` at 1280 and at 390 wide in light and dark next to the
+   `page.int.test.ts` for the guard: none of the page's queries runs for
+   the four denied callers, each runs once for a fresh admin; the
+   analytics route is gone: the route table `pnpm build` prints has no
+   `/admin/analytics`, and `rg "admin/analytics" src e2e` prints
+   nothing, both shown in the PR body; `pnpm dev:up`, then screenshots
+   of `/admin` at 1280 and at 390 wide in light and dark next to the
    mockup, paths in the PR body.
 7. CPU. In the OpenNext preview with 500 seeded users and 30 days of
    events, measure the server time of `/admin` the way plan 16's PR did

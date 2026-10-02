@@ -3,7 +3,8 @@
 Wave 10 · depends on 45 · lane `server + ui` · branch `pr/46-admin-people-reports` · coder `sonnet`
 
 Second of the three control-room plans (decision UX9). Runs beside 47;
-the two own different paths.
+the two own different paths, also inside `src/app/admin/parts/` (see
+"Owns").
 
 ## Goal
 
@@ -44,8 +45,15 @@ reopening a resolved report from the page.
   Streak, Days, Answers, Unit, Last active, and a "···" button.
 - Last 30 days: 30 day cells ending today, the level by that day's
   practice minutes (the parts' level function). Days before the person
-  joined are blank, not empty cells. Hovering a cell shows the date and
-  "{m} min, {a} answers", or "nothing".
+  joined are blank, not empty cells. A person's first day is the day
+  the account was created (decided by Bjarne on 2026-10-02): the app
+  day of `user.created_at`, read like an event at `todayCte`'s offset
+  with the 4 am rollover. Known and accepted: someone who practised as
+  a guest and saved a day later has an account created on the day they
+  saved (`src/server/auth/link.ts` moves the guest's events to it), so
+  their guest day is blank in the strip although the events exist.
+  Hovering a cell shows the date and "{m} min, {a} answers", or
+  "nothing".
 - Last active: "Today", "Yesterday", "{n} days ago" by app days, "Never"
   without an event. Streak and Unit show "–" at 0 and before the first
   lesson.
@@ -109,11 +117,16 @@ reopening a resolved report from the page.
   goes once nothing imports it) and their tests; new files in
   `src/server/admin/` for this plan's queries, with `.int.test.ts`.
 - `e2e/report.test.ts`: only the lines that read the admin inbox.
-- `src/app/admin/parts/**`: a new prop where a part needs one; nothing
-  that is there changes.
+- In `src/app/admin/parts/`: the day cell with its level function and
+  the report grouping, a new prop where one is needed; nothing that is
+  there changes.
 
-Not owned: the rest of `src/app/admin/**`, `src/app/api/admin/**`,
-`src/contracts/**`, `src/components/**` (imported only).
+Not owned: every other part. The segmented control, the track row and
+the reach chart are plan 47's to extend; the panel, the tag and the
+formatters are closed to both plans, and a change one of them needs is
+an `/escalate`. Also not owned: the rest of `src/app/admin/**`,
+`src/app/api/admin/**`, `src/contracts/**`, `src/components/**`
+(imported only).
 
 ## Read first
 
@@ -130,10 +143,15 @@ Not owned: the rest of `src/app/admin/**`, `src/app/api/admin/**`,
 1. People query. `listUsers` also returns, per person, the practice
    minutes and the answers of each of the 30 app days ending on the
    page's one today (`todayCte`), null for the days before the person's
-   first app day, and the day of the last event. Still one statement →
-   verify: integration test with a person who joined 5 days ago (25
-   nulls), a day with two sessions summed, an answer just before the
-   4 am rollover counted on the day before, a person without events.
+   first day (the account's creation day, as defined under "People"),
+   and the day of the last event. Still one statement → verify:
+   integration test with a person whose account was created on today
+   minus 5 (24 nulls, then 6 cells: the creation day through today), an
+   event on the day before the account was created not in the strip, a
+   day with two sessions summed, an answer just before the 4 am
+   rollover counted on the day before, and a person without events (no
+   nulls from the creation day on, every cell 0 minutes and 0 answers,
+   no last event day).
 2. People table at `lg`: columns, strip, sorting, menu → verify:
    component tests for the start order, a click and a second click on
    Streak, `aria-sort`, people without events staying last, the menu's
@@ -145,9 +163,13 @@ Not owned: the rest of `src/app/admin/**`, `src/app/api/admin/**`,
 4. Reports query. `listReports` also returns the reporter (the email,
    null for a guest, and the invite label) in the same statement. A
    second function returns attempts and wrong answers, all time, for a
-   list of item ids → verify: integration tests for a saved reporter, a
-   guest with an invite, a guest without one, and the answer stats of an
-   item with no answers.
+   list of item ids; wrong is a `wrong` result only, an `almost` counts
+   as an attempt and not as wrong, as in `phraseErrorRates` → verify:
+   integration tests for a saved reporter, a guest with an invite, a
+   guest without one, and the answer stats of an item with no answers,
+   of an item with one ok, one almost and one wrong answer (3 attempts,
+   1 wrong, worked out by hand in the test), and of two ids in one call
+   that each keep their own counts.
 5. Reports page: groups, tabs, list and picked group, the phone layout
    → verify: component tests for the grouping on the page (two open
    reports on one item are one row with "2 reports"), each of the three

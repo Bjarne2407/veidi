@@ -3,7 +3,8 @@
 Wave 10 · depends on 45 · lane `server + ui` · branch `pr/47-admin-content-invites` · coder `sonnet`
 
 Third of the three control-room plans (decision UX9). Runs beside 46;
-the two own different paths.
+the two own different paths, also inside `src/app/admin/parts/` (see
+"Owns").
 
 ## Goal
 
@@ -51,7 +52,8 @@ Reports pages (46), a contract change, editing content from the admin
   who started each lesson. Biggest drop: after unit {u}, lesson {l}."
   The drop is the largest fall in people from one lesson to the next in
   content order; the first such pair on a tie; the second sentence is
-  left out while fewer than two lessons were started.
+  left out while fewer than two lessons were started, and while the
+  largest fall is 0 (nothing dropped).
 - Empty table: the existing sentence "No phrases with 5 or more attempts
   and a wrong answer yet."
 - Below `lg`: one column. The table becomes rows: phrase and English,
@@ -87,12 +89,21 @@ Reports pages (46), a contract change, editing content from the admin
 ## Owns
 
 - `src/app/admin/content/**` and `src/app/admin/invites/**`, with tests.
+  Plan 45 created `invites/` and touched `content/shape.ts` and the
+  30-day filter in `content-quality.ts`; it is merged when this plan
+  starts.
 - `src/server/admin/content-quality.ts` and its tests; new files in
   `src/server/admin/` for this plan's queries, with `.int.test.ts`.
-- `src/app/admin/parts/**`: a new prop where a part needs one; nothing
-  that is there changes.
+- In `src/app/admin/parts/`: the segmented control, the track row and
+  the reach chart, a new prop where one is needed; nothing that is
+  there changes.
 
-Not owned: `src/server/admin/access.ts` (read only: the invite list
+Not owned: every other part. The day cell and the report grouping are
+plan 46's to extend; the panel, the tag and the formatters are closed
+to both plans, and a change one of them needs is an `/escalate`. Also
+not owned: `src/app/admin/page.tsx` and `src/app/admin/overview/**`
+(the overview's call of `phraseErrorRates` stays as it is),
+`src/server/admin/access.ts` (read only: the invite list
 already carries `createdAt`), `src/app/admin/access-switch.tsx` (used
 as it is), the rest of `src/app/admin/**`, `src/app/api/admin/**`,
 `src/contracts/**`, `e2e/**`.
@@ -109,9 +120,11 @@ as it is), the rest of `src/app/admin/**`, `src/app/api/admin/**`,
 
 ## Steps
 
-1. Content queries, one statement each. `phraseErrorRates` takes the
-   range (the 30 app days ending on `todayCte`'s today, or all time)
-   and also returns the number of open reports per item. New: wrong
+1. Content queries, one statement each. `phraseErrorRates` counts the
+   30 app days ending on `todayCte`'s today since plan 45. It gets an
+   optional range argument: left out it is those 30 days, so the
+   overview's call compiles and behaves unchanged; `"all"` is all time.
+   It also returns the number of open reports per item. New: wrong
    share and answer count per mode, 30 days; report count per category,
    30 days by `created_at` → verify: integration tests with an answer on
    each side of the 30-day edge, an `almost` not counted as wrong, an
@@ -124,7 +137,8 @@ as it is), the rest of `src/app/admin/**`, `src/app/api/admin/**`,
    unknown `range` value falling back to 30 days.
 3. The two side panels and the reach chart with its drop sentence →
    verify: unit tests for the drop (a clear largest fall, a tie, fewer
-   than two lessons started), component tests for a mode at "–" and for
+   than two lessons started, two lessons with the same number of people
+   giving no drop sentence), component tests for a mode at "–" and for
    all five kinds at 0.
 4. Invites form and sign-up panel → verify: the existing form tests
    pass against the one-row form; a component test that the panel uses
