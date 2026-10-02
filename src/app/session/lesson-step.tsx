@@ -7,7 +7,7 @@ import type { LessonActivity } from "@/contracts/activity";
 import { AUDIO } from "../_learner/content";
 import type { Run } from "./run";
 
-/** The new lesson: grammar note, sound, phrases with audio and a report flag each. */
+/** The new lesson: grammar note, sound, phrases that open to Slow and a report button. */
 export function LessonStep({ activity, run }: { activity: LessonActivity; run: Run }) {
   return (
     <LessonIntro
@@ -18,7 +18,7 @@ export function LessonStep({ activity, run }: { activity: LessonActivity; run: R
         run.refresh();
       }}
       renderReport={(item) => (
-        <ReportButton itemId={item.id} phrase={{ et: item.et, en: item.en }} />
+        <ReportButton variant="pill" itemId={item.id} phrase={{ et: item.et, en: item.en }} />
       )}
     />
   );

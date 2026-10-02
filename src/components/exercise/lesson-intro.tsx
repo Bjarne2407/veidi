@@ -6,7 +6,7 @@ import { lessonCards, type LessonScreen } from "@/components/exercise/lesson-car
 import { LessonFooter } from "@/components/exercise/lesson-footer";
 import { LessonNote } from "@/components/exercise/lesson-note";
 import { LessonProgress } from "@/components/exercise/lesson-progress";
-import { PhraseRow } from "@/components/exercise/phrase-row";
+import { PhraseList } from "@/components/exercise/phrase-list";
 import { SoundPairTile } from "@/components/exercise/sound-pair-tile";
 import { useClip } from "@/components/kit/use-clip";
 import type { Item, Lesson } from "@/contracts/content";
@@ -17,7 +17,7 @@ interface LessonIntroProps {
   audio: Readonly<Record<string, string>>;
   /** "Practice these": moves on to the lesson's phrases as exercises (the recall step). */
   onPractise: () => void;
-  /** A control for each phrase row, next to its audio button (the report flag). */
+  /** A control for the open phrase row, next to its Slow pill (the report button). */
   renderReport?: (item: Item) => ReactNode;
 }
 
@@ -107,17 +107,7 @@ export function LessonIntro({ lesson, audio, onPractise, renderReport }: LessonI
         </div>
       ) : (
         <div key={index} ref={ref} tabIndex={-1} className={`${CARD} mb-auto px-4 py-6`}>
-          <ul aria-label="Phrases" className="grid gap-2">
-            {lesson.items.map((item) => (
-              <PhraseRow
-                key={item.id}
-                et={item.et}
-                en={item.en}
-                audioSrc={audio[item.et]}
-                report={renderReport?.(item)}
-              />
-            ))}
-          </ul>
+          <PhraseList items={lesson.items} audio={audio} renderReport={renderReport} />
         </div>
       )}
       <LessonFooter

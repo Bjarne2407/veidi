@@ -34,6 +34,14 @@ describe("report button", () => {
     expect(button.textContent).toBe("");
   });
 
+  it("is a pill with the flag and the visible words Report a mistake", () => {
+    render(<ReportButton variant="pill" />);
+    const button = screen.getByRole("button", { name: "Report a mistake" });
+    expect(button.textContent).toBe("Report a mistake");
+    expect(button.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+    expect(button.querySelector("svg")?.getAttribute("class")).toContain("size-4");
+  });
+
   it("opens the sheet with the phrase quote and posts the item, mode and answer", async () => {
     render(
       <ReportButton

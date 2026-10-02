@@ -83,13 +83,13 @@ describe("session loop", () => {
     expect(within(mains[0]!).getByRole("list", { name: "Phrases" })).toBeTruthy();
   });
 
-  it("puts a report flag on every phrase of the lesson, besides the top bar's", () => {
+  it("puts a report button in the open phrase only, besides the top bar's", () => {
     setup();
     toPhrases();
     const phrases = screen.getByRole("list", { name: "Phrases" });
-    expect(within(phrases).getAllByRole("button", { name: "Report a mistake" })).toHaveLength(
-      LESSON?.items.length ?? -1,
-    );
+    expect(within(phrases).queryByRole("button", { name: "Report a mistake" })).toBeNull();
+    fireEvent.click(within(phrases).getAllByRole("button", { expanded: false })[0]!);
+    expect(within(phrases).getAllByRole("button", { name: "Report a mistake" })).toHaveLength(1);
   });
 
   it("shows the answer sheet after Check and moves to the next card on Continue", () => {

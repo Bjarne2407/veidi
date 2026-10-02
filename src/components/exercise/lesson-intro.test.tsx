@@ -206,6 +206,15 @@ describe("lesson intro", () => {
     expect(pause).toHaveBeenCalled();
   });
 
+  it("stops a playing phrase when the screen changes", () => {
+    setup();
+    advance(5);
+    fireEvent.click(within(region()).getAllByRole("button", { name: /^Play / })[0]!);
+    pause.mockClear();
+    back();
+    expect(pause).toHaveBeenCalled();
+  });
+
   describe("sound pairs", () => {
     const made: FakeAudio[] = [];
     class FakeAudio extends EventTarget {
