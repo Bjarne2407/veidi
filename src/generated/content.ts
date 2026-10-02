@@ -1022,7 +1022,7 @@ export const content = {
               "id": "d01-03",
               "et": "Ma olen tudeng.",
               "en": "I'm a student.",
-              "note": "No word for a: tudeng is a student.",
+              "note": "No word for a: tudeng is a student. Forms: tudeng, tudengi, tudengit.",
               "strict": true,
               "cloze": "olen",
               "hint": "am",
@@ -1040,7 +1040,7 @@ export const content = {
               "id": "c02-1-01",
               "et": "Ma olen kanadalane.",
               "en": "I'm Canadian.",
-              "note": "Nationalities are written with a lowercase letter.",
+              "note": "Nationalities are written with a lowercase letter. Forms: kanadalane, kanadalase, kanadalast.",
               "cloze": "kanadalane",
               "hint": "a Canadian",
               "tags": [
@@ -1057,6 +1057,7 @@ export const content = {
               "id": "c02-1-02",
               "et": "Ta on ameeriklane.",
               "en": "He / She is American.",
+              "note": "Forms: ameeriklane, ameeriklase, ameeriklast.",
               "strict": true,
               "cloze": "ameeriklane",
               "hint": "an American",
@@ -1074,6 +1075,7 @@ export const content = {
               "id": "c02-1-03",
               "et": "Ma olen arst.",
               "en": "I'm a doctor.",
+              "note": "Forms: arst, arsti, arsti.",
               "cloze": "arst",
               "hint": "doctor",
               "tags": [
@@ -1090,6 +1092,7 @@ export const content = {
               "id": "u01-4-02",
               "et": "Ta on õpetaja.",
               "en": "He / She is a teacher.",
+              "note": "Forms: õpetaja, õpetaja, õpetajat.",
               "strict": true,
               "cloze": "on",
               "hint": "is",
@@ -1107,7 +1110,7 @@ export const content = {
               "id": "u01-3-01",
               "et": "Ta on minu sõber.",
               "en": "He / She is my friend.",
-              "note": "minu = my, as in Minu nimi on …",
+              "note": "minu = my, as in Minu nimi on … Forms: sõber, sõbra, sõpra.",
               "strict": true,
               "cloze": "sõber",
               "hint": "friend",
@@ -1169,6 +1172,26 @@ export const content = {
                 "olema",
                 "ja",
                 "tema"
+              ]
+            },
+            {
+              "id": "c02-1-07",
+              "et": "Tšau! Mina olen Kai.",
+              "en": "Hi! I'm Kai. (casual)",
+              "note": "Tšau is for a classmate or a friend. With a teacher, stay with Tere.",
+              "alt": [
+                "Tšau! Ma olen Kai."
+              ],
+              "cloze": "Tšau",
+              "hint": "hi (casual)",
+              "tags": [
+                "t:greetings",
+                "g:pronouns"
+              ],
+              "words": [
+                "tšau",
+                "mina",
+                "olema"
               ]
             }
           ],
@@ -1390,6 +1413,62 @@ export const content = {
                 "teie",
                 "õpetaja"
               ]
+            },
+            {
+              "id": "c02-2-07",
+              "et": "Palun korrake veel kord.",
+              "en": "Please repeat that once more. (polite)",
+              "note": "Two chunks from unit 1 in one request. korrake is the teie form, right for a teacher.",
+              "cloze": "veel",
+              "hint": "more, as in once more",
+              "tags": [
+                "t:not-understanding",
+                "g:formal-informal-address"
+              ],
+              "words": [
+                "palun",
+                "kordama",
+                "veel",
+                "kord"
+              ]
+            },
+            {
+              "id": "c02-2-08",
+              "et": "Muidugi, pole probleemi.",
+              "en": "Of course, no problem.",
+              "note": "A friendly answer to a request. It works with sina and with teie.",
+              "cloze": "Muidugi",
+              "hint": "of course",
+              "tags": [
+                "t:social",
+                "g:sound-length"
+              ],
+              "words": [
+                "muidugi",
+                "pole",
+                "probleem"
+              ]
+            },
+            {
+              "id": "c02-2-09",
+              "et": "Tänan, nägemist!",
+              "en": "Thank you, goodbye!",
+              "note": "What you say on the way out. Nägemist works with sina and with teie.",
+              "alt": [
+                "Aitäh, nägemist!",
+                "Tänan, head aega!",
+                "Aitäh, head aega!"
+              ],
+              "cloze": "nägemist",
+              "hint": "bye, see you",
+              "tags": [
+                "t:greetings",
+                "g:formal-informal-address"
+              ],
+              "words": [
+                "tänama",
+                "nägemist"
+              ]
             }
           ],
           "shadow": [
@@ -1542,7 +1621,7 @@ export const content = {
               "id": "u01-3-05",
               "et": "Nad on eestlased.",
               "en": "They're Estonians.",
-              "note": "A chunk. eestlased is the plural of eestlane.",
+              "note": "A chunk. eestlased is the plural of eestlane. Forms: eestlane, eestlase, eestlast.",
               "cloze": "eestlased",
               "hint": "Estonians",
               "tags": [
@@ -1631,7 +1710,7 @@ export const content = {
               "id": "c02-3-06",
               "et": "Mina olen inglane, aga tema on šotlane.",
               "en": "I'm English, but he's / she's Scottish.",
-              "note": "aga = but. The long forms mina and tema carry the contrast.",
+              "note": "aga = but. The long forms mina and tema carry the contrast. Forms: inglane, inglase, inglast; šotlane, šotlase, šotlast.",
               "cloze": "šotlane",
               "hint": "a Scot",
               "tags": [
@@ -1645,6 +1724,26 @@ export const content = {
                 "aga",
                 "tema",
                 "šotlane"
+              ]
+            },
+            {
+              "id": "c02-3-07",
+              "et": "Ma ei saa aru. Mida see tähendab?",
+              "en": "I don't understand. What does that mean?",
+              "note": "Two chunks from unit 1, for when a classmate names a country or a job you do not know.",
+              "cloze": "tähendab",
+              "hint": "means",
+              "tags": [
+                "t:not-understanding",
+                "g:no-articles-gender"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "aru saama",
+                "mis",
+                "see",
+                "tähendama"
               ]
             }
           ],
@@ -12801,6 +12900,7 @@ export const audio = {
   "Ma ei joo kohvi. Ma joon teed.": "/audio/900d6858999c.m4a",
   "Ma ei oska tantsida.": "/audio/cf858bbf13b9.m4a",
   "Ma ei saa aru.": "/audio/8d6608aeb861.m4a",
+  "Ma ei saa aru. Mida see tähendab?": "/audio/e64587a28450.m4a",
   "Ma ei saa praegu rääkida.": "/audio/978b0862642a.m4a",
   "Ma ei saa praegu rääkida. Ma pean töötama.": "/audio/98038b4b6009.m4a",
   "Ma ei saa täna tulla.": "/audio/95456763165c.m4a",
@@ -12959,6 +13059,7 @@ export const audio = {
   "Mis värvi see on? See on sinine.": "/audio/d1f0c791bb82.m4a",
   "Mitmendal mail kontsert on?": "/audio/e4db41a32c44.m4a",
   "Mitu inimest?": "/audio/e3f5ce9849e4.m4a",
+  "Muidugi, pole probleemi.": "/audio/3b30872fcaee.m4a",
   "Mul ei ole autot.": "/audio/e3f42c5bb876.m4a",
   "Mul ei ole kella.": "/audio/b38c8117a310.m4a",
   "Mul on hea meel!": "/audio/301f8c2ef45a.m4a",
@@ -13015,6 +13116,7 @@ export const audio = {
   "Palju õnne!": "/audio/7f7acaadc67f.m4a",
   "Palun aeglasemalt.": "/audio/cb445a2370ea.m4a",
   "Palun istuge.": "/audio/fef9ee892f8b.m4a",
+  "Palun korrake veel kord.": "/audio/4cde3e86faad.m4a",
   "Palun korrake.": "/audio/a7b44895121f.m4a",
   "Palun oodake siin.": "/audio/c75f46ddaeed.m4a",
   "Palun rääkige aeglasemalt.": "/audio/49aeb6c2c5c1.m4a",
@@ -13141,7 +13243,9 @@ export const audio = {
   "Täna on väga tuuline.": "/audio/edd9ddc999f4.m4a",
   "Täna õhtul lähen ma kinno.": "/audio/b01f9402bbf3.m4a",
   "Tänan!": "/audio/8af4f18912a7.m4a",
+  "Tänan, nägemist!": "/audio/0d4c58a9fd3d.m4a",
   "Tšau!": "/audio/0c6cdaacc839.m4a",
+  "Tšau! Mina olen Kai.": "/audio/070e8c4c208d.m4a",
   "Vaata, buss tuleb!": "/audio/56f00411f53b.m4a",
   "Vabandust!": "/audio/4ab7e48c327c.m4a",
   "Vabandust! Pole probleemi.": "/audio/1e158e8a2a17.m4a",
