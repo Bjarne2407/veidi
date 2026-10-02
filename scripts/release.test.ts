@@ -203,12 +203,12 @@ describe("release.sh hosted run", { timeout: 30_000 }, () => {
     expect(r.curl).toEqual([]);
   });
 
-  it("gives up at RELEASE_MAX_POLLS and removes the tag", () => {
+  it("gives up after RELEASE_MAX_POLLS polls (reads: 1 before the dispatch plus the polls)", () => {
     answers([], pending("in_progress", 1, 2));
     const r = release({ RELEASE_MAX_POLLS: "3" });
     expect(r.code).toBe(1);
     expect(r.stderr).toContain(`Not released: the hosted run on ${sh(2)} did not finish in time.`);
-    expect(r.reads).toBe(3);
+    expect(r.reads).toBe(4);
     expect(production()).toBe(commits[0]);
     expect(tags()).toBe("");
     expect(r.curl).toEqual([]);

@@ -32,7 +32,7 @@ echo "gh $*" >> "$CALLS"
 read_file() { if [ -f "$FIX/$1" ]; then cat "$FIX/$1"; else echo "[]"; fi; }
 case "$1 $2" in
   "pr view") read_file view.json ;;
-  "pr checks") read_file checks.json ;;
+  "pr checks") read_file checks.json; exit "\${GH_CHECKS_EXIT:-0}" ;;
   "pr merge") exit "\${GH_MERGE_EXIT:-0}" ;;
   "api repos/{owner}/{repo}/commits/"*) sha=\${2#*/commits/}; read_file "statuses-\${sha%%/*}.json" ;;
   "api repos/{owner}/{repo}/pulls/"*) read_file files.json ;;
@@ -63,6 +63,7 @@ const view = (v: { state?: string; title?: string; labels?: string[] } = {}) => 
   title: v.title ?? "feat(x): add y",
   labels: (v.labels ?? []).map((name) => ({ name })),
 });
+const gateCheck = { name: "local-gate", bucket: "pass" };
 const file = (filename: string, previous_filename?: string) => ({ filename, previous_filename });
 
 let dir = "";
@@ -95,6 +96,7 @@ beforeEach(() => {
   writeFileSync(path.join(dir, "bin", "gh"), ghStub, { mode: 0o755 });
   writeFileSync(path.join(dir, "bin", "pnpm"), pnpmStub, { mode: 0o755 });
   put("view.json", view());
+  put("checks.json", [gateCheck]);
 });
 
 afterEach(() => {
@@ -210,7 +212,16 @@ describe("merge-when-green.sh docs runs", { timeout: 30_000 }, () => {
     const r = run();
     expect(r.code).toBe(0);
     expect(r.stdout).toContain(`PR #${PR} merged.`);
+    statusesOnHead(r);
     expect(filesCalls(r)).toEqual([`gh api repos/{owner}/{repo}/pulls/${PR}/files --paginate`]);
+  });
+
+  it("reads every page of --paginate output, which is several arrays in a row", () => {
+    const pages = [[file("docs/a.md"), file("docs/b.md")], [file("src/x.ts")]];
+    writeFileSync(path.join(fix, "files.json"), pages.map((p) => JSON.stringify(p)).join("\n"));
+    const r = run();
+    refused(r, `local-gate on ${short} is a docs run, but src/x.ts is not a docs file.`);
+    statusesOnHead(r);
   });
 });
 
@@ -222,6 +233,7 @@ describe("merge-when-green.sh other gates", { timeout: 30_000 }, () => {
   it("does not list the PR's files for a full run", () => {
     const r = run();
     expect(r.code).toBe(0);
+    statusesOnHead(r);
     expect(filesCalls(r)).toEqual([]);
   });
 
@@ -229,13 +241,29 @@ describe("merge-when-green.sh other gates", { timeout: 30_000 }, () => {
     ["failed", "fail"],
     ["pending", "pending"],
   ])("refuses another check that is %s and names it", (_name, bucket) => {
-    put("checks.json", [
-      { name: "ci", bucket: "pass" },
-      { name: "lint-pr", bucket },
-    ]);
+    put("checks.json", [gateCheck, { name: "ci", bucket: "pass" }, { name: "lint-pr", bucket }]);
     const r = run();
     refused(r, `lint-pr=${bucket}.`);
     statusesOnHead(r);
+  });
+
+  it.each([
+    ["absent", undefined],
+    ["empty", []],
+    ["without local-gate", [{ name: "ci", bucket: "pass" }]],
+  ])("refuses when the checks list is %s, as if the read had failed", (_name, list) => {
+    if (list === undefined) rmSync(path.join(fix, "checks.json"));
+    else put("checks.json", list);
+    const r = run();
+    refused(r, "the PR's checks could not be read.");
+    statusesOnHead(r);
+  });
+
+  it("ignores the exit code of gh pr checks when the list names local-gate", () => {
+    const r = run({ GH_CHECKS_EXIT: "8" });
+    expect(r.code).toBe(0);
+    statusesOnHead(r);
+    expect(r.merges).toHaveLength(1);
   });
 
   it("refuses a title commitlint rejects and hands it the title on stdin", () => {
@@ -244,12 +272,14 @@ describe("merge-when-green.sh other gates", { timeout: 30_000 }, () => {
     refused(r, "the title does not pass commitlint.");
     expect(r.calls).toContain("pnpm exec commitlint");
     expect(r.calls).toContain("stdin: Bad title");
+    statusesOnHead(r);
   });
 
   it("refuses the review:blocking label", () => {
     put("view.json", view({ labels: ["x", "review:blocking"] }));
     const r = run();
     refused(r, "review has blocking findings.");
+    statusesOnHead(r);
   });
 
   it("refuses a closed PR before asking for statuses", () => {

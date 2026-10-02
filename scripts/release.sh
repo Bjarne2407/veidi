@@ -79,7 +79,7 @@ fi
 
 # Done when the newest ci and e2e are both completed and, after a dispatch,
 # neither is one that was there before it. Older completed runs never end it.
-polls=1
+polls=0
 while ! jq -e --argjson seen "$seen" '
     def newest($n): [.[] | select(.name == $n)] | sort_by(.id) | last;
     newest("ci") as $c | newest("e2e") as $e

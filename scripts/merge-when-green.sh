@@ -49,9 +49,14 @@ case "$gate_class" in
 esac
 
 # `gh pr checks` exits 8 while checks are pending, so its exit code is ignored
-# and only the JSON counts.
+# and only the JSON counts. A failed call reads as an empty list, which would
+# mean "nothing failed", so the list must hold the local-gate status that was
+# just verified on the head; if it does not, the checks could not be read.
 checks=$(gh pr checks "$pr" --json name,bucket 2>/dev/null) || true
 checks=${checks:-[]}
+if ! jq -e 'any(.[]; .name == "local-gate")' <<<"$checks" >/dev/null 2>&1; then
+  refuse "the PR's checks could not be read."
+fi
 others=$(jq -r '[.[] | select(.bucket != "pass" and .bucket != "skipping") | "\(.name)=\(.bucket)"] | join(", ")' <<<"$checks")
 if [ -n "$others" ]; then
   refuse "$others."
