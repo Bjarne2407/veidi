@@ -18,7 +18,7 @@ argument-hint: "<stage, e.g. C4>"
    handing it only the inputs above. Don't pass your own reasoning along.
 4. After each unit or check, run the stage's verify yourself:
    `pnpm content:check` / `pnpm content:build`, the stage's script, and
-   `grep -ri "bjarne\|german\|saksa\|hamburg" content/` (must be clean).
+   `grep -ri "bjarne\|german\|saksa\|hamburg" content/ | grep -v '^content/pipeline/validation\.md:'` (must be clean).
    Commit per unit: `feat(content): unit NN <title>`.
 5. C7 records findings only, never fixes them.
 6. A naturalness judgement call ("grammatical but odd") → `/escalate`.

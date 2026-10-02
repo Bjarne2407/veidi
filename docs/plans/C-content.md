@@ -18,8 +18,8 @@ stage, so validation never grades its own work (`docs/content.md`). Each stage i
   are read-only input. Keep their item IDs where an item survives, so the
   ID lock stays meaningful.
 - No references to Bjarne, German, Hamburg or Germany in committed
-  content. `grep -ri "bjarne\|german\|saksa\|hamburg" content/` must find
-  nothing unintended.
+  content. `grep -ri "bjarne\|german\|saksa\|hamburg" content/ | grep -v '^content/pipeline/validation\.md:'` must find
+  nothing unintended (`validation.md` quotes the command, so it is left out).
 
 ## C1 research · depends on 00 · `pr/C1-research` · coder `sonnet`
 
