@@ -35,6 +35,9 @@ machine and is written for one German learner.
   One change to the port: the daily capacity floor drops from 10 to 5
   minutes, so 5-minute learners don't get more new lessons than they can
   review.
+  A second change is the lesson floor: after 5 practised days without a
+  new lesson, the next session starts with one, even when the unit gate
+  or the load check would hold it back (P4).
 - New cards are first built from tapped word tiles (with 2–3 wrong tiles
   from the same lesson mixed in), typed once they settle; review cards
   rotate between gap fill, the whole phrase and dictation (P15).
