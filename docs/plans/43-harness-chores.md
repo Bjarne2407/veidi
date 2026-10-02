@@ -607,7 +607,10 @@ touched here.
    `scripts/e2e.test.ts` as plan 39 left them first. Two rules, nothing
    else in the wrapper changes:
    - A lock counts as held only if its pid is alive and that process is
-     an e2e wrapper: `ps -o command= -p <pid>` contains `e2e.sh`. A live
+     an e2e wrapper: `ps -ww -o command= -p <pid>` contains `e2e.sh`
+     (`-ww` because macOS `ps` cuts the command to 80 columns without a
+     terminal, and a worktree path alone can be longer; the header
+     comment says so). A live
      pid of any other process is a stale lock, taken over the same way as
      a dead pid (under the takeover mutex, with the pid and the command
      read again inside it). A lock without a pid keeps its 10 second
@@ -645,8 +648,15 @@ touched here.
    afterwards; (p) "leaves a fresh takeover directory alone": with a dead
    lock, a takeover directory made just now and `E2E_LOCK_TIMEOUT=2`, the
    wrapper exits non-zero, the takeover directory is still there, and
-   stderr names it. Cases (m) and (o) fail against the wrapper as plan 39
-   left it (both wait and time out); (n) and (p) pass before and after.
+   stderr contains the full path of the takeover directory (the lock's
+   path plus `.takeover`, not only the lock's path, which is its prefix);
+   (q) "sees a live wrapper under a long path as held": the holder is a
+   real wrapper started from a temp repository whose path is longer than
+   100 characters; a second wrapper waits for it and its stub starts only
+   after the first stub ended. Cases (m), (o) and (p) fail against the
+   wrapper as plan 39 left it ((m) and (o) wait and time out, (p) only on
+   the stderr assertion); (n) and (q) pass before and after, and (q)
+   fails for a rule written without `-ww`.
    `pnpm test` shows the existing `scripts/e2e.test.ts` cases all green
    with the same count as on main. In the worktree: `bash scripts/e2e.sh
    --list` exits 0 and leaves no lock and no takeover directory in the
@@ -673,7 +683,7 @@ touched here.
   orchestrator merges, from the main checkout (B5)."; on `main` it
   allows it; a command that only names the file is allowed; the piped
   call of step 5 prints the deny.
-- `scripts/e2e-lock.test.ts` passes with cases (m) to (p); the existing
+- `scripts/e2e-lock.test.ts` passes with cases (m) to (q); the existing
   e2e wrapper cases are green with an unchanged count; `bash
   scripts/e2e.sh --list` leaves no lock and no takeover directory.
 - `git diff --stat origin/main...HEAD` lists only owned files: the six of
