@@ -162,21 +162,6 @@ function useLogOut(userId: string) {
   return { onLogOut, offline, dialog: { open, onClose, answers, onConfirm: run } };
 }
 
-/**
- * Pinned to the bottom edge while the page scrolls, and in flow after it, so at the end of
- * the page it covers nothing. SettingsPage has no slot for a message.
- */
-function OfflineNotice() {
-  return (
-    <p
-      role="alert"
-      className="bg-paper-2 text-wrong sticky bottom-0 m-0 px-4 py-3 text-center text-sm"
-    >
-      {LOG_OUT_COPY.offline}
-    </p>
-  );
-}
-
 interface SettingsScreenProps {
   userId: string;
   account: { kind: "saved"; email: string } | { kind: "guest" };
@@ -211,6 +196,7 @@ function SettingsScreen({ userId, account }: SettingsScreenProps) {
         }}
         account={account}
         onLogOut={logOut.onLogOut}
+        logOutError={logOut.offline ? LOG_OUT_COPY.offline : undefined}
         saveHref="/save"
         onDownloadData={() => {
           // The response is an attachment, so the page stays where it is.
@@ -226,7 +212,6 @@ function SettingsScreen({ userId, account }: SettingsScreenProps) {
         impressumHref="/impressum"
         version={appVersion()}
       />
-      {logOut.offline ? <OfflineNotice /> : null}
       <LogOutDialog {...logOut.dialog} theme={theme} />
       <DeleteAccountDialog
         open={remove.open}

@@ -77,6 +77,7 @@ export function resetLogOutMocks(m: LogOutMocks) {
   m.clearLocalData.mockReset().mockResolvedValue(CLEARED);
   m.prepareLogOut.mockReset().mockResolvedValue({ unsent: { total: 0, answers: 0 } });
   m.locationReplace.mockReset();
+  Element.prototype.scrollIntoView = vi.fn();
   vi.stubGlobal("location", { replace: m.locationReplace });
   vi.stubGlobal(
     "fetch",
@@ -116,6 +117,9 @@ export function expectNotCleared(m: LogOutMocks) {
   expect(m.clearLocalData).not.toHaveBeenCalled();
   expect(m.locationReplace).not.toHaveBeenCalled();
   expect(offlineMessage()?.textContent).toBe(LOG_OUT_COPY.offline);
+  expect(screen.getByRole("button", { name: /^Log out$/ }).nextElementSibling).toBe(
+    offlineMessage(),
+  );
 }
 
 export const REJECTED = () => Promise.reject(new Error("offline"));

@@ -5,6 +5,7 @@ import { addressKeys } from "@/server/auth/rate-limit";
 import { db } from "@/server/db/client";
 import { rateLimit } from "@/server/db/schema";
 
+import { expectNoSeriousViolations } from "./axe";
 import {
   answerOneCard,
   chooseDark,
@@ -138,6 +139,7 @@ test("a stale tab deleting the account of a user who is no longer signed in send
   expect(deletes()).toBe(0);
   await expect.poll(() => sessionEmail(context.request)).toBe(OTHER_EMAIL);
   expect(await sessionEmail(page.request)).toBe(OTHER_EMAIL);
+  await expect(page.getByRole("heading", { name: "Tere tagasi!" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tere!" })).toBeHidden();
   expect((await count(page, first)).answers).toBe(1);
 });
@@ -164,15 +166,63 @@ test("a second tab on the same user never wedges the queue after a log out", asy
   await expect.poll(async () => (await count(page, userId)).answers, { timeout: 10_000 }).toBe(1);
 });
 
+function logOutButton(page: Page) {
+  return page.getByRole("button", { name: "Log out", exact: true });
+}
+
+async function scrollToTop(page: Page) {
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
+}
+
+// Nothing (the old bottom bar, say) sits on top of the row: the point at its centre is the button.
+async function expectRowUncovered(page: Page) {
+  const uncovered = await logOutButton(page).evaluate((button) => {
+    const rect = button.getBoundingClientRect();
+    const top = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    return top !== null && button.contains(top);
+  });
+  expect(uncovered).toBe(true);
+}
+
+// The message is in the Account panel: below the Log out row and above the "Your data" heading.
+async function expectLineUnderRow(page: Page) {
+  const button = await logOutButton(page).boundingBox();
+  const line = await page.getByText(OFFLINE).boundingBox();
+  const heading = await page.getByRole("heading", { name: "Your data" }).boundingBox();
+  expect(button && line && heading).toBeTruthy();
+  expect(line!.y).toBeGreaterThanOrEqual(button!.y + button!.height);
+  expect(line!.y + line!.height).toBeLessThanOrEqual(heading!.y);
+}
+
+// The line's scroll margin: after the scroll, 16 px of the page show under it (the panel's end).
+async function expectSpaceUnderLine(page: Page) {
+  const line = await page.getByText(OFFLINE).boundingBox();
+  const height = page.viewportSize()?.height ?? 0;
+  expect(line).not.toBeNull();
+  expect(line!.y + line!.height).toBeLessThanOrEqual(height - 16);
+}
+
 test("with the server unreachable log out says so and clears nothing", async ({ page }) => {
   const userId = await withUnsentAnswer(page, EMAIL, "abort");
   await openSettings(page);
   await chooseDark(page);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await scrollToTop(page);
   const signOuts = countRequests(page, "POST", "/api/auth/sign-out");
 
+  // The row is fully in view before the tap, so the click itself scrolls nothing.
+  await expect(logOutButton(page)).toBeInViewport({ ratio: 1 });
   await page.route("**/api/auth/get-session", (route) => route.abort());
   await logOutRow(page).click();
   await expect(page.getByText(OFFLINE)).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText(OFFLINE)).toHaveAttribute("role", "alert");
+  await expect(logOutButton(page)).toBeInViewport({ ratio: 1 });
+  await expectRowUncovered(page);
+  await expectLineUnderRow(page);
+  await expectSpaceUnderLine(page);
+  await expectNoSeriousViolations(page);
   await expect(logOutDialog(page)).toHaveCount(0);
   expect(signOuts()).toBe(0);
   expect(await settingsKey(page)).not.toBeNull();
@@ -235,6 +285,7 @@ test("a failed sign-out says so and keeps the user, the settings and the answer"
   const userId = await withUnsentAnswer(page, EMAIL, "503");
   await openSettings(page);
   await chooseDark(page);
+  await page.setViewportSize({ width: 375, height: 812 });
 
   for (const failure of SIGN_OUT_FAILURES) {
     await test.step(failure.name, async () => {
@@ -242,11 +293,15 @@ test("a failed sign-out says so and keeps the user, the settings and the answer"
       await failEvents(page, "503");
       await failure.apply(page);
 
+      await scrollToTop(page);
+      await expect(logOutButton(page)).toBeInViewport({ ratio: 1 });
       await logOutRow(page).click();
       await expect(logOutDialog(page)).toContainText(UNSENT_ONE);
       await expect(page.getByText(OFFLINE)).toBeHidden();
       await logOutDialog(page).getByRole("button", { name: "Log out anyway" }).click();
+      await expect(logOutDialog(page)).toBeHidden();
       await expect(page.getByText(OFFLINE)).toBeVisible();
+      await expect(page.getByText(OFFLINE)).toBeInViewport({ ratio: 1 });
       await expectSignedInStill(page, context, userId);
     });
   }

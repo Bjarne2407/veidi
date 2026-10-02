@@ -3,16 +3,15 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type * as LocalDataModule from "@/client/local-data";
-import { LOG_OUT_COPY } from "@/components/save-progress/copy";
 import { emptyState } from "@/domain/reducer";
 
 import {
   advance,
   expectCleared,
+  expectNotCleared,
   hookValue,
   never,
   NO_SESSION,
-  offlineMessage,
   type Path,
   progressOf,
   REJECTED,
@@ -84,7 +83,7 @@ describe("the guard, once per module and the reload wait", () => {
     expect(m.prepareLogOut).toHaveBeenCalledTimes(1);
     answer(sessionOf("u1"));
     await settle();
-    expect(offlineMessage()?.textContent).toBe(LOG_OUT_COPY.offline);
+    expectNotCleared(m);
     tapLogOut();
     await settle();
     expect(m.prepareLogOut).toHaveBeenCalledTimes(2);

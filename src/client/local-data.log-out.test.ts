@@ -21,6 +21,7 @@ import { lesson, ok } from "@/client/__fixtures__/sync";
 import { prepareLogOut } from "@/client/local-data";
 import type * as QueueModule from "@/client/queue";
 import { queueFor } from "@/client/queue";
+import { MAX_EVENTS_PER_BATCH } from "@/contracts/api";
 
 const getSession = vi.hoisted(() => vi.fn());
 vi.mock("./auth-client", () => ({ authClient: { getSession } }));
@@ -159,7 +160,7 @@ describe("prepareLogOut", () => {
     quiet();
     const userId = freshUser();
     const queue = queueFor(userId);
-    for (let i = 0; i < 201; i += 1) await queue.enqueue(lesson(i));
+    for (let i = 0; i < MAX_EVENTS_PER_BATCH + 1; i += 1) await queue.enqueue(lesson(i));
     const server = stubFetch((call) => (call === 1 ? accepting() : throwing()));
 
     const check = await prepareLogOut(userId);
@@ -172,7 +173,7 @@ describe("prepareLogOut", () => {
   it("leaves every request signal alone when each call gets a 200", async () => {
     const userId = freshUser();
     const queue = queueFor(userId);
-    for (let i = 0; i < 201; i += 1) await queue.enqueue(lesson(i));
+    for (let i = 0; i < MAX_EVENTS_PER_BATCH + 1; i += 1) await queue.enqueue(lesson(i));
     const server = stubFetch(accepting);
 
     const check = await prepareLogOut(userId);
