@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 
 import { CREDIT_TEXT, CREDIT_URL, DISCLAIMER } from "@/components/footer/credit";
 
@@ -31,9 +31,15 @@ function setup(over: Partial<SettingsPageProps> = {}) {
     version: "0.1 (a1b2c3d)",
     ...over,
   };
-  render(<SettingsPage {...props} />);
-  return props;
+  const { rerender } = render(<SettingsPage {...props} />);
+  return Object.assign(props, { rerender });
 }
+
+let scrollIntoView: Mock<Element["scrollIntoView"]>;
+beforeEach(() => {
+  scrollIntoView = vi.fn<Element["scrollIntoView"]>();
+  Element.prototype.scrollIntoView = scrollIntoView;
+});
 
 describe("SettingsPage", () => {
   it("renders every section and row", () => {
@@ -115,6 +121,48 @@ describe("SettingsPage", () => {
     );
     expect(screen.queryByText("Log out")).toBeNull();
     expect(screen.queryByText("Email")).toBeNull();
+  });
+
+  it("shows the log out error as an alert right under the Log out row", () => {
+    setup({ logOutError: "No connection." });
+    const alert = screen.getByRole("alert");
+    const button = screen.getByRole("button", { name: "Log out" });
+    expect(alert.tagName).toBe("P");
+    expect(alert.textContent).toBe("No connection.");
+    for (const c of ["text-wrong", "m-0", "text-sm"]) expect(alert.classList).toContain(c);
+    expect(button.nextElementSibling).toBe(alert);
+    const wrapper = button.parentElement;
+    expect(wrapper?.children).toHaveLength(2);
+    expect(wrapper?.parentElement).toBe(screen.getByText("Account").nextElementSibling);
+  });
+
+  it.each([[undefined], [""]])("shows no alert without a log out error (%j)", (logOutError) => {
+    setup({ logOutError });
+    const button = screen.getByRole("button", { name: "Log out" });
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(scrollIntoView).not.toHaveBeenCalled();
+    expect(button.parentElement?.children).toHaveLength(1);
+    expect(button.className).toContain("min-h-14");
+  });
+
+  it("shows no log out error to a guest", () => {
+    setup({ account: { kind: "guest" }, logOutError: "No connection." });
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("scrolls the error into view once when it appears", () => {
+    const p = setup({ logOutError: "No connection." });
+    const rerender = (over: Partial<SettingsPageProps>) => {
+      p.rerender(<SettingsPage {...p} {...over} />);
+    };
+    expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: "nearest" });
+    expect(scrollIntoView.mock.contexts[0]).toBe(screen.getByRole("alert"));
+    rerender({ sounds: false });
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    rerender({ logOutError: undefined });
+    expect(screen.queryByRole("alert")).toBeNull();
+    rerender({ logOutError: "No connection." });
+    expect(scrollIntoView).toHaveBeenCalledTimes(2);
   });
 
   it("calls the download and delete handlers", () => {

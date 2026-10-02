@@ -31,6 +31,38 @@ export interface SettingsPageProps {
   impressumHref: string;
   /** e.g. "0.1 (a1b2c3d)". */
   version: string;
+  /** Shown right under Log out when logging out failed. */
+  logOutError?: string | undefined;
+}
+
+// One module-level function: an inline arrow would be called again on every render.
+// React calls it with null when the line unmounts.
+function scrollIntoViewNearest(node: HTMLParagraphElement | null) {
+  node?.scrollIntoView({ block: "nearest" });
+}
+
+function AccountRows({
+  account,
+  onLogOut,
+  logOutError,
+  saveHref,
+}: Pick<SettingsPageProps, "account" | "onLogOut" | "logOutError" | "saveHref">) {
+  if (account.kind === "guest")
+    return <SettingsTapRow label="Save your progress" href={saveHref} />;
+  return (
+    <>
+      <SettingsRow label="Email" hint={account.email} />
+      {/* One wrapper, so the panel's rule stays above Log out and none lands above the line. */}
+      <div>
+        <SettingsTapRow label="Log out" onClick={onLogOut} />
+        {logOutError ? (
+          <p ref={scrollIntoViewNearest} role="alert" className="text-wrong m-0 px-4 pb-3 text-sm">
+            {logOutError}
+          </p>
+        ) : null}
+      </div>
+    </>
+  );
 }
 
 /** Round 5 settings. Controlled: the caller owns and persists every value. */
@@ -57,14 +89,12 @@ export function SettingsPage(props: SettingsPageProps) {
           </div>
         </SettingsGroup>
         <SettingsGroup title="Account">
-          {account.kind === "saved" ? (
-            <>
-              <SettingsRow label="Email" hint={account.email} />
-              <SettingsTapRow label="Log out" onClick={props.onLogOut} />
-            </>
-          ) : (
-            <SettingsTapRow label="Save your progress" href={props.saveHref} />
-          )}
+          <AccountRows
+            account={account}
+            onLogOut={props.onLogOut}
+            logOutError={props.logOutError}
+            saveHref={props.saveHref}
+          />
         </SettingsGroup>
         <SettingsGroup title="Your data">
           <SettingsTapRow
