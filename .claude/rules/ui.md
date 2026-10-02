@@ -10,6 +10,8 @@ paths:
 - `docs/design/mockups/round-5.html` is the reference for every screen,
   `round-6.html` for feel. When `docs/design/spec.md` and the HTML
   disagree, the HTML wins. Never edit anything under `docs/design/`.
+  The new lesson screen is the exception (UX8): its reference is
+  `docs/plans/44-lesson-intro-mockup.html`.
 - Tokens only: `bg-paper-2`, `text-ink-2`, `bg-brand`… (lint rejects
   arbitrary colours). Brand is `--brand*`; shadcn keeps `--accent`.
 - Correct is cornflower, never green. Sentence case. No drop shadows except

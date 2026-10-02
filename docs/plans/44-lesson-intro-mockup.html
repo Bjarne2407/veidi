@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veidi · round 7 · new lesson, one idea per card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Round 7 (2026-10-02, decision UX8): the new lesson as a run of cards, one
+   idea per screen, then the phrases. It replaces screen 3 of round-5.html.
+   Tokens are the app's (src/app/globals.css); nothing here adds a colour or
+   a size. */
+:root, [data-theme="light"] {
+  --paper: #f5f6f2; --paper-2: #eceee9; --paper-3: #e2e5e1;
+  --ink: #1c2b4a; --ink-2: #4a5670; --ink-3: #616c83; --rule: #d6dae0;
+  --brand: #4568cf; --brand-ink: #ffffff; --brand-soft: #e1e8fa; --pg-beak: #e0a43a;
+}
+[data-theme="dark"] {
+  --paper: #121a2b; --paper-2: #1a2439; --paper-3: #222e47;
+  --ink: #e6e9ef; --ink-2: #a9b2c4; --ink-3: #818ba0; --rule: #2a3550;
+  --brand: #8da6f2; --brand-ink: #0f1626; --brand-soft: #223262; --pg-beak: #e8b557;
+}
+:root {
+  --t-sm: 0.875rem; --t-md: 1rem; --t-lg: 1.25rem; --t-xl: 1.5rem; --t-3xl: 2.5rem;
+  --r-btn: 18px; --r-md: 20px; --r-pill: 999px; --w-exercise: 560px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px; background: #cfd3da; font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: #1c2b4a; }
+body > h1 { font-size: 1.5rem; margin: 0 0 4px; }
+body > p { margin: 0 0 24px; max-width: 70ch; }
+.shots { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; margin-bottom: 48px; }
+figure { margin: 0; }
+figcaption { font-size: var(--t-sm); margin-top: 8px; font-weight: 600; }
+button { font-family: inherit; }
+
+/* The frame is the page: it scrolls, and the footer is pinned to its bottom edge. */
+.frame { width: 375px; height: 812px; overflow-y: auto; border-radius: 28px; background: var(--paper); color: var(--ink); font-size: var(--t-md); line-height: 1.5; }
+.frame.desktop { width: 1280px; height: 800px; border-radius: 12px; }
+.column { min-height: 100%; display: flex; flex-direction: column; max-width: var(--w-exercise); margin: 0 auto; }
+
+/* Top bar: unchanged, drawn only for context. */
+.topbar { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 16px; }
+.icon-btn { width: 44px; height: 44px; border: 0; background: none; border-radius: 999px; color: var(--ink-2); display: grid; place-items: center; padding: 0; flex: none; }
+.icon-btn svg { width: 20px; height: 20px; }
+.meter { flex: 1; height: 5px; background: var(--paper-3); border-radius: 99px; overflow: hidden; }
+.meter span { display: block; width: 22%; height: 100%; background: var(--brand); border-radius: inherit; }
+.bud { width: 30px; height: 30px; flex: none; }
+
+/* Where you are: the lesson's name (on the first screen "New lesson"), the
+   count, and one segment per screen. Segments are ink, not brand, so they
+   don't read as a second session meter. */
+.where { padding: 8px 20px 0; display: grid; gap: 8px; }
+.where .line { display: flex; justify-content: space-between; gap: 12px; font-size: var(--t-sm); color: var(--ink-3); }
+.where h1, .where p { margin: 0; font: inherit; color: inherit; }
+.segments { display: flex; gap: 4px; }
+.segments i { flex: 1; height: 4px; border-radius: 99px; background: var(--rule); }
+.segments i.on { background: var(--ink); }
+
+/* A card: centred in the space between the header and the footer when it
+   fits, from the top and scrolling with the page when it doesn't. */
+.card { margin: auto 0; padding: 24px 20px; display: grid; gap: 20px; text-align: left; color: var(--ink-2); }
+.card h1 { margin: 0; font-size: var(--t-3xl); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.card p { margin: 0; font-size: var(--t-lg); line-height: 1.45; }
+.card.alone p { font-size: var(--t-xl); line-height: 1.4; }   /* a paragraph with nothing else on its card */
+.card b { color: var(--ink); font-weight: 700; }
+.card i { font-style: normal; font-weight: 600; color: var(--ink); }
+.card table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--brand-soft); border-radius: var(--r-md); padding: 2px 16px; }
+.card td { text-align: left; vertical-align: top; padding: 12px 0; }
+.card td:not(:last-child) { padding-right: 12px; }
+.card td:first-child { color: var(--ink); font-weight: 600; }
+.card tr:not(:last-child) td { border-bottom: 1px solid color-mix(in srgb, var(--brand) 25%, transparent); }
+
+/* Sound pairs: one tile per word, the whole tile plays it. No slow button here. */
+.pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pairs li { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tile { border: 0; background: var(--paper-2); color: var(--ink); border-radius: var(--r-md); min-height: 64px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; text-align: left; }
+.tile .spk { width: 36px; height: 36px; }
+.spk { flex: none; border-radius: 999px; background: var(--paper); color: var(--brand); display: grid; place-items: center; }
+.spk svg { width: 20px; height: 20px; }
+.playing .spk { background: var(--brand); color: var(--brand-ink); }
+.et { display: block; font-size: var(--t-lg); line-height: 1.25; font-weight: 600; }
+.en { display: block; font-size: var(--t-sm); color: var(--ink-2); }
+
+/* The last screen: the phrases. The whole row plays the phrase. The row that
+   was tapped opens and shows Slow and Report a mistake; the others stay closed. */
+.list { padding: 24px 16px; }
+.phrases { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.phrases li { background: var(--paper-2); border-radius: var(--r-md); }
+.phrases li.open { background: var(--brand-soft); padding-bottom: 14px; }
+.row { width: 100%; border: 0; background: none; color: var(--ink); padding: 12px 16px 12px 12px; display: flex; align-items: center; gap: 12px; text-align: left; }
+.row .spk { width: 40px; height: 40px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 0 64px; }
+.pill { min-height: 44px; border: 2px solid color-mix(in srgb, var(--brand) 35%, transparent); background: none; color: var(--ink); border-radius: var(--r-pill); padding: 8px 16px; font-size: var(--t-sm); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.pill svg { width: 16px; height: 16px; }
+
+/* Footer: pinned to the bottom of the screen on every screen. */
+.foot { margin-top: auto; position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--rule); padding: 16px 16px 32px; display: flex; gap: 8px; }
+.card + .foot { margin-top: 0; }
+.btn { border: 0; border-radius: var(--r-btn); padding: 15px 20px; font-weight: 600; font-size: var(--t-md); line-height: 1.2; }
+.btn-accent { flex: 1; background: var(--brand); color: var(--brand-ink); }
+.btn-quiet { background: none; color: var(--ink-2); font-weight: 500; }
+
+/* md and up: only the phrases' Estonian goes one step up. */
+.desktop .phrases .et { font-size: var(--t-xl); }
+</style>
+</head>
+<body>
+<h1>Round 7 · new lesson, one idea per card</h1>
+<p>Each paragraph of the grammar note is one screen; a table stays with the paragraph before it. The sound note follows the same way, with the word pairs on its last card. The phrases are the last screen. Everything sits in the exercise column at every size, with the footer pinned. Content is unit 1, lesson 1, as it is in <code>content/unit-01.json</code>: 6 grammar cards, 2 sound cards, the phrases, 9 screens. Decided by Bjarne on 2026-10-02 (UX8).</p>
+
+<div class="shots" id="phone-light"></div>
+<div class="shots" id="phone-dark"></div>
+<div class="shots" id="desktop"></div>
+
+<template id="topbar">
+  <div class="topbar">
+    <button class="icon-btn" aria-label="End session"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="meter"><span></span></div>
+    <svg class="bud" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="var(--brand-soft)"/><circle cx="20" cy="20" r="4" fill="var(--pg-beak)"/></svg>
+    <button class="icon-btn" aria-label="Report a mistake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4h11l-2.5 4.5L17 13H6"/></svg></button>
+  </div>
+</template>
+
+<template id="speaker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg></template>
+
+<!-- Screen 1: the title sits on the first card, over the note's first paragraph. -->
+<template id="first">
+  <div class="where" data-at="1"><div class="line"><p>New lesson</p><span>1 of 9</span></div></div>
+  <div class="card">
+    <h1>Hello and goodbye</h1>
+    <p>Good news first: Estonian is written the way it sounds. Each letter stands for one sound, and every letter is spoken, including the <b>h</b> in <i>aitäh</i> and <i>õhtu</i>. Once you know the letters, you can read any word aloud.</p>
+  </div>
+  <div class="foot"><button class="btn btn-accent">Continue</button></div>
+</template>
+
+<!-- A paragraph alone on its card is set one step larger. -->
+<template id="prose">
+  <div class="where" data-at="2"><div class="line"><h1>Hello and goodbye</h1><span>2 of 9</span></div></div>
+  <div class="card alone">
+    <p><b>Stress is always on the first syllable</b>: <i>TE-re</i>, <i>HOM-mi-kust</i>, <i>NÄ-ge-mist</i>. English moves stress around (<i>reCEPtion</i>, <i>HOStel</i>); Estonian never does, even in long words.</p>
+  </div>
+  <div class="foot"><button class="btn btn-quiet">Back</button><button class="btn btn-accent">Continue</button></div>
+</template>
+
+<!-- A table rides with the paragraph before it. -->
+<template id="table">
+  <div class="where" data-at="3"><div class="line"><h1>Hello and goodbye</h1><span>3 of 9</span></div></div>
+  <div class="card">
+    <p>Most letters are the Latin ones you know. Four vowels are new:</p>
+    <table>
+      <tr><td><b>ä</b></td><td>like the <i>a</i> in <i>cat</i></td><td><i>päev</i>, <i>aitäh</i></td></tr>
+      <tr><td><b>ö</b></td><td>the vowel of <i>bird</i> (no r), with rounded lips</td><td><i>öö</i></td></tr>
+      <tr><td><b>ü</b></td><td>say <i>ee</i> as in <i>see</i>, then round your lips as for <i>oo</i></td><td><i>üks</i></td></tr>
+      <tr><td><b>õ</b></td><td>no English match: say a short <i>o</i>, keep your tongue still and pull your lips flat into a smile</td><td><i>õhtu</i></td></tr>
+    </table>
+  </div>
+  <div class="foot"><button class="btn btn-quiet">Back</button><button class="btn btn-accent">Continue</button></div>
+</template>
+
+<!-- The word pairs ride with the sound note's last paragraph. -->
+<template id="sound">
+  <div class="where" data-at="8"><div class="line"><h1>Hello and goodbye</h1><span>8 of 9</span></div></div>
+  <div class="card">
+    <p><b>õ</b> vs <b>o</b>: for <i>o</i> your lips are round, for <i>õ</i> they are flat. <b>ü</b> vs <b>u</b>, <b>ö</b> vs <b>o</b>, <b>ä</b> vs <b>a</b>: the first sound of each pair is made further forward in the mouth.</p>
+    <ul class="pairs" data-pairs="kõrv|ear|korv|basket;tüli|quarrel|tuli|fire;süü|guilt|suu|mouth;köök|kitchen|kook|cake;vähe|few, little|vahe|difference"></ul>
+  </div>
+  <div class="foot"><button class="btn btn-quiet">Back</button><button class="btn btn-accent">Continue</button></div>
+</template>
+
+<template id="phrases">
+  <div class="where" data-at="9"><div class="line"><h1>Hello and goodbye</h1><span>9 of 9</span></div></div>
+  <div class="list">
+    <ul class="phrases" aria-label="Phrases" data-open="1" data-phrases="Tere!|Hello! / Hi!;Tere hommikust!|Good morning!;Tere päevast!|Good afternoon!;Tere õhtust!|Good evening!;Head ööd!|Good night!;Tere tulemast!|Welcome!;Minu nimi on Anna.|My name is Anna.;Ma olen Kanadast.|I'm from Canada.;Väga meeldiv!|Nice to meet you!;Head aega!|Goodbye!;Nägemist!|Bye! / See you!;Tšau!|Hi! / Bye! (casual)"></ul>
+  </div>
+  <div class="foot"><button class="btn btn-quiet">Back</button><button class="btn btn-accent">Practice these</button></div>
+</template>
+
+<script>
+// Builds each frame from the screen templates, so light, dark and desktop
+// show the same markup. Mockup only: nothing here plays audio.
+const SCREENS = 9;
+const tpl = (id) => document.getElementById(id).content.cloneNode(true);
+const speaker = () => { const s = document.createElement('span'); s.className = 'spk'; s.append(tpl('speaker')); return s; };
+const words = (et, en) => { const s = document.createElement('span'); s.innerHTML = '<span class="et"></span><span class="en"></span>'; s.children[0].textContent = et; s.children[1].textContent = en; return s; };
+
+function fill(root) {
+  root.querySelectorAll('[data-at]').forEach((where) => {
+    const bar = document.createElement('div');
+    bar.className = 'segments';
+    bar.setAttribute('aria-hidden', 'true');
+    for (let n = 1; n <= SCREENS; n += 1) {
+      const seg = document.createElement('i');
+      if (n <= Number(where.dataset.at)) seg.className = 'on';
+      bar.append(seg);
+    }
+    where.append(bar);
+  });
+  root.querySelectorAll('[data-pairs]').forEach((ul) => {
+    ul.dataset.pairs.split(';').forEach((pair) => {
+      const [a, aEn, b, bEn] = pair.split('|');
+      const li = document.createElement('li');
+      [[a, aEn], [b, bEn]].forEach(([et, en]) => {
+        const tile = document.createElement('button');
+        tile.className = 'tile';
+        tile.append(speaker(), words(et, en));
+        li.append(tile);
+      });
+      ul.append(li);
+    });
+  });
+  root.querySelectorAll('[data-phrases]').forEach((ul) => {
+    const open = Number(ul.dataset.open);
+    ul.dataset.phrases.split(';').forEach((phrase, i) => {
+      const [et, en] = phrase.split('|');
+      const li = document.createElement('li');
+      const row = document.createElement('button');
+      row.className = 'row';
+      row.append(speaker(), words(et, en));
+      li.append(row);
+      if (i === open) {
+        li.className = 'open playing';
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+        actions.innerHTML = '<button class="pill" aria-label="Play slowly">Slow</button><button class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4h11l-2.5 4.5L17 13H6"/></svg>Report a mistake</button>';
+        li.append(actions);
+      }
+      ul.append(li);
+    });
+  });
+}
+
+function shot(target, screen, caption, { theme = 'light', desktop = false } = {}) {
+  const figure = document.createElement('figure');
+  const frame = document.createElement('div');
+  frame.className = desktop ? 'frame desktop' : 'frame';
+  frame.dataset.theme = theme;
+  const column = document.createElement('div');
+  column.className = 'column';
+  column.append(tpl('topbar'), tpl(screen));
+  frame.append(column);
+  fill(frame);
+  const cap = document.createElement('figcaption');
+  cap.textContent = caption;
+  figure.append(frame, cap);
+  document.getElementById(target).append(figure);
+}
+
+shot('phone-light', 'first', '1 of 9 · title and first paragraph');
+shot('phone-light', 'prose', '2 of 9 · a paragraph alone');
+shot('phone-light', 'table', '3 of 9 · a paragraph with its table');
+shot('phone-light', 'sound', '8 of 9 · sound, with the word pairs');
+shot('phone-light', 'phrases', '9 of 9 · phrases, the second row was tapped');
+shot('phone-dark', 'first', '1 of 9 · dark', { theme: 'dark' });
+shot('phone-dark', 'table', '3 of 9 · dark', { theme: 'dark' });
+shot('phone-dark', 'sound', '8 of 9 · dark', { theme: 'dark' });
+shot('phone-dark', 'phrases', '9 of 9 · dark', { theme: 'dark' });
+shot('desktop', 'table', 'Desktop · the same card in the exercise column', { desktop: true });
+shot('desktop', 'phrases', 'Desktop · phrases', { desktop: true });
+</script>
+</body>
+</html>
