@@ -218,10 +218,11 @@ describe("an email sign-up with an invite cookie the invite route would not set"
     expect(await usersWith(email)).toEqual([]);
     expect(await usersWith(control)).toEqual([]);
     expect(await usesOf(LONG)).toBe(0);
+    expect(await usesOf(FULL)).toBe(0);
   });
 });
 
-describe("an invite cookie that stays valid", () => {
+describe("what the schema does not change", () => {
   it("a code request with a 64-character usable invite cookie is mailed once", async () => {
     await addInvite(FULL);
     expect((await send("stranger@example.com", [inviteCookie(FULL)])).status).toBe(200);

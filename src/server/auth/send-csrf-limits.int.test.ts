@@ -121,6 +121,7 @@ describe("a code request the send route's CSRF check refuses, with counters alre
     expect(answer).toEqual({ status: 403, body: INVALID_ORIGIN, headers: JSON_ONLY });
     // Exactly the six seeded rows and the burst row: no addr-min and no marker row.
     expect(await rows()).toEqual([...seeded, await burstRow()].sort());
+    expect((await burstRow())[1]).toBe(1);
     expect(sendMail).not.toHaveBeenCalled();
   });
 
@@ -172,5 +173,6 @@ describe("a code request the send route's CSRF check refuses, with counters alre
 
     expect(answer).toEqual({ status: 403, body: INVALID_ORIGIN, headers: JSON_ONLY });
     expect(await rows()).toEqual([[minute, 1, T0 + 60_000], await burstRow()].sort());
+    expect((await burstRow())[1]).toBe(1);
   });
 });
