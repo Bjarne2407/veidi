@@ -9,9 +9,13 @@ if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 // CI sets the commit; a local run may not. Tests read the same value through src/client/env.ts.
 process.env.NEXT_PUBLIC_COMMIT ??= "e2e";
 
-// Unlikely to clash with next dev (3000) or other worktrees' previews.
-const PORT = 8799;
 const CI = Boolean(process.env.CI);
+// The hosted job uses 8799. A local run goes through scripts/e2e.sh, which sets a per-worktree
+// E2E_PORT and holds a machine-wide lock. Loading the config without it (knip, --list) must not
+// throw, so the fallback is harmless and the web server command fails instead.
+const PORT = CI ? 8799 : Number(process.env.E2E_PORT) || 8799;
+const WRAPPER_CHECK =
+  CI || process.env.E2E_PORT ? "true" : `(echo "run e2e with bash scripts/e2e.sh" >&2 && exit 1)`;
 
 // The tests truncate every table of the database they run against.
 const databaseHost = URL.canParse(process.env.DATABASE_URL ?? "")
@@ -68,6 +72,7 @@ export default defineConfig({
   // Its output goes to a file so tests can read the logged mail.
   webServer: {
     command: [
+      WRAPPER_CHECK,
       "mkdir -p .wrangler",
       // Build output is kept apart from the preview's log and shown only when the build fails.
       `(pnpm exec opennextjs-cloudflare build > ${BUILD_LOG} 2>&1 || (cat ${BUILD_LOG} >&2 && exit 1))`,
@@ -75,7 +80,9 @@ export default defineConfig({
     ].join(" && "),
     url: `https://localhost:${PORT}/api/health`,
     ignoreHTTPSErrors: true,
-    reuseExistingServer: !CI,
+    // Never reuse a running server: it could be another worktree's build. scripts/e2e.sh gives
+    // each worktree its own port and takes the lock, so a server already on the port is an error.
+    reuseExistingServer: false,
     timeout: 300_000,
   },
 });
