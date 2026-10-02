@@ -14,13 +14,21 @@ export function RetentionSection() {
         </li>
         <li>Sign-in sessions: end 90 days after you last used Veidi.</li>
         <li>Sign-in codes: useless after 10 minutes.</li>
-        <li>Abuse counters (IP and email address): deleted after about an hour.</li>
+        <li>
+          Abuse counters hold a pseudonymized form of the email address and network, deleted within
+          two days.
+        </li>
         <li>Cloudflare request logs: deleted after 3 days.</li>
         <li>The invite cookie: expires after 7 days.</li>
         <li>
           Emails you send to hello@veidi.app: deleted once handled, at the latest after 12 months.
         </li>
         <li>Emails Brevo sent: its log is deleted after 1 month.</li>
+        <li>
+          If you ask for a code and never sign up: the code is deleted within about a day after it
+          expires, the abuse counter for your address within two days, and the email with the code
+          stays in Brevo&apos;s log for 1 month.
+        </li>
       </ul>
     </PrivacySection>
   );
