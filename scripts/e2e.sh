@@ -3,10 +3,20 @@
 # Lock: the directory e2e.lock in the common git directory (the same for every worktree), taken
 # with mkdir and holding the wrapper's pid and worktree path. A held lock is waited for (poll
 # every E2E_LOCK_POLL seconds, default 2; give up after E2E_LOCK_TIMEOUT seconds, default 2700).
-# A stale lock (dead pid, or no pid for 10 seconds) is removed under a second mkdir mutex,
-# e2e.lock.takeover, and the pid is read again inside it. Only the wrapper that made the lock
-# removes it, also when it ends on a signal, and only after its Playwright child and the web
-# server under it have ended.
+# A lock is held only if its pid is alive and that process is an e2e wrapper (its command, from
+# `ps -ww`, contains e2e.sh; -ww because the wrapper runs as `bash <worktree>/scripts/e2e.sh` and
+# a long worktree path can put e2e.sh past column 80). A live pid of another process, a reused
+# pid after a crash or reboot, is as stale as a dead one, and so is no pid for 10 seconds. A stale
+# lock is removed under a second mkdir mutex, e2e.lock.takeover, and the pid and its command are
+# read again inside it. The wrapper never signals a process it did not start.
+# A takeover directory more than 10 seconds old is a leftover of a killed wrapper (a takeover
+# lasts milliseconds): it is removed before the wrapper tries its own mkdir of the mutex.
+# A window stays: two wrappers that remove the same leftover at the same instant while a third
+# takes the lock could run two suites at once. That needs a killed wrapper's leftover and three
+# waiting runs within milliseconds, and it ends in a slow or red run, never in a status for a run
+# that did not pass.
+# Only the wrapper that made the lock removes it, also when it ends on a signal, and only after
+# its Playwright child and the web server under it have ended.
 # Port: E2E_PORT is 8800 + (cksum of the worktree's top-level path modulo 400), so 8800 to 9199.
 # Usage: e2e.sh [playwright arguments]
 set -euo pipefail
@@ -67,20 +77,30 @@ trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-# Looks at the lock. Returns 0 when it is held (its pid is alive, or it has no pid and is younger
-# than 10 seconds), 1 when it is stale, 2 when it is gone. Gone is not stale: removing a lock
-# that is already gone could remove one that another wrapper has just made.
+# Seconds since $1 was last modified; fails when it is gone.
+# GNU stat first: BSD stat rejects -c, while GNU `stat -f` means something else.
+age() {
+  local mtime
+  mtime=$(stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null) || return 1
+  echo $(($(date +%s) - mtime))
+}
+
+# Looks at the lock. Returns 0 when it is held (its pid is alive and is an e2e wrapper, or it has
+# no pid and is younger than 10 seconds), 1 when it is stale, 2 when it is gone. Gone is not
+# stale: removing a lock that is already gone could remove one that another wrapper has just made.
 lock_held() {
-  local pid="" mtime
+  local pid="" secs
   [ -d "$lock" ] || return 2
   if [ -f "$lock/pid" ]; then pid=$(cat "$lock/pid" 2>/dev/null || true); fi
   if [ -n "$pid" ]; then
     kill -0 "$pid" 2>/dev/null || return 1
-    return 0
+    case $(ps -ww -o command= -p "$pid" 2>/dev/null || true) in
+      *e2e.sh*) return 0 ;;
+      *) return 1 ;;
+    esac
   fi
-  # GNU stat first: BSD stat rejects -c, while GNU `stat -f` means something else.
-  mtime=$(stat -c %Y "$lock" 2>/dev/null || stat -f %m "$lock" 2>/dev/null) || return 2
-  [ $(($(date +%s) - mtime)) -lt 10 ] || return 1
+  secs=$(age "$lock") || return 2
+  [ "$secs" -lt 10 ] || return 1
   return 0
 }
 
@@ -99,7 +119,9 @@ nap() {
 
 check_timeout() {
   if [ "$SECONDS" -ge "$timeout" ]; then
-    echo "e2e not run: waited ${timeout}s for the lock held by $(holder) ($lock)." >&2
+    local extra=""
+    if [ -d "$takeover" ]; then extra=" and the takeover directory $takeover"; fi
+    echo "e2e not run: waited ${timeout}s for the lock held by $(holder) ($lock)$extra." >&2
     exit 1
   fi
 }
@@ -130,7 +152,10 @@ while :; do
     nap
     continue
   fi
-  # Stale. Look again under the mutex; whoever loses the mkdir just polls again.
+  # Stale. A leftover takeover directory goes first. Look again under the mutex; whoever loses
+  # the mkdir just polls again.
+  secs=$(age "$takeover") || secs=0
+  if [ "$secs" -gt 10 ]; then rm -rf "$takeover"; fi
   if mkdir "$takeover" 2>/dev/null; then
     took=1
     state=0

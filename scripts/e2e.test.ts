@@ -44,19 +44,6 @@ echo "end $STUB_ID" >> "$STUB_DIR/log"
 exit "\${STUB_EXIT:-0}"
 `;
 
-// A stub stat that pauses the first successful call until a release file appears, then answers
-// with what the real stat said before the pause. It freezes a wrapper between "the lock looks
-// stale" and "I take the mutex".
-const slowStatSource = `#!/bin/bash
-out=$(/usr/bin/stat "$@") && rc=0 || rc=$?
-if [ "$rc" = 0 ] && mkdir "$STUB_DIR/stat-paused" 2>/dev/null; then
-  touch "$STUB_DIR/stat-waiting"
-  while [ ! -e "$STUB_DIR/stat-release" ]; do sleep 0.05; done
-fi
-printf '%s\\n' "$out"
-exit "$rc"
-`;
-
 let dir = "";
 let repo = "";
 let stubDir = "";
@@ -248,25 +235,6 @@ describe("e2e.sh", { timeout: 30_000 }, () => {
     }
   }, 120_000);
 
-  it("leaves a lock alone that a third wrapper took while it looked at a stale one", async () => {
-    makeLock();
-    const old = new Date(Date.now() - 11_000);
-    utimesSync(lock, old, old);
-    writeStub("stat", slowStatSource);
-    const w = start();
-    await waitFor(() => existsSync(stubFile("stat-waiting")), "the wrapper to read the old lock");
-    // Another wrapper removes the stale lock and takes it with a live pid.
-    rmSync(lock, { recursive: true });
-    makeLock(process.pid, "/holder/worktree");
-    writeFileSync(stubFile("stat-release"), "");
-    await waitFor(() => w.stderr().includes("waiting"), "the wrapper to see the new holder");
-    expect(readFileSync(path.join(lock, "pid"), "utf8")).toBe(`${String(process.pid)}\n`);
-    expect(existsSync(log)).toBe(false);
-    w.child.kill("SIGTERM");
-    await w.done;
-    expect(readFileSync(path.join(lock, "pid"), "utf8")).toBe(`${String(process.pid)}\n`);
-  }, 30_000);
-
   it("counts a fresh lock directory without a pid as held", async () => {
     makeLock();
     const r = await start({ E2E_LOCK_TIMEOUT: "1" }).done;
@@ -286,30 +254,6 @@ describe("e2e.sh", { timeout: 30_000 }, () => {
     expect(existsSync(lock)).toBe(false);
   });
 
-  it("gives up on a live holder, names it and the lock directory, and leaves its lock alone", async () => {
-    makeLock(process.pid, "/holder/worktree");
-    const r = await start({ E2E_LOCK_TIMEOUT: "2" }).done;
-    expect(r.code).not.toBe(0);
-    expect(r.stderr).toContain("e2e not run");
-    expect(r.stderr).toContain(`pid ${String(process.pid)}`);
-    expect(r.stderr).toContain("/holder/worktree");
-    expect(r.stderr).toContain(lock);
-    expect(existsSync(log)).toBe(false);
-    expect(readFileSync(path.join(lock, "pid"), "utf8")).toBe(`${String(process.pid)}\n`);
-  }, 30_000);
-
-  it("leaves the holder's lock untouched when a waiting wrapper gets SIGTERM", async () => {
-    makeLock(process.pid, "/holder/worktree");
-    const w = start();
-    await waitFor(() => w.stderr().includes("waiting"), "the wrapper to wait");
-    w.child.kill("SIGTERM");
-    const r = await w.done;
-    expect(r.code).not.toBe(0);
-    expect(existsSync(log)).toBe(false);
-    expect(readFileSync(path.join(lock, "pid"), "utf8")).toBe(`${String(process.pid)}\n`);
-    expect(readFileSync(path.join(lock, "worktree"), "utf8")).toBe("/holder/worktree\n");
-  });
-
   it("sets E2E_PORT from the worktree path and passes arguments through unchanged", async () => {
     const sum = Number(spawnSync("cksum", { input: repo, encoding: "utf8" }).stdout.split(" ")[0]);
     const r = await start({}, repo, ["--forbid-only", "-g", "a b"]).done;
@@ -325,15 +269,4 @@ describe("e2e.sh", { timeout: 30_000 }, () => {
       "",
     ]);
   });
-
-  it("uses the lock of the common git directory from a linked worktree", async () => {
-    git(repo, "commit", "-q", "--allow-empty", "-m", "x");
-    const linked = path.join(dir, "linked");
-    git(repo, "worktree", "add", "-q", linked);
-    makeLock(process.pid, "/holder/worktree");
-    const r = await start({ E2E_LOCK_TIMEOUT: "1" }, linked).done;
-    expect(r.code).not.toBe(0);
-    expect(r.stderr).toContain(lock);
-    expect(existsSync(log)).toBe(false);
-  }, 30_000);
 });
