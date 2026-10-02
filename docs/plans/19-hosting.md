@@ -20,7 +20,7 @@ yet.
       is HTTPS-only (HSTS preload), which Cloudflare serves anyway. Check
       the price and steps in Cloudflare's current Registrar docs.
       Done 2026-10-01, expires 2027-10-01.
-- [x] Brevo first (A6): sign up as early as possible, new accounts can need a
+- [ ] Brevo first (A6): sign up as early as possible, new accounts can need a
       manual activation. Then veidi.app as sender domain, DKIM records in
       Cloudflare DNS, domain verified, API key. Login doesn't work before the
       domain is verified. Settings: transactional log retention 1 month,
@@ -33,6 +33,7 @@ yet.
       could not be switched on; with the consent feature on and the code's
       `contactPixelTrackingConsent: false`, Brevo's help says it tracks
       neither opens nor clicks. The support request was not sent (Bjarne).
+      Open: the raw headers of one mail, to see that no pixel is in it.
 - [x] Cloudflare: Workers enabled on the account that holds veidi.app, the
       GitHub repo connected (Workers Builds).
       Done 2026-10-01: Worker `veidi`, branch `production`, builds for
@@ -206,7 +207,7 @@ The gate, checked from outside with curl and openssl:
 | Cloudflare injections on `/impressum` | none (no analytics beacon, no email obfuscation), no cookie on `/` |
 | `veidi.bjarne-0004.workers.dev` | 404 |
 | Guest sign-in without an invite | 403 `signup_closed` |
-| Worker size | 21.7 MiB of 64 MiB (dry run on `25b0794`) |
+| Worker size | 21.7 MiB of 64 MiB (dry run before the release, on `25b0794`) |
 
 Seen by Bjarne, reported as fine, no figures recorded here: the login mail
 from hello@veidi.app (it arrived, he signed up with its code), CPU per
