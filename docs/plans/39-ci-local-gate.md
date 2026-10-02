@@ -654,3 +654,11 @@ together, shows at the end-of-run gate or the release run, not on the PR.
 7. `docs(harness): skills, commands and decisions B5, A16, B10 for the local gate`
 
 PR title: `build(harness): local merge gate with proof, hosted ci on demand`.
+
+## Proof
+
+Post-merge proof for "Done when" (a), 2026-10-02: this section reached
+`main` through the throwaway PR from `pr/39-gate-proof`, merged by
+`scripts/merge-when-green.sh` on its `local-gate` status (docs class), with
+no hosted run for the PR or for its push to `main`. The hosted run for (b)
+was dispatched once on `main`'s tip after #122 merged.
