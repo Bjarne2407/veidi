@@ -161,3 +161,11 @@ if (
 ) {
   deny("Only scripts/release.sh and the orchestrator start the hosted workflow (B10).");
 }
+
+// Only the orchestrator merges, from the main checkout (B5). A lead that merges
+// its own PR skips the review and the orchestrator's one-at-a-time order.
+const runsMergeScript =
+  /^(?:(?:\w+=\S*|then|do|else)\s+)*(?:(?:ba|z)?sh\s+(?:-\S+\s+)*)?\S*merge-when-green\.sh(?=[\s"']|$)/;
+if (git(["branch", "--show-current"], cwd) !== "main" && some((s) => runsMergeScript.test(s))) {
+  deny("Only the orchestrator merges, from the main checkout (B5).");
+}
