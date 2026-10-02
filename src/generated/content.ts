@@ -3150,6 +3150,54 @@ export const content = {
                 "tulema",
                 "homme"
               ]
+            },
+            {
+              "id": "c04-1-08",
+              "et": "Ta on tubli, ta ärkab vara ja töötab.",
+              "en": "He / She is hard-working, wakes up early and works.",
+              "note": "tubli praises effort, as in Sa oled väga tubli from unit 2.",
+              "alt": [
+                "Tema on tubli, ta ärkab vara ja töötab.",
+                "Ta on tubli, tema ärkab vara ja töötab.",
+                "Tema on tubli, tema ärkab vara ja töötab."
+              ],
+              "cloze": "tubli",
+              "hint": "hard-working, doing well",
+              "tags": [
+                "g:verb-present-regular",
+                "t:daily-routine"
+              ],
+              "words": [
+                "tema",
+                "olema",
+                "tubli",
+                "ärkama",
+                "vara",
+                "ja",
+                "töötama"
+              ]
+            },
+            {
+              "id": "c04-1-09",
+              "et": "Vabandust, mul on vale number.",
+              "en": "Sorry, I have the wrong number.",
+              "note": "A chunk. mul on = I have; having is explained in unit 9. For when you called or wrote down the wrong phone number.",
+              "alt": [
+                "Vabandust, minul on vale number."
+              ],
+              "cloze": "vale",
+              "hint": "wrong",
+              "tags": [
+                "g:olema-present",
+                "t:personal-data"
+              ],
+              "words": [
+                "vabandust",
+                "mina",
+                "olema",
+                "vale",
+                "number"
+              ]
             }
           ],
           "shadow": [
@@ -3399,6 +3447,56 @@ export const content = {
                 "minema",
                 "välja"
               ]
+            },
+            {
+              "id": "c04-2-05",
+              "et": "See ei ole vale, see on õige.",
+              "en": "That isn't wrong, it's right.",
+              "note": "ei ole is the no-form of on. vale and õige are wrong and right from unit 3.",
+              "alt": [
+                "See pole vale, see on õige."
+              ],
+              "strict": true,
+              "cloze": "ole",
+              "hint": "be (after ei)",
+              "tags": [
+                "g:negation",
+                "t:not-understanding"
+              ],
+              "words": [
+                "see",
+                "ei",
+                "olema",
+                "vale",
+                "õige"
+              ]
+            },
+            {
+              "id": "c04-2-06",
+              "et": "Kuhu nad lähevad? Me ei tea.",
+              "en": "Where are they going? We don't know.",
+              "note": "kuhu asks where to. ei tea is the same for every person: ma ei tea, me ei tea.",
+              "alt": [
+                "Kuhu nemad lähevad? Me ei tea.",
+                "Kuhu nad lähevad? Meie ei tea.",
+                "Kuhu nemad lähevad? Meie ei tea."
+              ],
+              "cloze": "Kuhu",
+              "hint": "where to",
+              "tags": [
+                "g:irregular-verb-forms",
+                "g:negation",
+                "g:questions",
+                "t:daily-routine"
+              ],
+              "words": [
+                "kuhu",
+                "nemad",
+                "minema",
+                "meie",
+                "ei",
+                "teadma"
+              ]
             }
           ],
           "shadow": [
@@ -3548,6 +3646,7 @@ export const content = {
               "id": "c04-3-06",
               "et": "Vaata, buss tuleb!",
               "en": "Look, the bus is coming! (to a friend)",
+              "note": "Forms: buss, bussi, bussi.",
               "strict": true,
               "cloze": "Vaata",
               "hint": "look! (one friend)",
@@ -3613,6 +3712,70 @@ export const content = {
                 "kodu",
                 "ja",
                 "puhkama"
+              ]
+            },
+            {
+              "id": "c04-3-10",
+              "et": "Tutvuge, see on Lucas. Ta on hispaanlane.",
+              "en": "Let me introduce you: this is Lucas. He's Spanish. (to several, or polite)",
+              "note": "Literally: get acquainted! Tutvuge is the command of tutvuma, the verb in Meeldiv tutvuda from unit 2.",
+              "alt": [
+                "Tutvuge, see on Lucas. Tema on hispaanlane."
+              ],
+              "strict": true,
+              "cloze": "Tutvuge",
+              "hint": "get acquainted! (polite)",
+              "tags": [
+                "g:imperative",
+                "t:social"
+              ],
+              "words": [
+                "tutvuma",
+                "see",
+                "olema",
+                "tema",
+                "hispaanlane"
+              ]
+            },
+            {
+              "id": "c04-3-11",
+              "et": "Selge, tulge sisse!",
+              "en": "Got it, come in! (polite, or to several)",
+              "note": "On its own, Selge means got it or I see. Literally: clear, as in Kas kõik on selge? from unit 3.",
+              "cloze": "Selge",
+              "hint": "got it (literally: clear)",
+              "tags": [
+                "g:imperative",
+                "t:social"
+              ],
+              "words": [
+                "selge",
+                "tulema",
+                "sisse"
+              ]
+            },
+            {
+              "id": "c04-3-12",
+              "et": "Tule siia, mul on kõik valmis.",
+              "en": "Come here, I have everything ready. (to a friend)",
+              "note": "A chunk. mul on = I have; having is explained in unit 9.",
+              "alt": [
+                "Tule siia, minul on kõik valmis."
+              ],
+              "cloze": "kõik",
+              "hint": "everything",
+              "tags": [
+                "g:imperative",
+                "g:olema-present",
+                "t:daily-routine"
+              ],
+              "words": [
+                "tulema",
+                "siia",
+                "mina",
+                "olema",
+                "kõik",
+                "valmis"
               ]
             }
           ],
@@ -13471,6 +13634,7 @@ export const audio = {
   "Kotid on seal.": "/audio/116c437f8bbd.m4a",
   "Kotid on suured ja rasked.": "/audio/981011efa3b9.m4a",
   "Kott on tooli kõrval.": "/audio/c8177921cab5.m4a",
+  "Kuhu nad lähevad? Me ei tea.": "/audio/02e74da2704c.m4a",
   "Kuhu sa lähed?": "/audio/770ae13d67dc.m4a",
   "Kuhu sa lähed? Ma lähen koju.": "/audio/3914b5dba535.m4a",
   "Kui palju see maksab?": "/audio/e0bd2516e6e2.m4a",
@@ -13773,6 +13937,7 @@ export const audio = {
   "Sa räägid hästi eesti keelt.": "/audio/7e6ab4a4ea52.m4a",
   "Sajab lund.": "/audio/a9c1b36f8d19.m4a",
   "Sajab vihma.": "/audio/e8e0276be558.m4a",
+  "See ei ole vale, see on õige.": "/audio/50cab19a8758.m4a",
   "See film meeldib mulle väga.": "/audio/b5ad5206079f.m4a",
   "See jope on soe.": "/audio/59ae19d9a220.m4a",
   "See kott maksab kolmkümmend eurot.": "/audio/44f3f37cee30.m4a",
@@ -13794,6 +13959,7 @@ export const audio = {
   "See on sinine.": "/audio/e917a9aa4687.m4a",
   "See on sõnaraamat.": "/audio/76f8c66bb137.m4a",
   "See on väike, aga hea.": "/audio/d0a2e297d43c.m4a",
+  "Selge, tulge sisse!": "/audio/a1b70e00b44a.m4a",
   "Siin on soe ja päike paistab.": "/audio/c57e3dd58f34.m4a",
   "Siin või kaasa?": "/audio/9ec84657052d.m4a",
   "Siin või kaasa? Kaasa, palun.": "/audio/0f7ed0db840f.m4a",
@@ -13818,6 +13984,7 @@ export const audio = {
   "Ta on noor.": "/audio/382a1a613c28.m4a",
   "Ta on pikk.": "/audio/0846ae915776.m4a",
   "Ta on pärit Iirimaalt.": "/audio/d70dab4c6ddb.m4a",
+  "Ta on tubli, ta ärkab vara ja töötab.": "/audio/49e5a0dc808d.m4a",
   "Ta on täna haige.": "/audio/cdafec32aeab.m4a",
   "Ta on õpetaja.": "/audio/7462849caf76.m4a",
   "Ta oskab hästi laulda.": "/audio/6ea550b184ac.m4a",
@@ -13851,12 +14018,14 @@ export const audio = {
   "Tule minuga!": "/audio/4b8396e2428a.m4a",
   "Tule siia!": "/audio/797f7b83a920.m4a",
   "Tule siia! Ma tulen kohe.": "/audio/e4d2adaef880.m4a",
+  "Tule siia, mul on kõik valmis.": "/audio/dbbc642dc568.m4a",
   "Tule sööma!": "/audio/76e5bda98d11.m4a",
   "Tule tuppa!": "/audio/eb1e68b53c62.m4a",
   "Tule tuppa! Pane piim külmkappi.": "/audio/f7f984c1a7c7.m4a",
   "Tulge sisse!": "/audio/3faa771f7337.m4a",
   "Tulge sisse! Palun istuge.": "/audio/63778013b5e0.m4a",
   "Tund lõpeb kell pool kaks.": "/audio/8b9fac783c82.m4a",
+  "Tutvuge, see on Lucas. Ta on hispaanlane.": "/audio/f135d45fdc34.m4a",
   "Täna hommikul jõin ma kaks tassi kohvi.": "/audio/d1b1398ef642.m4a",
   "Täna hommikul ärkasin ma kell kuus.": "/audio/c7024cd5a161.m4a",
   "Täna on Eesti Vabariigi aastapäev.": "/audio/2859ab290e2b.m4a",
@@ -13877,6 +14046,7 @@ export const audio = {
   "Vabandust!": "/audio/4ab7e48c327c.m4a",
   "Vabandust! Pole probleemi.": "/audio/1e158e8a2a17.m4a",
   "Vabandust, ma ei saa aru. Palun korrake.": "/audio/fefd8473ba6b.m4a",
+  "Vabandust, mul on vale number.": "/audio/5303d9cabf4d.m4a",
   "Vabandust, mul pole aega.": "/audio/d7a4702a9847.m4a",
   "Vabariigi aastapäev on kahekümne neljandal veebruaril.": "/audio/3cc7267b41a2.m4a",
   "Valge särk on liiga väike.": "/audio/2533839cb08f.m4a",
