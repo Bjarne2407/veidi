@@ -66,6 +66,30 @@ function checkItem(item: Item, tags: Set<string>, seen: Seen, err: Err) {
   }
 }
 
+// The only tags a grammar or sound note may use (audit R31): the page renders
+// these fields as HTML. The list binds stage C9: a tag C9 needs is added
+// here by C9 or escalated.
+const HTML_TAGS = ["b", "i", "p", "table", "tr", "td"];
+const PLAIN_TAGS = HTML_TAGS.flatMap((tag) => [`<${tag}>`, `</${tag}>`]);
+const NAMED_TAG_MAX = 24;
+
+// How an error line names a refused "<": up to the first whitespace or
+// through the first ">", cut when long.
+function nameTag(rest: string): string {
+  const named = /^<[^\s>]*>?/.exec(rest)?.[0] ?? "<";
+  return named.length > NAMED_TAG_MAX ? `${named.slice(0, NAMED_TAG_MAX)}...` : named;
+}
+
+// No parser: every "<" must begin one of the twelve exact strings, so no
+// attribute, no other tag and no other spelling of a tag gets through.
+function checkHtml(where: string, field: string, html: string, err: Err) {
+  for (let at = html.indexOf("<"); at !== -1; at = html.indexOf("<", at + 1)) {
+    if (PLAIN_TAGS.some((tag) => html.startsWith(tag, at))) continue;
+    const named = nameTag(html.slice(at));
+    err(where, `${field}: '${named}' is not one of the plain tags ${HTML_TAGS.join(", ")}`);
+  }
+}
+
 function checkUnit(name: string, unit: Unit, tags: Set<string>, seen: Seen): string[] {
   const errors: string[] = [];
   const err = (where: string, msg: string) => errors.push(`${name} / ${where}: ${msg}`);
@@ -77,6 +101,8 @@ function checkUnit(name: string, unit: Unit, tags: Set<string>, seen: Seen): str
   for (const lesson of unit.lessons) {
     if (seen.lessons.has(lesson.id)) err(lesson.id, "duplicate lesson id");
     seen.lessons.add(lesson.id);
+    checkHtml(lesson.id, "grammar", lesson.grammar, err);
+    if (lesson.sound) checkHtml(lesson.id, "sound.note", lesson.sound.note, err);
     for (const pair of lesson.sound?.pairs ?? []) {
       if (!tags.has(pair.tag)) err(lesson.id, `sound pair has unknown tag ${pair.tag}`);
     }
