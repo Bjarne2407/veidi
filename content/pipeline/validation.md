@@ -526,6 +526,50 @@ Blocking: 0
 
 - none
 
+### C9 (unit 10 recycling, health, three forms)
+
+2026-10-02 · one fresh session that saw `docs/content.md`, `curriculum.md`, `tags.json`, `unit-10.json` with its diff against `ced1d36`, the items of units 1 to 9 that first teach the words used, both morphology runs (saved outputs and a rerun), and an independent back-translation made without the English.
+
+Morphology
+
+- none · unit 10 · `check.py` and `check.py --forms-units 10-10` both exit 0: 0 unknown forms, 0 `words` entries that are not a base form or not in the item, 0 triples that differ from Vabamorf, 0 nouns without a triple in their first live item. Rerun in this session, output identical to the saved outputs.
+- none · 20 triples · checked by hand, all are the right base, genitive singular and partitive singular: kala, külm, nälg, meel, šokolaad, sügis, talv, viga, pea, kõht, jalg, palavik, kahju, paranemine, ilm, vihm, lumi, päike, kraad, suvi.
+- none · 20 triples · each sits on the noun's first live item in course order. None of the 20 nouns appears in units 1 to 9. `talv` and `sügis` have theirs in u10-2 (`c10-3-14`, `c10-3-13`), ahead of the u10-3 items. No noun with a triple is shared between u10-4 and u10-3, so the result holds whichever of the two lessons is played first.
+- none · seven new items · they bring no noun that is new to the course, so none of them needs a triple.
+
+Sequencing
+
+- none · `c10-1-16` · -le on a noun is this lesson's grammar, `maal` is from `c09-2-09`, da-infinitive after `meeldib` is this lesson's grammar.
+- none · `c10-1-17` · `see` plus adjective plus noun in the base form, as in `c10-1-14` and unit 5.
+- none · `c10-2-16` · `mul on` (unit 9), `seinal` (`c09-1-04`), genitive before a noun (unit 8), `oma` (units 8 and 9).
+- minor · `c10-4-01` · `päevas` is a new use of the -s ending, a rate (per day), not a place. Time expressions with cases are unit 11. The note glosses it ("päevas = in a day"), so the item is learnable, but the note doesn't say this is the -s form of `päev`.
+- none · `c10-4-01` · `Võtke` is the -ke command from u04-3, `rohtu` is known from `c09-4-02`, number plus partitive is unit 6, `kord` is known from `c01-3-01` with its triple kord, korra, korda.
+- none · `c10-4-02` · `mida` (unit 6), regular present of `ütlema`, same question order as `c10-1-09`.
+- none · `c10-3-16` · number plus partitive is unit 6, `null` from `c03-3-01`, `täpselt` from unit 6.
+- none · seven new items · all tags exist in `tags.json` and fit. All `words` are base forms of words in the sentence.
+
+Back-translation
+
+- none · seven new items · all seven independent translations match the `en`. The translator read `see` in `c10-1-17` as this or that, and `lemmikloom` in `c10-2-16` as pet first, favourite animal second. Both `en` lines take the first reading.
+
+English-speaker fit
+
+- minor · `c10-1-10` · the note now reads "The fish stays in its base form. Forms: kala, kala, kala." With three identical forms the learner can't see that the base form was chosen, and nothing says the three are the same on purpose.
+- minor · `c10-1-15`, `c10-3-05`, `c10-3-06`, `c10-3-09` · the note gives a pair and then the triple with the same forms again, for example "vihm, vihma. Forms: vihm, vihma, vihma." Correct, but said twice.
+- minor · `c10-2-15` · the only note is "Forms: paranemine, paranemise, paranemist." It brings in the base word `paranemine` without a gloss and doesn't say that `Paranemist!` is the third form.
+- minor · `c10-1-17`, `c10-2-16`, `c10-2-17` · Mul/Mulle items that are not strict, the same pattern as the existing finding in this unit's English-speaker fit section. I did not check what `strict` changes for the learner.
+- judgement · `c10-2-16` · a plain having sentence ("Mul on seinal … pilt") placed in the lesson that teaches `mul on` as a feeling ("Mul on külm"). It carries no unit 10 grammar tag. A learner may be unsure which reading of `mul on` the lesson is about.
+- none · seven new items · notes are in English and correct, cloze and hint fit, and no note contradicts its lesson's grammar text. The "Forms:" label is introduced in `c01-1-02`.
+- none · `grep -ri "bjarne\|german\|saksa\|hamburg" content/` hits only lines in validation.md that quote this command.
+
+Naturalness
+
+- judgement · `c10-4-01` · bare `rohtu` with the English "the medicine". The back-translator calls the sentence natural, and adds that a doctor pointing at one prescription would often say `seda rohtu`, and that `ravim` is the more formal word. I can't judge how strongly a native would expect `seda` here.
+- none · `c10-4-02` · natural per the back-translator. In a real exchange after a visit the past tense is more frequent, and the past is unit 12.
+- none · `c10-1-16`, `c10-1-17`, `c10-2-16`, `c10-2-17`, `c10-3-16` · the back-translator found nothing grammatical but odd, and neither did I.
+
+Blocking: 0
+
 ## Unit 11 · Time, days and dates
 
 ### Morphology
