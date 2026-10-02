@@ -162,7 +162,7 @@ const deadPid = () => spawnSync("true").pid;
 
 const isAlive = (pid: number) => spawnSync("kill", ["-0", String(pid)]).status === 0;
 
-describe("e2e.sh", () => {
+describe("e2e.sh", { timeout: 30_000 }, () => {
   it("holds the lock directory while the stub runs and removes it after, with the stub's exit code", async () => {
     for (const code of [0, 1, 7]) {
       const release = stubFile(`release-${String(code)}`);

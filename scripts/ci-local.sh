@@ -14,8 +14,8 @@ step() {
 step pnpm format:check
 step pnpm lint
 step pnpm typecheck
-step pnpm exec vitest run --project unit --project ui --coverage
-step pnpm test:int
+step pnpm exec vitest run --project unit --project ui --coverage --allowOnly=false
+step pnpm test:int --allowOnly=false
 step pnpm knip
 step pnpm run --if-present content:check
 step pnpm db:check
