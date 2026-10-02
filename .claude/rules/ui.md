@@ -12,6 +12,9 @@ paths:
   disagree, the HTML wins. Never edit anything under `docs/design/`.
   The new lesson screen is the exception (UX8): its reference is
   `docs/plans/44-lesson-intro-mockup.html`.
+  The admin is the other exception (UX9): its reference is
+  `docs/plans/45-admin-dashboard-mockup.html`, it may be 1280 px wide, and
+  its tables have a hairline between rows.
 - Tokens only: `bg-paper-2`, `text-ink-2`, `bg-brand`… (lint rejects
   arbitrary colours). Brand is `--brand*`; shadcn keeps `--accent`.
 - Correct is cornflower, never green. Sentence case. No drop shadows except
