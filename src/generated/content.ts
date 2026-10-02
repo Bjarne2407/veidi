@@ -1955,7 +1955,7 @@ export const content = {
               "id": "c03-1-03",
               "et": "Ei, ma olen hispaanlane.",
               "en": "No, I'm Spanish.",
-              "note": "The easy no: ei, then the right answer.",
+              "note": "The easy no: ei, then the right answer. Forms: hispaanlane, hispaanlase, hispaanlast.",
               "cloze": "hispaanlane",
               "hint": "a Spaniard",
               "tags": [
@@ -2043,6 +2043,7 @@ export const content = {
               "id": "u06-2-06",
               "et": "Kas see on sinu telefon?",
               "en": "Is this your phone? (to a friend)",
+              "note": "Forms: telefon, telefoni, telefoni.",
               "cloze": "sinu",
               "hint": "your (one friend)",
               "tags": [
@@ -2062,6 +2063,7 @@ export const content = {
               "id": "u06-4-06",
               "et": "Kas see on teie kott?",
               "en": "Is this your bag? (polite)",
+              "note": "Forms: kott, koti, kotti.",
               "cloze": "teie",
               "hint": "your (polite)",
               "tags": [
@@ -2213,6 +2215,7 @@ export const content = {
               "id": "c03-2-01",
               "et": "See on minu kolleeg Ahmed.",
               "en": "That's my colleague Ahmed.",
+              "note": "Forms: kolleeg, kolleegi, kolleegi.",
               "cloze": "kolleeg",
               "hint": "colleague",
               "tags": [
@@ -2246,6 +2249,7 @@ export const content = {
               "id": "c03-2-02",
               "et": "See on sõnaraamat.",
               "en": "It's a dictionary.",
+              "note": "Forms: sõnaraamat, sõnaraamatu, sõnaraamatut.",
               "cloze": "sõnaraamat",
               "hint": "dictionary",
               "tags": [
@@ -2262,6 +2266,7 @@ export const content = {
               "id": "c03-2-03",
               "et": "Kus on tualett?",
               "en": "Where is the restroom?",
+              "note": "Forms: tualett, tualeti, tualetti.",
               "cloze": "Kus",
               "hint": "where",
               "tags": [
@@ -2315,7 +2320,7 @@ export const content = {
               "id": "c03-2-06",
               "et": "Ma olen kodus.",
               "en": "I'm at home.",
-              "note": "A chunk. kodus = at home.",
+              "note": "A chunk. kodus = at home. Forms: kodu, kodu, kodu.",
               "cloze": "kodus",
               "hint": "at home",
               "tags": [
@@ -2332,6 +2337,7 @@ export const content = {
               "id": "c03-2-07",
               "et": "Millal on eksam?",
               "en": "When is the exam?",
+              "note": "Forms: eksam, eksami, eksamit.",
               "cloze": "Millal",
               "hint": "when",
               "tags": [
@@ -2385,7 +2391,7 @@ export const content = {
               "id": "u05-2-08",
               "et": "Mis su telefoninumber on?",
               "en": "What's your phone number? (to a friend)",
-              "note": "su is the short spoken form of sinu.",
+              "note": "su is the short spoken form of sinu. Forms: telefoninumber, telefoninumbri, telefoninumbrit.",
               "alt": [
                 "Mis sinu telefoninumber on?"
               ],
@@ -2477,6 +2483,70 @@ export const content = {
                 "üks",
                 "kaks",
                 "kolm"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c03-3-06",
+              "et": "Mul on üks väga lahke kolleeg.",
+              "en": "I have one very kind colleague.",
+              "note": "A chunk. mul on = I have; having is explained in unit 9.",
+              "alt": [
+                "Minul on üks väga lahke kolleeg."
+              ],
+              "cloze": "üks",
+              "hint": "one",
+              "tags": [
+                "t:numbers-prices",
+                "t:work-study",
+                "g:olema-present"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "üks",
+                "väga",
+                "lahke",
+                "kolleeg"
+              ]
+            },
+            {
+              "id": "c03-3-07",
+              "et": "Üks ja üks on kaks.",
+              "en": "One and one is two.",
+              "cloze": "kaks",
+              "hint": "two",
+              "tags": [
+                "t:numbers-prices",
+                "g:olema-present"
+              ],
+              "words": [
+                "üks",
+                "ja",
+                "olema",
+                "kaks"
+              ]
+            },
+            {
+              "id": "c03-3-08",
+              "et": "Mul on number kolm.",
+              "en": "I have number three.",
+              "note": "A chunk with mul on, I have (unit 9). Here it is your number on a team list or in a line. Forms: number, numbri, numbrit.",
+              "alt": [
+                "Minul on number kolm."
+              ],
+              "cloze": "kolm",
+              "hint": "three",
+              "tags": [
+                "t:numbers-prices",
+                "t:personal-data",
+                "g:olema-present"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "number",
+                "kolm"
               ]
             },
             {
@@ -2494,6 +2564,24 @@ export const content = {
                 "neli",
                 "viis",
                 "kuus"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c03-3-09",
+              "et": "Kes on number neli?",
+              "en": "Who is number four?",
+              "cloze": "neli",
+              "hint": "four",
+              "tags": [
+                "g:questions",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "kes",
+                "olema",
+                "number",
+                "neli"
               ]
             },
             {
@@ -2547,13 +2635,39 @@ export const content = {
                 "üheksa",
                 "kolm",
                 "neli"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c03-3-10",
+              "et": "Minu number on viis neli null üheksa.",
+              "en": "My number is 5409.",
+              "note": "Say a phone number one digit at a time.",
+              "alt": [
+                "Mu number on viis neli null üheksa."
+              ],
+              "cloze": "null",
+              "hint": "zero",
+              "tags": [
+                "t:personal-data",
+                "t:numbers-prices",
+                "g:olema-present"
+              ],
+              "words": [
+                "mina",
+                "number",
+                "olema",
+                "viis",
+                "neli",
+                "null",
+                "üheksa"
               ]
             },
             {
               "id": "c03-3-02",
               "et": "Ta on kuus aastat vana.",
               "en": "He / She is six years old.",
-              "note": "A chunk. After a number, aasta (year) becomes aastat; unit 6 explains why.",
+              "note": "A chunk. After a number, aasta (year) becomes aastat; unit 6 explains why. Forms: aasta, aasta, aastat.",
               "strict": true,
               "cloze": "kuus",
               "hint": "six",
@@ -2621,6 +2735,50 @@ export const content = {
                 "see",
                 "olema",
                 "vale"
+              ]
+            },
+            {
+              "id": "c03-3-11",
+              "et": "Kas sa oled ameeriklane? Ei, ma olen kanadalane.",
+              "en": "Are you American? No, I'm Canadian. (to a friend)",
+              "note": "A kas question and the easy no from lesson 1, with two nationalities from unit 2.",
+              "alt": [
+                "Kas sa oled ameeriklane? Ei, mina olen kanadalane.",
+                "Kas sina oled ameeriklane? Ei, ma olen kanadalane.",
+                "Kas sina oled ameeriklane? Ei, mina olen kanadalane."
+              ],
+              "cloze": "kanadalane",
+              "hint": "a Canadian",
+              "tags": [
+                "g:questions",
+                "t:personal-data"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "olema",
+                "ameeriklane",
+                "ei",
+                "mina",
+                "kanadalane"
+              ]
+            },
+            {
+              "id": "c03-3-12",
+              "et": "Kes on inglane ja kes on šotlane?",
+              "en": "Who is English and who is Scottish?",
+              "cloze": "inglane",
+              "hint": "an English person",
+              "tags": [
+                "g:questions",
+                "t:personal-data"
+              ],
+              "words": [
+                "kes",
+                "olema",
+                "inglane",
+                "ja",
+                "šotlane"
               ]
             }
           ],
@@ -13180,6 +13338,7 @@ export const audio = {
   "Kas ma võin teile helistada?": "/audio/454cf4cf69b0.m4a",
   "Kas need on sinu raamatud?": "/audio/93b7b09b238c.m4a",
   "Kas sa magasid hästi?": "/audio/edd818c079c8.m4a",
+  "Kas sa oled ameeriklane? Ei, ma olen kanadalane.": "/audio/97e573ab2ca1.m4a",
   "Kas sa oled eestlane?": "/audio/b9b72aaa97b2.m4a",
   "Kas sa oled eestlane? Ei, ma olen hispaanlane.": "/audio/6f859d7e5e1b.m4a",
   "Kas sa oskad süüa teha?": "/audio/4bae52cf814a.m4a",
@@ -13224,6 +13383,8 @@ export const audio = {
   "Kelle kott see on?": "/audio/093dad39f788.m4a",
   "Kelle kott see on? See on minu oma.": "/audio/d911830c88e6.m4a",
   "Kellel on võti?": "/audio/8bb63939b078.m4a",
+  "Kes on inglane ja kes on šotlane?": "/audio/30253e18909a.m4a",
+  "Kes on number neli?": "/audio/17633429133c.m4a",
   "Kes see on?": "/audio/31a849b12453.m4a",
   "Kes see on? See on minu kolleeg Ahmed.": "/audio/2c80dacbdac6.m4a",
   "Kilo suhkrut, palun.": "/audio/7e07121ead62.m4a",
@@ -13410,7 +13571,7 @@ export const audio = {
   "Minu kingad on mustad.": "/audio/3886bc26e93e.m4a",
   "Minu korter on teisel korrusel.": "/audio/942d16fd68e7.m4a",
   "Minu nimi on Anna.": "/audio/69a37f5fcb22.m4a",
-  "Minu number on viis kaks null kuus üheksa kolm neli.": "/audio/9712165516c6.m4a",
+  "Minu number on viis neli null üheksa.": "/audio/9cd5dd2a8617.m4a",
   "Minu perele meeldib maal elada.": "/audio/185b65277745.m4a",
   "Minu sõber elab Saaremaal.": "/audio/887b18d31279.m4a",
   "Minu sõber tuleb ülehomme Nigeeriast külla.": "/audio/4d7aa894affd.m4a",
@@ -13459,6 +13620,7 @@ export const audio = {
   "Mul on külm ja mul on nälg.": "/audio/a3401eccb2da.m4a",
   "Mul on külm.": "/audio/ab7dcc49be64.m4a",
   "Mul on küsimus.": "/audio/c651600520e5.m4a",
+  "Mul on number kolm.": "/audio/15a467028025.m4a",
   "Mul on nälg.": "/audio/73e5e9e124a4.m4a",
   "Mul on paha olla.": "/audio/0b211c2ba2dc.m4a",
   "Mul on palavik ja kõht valutab.": "/audio/17d347042b5e.m4a",
@@ -13468,6 +13630,7 @@ export const audio = {
   "Mul on vend ja õde.": "/audio/27e2282138ba.m4a",
   "Mul on väga kahju.": "/audio/b60a28d1d571.m4a",
   "Mul on väga kahju. Paranemist!": "/audio/329d420be99a.m4a",
+  "Mul on üks väga lahke kolleeg.": "/audio/6da1a15aac21.m4a",
   "Mul pole aega.": "/audio/ac367f2fd6ac.m4a",
   "Mul valutab kõht.": "/audio/be6c5fcfde09.m4a",
   "Mul valutab pea.": "/audio/71ca9ec2fb75.m4a",
@@ -13742,7 +13905,6 @@ export const audio = {
   "murre": "/audio/d4eb5ab3f161.m4a",
   "muul": "/audio/77b650e7ab0a.m4a",
   "nad on": "/audio/30d70f8917ff.m4a",
-  "neli, viis, kuus": "/audio/88b372f8b615.m4a",
   "onn": "/audio/add06c5caa8c.m4a",
   "pang": "/audio/9ebbdc09cac7.m4a",
   "pank": "/audio/355c635ab49a.m4a",
@@ -13816,6 +13978,7 @@ export const audio = {
   "Õunad ja banaanid.": "/audio/7255359a97a9.m4a",
   "Öösel on meie maja taga väga pime.": "/audio/70600309a1a9.m4a",
   "Öösel on väga külm.": "/audio/9ab83a6c0d32.m4a",
+  "Üks ja üks on kaks.": "/audio/12808b1ef29b.m4a",
   "Üks klaas vett, palun.": "/audio/b52c3847c81b.m4a",
   "Üks kohv ilma piimata.": "/audio/99156585b55f.m4a",
   "Üks kohv, palun.": "/audio/47087b3887fe.m4a",
@@ -13825,7 +13988,6 @@ export const audio = {
   "õnn": "/audio/33987b9aab64.m4a",
   "üheksa, kümme": "/audio/e9ff821454c9.m4a",
   "üks": "/audio/cd44b0728ff8.m4a",
-  "üks, kaks, kolm": "/audio/c8be41a83c6f.m4a",
   "üksteist, kaksteist": "/audio/393e2519b395.m4a"
 } as const satisfies Readonly<Record<string, string>>;
 
