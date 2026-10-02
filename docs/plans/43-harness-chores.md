@@ -608,9 +608,9 @@ touched here.
    else in the wrapper changes:
    - A lock counts as held only if its pid is alive and that process is
      an e2e wrapper: `ps -ww -o command= -p <pid>` contains `e2e.sh`
-     (`-ww` because macOS `ps` cuts the command to 80 columns without a
-     terminal, and a worktree path alone can be longer; the header
-     comment says so). A live
+     (`-ww` so the command is never cut to the screen width: the wrapper
+     is started as `bash <worktree>/scripts/e2e.sh`, and a worktree path
+     can put `e2e.sh` past column 80; the header comment says so). A live
      pid of any other process is a stale lock, taken over the same way as
      a dead pid (under the takeover mutex, with the pid and the command
      read again inside it). A lock without a pid keeps its 10 second
@@ -650,13 +650,20 @@ touched here.
    wrapper exits non-zero, the takeover directory is still there, and
    stderr contains the full path of the takeover directory (the lock's
    path plus `.takeover`, not only the lock's path, which is its prefix);
-   (q) "sees a live wrapper under a long path as held": the holder is a
-   real wrapper started from a temp repository whose path is longer than
-   100 characters; a second wrapper waits for it and its stub starts only
-   after the first stub ended. Cases (m), (o) and (p) fail against the
+   (q) "sees a live wrapper under a long path as held": the test copies
+   `scripts/e2e.sh` into a temp repository whose path is longer than 100
+   characters and starts the holder by that absolute path, so `e2e.sh`
+   sits past column 80 of the holder's command line (`ps` prints the
+   command, not the working directory, so a long `cwd` alone proves
+   nothing); a second wrapper waits for it and its stub starts only after
+   the first stub ended. Cases (m), (o) and (p) fail against the
    wrapper as plan 39 left it ((m) and (o) wait and time out, (p) only on
-   the stderr assertion); (n) and (q) pass before and after, and (q)
-   fails for a rule written without `-ww`.
+   the stderr assertion); (n) and (q) pass before and after. The lead
+   runs (q) once against the rule written without `-ww`, with `COLUMNS`
+   unset, and quotes the result in the PR body: if it fails there, that
+   red run is the proof for `-ww`; if `ps` does not cut the command on
+   this machine, the PR body says so and `-ww` stays as a harmless
+   safeguard.
    `pnpm test` shows the existing `scripts/e2e.test.ts` cases all green
    with the same count as on main. In the worktree: `bash scripts/e2e.sh
    --list` exits 0 and leaves no lock and no takeover directory in the
