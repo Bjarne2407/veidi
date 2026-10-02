@@ -3,8 +3,10 @@
 # to a commit of main whose `ci` and `e2e` checks are green. Cloudflare then
 # migrates Neon, builds and deploys that commit. Never a merge or a squash, so
 # production is always a commit of main.
-# Stands in for branch protection until the account has GitHub Pro: agents
-# are kept off this script and off the branch by .claude/hooks/bash-guard.mjs.
+# When the commit has no green `ci` and `e2e`, the script starts the hosted
+# run (the ci workflow, on demand) for it and waits for the result. Agents
+# are still kept off this script and off the branch by
+# .claude/hooks/bash-guard.mjs.
 set -euo pipefail
 usage="usage: scripts/release.sh [--yes] [commit on main, default origin/main]"
 
@@ -41,6 +43,56 @@ if ! git merge-base --is-ancestor "$live" "$sha"; then
   echo "Not released: $short is behind production, or production has commits main lacks." >&2
   exit 1
 fi
+
+check_runs() {
+  gh api "repos/{owner}/{repo}/commits/$sha/check-runs?per_page=100" --jq '.check_runs'
+}
+# The newest run of a name is the one with the highest id: a queued run has
+# no started_at yet.
+newest_field() {
+  jq -r --arg name "$1" --arg field "$2" \
+    '[.[] | select(.name == $name)] | sort_by(.id) | last | .[$field] // "missing"' <<<"$checks"
+}
+
+checks=$(check_runs)
+seen='[]'
+if [ "$(newest_field ci conclusion)" = success ] && [ "$(newest_field e2e conclusion)" = success ]; then
+  :
+elif jq -e 'any(.[]; (.name == "ci" or .name == "e2e") and (.status == "queued" or .status == "in_progress"))' \
+  <<<"$checks" >/dev/null; then
+  echo "A hosted run is already going on $short: waiting for it."
+else
+  seen=$(jq -c '[.[] | select(.name == "ci" or .name == "e2e") | .id]' <<<"$checks")
+  echo "No green ci and e2e on $short: starting the hosted run (about 17 minutes)."
+  # `gh workflow run` takes a branch or a tag, not a commit, and main can move
+  # between the fetch and the dispatch: the tag pins the commit. It is removed
+  # from origin on every exit, but only if this run pushed it.
+  pushed=0
+  trap 'if [ "$pushed" = 1 ]; then git push --quiet origin ":refs/tags/release-check-$short" || true; fi' EXIT
+  git push --quiet origin "$sha:refs/tags/release-check-$short"
+  pushed=1
+  if ! gh workflow run ci.yml --ref "release-check-$short"; then
+    echo "Not released: could not start the hosted run on $short." >&2
+    exit 1
+  fi
+fi
+
+# Done when the newest ci and e2e are both completed and, after a dispatch,
+# neither is one that was there before it. Older completed runs never end it.
+polls=1
+while ! jq -e --argjson seen "$seen" '
+    def newest($n): [.[] | select(.name == $n)] | sort_by(.id) | last;
+    newest("ci") as $c | newest("e2e") as $e
+    | $c != null and $e != null and $c.status == "completed" and $e.status == "completed"
+      and ($seen | index($c.id) | not) and ($seen | index($e.id) | not)' <<<"$checks" >/dev/null; do
+  if [ "$polls" -ge "${RELEASE_MAX_POLLS:-80}" ]; then
+    echo "Not released: the hosted run on $short did not finish in time." >&2
+    exit 1
+  fi
+  sleep "${RELEASE_POLL_SECONDS:-30}"
+  checks=$(check_runs)
+  polls=$((polls + 1))
+done
 
 # Both jobs of the ci workflow must have passed on this exact commit. A push
 # to main cancels the run of the commit before it, so an older commit can be
