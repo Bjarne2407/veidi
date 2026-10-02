@@ -43,7 +43,9 @@ only (`px-4 pb-3`, the row's own `px-4`, so the text starts under the
 dark (computed from the values in `src/app/globals.css`), the pair the
 bar already uses.
 
-Two things follow from the code and are part of this plan:
+Two details follow from the code. Bjarne confirmed both on 2026-10-02
+(the State line of "34 client-cleanup offline message placement": no rule
+between the row and the line, and the line scrolls itself into view):
 
 - The line sits outside the row's `<button>`, as its next sibling, both
   in one wrapper that is the Account panel's child. Inside the button it
