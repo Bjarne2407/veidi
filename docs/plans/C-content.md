@@ -18,8 +18,8 @@ stage, so validation never grades its own work (`docs/content.md`). Each stage i
   are read-only input. Keep their item IDs where an item survives, so the
   ID lock stays meaningful.
 - No references to Bjarne, German, Hamburg or Germany in committed
-  content. `grep -ri "bjarne\|german\|saksa\|hamburg" content/` must find
-  nothing unintended.
+  content. `grep -ri "bjarne\|german\|saksa\|hamburg" content/ | grep -v '^content/pipeline/validation\.md:'` must find
+  nothing unintended (`validation.md` quotes the command, so it is left out).
 
 ## C1 research · depends on 00 · `pr/C1-research` · coder `sonnet`
 
@@ -110,10 +110,9 @@ after the beta. The orchestrator starts each PR as its own run:
 C9b unit NN` (worktree and branch `pr/C9-b-unit-NN`), likewise `C9c unit
 NN`, then `/content-stage C9d`. Branches are `pr/C9-<stage letter>-…` so
 the hooks' `planIdFromBranch` (`/^pr\/(\d{2}|C\d)-/`,
-`.claude/hooks/lib.mjs`) reads plan C9. The content-stage skill covers C1
-to C8 and takes one section name; the orchestrator passes the C9 stage and
-the unit as the argument, and the lead reads this section's stage and unit
-paragraph (updating the skill is a follow-up, not this plan). Inside C9b and inside C9c the unit PRs run
+`.claude/hooks/lib.mjs`) reads plan C9. The content-stage skill covers C9;
+the orchestrator passes the C9 stage and the unit as the argument, and
+the lead reads this section's stage and unit paragraph. Inside C9b and inside C9c the unit PRs run
 one at a time in unit order (they share the lock, the generated file and
 the audio); a C9b unit and a C9c unit may run side by side, and the second
 to merge rebases and reruns `pnpm content:build`.

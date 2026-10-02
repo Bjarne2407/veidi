@@ -19,6 +19,7 @@ const SHA = "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678";
 const STATUS = "Only scripts/local-gate.sh writes the local-gate status (B10).";
 const MERGE = "Only scripts/merge-when-green.sh merges a PR (B5).";
 const WORKFLOW = "Only scripts/release.sh and the orchestrator start the hosted workflow (B10).";
+const RUN_MERGE = "Only the orchestrator merges, from the main checkout (B5).";
 
 const dirs: string[] = [];
 let prRepo = "";
@@ -183,6 +184,51 @@ describe("bash-guard: hosted workflow", () => {
   });
 });
 
+describe("bash-guard: running the merge script", () => {
+  it.each([
+    "bash scripts/merge-when-green.sh 5",
+    "scripts/merge-when-green.sh 5",
+    "./scripts/merge-when-green.sh 5",
+    "cd x && bash scripts/merge-when-green.sh 5",
+    "cd x && scripts/merge-when-green.sh 5",
+    "bash \\\nscripts/merge-when-green.sh 5",
+    "echo start\nscripts/merge-when-green.sh 5",
+    "FOO=1 bash scripts/merge-when-green.sh 5",
+    "if true; then bash scripts/merge-when-green.sh 5; fi",
+    "bash -x scripts/merge-when-green.sh 5",
+    "zsh scripts/merge-when-green.sh 5",
+    "sh scripts/merge-when-green.sh 5",
+    "for i in 1; do scripts/merge-when-green.sh 5; done",
+    "if false; then :; else scripts/merge-when-green.sh 5; fi",
+    'bash "scripts/merge-when-green.sh" 5',
+  ])("denies %s off main", (command) => {
+    expectDenied(command, prRepo, RUN_MERGE);
+  });
+
+  it.each(["bash scripts/merge-when-green.sh 5", "scripts/merge-when-green.sh 5"])(
+    "denies %s on a detached HEAD",
+    (command) => {
+      expectDenied(command, detachedRepo, RUN_MERGE);
+    },
+  );
+
+  it.each([
+    "bash scripts/merge-when-green.sh 5",
+    "scripts/merge-when-green.sh 5",
+    "cd x && bash scripts/merge-when-green.sh 5",
+  ])("allows %s from the main checkout", (command) => {
+    expectAllowed(command, mainRepo);
+  });
+
+  it.each([
+    "git add scripts/merge-when-green.sh",
+    "cat scripts/merge-when-green.sh",
+    "pnpm exec vitest run scripts/merge-when-green.test.ts",
+  ])("allows %s off main", (command) => {
+    expectAllowed(command, prRepo);
+  });
+});
+
 describe("bash-guard: reads and ordinary commands stay allowed", () => {
   it.each([
     `gh api repos/o/r/commits/${SHA}/statuses`,
@@ -204,7 +250,6 @@ describe("bash-guard: reads and ordinary commands stay allowed", () => {
     "gh run list -L 5",
     "gh run view 1 --json jobs",
     "bash scripts/local-gate.sh",
-    "bash scripts/merge-when-green.sh 5",
   ])("allows %s", (command) => {
     expectAllowed(command, prRepo);
   });
