@@ -1,6 +1,6 @@
 # 38 post-deploy-check
 
-Wave 8 · depends on 19 (once merged) and the first deploy · lane `tooling` · branch `pr/38-post-deploy-check` · coder `sonnet`
+Wave 9 · depends on 19 (once merged), the first deploy and 39 · lane `tooling` · branch `pr/38-post-deploy-check` · coder `sonnet`
 
 ## Goal
 
@@ -45,6 +45,10 @@ the new version is detected; it never falls back to the 200 poll.
 - `scripts/post-deploy-check.sh` (new, the check itself, so it can be
   tested alone) and `scripts/post-deploy-check.test.ts` (new, vitest
   collects every test file under scripts/).
+- `scripts/release.test.ts` (plan 39's tests of `release.sh`; this plan
+  replaces their failing `curl` stub with one that answers `/BUILD_ID`,
+  or runs those cases with `--no-check`, so they stay green and never
+  reach veidi.app).
 ## Off limits
 
 - `wrangler.jsonc`, `open-next.config.*`, every other hosting
@@ -55,7 +59,9 @@ the new version is detected; it never falls back to the 200 poll.
 
 ## Read first
 
-- `scripts/release.sh` as merged by plan 19, and plan 19's file
+- `scripts/release.sh` as merged by plan 19 and changed by plan 39 (it
+  starts the hosted run and waits before the check-run block; this plan
+  leaves that part alone), and plan 19's file
   (`docs/plans/19-hosting.md`, the "Decided since" section and A16 in
   `docs/decisions.md` win over its older text).
 - `scripts/merge-when-green.sh` for how the repo's scripts report and
@@ -334,7 +340,8 @@ the new version is detected; it never falls back to the 200 poll.
 - The check's test covers the pass cases, every fail case and
   `--read-id` in step 1, and the placement of the calls in `release.sh`.
 - Nothing in this plan deploys or touches the Cloudflare account.
-- CI green; the four-lens review has no blocking findings.
+- The head carries `local-gate` (plan 39's gate; no hosted run starts on a
+  PR any more); the four-lens review has no blocking findings.
 
 ## Commits
 
