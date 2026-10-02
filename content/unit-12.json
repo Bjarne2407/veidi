@@ -95,7 +95,7 @@
           "id": "c12-1-06",
           "et": "Järgmisel nädalal on mul puhkus.",
           "en": "I'm on vacation next week.",
-          "note": "Literally: next week I have a vacation. puhkus = time off work.",
+          "note": "Literally: next week I have a vacation. puhkus = time off work. Forms: puhkus, puhkuse, puhkust.",
           "cloze": "Järgmisel",
           "hint": "next (with -l)",
           "strict": true,
@@ -172,6 +172,23 @@
           "hint": "see you (we'll see)",
           "tags": ["g:future-with-present", "g:time-expressions-cases", "t:greetings"],
           "words": ["nägema", "järgmine", "nädal"]
+        },
+        {
+          "id": "c12-1-17",
+          "et": "Juulis tahan ma iga päev ujuda.",
+          "en": "In July I want to swim every day.",
+          "note": "tahtma takes the da-form, as in unit 7: ujuma, ujuda. The month takes -s: juuli, juulis.",
+          "cloze": "tahan",
+          "hint": "I want",
+          "strict": true,
+          "tags": [
+            "g:future-with-present",
+            "g:modal-verbs",
+            "g:infinitives",
+            "g:time-expressions-cases",
+            "t:free-time"
+          ],
+          "words": ["juuli", "tahtma", "mina", "iga", "päev", "ujuma"]
         }
       ],
       "shadow": [
@@ -341,6 +358,16 @@
           "strict": true,
           "tags": ["g:simple-past", "g:time-expressions-cases", "t:personal-data"],
           "words": ["eelmine", "aasta", "elama", "mina", "Mehhiko"]
+        },
+        {
+          "id": "c12-2-16",
+          "et": "Veebruaris käisin ma arsti juures.",
+          "en": "In February I went to the doctor.",
+          "note": "arsti juures = at the doctor's, with the place word from unit 8. The month takes -s: veebruar, veebruaris.",
+          "cloze": "juures",
+          "hint": "at, by",
+          "tags": ["g:simple-past", "g:place-words", "g:time-expressions-cases", "t:health"],
+          "words": ["veebruar", "käima", "mina", "arst", "juures"]
         }
       ],
       "shadow": [
@@ -433,7 +460,7 @@
           "id": "c12-3-05",
           "et": "Laupäeval läksime me randa.",
           "en": "On Saturday we went to the beach.",
-          "note": "minema, läksin, läks. rand, randa: the short into form.",
+          "note": "minema, läksin, läks. rand, randa: the short into form. Forms: rand, ranna, randa.",
           "cloze": "läksime",
           "hint": "we went",
           "strict": true,
@@ -454,7 +481,7 @@
           "id": "c12-3-07",
           "et": "Me sõime restoranis kala.",
           "en": "We ate fish at a restaurant.",
-          "note": "sööma, sõin, sõi.",
+          "note": "sööma, sõin, sõi. Forms: restoran, restorani, restorani.",
           "cloze": "sõime",
           "hint": "we ate",
           "strict": true,
@@ -476,7 +503,7 @@
           "id": "c12-3-09",
           "et": "Me nägime metsas põtra.",
           "en": "We saw a moose in the forest.",
-          "note": "nägema, nägin, nägi. põder, põtra: a moose (an elk in British English).",
+          "note": "nägema, nägin, nägi. põder, põtra: a moose (an elk in British English). Forms: mets, metsa, metsa; põder, põdra, põtra.",
           "cloze": "nägime",
           "hint": "we saw",
           "strict": true,
@@ -487,7 +514,7 @@
           "id": "c12-3-10",
           "et": "Ma sain sõbralt kirja.",
           "en": "I got a letter from a friend.",
-          "note": "saama, sain, sai. sõber, sõbralt: from a friend.",
+          "note": "saama, sain, sai. sõber, sõbralt: from a friend. Forms: kiri, kirja, kirja.",
           "cloze": "sain",
           "hint": "I got",
           "strict": true,
@@ -509,6 +536,7 @@
           "id": "c12-3-12",
           "et": "Kuidas reis oli?",
           "en": "How was the trip?",
+          "note": "Forms: reis, reisi, reisi.",
           "cloze": "reis",
           "hint": "trip",
           "tags": ["g:simple-past", "g:questions", "t:holidays"],
@@ -581,7 +609,7 @@
           "id": "c12-3-15",
           "et": "Tervitused Pärnust!",
           "en": "Greetings from Pärnu!",
-          "note": "The place takes -st, from.",
+          "note": "The place takes -st, from. Forms: tervitus, tervituse, tervitust.",
           "cloze": "Tervitused",
           "hint": "greetings",
           "tags": ["g:inner-place-cases", "t:writing", "t:holidays"],
@@ -600,6 +628,7 @@
           "id": "c12-2-11",
           "et": "Me jalutasime pargis.",
           "en": "We went for a walk in the park.",
+          "note": "Forms: park, pargi, parki.",
           "cloze": "jalutasime",
           "hint": "we walked",
           "strict": true,
@@ -610,6 +639,7 @@
           "id": "c12-2-10",
           "et": "Lapsed mängisid õues.",
           "en": "The children played outside.",
+          "note": "Forms: õu, õue, õue.",
           "cloze": "mängisid",
           "hint": "they played",
           "strict": true,
@@ -682,11 +712,22 @@
           "id": "c12-3-18",
           "et": "Kohtumiseni!",
           "en": "See you soon!",
-          "note": "Literally: until we meet. A friendly way to end a card or message.",
+          "note": "Literally: until we meet. A friendly way to end a card or message. Forms: kohtumine, kohtumise, kohtumist.",
           "cloze": "Kohtumiseni",
           "hint": "see you (until we meet)",
           "tags": ["t:writing", "t:greetings", "g:sounds-alphabet"],
           "words": ["kohtumine"]
+        },
+        {
+          "id": "c12-3-19",
+          "et": "Mulle meeldis metsas jalutada.",
+          "en": "I liked walking in the forest.",
+          "note": "meeldima, meeldis. The activity is in the da-form, as in unit 10: jalutama, jalutada.",
+          "cloze": "meeldis",
+          "hint": "liked (it pleased)",
+          "strict": true,
+          "tags": ["g:liking", "g:infinitives", "g:simple-past", "t:holidays"],
+          "words": ["mina", "meeldima", "mets", "jalutama"]
         }
       ],
       "shadow": [
