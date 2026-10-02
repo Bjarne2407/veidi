@@ -140,7 +140,10 @@ component fixture's grammar still uses round 5's `.et`, `.arrow` and
 - `src/components/report/report-button.tsx`, `report-sheet.tsx` (the
   `trigger` prop).
 - `src/app/session/lesson-step.tsx`, `session-step.tsx`,
+  `session-shell.tsx` (the session's scroller),
   `src/app/_learner/content.ts`.
+- `src/components/settings/settings-page.tsx` (the module-level ref
+  callback, step 3).
 - `e2e/session.ts`, `e2e/report.test.ts`, `e2e/axe.ts`.
 - `.claude/rules/ui.md`, `.claude/rules/tests.md`.
 - `node_modules/next/dist/docs/` on `"use client"` before step 3.
@@ -212,11 +215,18 @@ component fixture's grammar still uses round 5's `.et`, `.arrow` and
      hairline, "Back" (`Button` quiet) from the second screen on,
      "Continue" (`Button` accent, fills the rest), and on the last
      screen "Practice these", which calls `onPractise`.
-   - On a change of screen the window scrolls to the top and the new
-     card takes focus (`tabIndex={-1}`, no outline), so a screen reader
-     starts at the card and a tall card's scroll position does not
-     carry over. Use a ref callback that is one module-level function
-     on an element keyed by the index, and nothing on the first render.
+   - On a change of screen the screen scrolls back to the top and the
+     new card takes focus (`tabIndex={-1}`, no outline, `focus({
+     preventScroll: true })`), so a screen reader starts at the card
+     and a tall card's scroll position does not carry over. In a
+     session the window is not what scrolls: `SessionShell` wraps every
+     step in a fixed `overflow-y-auto` div. So scroll the card's
+     scroller, which is its first ancestor whose computed `overflow-y`
+     is `auto` or `scroll`, or the window when there is none (as on
+     `/dev/screens`), with `scrollTo({ top: 0 })`. Use a ref callback
+     that is one module-level function on an element keyed by the
+     index (as `scrollIntoViewNearest` in `settings-page.tsx`), and
+     nothing on the first render.
    - The `lg:grid-cols-2`, `lg:sticky`, `lg:max-w-(--w-page)` and
      `max-w-(--w-tablet)` classes go: the exercise column is the width.
 
@@ -228,17 +238,21 @@ component fixture's grammar still uses round 5's `.et`, `.arrow` and
    `lesson-intro.fixtures.ts` that presses "Continue" until "Practice
    these" shows; `session-entry.test.tsx:117` and
    `session-loop.test.tsx:72` look for the "New lesson" region instead →
-   verify: `lesson-intro.test.tsx` with the cards fixture and
-   `window.scrollTo` stubbed: the first screen shows "New lesson", "1 of
+   verify: `lesson-intro.test.tsx` with the cards fixture, rendered
+   inside a `div` with `style="overflow-y: auto"`, with
+   `Element.prototype.scrollTo` and `window.scrollTo` stubbed (as
+   `settings-page.test.tsx` stubs `scrollIntoView`): the first screen shows "New lesson", "1 of
    6", the title and the first paragraph only, and no "Back";
    "Continue" shows the second paragraph with the table and "2 of 6",
    "Back" returns; five "Continue" reach the phrases with "Practice
    these" and no "Continue"; `onPractise` is not called by "Continue"
    and is called once by "Practice these"; the segments number 6 and
    the filled ones match the index; without a sound note the count ends
-   at 4; after a change `document.activeElement` is the card and
-   `window.scrollTo` was called with the top, and neither happened on
-   the first render; there is exactly one `h1` on every screen and it
+   at 4; after a change `document.activeElement` is the card, the
+   wrapping `div`'s `scrollTo` was called with `{ top: 0 }` and the
+   window's was not, and neither focus nor scroll happened on the
+   first render; rendered without the wrapping `div`, a change calls
+   `window.scrollTo` with `{ top: 0 }`; there is exactly one `h1` on every screen and it
    holds the title; with `LESSON_FIXTURE` the count ends at 3. The test
    "lays out grammar-note tables…" is replaced by step 2's tests,
    because the table design changed (UX8): say so in the PR body.
@@ -304,16 +318,22 @@ component fixture's grammar still uses round 5's `.et`, `.arrow` and
    at 7d2162d. If a test reports a phrase from the intro's row flag, it
    goes to the phrases screen, taps the row and uses the row's pill. No
    other assertion changes. New `e2e/lesson-intro.test.ts`, a fresh
-   guest's first lesson at 375 × 812: the count starts at "1 of 9"; on
-   each of the 9 screens the footer's main button is `toBeInViewport({
-   ratio: 1 })` without scrolling, `document.documentElement.scrollWidth`
-   is not wider than the viewport and `expectNoSeriousViolations(page)`
-   passes, on the phrases screen also with one row open; on screens 1
-   to 8 the page does not scroll (`scrollHeight` is not more than
-   `innerHeight`); "Back" from the second screen shows the title card
-   again; on the phrases screen, scrolled to the bottom, "Back" lands on
-   the card before it with `window.scrollY` at 0; "Practice these" leads
-   to a card or a sound drill (`currentStep` is not `lesson`). A card of
+   guest's first lesson at 375 × 812. The window does not scroll in a
+   session, so the test measures the scroller: the first ancestor of
+   `lessonIntro(page)` whose computed `overflow-y` is `auto` or
+   `scroll` (`SessionShell`'s div), found with `evaluate`; finding none
+   fails the test. The count starts at "1 of 9"; on each of the 9
+   screens the footer's main button is `toBeInViewport({ ratio: 1 })`
+   without scrolling, the scroller's `scrollWidth` is not more than its
+   `clientWidth`, `document.documentElement.scrollWidth` is not wider
+   than the viewport and `expectNoSeriousViolations(page)` passes, on
+   the phrases screen also with one row open; on screens 1 to 8 the
+   scroller does not scroll (its `scrollHeight` is not more than its
+   `clientHeight`); "Back" from the second screen shows the title card
+   again; on the phrases screen, with the scroller scrolled to the
+   bottom and its `scrollTop` above 0, "Back" lands on the card before
+   it with the scroller's `scrollTop` at 0; "Practice these" leads to a
+   card or a sound drill (`currentStep` is not `lesson`). A card of
    lesson 1 that does scroll at this size is a design finding, not a
    reason to drop the assertion: `/escalate` with the screenshot →
    verify: `bash
