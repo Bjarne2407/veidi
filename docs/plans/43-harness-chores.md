@@ -79,7 +79,9 @@ touched here.
 - `scripts/e2e-lock.test.ts` (new, step 6's cases; the existing test file
   is at the size limit).
 - `scripts/e2e.test.ts` (only the cases that stand a process in for a
-  live holder: step 6 moves them out; nothing else in the file changes).
+  live holder: step 6 moves them out, together with the helpers,
+  constants, comments and imports that only those cases used, such as
+  `slowStatSource`; nothing else in the file changes).
 
 ## Off limits
 
@@ -637,7 +639,9 @@ touched here.
      changes, to a process whose command line contains `e2e.sh` (a stub
      script of that name that sleeps, started and ended by the test, or a
      real wrapper). The new file has its own copy of the helpers it
-     needs. No assertion is removed or loosened, and no case is dropped.
+     needs, and whatever only the moved cases used in the old file
+     (`slowStatSource`, an import, a comment) goes with them, so lint
+     finds nothing unused there. No assertion is removed or loosened, and no case is dropped.
 
    → verify: `scripts/e2e-lock.test.ts`, in temp repositories with a stub
    `pnpm`, shielded from the `GIT_*` variables as plan 39's tests are (an
@@ -706,8 +710,8 @@ touched here.
 - `git diff --stat origin/main...HEAD` lists only owned files: the six of
   steps 1 to 4, the guard and its test (and
   `scripts/bash-guard-merge.test.ts` only if the size check asked for
-  it), the e2e wrapper, its new test file, and `scripts/e2e.test.ts` with only the moved cases
-  removed.
+  it), the e2e wrapper, its new test file, and `scripts/e2e.test.ts` with only the moved cases and what only
+  they used removed.
 - `bash scripts/ci-local.sh` is green.
 - The local gate is green on the pushed head (`bash
   scripts/local-gate.sh`, which also runs the full e2e suite through
