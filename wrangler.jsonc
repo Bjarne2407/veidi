@@ -17,6 +17,11 @@
     "binding": "ASSETS",
   },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "veidi" }],
+  // Off for every deploy of this file, also one without `--env production`:
+  // no *.workers.dev host and no preview URLs (security audit CF-01, R27).
+  // Environments inherit both keys; `production` repeats them on purpose.
+  "workers_dev": false,
+  "preview_urls": false,
   "env": {
     // Deployed by Workers Builds with `--env production`. Vars and bindings
     // are not inherited from the top level, so they are listed again here.
