@@ -3,15 +3,17 @@
 // ADMIN_USER_IDS; it does not write role "admin" to their row.
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { APIError, createAuthMiddleware } from "better-auth/api";
+import { APIError, createAuthMiddleware, formCsrfMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { admin, anonymous, emailOTP } from "better-auth/plugins";
 import { eq } from "drizzle-orm";
 import * as z from "zod";
 
+import { runInBackground } from "@/server/background";
 import { db } from "@/server/db/client";
 import * as schema from "@/server/db/schema";
 import { env } from "@/server/env";
+import { failureReason } from "@/server/failure-reason";
 import { sendMail } from "@/server/mail";
 
 import { ALLOWED_AUTH_PATHS, SIGN_IN_OTP_PATH } from "./allowed-paths";
@@ -30,16 +32,34 @@ import {
   tooManyRequests,
 } from "./rate-limit";
 import { consumeBudgetSend } from "./send-budget";
+import { admitCodeSend } from "./send-gate";
 
 const DAY_SECONDS = 60 * 60 * 24;
 // What the log-in form sends. The endpoint would also take `name`, `image` and
 // any other field for a new user; nothing in Veidi sets those.
 const signInBody = z.strictObject({ email: z.string(), otp: z.string() });
 
+type HookContext = Parameters<typeof admitCodeSend>[0];
+
+// The send route's answer for a code that is not mailed (L0). The route's own
+// CSRF check (`use: [formCsrfMiddleware]`) comes first, called as the endpoint
+// calls it: this answer skips the endpoint, and a request the check refuses
+// must get its 403 here too, not "sent". Without a request (a call from server
+// code) the middleware checks nothing.
+async function answerAsSent(ctx: HookContext) {
+  const { request, headers = request?.headers, ...rest } = ctx;
+  if (request && headers) {
+    const input = { ...rest, request, headers, returnHeaders: true, asResponse: false };
+    await formCsrfMiddleware(input);
+  }
+  return ctx.json({ success: true });
+}
+
 // The before hook of a code request: what it is, then the send limits in their
-// order. Returns the limiter's 429 when one of them refuses, nothing when the
-// code may be mailed.
-async function limitCodeSend(body: unknown, headers: Headers | undefined) {
+// order. Returns the limiter's 429 when one of them refuses, the send route's
+// own answer when the code is not to be mailed (L0), nothing when it may be.
+async function limitCodeSend(ctx: HookContext) {
+  const body: unknown = ctx.body;
   // Only sign-in codes are mailed: the code proves the address, so there is no
   // separate verification. Rejected before the email is looked at, so the
   // answer is the same whether or not the user exists.
@@ -59,12 +79,17 @@ async function limitCodeSend(body: unknown, headers: Headers | undefined) {
   // the limiter's body and X-Retry-After. A send that needs a proof of work
   // gets a 403 instead, which consumeNetworkSend throws.
   const now = Date.now();
-  const networkFull = await consumeNetworkSend(headers, email, now);
+  const networkFull = await consumeNetworkSend(ctx.headers, email, now);
   if (networkFull) return networkFull;
   const addressFull = await consumeAddressSend(email, now);
   if (addressFull !== null) return tooManyRequests(addressFull);
+  // After the network and the address, so those count and answer the same for
+  // every address. A hook's own answer ends the request: the endpoint never
+  // runs, so no code is stored, replaced or deleted.
+  const admitted = await admitCodeSend(ctx, email);
+  if (admitted === null) return answerAsSent(ctx);
   // The day's budget last, so it counts only a code that is mailed.
-  const budgetFull = await consumeBudgetSend(email, now);
+  const budgetFull = await consumeBudgetSend(admitted.isNew, now);
   if (budgetFull !== null) return tooManyRequests(budgetFull);
 }
 
@@ -103,7 +128,7 @@ export const auth = betterAuth({
       if (ctx.path === SIGN_IN_OTP_PATH && !signInBody.safeParse(ctx.body).success) {
         throw new APIError("BAD_REQUEST", { message: "Invalid body" });
       }
-      if (ctx.path === SEND_OTP_PATH) return limitCodeSend(ctx.body, ctx.headers);
+      if (ctx.path === SEND_OTP_PATH) return limitCodeSend(ctx);
     }),
   },
   databaseHooks: {
@@ -119,7 +144,7 @@ export const auth = betterAuth({
         // request header itself, so it is unaffected.
         before: () => Promise.resolve({ data: { ipAddress: null, userAgent: null } }),
         // Retention (plan 25): sign-out deletes the session row, so the login is
-        // kept on the user. Awaited, like the mail below.
+        // kept on the user. Awaited: Workers can drop a promise nobody waits for.
         after: async (created) => {
           await db
             .update(schema.user)
@@ -136,14 +161,19 @@ export const auth = betterAuth({
       otpLength: OTP_LENGTH,
       expiresIn: OTP_TTL_SECONDS,
       allowedAttempts: OTP_ALLOWED_ATTEMPTS,
-      // Awaited: Workers can drop a promise nobody waits for.
       storeOTP: "hashed",
+      // Runs in the background (advanced.backgroundTasks), after the answer: the
+      // learner already saw "sent", so a failed mail is logged, never thrown.
       async sendVerificationOTP({ email, otp, type }) {
         // A path we did not plan for fails loudly instead of mailing.
         if (type !== "sign-in") {
           throw new Error(`Unexpected OTP type: ${type}`);
         }
-        await sendMail({ to: email, ...otpEmail(otp, env.CONTACT_EMAIL) });
+        try {
+          await sendMail({ to: email, ...otpEmail(otp, env.CONTACT_EMAIL) });
+        } catch (error) {
+          console.error("[auth] code mail failed", { reason: failureReason(error) });
+        }
       },
     }),
     // Last, as Better Auth requires. Forwards the refreshed session cookie of
@@ -155,5 +185,8 @@ export const auth = betterAuth({
     ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
     useSecureCookies: true,
     defaultCookieAttributes: { httpOnly: true, sameSite: "lax", secure: true },
+    // What Better Auth runs after the answer, the code mail: on Workers the
+    // request's waitUntil keeps it alive.
+    backgroundTasks: { handler: runInBackground },
   },
 });

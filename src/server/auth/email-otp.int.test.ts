@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { auth } from "@/server/auth";
+import { flushBackground } from "@/server/background";
 import { db } from "@/server/db/client";
 import { user, verification } from "@/server/db/schema";
 import { sendMail } from "@/server/mail";
@@ -36,6 +37,7 @@ function post(path: string, body: unknown) {
 async function requestCode(): Promise<string> {
   const res = await post("email-otp/send-verification-otp", { email: EMAIL, type: "sign-in" });
   expect(res.status).toBe(200);
+  await flushBackground();
   const calls = vi.mocked(sendMail).mock.calls;
   expect(calls).toHaveLength(1);
   const mail = calls[0]?.[0];
@@ -112,7 +114,16 @@ describe("email OTP", () => {
 
     async function requestFor(email: string) {
       const res = await post("email-otp/send-verification-otp", { email, type: "sign-in" });
+      await flushBackground();
       return { status: res.status, body: await res.text() };
+    }
+
+    // A code that was mailed while sign-up was public. While invite-only an
+    // unknown address is mailed none (send-gate.int.test.ts).
+    async function requestWhilePublic(email: string) {
+      await setSignupMode("public");
+      await requestFor(email);
+      await setSignupMode("invite");
     }
 
     function codeMailedTo(email: string): string {
@@ -133,17 +144,17 @@ describe("email OTP", () => {
       await setSignupMode("invite");
     });
 
-    it("answers a code request the same for a known and an unknown email and mails both", async () => {
+    it("answers a code request the same for a known and an unknown email and mails only the known one", async () => {
       const known = await requestFor(EMAIL);
       const unknown = await requestFor(UNKNOWN);
       expect(known.status).toBe(200);
       expect(unknown).toEqual(known);
       const recipients = vi.mocked(sendMail).mock.calls.map((c) => c[0].to);
-      expect(recipients).toEqual([EMAIL, UNKNOWN]);
+      expect(recipients).toEqual([EMAIL]);
     });
 
     it("refuses a correct code for an unknown email with 403 signup_closed and creates no user", async () => {
-      await requestFor(UNKNOWN);
+      await requestWhilePublic(UNKNOWN);
       const code = codeMailedTo(UNKNOWN);
       expect(code).toMatch(/^\d{6}$/);
       const res = await post("sign-in/email-otp", { email: UNKNOWN, otp: code });
@@ -154,8 +165,9 @@ describe("email OTP", () => {
     });
 
     it("answers a wrong code for an unknown email with 400 INVALID_OTP, not signup_closed", async () => {
-      await requestFor(UNKNOWN);
+      await requestWhilePublic(UNKNOWN);
       const code = codeMailedTo(UNKNOWN);
+      expect(code).toMatch(/^\d{6}$/);
       const wrong = code === "000000" ? "111111" : "000000";
       const res = await post("sign-in/email-otp", { email: UNKNOWN, otp: wrong });
       expect(res.status).toBe(400);

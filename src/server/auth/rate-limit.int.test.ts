@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { auth } from "@/server/auth";
+import { flushBackground } from "@/server/background";
 import { db } from "@/server/db/client";
 import { rateLimit, user } from "@/server/db/schema";
 import { sendMail } from "@/server/mail";
@@ -279,6 +280,8 @@ describe("Better Auth's limiter on the hashed store", () => {
       .values({ id: "seeded", key: "seeded-expired", count: 1, lastRequest: T0 - 2 * HOUR });
     at(2 * HOUR);
     expect((await send(A, ip)).status).toBe(200);
+    // Better Auth's pruning was a background task.
+    await flushBackground();
     expect(await storedKeys()).toContain("seeded-expired");
   });
 

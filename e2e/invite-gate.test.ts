@@ -3,12 +3,13 @@ import { count, eq } from "drizzle-orm";
 
 import { setSignupMode } from "@/server/auth/test-helpers";
 import { db } from "@/server/db/client";
-import { invite, user } from "@/server/db/schema";
+import { invite, user, verification } from "@/server/db/schema";
 import { resetDatabase } from "@/test/db";
 
-import { openLogIn, signInWithCode } from "./accounts";
+import { openLogIn } from "./accounts";
 import { adminContext, createAdmin } from "./admin";
 import { expectNoSeriousViolations } from "./axe";
+import { mailCodes } from "./server-log";
 
 const CODE = "e2e-friend";
 
@@ -107,15 +108,21 @@ test("a new visitor gets in once the admin switches signup to public", async ({
   await expect(page.getByRole("button", { name: "Practice these" })).toBeVisible();
 });
 
-test("an unknown email on the log-in screen is told plainly once the code is entered", async ({
+test("an unknown email on the log-in screen reaches the code screen and is mailed no code", async ({
   page,
 }) => {
   const email = "nobody@example.com";
+  const mailsBefore = mailCodes(email).length;
   await openLogIn(page);
 
-  // The gate is on creating the user, so the code is still mailed and the refusal comes with it.
-  await signInWithCode(page, email);
-  await expect(page.getByText(/invite-only for now/)).toBeVisible();
+  // Answered as if sent: while invite-only a code is mailed only where the sign-in can succeed.
+  await page.getByLabel("Email").fill(email);
+  await page.getByRole("button", { name: "Send code" }).click();
+  await expect(page.getByLabel("6-digit code")).toBeVisible();
   await expectNoSeriousViolations(page);
+
+  // No code was stored, so there is none to mail, and none was.
+  expect(await db.select().from(verification)).toEqual([]);
+  expect(mailCodes(email)).toHaveLength(mailsBefore);
   expect(await userCount()).toBe(0);
 });

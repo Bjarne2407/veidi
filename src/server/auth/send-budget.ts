@@ -2,10 +2,11 @@
 // day, in rate_limit rows that hold counts only. 270 a day, so 30 of Brevo's 300
 // stay for admin and retention mails, and at most 150 of them for addresses
 // without an account, so the rest stays for people who have one.
-import { and, eq, sql, TransactionRollbackError } from "drizzle-orm";
+import { eq, sql, TransactionRollbackError } from "drizzle-orm";
 
+import { runInBackground } from "@/server/background";
 import { db } from "@/server/db/client";
-import { rateLimit, user } from "@/server/db/schema";
+import { rateLimit } from "@/server/db/schema";
 import { env } from "@/server/env";
 import { failureReason } from "@/server/failure-reason";
 import { sendMail } from "@/server/mail";
@@ -110,16 +111,6 @@ async function raise(tx: Transaction, key: string, max: number, end: number) {
   return rows[0]?.count ?? null;
 }
 
-// Whether a saved account has this address. A guest's row does not count.
-async function hasAccount(email: string): Promise<boolean> {
-  const rows = await db
-    .select({ id: user.id })
-    .from(user)
-    .where(and(eq(user.email, email), sql`${user.isAnonymous} is not true`))
-    .limit(1);
-  return rows.length > 0;
-}
-
 // Counts one code mail in the day's budget. An address without an account
 // counts in both rows, in one transaction: when the day's total is full its
 // new-address count is rolled back, so a refused send raises neither. Returns
@@ -178,26 +169,31 @@ async function reportMarks(all: number, now: number): Promise<void> {
     } else if (env.OPERATOR_EMAIL === undefined) {
       console.info("[send-budget] no OPERATOR_EMAIL, alert not mailed", counts);
     } else {
-      await sendMail({ to: env.OPERATOR_EMAIL, ...alertMail(all, counts.toNewAddresses) });
+      // In the background, like the code mail: the answer does not wait for Brevo.
+      const mail = sendMail({ to: env.OPERATOR_EMAIL, ...alertMail(all, counts.toNewAddresses) });
+      runInBackground(mail.catch(reportFailed));
     }
   }
 }
 
-// Counts one code mail for `email` (lowercased, as Better Auth looks it up) in
-// the day's budget. Returns null when it may be mailed, otherwise the seconds
-// until the budget day ends, for the limiter's 429. An address with an account
-// is refused only when the day's total is used up. The mail is counted by now,
-// so a failed log line or alert is logged and does not fail the request.
-export async function consumeBudgetSend(email: string, now: number): Promise<number | null> {
+function reportFailed(error: unknown): void {
+  console.error("[send-budget] budget alert or log line failed", { reason: failureReason(error) });
+}
+
+// Counts one code mail in the day's budget; `isNew` when no saved account has
+// its address (the send gate looked that up). Returns null when it may be
+// mailed, otherwise the seconds until the budget day ends, for the limiter's
+// 429. An address with an account is refused only when the day's total is used
+// up. The mail is counted by now, so a failed log line or alert is logged and
+// does not fail the request.
+export async function consumeBudgetSend(isNew: boolean, now: number): Promise<number | null> {
   const end = budgetDayEnd(now);
-  const all = await countSend(!(await hasAccount(email)), budgetKeys(now), end);
+  const all = await countSend(isNew, budgetKeys(now), end);
   if (all === null) return Math.ceil((end - now) / 1000);
   try {
     await reportMarks(all, now);
   } catch (error) {
-    console.error("[send-budget] budget alert or log line failed", {
-      reason: failureReason(error),
-    });
+    reportFailed(error);
   }
   return null;
 }

@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { INVITE_COOKIE } from "@/server/access";
+import { getSignupMode, INVITE_COOKIE } from "@/server/access";
 import { auth } from "@/server/auth";
 import { db } from "@/server/db/client";
 import { invite, rateLimit, user } from "@/server/db/schema";
@@ -49,10 +49,16 @@ async function endSendWait(email: string): Promise<void> {
   await db.delete(rateLimit).where(eq(rateLimit.key, (await addressKeys(email)).minute));
 }
 
+// The code is requested in public mode: while invite-only it is mailed only
+// where the sign-in can succeed (send-gate.int.test.ts), and these cases are
+// about what the sign-in does with a code that is there.
 async function emailCode(email: string): Promise<string> {
   await endSendWait(email);
   vi.mocked(sendMail).mockClear();
+  const mode = await getSignupMode(db);
+  await setSignupMode("public");
   const res = await post("email-otp/send-verification-otp", { email, type: "sign-in" });
+  await setSignupMode(mode);
   expect(res.status).toBe(200);
   const text = vi.mocked(sendMail).mock.calls[0]?.[0].text ?? "";
   const code = /\b(\d{6})\b/.exec(text)?.[1] ?? "";
