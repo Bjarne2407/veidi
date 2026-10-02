@@ -414,17 +414,6 @@
           "words": ["mis", "see", "tähendama"]
         },
         {
-          "id": "d01-05",
-          "et": "Kas te räägite inglise keelt?",
-          "en": "Do you speak English? (polite)",
-          "note": "A chunk. Literally: do you speak English language.",
-          "cloze": "inglise",
-          "hint": "English",
-          "tags": ["t:not-understanding", "g:no-articles-gender"],
-          "words": ["kas", "teie", "rääkima", "inglise", "keel"],
-          "removed": true
-        },
-        {
           "id": "c01-3-06",
           "et": "Ma räägin inglise keelt.",
           "en": "I speak English.",
@@ -433,6 +422,16 @@
           "hint": "English",
           "tags": ["t:not-understanding", "g:no-articles-gender"],
           "words": ["mina", "rääkima", "inglise", "keel"]
+        },
+        {
+          "id": "d01-05",
+          "et": "Kas te räägite inglise keelt?",
+          "en": "Do you speak English? (polite)",
+          "note": "A chunk. Literally: do you speak English language.",
+          "cloze": "inglise",
+          "hint": "English",
+          "tags": ["t:not-understanding", "g:no-articles-gender"],
+          "words": ["kas", "teie", "rääkima", "inglise", "keel"]
         },
         {
           "id": "d01-04",
@@ -452,7 +451,8 @@
           "cloze": "eesti",
           "hint": "Estonian",
           "tags": ["t:not-understanding", "g:no-articles-gender"],
-          "words": ["kas", "teie", "rääkima", "eesti", "keel"]
+          "words": ["kas", "teie", "rääkima", "eesti", "keel"],
+          "removed": true
         },
         {
           "id": "c01-2-08",

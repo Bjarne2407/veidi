@@ -699,6 +699,24 @@ export const content = {
               ]
             },
             {
+              "id": "c01-3-06",
+              "et": "Ma räägin inglise keelt.",
+              "en": "I speak English.",
+              "note": "A chunk. inglise = English, keel = language. Forms: keel, keele, keelt.",
+              "cloze": "inglise",
+              "hint": "English",
+              "tags": [
+                "t:not-understanding",
+                "g:no-articles-gender"
+              ],
+              "words": [
+                "mina",
+                "rääkima",
+                "inglise",
+                "keel"
+              ]
+            },
+            {
               "id": "d01-05",
               "et": "Kas te räägite inglise keelt?",
               "en": "Do you speak English? (polite)",
@@ -712,25 +730,6 @@ export const content = {
               "words": [
                 "kas",
                 "teie",
-                "rääkima",
-                "inglise",
-                "keel"
-              ],
-              "removed": true
-            },
-            {
-              "id": "c01-3-06",
-              "et": "Ma räägin inglise keelt.",
-              "en": "I speak English.",
-              "note": "A chunk. inglise = English, keel = language. Forms: keel, keele, keelt.",
-              "cloze": "inglise",
-              "hint": "English",
-              "tags": [
-                "t:not-understanding",
-                "g:no-articles-gender"
-              ],
-              "words": [
-                "mina",
                 "rääkima",
                 "inglise",
                 "keel"
@@ -772,7 +771,8 @@ export const content = {
                 "rääkima",
                 "eesti",
                 "keel"
-              ]
+              ],
+              "removed": true
             },
             {
               "id": "c01-2-08",
@@ -1178,7 +1178,7 @@ export const content = {
               "id": "c02-1-07",
               "et": "Tšau! Mina olen Kai.",
               "en": "Hi! I'm Kai. (casual)",
-              "note": "Tšau is for a classmate or a friend. With a teacher, stay with Tere.",
+              "note": "Tom has just pointed Kai out, and now Kai says hello too. Tšau is for a classmate or a friend; with a teacher, stay with Tere.",
               "alt": [
                 "Tšau! Ma olen Kai."
               ],
@@ -1452,8 +1452,8 @@ export const content = {
             {
               "id": "c02-2-09",
               "et": "Tänan, nägemist!",
-              "en": "Thank you, goodbye!",
-              "note": "What you say on the way out. Nägemist works with sina and with teie.",
+              "en": "Thank you, bye!",
+              "note": "The class ends and you say goodbye. Nägemist works with sina and with teie.",
               "alt": [
                 "Aitäh, nägemist!",
                 "Tänan, head aega!",
@@ -2640,11 +2640,11 @@ export const content = {
             },
             {
               "id": "c03-3-10",
-              "et": "Minu number on viis neli null üheksa.",
-              "en": "My number is 5409.",
+              "et": "Minu number on viis neli null üheksa kaks seitse kolm.",
+              "en": "My number is 540 9273.",
               "note": "Say a phone number one digit at a time.",
               "alt": [
-                "Mu number on viis neli null üheksa."
+                "Mu number on viis neli null üheksa kaks seitse kolm."
               ],
               "cloze": "null",
               "hint": "zero",
@@ -2660,7 +2660,10 @@ export const content = {
                 "viis",
                 "neli",
                 "null",
-                "üheksa"
+                "üheksa",
+                "kaks",
+                "seitse",
+                "kolm"
               ]
             },
             {
@@ -2783,7 +2786,7 @@ export const content = {
             }
           ],
           "shadow": [
-            "Mis su telefoninumber on? Viis kaks null kuus.",
+            "Mis su telefoninumber on? Viis neli null üheksa kaks seitse kolm.",
             "Kui vana ta on? Ta on kuus aastat vana."
           ]
         }
@@ -4730,7 +4733,7 @@ export const content = {
     {
       "unit": 6,
       "title": "Numbers, prices and food",
-      "goal": "You can count, ask a price, order food and drink with the right partitive forms, and say with or without.",
+      "goal": "You can count, ask a price, tell the time, name the days, order food and drink with the right partitive forms, and say with or without.",
       "lessons": [
         {
           "id": "u06-1",
@@ -9920,7 +9923,7 @@ export const content = {
               "id": "c10-2-16",
               "et": "Mul on seinal oma lemmiklooma pilt.",
               "en": "I have a picture of my pet on the wall.",
-              "note": "oma = my own. lemmikloom, lemmiklooma: the pet's picture.",
+              "note": "Here mul on is plain having, as in unit 9, not a feeling. oma = my own. lemmikloom, lemmiklooma: the pet's picture.",
               "cloze": "seinal",
               "hint": "on the wall",
               "tags": [
@@ -10655,7 +10658,7 @@ export const content = {
     {
       "unit": 11,
       "title": "Time, days and dates",
-      "goal": "You can tell the time, name days and months, and say when something happens.",
+      "goal": "You can name months and say when something happens.",
       "lessons": [
         {
           "id": "u11-1",
@@ -11830,8 +11833,8 @@ export const content = {
             {
               "id": "c11-3-20",
               "et": "Meie kooli sünnipäev on viiendal oktoobril.",
-              "en": "Our school's birthday is on the fifth of October.",
-              "note": "kool, kooli: the owner comes first, in the genitive. viies, viiendal. oktoober, oktoobril: the e drops out.",
+              "en": "Our school's anniversary is on the fifth of October.",
+              "note": "kool, kooli: the owner comes first, in the genitive. viies, viiendal. oktoober, oktoobril: the e drops out. Estonian says sünnipäev, birthday, where English says anniversary.",
               "strict": true,
               "cloze": "viiendal",
               "hint": "on the fifth",
@@ -12295,23 +12298,6 @@ export const content = {
               ]
             },
             {
-              "id": "c12-1-16",
-              "et": "Näeme järgmisel nädalal!",
-              "en": "See you next week!",
-              "cloze": "Näeme",
-              "hint": "see you (we'll see)",
-              "tags": [
-                "g:future-with-present",
-                "g:time-expressions-cases",
-                "t:greetings"
-              ],
-              "words": [
-                "nägema",
-                "järgmine",
-                "nädal"
-              ]
-            },
-            {
               "id": "c12-1-17",
               "et": "Juulis tahan ma iga päev ujuda.",
               "en": "In July I want to swim every day.",
@@ -12333,6 +12319,23 @@ export const content = {
                 "iga",
                 "päev",
                 "ujuma"
+              ]
+            },
+            {
+              "id": "c12-1-16",
+              "et": "Näeme järgmisel nädalal!",
+              "en": "See you next week!",
+              "cloze": "Näeme",
+              "hint": "see you (we'll see)",
+              "tags": [
+                "g:future-with-present",
+                "g:time-expressions-cases",
+                "t:greetings"
+              ],
+              "words": [
+                "nägema",
+                "järgmine",
+                "nädal"
               ]
             }
           ],
@@ -13061,6 +13064,27 @@ export const content = {
               ]
             },
             {
+              "id": "c12-3-19",
+              "et": "Mulle meeldis metsas jalutada.",
+              "en": "I liked walking in the forest.",
+              "note": "meeldima, meeldis. The activity is in the da-form, as in unit 10: jalutama, jalutada.",
+              "strict": true,
+              "cloze": "meeldis",
+              "hint": "liked (it pleased)",
+              "tags": [
+                "g:liking",
+                "g:infinitives",
+                "g:simple-past",
+                "t:holidays"
+              ],
+              "words": [
+                "mina",
+                "meeldima",
+                "mets",
+                "jalutama"
+              ]
+            },
+            {
               "id": "c12-2-10",
               "et": "Lapsed mängisid õues.",
               "en": "The children played outside.",
@@ -13210,27 +13234,6 @@ export const content = {
               ],
               "words": [
                 "kohtumine"
-              ]
-            },
-            {
-              "id": "c12-3-19",
-              "et": "Mulle meeldis metsas jalutada.",
-              "en": "I liked walking in the forest.",
-              "note": "meeldima, meeldis. The activity is in the da-form, as in unit 10: jalutama, jalutada.",
-              "strict": true,
-              "cloze": "meeldis",
-              "hint": "liked (it pleased)",
-              "tags": [
-                "g:liking",
-                "g:infinitives",
-                "g:simple-past",
-                "t:holidays"
-              ],
-              "words": [
-                "mina",
-                "meeldima",
-                "mets",
-                "jalutama"
               ]
             }
           ],
@@ -13607,7 +13610,7 @@ export const audio = {
   "Kas sulle meeldib tee?": "/audio/98f9a3762ced.m4a",
   "Kas te elate siin?": "/audio/ce9a4273c20e.m4a",
   "Kas te olete tudeng?": "/audio/2b3256318e80.m4a",
-  "Kas te räägite eesti keelt?": "/audio/2af86d9bdb71.m4a",
+  "Kas te räägite inglise keelt?": "/audio/143e1734641a.m4a",
   "Kas te saaksite aeglasemalt rääkida?": "/audio/4f0a74cd51a7.m4a",
   "Kas te saaksite natuke oodata?": "/audio/e480a0455f3e.m4a",
   "Kas teil on täna vaba laud?": "/audio/01687736aaf7.m4a",
@@ -13811,7 +13814,7 @@ export const audio = {
   "Minu kingad on mustad.": "/audio/3886bc26e93e.m4a",
   "Minu korter on teisel korrusel.": "/audio/942d16fd68e7.m4a",
   "Minu nimi on Anna.": "/audio/69a37f5fcb22.m4a",
-  "Minu number on viis neli null üheksa.": "/audio/9cd5dd2a8617.m4a",
+  "Minu number on viis neli null üheksa kaks seitse kolm.": "/audio/9c6ef17a02b0.m4a",
   "Minu perele meeldib maal elada.": "/audio/185b65277745.m4a",
   "Minu sõber elab Saaremaal.": "/audio/887b18d31279.m4a",
   "Minu sõber tuleb ülehomme Nigeeriast külla.": "/audio/4d7aa894affd.m4a",
@@ -13838,7 +13841,7 @@ export const audio = {
   "Mis see on?": "/audio/a70eab550ad0.m4a",
   "Mis sinu nimi on?": "/audio/77c4787a1da0.m4a",
   "Mis su telefoninumber on?": "/audio/d5468f239f92.m4a",
-  "Mis su telefoninumber on? Viis kaks null kuus.": "/audio/87fd0d98550f.m4a",
+  "Mis su telefoninumber on? Viis neli null üheksa kaks seitse kolm.": "/audio/0f442b505063.m4a",
   "Mis sul viga on?": "/audio/dec185fb4c28.m4a",
   "Mis sul viga on? Mul valutab pea.": "/audio/345fe628a0dd.m4a",
   "Mis teie nimi on?": "/audio/edbd202c58c0.m4a",

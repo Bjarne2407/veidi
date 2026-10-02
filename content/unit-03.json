@@ -456,14 +456,25 @@
         },
         {
           "id": "c03-3-10",
-          "et": "Minu number on viis neli null üheksa.",
-          "en": "My number is 5409.",
-          "alt": ["Mu number on viis neli null üheksa."],
+          "et": "Minu number on viis neli null üheksa kaks seitse kolm.",
+          "en": "My number is 540 9273.",
+          "alt": ["Mu number on viis neli null üheksa kaks seitse kolm."],
           "note": "Say a phone number one digit at a time.",
           "cloze": "null",
           "hint": "zero",
           "tags": ["t:personal-data", "t:numbers-prices", "g:olema-present"],
-          "words": ["mina", "number", "olema", "viis", "neli", "null", "üheksa"]
+          "words": [
+            "mina",
+            "number",
+            "olema",
+            "viis",
+            "neli",
+            "null",
+            "üheksa",
+            "kaks",
+            "seitse",
+            "kolm"
+          ]
         },
         {
           "id": "c03-3-02",
@@ -530,7 +541,7 @@
         }
       ],
       "shadow": [
-        "Mis su telefoninumber on? Viis kaks null kuus.",
+        "Mis su telefoninumber on? Viis neli null üheksa kaks seitse kolm.",
         "Kui vana ta on? Ta on kuus aastat vana."
       ]
     }

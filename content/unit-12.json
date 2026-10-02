@@ -165,15 +165,6 @@
           "words": ["järgmine", "aasta", "elama", "mina", "Tallinn"]
         },
         {
-          "id": "c12-1-16",
-          "et": "Näeme järgmisel nädalal!",
-          "en": "See you next week!",
-          "cloze": "Näeme",
-          "hint": "see you (we'll see)",
-          "tags": ["g:future-with-present", "g:time-expressions-cases", "t:greetings"],
-          "words": ["nägema", "järgmine", "nädal"]
-        },
-        {
           "id": "c12-1-17",
           "et": "Juulis tahan ma iga päev ujuda.",
           "en": "In July I want to swim every day.",
@@ -189,6 +180,15 @@
             "t:free-time"
           ],
           "words": ["juuli", "tahtma", "mina", "iga", "päev", "ujuma"]
+        },
+        {
+          "id": "c12-1-16",
+          "et": "Näeme järgmisel nädalal!",
+          "en": "See you next week!",
+          "cloze": "Näeme",
+          "hint": "see you (we'll see)",
+          "tags": ["g:future-with-present", "g:time-expressions-cases", "t:greetings"],
+          "words": ["nägema", "järgmine", "nädal"]
         }
       ],
       "shadow": [
@@ -636,6 +636,17 @@
           "words": ["meie", "jalutama", "park"]
         },
         {
+          "id": "c12-3-19",
+          "et": "Mulle meeldis metsas jalutada.",
+          "en": "I liked walking in the forest.",
+          "note": "meeldima, meeldis. The activity is in the da-form, as in unit 10: jalutama, jalutada.",
+          "cloze": "meeldis",
+          "hint": "liked (it pleased)",
+          "strict": true,
+          "tags": ["g:liking", "g:infinitives", "g:simple-past", "t:holidays"],
+          "words": ["mina", "meeldima", "mets", "jalutama"]
+        },
+        {
           "id": "c12-2-10",
           "et": "Lapsed mängisid õues.",
           "en": "The children played outside.",
@@ -717,17 +728,6 @@
           "hint": "see you (until we meet)",
           "tags": ["t:writing", "t:greetings", "g:sounds-alphabet"],
           "words": ["kohtumine"]
-        },
-        {
-          "id": "c12-3-19",
-          "et": "Mulle meeldis metsas jalutada.",
-          "en": "I liked walking in the forest.",
-          "note": "meeldima, meeldis. The activity is in the da-form, as in unit 10: jalutama, jalutada.",
-          "cloze": "meeldis",
-          "hint": "liked (it pleased)",
-          "strict": true,
-          "tags": ["g:liking", "g:infinitives", "g:simple-past", "t:holidays"],
-          "words": ["mina", "meeldima", "mets", "jalutama"]
         }
       ],
       "shadow": [
