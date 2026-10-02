@@ -55,6 +55,7 @@
           "id": "c11-1-14",
           "et": "Ülehomme on nädalavahetus!",
           "en": "The day after tomorrow is the weekend!",
+          "note": "Forms: nädalavahetus, nädalavahetuse, nädalavahetust.",
           "cloze": "nädalavahetus",
           "hint": "weekend",
           "tags": ["g:clock-days-months", "t:time-calendar", "t:free-time"],
@@ -64,7 +65,7 @@
           "id": "c11-1-15",
           "et": "Nädalas on seitse päeva.",
           "en": "There are seven days in a week.",
-          "note": "After a number, the partitive: päev, päeva.",
+          "note": "After a number, the partitive: päev, päeva. Forms: nädal, nädala, nädalat.",
           "cloze": "päeva",
           "hint": "days (after a number)",
           "strict": true,
@@ -75,7 +76,7 @@
           "id": "c11-3-01",
           "et": "Mis kuupäev täna on?",
           "en": "What's the date today?",
-          "note": "kuupäev = a date, literally a month day.",
+          "note": "kuupäev = a date, literally a month day. Forms: kuupäev, kuupäeva, kuupäeva.",
           "cloze": "kuupäev",
           "hint": "date",
           "tags": ["g:ordinals-dates", "g:questions", "t:time-calendar"],
@@ -85,7 +86,7 @@
           "id": "c11-3-02",
           "et": "Täna on viies mai.",
           "en": "Today is the fifth of May.",
-          "note": "Written: 5. mai. The dot makes the number an ordinal.",
+          "note": "Written: 5. mai. The dot makes the number an ordinal. Forms: mai, mai, maid.",
           "cloze": "viies",
           "hint": "fifth",
           "strict": true,
@@ -96,6 +97,7 @@
           "id": "c11-3-03",
           "et": "Homme on esimene juuni.",
           "en": "Tomorrow is the first of June.",
+          "note": "Forms: juuni, juuni, juunit.",
           "cloze": "juuni",
           "hint": "June",
           "tags": ["g:ordinals-dates", "t:time-calendar"],
@@ -110,6 +112,66 @@
           "strict": true,
           "tags": ["g:ordinals-dates", "t:weather"],
           "words": ["see", "olema", "mina", "esimene", "talv", "Eesti"]
+        },
+        {
+          "id": "c11-1-16",
+          "et": "Kuidas su tervis on?",
+          "en": "How's your health? (to a friend)",
+          "note": "tervis = health. A kind question when someone is or was sick.",
+          "cloze": "tervis",
+          "hint": "health",
+          "tags": ["g:questions", "t:health"],
+          "words": ["kuidas", "sina", "tervis", "olema"]
+        },
+        {
+          "id": "c11-1-17",
+          "et": "Buss number viis läheb kesklinna.",
+          "en": "Bus number five goes to the city center.",
+          "note": "kesklinna is the short into form from unit 8.",
+          "cloze": "number",
+          "hint": "number",
+          "tags": ["g:numbers-cardinal", "g:short-illative", "t:transport-directions"],
+          "words": ["buss", "number", "viis", "minema", "kesklinn"]
+        },
+        {
+          "id": "c11-1-18",
+          "et": "Mul on palavik ja kõht valutab.",
+          "en": "I have a fever and my stomach hurts.",
+          "note": "Something to tell the doctor: two complaints joined with ja.",
+          "cloze": "palavik",
+          "hint": "fever",
+          "tags": ["g:having-adessive", "g:feelings-states", "t:health"],
+          "words": ["mina", "olema", "palavik", "ja", "kõht", "valutama"]
+        },
+        {
+          "id": "c11-1-19",
+          "et": "Mul on arstile veel üks küsimus.",
+          "en": "I have one more question for the doctor.",
+          "note": "arstile = for the doctor, with -le from unit 9. veel üks = one more.",
+          "cloze": "küsimus",
+          "hint": "question",
+          "tags": ["g:having-adessive", "g:outer-place-cases", "t:health"],
+          "words": ["mina", "olema", "arst", "veel", "üks", "küsimus"]
+        },
+        {
+          "id": "c11-1-20",
+          "et": "Kas sa tunned minu kolleegi?",
+          "en": "Do you know my colleague? (to a friend)",
+          "note": "tundma = to know a person. It takes the partitive: kolleeg, kolleegi.",
+          "cloze": "tunned",
+          "hint": "know (a person)",
+          "tags": ["g:questions", "g:partitive-uses", "t:work-study"],
+          "words": ["kas", "sina", "tundma", "mina", "kolleeg"]
+        },
+        {
+          "id": "c11-1-21",
+          "et": "Sügis on siin vihmane ja tuuline.",
+          "en": "Fall here is rainy and windy.",
+          "note": "vihm = rain, vihmane = rainy. tuul = wind, tuuline = windy.",
+          "cloze": "tuuline",
+          "hint": "windy",
+          "tags": ["g:adjectives-basic", "t:weather"],
+          "words": ["sügis", "olema", "siin", "vihmane", "ja", "tuuline"]
         }
       ],
       "shadow": ["Ülehomme on nädalavahetus!", "Mis kuupäev täna on? Täna on viies mai."]
@@ -257,7 +319,7 @@
           "id": "c11-2-15",
           "et": "Brasiilias on detsembris suvi.",
           "en": "In Brazil it's summer in December.",
-          "note": "detsember, detsembris: the e drops out.",
+          "note": "detsember, detsembris: the e drops out. Forms: detsember, detsembri, detsembrit.",
           "cloze": "detsembris",
           "hint": "in December",
           "strict": true,
@@ -273,6 +335,40 @@
           "hint": "every",
           "tags": ["g:time-expressions-cases", "t:work-study"],
           "words": ["mina", "õppima", "iga", "päev", "eesti", "keel"]
+        },
+        {
+          "id": "c11-2-17",
+          "et": "Ma ei oska nädalavahetusel puhata.",
+          "en": "I don't know how to relax on the weekend.",
+          "note": "oskama = to know how to, from unit 7. It takes the da-form: puhkama, puhata.",
+          "cloze": "nädalavahetusel",
+          "hint": "on the weekend",
+          "strict": true,
+          "tags": [
+            "g:modal-verbs",
+            "g:infinitives",
+            "g:negation",
+            "g:time-expressions-cases",
+            "t:free-time"
+          ],
+          "words": ["mina", "ei", "oskama", "nädalavahetus", "puhkama"]
+        },
+        {
+          "id": "c11-2-18",
+          "et": "Mulle meeldib õhtul šokolaadi süüa.",
+          "en": "I like eating chocolate in the evening.",
+          "note": "meeldib plus the da-form, as in unit 10: sööma, süüa.",
+          "cloze": "õhtul",
+          "hint": "in the evening",
+          "strict": true,
+          "tags": [
+            "g:liking",
+            "g:infinitives",
+            "g:partitive-uses",
+            "g:time-expressions-cases",
+            "t:food-drink"
+          ],
+          "words": ["mina", "meeldima", "õhtu", "šokolaad", "sööma"]
         }
       ],
       "shadow": [
@@ -322,6 +418,7 @@
           "id": "c11-3-04",
           "et": "Täna on kolmas oktoober.",
           "en": "Today is the third of October.",
+          "note": "Forms: oktoober, oktoobri, oktoobrit.",
           "cloze": "kolmas",
           "hint": "third",
           "strict": true,
@@ -382,7 +479,7 @@
           "id": "c11-2-04",
           "et": "Tund lõpeb kell pool kaks.",
           "en": "The lesson ends at half past one.",
-          "note": "lõppema = to end: lõpeb. tund = a lesson, and also an hour.",
+          "note": "lõppema = to end: lõpeb. tund = a lesson, and also an hour. Forms: tund, tunni, tundi.",
           "cloze": "lõpeb",
           "hint": "ends",
           "strict": true,
@@ -402,12 +499,73 @@
           "id": "c11-3-16",
           "et": "Minu korter on teisel korrusel.",
           "en": "My apartment is on the second floor.",
-          "note": "teine, teisel. korrus = a floor, a story. Estonians count the ground floor as the first, esimene korrus, so teine korrus is one floor up, as in American English.",
+          "note": "teine, teisel. korrus = a floor, a story. Estonians count the ground floor as the first, esimene korrus, so teine korrus is one floor up, as in American English. Forms: korrus, korruse, korrust.",
           "cloze": "teisel",
           "hint": "on the second",
           "strict": true,
           "tags": ["g:ordinals-dates", "g:outer-place-cases", "t:home"],
           "words": ["mina", "korter", "olema", "teine", "korrus"]
+        },
+        {
+          "id": "c11-4-01",
+          "et": "Ma tahan kell veerand kaheksa kinos olla.",
+          "en": "I want to be at the movie theater at a quarter past seven.",
+          "note": "tahtma takes the da-form: olema, olla. veerand kaheksa = a quarter past seven, as in unit 6.",
+          "cloze": "veerand",
+          "hint": "a quarter",
+          "tags": [
+            "g:modal-verbs",
+            "g:infinitives",
+            "g:inner-place-cases",
+            "g:time-expressions-cases",
+            "g:clock-days-months",
+            "t:free-time"
+          ],
+          "words": ["mina", "tahtma", "kell", "veerand", "kaheksa", "kino", "olema"]
+        },
+        {
+          "id": "c11-4-02",
+          "et": "Ma pean üheksandal mail arsti juures olema.",
+          "en": "I have to be at the doctor's on the ninth of May.",
+          "note": "pidama takes the ma-form: olema. arsti juures = at the doctor's, with the place word from unit 8.",
+          "cloze": "üheksandal",
+          "hint": "on the ninth",
+          "strict": true,
+          "tags": [
+            "g:modal-verbs",
+            "g:infinitives",
+            "g:place-words",
+            "g:ordinals-dates",
+            "g:time-expressions-cases",
+            "t:health"
+          ],
+          "words": ["mina", "pidama", "üheksas", "mai", "arst", "juures", "olema"]
+        },
+        {
+          "id": "c11-4-03",
+          "et": "Minu õe tund lõpeb neljapäeval kell kolm.",
+          "en": "My sister's lesson ends at three on Thursday.",
+          "note": "õde, õe: the owner comes first, in the genitive. neljapäev, neljapäeval.",
+          "cloze": "neljapäeval",
+          "hint": "on Thursday",
+          "strict": true,
+          "tags": [
+            "g:genitive-possession",
+            "g:time-expressions-cases",
+            "g:clock-days-months",
+            "t:work-study"
+          ],
+          "words": ["mina", "õde", "tund", "lõppema", "neljapäev", "kell", "kolm"]
+        },
+        {
+          "id": "c11-4-04",
+          "et": "Öösel on meie maja taga väga pime.",
+          "en": "At night it's very dark behind our house.",
+          "note": "maja taga = behind the house. The place word comes after the noun, as in unit 8.",
+          "cloze": "taga",
+          "hint": "behind",
+          "tags": ["g:place-words", "g:time-expressions-cases", "g:word-order-v2", "t:home"],
+          "words": ["öö", "olema", "meie", "maja", "taga", "väga", "pime"]
         }
       ],
       "shadow": [
@@ -457,7 +615,7 @@
           "id": "c11-3-05",
           "et": "Millal su sünnipäev on?",
           "en": "When is your birthday? (to a friend)",
-          "note": "su is the short form of sinu.",
+          "note": "su is the short form of sinu. Forms: sünnipäev, sünnipäeva, sünnipäeva.",
           "cloze": "sünnipäev",
           "hint": "birthday",
           "tags": ["g:questions", "g:ordinals-dates", "t:holidays"],
@@ -467,7 +625,7 @@
           "id": "c11-3-06",
           "et": "Minu sünnipäev on kolmandal märtsil.",
           "en": "My birthday is on the third of March.",
-          "note": "kolmas, kolmandal. The month takes -l too: märts, märtsil.",
+          "note": "kolmas, kolmandal. The month takes -l too: märts, märtsil. Forms: märts, märtsi, märtsi.",
           "cloze": "kolmandal",
           "hint": "on the third",
           "strict": true,
@@ -478,6 +636,7 @@
           "id": "c11-3-07",
           "et": "Minu õe sünnipäev on kahekümnendal juulil.",
           "en": "My sister's birthday is on the twentieth of July.",
+          "note": "Forms: juuli, juuli, juulit.",
           "cloze": "kahekümnendal",
           "hint": "on the twentieth",
           "strict": true,
@@ -488,7 +647,7 @@
           "id": "c11-3-10",
           "et": "Palju õnne!",
           "en": "Happy birthday! / Congratulations!",
-          "note": "Literally: a lot of luck.",
+          "note": "Literally: a lot of luck. Forms: õnn, õnne, õnne.",
           "cloze": "õnne",
           "hint": "luck",
           "tags": ["t:holidays", "t:social", "g:partitive-uses"],
@@ -503,13 +662,14 @@
           "hint": "(of) February, on a date",
           "strict": true,
           "tags": ["g:ordinals-dates", "g:time-expressions-cases", "t:holidays"],
-          "words": ["Eesti", "vabariik", "aastapäev", "olema", "kakskümmend", "neljas", "veebruar"]
+          "words": ["Eesti", "vabariik", "aastapäev", "olema", "kakskümmend", "neljas", "veebruar"],
+          "removed": true
         },
         {
           "id": "c11-3-12",
           "et": "Jaanipäev on kahekümne neljandal juunil.",
           "en": "Midsummer Day is on the twenty-fourth of June.",
-          "note": "Only the last word takes -ndal. kahekümne stays as it is.",
+          "note": "Only the last word takes -ndal. kahekümne stays as it is. Forms: jaanipäev, jaanipäeva, jaanipäeva.",
           "cloze": "neljandal",
           "hint": "on the fourth (24th)",
           "strict": true,
@@ -520,7 +680,7 @@
           "id": "c11-3-13",
           "et": "Jõulud on detsembris.",
           "en": "Christmas is in December.",
-          "note": "jõulud is always plural, so the verb is on, as for they.",
+          "note": "jõulud is always plural, so the verb is on, as for they. Forms: jõulud, jõulude, jõule (plural only).",
           "cloze": "Jõulud",
           "hint": "Christmas",
           "tags": ["g:time-expressions-cases", "t:holidays"],
@@ -543,6 +703,76 @@
           "hint": "year",
           "tags": ["t:holidays", "t:social", "g:partitive-uses"],
           "words": ["hea", "uus", "aasta"]
+        },
+        {
+          "id": "c11-3-18",
+          "et": "Täna on Eesti Vabariigi aastapäev.",
+          "en": "Today is Estonia's Independence Day.",
+          "note": "Literally: the anniversary of the Republic of Estonia. vabariik, vabariigi: the owner comes first, in the genitive. Forms: vabariik, vabariigi, vabariiki; aastapäev, aastapäeva, aastapäeva.",
+          "cloze": "aastapäev",
+          "hint": "anniversary",
+          "tags": ["g:genitive-possession", "t:holidays"],
+          "words": ["täna", "olema", "Eesti", "vabariik", "aastapäev"]
+        },
+        {
+          "id": "c11-3-19",
+          "et": "Vabariigi aastapäev on kahekümne neljandal veebruaril.",
+          "en": "Independence Day is on the twenty-fourth of February.",
+          "note": "Estonians often say just vabariigi aastapäev. Forms: veebruar, veebruari, veebruari.",
+          "cloze": "veebruaril",
+          "hint": "(of) February, on a date",
+          "strict": true,
+          "tags": ["g:ordinals-dates", "g:time-expressions-cases", "t:holidays"],
+          "words": ["vabariik", "aastapäev", "olema", "kakskümmend", "neljas", "veebruar"]
+        },
+        {
+          "id": "c11-3-20",
+          "et": "Meie kooli sünnipäev on viiendal oktoobril.",
+          "en": "Our school's birthday is on the fifth of October.",
+          "note": "kool, kooli: the owner comes first, in the genitive. viies, viiendal. oktoober, oktoobril: the e drops out.",
+          "cloze": "viiendal",
+          "hint": "on the fifth",
+          "strict": true,
+          "tags": [
+            "g:genitive-possession",
+            "g:ordinals-dates",
+            "g:time-expressions-cases",
+            "t:work-study"
+          ],
+          "words": ["meie", "kool", "sünnipäev", "olema", "viies", "oktoober"]
+        },
+        {
+          "id": "c11-3-21",
+          "et": "Omari õele meeldib jaanipäeval tantsida.",
+          "en": "Omar's sister likes dancing on Midsummer Day.",
+          "note": "Omar, Omari: the genitive from unit 8. jaanipäev takes -l like any day: jaanipäeval.",
+          "cloze": "jaanipäeval",
+          "hint": "on Midsummer Day",
+          "strict": true,
+          "tags": [
+            "g:liking",
+            "g:genitive-possession",
+            "g:infinitives",
+            "g:time-expressions-cases",
+            "t:holidays"
+          ],
+          "words": ["õde", "meeldima", "jaanipäev", "tantsima"]
+        },
+        {
+          "id": "c11-3-22",
+          "et": "Meie kassile meeldib talvel laua all magada.",
+          "en": "Our cat likes sleeping under the table in winter.",
+          "note": "kass, kassi, kassile. laua all = under the table, with the place word from unit 8.",
+          "cloze": "all",
+          "hint": "under",
+          "tags": [
+            "g:liking",
+            "g:place-words",
+            "g:infinitives",
+            "g:time-expressions-cases",
+            "t:home"
+          ],
+          "words": ["meie", "kass", "meeldima", "talv", "laud", "all", "magama"]
         }
       ],
       "shadow": ["Minu sünnipäev on kolmandal märtsil.", "Jaanipäev on kahekümne neljandal juunil."]
