@@ -10391,6 +10391,7 @@ export const content = {
               "id": "c11-1-14",
               "et": "Ülehomme on nädalavahetus!",
               "en": "The day after tomorrow is the weekend!",
+              "note": "Forms: nädalavahetus, nädalavahetuse, nädalavahetust.",
               "cloze": "nädalavahetus",
               "hint": "weekend",
               "tags": [
@@ -10408,7 +10409,7 @@ export const content = {
               "id": "c11-1-15",
               "et": "Nädalas on seitse päeva.",
               "en": "There are seven days in a week.",
-              "note": "After a number, the partitive: päev, päeva.",
+              "note": "After a number, the partitive: päev, päeva. Forms: nädal, nädala, nädalat.",
               "strict": true,
               "cloze": "päeva",
               "hint": "days (after a number)",
@@ -10428,7 +10429,7 @@ export const content = {
               "id": "c11-3-01",
               "et": "Mis kuupäev täna on?",
               "en": "What's the date today?",
-              "note": "kuupäev = a date, literally a month day.",
+              "note": "kuupäev = a date, literally a month day. Forms: kuupäev, kuupäeva, kuupäeva.",
               "cloze": "kuupäev",
               "hint": "date",
               "tags": [
@@ -10447,7 +10448,7 @@ export const content = {
               "id": "c11-3-02",
               "et": "Täna on viies mai.",
               "en": "Today is the fifth of May.",
-              "note": "Written: 5. mai. The dot makes the number an ordinal.",
+              "note": "Written: 5. mai. The dot makes the number an ordinal. Forms: mai, mai, maid.",
               "strict": true,
               "cloze": "viies",
               "hint": "fifth",
@@ -10466,6 +10467,7 @@ export const content = {
               "id": "c11-3-03",
               "et": "Homme on esimene juuni.",
               "en": "Tomorrow is the first of June.",
+              "note": "Forms: juuni, juuni, juunit.",
               "cloze": "juuni",
               "hint": "June",
               "tags": [
@@ -10497,6 +10499,126 @@ export const content = {
                 "esimene",
                 "talv",
                 "Eesti"
+              ]
+            },
+            {
+              "id": "c11-1-16",
+              "et": "Kuidas su tervis on?",
+              "en": "How's your health? (to a friend)",
+              "note": "tervis = health. A kind question when someone is or was sick.",
+              "cloze": "tervis",
+              "hint": "health",
+              "tags": [
+                "g:questions",
+                "t:health"
+              ],
+              "words": [
+                "kuidas",
+                "sina",
+                "tervis",
+                "olema"
+              ]
+            },
+            {
+              "id": "c11-1-17",
+              "et": "Buss number viis läheb kesklinna.",
+              "en": "Bus number five goes to the city center.",
+              "note": "kesklinna is the short into form from unit 8.",
+              "cloze": "number",
+              "hint": "number",
+              "tags": [
+                "g:numbers-cardinal",
+                "g:short-illative",
+                "t:transport-directions"
+              ],
+              "words": [
+                "buss",
+                "number",
+                "viis",
+                "minema",
+                "kesklinn"
+              ]
+            },
+            {
+              "id": "c11-1-18",
+              "et": "Mul on palavik ja kõht valutab.",
+              "en": "I have a fever and my stomach hurts.",
+              "note": "Something to tell the doctor: two complaints joined with ja.",
+              "cloze": "palavik",
+              "hint": "fever",
+              "tags": [
+                "g:having-adessive",
+                "g:feelings-states",
+                "t:health"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "palavik",
+                "ja",
+                "kõht",
+                "valutama"
+              ]
+            },
+            {
+              "id": "c11-1-19",
+              "et": "Mul on arstile veel üks küsimus.",
+              "en": "I have one more question for the doctor.",
+              "note": "arstile = for the doctor, with -le from unit 9. veel üks = one more.",
+              "cloze": "küsimus",
+              "hint": "question",
+              "tags": [
+                "g:having-adessive",
+                "g:outer-place-cases",
+                "t:health"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "arst",
+                "veel",
+                "üks",
+                "küsimus"
+              ]
+            },
+            {
+              "id": "c11-1-20",
+              "et": "Kas sa tunned minu kolleegi?",
+              "en": "Do you know my colleague? (to a friend)",
+              "note": "tundma = to know a person. It takes the partitive: kolleeg, kolleegi.",
+              "cloze": "tunned",
+              "hint": "know (a person)",
+              "tags": [
+                "g:questions",
+                "g:partitive-uses",
+                "t:work-study"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "tundma",
+                "mina",
+                "kolleeg"
+              ]
+            },
+            {
+              "id": "c11-1-21",
+              "et": "Sügis on siin vihmane ja tuuline.",
+              "en": "Fall here is rainy and windy.",
+              "note": "vihm = rain, vihmane = rainy. tuul = wind, tuuline = windy.",
+              "cloze": "tuuline",
+              "hint": "windy",
+              "tags": [
+                "g:adjectives-basic",
+                "t:weather"
+              ],
+              "words": [
+                "sügis",
+                "olema",
+                "siin",
+                "vihmane",
+                "ja",
+                "tuuline"
               ]
             }
           ],
@@ -10721,7 +10843,7 @@ export const content = {
               "id": "c11-2-15",
               "et": "Brasiilias on detsembris suvi.",
               "en": "In Brazil it's summer in December.",
-              "note": "detsember, detsembris: the e drops out.",
+              "note": "detsember, detsembris: the e drops out. Forms: detsember, detsembri, detsembrit.",
               "strict": true,
               "cloze": "detsembris",
               "hint": "in December",
@@ -10755,6 +10877,52 @@ export const content = {
                 "päev",
                 "eesti",
                 "keel"
+              ]
+            },
+            {
+              "id": "c11-2-17",
+              "et": "Ma ei oska nädalavahetusel puhata.",
+              "en": "I don't know how to relax on the weekend.",
+              "note": "oskama = to know how to, from unit 7. It takes the da-form: puhkama, puhata.",
+              "strict": true,
+              "cloze": "nädalavahetusel",
+              "hint": "on the weekend",
+              "tags": [
+                "g:modal-verbs",
+                "g:infinitives",
+                "g:negation",
+                "g:time-expressions-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "oskama",
+                "nädalavahetus",
+                "puhkama"
+              ]
+            },
+            {
+              "id": "c11-2-18",
+              "et": "Mulle meeldib õhtul šokolaadi süüa.",
+              "en": "I like eating chocolate in the evening.",
+              "note": "meeldib plus the da-form, as in unit 10: sööma, süüa.",
+              "strict": true,
+              "cloze": "õhtul",
+              "hint": "in the evening",
+              "tags": [
+                "g:liking",
+                "g:infinitives",
+                "g:partitive-uses",
+                "g:time-expressions-cases",
+                "t:food-drink"
+              ],
+              "words": [
+                "mina",
+                "meeldima",
+                "õhtu",
+                "šokolaad",
+                "sööma"
               ]
             }
           ],
@@ -10805,6 +10973,7 @@ export const content = {
               "id": "c11-3-04",
               "et": "Täna on kolmas oktoober.",
               "en": "Today is the third of October.",
+              "note": "Forms: oktoober, oktoobri, oktoobrit.",
               "strict": true,
               "cloze": "kolmas",
               "hint": "third",
@@ -10917,7 +11086,7 @@ export const content = {
               "id": "c11-2-04",
               "et": "Tund lõpeb kell pool kaks.",
               "en": "The lesson ends at half past one.",
-              "note": "lõppema = to end: lõpeb. tund = a lesson, and also an hour.",
+              "note": "lõppema = to end: lõpeb. tund = a lesson, and also an hour. Forms: tund, tunni, tundi.",
               "strict": true,
               "cloze": "lõpeb",
               "hint": "ends",
@@ -10957,7 +11126,7 @@ export const content = {
               "id": "c11-3-16",
               "et": "Minu korter on teisel korrusel.",
               "en": "My apartment is on the second floor.",
-              "note": "teine, teisel. korrus = a floor, a story. Estonians count the ground floor as the first, esimene korrus, so teine korrus is one floor up, as in American English.",
+              "note": "teine, teisel. korrus = a floor, a story. Estonians count the ground floor as the first, esimene korrus, so teine korrus is one floor up, as in American English. Forms: korrus, korruse, korrust.",
               "strict": true,
               "cloze": "teisel",
               "hint": "on the second",
@@ -10972,6 +11141,104 @@ export const content = {
                 "olema",
                 "teine",
                 "korrus"
+              ]
+            },
+            {
+              "id": "c11-4-01",
+              "et": "Ma tahan kell veerand kaheksa kinos olla.",
+              "en": "I want to be at the movie theater at a quarter past seven.",
+              "note": "tahtma takes the da-form: olema, olla. veerand kaheksa = a quarter past seven, as in unit 6.",
+              "cloze": "veerand",
+              "hint": "a quarter",
+              "tags": [
+                "g:modal-verbs",
+                "g:infinitives",
+                "g:inner-place-cases",
+                "g:time-expressions-cases",
+                "g:clock-days-months",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "kell",
+                "veerand",
+                "kaheksa",
+                "kino",
+                "olema"
+              ]
+            },
+            {
+              "id": "c11-4-02",
+              "et": "Ma pean üheksandal mail arsti juures olema.",
+              "en": "I have to be at the doctor's on the ninth of May.",
+              "note": "pidama takes the ma-form: olema. arsti juures = at the doctor's, with the place word from unit 8.",
+              "strict": true,
+              "cloze": "üheksandal",
+              "hint": "on the ninth",
+              "tags": [
+                "g:modal-verbs",
+                "g:infinitives",
+                "g:place-words",
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:health"
+              ],
+              "words": [
+                "mina",
+                "pidama",
+                "üheksas",
+                "mai",
+                "arst",
+                "juures",
+                "olema"
+              ]
+            },
+            {
+              "id": "c11-4-03",
+              "et": "Minu õe tund lõpeb neljapäeval kell kolm.",
+              "en": "My sister's lesson ends at three on Thursday.",
+              "note": "õde, õe: the owner comes first, in the genitive. neljapäev, neljapäeval.",
+              "strict": true,
+              "cloze": "neljapäeval",
+              "hint": "on Thursday",
+              "tags": [
+                "g:genitive-possession",
+                "g:time-expressions-cases",
+                "g:clock-days-months",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "õde",
+                "tund",
+                "lõppema",
+                "neljapäev",
+                "kell",
+                "kolm"
+              ]
+            },
+            {
+              "id": "c11-4-04",
+              "et": "Öösel on meie maja taga väga pime.",
+              "en": "At night it's very dark behind our house.",
+              "note": "maja taga = behind the house. The place word comes after the noun, as in unit 8.",
+              "cloze": "taga",
+              "hint": "behind",
+              "tags": [
+                "g:place-words",
+                "g:time-expressions-cases",
+                "g:word-order-v2",
+                "t:home"
+              ],
+              "words": [
+                "öö",
+                "olema",
+                "meie",
+                "maja",
+                "taga",
+                "väga",
+                "pime"
               ]
             }
           ],
@@ -11022,7 +11289,7 @@ export const content = {
               "id": "c11-3-05",
               "et": "Millal su sünnipäev on?",
               "en": "When is your birthday? (to a friend)",
-              "note": "su is the short form of sinu.",
+              "note": "su is the short form of sinu. Forms: sünnipäev, sünnipäeva, sünnipäeva.",
               "cloze": "sünnipäev",
               "hint": "birthday",
               "tags": [
@@ -11041,7 +11308,7 @@ export const content = {
               "id": "c11-3-06",
               "et": "Minu sünnipäev on kolmandal märtsil.",
               "en": "My birthday is on the third of March.",
-              "note": "kolmas, kolmandal. The month takes -l too: märts, märtsil.",
+              "note": "kolmas, kolmandal. The month takes -l too: märts, märtsil. Forms: märts, märtsi, märtsi.",
               "strict": true,
               "cloze": "kolmandal",
               "hint": "on the third",
@@ -11062,6 +11329,7 @@ export const content = {
               "id": "c11-3-07",
               "et": "Minu õe sünnipäev on kahekümnendal juulil.",
               "en": "My sister's birthday is on the twentieth of July.",
+              "note": "Forms: juuli, juuli, juulit.",
               "strict": true,
               "cloze": "kahekümnendal",
               "hint": "on the twentieth",
@@ -11083,7 +11351,7 @@ export const content = {
               "id": "c11-3-10",
               "et": "Palju õnne!",
               "en": "Happy birthday! / Congratulations!",
-              "note": "Literally: a lot of luck.",
+              "note": "Literally: a lot of luck. Forms: õnn, õnne, õnne.",
               "cloze": "õnne",
               "hint": "luck",
               "tags": [
@@ -11117,13 +11385,14 @@ export const content = {
                 "kakskümmend",
                 "neljas",
                 "veebruar"
-              ]
+              ],
+              "removed": true
             },
             {
               "id": "c11-3-12",
               "et": "Jaanipäev on kahekümne neljandal juunil.",
               "en": "Midsummer Day is on the twenty-fourth of June.",
-              "note": "Only the last word takes -ndal. kahekümne stays as it is.",
+              "note": "Only the last word takes -ndal. kahekümne stays as it is. Forms: jaanipäev, jaanipäeva, jaanipäeva.",
               "strict": true,
               "cloze": "neljandal",
               "hint": "on the fourth (24th)",
@@ -11144,7 +11413,7 @@ export const content = {
               "id": "c11-3-13",
               "et": "Jõulud on detsembris.",
               "en": "Christmas is in December.",
-              "note": "jõulud is always plural, so the verb is on, as for they.",
+              "note": "jõulud is always plural, so the verb is on, as for they. Forms: jõulud, jõulude, jõule (plural only).",
               "cloze": "Jõulud",
               "hint": "Christmas",
               "tags": [
@@ -11188,6 +11457,116 @@ export const content = {
                 "hea",
                 "uus",
                 "aasta"
+              ]
+            },
+            {
+              "id": "c11-3-18",
+              "et": "Täna on Eesti Vabariigi aastapäev.",
+              "en": "Today is Estonia's Independence Day.",
+              "note": "Literally: the anniversary of the Republic of Estonia. vabariik, vabariigi: the owner comes first, in the genitive. Forms: vabariik, vabariigi, vabariiki; aastapäev, aastapäeva, aastapäeva.",
+              "cloze": "aastapäev",
+              "hint": "anniversary",
+              "tags": [
+                "g:genitive-possession",
+                "t:holidays"
+              ],
+              "words": [
+                "täna",
+                "olema",
+                "Eesti",
+                "vabariik",
+                "aastapäev"
+              ]
+            },
+            {
+              "id": "c11-3-19",
+              "et": "Vabariigi aastapäev on kahekümne neljandal veebruaril.",
+              "en": "Independence Day is on the twenty-fourth of February.",
+              "note": "Estonians often say just vabariigi aastapäev. Forms: veebruar, veebruari, veebruari.",
+              "strict": true,
+              "cloze": "veebruaril",
+              "hint": "(of) February, on a date",
+              "tags": [
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "vabariik",
+                "aastapäev",
+                "olema",
+                "kakskümmend",
+                "neljas",
+                "veebruar"
+              ]
+            },
+            {
+              "id": "c11-3-20",
+              "et": "Meie kooli sünnipäev on viiendal oktoobril.",
+              "en": "Our school's birthday is on the fifth of October.",
+              "note": "kool, kooli: the owner comes first, in the genitive. viies, viiendal. oktoober, oktoobril: the e drops out.",
+              "strict": true,
+              "cloze": "viiendal",
+              "hint": "on the fifth",
+              "tags": [
+                "g:genitive-possession",
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "meie",
+                "kool",
+                "sünnipäev",
+                "olema",
+                "viies",
+                "oktoober"
+              ]
+            },
+            {
+              "id": "c11-3-21",
+              "et": "Omari õele meeldib jaanipäeval tantsida.",
+              "en": "Omar's sister likes dancing on Midsummer Day.",
+              "note": "Omar, Omari: the genitive from unit 8. jaanipäev takes -l like any day: jaanipäeval.",
+              "strict": true,
+              "cloze": "jaanipäeval",
+              "hint": "on Midsummer Day",
+              "tags": [
+                "g:liking",
+                "g:genitive-possession",
+                "g:infinitives",
+                "g:time-expressions-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "õde",
+                "meeldima",
+                "jaanipäev",
+                "tantsima"
+              ]
+            },
+            {
+              "id": "c11-3-22",
+              "et": "Meie kassile meeldib talvel laua all magada.",
+              "en": "Our cat likes sleeping under the table in winter.",
+              "note": "kass, kassi, kassile. laua all = under the table, with the place word from unit 8.",
+              "cloze": "all",
+              "hint": "under",
+              "tags": [
+                "g:liking",
+                "g:place-words",
+                "g:infinitives",
+                "g:time-expressions-cases",
+                "t:home"
+              ],
+              "words": [
+                "meie",
+                "kass",
+                "meeldima",
+                "talv",
+                "laud",
+                "all",
+                "magama"
               ]
             }
           ],
@@ -12726,10 +13105,10 @@ export const audio = {
   "Arve, palun.": "/audio/da763b0b78c0.m4a",
   "Auto on maja ees.": "/audio/107fd82c067a.m4a",
   "Brasiilias on detsembris suvi.": "/audio/a30a2da7493c.m4a",
+  "Buss number viis läheb kesklinna.": "/audio/5d18fb19206c.m4a",
   "Bussipeatus on kooli ees.": "/audio/fd76f13923ec.m4a",
   "Eelmisel aastal elasin ma Mehhikos.": "/audio/a833cffe8e16.m4a",
   "Eelmisel nädalal õppisin ma palju.": "/audio/7f77201e2009.m4a",
-  "Eesti Vabariigi aastapäev on kahekümne neljandal veebruaril.": "/audio/539d842bdfe6.m4a",
   "Ei, aitäh.": "/audio/c5cd4639ee1f.m4a",
   "Ei, ma ei ole eestlane.": "/audio/a0c60f3756ec.m4a",
   "Ei, ma olen hispaanlane.": "/audio/e3bd85248efb.m4a",
@@ -12809,6 +13188,7 @@ export const audio = {
   "Kas sa tahad filmi vaadata?": "/audio/b80212aaa004.m4a",
   "Kas sa tuled ka?": "/audio/7afac4f17384.m4a",
   "Kas sa tuled peole?": "/audio/03ed43564e5a.m4a",
+  "Kas sa tunned minu kolleegi?": "/audio/9829e2a47dd6.m4a",
   "Kas sa tunned teda?": "/audio/fc2dcd589986.m4a",
   "Kas see buss läheb kesklinna?": "/audio/fd04715fe4ab.m4a",
   "Kas see on kaugel?": "/audio/83145443e5f8.m4a",
@@ -12870,6 +13250,7 @@ export const audio = {
   "Kuidas läheb? Hästi, aitäh!": "/audio/9340995e9e97.m4a",
   "Kuidas reis oli?": "/audio/fcc90e8224d0.m4a",
   "Kuidas see eesti keeles on?": "/audio/f2253ef60585.m4a",
+  "Kuidas su tervis on?": "/audio/eddf940228af.m4a",
   "Kuidas, palun?": "/audio/e0afbaf6dae4.m4a",
   "Kus on bussipeatus?": "/audio/a16693fc2e35.m4a",
   "Kus on köök?": "/audio/94d9e0ca9d6e.m4a",
@@ -12898,6 +13279,7 @@ export const audio = {
   "Ma armastan šokolaadi!": "/audio/696244740715.m4a",
   "Ma ei joo kohvi.": "/audio/ef0eda040700.m4a",
   "Ma ei joo kohvi. Ma joon teed.": "/audio/900d6858999c.m4a",
+  "Ma ei oska nädalavahetusel puhata.": "/audio/a2f63678eaee.m4a",
   "Ma ei oska tantsida.": "/audio/cf858bbf13b9.m4a",
   "Ma ei saa aru.": "/audio/8d6608aeb861.m4a",
   "Ma ei saa aru. Mida see tähendab?": "/audio/e64587a28450.m4a",
@@ -12951,6 +13333,7 @@ export const audio = {
   "Ma otsin juustu.": "/audio/0dfe149272c1.m4a",
   "Ma pean täna töötama.": "/audio/c73ba277377b.m4a",
   "Ma pean õppima.": "/audio/6a039ae21b36.m4a",
+  "Ma pean üheksandal mail arsti juures olema.": "/audio/c9c3641125f7.m4a",
   "Ma räägin inglise keelt.": "/audio/85bddaeee32f.m4a",
   "Ma räägin natuke eesti keelt.": "/audio/a71d2eacfac0.m4a",
   "Ma sain sõbralt kirja.": "/audio/cbb2f37834e3.m4a",
@@ -12961,6 +13344,7 @@ export const audio = {
   "Ma tahaksin kohvi. Kas ma saaksin menüü?": "/audio/07a9df4b0369.m4a",
   "Ma tahaksin maksta.": "/audio/021710b0ac54.m4a",
   "Ma tahaksin midagi juua.": "/audio/a3dfbdfe1472.m4a",
+  "Ma tahan kell veerand kaheksa kinos olla.": "/audio/45ad94194f19.m4a",
   "Ma tahan kohvi.": "/audio/ea9cae0ba5df.m4a",
   "Ma tahan lugeda.": "/audio/19347699b3a2.m4a",
   "Ma tahan täna välja minna.": "/audio/42aabe4c9914.m4a",
@@ -12995,6 +13379,8 @@ export const audio = {
   "Me töötame koos.": "/audio/e8d24b78f9a0.m4a",
   "Meeldiv tutvuda!": "/audio/94d219cd950f.m4a",
   "Meeldiv tutvuda! Ja sina?": "/audio/2eca2204cc4a.m4a",
+  "Meie kassile meeldib talvel laua all magada.": "/audio/2e62aad5aa5e.m4a",
+  "Meie kooli sünnipäev on viiendal oktoobril.": "/audio/6685d178dab7.m4a",
   "Meie õpetaja on eestlane.": "/audio/a6093e8edaec.m4a",
   "Meil on aias ilusad lilled.": "/audio/97616515d1ae.m4a",
   "Meil on väike korter.": "/audio/43b38db8d6f8.m4a",
@@ -13034,6 +13420,7 @@ export const audio = {
   "Minu venna nimi on Jaan.": "/audio/958313366a82.m4a",
   "Minu õe sünnipäev on kahekümnendal juulil.": "/audio/fd192bfefa08.m4a",
   "Minu õe tuba on väike.": "/audio/02013ee6d4ee.m4a",
+  "Minu õe tund lõpeb neljapäeval kell kolm.": "/audio/44520ea98195.m4a",
   "Minu õel on uus auto.": "/audio/da4a956d559f.m4a",
   "Minu õele meeldivad kassid.": "/audio/64565cd75f68.m4a",
   "Mis ilm täna on?": "/audio/6bba7113f726.m4a",
@@ -13062,6 +13449,7 @@ export const audio = {
   "Muidugi, pole probleemi.": "/audio/3b30872fcaee.m4a",
   "Mul ei ole autot.": "/audio/e3f42c5bb876.m4a",
   "Mul ei ole kella.": "/audio/b38c8117a310.m4a",
+  "Mul on arstile veel üks küsimus.": "/audio/f09ab057ac4e.m4a",
   "Mul on hea meel!": "/audio/301f8c2ef45a.m4a",
   "Mul on igav.": "/audio/889dbf1964fa.m4a",
   "Mul on kaks last.": "/audio/12122a7b2dfb.m4a",
@@ -13073,6 +13461,7 @@ export const audio = {
   "Mul on küsimus.": "/audio/c651600520e5.m4a",
   "Mul on nälg.": "/audio/73e5e9e124a4.m4a",
   "Mul on paha olla.": "/audio/0b211c2ba2dc.m4a",
+  "Mul on palavik ja kõht valutab.": "/audio/17d347042b5e.m4a",
   "Mul on palavik.": "/audio/f2c8c088446b.m4a",
   "Mul on seinal oma lemmiklooma pilt.": "/audio/8b237db42942.m4a",
   "Mul on täna aeg arsti juures.": "/audio/ee55ebe137cd.m4a",
@@ -13091,6 +13480,7 @@ export const audio = {
   "Mulle meeldib suvi, aga talv on siin pikk ja pime.": "/audio/ff4f5b4aada8.m4a",
   "Mulle meeldib suvi.": "/audio/1c6aea57bf76.m4a",
   "Mulle meeldib ujuda.": "/audio/c799517fc259.m4a",
+  "Mulle meeldib õhtul šokolaadi süüa.": "/audio/2790e43ef630.m4a",
   "Mulle meeldivad koerad.": "/audio/5542265f66d8.m4a",
   "Nad elasid kaks aastat Soomes.": "/audio/b82465060997.m4a",
   "Nad on Soomest.": "/audio/c3f6d401e8be.m4a",
@@ -13111,6 +13501,7 @@ export const audio = {
   "Näeme järgmisel nädalal!": "/audio/0c43add6896f.m4a",
   "Nägemist!": "/audio/53421cdbf694.m4a",
   "Oled sa valmis?": "/audio/729a595c58ea.m4a",
+  "Omari õele meeldib jaanipäeval tantsida.": "/audio/394eff926e7c.m4a",
   "Oota natuke!": "/audio/5c1873c915fd.m4a",
   "Oota natuke! Vaata, buss tuleb!": "/audio/7ff3c0250970.m4a",
   "Palju õnne!": "/audio/7f7acaadc67f.m4a",
@@ -13181,6 +13572,7 @@ export const audio = {
   "Suvel on siin väga ilus.": "/audio/757414b90fe9.m4a",
   "Sõnaraamat on elutoas laual.": "/audio/a19d1d32c64a.m4a",
   "Sügis on ilus, aga vihmane.": "/audio/e4f3dfeef1ae.m4a",
+  "Sügis on siin vihmane ja tuuline.": "/audio/f4d6b82c142b.m4a",
   "Ta ei räägi inglise keelt.": "/audio/bc2cbc685c8b.m4a",
   "Ta elab Tallinnas.": "/audio/e25eab35ff56.m4a",
   "Ta helistas mulle eile.": "/audio/23aea23a123a.m4a",
@@ -13233,6 +13625,7 @@ export const audio = {
   "Tund lõpeb kell pool kaks.": "/audio/8b9fac783c82.m4a",
   "Täna hommikul jõin ma kaks tassi kohvi.": "/audio/d1b1398ef642.m4a",
   "Täna hommikul ärkasin ma kell kuus.": "/audio/c7024cd5a161.m4a",
+  "Täna on Eesti Vabariigi aastapäev.": "/audio/2859ab290e2b.m4a",
   "Täna on esmaspäev.": "/audio/c247fb5fc6a3.m4a",
   "Täna on ilus ilm.": "/audio/4cfd3b3765f5.m4a",
   "Täna on kakskümmend kraadi sooja.": "/audio/ed8043f82423.m4a",
@@ -13251,6 +13644,7 @@ export const audio = {
   "Vabandust! Pole probleemi.": "/audio/1e158e8a2a17.m4a",
   "Vabandust, ma ei saa aru. Palun korrake.": "/audio/fefd8473ba6b.m4a",
   "Vabandust, mul pole aega.": "/audio/d7a4702a9847.m4a",
+  "Vabariigi aastapäev on kahekümne neljandal veebruaril.": "/audio/3cc7267b41a2.m4a",
   "Valge särk on liiga väike.": "/audio/2533839cb08f.m4a",
   "Vannitoa uks on kinni.": "/audio/a5717e233880.m4a",
   "Varsti on suvi!": "/audio/6c45b301e684.m4a",
@@ -13420,6 +13814,7 @@ export const audio = {
   "võit": "/audio/c4ab02798423.m4a",
   "Õhtul olen ma kodus.": "/audio/a0ba0764f107.m4a",
   "Õunad ja banaanid.": "/audio/7255359a97a9.m4a",
+  "Öösel on meie maja taga väga pime.": "/audio/70600309a1a9.m4a",
   "Öösel on väga külm.": "/audio/9ab83a6c0d32.m4a",
   "Üks klaas vett, palun.": "/audio/b52c3847c81b.m4a",
   "Üks kohv ilma piimata.": "/audio/99156585b55f.m4a",
