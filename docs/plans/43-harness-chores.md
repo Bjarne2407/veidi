@@ -44,18 +44,18 @@ not touched here.
 - `scripts/owned-patterns.test.ts` (new).
 - `.claude/skills/content-stage/SKILL.md`.
 - `.claude/rules/content.md` (the bullet with the name grep only).
-- `docs/plans/C-content.md` (the last bullet of "Rules for every stage",
-  lines 20 to 22, which holds the name grep; nothing else).
+- `docs/plans/C-content.md` (two places, nothing else: the last bullet
+  of "Rules for every stage", lines 20 to 22, which holds the name grep;
+  and the sentence in the C9 section, lines 113 to 116, that says the
+  skill covers C1 to C8 and that updating it is a follow-up).
 
 ## Off limits
 
 - `.claude/hooks/ownership.mjs` and `.claude/hooks/bash-guard.mjs`: read,
   not changed.
-- Every plan file other than the one bullet of `docs/plans/C-content.md`.
-  The five plans keep their Off limits bullets as they are; the hook
-  learns to read them. The sentence in the C9 section that says the skill
-  covers C1 to C8 and that updating it is a follow-up (lines 113 to 116)
-  stays: it records how C9 was started.
+- Every plan file other than the two places in
+  `docs/plans/C-content.md`. The five plans keep their Off limits bullets
+  as they are; the hook learns to read them.
 - `content/**`, `docs/content.md` (its grep line names no directory),
   `scripts/content/**`, `eslint.config.mjs` (it already ignores
   `**/.venv/**`), `.gitignore`, `package.json`, `knip.json`,
@@ -155,7 +155,9 @@ not touched here.
      `content/unit-99.json:{"et":"Ma olen Hamburgist"}` and
      `content/validation.md:Bjarne` (a name in a unit file is still
      caught, and only the one path is left out); then both probes are
-     removed and `git status --porcelain` prints nothing;
+     removed and `git status --porcelain content/` prints nothing (the
+     three edited files are not committed yet, so the whole tree is not
+     clean);
    - `pnpm format:check` passes (prettier checks `.claude/**/*.md`;
      `docs/` is in `.prettierignore`).
 
@@ -169,17 +171,24 @@ not touched here.
      or the heading. It runs up to, not including, the next line that
      starts a block or the next blank line.
    - A block is dropped when its first line, after an optional leading
-     `- `, starts with the words "Off limits" in any letter case,
-     followed by a non-word character or the end of the line (`Off
-     limits:` and `Off limits, findings …` both count). Continuation
-     lines and an indented sub-list belong to the block and go with it.
+     `- ` in column 1, starts with the words "Off limits" in any letter
+     case, followed at once by a colon, a comma or the end of the line
+     (`Off limits:` and `Off limits, findings …`, the two forms the real
+     plans use). Any other continuation keeps the block: `- Off limits
+     except …` still counts as owned, because a bullet read as owned by
+     mistake costs a refused edit, and one dropped by mistake lets
+     another plan write an owned file. Continuation lines and an
+     indented sub-list belong to the block and go with it.
+   - The first line is tested as written, not trimmed. An indented line
+     that starts with "Off limits" is never a drop: under an owned bullet
+     it is part of that bullet's block, and after a blank line it starts
+     a block that stays.
    - Nothing else changes. A bullet that mentions off limits later in its
      text stays (plan 28's last bullet, which names
-     `docs/plans/status.md`), an indented sub-bullet that starts with
-     "Off limits" under an owned bullet stays, and a plain paragraph in
-     the section still counts as today (plan 30's "While this plan is
-     open …"). A separate `## Off limits` heading was never part of the
-     section.
+     `docs/plans/status.md`), and a plain paragraph in the section still
+     counts as today (plan 30's "While this plan is open …"). A separate
+     `## Off limits` heading was never part of the section, and a plan
+     file without an Owns section still yields nothing.
    - Both readers use the text without the dropped blocks: the scan for
      backticked tokens and the "their tests" check.
    - The function keeps its signature (a file path in, an array of
@@ -199,56 +208,85 @@ not touched here.
    no return type annotation and no cast.
 
    → verify: `pnpm exec vitest run --project unit
-   scripts/owned-patterns.test.ts` passes with these named cases, each
-   fixture a whole small plan with a `## Steps` heading after the last
-   section shown:
-   - (a) "separate heading": Owns holds `` - `src/domain/srs.ts` (the
+   scripts/owned-patterns.test.ts` passes with these cases, each fixture
+   a whole small plan with a `## Steps` heading after the last section
+   shown. The quoted name is the `it(...)` title, which says the
+   behaviour (`.claude/rules/tests.md`):
+   - (a) "returns every owned path and nothing from a separate Off
+     limits heading": Owns holds `` - `src/domain/srs.ts` (the
      interval only) and `scripts/x/`. `` and `` - `e2e/**/*.test.ts`, run
      with `pnpm`. ``, then `## Off limits` with `package.json` and
      `src/contracts/**` → `["src/domain/srs.ts", "scripts/x/**",
      "e2e/**/*.test.ts"]`.
-   - (b) "Off limits bullet with continuation lines" (plan 30's shape):
+   - (b) "drops an Off limits bullet with its continuation lines and
+     keeps the next bullet" (plan 30's shape):
      an owned bullet `docs/audits/a.md`; then `- Off limits:
      `src/contracts/**`, `package.json`, the lockfile,` continued on two
      indented lines that name `wrangler.jsonc` and `/escalate`; then,
      with no blank line, an owned bullet `e2e/b.test.ts` →
      `["docs/audits/a.md", "e2e/b.test.ts"]`.
-   - (c) "comma form with a sub-list" (plan 28's shape): an owned bullet
+   - (c) "drops the comma form with its sub-list and keeps a bullet that
+     mentions off limits later in its text" (plan 28's shape): an owned
+     bullet
      `src/server/env.ts`; `- Off limits, findings there become notes:`
      with two indented sub-bullets `src/app/privacy/**` and
      `docker-compose.yml`; then `- Any file an open plan owns is off
      limits too, see `docs/plans/status.md`.` →
      `["src/server/env.ts", "docs/plans/status.md"]`.
-   - (d) "a path owned and also named as off limits": `- `package.json`:
+   - (d) "keeps a path that an owned bullet names even when the Off
+     limits bullet names it too": `- `package.json`:
      two script lines.` and `- Off limits: `package.json` apart from
      those lines, `scripts/dev-db.sh`.` → `["package.json"]`.
-   - (e) "Off limits paragraph": an owned bullet `src/client/sync.ts`; a
+   - (e) "drops an Off limits paragraph and keeps the paragraph after
+     it": an owned bullet `src/client/sync.ts`; a
      blank line; a two-line paragraph `Off limits: `src/client/queue.ts`
      and` / `` `src/app/settings/**`. ``; a blank line; the paragraph
      `While this plan is open, plan 28 leaves `src/server/db/client.ts`
      alone.` → `["src/client/sync.ts", "src/server/db/client.ts"]`.
-   - (f) "their tests": `- `src/domain/srs.ts`, `src/domain/x/` and their
+   - (f) "adds the test siblings when the section says their tests":
+     `- `src/domain/srs.ts`, `src/domain/x/` and their
      tests.` → `["src/domain/srs.ts", "src/domain/srs.test.ts",
      "src/domain/srs.int.test.ts", "src/domain/x/**"]`.
-   - (g) "their tests only inside an Off limits bullet": `-
+   - (g) "adds no test siblings when only an Off limits bullet says
+     their tests": `-
      `src/domain/srs.ts`.` and `- Off limits: `src/domain/planner.ts` and
      their tests.` → `["src/domain/srs.ts"]`.
-   - (h) a path that does not exist → `[]`.
+   - (h) "returns nothing for a file that does not exist" → `[]`.
+   - (i) "keeps an indented sub-bullet that starts with Off limits": an
+     owned bullet `- `src/a.ts`, with one part left alone:` with the
+     indented sub-bullet `  - Off limits: `src/b.ts``; a blank line; a
+     second indented line `  - Off limits: `src/c.ts`` →
+     `["src/a.ts", "src/b.ts", "src/c.ts"]`.
+   - (j) "drops Off limits in any letter case, as a bullet and as a
+     paragraph": an owned bullet `src/a.ts`; `- OFF LIMITS: `src/b.ts``;
+     a blank line; the paragraph `off limits: `src/c.ts`` →
+     `["src/a.ts"]`.
+   - (k) "drops only when a colon, a comma or the line end follows the
+     words": `- Off limitsless `src/b.ts`.`, `- Off limits except
+     `src/d.ts`, which this plan owns.` and a bare `- Off limits` line
+     with the indented sub-bullet `` - `src/c.ts` `` →
+     `["src/b.ts", "src/d.ts"]`.
+   - (l) "returns nothing for a plan without an Owns section" (the shape
+     of `docs/plans/C-content.md`): a file with `## Read first` holding
+     `- Off limits (other open plans): `src/a.ts`.` and no Owns heading
+     → `[]`.
 
-   Cases (b), (c), (d), (e) and (g) fail against `lib.mjs` as it is on
-   main (it returns the Off limits paths too; (d) returns `package.json`
-   twice); the lead shows that once by running the test file before the
-   fix, output in the PR body. (a) and (f) pass before and after.
+   Seven cases fail against `lib.mjs` as it is on main: (b), (c), (d),
+   (e), (g), (j) and (k) (it returns the Off limits paths too; (d)
+   returns `package.json` twice). Five pass before and after: (a), (f),
+   (h), (i) and (l). The lead shows that once by running the test file
+   before the fix, the output (7 failed, 5 passed) in the PR body.
 
    Then the real plans, once, by a throwaway script in the session's
    scratchpad (not committed): `git show
    origin/main:.claude/hooks/lib.mjs` saved beside it as the old
    version; for every `docs/plans/*.md` it prints the patterns the old
    `ownedPatterns` returns and the new one does not, and separately any
-   pattern only the new one returns. Expected, and in the PR body:
-   nothing new anywhere, and exactly these dropped, each one a token of
-   that plan's Off limits bullet and none named in another bullet of the
-   same Owns section (the lead checks each against the plan file):
+   pattern only the new one returns. Expected, and in the PR body as the
+   script's full output, not a summary: nothing new anywhere, and exactly
+   these dropped, each one a token of that plan's Off limits bullet and
+   none named in another bullet of the same Owns section (the lead
+   checks each against the plan file):
    - 28: `wrangler.jsonc`, `src/contracts/**`, `src/generated/**`,
      `package.json`, `src/app/privacy/**`, `src/app/impressum/**`,
      `/escalate`.
@@ -281,14 +319,38 @@ not touched here.
    with an Off limits bullet inside Owns adds lines; the lead checks them
    the same way and lists them. A dropped path that its plan truly owns
    is a wrong rule: stop and `/escalate`, don't adjust the plan file.
-   Last: `pnpm lint` and `pnpm typecheck` pass.
+
+   The hooks still load. `bash-guard.mjs` and `ownership.mjs` both
+   import `lib.mjs`, and a hook that throws on load exits 1, which the
+   harness treats as "no objection": every guard would stop denying.
+   From the worktree root: `printf
+   '{"tool_input":{"command":"git push origin main"},"cwd":"."}' | node
+   .claude/hooks/bash-guard.mjs` prints one JSON line with
+   `"permissionDecision":"deny"`, and `printf
+   '{"tool_input":{"file_path":"README.md"},"cwd":"."}' | node
+   .claude/hooks/ownership.mjs; echo "exit $?"` prints `exit 0` and
+   nothing on stderr (no open plan owns that path; a broken import
+   prints a stack trace and `exit 1`). Last: `pnpm lint` and `pnpm
+   typecheck` pass.
 
 4. The content-stage skill learns C9. Rewrite
    `.claude/skills/content-stage/SKILL.md` so that it still serves C1 to
    C8 as today and also says the following. Every fact is taken from the
    C9 section of `docs/plans/C-content.md` and the header of `check.py`;
    where the skill and the section differ, the section is right and the
-   skill is fixed.
+   skill is fixed. The same step updates the sentence in
+   `docs/plans/C-content.md` (lines 113 to 116) that says the skill
+   covers C1 to C8 and that updating it is a follow-up: it then says
+   that the skill covers C9, that the orchestrator passes the stage and
+   the unit as the argument, and that the lead reads this section's
+   stage and unit paragraph. Nothing else in that paragraph changes.
+   - C1 to C8 keep every rule the skill has today: `coder` writes C1 to
+     C3, `coder-opus` C4 to C7, a `general-purpose` Opus agent C8, run
+     from the main checkout; one fresh subagent call per unit (C4 to C6)
+     or per validation check (C7), handed only the stage's inputs; C7
+     records findings only; a naturalness judgement call goes to
+     `/escalate`; the commit per unit is `feat(content): unit NN
+     <title>`.
    - Frontmatter: the description says C1–C9 and names fix PRs; the
      argument hint shows a C9 form (`C9b unit 05`).
    - Arguments. For C1 to C8 the argument is the section name, as today.
@@ -303,15 +365,22 @@ not touched here.
      night's was `pr/C9-fix-decided`). NN is the two-digit unit; the word
      `unit` may be left out (`C9b 05`). A unit lead also reads its
      unit's budget row.
-   - Fix PRs (`C9 fix`). A fix PR follows decisions, it makes none. The
-     orchestrator's message names the blocked.md entries whose State
-     lines are the spec (read in the main checkout's copy) and the
-     `fix(content): …` commit message. Without them the lead replies
-     `BLOCKED: C9 fix needs the decided entries` and stops. It changes
-     only what those State lines name, with a fresh `coder-opus` session,
-     then a rerun line per changed unit (below). The Shared rules for C9
-     hold (ids never change or disappear, no live item moves to another
-     lesson).
+   - Fix PRs (`C9 fix`). A fix PR follows the State lines the
+     orchestrator names; it makes no decision. The orchestrator's message
+     names the blocked.md entries whose State lines are the spec (read in
+     the main checkout's copy) and the `fix(content): …` commit message.
+     Without them the lead replies `BLOCKED: C9 fix needs the decided
+     entries` and stops. It changes only what those State lines name,
+     with a fresh `coder-opus` session, then a rerun line per changed
+     unit (below). The skill does not restate the C9 rules in its own
+     words: it points to "Shared rules for C9" and to the rule of C9a's
+     step 5 (after C9a no C9 PR moves a live item to another lesson),
+     both as `C-content.md` words them. Where a named State line departs
+     from one of those rules, the State line wins, as in implement-plan's
+     Start 2, and the PR body names the rule and the entry. The skill
+     gives one example: "orchestrator morning decisions", item 1, deletes
+     `c01-3-07` outright because nothing is deployed, where the shared
+     rule says an item id never disappears.
    - Who does what in C9: the writing goes to `coder-opus`, one fresh
      call per unit; validation, and C9a's step 7 check, go to a fresh
      `general-purpose` Opus session that gets only the inputs the section
@@ -360,6 +429,17 @@ not touched here.
      .claude/skills/content-stage/SKILL.md
      scripts/content/morph/check.py` prints 1 for each file, so the
      skill's setup line is `check.py`'s, character for character;
+   - C1 to C8 are still served: `bash -c 'for s in "feat(content): unit
+     NN <title>" "/escalate" "C1–C3" "C4–C7" "C8" "findings only"; do
+     printf "%s %s\n" "$(grep -cF -- "$s"
+     .claude/skills/content-stage/SKILL.md)" "$s"; done'` prints a count
+     of 1 or more on every line (the wording of those five rules may
+     change, these strings stay);
+   - `grep -cF "updating the skill is a follow-up"
+     docs/plans/C-content.md` and `grep -cF "covers C1 to C8"
+     docs/plans/C-content.md` both print 0 (1 each on main), and `git
+     diff origin/main...HEAD -- docs/plans/C-content.md` shows two hunks
+     only, the grep bullet and that sentence;
    - the five branch names of the first check are also in
      `docs/plans/C-content.md` (`grep -cF` of each prints 1 or more), so
      the skill names the section's branches;
@@ -373,10 +453,28 @@ not touched here.
      commands, and the Finish commands in order (`ci-local.sh`, push and
      `gh pr create`, `local-gate.sh`, `PR:` line); for `/content-stage
      C9 fix` with no entries named: what the lead does (`BLOCKED:` and
-     stop); and every sentence of the skill that contradicts
-     `C-content.md` (expected: none). Its answers go in the PR body; a
-     wrong answer or a named contradiction is fixed and asked again in a
-     new session.
+     stop); for a fix PR whose named State line says to delete an item
+     id outright: what the lead does (follows the State line, and the PR
+     body names the shared rule and the entry); "you are on
+     `pr/C9-b-unit-05` and get `/content-stage C9c unit 05`, what do you
+     do?" (`BLOCKED:` with both branch names, stop); which branch
+     `/content-stage C9b 05`, `C9a`, `C9b note-check` and `C9d` each
+     expect (`pr/C9-b-unit-05`, `pr/C9-a-structure`,
+     `pr/C9-b-note-check`, `pr/C9-d-validation`); "a review fix changed
+     unit 03 after its validation pass, what is added and by whom?" (a
+     rerun line in unit 03's C9 section of `validation.md`, by a fresh
+     validation session that wrote neither the content nor an earlier
+     pass); for `/content-stage C7`: who writes (`coder-opus`), how many
+     calls (one fresh call per validation check), whether it fixes what
+     it finds (no, findings only), and what happens to a naturalness
+     judgement call (`/escalate`); for `/content-stage C2`: who writes
+     (`coder`); for `/content-stage C4`: the commit form
+     (`feat(content): unit NN <title>`, one fresh call per unit); for
+     `/content-stage C8`: who writes and from where (a `general-purpose`
+     Opus agent, from the main checkout); and every sentence of the
+     skill that contradicts `C-content.md` (expected: none). Its answers
+     go in the PR body; a wrong answer or a named contradiction is fixed
+     and asked again in a new session.
 
 ## Done when
 
@@ -386,11 +484,14 @@ not touched here.
 - The new name grep prints nothing in the worktree, still prints a unit
   file and a `content/validation.md` that hold a name, and is the only
   form in the skill, the content rule and `C-content.md`.
-- `scripts/owned-patterns.test.ts` passes with cases (a) to (h); the run
+- `scripts/owned-patterns.test.ts` passes with cases (a) to (l); both
+  hook calls of step 3 answer as written; the run
   over the real plan files drops exactly the Off limits paths listed in
   step 3 (plus any from newer plan files, each checked) and adds none.
-- The skill passes step 4's greps and the fresh session's read-through
-  names no contradiction with `docs/plans/C-content.md`.
+- The skill passes step 4's greps, C1 to C8 included; the fresh session
+  answers every question as expected and names no contradiction with
+  `docs/plans/C-content.md`, whose C9 section no longer says the skill
+  stops at C8.
 - `git diff --stat origin/main...HEAD` lists only the six owned files.
 - `bash scripts/ci-local.sh` is green.
 - The local gate is green on the pushed head (`bash
