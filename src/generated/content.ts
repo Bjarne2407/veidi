@@ -9167,7 +9167,7 @@ export const content = {
               "id": "c10-1-10",
               "et": "Mulle ei meeldi kala.",
               "en": "I don't like fish.",
-              "note": "ei meeldi. The fish stays in its base form.",
+              "note": "ei meeldi. The fish stays in its base form. Forms: kala, kala, kala.",
               "strict": true,
               "cloze": "meeldi",
               "hint": "like (after ei)",
@@ -9201,6 +9201,48 @@ export const content = {
                 "ei",
                 "meeldima",
                 "tantsima"
+              ]
+            },
+            {
+              "id": "c10-1-16",
+              "et": "Minu perele meeldib maal elada.",
+              "en": "My family likes living in the countryside.",
+              "note": "pere, perele: to the family. maal = in the countryside, from unit 9.",
+              "strict": true,
+              "cloze": "perele",
+              "hint": "to (my) family",
+              "tags": [
+                "g:liking",
+                "g:infinitives",
+                "g:outer-place-cases",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "pere",
+                "meeldima",
+                "maa",
+                "elama"
+              ]
+            },
+            {
+              "id": "c10-1-17",
+              "et": "Mulle meeldib see punane pliiats.",
+              "en": "I like this red pencil.",
+              "note": "One thing, so meeldib. The pencil and its color stay in the base form.",
+              "cloze": "pliiats",
+              "hint": "pencil",
+              "tags": [
+                "g:liking",
+                "g:adjectives-basic",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "meeldima",
+                "see",
+                "punane",
+                "pliiats"
               ]
             }
           ],
@@ -9251,7 +9293,7 @@ export const content = {
               "id": "c10-2-01",
               "et": "Mul on külm.",
               "en": "I'm cold.",
-              "note": "Literally: on me is cold.",
+              "note": "Literally: on me is cold. Forms: külm, külma, külma.",
               "cloze": "külm",
               "hint": "cold",
               "tags": [
@@ -9303,7 +9345,7 @@ export const content = {
               "id": "c10-2-04",
               "et": "Mul on nälg.",
               "en": "I'm hungry.",
-              "note": "nälg = hunger.",
+              "note": "nälg = hunger. Forms: nälg, nälja, nälga.",
               "cloze": "nälg",
               "hint": "hunger",
               "tags": [
@@ -9320,7 +9362,7 @@ export const content = {
               "id": "c10-2-05",
               "et": "Mul on hea meel!",
               "en": "I'm glad!",
-              "note": "A set phrase: literally, on me is a good mind.",
+              "note": "A set phrase: literally, on me is a good mind. Forms: meel, meele, meelt.",
               "cloze": "meel",
               "hint": "mind (glad)",
               "tags": [
@@ -9359,7 +9401,7 @@ export const content = {
               "id": "c10-1-15",
               "et": "Ma armastan šokolaadi!",
               "en": "I love chocolate!",
-              "note": "armastama takes the partitive: šokolaad, šokolaadi.",
+              "note": "armastama takes the partitive: šokolaad, šokolaadi. Forms: šokolaad, šokolaadi, šokolaadi.",
               "strict": true,
               "cloze": "šokolaadi",
               "hint": "chocolate",
@@ -9413,6 +9455,7 @@ export const content = {
               "id": "c10-3-13",
               "et": "Sügis on ilus, aga vihmane.",
               "en": "Fall is beautiful, but rainy.",
+              "note": "Forms: sügis, sügise, sügist.",
               "cloze": "Sügis",
               "hint": "fall",
               "tags": [
@@ -9431,6 +9474,7 @@ export const content = {
               "id": "c10-3-14",
               "et": "Kanadas on talv väga külm.",
               "en": "In Canada the winter is very cold.",
+              "note": "Forms: talv, talve, talve.",
               "strict": true,
               "cloze": "Kanadas",
               "hint": "in Canada",
@@ -9444,6 +9488,47 @@ export const content = {
                 "talv",
                 "väga",
                 "külm"
+              ]
+            },
+            {
+              "id": "c10-2-16",
+              "et": "Mul on seinal oma lemmiklooma pilt.",
+              "en": "I have a picture of my pet on the wall.",
+              "note": "oma = my own. lemmikloom, lemmiklooma: the pet's picture.",
+              "cloze": "seinal",
+              "hint": "on the wall",
+              "tags": [
+                "g:having-adessive",
+                "g:outer-place-cases",
+                "g:genitive-possession",
+                "t:home"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "sein",
+                "oma",
+                "lemmikloom",
+                "pilt"
+              ]
+            },
+            {
+              "id": "c10-2-17",
+              "et": "Mul on koosolekul igav.",
+              "en": "I'm bored in the meeting.",
+              "note": "koosolekul = in the meeting, with the -l ending from unit 9.",
+              "cloze": "koosolekul",
+              "hint": "in the meeting",
+              "tags": [
+                "g:feelings-states",
+                "g:outer-place-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "koosolek",
+                "igav"
               ]
             }
           ],
@@ -9531,7 +9616,7 @@ export const content = {
               "id": "c10-2-08",
               "et": "Mis sul viga on?",
               "en": "What's wrong? (to a friend)",
-              "note": "viga = a fault. Literally: what fault is on you?",
+              "note": "viga = a fault. Literally: what fault is on you? Forms: viga, vea, viga.",
               "cloze": "viga",
               "hint": "fault (what's wrong)",
               "tags": [
@@ -9550,7 +9635,7 @@ export const content = {
               "id": "c10-2-09",
               "et": "Mul valutab pea.",
               "en": "I have a headache.",
-              "note": "valutama = to ache. Literally: on me aches the head.",
+              "note": "valutama = to ache. Literally: on me aches the head. Forms: pea, pea, pead.",
               "strict": true,
               "cloze": "valutab",
               "hint": "aches",
@@ -9568,6 +9653,7 @@ export const content = {
               "id": "c10-2-10",
               "et": "Mul valutab kõht.",
               "en": "I have a stomachache.",
+              "note": "Forms: kõht, kõhu, kõhtu.",
               "cloze": "kõht",
               "hint": "stomach",
               "tags": [
@@ -9584,7 +9670,7 @@ export const content = {
               "id": "c10-2-11",
               "et": "Mul valutavad jalad.",
               "en": "My legs hurt.",
-              "note": "Several body parts, so the verb takes -vad. jalg, jalad.",
+              "note": "Several body parts, so the verb takes -vad. jalg, jalad. Forms: jalg, jala, jalga.",
               "strict": true,
               "cloze": "valutavad",
               "hint": "ache (several)",
@@ -9603,6 +9689,7 @@ export const content = {
               "id": "c10-2-12",
               "et": "Mul on palavik.",
               "en": "I have a fever.",
+              "note": "Forms: palavik, palaviku, palavikku.",
               "cloze": "palavik",
               "hint": "temperature, fever",
               "tags": [
@@ -9636,7 +9723,7 @@ export const content = {
               "id": "c10-2-14",
               "et": "Mul on väga kahju.",
               "en": "I'm very sorry. (to hear that)",
-              "note": "For sympathy. For your own mistake, say Vabandust.",
+              "note": "For sympathy. For your own mistake, say Vabandust. Forms: kahju, kahju, kahju.",
               "cloze": "kahju",
               "hint": "sorry (sympathy)",
               "tags": [
@@ -9654,6 +9741,7 @@ export const content = {
               "id": "c10-2-15",
               "et": "Paranemist!",
               "en": "Get well soon!",
+              "note": "Forms: paranemine, paranemise, paranemist.",
               "tags": [
                 "t:health",
                 "t:social",
@@ -9680,6 +9768,45 @@ export const content = {
                 "panema",
                 "müts",
                 "pea"
+              ]
+            },
+            {
+              "id": "c10-4-01",
+              "et": "Võtke rohtu kolm korda päevas.",
+              "en": "Take the medicine three times a day. (polite)",
+              "note": "What a doctor or pharmacist tells you. After a number, the partitive: kord, korda. päevas = in a day.",
+              "cloze": "korda",
+              "hint": "times (after a number)",
+              "tags": [
+                "g:imperative",
+                "g:numbers-cardinal",
+                "g:partitive-uses",
+                "t:health"
+              ],
+              "words": [
+                "võtma",
+                "rohi",
+                "kolm",
+                "kord",
+                "päev"
+              ]
+            },
+            {
+              "id": "c10-4-02",
+              "et": "Mida arst ütleb?",
+              "en": "What does the doctor say?",
+              "note": "ütlema = to say. You know its command from unit 9: Ütle!",
+              "cloze": "ütleb",
+              "hint": "says",
+              "tags": [
+                "g:questions",
+                "g:verb-present-regular",
+                "t:health"
+              ],
+              "words": [
+                "mis",
+                "arst",
+                "ütlema"
               ]
             }
           ],
@@ -9730,6 +9857,7 @@ export const content = {
               "id": "c10-3-01",
               "et": "Mis ilm täna on?",
               "en": "What's the weather like today?",
+              "note": "Forms: ilm, ilma, ilma.",
               "cloze": "ilm",
               "hint": "weather",
               "tags": [
@@ -9799,7 +9927,7 @@ export const content = {
               "id": "c10-3-05",
               "et": "Sajab vihma.",
               "en": "It's raining.",
-              "note": "Literally: falls rain. vihm, vihma.",
+              "note": "Literally: falls rain. vihm, vihma. Forms: vihm, vihma, vihma.",
               "strict": true,
               "cloze": "vihma",
               "hint": "rain",
@@ -9816,7 +9944,7 @@ export const content = {
               "id": "c10-3-06",
               "et": "Sajab lund.",
               "en": "It's snowing.",
-              "note": "lumi, lund.",
+              "note": "lumi, lund. Forms: lumi, lume, lund.",
               "strict": true,
               "cloze": "lund",
               "hint": "snow",
@@ -9833,6 +9961,7 @@ export const content = {
               "id": "c10-3-07",
               "et": "Päike paistab.",
               "en": "The sun is shining.",
+              "note": "Forms: päike, päikese, päikest.",
               "cloze": "Päike",
               "hint": "sun",
               "tags": [
@@ -9866,7 +9995,7 @@ export const content = {
               "id": "c10-3-09",
               "et": "Väljas on viis kraadi külma.",
               "en": "It's minus five outside.",
-              "note": "Literally: five degrees of cold. kraad, kraadi.",
+              "note": "Literally: five degrees of cold. kraad, kraadi. Forms: kraad, kraadi, kraadi.",
               "strict": true,
               "cloze": "külma",
               "hint": "of cold (minus)",
@@ -9908,6 +10037,7 @@ export const content = {
               "id": "c10-3-11",
               "et": "Mulle meeldib suvi.",
               "en": "I like summer.",
+              "note": "Forms: suvi, suve, suve.",
               "cloze": "suvi",
               "hint": "summer",
               "tags": [
@@ -9937,6 +10067,26 @@ export const content = {
                 "pikk",
                 "ja",
                 "pime"
+              ]
+            },
+            {
+              "id": "c10-3-16",
+              "et": "Väljas on täpselt null kraadi.",
+              "en": "It's exactly zero degrees outside.",
+              "note": "After null the partitive too: null kraadi.",
+              "cloze": "null",
+              "hint": "zero",
+              "tags": [
+                "g:numbers-cardinal",
+                "g:partitive-uses",
+                "t:weather"
+              ],
+              "words": [
+                "väljas",
+                "olema",
+                "täpselt",
+                "null",
+                "kraad"
               ]
             }
           ],
@@ -12749,6 +12899,7 @@ export const audio = {
   "Meil on aias ilusad lilled.": "/audio/97616515d1ae.m4a",
   "Meil on väike korter.": "/audio/43b38db8d6f8.m4a",
   "Meile meeldib koos süüa teha.": "/audio/e80aff9989df.m4a",
+  "Mida arst ütleb?": "/audio/518cea7f2f93.m4a",
   "Mida sa eile tegid?": "/audio/bf6aa9827254.m4a",
   "Mida sa homme teed?": "/audio/3a058804ae60.m4a",
   "Mida sa tahad teha?": "/audio/089d8bbb34ff.m4a",
@@ -12774,6 +12925,7 @@ export const audio = {
   "Minu korter on teisel korrusel.": "/audio/942d16fd68e7.m4a",
   "Minu nimi on Anna.": "/audio/69a37f5fcb22.m4a",
   "Minu number on viis kaks null kuus üheksa kolm neli.": "/audio/9712165516c6.m4a",
+  "Minu perele meeldib maal elada.": "/audio/185b65277745.m4a",
   "Minu sõber elab Saaremaal.": "/audio/887b18d31279.m4a",
   "Minu sõber tuleb ülehomme Nigeeriast külla.": "/audio/4d7aa894affd.m4a",
   "Minu sünnipäev on kolmandal märtsil.": "/audio/639d1ea07372.m4a",
@@ -12814,12 +12966,14 @@ export const audio = {
   "Mul on kaks last.": "/audio/12122a7b2dfb.m4a",
   "Mul on koer.": "/audio/8e203ff440f7.m4a",
   "Mul on koer. Kas sul on lemmikloom?": "/audio/5131eb2ca689.m4a",
+  "Mul on koosolekul igav.": "/audio/b132ef38eb5a.m4a",
   "Mul on külm ja mul on nälg.": "/audio/a3401eccb2da.m4a",
   "Mul on külm.": "/audio/ab7dcc49be64.m4a",
   "Mul on küsimus.": "/audio/c651600520e5.m4a",
   "Mul on nälg.": "/audio/73e5e9e124a4.m4a",
   "Mul on paha olla.": "/audio/0b211c2ba2dc.m4a",
   "Mul on palavik.": "/audio/f2c8c088446b.m4a",
+  "Mul on seinal oma lemmiklooma pilt.": "/audio/8b237db42942.m4a",
   "Mul on täna aeg arsti juures.": "/audio/ee55ebe137cd.m4a",
   "Mul on vend ja õde.": "/audio/27e2282138ba.m4a",
   "Mul on väga kahju.": "/audio/b60a28d1d571.m4a",
@@ -12832,6 +12986,7 @@ export const audio = {
   "Mulle meeldib kohv.": "/audio/7b229c1eb46f.m4a",
   "Mulle meeldib kohv. Kas sulle meeldib tee?": "/audio/dbb9caa3c374.m4a",
   "Mulle meeldib lugeda ja muusikat kuulata.": "/audio/1dabe9aaae63.m4a",
+  "Mulle meeldib see punane pliiats.": "/audio/e55f53f579b5.m4a",
   "Mulle meeldib suvi, aga talv on siin pikk ja pime.": "/audio/ff4f5b4aada8.m4a",
   "Mulle meeldib suvi.": "/audio/1c6aea57bf76.m4a",
   "Mulle meeldib ujuda.": "/audio/c799517fc259.m4a",
@@ -12998,10 +13153,12 @@ export const audio = {
   "Veel kord, palun.": "/audio/08977b04da46.m4a",
   "Väga meeldiv!": "/audio/a2f888c95586.m4a",
   "Väljas on külm.": "/audio/cde03c81e1c8.m4a",
+  "Väljas on täpselt null kraadi.": "/audio/11d372090872.m4a",
   "Väljas on viis kraadi külma.": "/audio/a78f82f1266b.m4a",
   "Väljas on viis kraadi külma. Pane müts pähe!": "/audio/f288bdeb3c66.m4a",
   "Võta oma jope toolilt.": "/audio/b57889263c32.m4a",
   "Võta võtmed laualt.": "/audio/42d9a3820cd8.m4a",
+  "Võtke rohtu kolm korda päevas.": "/audio/be2ff6d2f929.m4a",
   "Võtmed on laua peal.": "/audio/a411307ab915.m4a",
   "Võtmed on siin.": "/audio/8fb669b2d79d.m4a",
   "ala": "/audio/fe91a59bca42.m4a",
