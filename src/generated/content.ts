@@ -3159,7 +3159,9 @@ export const content = {
               "alt": [
                 "Tema on tubli, ta ärkab vara ja töötab.",
                 "Ta on tubli, tema ärkab vara ja töötab.",
-                "Tema on tubli, tema ärkab vara ja töötab."
+                "Tema on tubli, tema ärkab vara ja töötab.",
+                "Ta on tubli, ärkab vara ja töötab.",
+                "Tema on tubli, ärkab vara ja töötab."
               ],
               "cloze": "tubli",
               "hint": "hard-working, doing well",
