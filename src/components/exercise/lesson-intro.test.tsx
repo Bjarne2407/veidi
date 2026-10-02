@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AUDIO_FIXTURE, CARDS_LESSON_FIXTURE, LESSON_FIXTURE } from "./__fixtures__/lesson";
@@ -197,12 +197,92 @@ describe("lesson intro", () => {
     }
   });
 
-  it("stops a playing clip when the screen changes", () => {
+  it("stops a playing pair tile when the screen changes", () => {
     setup();
     advance(4);
-    fireEvent.click(within(region()).getAllByRole("button", { name: "Play" })[0]!);
+    fireEvent.click(within(region()).getAllByRole("button", { name: /^Play / })[0]!);
     pause.mockClear();
     back();
     expect(pause).toHaveBeenCalled();
+  });
+
+  describe("sound pairs", () => {
+    const made: FakeAudio[] = [];
+    class FakeAudio extends EventTarget {
+      playbackRate = 1;
+      constructor(readonly src: string) {
+        super();
+        made.push(this);
+      }
+      play = () => Promise.resolve();
+      pause = pause;
+    }
+    beforeEach(() => {
+      made.length = 0;
+      vi.stubGlobal("Audio", FakeAudio);
+    });
+    const tile = (name: string) => within(region()).getByRole("button", { name });
+
+    it("names a tile Play, then the word and its English", () => {
+      setup();
+      advance(4);
+      expect(tile("Play kore nice")).toBeTruthy();
+      expect(tile("Play kõre hoarse")).toBeTruthy();
+    });
+
+    it("plays the word's audio when its tile is tapped", () => {
+      setup();
+      advance(4);
+      fireEvent.click(tile("Play kore nice"));
+      expect(made.map((a) => a.src)).toEqual(["/audio/fixture-kore.m4a"]);
+    });
+
+    it("pauses the first tile's clip when the other tile is tapped", () => {
+      setup();
+      advance(4);
+      fireEvent.click(tile("Play kore nice"));
+      pause.mockClear();
+      fireEvent.click(tile("Play kõre hoarse"));
+      expect(pause).toHaveBeenCalledOnce();
+      expect(made.map((a) => a.src)).toEqual([
+        "/audio/fixture-kore.m4a",
+        "/audio/fixture-kore-o.m4a",
+      ]);
+    });
+
+    it("renders a pair word without audio as text with no button", () => {
+      const { kõre: _omit, ...audio } = AUDIO_FIXTURE;
+      render(<LessonIntro lesson={CARDS_LESSON_FIXTURE} audio={audio} onPractise={vi.fn()} />);
+      advance(4);
+      expect(screen.getByText("kõre")).toBeTruthy();
+      expect(screen.queryByRole("button", { name: /kõre/ })).toBeNull();
+      expect(tile("Play kore nice")).toBeTruthy();
+    });
+
+    it("has no Play slowly button among the pairs", () => {
+      setup();
+      advance(4);
+      expect(within(region()).queryByRole("button", { name: "Play slowly" })).toBeNull();
+    });
+
+    it("shows the playing state on the tile whose clip plays and clears it when the clip ends", () => {
+      setup();
+      advance(4);
+      const first = tile("Play kore nice");
+      const circle = () => first.querySelector("span[aria-hidden='true']");
+      const waves = () => first.querySelector("svg path:last-child");
+      expect(first.getAttribute("data-state")).toBe("idle");
+      fireEvent.click(first);
+      expect(first.getAttribute("data-state")).toBe("playing");
+      expect(circle()?.className).toContain("bg-brand text-brand-ink");
+      expect(waves()?.getAttribute("class")).toContain("animate-pulse-w");
+      expect(tile("Play kõre hoarse").getAttribute("data-state")).toBe("idle");
+      act(() => {
+        made[0]!.dispatchEvent(new Event("ended"));
+      });
+      expect(first.getAttribute("data-state")).toBe("idle");
+      expect(circle()?.className).not.toContain("bg-brand text-brand-ink");
+      expect(waves()?.getAttribute("class") ?? "").not.toContain("animate-pulse-w");
+    });
   });
 });

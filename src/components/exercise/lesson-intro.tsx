@@ -7,7 +7,8 @@ import { LessonFooter } from "@/components/exercise/lesson-footer";
 import { LessonNote } from "@/components/exercise/lesson-note";
 import { LessonProgress } from "@/components/exercise/lesson-progress";
 import { PhraseRow } from "@/components/exercise/phrase-row";
-import { AudioButton } from "@/components/kit/audio-button";
+import { SoundPairTile } from "@/components/exercise/sound-pair-tile";
+import { useClip } from "@/components/kit/use-clip";
 import type { Item, Lesson } from "@/contracts/content";
 
 interface LessonIntroProps {
@@ -47,20 +48,33 @@ function Pairs({
   pairs: NonNullable<Extract<LessonScreen, { kind: "note" }>["pairs"]>;
   audio: Readonly<Record<string, string>>;
 }) {
-  return pairs.map((pair) => (
-    <ul key={pair.words.map((w) => w.et).join("|")} className="grid grid-cols-2 gap-2">
-      {pair.words.map((word) => {
-        const src = audio[word.et];
-        return (
-          <li key={word.et} className="grid justify-items-center gap-1">
-            <span className="text-lg font-semibold md:text-xl">{word.et}</span>
-            <span className="text-ink-2 text-sm">{word.en}</span>
-            {src ? <AudioButton src={src} /> : null}
-          </li>
-        );
-      })}
+  const { playing, play } = useClip();
+  return (
+    <ul className="grid gap-2">
+      {pairs.map((pair) => (
+        <li key={pair.words.map((w) => w.et).join("|")} className="grid grid-cols-2 gap-2">
+          {pair.words.map((word) => {
+            const src = audio[word.et];
+            return (
+              <SoundPairTile
+                key={word.et}
+                et={word.et}
+                en={word.en}
+                playing={src !== undefined && playing?.src === src}
+                onPlay={
+                  src
+                    ? () => {
+                        play(src, "normal");
+                      }
+                    : undefined
+                }
+              />
+            );
+          })}
+        </li>
+      ))}
     </ul>
-  ));
+  );
 }
 
 export function LessonIntro({ lesson, audio, onPractise, renderReport }: LessonIntroProps) {
