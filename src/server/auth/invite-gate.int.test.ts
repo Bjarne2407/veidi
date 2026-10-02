@@ -188,8 +188,13 @@ describe("invite gate", () => {
     expect(res.status).toBe(200);
     const cookie = res.headers.getSetCookie().find((c) => c.startsWith(`${INVITE_COOKIE}=;`));
     expect(cookie).toBeDefined();
-    expect(cookie).toMatch(/Max-Age=0/i);
-    expect(cookie).toMatch(/Path=\//);
+    expect(INVITE_COOKIE).toBe("__Host-veidi_invite");
+    // A __Host- cookie is only deleted by a Set-Cookie with these attributes.
+    const attributes = (cookie ?? "").split("; ");
+    expect(attributes).toContain("Max-Age=0");
+    expect(attributes).toContain("Secure");
+    expect(attributes).toContain("Path=/");
+    expect(cookie).not.toMatch(/domain/i);
   });
 
   it("fails closed in invite mode when there is no request context", async () => {
@@ -214,8 +219,11 @@ describe("invite gate", () => {
       expect(users[0]?.inviteCode).toBe("abc");
       expect(await usesOf("abc")).toBe(1);
       const cookie = res.headers.getSetCookie().find((c) => c.startsWith(`${INVITE_COOKIE}=;`));
-      expect(cookie).toMatch(/Max-Age=0/i);
-      expect(cookie).toMatch(/Path=\//);
+      const attributes = (cookie ?? "").split("; ");
+      expect(attributes).toContain("Max-Age=0");
+      expect(attributes).toContain("Secure");
+      expect(attributes).toContain("Path=/");
+      expect(cookie).not.toMatch(/domain/i);
     });
 
     it("lets exactly one of two parallel addresses win a single-use invite", async () => {
