@@ -12006,7 +12006,7 @@ export const content = {
               "id": "c12-1-06",
               "et": "Järgmisel nädalal on mul puhkus.",
               "en": "I'm on vacation next week.",
-              "note": "Literally: next week I have a vacation. puhkus = time off work.",
+              "note": "Literally: next week I have a vacation. puhkus = time off work. Forms: puhkus, puhkuse, puhkust.",
               "strict": true,
               "cloze": "Järgmisel",
               "hint": "next (with -l)",
@@ -12140,6 +12140,30 @@ export const content = {
                 "nägema",
                 "järgmine",
                 "nädal"
+              ]
+            },
+            {
+              "id": "c12-1-17",
+              "et": "Juulis tahan ma iga päev ujuda.",
+              "en": "In July I want to swim every day.",
+              "note": "tahtma takes the da-form, as in unit 7: ujuma, ujuda. The month takes -s: juuli, juulis.",
+              "strict": true,
+              "cloze": "tahan",
+              "hint": "I want",
+              "tags": [
+                "g:future-with-present",
+                "g:modal-verbs",
+                "g:infinitives",
+                "g:time-expressions-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "juuli",
+                "tahtma",
+                "mina",
+                "iga",
+                "päev",
+                "ujuma"
               ]
             }
           ],
@@ -12425,6 +12449,27 @@ export const content = {
                 "mina",
                 "Mehhiko"
               ]
+            },
+            {
+              "id": "c12-2-16",
+              "et": "Veebruaris käisin ma arsti juures.",
+              "en": "In February I went to the doctor.",
+              "note": "arsti juures = at the doctor's, with the place word from unit 8. The month takes -s: veebruar, veebruaris.",
+              "cloze": "juures",
+              "hint": "at, by",
+              "tags": [
+                "g:simple-past",
+                "g:place-words",
+                "g:time-expressions-cases",
+                "t:health"
+              ],
+              "words": [
+                "veebruar",
+                "käima",
+                "mina",
+                "arst",
+                "juures"
+              ]
             }
           ],
           "shadow": [
@@ -12554,7 +12599,7 @@ export const content = {
               "id": "c12-3-05",
               "et": "Laupäeval läksime me randa.",
               "en": "On Saturday we went to the beach.",
-              "note": "minema, läksin, läks. rand, randa: the short into form.",
+              "note": "minema, läksin, läks. rand, randa: the short into form. Forms: rand, ranna, randa.",
               "strict": true,
               "cloze": "läksime",
               "hint": "we went",
@@ -12595,7 +12640,7 @@ export const content = {
               "id": "c12-3-07",
               "et": "Me sõime restoranis kala.",
               "en": "We ate fish at a restaurant.",
-              "note": "sööma, sõin, sõi.",
+              "note": "sööma, sõin, sõi. Forms: restoran, restorani, restorani.",
               "strict": true,
               "cloze": "sõime",
               "hint": "we ate",
@@ -12638,7 +12683,7 @@ export const content = {
               "id": "c12-3-09",
               "et": "Me nägime metsas põtra.",
               "en": "We saw a moose in the forest.",
-              "note": "nägema, nägin, nägi. põder, põtra: a moose (an elk in British English).",
+              "note": "nägema, nägin, nägi. põder, põtra: a moose (an elk in British English). Forms: mets, metsa, metsa; põder, põdra, põtra.",
               "strict": true,
               "cloze": "nägime",
               "hint": "we saw",
@@ -12658,7 +12703,7 @@ export const content = {
               "id": "c12-3-10",
               "et": "Ma sain sõbralt kirja.",
               "en": "I got a letter from a friend.",
-              "note": "saama, sain, sai. sõber, sõbralt: from a friend.",
+              "note": "saama, sain, sai. sõber, sõbralt: from a friend. Forms: kiri, kirja, kirja.",
               "strict": true,
               "cloze": "sain",
               "hint": "I got",
@@ -12698,6 +12743,7 @@ export const content = {
               "id": "c12-3-12",
               "et": "Kuidas reis oli?",
               "en": "How was the trip?",
+              "note": "Forms: reis, reisi, reisi.",
               "cloze": "reis",
               "hint": "trip",
               "tags": [
@@ -12793,7 +12839,7 @@ export const content = {
               "id": "c12-3-15",
               "et": "Tervitused Pärnust!",
               "en": "Greetings from Pärnu!",
-              "note": "The place takes -st, from.",
+              "note": "The place takes -st, from. Forms: tervitus, tervituse, tervitust.",
               "cloze": "Tervitused",
               "hint": "greetings",
               "tags": [
@@ -12830,6 +12876,7 @@ export const content = {
               "id": "c12-2-11",
               "et": "Me jalutasime pargis.",
               "en": "We went for a walk in the park.",
+              "note": "Forms: park, pargi, parki.",
               "strict": true,
               "cloze": "jalutasime",
               "hint": "we walked",
@@ -12848,6 +12895,7 @@ export const content = {
               "id": "c12-2-10",
               "et": "Lapsed mängisid õues.",
               "en": "The children played outside.",
+              "note": "Forms: õu, õue, õue.",
               "strict": true,
               "cloze": "mängisid",
               "hint": "they played",
@@ -12983,7 +13031,7 @@ export const content = {
               "id": "c12-3-18",
               "et": "Kohtumiseni!",
               "en": "See you soon!",
-              "note": "Literally: until we meet. A friendly way to end a card or message.",
+              "note": "Literally: until we meet. A friendly way to end a card or message. Forms: kohtumine, kohtumise, kohtumist.",
               "cloze": "Kohtumiseni",
               "hint": "see you (until we meet)",
               "tags": [
@@ -12993,6 +13041,27 @@ export const content = {
               ],
               "words": [
                 "kohtumine"
+              ]
+            },
+            {
+              "id": "c12-3-19",
+              "et": "Mulle meeldis metsas jalutada.",
+              "en": "I liked walking in the forest.",
+              "note": "meeldima, meeldis. The activity is in the da-form, as in unit 10: jalutama, jalutada.",
+              "strict": true,
+              "cloze": "meeldis",
+              "hint": "liked (it pleased)",
+              "tags": [
+                "g:liking",
+                "g:infinitives",
+                "g:simple-past",
+                "t:holidays"
+              ],
+              "words": [
+                "mina",
+                "meeldima",
+                "mets",
+                "jalutama"
               ]
             }
           ],
@@ -13318,6 +13387,7 @@ export const audio = {
   "Jah, palun. Ei, aitäh.": "/audio/4e104c9e58f9.m4a",
   "Jah, see on minu kott.": "/audio/48c4dd9b2f76.m4a",
   "Jah.": "/audio/4f39463082b7.m4a",
+  "Juulis tahan ma iga päev ujuda.": "/audio/a91ab1561497.m4a",
   "Järgmisel aastal elan ma Tallinnas.": "/audio/cda7d569e752.m4a",
   "Järgmisel nädalal on mul puhkus.": "/audio/36edc771baad.m4a",
   "Järgmisel nädalal on mul puhkus. Näeme!": "/audio/ec2aa08d5cb3.m4a",
@@ -13644,6 +13714,7 @@ export const audio = {
   "Mulle meeldib suvi.": "/audio/1c6aea57bf76.m4a",
   "Mulle meeldib ujuda.": "/audio/c799517fc259.m4a",
   "Mulle meeldib õhtul šokolaadi süüa.": "/audio/2790e43ef630.m4a",
+  "Mulle meeldis metsas jalutada.": "/audio/595059f0466c.m4a",
   "Mulle meeldivad koerad.": "/audio/5542265f66d8.m4a",
   "Nad elasid kaks aastat Soomes.": "/audio/b82465060997.m4a",
   "Nad on Soomest.": "/audio/c3f6d401e8be.m4a",
@@ -13811,6 +13882,7 @@ export const audio = {
   "Valge särk on liiga väike.": "/audio/2533839cb08f.m4a",
   "Vannitoa uks on kinni.": "/audio/a5717e233880.m4a",
   "Varsti on suvi!": "/audio/6c45b301e684.m4a",
+  "Veebruaris käisin ma arsti juures.": "/audio/c439bf4a93a9.m4a",
   "Veel kord, palun.": "/audio/08977b04da46.m4a",
   "Väga meeldiv!": "/audio/a2f888c95586.m4a",
   "Väljas on külm.": "/audio/cde03c81e1c8.m4a",
