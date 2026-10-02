@@ -32,8 +32,13 @@ Why the top level, when `env.production` has both keys (lines 30 and 31):
   Cloudflare's edge for the veidi.app zone (security audit CF-01, R27).
 
 With the keys at the top level such a deploy opens neither host. It is
-still wrong: it has no route, no production vars and no Hyperdrive. This
-plan does not make it safe and adds no guard against it.
+still wrong: it has no route, no production vars and no Hyperdrive.
+Without the vars, `DEPLOY_ENV` falls back to `local`
+(`src/server/env.ts`, line 17), so `/dev/kit` and `/dev/screens` would
+answer instead of 404 and `env.ts` would not require the production
+values. This plan does not make that deploy safe and adds no guard
+against it (the decision is the two keys). The PR body names it under
+"For Bjarne" as a possible follow-up.
 
 Both keys are listed under "Inheritable keys" on Cloudflare's
 configuration page: an environment takes the top-level value unless it
@@ -72,7 +77,11 @@ the local preview.
   commands the lead runs.
 - No deploy: never `wrangler deploy`, `wrangler versions upload` or
   `opennextjs-cloudflare deploy` without `--dry-run`, never
-  `scripts/release.sh`. If the bash guard refuses a dry run, `/escalate`.
+  `scripts/release.sh`. `.claude/hooks/bash-guard.mjs` has no rule for
+  wrangler, so nothing refuses a deploy that lost its `--dry-run`: the
+  lead copies step 3's two commands from this file, character for
+  character, and does not retype them. If the guard refuses a dry run,
+  `/escalate`.
 
 ## Read first
 
@@ -126,7 +135,8 @@ for (const env of [undefined, "production"]) {
    `--env` uses the top level. If a page now says otherwise, stop and
    `/escalate` with the quote. Then run the config check on the untouched
    branch → verify: the PR body quotes one sentence per statement with
-   its URL, and the check prints exactly
+   its URL, and the check's stdout is exactly these four lines (a
+   warning on stderr is quoted in the PR body)
 
    ```
    file top-level undefined undefined
@@ -151,7 +161,8 @@ for (const env of [undefined, "production"]) {
    "preview_urls": false,
    ```
 
-   No other line changes → verify: the config check prints exactly
+   No other line changes → verify: the config check's stdout is exactly
+   (stderr as in step 1)
 
    ```
    file top-level false false
@@ -163,18 +174,28 @@ for (const env of [undefined, "production"]) {
    (the fourth line is the same as in step 1: production is unchanged).
    Before the commit: `git status --short` prints only
    ` M wrangler.jsonc`; `git diff -- wrangler.jsonc | grep -c '^-[^-]'`
-   prints `0` (no line removed or rewritten); `git diff -- wrangler.jsonc
+   prints `0` (no line removed or rewritten; `grep -c` exits 1 when it
+   prints `0`, which is the passing case here); `git diff -- wrangler.jsonc
    | grep '^+[^+]'` prints only the comment lines and the two keys;
    `pnpm exec prettier --check wrangler.jsonc` passes. This step is the
    plan's one commit. Steps 3 and 4 change no file; if one of them is
    red and the cause is not in the added lines, `/escalate`.
 3. The deploy path still accepts the file, without deploying. `pnpm
    build:worker` first (the Worker's entry `worker.ts` imports
-   `.open-next/`), then, each with its own scratch directory outside the
-   repo: `pnpm exec wrangler deploy --dry-run --outdir "$(mktemp -d)"`
-   and `pnpm exec wrangler deploy --dry-run --env production --outdir
-   "$(mktemp -d)"`. A dry run prints the bindings and stops before any
-   upload. It prints neither flag, which is why step 2 reads them →
+   `.open-next/`), then these two commands, copied from here:
+
+   ```sh
+   CLOUDFLARE_API_TOKEN=dry-run-only pnpm exec wrangler deploy --dry-run --name veidi-dry-run --outdir "$(mktemp -d)"
+   CLOUDFLARE_API_TOKEN=dry-run-only pnpm exec wrangler deploy --dry-run --env production --outdir "$(mktemp -d)"
+   ```
+
+   A dry run prints the bindings and stops before any upload. It prints
+   neither flag, which is why step 2 reads them. The token is not a
+   token and `veidi-dry-run` is not the Worker: if `--dry-run` were ever
+   lost, the command would fail at Cloudflare's API (`wrangler whoami`
+   with this token fails with "Invalid format for Authorization
+   header"), and the first one would not name `veidi`. Each writes its
+   bundle to a scratch directory outside the repo →
    verify: both exit 0 and their last line is `--dry-run: exiting now.`;
    the first prints the warning "Multiple environments are defined in the
    Wrangler configuration file, but no target environment was specified"
@@ -186,11 +207,17 @@ for (const env of [undefined, "production"]) {
 4. The local preview still starts with the keys at the top level: `bash
    scripts/e2e.sh`, the full suite → verify: it exits 0 with no failed
    test, the tail of the output in the PR body (a preview that did not
-   start fails every test at the web server step); `grep -ci
-   'workers_dev\|preview_urls' .wrangler/e2e-server.log` prints `0`, so
-   the preview said nothing about either key. A count above 0 with a
-   green suite is not a failure: quote the lines in the PR body under
-   "For Bjarne".
+   start fails every test at the web server step); `find
+   .wrangler/e2e-server.log -newer wrangler.jsonc` prints the log's path
+   (the log was written after step 2's edit, so this run started its own
+   preview on the new file; no output means a stale log, which proves
+   nothing, and the step is not done); `grep -ci
+   'workers_dev\|preview_urls' .wrangler/e2e-server.log` prints `0` (exit
+   status 1 is expected with `0`), so the preview said nothing about
+   either key. A count above 0 with a green suite is not a failure:
+   quote the lines in the PR body under "For Bjarne". The preview reads
+   `.dev.vars`: before posting, check that no pasted line carries a value
+   from it.
 
 ## Done when
 
@@ -201,7 +228,10 @@ for (const env of [undefined, "production"]) {
   bindings table is the one in step 3.
 - The PR body says in one line that nothing was deployed and that
   production's resolved configuration is unchanged, so the change needs
-  no release of its own.
+  no release of its own. Under "For Bjarne" it names the possible
+  follow-up from the Goal: a deploy without `--env` still runs with
+  `DEPLOY_ENV` at `local`; a guard against such a deploy, or a default
+  that fails closed, would be a new decision.
 - `bash scripts/ci-local.sh` is green.
 - The local gate is green on the pushed head (`bash scripts/local-gate.sh`,
   which also runs the full e2e suite through `bash scripts/e2e.sh`; this
