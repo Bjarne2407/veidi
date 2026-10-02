@@ -178,12 +178,12 @@ async function scrollToTop(page: Page) {
 
 // Nothing (the old bottom bar, say) sits on top of the row: the point at its centre is the button.
 async function expectRowUncovered(page: Page) {
-  const covered = await logOutButton(page).evaluate((button) => {
+  const uncovered = await logOutButton(page).evaluate((button) => {
     const rect = button.getBoundingClientRect();
     const top = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
     return top !== null && button.contains(top);
   });
-  expect(covered).toBe(true);
+  expect(uncovered).toBe(true);
 }
 
 // The message is in the Account panel: below the Log out row and above the "Your data" heading.
