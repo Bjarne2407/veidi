@@ -196,6 +196,14 @@ async function expectLineUnderRow(page: Page) {
   expect(line!.y + line!.height).toBeLessThanOrEqual(heading!.y);
 }
 
+// The line's scroll margin: after the scroll, 16 px of the page show under it (the panel's end).
+async function expectSpaceUnderLine(page: Page) {
+  const line = await page.getByText(OFFLINE).boundingBox();
+  const height = page.viewportSize()?.height ?? 0;
+  expect(line).not.toBeNull();
+  expect(line!.y + line!.height).toBeLessThanOrEqual(height - 16);
+}
+
 test("with the server unreachable log out says so and clears nothing", async ({ page }) => {
   const userId = await withUnsentAnswer(page, EMAIL, "abort");
   await openSettings(page);
@@ -213,6 +221,7 @@ test("with the server unreachable log out says so and clears nothing", async ({ 
   await expect(logOutButton(page)).toBeInViewport({ ratio: 1 });
   await expectRowUncovered(page);
   await expectLineUnderRow(page);
+  await expectSpaceUnderLine(page);
   await expectNoSeriousViolations(page);
   await expect(logOutDialog(page)).toHaveCount(0);
   expect(signOuts()).toBe(0);

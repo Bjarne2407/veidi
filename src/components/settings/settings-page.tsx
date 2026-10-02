@@ -56,7 +56,11 @@ function AccountRows({
       <div>
         <SettingsTapRow label="Log out" onClick={onLogOut} />
         {logOutError ? (
-          <p ref={scrollIntoViewNearest} role="alert" className="text-wrong m-0 px-4 pb-3 text-sm">
+          <p
+            ref={scrollIntoViewNearest}
+            role="alert"
+            className="text-wrong m-0 scroll-mb-4 px-4 pb-3 text-sm"
+          >
             {logOutError}
           </p>
         ) : null}

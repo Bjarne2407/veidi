@@ -32,7 +32,7 @@ function setup(over: Partial<SettingsPageProps> = {}) {
     ...over,
   };
   const { rerender } = render(<SettingsPage {...props} />);
-  return Object.assign(props, { rerender });
+  return { ...props, props, rerender };
 }
 
 let scrollIntoView: Mock<Element["scrollIntoView"]>;
@@ -129,7 +129,8 @@ describe("SettingsPage", () => {
     const button = screen.getByRole("button", { name: "Log out" });
     expect(alert.tagName).toBe("P");
     expect(alert.textContent).toBe("No connection.");
-    for (const c of ["text-wrong", "m-0", "text-sm"]) expect(alert.classList).toContain(c);
+    for (const c of ["text-wrong", "m-0", "text-sm", "scroll-mb-4"])
+      expect(alert.classList).toContain(c);
     expect(button.nextElementSibling).toBe(alert);
     const wrapper = button.parentElement;
     expect(wrapper?.children).toHaveLength(2);
@@ -153,7 +154,7 @@ describe("SettingsPage", () => {
   it("scrolls the error into view once when it appears", () => {
     const p = setup({ logOutError: "No connection." });
     const rerender = (over: Partial<SettingsPageProps>) => {
-      p.rerender(<SettingsPage {...p} {...over} />);
+      p.rerender(<SettingsPage {...p.props} {...over} />);
     };
     expect(scrollIntoView).toHaveBeenCalledExactlyOnceWith({ block: "nearest" });
     expect(scrollIntoView.mock.contexts[0]).toBe(screen.getByRole("alert"));
