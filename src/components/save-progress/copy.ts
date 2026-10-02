@@ -63,3 +63,14 @@ export const DELETE_ACCOUNT_COPY = {
   cancel: "Cancel",
   error: "Your account wasn't deleted. Check your connection and try again.",
 } as const;
+
+/** The log out dialog in settings; `{n}` in `bodyMany` is the number of unsent answers. */
+export const LOG_OUT_COPY = {
+  title: "Log out?",
+  bodyOne: "1 answer isn't saved yet. If you log out now, it will be lost.",
+  bodyMany: "{n} answers aren't saved yet. If you log out now, they will be lost.",
+  bodyUnknown: "Some answers may not be saved yet. If you log out now, they will be lost.",
+  confirm: "Log out anyway",
+  cancel: "Stay",
+  offline: "Logging out needs a connection. Try again when you're online.",
+} as const;
