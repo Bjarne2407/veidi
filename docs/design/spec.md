@@ -144,7 +144,7 @@ for desktop only.
 
 | Screens | Phone | Tablet | Desktop |
 |---|---|---|---|
-| Exercises (tiles, typing, gap, dictation, drill) | Full width. Letter bar and Check sit above the phone keyboard | One centred column, max `--w-exercise` 560 px. Letter bar and Check in one row right under the answer. Feedback is a bar across the bottom, its content aligned to the column, Continue on the right | Same as tablet |
+| Exercises (tiles, typing, gap, dictation, drill) | Full width. Check full width right under the answer, no letter bar (UX10, **2026-10-03**) | One centred column, max `--w-exercise` 560 px. Letter bar and Check in one row right under the answer. Feedback is a bar across the bottom, its content aligned to the column, Continue on the right | Same as tablet |
 | Forms (save progress, code) | Full width | Centred column, max 440 px | Same as tablet |
 | First visit | Stacked | Phone layout, bigger, centred vertically | Penguin left, words and buttons right |
 | Home | Stacked | Phone layout, bigger | Greeting and minutes picker side by side as two panels, max `--w-page` 1040 px |
@@ -229,9 +229,9 @@ brand tokens.
 | Button | Primary (ink), accent (cornflower, the main action on a screen), quiet (text only). Full width at the bottom of a screen. 15 px vertical padding, `--r-btn`. Disabled at 35% opacity | Everywhere |
 | Top bar | Close, session meter, report flag. Meter is 8 px, `--paper-3` track, accent fill | All exercises |
 | Prompt panel | `--paper-2`, `--r-lg`, penguin peeking over the top edge (52 px). Label in `--ink-3`, prompt below | Tiles, card, gap, dictation, drill |
-| Answer box | 2 px `--rule` border, `--r-md`, centred text, two lines. Border turns accent on focus, then accent / almost / wrong after checking | Typing card, dictation |
+| Answer box | 2 px `--rule` border, `--r-md`, centred text, two lines, growing to four for a long answer (UX10). Border turns accent on focus, then accent / almost / wrong after checking | Typing card, dictation |
 | Gap input | Inline in the sentence, 3 px bottom border only | Fill the gap |
-| Letter bar | õ ä ö ü, 52 × 44 tiles on `--paper-2`, directly above the keyboard, Check button under it. Inserts at the caret | Every typed exercise |
+| Letter bar | õ ä ö ü, 52 × 44 tiles on `--paper-2`, in one row with Check right under the answer. Inserts at the caret. Not on a touch screen, whose keyboard has the letters (UX10, **2026-10-03**) | Every typed exercise, mouse pointer only |
 | Feedback sheet | Slides up from the bottom over the keyboard. Soft background by state, round badge (check, dash, cross), title, the answer with wrong letters marked, Continue | Every exercise |
 | Word tile | White on paper with a 2 px `--rule` ring and a 3 px bottom edge. Placed tiles leave an empty slot in the bank | Word tiles |
 | Sound-drill option | Two big `--paper-2` cards, word plus English. Right pick fills with accent, wrong pick goes `--wrong-soft` and the right one gets an accent ring | Sound drill |

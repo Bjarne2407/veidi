@@ -9,7 +9,7 @@ dependency order; a worker reads exactly one of them.
 |---|---|
 | `docs/plans/kickoff.md` | How to start an orchestrator run |
 | `docs/standards.md` | Every decided standard; 00 turns it into rules and lint |
-| `00`–`51`, `C-content.md` | One plan per PR |
+| `00`–`54`, `C-content.md` | One plan per PR |
 | `docs/plans/blocked.md` | Questions a run couldn't decide, and Bjarne's answers |
 | `docs/plans/runs/` | Run logs, handovers, retros and start prompts |
 
@@ -71,6 +71,8 @@ graph LR
   P45[45 admin-shell-overview] --> P46[46 admin-people-reports] & P47[47 admin-content-invites]
   P48[48 session-pacing] & P46 --> P49[49 petal-and-time]
   P44[44 lesson-intro] & P49 --> P50[50 first-lesson] --> P51[51 lesson-or-review]
+  P45 --> P52[52 quiet-e2e]
+  P53[53 sound-reliability] -. merges before .-> P54[54 check-under-the-field]
   P28 --> P32[32 mail-cap]
   C8[C8 verbatim gaps]
   P29[29 learning-design] --> C9[C9 content refactor]
@@ -144,6 +146,9 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 49 | [petal-and-time](49-petal-and-time.md) | 48, 46 | domain + ui |
 | 50 | [first-lesson](50-first-lesson.md) | 44, 49 | content + ui |
 | 51 | [lesson-or-review](51-lesson-or-review.md) | 50 | domain + ui |
+| 52 | [quiet-e2e](52-quiet-e2e.md) | 45 | test |
+| 53 | [sound-reliability](53-sound-reliability.md) | nothing | client |
+| 54 | [check-under-the-field](54-check-under-the-field.md) | nothing (merges after 53 if both are open) | ui |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan
