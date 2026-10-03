@@ -66,8 +66,8 @@ in this list is reopened:
   `aria-expanded` and a chevron); the active unit is open at first.
   Under it its lessons: a learned lesson (introduced) has a filled
   check and links to its page; the others are greyed with an empty
-  circle and no link, marked `aria-disabled` so a screen reader says
-  they are not available (no new copy). The unit's button has
+  circle and no link: `<span role="link" aria-disabled="true">`, which a
+  screen reader announces as a dimmed link (no new copy, no tab stop). The unit's button has
   `aria-controls` on its list. Locked units open too, all lessons
   greyed.
 - The lesson page `/lesson/{id}` shows plan 44's cards for a learned
@@ -115,8 +115,6 @@ summary's look, the admin.
   `src/components/progress/__fixtures__/progress-fixtures.ts` and their
   tests; a new `src/components/progress/lesson-list.tsx` with its test.
 - New: `src/app/lesson/` (the route, its entry and tests).
-- `docs/design/spec.md`: only the "Top bar", "Unit row" and layout
-  "Home" rows and one reference line (step 5).
 - `src/app/dev/screens/page.tsx`, `src/app/dev/screens/home.tsx`,
   `src/app/dev/screens/page.test.tsx` (new states).
 - `e2e/session.ts`, a new `e2e/lesson-or-review.test.ts`, and other
@@ -173,7 +171,12 @@ is ported (L6).
    card with the clock past the picked minutes; a `review` never returns
    a lesson with one available, timed with its extras run out and Open;
    a fresh `review` with only leftovers returns a weak-spot card and
-   with neither returns no activity at once; a `practice` returns
+   with neither returns no activity at once; a `review` with an overdue
+   lesson (P4's floor) still returns no lesson, while `lessonStatus`
+   says `overdue` so home offers it; a `lesson` session left after
+   three answers, then a fresh `review` with the clock past
+   `LEARN_AHEAD_MS`, returns that lesson's learning cards, and
+   `lessonStatus` names the next lesson, not that one; a `practice` returns
    exactly the lesson's live, introduced cards once each (a removed
    item with a card is left out), each in the mode `modeFor` gives, the
    same order when planned twice from one state, and none of another
@@ -216,7 +219,8 @@ is ported (L6).
    states, including "nothing due but leftovers" (neither, with
    "Practice anyway") and "nothing at all" (neither, without it), and
    one with a known number of due cards whose review count equals
-   `dueCount`; the e2e
+   `dueCount`, and one after a lesson left early (home shows "Review
+   {n} phrases" and does not offer that lesson again); the e2e
    lines that press home's start button use the new names.
 
 4. Progress. `progressView` gives each unit its lessons with `learned`
@@ -226,21 +230,19 @@ is ported (L6).
    a locked unit's lessons all not learned); component tests for the
    open and closed row, `aria-expanded`, the active unit open at first
    and the others closed, `aria-controls` naming the list, a locked
-   unit that opens and lists its lessons greyed and `aria-disabled`
-   with no links, links only on learned lessons (`/lesson/{id}`), the
-   chevron's turn.
+   unit that opens and lists its lessons greyed, each found by
+   `getByRole("link", { name, disabled: true })` and without `href`,
+   links only on learned lessons (`/lesson/{id}`), the chevron's
+   turn.
 
 5. The lesson page. A `/lesson/[id]` route under the learner gate (as
    `/progress`), rendering `LessonIntro` in a `revise` mode: the back
    bar with "Unit {n}", "Lesson" as the first screen's kicker, all
    phrases on the last screen, "Practice these" going to
    `/session?kind=practice&lesson={id}`. Not introduced or unknown:
-   `notFound()`. In `docs/design/spec.md` the "Top bar" row gains the
-   kind's label left of the meter, the "Unit row" row the chevron and
-   the lesson list, the layout table's "Home" row says "greeting and the
-   starts", and one line names `docs/plans/51-lesson-or-review-mockup.html`
-   as the reference for home, the unit list and the lesson page (P17).
-   The app bar stays as `home-app-bar.tsx` draws it at every width →
+   `notFound()`. Nothing under `docs/design/` changes (ui rules); the
+   mockup is the reference through P17 and `.claude/rules/ui.md`. The
+   app bar stays as `home-app-bar.tsx` draws it at every width →
    verify: tests for the revise mode (the bar's "Unit {n}" for the
    lesson's unit and its "Progress" name, kicker, one list of all live
    phrases, no groups, the link), for a not introduced and an
