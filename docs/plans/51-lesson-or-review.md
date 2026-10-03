@@ -22,12 +22,16 @@ in this list is reopened:
   11 (an exception to UX5); everything it doesn't draw stays as it is.
 - Session kinds. `lesson`: the next lesson (plan 44's cards, plan 50's
   groups), then only that lesson's cards until each had its second
-  showing, then the summary. It ignores the minutes picker. `review`:
+  showing, then the summary. A card answered wrong comes back within
+  the session as it does today, so the session runs until every card of
+  the lesson has left learning or is due later than `LEARN_AHEAD_MS`.
+  It ignores the minutes picker. `review`:
   never a lesson; learning cards due, reviews due, then the leftovers
   (plan 48: weak-spot cards, at most one sound drill between them), for
   the picked minutes. `practice`: one learned lesson's cards, each once,
   in an order hashed from the card id and its `reps`, in the mode
-  `modeFor` gives, then the summary; no budget.
+  `modeFor` gives, then the summary; no budget. The order is the same
+  for the same progress (planning twice from one state).
 - Answers in every kind are stored as normal `answer` events and move
   the schedule; time counts for the day and the petal (plan 49).
 - Home, four states (mockup row 1):
@@ -47,8 +51,9 @@ in this list is reopened:
   leftovers the button is hidden.
 - The session's top bar names the kind left of the meter: "New lesson"
   or "Review" (`practice` says "Review"). The meter of a `lesson`
-  fills by answers over twice the lesson's live items, of a `practice`
-  by answers over its cards, of a `review` by time as now.
+  fills by the lesson's cards that are done (left learning, or due
+  later than `LEARN_AHEAD_MS`) over its live items, of a `practice` by
+  answers over its cards, of a `review` by time as now.
 - Progress: each unit row opens and closes (a button with
   `aria-expanded` and a chevron); the active unit is open at first.
   Under it its lessons: a learned lesson (introduced) has a filled
@@ -97,6 +102,8 @@ summary's look, the admin.
   `src/components/progress/__fixtures__/progress-fixtures.ts` and their
   tests; a new `src/components/progress/lesson-list.tsx` with its test.
 - New: `src/app/lesson/` (the route, its entry and tests).
+- `docs/design/spec.md`: only the "Top bar" and "Unit row" rows of the
+  components table (step 5).
 - `src/app/dev/screens/page.tsx`, `src/app/dev/screens/home.tsx`,
   `src/app/dev/screens/page.test.tsx` (new states).
 - `e2e/session.ts`, a new `e2e/lesson-or-review.test.ts`, and other
@@ -105,6 +112,8 @@ summary's look, the admin.
 Off limits: everything else. By name: `src/contracts/**`,
 `content/**`, `src/app/globals.css` (no new token), the summary
 components, `src/components/home/first-visit.tsx` (its Start stays).
+The app keeps its self-hosted font; nothing from the mockup's `<head>`
+is ported (L6).
 
 ## Read first
 
@@ -131,19 +140,27 @@ components, `src/components/home/first-visit.tsx` (its Start stays).
 
 1. Session kinds in the planner. `newSession(startMs, minutes, kind)`
    with `kind` `{ kind: "lesson" } | { kind: "review" } | { kind:
-   "practice"; lessonId }`; `Session` keeps it. `lesson`: no budget;
-   the note drill, the next lesson when `lessonStatus` is `ok` (else no
-   activity), then learning and relearning cards of that lesson due now
-   or within `LEARN_AHEAD_MS`, then no activity. `review`: as today's
-   timed session with `hadItsLesson` true from the start. `practice`:
-   no budget; the lesson's introduced cards not yet seen in this
-   session, in hashed order, then no activity → verify: planner tests on
-   plan 48's first-day fixture: a `lesson` session introduces the
-   lesson, shows each card twice and ends, with no review and no other
-   lesson's card; a `review` never returns a lesson, also with one
-   available; a `practice` returns exactly the lesson's introduced cards
-   once each, the same order on every run, and none of another lesson;
-   a `lesson` with no lesson available returns no activity at once.
+   "practice"; lessonId }`; `Session` keeps it, and `planNext` branches
+   on it. `lesson`: no budget; the note drill, the next lesson when
+   `lessonStatus` is `ok` (else no activity), then learning and
+   relearning cards of that lesson due now or within `LEARN_AHEAD_MS`,
+   then no activity. `review`: today's planner without any lesson: it
+   never calls `lessonThatFits`, not for an overdue lesson, not after
+   the reviews' share and not in `planLast` (where `hadItsLesson` would
+   today offer one), whatever the budget, Open included. `practice`: no
+   budget; the lesson's introduced cards not yet seen in this session,
+   in hashed order, then no activity → verify: planner tests on plan
+   48's first-day fixture: a `lesson` session introduces the lesson,
+   shows each card twice and ends, with no review and no other lesson's
+   card; the same with one answer Again (that card comes back, the
+   session still ends after it); `lesson` and `practice` still return a
+   card with the clock past the picked minutes; a `review` never returns
+   a lesson with one available, timed with its extras run out and Open;
+   a fresh `review` with only leftovers returns a weak-spot card and
+   with neither returns no activity at once; a `practice` returns
+   exactly the lesson's introduced cards once each, the same order when
+   planned twice from one state, and none of another lesson; a `lesson`
+   with no lesson available returns no activity at once.
 
 2. The session knows its kind. `session-kind.ts` parses `kind` and
    `lesson` from the URL (`/session?kind=lesson|review|practice`,
@@ -152,8 +169,13 @@ components, `src/components/home/first-visit.tsx` (its Start stays).
    The controller takes the kind and passes it to `newSession`.
    `ExerciseTopBar` takes `label` and shows it left of the meter as in
    the mockup; `sessionProgress` fills by kind → verify: tests for the
-   parser (each kind, an unknown kind, practice without a lesson or with
-   one that is not introduced: `review`), for "keep going" in the three
+   parser (each kind, no `kind` with a lesson available (`lesson`) and
+   without (`review`), an unknown kind, practice without a lesson or
+   with one that is not introduced: `review`); controller tests that in
+   a `lesson` and a `practice` each answer is a normal `answer` event
+   that moves the card's schedule, that their time slices count for the
+   day, and that a `practice` run holds exactly the lesson's cards once
+   each; for "keep going" in the three
    cases, for the meter of each kind, and that the top bar shows "New
    lesson" and "Review"; `session-loop.test.tsx`: a `lesson` round ends
    with the summary after the lesson's cards.
@@ -166,7 +188,10 @@ components, `src/components/home/first-visit.tsx` (its Start stays).
    session. On `lg` the starts sit in the right panel as the picker does
    today → verify: component tests for the four states (which buttons,
    which is accent, picker shown or not, "Review 1 phrase"), and that
-   "Practice anyway" is hidden when there are no leftovers; the e2e
+   "Practice anyway" is hidden when there are no leftovers; a
+   `home-stats` test that maps progress fixtures to each of the four
+   states, including "nothing due but leftovers" (neither, with
+   "Practice anyway") and "nothing at all" (neither, without it); the e2e
    lines that press home's start button use the new names.
 
 4. Progress. `progressView` gives each unit its lessons with `learned`
@@ -174,7 +199,8 @@ components, `src/components/home/first-visit.tsx` (its Start stays).
    with `lesson-list.tsx` under it as in the mockup; the active unit is
    open at first → verify: view-model tests (learned and not learned,
    a locked unit's lessons all not learned); component tests for the
-   open and closed row, `aria-expanded`, links only on learned lessons
+   open and closed row, `aria-expanded`, the active unit open at first
+   and the others closed, links only on learned lessons
    (`/lesson/{id}`), the chevron's turn.
 
 5. The lesson page. A `/lesson/[id]` route under the learner gate (as
@@ -182,15 +208,18 @@ components, `src/components/home/first-visit.tsx` (its Start stays).
    bar with "Unit {n}", "Lesson" as the first screen's kicker, all
    phrases on the last screen, "Practice these" going to
    `/session?kind=practice&lesson={id}`. Not introduced or unknown:
-   `notFound()` → verify: tests for the revise mode (kicker, one list of
+   `notFound()`. In `docs/design/spec.md` the "Top bar" row gains the
+   kind's label left of the meter and the "Unit row" row the chevron
+   and the lesson list → verify: tests for the revise mode (kicker, one list of
    all live phrases, no groups, the link), for a not introduced and an
    unknown id; `/dev/screens` has `home-both`, `home-review`,
    `home-lesson`, `home-done`, `progress-lessons`, `lesson-page`.
 
 6. E2E. New `e2e/lesson-or-review.test.ts`, a fresh guest at 375 × 812:
    the first visit's "Start" runs a `lesson` (top bar "New lesson") to
-   the summary; home then offers no new lesson the same day (plan 48's
-   one a day in units 1 to 3) and "All done for today." or a review;
+   the summary; home the same day shows "All done for today." without
+   "Practice anyway" (plan 48's one lesson a day in units 1 to 3, the
+   lesson's cards graduated and not due, no weak-spot card yet);
    Progress shows unit 1 open with lesson 1 linked; its page shows 4
    screens and "Practice these" runs a session labelled "Review" with
    lesson 1's phrases only; axe has nothing serious on home, Progress and
@@ -202,8 +231,9 @@ components, `src/components/home/first-visit.tsx` (its Start stays).
 
 Screenshots from `pnpm build && pnpm start` into `<main
 checkout>/.claude/review-assets/51-lesson-or-review/`: at 375 × 812,
-light and dark, `home-both`, `home-review`, `home-done`,
-`session-label`, `progress-lessons`, `lesson-page-phrases`; at 1280 ×
+light and dark, `home-both`, `home-review`, `home-lesson`,
+`home-done`, `session-label`, `progress-lessons`, `lesson-page-first`,
+`lesson-page-phrases`; at 1280 ×
 800, light, `desktop-home`. The review runs four lenses, the design
 lens against the mockup.
 
