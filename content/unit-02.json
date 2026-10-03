@@ -489,7 +489,7 @@
           "id": "c02-3-08",
           "et": "Ma olen pärit Saksamaalt.",
           "en": "I'm from Germany.",
-          "note": "A chunk. Countries ending in -maa take -lt, not -st.",
+          "note": "A chunk. Countries ending in -maa take -lt, not -st. Put your own country in.",
           "cloze": "pärit",
           "hint": "originally from",
           "tags": ["t:personal-data", "g:olema-present"],
