@@ -151,6 +151,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 53 | [sound-reliability](53-sound-reliability.md) | nothing | client |
 | 54 | [check-under-the-field](54-check-under-the-field.md) | nothing (merges after 53 if both are open) | ui |
 | 55 | [erasmus-content](55-erasmus-content.md) | nothing; 55a first, then one PR per unit in unit order | content |
+| 56 | [page-cache](56-page-cache.md) | 51 (Bjarne, 2026-10-03: after the learner plans; Workers Paid keeps the site up) | server |
 | 57 | [unit-tests](57-unit-tests.md) | 51, the contract PR (`test` event, `tests` in progress) | domain |
 | 58 | [unit-test-screens](58-unit-test-screens.md) | 57 | ui |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |

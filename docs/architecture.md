@@ -90,12 +90,11 @@ the engineering rules are in `docs/standards.md`.
   assets (free, unlimited, not counted as requests). Only `/api/*`, auth
   and `/admin` run as Worker code. Data at rest only in Neon
   `eu-central-1`.
-- Workers Free limits that matter: 10 ms CPU per request (waiting on the
-  database doesn't count) and 100,000 requests a day, roughly 10,000 daily
-  users at ~10 API calls per session. Server code stays small: session
-  check, Zod validation, one DB write. If the admin page's server rendering
-  goes over, it renders in the browser instead. Paid plan ($5/month) lifts
-  both limits without code changes.
+- Workers Paid since 2026-10-03 (A2): 30 s CPU per request by default and
+  10 million requests a month included. The Free plan's 10 ms CPU was not
+  enough while prerendered pages were rendered on every request (plan 56).
+  Server code still stays small: session check, Zod validation, one DB
+  write, so the CPU billed per request stays low.
 - DB driver: `pg` everywhere, one connection per request on Workers. The
   deployed Worker connects through Cloudflare Hyperdrive (pooling in front of
   Neon, query caching off, A16); local dev, CI and the preview connect to
