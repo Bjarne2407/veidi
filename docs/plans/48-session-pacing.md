@@ -1,0 +1,161 @@
+# 48 session-pacing
+
+Wave 11 · depends on the contract PR below (main at 9fb5dea or later) · lane `domain` · branch `pr/48-session-pacing` · coder `opus`
+
+## Goal
+
+Bjarne's first day on production (2026-10-02, his own event log, read in
+the session that wrote this plan): 37 phrases introduced, 79 phrase
+answers, all of them word tiles, 69 sound picks, no typed answer. What
+the log shows and where it comes from:
+
+- Every phrase was shown exactly twice. The second showing was the whole
+  lesson again 10 minutes later, in the same order and as the same tile
+  exercise (25 cards in a row at 17:01, 14 at 18:44). The learning steps
+  are 1 and 10 minutes and `learningDueBy` sorts by due time, so cards
+  introduced together come back together.
+- Typing can't happen on the day a phrase is introduced: a card needs 2
+  correct tile answers (P6) and gets exactly 2 showings before it
+  graduates for about two days.
+- With no card left, `planExtra` returns a sound drill every round, and
+  "drilled this session" starts again with each "keep going". After the
+  unit's dialogue the log has 45 sound picks in a row.
+- All of unit 1 was introduced on day one. Unit 2 then waits for the unit
+  gate (70% of unit 1 in review with 3 days of stability), so the next
+  days have no new lesson.
+- One card came twice in a row (`u01-2-05`, 4 seconds apart): learn-ahead
+  picked the card that had just been answered.
+
+Decided by Bjarne on 2026-10-02 (P4 and P6 as amended that day):
+
+- One correct tile answer moves a card to typing. The second showing of
+  a new phrase is then typed: the gap fill when the item has one, else
+  the whole phrase (`modeFor`, unchanged).
+- A second showing never replays the lesson in its order.
+- The same card never comes twice in a row through learn-ahead.
+- At most one sound drill per session, and never as a filler. With
+  nothing left the session ends and the summary shows.
+- In units 1 to 3 the first new lesson of a day starts whatever the unit
+  gate and the load check say. A further lesson on the same day follows
+  them as before.
+
+The contract PR, landed by the orchestrator before this plan starts
+(README, "Contracts are frozen"): `TILE_CORRECT_TO_TYPING` in
+`src/contracts/progress.ts` goes from 2 to 1, with the reducer tests
+that count tile answers. Nothing else is in it.
+`TILE_CORRECT_TO_TYPING_AFTER_FALLBACK` and `TYPED_WRONG_TO_TILES` stay.
+Replay stays deterministic: an old tile answer to a card that is already
+on typing leaves the input mode as it is (`nextInput`).
+
+Not part of this plan: the learning steps, FSRS, the rating rule, the
+session controller (plan 49 owns it next), the lesson intro (plans 44
+and 50), the home screen, any copy.
+
+## Owns
+
+- `src/domain/planner.ts` and `src/domain/planner*.test.ts`.
+- `src/domain/stats.ts` (only `lessonStatus` and what it needs),
+  `src/domain/stats*.test.ts`.
+- `src/domain/__fixtures__/` (new fixtures only).
+- `scripts/simulate-learner.ts` and `scripts/simulate-learner.test.ts`.
+- `src/app/progress/progress-view.ts` and
+  `src/app/progress/progress-view.test.ts` (step 5).
+- `docs/standards.md` (the "Tiles ↔ typing" bullet and nothing else).
+
+## Read first
+
+- `docs/decisions.md` P4, P6, P15; `docs/standards.md` "Product rules".
+- `src/domain/planner.ts` whole, `src/domain/stats.ts` (`lessonStatus`,
+  `unitStatus`, `isLessonOverdue`), `src/domain/reducer.ts`
+  (`nextInput`), `src/domain/srs.ts` (the learning steps).
+- `scripts/simulate-learner.ts` and
+  `docs/audits/2026-10-01-learning-design.md`.
+- `.claude/rules/domain.md`.
+
+## Steps
+
+1. The first-day fixture. A new fixture in `src/domain/__fixtures__/`
+   builds the day the goal describes with the real controller: a guest
+   on a 10-minute session takes `u01-1`, answers every card right in 3
+   to 5 seconds, keeps going twice. No planner change yet → verify: a
+   new `planner-first-day.test.ts` pins today's behaviour as the
+   baseline (the second showing of lesson 1 is its 11 cards in lesson
+   order; with the contract PR on main its first showing is `tiles` and
+   its second is `cloze` or `produce`; a session has more than one sound
+   drill) and the test's name says it is the baseline that steps 2 to 4
+   change.
+
+2. The second showing is mixed. Among learning and relearning cards that
+   are due now, a card never answered (`reps` 0) keeps the lesson's
+   order; cards answered before come in an order hashed from the card id
+   and its `reps` (`hashish`, no clock, no randomness), and one whose
+   topic differs from `session.lastTopic` goes first when there is one.
+   A card that is due now is never held back behind one that is not →
+   verify: on the fixture the second showing of lesson 1 is not the
+   lesson's order, holds the same 11 ids, and is the same order on every
+   run; a test that first showings stay in lesson order.
+
+3. Never twice in a row through learn-ahead. `Session` gets `lastId`,
+   set by the planner on the session it returns with a card. The
+   learn-ahead pick (`soon`) skips `lastId`; a card that is due now may
+   still follow itself, because a minute has really passed → verify: a
+   test with one relearning card due in 10 minutes and nothing else:
+   after its answer the planner goes to the extras, not to the same
+   card; with a second card due soon, that one comes first.
+
+4. One sound drill per session, no filler. A session that has drilled
+   one tag (`soundDone.size >= 1`) gets no further drill, from the note
+   rule or from the extras. `planExtra` no longer falls back to a drill
+   when there is no weak-spot card: it returns no activity and the
+   session ends. The drill on every sixth extra round stays, while none
+   was drilled → verify: on the fixture no session has more than one
+   drill; a session with nothing due, no lesson and no weak-spot card
+   gets one drill and then `activity: null`; `planner-extra.test.ts` and
+   `planner-sound-note.test.ts` updated, each changed expectation named
+   in the PR body.
+
+5. A lesson a day in units 1 to 3. In `lessonStatus`, when the next
+   lesson's unit is 3 or lower (`EARLY_UNITS`) and no lesson was started
+   today (`progress.lessons` holds the day), the answer is `ok` before
+   the unit gate and the load check are asked. The overdue rule stays
+   first. `progress-view.ts`: a unit with a started lesson is `active`
+   even when the unit before it is not solid, so units 2 and 3 don't
+   show a lock while their lessons run; a locked unit in the early
+   range reads "Opens after unit N" (the copy that exists) → verify:
+   stats tests for the first lesson of a day in unit 2 with unit 1 not
+   solid (`ok`), a second one the same day (`gate`), and unit 4 (`gate`
+   as before); `pnpm tsx scripts/simulate-learner.ts --summary` before
+   and after, both in the PR body: every profile that practises daily
+   starts a lesson on each practised day until unit 3 is introduced, and
+   the largest due backlog per profile is printed. If the 70% accuracy,
+   typical speed profile ends a day in the first three weeks with more
+   due than two sessions clear, `/escalate` with the numbers rather
+   than tune a constant.
+
+6. `docs/standards.md`: the "Tiles ↔ typing" bullet says 1 correct tile
+   answer → verify: `grep -n "correct tile" docs/standards.md`.
+
+## Done when
+
+- On the first-day fixture: the second showing of a new phrase is typed
+  and not in lesson order, no card follows itself through learn-ahead,
+  no session has more than one sound drill, and a session with nothing
+  left ends (steps 1 to 4).
+- In units 1 to 3 a learner who practises gets a new lesson each day
+  (step 5), and the simulation's before and after are in the PR body.
+- `pnpm test:cov` keeps the domain floor.
+- `git diff --stat origin/main...HEAD -- . ':!docs/plans'` lists only
+  files under "Owns".
+- The local gate is green on the pushed head (`bash
+  scripts/local-gate.sh`) and the review has no blocking findings.
+
+## Commits
+
+1. `test(domain): the first day as a planner fixture`
+2. `feat(domain): a second showing comes in a mixed order`
+3. `fix(domain): learn-ahead never repeats the card just shown`
+4. `feat(domain): one sound drill per session and none as a filler`
+5. `feat(domain): a new lesson each day in units 1 to 3`
+6. `docs(harness): one correct tile answer moves a card to typing`
+
+PR title: `feat(domain): new phrases are typed on day one and drills stop filling sessions`.

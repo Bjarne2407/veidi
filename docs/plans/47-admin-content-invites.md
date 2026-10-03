@@ -101,7 +101,7 @@ Reports pages (46), a contract change, editing content from the admin
   the reach chart, a new prop where one is needed; nothing that is
   there changes.
 
-Not owned: every other part. The day cell and the report grouping are
+Off limits: every other part. The day cell and the report grouping are
 plan 46's to extend; the panel, the tag and the formatters are closed
 to both plans, and a change one of them needs is an `/escalate`. Also
 not owned: `src/app/admin/page.tsx` and `src/app/admin/overview/**`
