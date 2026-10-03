@@ -7746,8 +7746,8 @@ export const content = {
         {
           "id": "u08-1",
           "title": "Whose is it, and where: the genitive and -s",
-          "situation": "A friend's family has you over. You ask whose things are whose, meet the family and find out who is in which room.",
-          "grammar": "<p>In unit 5 you learned that every noun has a <b>stem form</b>: <i>raamat, raamatu</i>. A <b>case</b> is a form of a noun that shows its job in the sentence, where English would often use a small word like <i>of</i> or <i>in</i>. Estonian has 14 cases, and you learn them one at a time. That stem form is also a case of its own, the <b>genitive</b>. It does the job of English <i>'s</i> and <i>of</i>. The owner comes first, as in English: <i>ema auto</i>, mom's car. <i>Omari kott</i>, Omar's bag. <i>Tartu Ülikool</i>, the University of Tartu.</p><p>You have used genitives since unit 2 without knowing it. <i>minu, sinu, tema, meie, teie</i> are the genitives of the pronouns: <i>minu nimi</i> is literally the name of me. The thing that is owned stays in its base form. Only the owner changes, and you can chain owners like English does: <i>minu venna nimi</i>, my brother's name.</p><table><tr><td><i>vend</i></td><td><i>venna</i></td><td>brother</td></tr><tr><td><i>õde</i></td><td><i>õe</i></td><td>sister</td></tr><tr><td><i>sõber</i></td><td><i>sõbra</i></td><td>friend</td></tr><tr><td><i>ema</i></td><td><i>ema</i></td><td>mother</td></tr><tr><td><i>isa</i></td><td><i>isa</i></td><td>father</td></tr><tr><td><i>laps</i></td><td><i>lapse</i></td><td>child</td></tr></table><p>To ask whose, use <b>kelle</b>, the genitive of <i>kes</i> (who): <i>Kelle kott see on?</i> Whose bag is this? The short answer <b>minu oma</b> means mine, literally my own.</p><p>The stem form also carries your first place ending. <b>-s</b> means <i>in</i>, and it answers <b>kus?</b> (where?). Add it to the stem form:</p><table><tr><td><i>tuba</i></td><td><i>toa</i></td><td><i>toa<b>s</b></i></td><td>in the room</td></tr><tr><td><i>köök</i></td><td><i>köögi</i></td><td><i>köögi<b>s</b></i></td><td>in the kitchen</td></tr><tr><td><i>korter</i></td><td><i>korteri</i></td><td><i>korteri<b>s</b></i></td><td>in the apartment</td></tr><tr><td><i>külmkapp</i></td><td><i>külmkapi</i></td><td><i>külmkapi<b>s</b></i></td><td>in the fridge</td></tr></table><p><i>elutuba</i> (living room) and <i>vannituba</i> (bathroom) are built on <i>tuba</i>, so they change the same way: <i>elutoas</i>, <i>vannitoas</i>. You know <i>kodus</i> (at home) from unit 3. It is the same ending.</p>",
+          "situation": "An Estonian friend has you over at her apartment. You ask whose things are whose, hear about her family and find out who is in which room.",
+          "grammar": "<p>In unit 5 you learned that every noun has a <b>stem form</b>: <i>raamat, raamatu</i>. A <b>case</b> is a form of a noun that shows its job in the sentence, where English would often use a small word like <i>of</i> or <i>in</i>. Estonian has 14 cases, and you learn them one at a time. That stem form is also a case of its own, the <b>genitive</b>. It does the job of English <i>'s</i> and <i>of</i>. The owner comes first, as in English: <i>Liisi korter</i>, Liis's apartment. <i>Omari kott</i>, Omar's bag. <i>Tartu Ülikool</i>, the University of Tartu.</p><p>You have used genitives since unit 2 without knowing it. <i>minu, sinu, tema, meie, teie</i> are the genitives of the pronouns: <i>minu nimi</i> is literally the name of me. The thing that is owned stays in its base form. Only the owner changes, and you can chain owners like English does: <i>minu venna nimi</i>, my brother's name.</p><table><tr><td><i>vend</i></td><td><i>venna</i></td><td>brother</td></tr><tr><td><i>õde</i></td><td><i>õe</i></td><td>sister</td></tr><tr><td><i>sõber</i></td><td><i>sõbra</i></td><td>friend</td></tr><tr><td><i>ema</i></td><td><i>ema</i></td><td>mother</td></tr><tr><td><i>isa</i></td><td><i>isa</i></td><td>father</td></tr><tr><td><i>toakaaslane</i></td><td><i>toakaaslase</i></td><td>roommate</td></tr></table><p>To ask whose, use <b>kelle</b>, the genitive of <i>kes</i> (who): <i>Kelle kott see on?</i> Whose bag is this? The short answer <b>minu oma</b> means mine, literally my own.</p><p>The stem form also carries your first place ending. <b>-s</b> means <i>in</i>, and it answers <b>kus?</b> (where?). Add it to the stem form:</p><table><tr><td><i>tuba</i></td><td><i>toa</i></td><td><i>toa<b>s</b></i></td><td>in the room</td></tr><tr><td><i>köök</i></td><td><i>köögi</i></td><td><i>köögi<b>s</b></i></td><td>in the kitchen</td></tr><tr><td><i>korter</i></td><td><i>korteri</i></td><td><i>korteri<b>s</b></i></td><td>in the apartment</td></tr><tr><td><i>külmkapp</i></td><td><i>külmkapi</i></td><td><i>külmkapi<b>s</b></i></td><td>in the fridge</td></tr></table><p><i>elutuba</i> (living room) and <i>vannituba</i> (bathroom) are built on <i>tuba</i>, so they change the same way: <i>elutoas</i>, <i>vannitoas</i>. You know <i>kodus</i> (at home) from unit 3. It is the same ending.</p>",
           "sound": {
             "note": "<p>Genitive and partitive can differ by a single sound. <i>sõbra</i> (friend's) has a <b>b</b>, which in Estonian is a short, soft <i>p</i> with no buzz of the voice. <i>sõpra</i>, the partitive you use in <i>Ma ootan sõpra</i> (I'm waiting for a friend), has a real <b>p</b>, firmer and a little longer. That is the first pair.</p><p><i>käru</i> (a cart) has <b>ä</b>, as in <i>cat</i>. <i>karu</i> (a bear) has the back <b>a</b> of <i>father</i>. Open your mouth wide for <b>ä</b> and keep the tongue forward. That is the second pair.</p>",
             "pairs": [
@@ -7946,6 +7946,27 @@ export const content = {
                 "ema",
                 "olema",
                 "köök"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c08-1-10",
+              "et": "Minu toakaaslane on elutoas.",
+              "en": "My roommate is in the living room.",
+              "note": "elutoas is elutoa plus -s. Forms: elutuba, elutoa, elutuba.",
+              "strict": true,
+              "cloze": "elutoas",
+              "hint": "in the living room",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "toakaaslane",
+                "olema",
+                "elutuba"
               ]
             },
             {
@@ -7965,6 +7986,26 @@ export const content = {
                 "laps",
                 "olema",
                 "elutuba"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c08-1-11",
+              "et": "Pidu on köögis!",
+              "en": "The party's in the kitchen!",
+              "note": "köögis is köögi plus -s. Forms: pidu, peo, pidu.",
+              "strict": true,
+              "cloze": "köögis",
+              "hint": "in the kitchen",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home",
+                "t:free-time"
+              ],
+              "words": [
+                "pidu",
+                "olema",
+                "köök"
               ]
             },
             {
@@ -7989,14 +8030,14 @@ export const content = {
           "shadow": [
             "Kelle kott see on? See on minu oma.",
             "Minu venna nimi on Jaan.",
-            "Ema on köögis ja lapsed on elutoas."
+            "Minu toakaaslane on elutoas ja pidu on köögis!"
           ]
         },
         {
           "id": "u08-2",
           "title": "Into and out of: -sse, -st and short forms",
-          "situation": "You are out in town. You say where you are going, where you are coming from, and at home you tell a roommate where to put things.",
-          "grammar": "<p>Estonian place endings come in sets of three, one for each question. <b>kus?</b> (where?) takes <b>-s</b>, from lesson 1. <b>kuhu?</b> (where to?) takes <b>-sse</b>. <b>kust?</b> (where from?) takes <b>-st</b>. All three go on the stem form.</p><table><tr><td></td><td><b>kus?</b></td><td><b>kuhu?</b></td><td><b>kust?</b></td></tr><tr><td><i>korter</i></td><td><i>korteris</i></td><td><i>korterisse</i></td><td><i>korterist</i></td></tr><tr><td><i>kohvik</i></td><td><i>kohvikus</i></td><td><i>kohvikusse</i></td><td><i>kohvikust</i></td></tr></table><p>You met <b>-st</b> in unit 2 already: <i>Ma olen pärit Austraaliast.</i> I'm from Australia.</p><p>Many everyday places have a <b>short into form</b> instead of <i>-sse</i>, and that short form is the one people say. There is no safe rule for it, so learn it with the word, as you learn the stem form. You know one already: <i>koju</i>, home, from unit 4.</p><table><tr><td><i>pood</i></td><td><i>poes</i></td><td><i>poodi</i></td><td><i>poest</i></td><td>store</td></tr><tr><td><i>kool</i></td><td><i>koolis</i></td><td><i>kooli</i></td><td><i>koolist</i></td><td>school</td></tr><tr><td><i>linn</i></td><td><i>linnas</i></td><td><i>linna</i></td><td><i>linnast</i></td><td>town</td></tr><tr><td><i>tuba</i></td><td><i>toas</i></td><td><i>tuppa</i></td><td><i>toast</i></td><td>room</td></tr><tr><td><i>maja</i></td><td><i>majas</i></td><td><i>majja</i></td><td><i>majast</i></td><td>house</td></tr><tr><td><i>kino</i></td><td><i>kinos</i></td><td><i>kinno</i></td><td><i>kinost</i></td><td>movie theater</td></tr><tr><td><i>kodu</i></td><td><i>kodus</i></td><td><i>koju</i></td><td><i>kodust</i></td><td>home</td></tr></table><p>Some short forms are spelled like the stem form: <i>kooli</i>, <i>linna</i>. In speech the into form is held a little longer, and the verb makes it clear anyway: <i>Ma lähen kooli</i> can only mean into.</p><p>Which set to use depends on the verb. <i>minema</i>, <i>tulema</i> and <i>sõitma</i> move, so they take where to or where from. <i>olema</i>, <i>elama</i> and <i>töötama</i> stay put, so they take <i>-s</i>. <i>panema</i> (to put) moves a thing, so it takes the into form. English says <i>put it in the fridge</i>; Estonian says into: <i>Pane piim külmkappi.</i></p>",
+          "situation": "You are out in town: the library, a café, the movies, the city center. You say where you are going and where you are coming from, and at home you tell a roommate where to put things.",
+          "grammar": "<p>Estonian place endings come in sets of three, one for each question. <b>kus?</b> (where?) takes <b>-s</b>, from lesson 1. <b>kuhu?</b> (where to?) takes <b>-sse</b>. <b>kust?</b> (where from?) takes <b>-st</b>. All three go on the stem form.</p><table><tr><td></td><td><b>kus?</b></td><td><b>kuhu?</b></td><td><b>kust?</b></td></tr><tr><td><i>korter</i></td><td><i>korteris</i></td><td><i>korterisse</i></td><td><i>korterist</i></td></tr><tr><td><i>kohvik</i></td><td><i>kohvikus</i></td><td><i>kohvikusse</i></td><td><i>kohvikust</i></td></tr></table><p>You met <b>-st</b> in unit 2 already: <i>Ma olen pärit Austraaliast.</i> I'm from Australia.</p><p>Many everyday places have a <b>short into form</b> instead of <i>-sse</i>, and that short form is the one people say. There is no safe rule for it, so learn it with the word, as you learn the stem form. You know one already: <i>koju</i>, home, from unit 4.</p><table><tr><td><i>pood</i></td><td><i>poes</i></td><td><i>poodi</i></td><td><i>poest</i></td><td>store</td></tr><tr><td><i>ülikool</i></td><td><i>ülikoolis</i></td><td><i>ülikooli</i></td><td><i>ülikoolist</i></td><td>university</td></tr><tr><td><i>raamatukogu</i></td><td><i>raamatukogus</i></td><td><i>raamatukokku</i></td><td><i>raamatukogust</i></td><td>library</td></tr><tr><td><i>linn</i></td><td><i>linnas</i></td><td><i>linna</i></td><td><i>linnast</i></td><td>town</td></tr><tr><td><i>tuba</i></td><td><i>toas</i></td><td><i>tuppa</i></td><td><i>toast</i></td><td>room</td></tr><tr><td><i>maja</i></td><td><i>majas</i></td><td><i>majja</i></td><td><i>majast</i></td><td>house</td></tr><tr><td><i>kino</i></td><td><i>kinos</i></td><td><i>kinno</i></td><td><i>kinost</i></td><td>movie theater</td></tr><tr><td><i>kodu</i></td><td><i>kodus</i></td><td><i>koju</i></td><td><i>kodust</i></td><td>home</td></tr></table><p>Some short forms are spelled like the stem form: <i>ülikooli</i>, <i>linna</i>. In speech the into form is held a little longer, and the verb makes it clear anyway: <i>Ma lähen ülikooli</i> can only mean into.</p><p>Which set to use depends on the verb. <i>minema</i>, <i>tulema</i> and <i>sõitma</i> move, so they take where to or where from. <i>olema</i>, <i>elama</i> and <i>töötama</i> stay put, so they take <i>-s</i>. <i>panema</i> (to put) moves a thing, so it takes the into form. English says <i>put it in the fridge</i>; Estonian says into: <i>Pane piim külmkappi.</i></p>",
           "sound": {
             "note": "<p><i>tuba</i> (room) has a <b>b</b>, a short, soft <i>p</i>. In <i>tuppa</i> (into the room) the <b>pp</b> is held so long that it seems to belong to both syllables: <i>tup-pa</i>. That is the first pair, and it is the difference between being in a room and going into it.</p><p><i>maja</i> (house) has a short <b>j</b>, like English <i>y</i>. In <i>majja</i> (into the house) you hold the <b>j</b> for a moment before the last vowel. That is the second pair.</p>",
             "pairs": [
@@ -8174,6 +8215,28 @@ export const content = {
                 "laps",
                 "minema",
                 "kool"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c08-2-07",
+              "et": "Ma lähen raamatukokku.",
+              "en": "I'm going to the library.",
+              "note": "raamatukokku is the short into form of raamatukogu. raamatukogusse is also correct.",
+              "alt": [
+                "Ma lähen raamatukogusse."
+              ],
+              "strict": true,
+              "cloze": "raamatukokku",
+              "hint": "to the library",
+              "tags": [
+                "g:short-illative",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "minema",
+                "raamatukogu"
               ]
             },
             {
@@ -8258,7 +8321,7 @@ export const content = {
         {
           "id": "u08-3",
           "title": "Under, next to, behind: where things are",
-          "situation": "You can't find your keys, and then a visitor asks you the way to the store and the bus stop.",
+          "situation": "You can't find your keys, and then a visitor in town asks you the way to the store and the bus stop by the university.",
           "grammar": "<p>For <i>under</i>, <i>next to</i> and the like, Estonian uses a small <b>place word</b>. It comes <b>after</b> the noun, and the noun goes into the stem form, the genitive from lesson 1. So <i>under the table</i> is <i>laua all</i>, literally the table's underside. The order is the reverse of English, but the idea is the same as <i>the table's</i>.</p><table><tr><td><i>all</i></td><td>under</td><td><i>laua all</i></td></tr><tr><td><i>peal</i></td><td>on (top of)</td><td><i>laua peal</i></td></tr><tr><td><i>kõrval</i></td><td>next to</td><td><i>tooli kõrval</i></td></tr><tr><td><i>ees</i></td><td>in front of</td><td><i>maja ees</i></td></tr><tr><td><i>taga</i></td><td>behind</td><td><i>maja taga</i></td></tr></table><p>New nouns come with their stem form, as always: <i>laud, laua</i> (table), <i>nurk, nurga</i> (corner). Pronouns work the same way: <i>minu kõrval</i>, next to me.</p><p>All these words answer <b>kus?</b> (where?), like <i>-s</i>. They have their own forms for where to and where from, which come later. Estonian also has an ending for <i>on</i>; it comes in unit 9. Until then, <i>laua peal</i> is correct and very common in speech.</p><p>Two words work alone: <b>lähedal</b> (near, close by) and <b>kaugel</b> (far). <i>Pood on siin lähedal.</i> The store is close by. <i>Pood ei ole kaugel.</i> The store isn't far.</p><p><i>Pood on nurga taga</i> is the Estonian for <i>the store is around the corner</i>.</p>",
           "sound": {
             "note": "<p><i>all</i> (under) has an overlong <b>l</b>. Hold it and let the pitch fall. <i>ala</i> (an area, a field of work) has a short, light <b>l</b> between two vowels. That is the first pair.</p><p>The second pair is <b>r</b> against <b>l</b> again. <i>vari</i> (shadow) has one quick tap of the tongue tip. <i>vali</i> (loud) keeps the tongue up while the air goes around its sides.</p>",
@@ -8379,6 +8442,25 @@ export const content = {
                 "olema",
                 "kool",
                 "ees"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c08-3-12",
+              "et": "Bussipeatus on ülikooli ees.",
+              "en": "The bus stop is in front of the university.",
+              "strict": true,
+              "cloze": "ülikooli",
+              "hint": "the university",
+              "tags": [
+                "g:place-words",
+                "t:transport-directions"
+              ],
+              "words": [
+                "bussipeatus",
+                "olema",
+                "ülikool",
+                "ees"
               ]
             },
             {
@@ -8446,8 +8528,8 @@ export const content = {
         {
           "id": "u08-4",
           "title": "Where you live: in town and around the house",
-          "situation": "You tell a visitor where you live and study, and what is in front of the house, behind it and next to the bank.",
-          "grammar": "<p>Estonian place endings come in sets of three, one for each question. <b>kus?</b> (where?) takes <b>-s</b>, from lesson 1. <b>kuhu?</b> (where to?) takes <b>-sse</b>. <b>kust?</b> (where from?) takes <b>-st</b>. All three go on the stem form.</p><table><tr><td></td><td><b>kus?</b></td><td><b>kuhu?</b></td><td><b>kust?</b></td></tr><tr><td><i>Tallinn</i></td><td><i>Tallinnas</i></td><td><i>Tallinnasse</i></td><td><i>Tallinnast</i></td></tr></table><p><b>-s</b> means <i>in</i>, and it answers <b>kus?</b> (where?). Add it to the stem form:</p><table><tr><td><i>Tartu</i></td><td><i>Tartu</i></td><td><i>Tartu<b>s</b></i></td><td>in Tartu</td></tr></table><p>English often says <i>at</i> where Estonian says in: <i>Ma õpin Tartu Ülikoolis.</i> I study at the University of Tartu.</p><p>Many everyday places have a <b>short into form</b> instead of <i>-sse</i>, and that short form is the one people say.</p><table><tr><td><i>kool</i></td><td><i>koolis</i></td><td><i>kooli</i></td><td><i>koolist</i></td><td>school</td></tr></table><p>For <i>under</i>, <i>next to</i> and the like, Estonian uses a small <b>place word</b>. It comes <b>after</b> the noun, and the noun goes into the stem form, the genitive from lesson 1. So <i>under the table</i> is <i>laua all</i>, literally the table's underside. The order is the reverse of English, but the idea is the same as <i>the table's</i>.</p><table><tr><td><i>kõrval</i></td><td>next to</td><td><i>tooli kõrval</i></td></tr><tr><td><i>ees</i></td><td>in front of</td><td><i>maja ees</i></td></tr><tr><td><i>taga</i></td><td>behind</td><td><i>maja taga</i></td></tr><tr><td><i>juures</i></td><td>at, by</td><td><i>ukse juures</i></td></tr></table><p>New nouns come with their stem form, as always: <i>tool, tooli</i> (chair), <i>uks, ukse</i> (door), <i>pank, panga</i> (bank).</p><p>All these words answer <b>kus?</b> (where?), like <i>-s</i>.</p><p>To give directions, name a landmark: <i>Apteek on panga kõrval.</i> The pharmacy is next to the bank.</p>",
+          "situation": "You tell a visitor where you live and study, from the student dorm to the university, and what is in front of the building, behind it and next to the bank.",
+          "grammar": "<p>Estonian place endings come in sets of three, one for each question. <b>kus?</b> (where?) takes <b>-s</b>, from lesson 1. <b>kuhu?</b> (where to?) takes <b>-sse</b>. <b>kust?</b> (where from?) takes <b>-st</b>. All three go on the stem form.</p><table><tr><td></td><td><b>kus?</b></td><td><b>kuhu?</b></td><td><b>kust?</b></td></tr><tr><td><i>Tallinn</i></td><td><i>Tallinnas</i></td><td><i>Tallinnasse</i></td><td><i>Tallinnast</i></td></tr></table><p><b>-s</b> means <i>in</i>, and it answers <b>kus?</b> (where?). Add it to the stem form:</p><table><tr><td><i>Tartu</i></td><td><i>Tartu</i></td><td><i>Tartu<b>s</b></i></td><td>in Tartu</td></tr></table><p>English often says <i>at</i> where Estonian says in: <i>Ma õpin Tartu Ülikoolis.</i> I study at the University of Tartu.</p><p>Many everyday places have a <b>short into form</b> instead of <i>-sse</i>, and that short form is the one people say.</p><table><tr><td><i>ülikool</i></td><td><i>ülikoolis</i></td><td><i>ülikooli</i></td><td><i>ülikoolist</i></td><td>university</td></tr></table><p>For <i>under</i>, <i>next to</i> and the like, Estonian uses a small <b>place word</b>. It comes <b>after</b> the noun, and the noun goes into the stem form, the genitive from lesson 1. So <i>under the table</i> is <i>laua all</i>, literally the table's underside. The order is the reverse of English, but the idea is the same as <i>the table's</i>.</p><table><tr><td><i>kõrval</i></td><td>next to</td><td><i>tooli kõrval</i></td></tr><tr><td><i>ees</i></td><td>in front of</td><td><i>maja ees</i></td></tr><tr><td><i>taga</i></td><td>behind</td><td><i>maja taga</i></td></tr><tr><td><i>juures</i></td><td>at, by</td><td><i>ukse juures</i></td></tr></table><p>New nouns come with their stem form, as always: <i>tool, tooli</i> (chair), <i>uks, ukse</i> (door), <i>pank, panga</i> (bank).</p><p>All these words answer <b>kus?</b> (where?), like <i>-s</i>.</p><p>To give directions, name a landmark: <i>Apteek on panga kõrval.</i> The pharmacy is next to the bank.</p>",
           "sound": {
             "note": "<p><i>all</i> (under) has an overlong <b>l</b>. Hold it and let the pitch fall. <i>ala</i> (an area, a field of work) has a short, light <b>l</b> between two vowels. That is the first pair.</p><p>The second pair is <b>r</b> against <b>l</b> again. <i>vari</i> (shadow) has one quick tap of the tongue tip. <i>vali</i> (loud) keeps the tongue up while the air goes around its sides.</p>",
             "pairs": [
@@ -8495,6 +8577,25 @@ export const content = {
                 "mina",
                 "elama",
                 "Tartu"
+              ]
+            },
+            {
+              "id": "c08-4-01",
+              "et": "Ma elan ühiselamus.",
+              "en": "I live in the student dorm.",
+              "note": "Students just say ühikas. Forms: ühiselamu, ühiselamu, ühiselamut.",
+              "strict": true,
+              "cloze": "ühiselamus",
+              "hint": "in the student dorm",
+              "tags": [
+                "g:inner-place-cases",
+                "t:home",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "elama",
+                "ühiselamu"
               ]
             },
             {
@@ -8584,6 +8685,25 @@ export const content = {
                 "olema",
                 "maja",
                 "ees"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c08-3-13",
+              "et": "Jalgratas on maja ees.",
+              "en": "The bike is in front of the building.",
+              "note": "Forms: jalgratas, jalgratta, jalgratast; maja, maja, maja.",
+              "cloze": "ees",
+              "hint": "in front of",
+              "tags": [
+                "g:place-words",
+                "t:home"
+              ],
+              "words": [
+                "jalgratas",
+                "olema",
+                "maja",
+                "ees"
               ]
             },
             {
@@ -8663,7 +8783,7 @@ export const content = {
           ],
           "shadow": [
             "Ma õpin Tartu Ülikoolis.",
-            "Auto on maja ees.",
+            "Jalgratas on maja ees.",
             "Apteek on panga kõrval.",
             "Kust sa tuled? Ma tulen ülikoolist."
           ]
@@ -8679,7 +8799,7 @@ export const content = {
             "en": "Welcome! Come in!"
           },
           {
-            "who": "Sam",
+            "who": "Lena",
             "et": "Aitäh! See on väga ilus korter.",
             "en": "Thanks! This is a really nice apartment."
           },
@@ -8689,7 +8809,7 @@ export const content = {
             "en": "It's my mother's apartment. She lives in Tallinn at the moment."
           },
           {
-            "who": "Sam",
+            "who": "Lena",
             "et": "Kus on köök?",
             "en": "Where is the kitchen?"
           },
@@ -8699,7 +8819,7 @@ export const content = {
             "en": "The kitchen is here. The coffee is in the cupboard and the milk is in the fridge."
           },
           {
-            "who": "Sam",
+            "who": "Lena",
             "et": "Ja kus on vannituba?",
             "en": "And where is the bathroom?"
           },
@@ -8709,7 +8829,7 @@ export const content = {
             "en": "The bathroom is next to the kitchen."
           },
           {
-            "who": "Sam",
+            "who": "Lena",
             "et": "Kus ma magan?",
             "en": "Where do I sleep?"
           },
@@ -8719,7 +8839,7 @@ export const content = {
             "en": "You sleep in the living room. The sofa is big and soft."
           },
           {
-            "who": "Sam",
+            "who": "Lena",
             "et": "Väga hea. Kas siin lähedal on pood?",
             "en": "Very good. Is there a store near here?"
           },
@@ -8729,7 +8849,7 @@ export const content = {
             "en": "Yes. The store is around the corner, next to the pharmacy."
           },
           {
-            "who": "Sam",
+            "who": "Lena",
             "et": "Ma lähen kohe poodi. Kas sa tahad midagi?",
             "en": "I'll go to the store right now. Do you want anything?"
           },
@@ -8739,7 +8859,7 @@ export const content = {
             "en": "Yes, please, bread and milk. The keys are on the table."
           },
           {
-            "who": "Sam",
+            "who": "Lena",
             "et": "Hästi. Ma tulen varsti tagasi!",
             "en": "Fine. I'll be back soon!"
           }
@@ -8750,7 +8870,7 @@ export const content = {
             "options": [
               "Liis's",
               "Liis's mother's",
-              "Sam's friend's"
+              "Lena's friend's"
             ],
             "answer": 1
           },
@@ -8764,7 +8884,7 @@ export const content = {
             "answer": 1
           },
           {
-            "q": "Where does Sam sleep?",
+            "q": "Where does Lena sleep?",
             "options": [
               "In the kitchen",
               "In the bedroom",
@@ -9241,7 +9361,7 @@ export const content = {
               "id": "c09-2-07",
               "et": "Minu õel on uus auto.",
               "en": "My sister has a new car.",
-              "note": "õde, õe, õel.",
+              "note": "õde, õe, õel. Forms: auto, auto, autot.",
               "strict": true,
               "cloze": "õel",
               "hint": "sister (has)",
@@ -14228,10 +14348,9 @@ export const audio = {
   "Annal on suur pere.": "/audio/a8074a1df0c3.m4a",
   "Apteek on panga kõrval.": "/audio/93c5f67175cd.m4a",
   "Arve, palun.": "/audio/da763b0b78c0.m4a",
-  "Auto on maja ees.": "/audio/107fd82c067a.m4a",
   "Brasiilias on detsembris suvi.": "/audio/a30a2da7493c.m4a",
   "Buss number viis läheb kesklinna.": "/audio/5d18fb19206c.m4a",
-  "Bussipeatus on kooli ees.": "/audio/fd76f13923ec.m4a",
+  "Bussipeatus on ülikooli ees.": "/audio/7c05f10122c8.m4a",
   "Eelmisel aastal elasin ma Mehhikos.": "/audio/a833cffe8e16.m4a",
   "Eelmisel nädalal õppisin ma palju.": "/audio/7f77201e2009.m4a",
   "Ei, aitäh.": "/audio/c5cd4639ee1f.m4a",
@@ -14246,8 +14365,6 @@ export const audio = {
   "Eile töötasin ma kodus ja õhtul vaatasime filmi.": "/audio/23e8181bf822.m4a",
   "Eile töötasin ma kodus.": "/audio/b0d3e7a92414.m4a",
   "Eile õhtul vaatasime filmi.": "/audio/e72989991501.m4a",
-  "Ema on köögis ja lapsed on elutoas.": "/audio/310552187f51.m4a",
-  "Ema on köögis.": "/audio/71ff10f5362c.m4a",
   "Ema on turul.": "/audio/6ae946c2825d.m4a",
   "Hall või pruun?": "/audio/3cc31bdbed10.m4a",
   "Head aega!": "/audio/3d7e9bbd0d06.m4a",
@@ -14284,6 +14401,7 @@ export const audio = {
   "Jah, palun. Ei, aitäh.": "/audio/4e104c9e58f9.m4a",
   "Jah, see on minu kott.": "/audio/48c4dd9b2f76.m4a",
   "Jah.": "/audio/4f39463082b7.m4a",
+  "Jalgratas on maja ees.": "/audio/11b10c6a00ef.m4a",
   "Juulis tahan ma iga päev ujuda.": "/audio/a91ab1561497.m4a",
   "Järgmisel aastal elan ma Tallinnas.": "/audio/cda7d569e752.m4a",
   "Järgmisel nädalal on mul puhkus.": "/audio/36edc771baad.m4a",
@@ -14401,9 +14519,7 @@ export const audio = {
   "Kuula mind!": "/audio/9312d5d372f1.m4a",
   "Kuulake, palun.": "/audio/05e1c6a4e440.m4a",
   "Kõrvitsad on oranžid.": "/audio/b6e1a38a011e.m4a",
-  "Lapsed lähevad kooli.": "/audio/3065717034a6.m4a",
   "Lapsed mängisid õues.": "/audio/29d076b6bb45.m4a",
-  "Lapsed on elutoas.": "/audio/d0e1e4f086e9.m4a",
   "Laupäev ja pühapäev on vabad päevad.": "/audio/1b00f69ebb5d.m4a",
   "Laupäeval lähen ma turule.": "/audio/bd113e58ccf6.m4a",
   "Laupäeval läksime me randa.": "/audio/b9d5ee8f1f66.m4a",
@@ -14430,6 +14546,7 @@ export const audio = {
   "Ma elan Tartus.": "/audio/9953b8603429.m4a",
   "Ma elan koos toakaaslasega.": "/audio/2c87c2b17b51.m4a",
   "Ma elan siin.": "/audio/dd61e17d9f14.m4a",
+  "Ma elan ühiselamus.": "/audio/c12e00a82fc3.m4a",
   "Ma helistan sulle hiljem.": "/audio/a0c02c58f249.m4a",
   "Ma helistan sulle hiljem. Ütle talle tervist!": "/audio/a456cc9a18f2.m4a",
   "Ma joon hommikul kohvi.": "/audio/f323a79b3e3c.m4a",
@@ -14443,6 +14560,7 @@ export const audio = {
   "Ma lähen magama.": "/audio/1d5d6a60cf5f.m4a",
   "Ma lähen poodi.": "/audio/2539a1a3e9fc.m4a",
   "Ma lähen poodi. Kas sa tuled ka?": "/audio/cedb15eb20b2.m4a",
+  "Ma lähen raamatukokku.": "/audio/43174a1ed985.m4a",
   "Ma lähen tööle.": "/audio/f2da78d28db1.m4a",
   "Ma lähen ülikooli.": "/audio/4e8e61c1151f.m4a",
   "Ma maksan kaardiga.": "/audio/4ce67bad285a.m4a",
@@ -14556,6 +14674,8 @@ export const audio = {
   "Minu sõber tuleb ülehomme Nigeeriast külla.": "/audio/4d7aa894affd.m4a",
   "Minu sünnipäev on kolmandal märtsil.": "/audio/639d1ea07372.m4a",
   "Minu telefon on vana.": "/audio/7faaa55ede74.m4a",
+  "Minu toakaaslane on elutoas ja pidu on köögis!": "/audio/5e8414a643e7.m4a",
+  "Minu toakaaslane on elutoas.": "/audio/888241a075c9.m4a",
   "Minu tuba on number kolm.": "/audio/897913d9792b.m4a",
   "Minu vend tuli eile Kanadast.": "/audio/da1692d15ffd.m4a",
   "Minu venna nimi on Jaan.": "/audio/958313366a82.m4a",
@@ -14665,6 +14785,7 @@ export const audio = {
   "Pane tass lauale.": "/audio/32b90441ea49.m4a",
   "Pank on nurga peal.": "/audio/810dd9b324f0.m4a",
   "Paranemist!": "/audio/c6ba695d36de.m4a",
+  "Pidu on köögis!": "/audio/683bebe7847c.m4a",
   "Piim on külmkapis.": "/audio/cd029635cdc7.m4a",
   "Piima pole.": "/audio/14154055ca7c.m4a",
   "Pilt on seinal.": "/audio/3c46765fa0ab.m4a",
