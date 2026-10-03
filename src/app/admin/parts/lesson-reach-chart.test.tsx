@@ -1,0 +1,44 @@
+// @vitest-environment jsdom
+import { cleanup, render } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+
+import { LessonReachChart } from "./lesson-reach-chart";
+
+afterEach(cleanup);
+
+const units = [
+  {
+    unit: 1,
+    lessons: [
+      { lessonId: "u01-1", title: "One", users: 8 },
+      { lessonId: "u01-2", title: "Two", users: 4 },
+    ],
+  },
+  { unit: 2, lessons: [{ lessonId: "u02-1", title: null, users: 0 }] },
+];
+
+describe("LessonReachChart", () => {
+  it("draws every lesson in order, including one nobody started", () => {
+    const { container } = render(<LessonReachChart units={units} />);
+    const slots = [...container.querySelectorAll("[data-lesson]")];
+    expect(slots.map((s) => s.getAttribute("data-lesson"))).toEqual(["u01-1", "u01-2", "u02-1"]);
+    expect(slots[2]!.children).toHaveLength(0);
+  });
+
+  it("sizes bars as a share of the biggest and numbers the units", () => {
+    const { container } = render(<LessonReachChart units={units} />);
+    const heights = [...container.querySelectorAll<HTMLElement>("[data-lesson] > div")].map(
+      (b) => b.style.height,
+    );
+    expect(heights).toEqual(["max(2px, 100%)", "max(2px, 50%)"]);
+    expect(container.textContent).toContain("1");
+    expect(container.textContent).toContain("2");
+  });
+
+  it("titles a bar with its unit, lesson and count", () => {
+    const { container } = render(<LessonReachChart units={units} />);
+    expect(container.querySelector("[data-lesson='u01-2']")?.getAttribute("title")).toBe(
+      "Unit 1, lesson 2\n4 people started",
+    );
+  });
+});

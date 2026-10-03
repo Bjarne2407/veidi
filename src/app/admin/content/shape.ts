@@ -18,17 +18,13 @@ export function percent(part: number, whole: number): number {
   return whole > 0 ? Math.round((part / whole) * 100) : 0;
 }
 
-// Every lesson in content order from the first up to the furthest one anybody started.
-// Ids that are not in the content are ignored; gaps show as 0.
+// Every lesson of the content in order, 0 where nobody started it.
+// Ids that are not in the content are ignored.
 export function lessonRows(list: LessonList, starts: LessonStarts[]): LessonRowData[] {
   const counts = new Map(starts.map((s) => [s.lessonId, s.users]));
   const lessons = list.units.flatMap((u) => u.lessons);
-  let last = -1;
-  lessons.forEach((l, i) => {
-    if ((counts.get(l.id) ?? 0) > 0) last = i;
-  });
   const first = counts.get(lessons[0]?.id ?? "") ?? 0;
-  return lessons.slice(0, last + 1).map((l) => {
+  return lessons.map((l) => {
     const users = counts.get(l.id) ?? 0;
     return { lessonId: l.id, title: l.title ?? null, users, pct: percent(users, first) };
   });
