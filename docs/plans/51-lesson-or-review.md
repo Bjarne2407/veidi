@@ -187,8 +187,8 @@ is ported (L6).
    runs as `{ kind: "review" }`; the only expected change in its inline
    snapshot is that the lesson line and its new cards drop out, the rest
    of the order as it was, and the PR body shows that diff (no blind
-   `-u`). The lesson flow gets a second inline snapshot in the same
-   file.
+   `-u`). The lesson flow is covered by the explicit assertions above, no
+   second snapshot (`.claude/rules/tests.md` allows only the golden).
 
 2. The session knows its kind. `session-kind.ts` parses `kind` and
    `lesson` from the URL (`/session?kind=lesson|review|practice`,
@@ -236,8 +236,9 @@ is ported (L6).
    a locked unit's lessons all not learned); component tests for the
    open and closed row, `aria-expanded`, the active unit open at first
    and the others closed, `aria-controls` naming the list, a locked
-   unit that opens and lists its lessons greyed, each found by
-   `getByRole("link", { name, disabled: true })` and without `href`,
+   unit that opens and lists its lessons greyed, each checked with
+   `expect(getByRole("link", { name })).toHaveAttribute("aria-disabled",
+   "true")` and `not.toHaveAttribute("href")`,
    links only on learned lessons (`/lesson/{id}`), the chevron's
    turn.
 
