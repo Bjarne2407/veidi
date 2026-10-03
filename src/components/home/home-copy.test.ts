@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { dueCopy, startLabel } from "./home-copy";
+import { dueCopy, reviewLabel } from "./home-copy";
 
 describe("dueCopy", () => {
   it("names reviews and the new lesson", () => {
@@ -16,16 +16,15 @@ describe("dueCopy", () => {
   it("leaves out reviews when none are due", () => {
     expect(dueCopy(0, true)).toBe("Welcome back. A new lesson is ready.");
   });
-  it("says only welcome back when nothing is waiting", () => {
-    expect(dueCopy(0, false)).toBe("Welcome back.");
+  it("says all done for today when nothing is waiting", () => {
+    expect(dueCopy(0, false)).toBe("All done for today.");
   });
 });
 
-describe("startLabel", () => {
-  it("follows the minutes and stays plain for open", () => {
-    expect(startLabel(5)).toBe("Start 5 minutes");
-    expect(startLabel(10)).toBe("Start 10 minutes");
-    expect(startLabel(15)).toBe("Start 15 minutes");
-    expect(startLabel("open")).toBe("Start");
+describe("reviewLabel", () => {
+  it("counts the phrases, singular for one", () => {
+    expect(reviewLabel(1)).toBe("Review 1 phrase");
+    expect(reviewLabel(2)).toBe("Review 2 phrases");
+    expect(reviewLabel(12)).toBe("Review 12 phrases");
   });
 });

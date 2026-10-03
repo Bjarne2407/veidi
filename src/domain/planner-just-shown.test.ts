@@ -74,4 +74,20 @@ describe("planNext: the card just shown", () => {
       });
     });
   });
+
+  describe("in a fresh review", () => {
+    const due = (state: ProgressState, nowMs = LATER) =>
+      planNext(PLANNER_CONTENT, state, newSession(nowMs, { kind: "review" }), nowMs, OFFSET).session
+        .dueAtStart;
+
+    it("does not count it as due while learn-ahead would skip it", () => {
+      expect(due(afterLapse())).toBe(0);
+    });
+
+    it("counts it once it is due now, and another card due soon either way", () => {
+      expect(due(afterLapse(), NOW + 10 * MIN)).toBe(1);
+      const vesi = card({ state: "learning", step: 1, dueAtMs: NOW + 15 * MIN, reps: 1 });
+      expect(due(afterLapse({ "u02-vesi": vesi }))).toBe(1);
+    });
+  });
 });

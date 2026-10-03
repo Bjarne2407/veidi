@@ -5,7 +5,6 @@ import { type ReactNode, useRef, useState } from "react";
 import { FirstVisit } from "@/components/home/first-visit";
 import { Home } from "@/components/home/home";
 import { InstallSheet } from "@/components/home/install-sheet";
-import { DEFAULT_MINUTES, type Minutes } from "@/components/home/minutes-picker";
 import { NotFound } from "@/components/home/not-found";
 import { FlowerMeter } from "@/components/kit/flower-meter";
 import {
@@ -33,15 +32,12 @@ function Section({ label, children }: { label: string; children: ReactNode }) {
 const noop = () => undefined;
 
 function SettingsDemo() {
-  const [minutes, setMinutes] = useState<Minutes>(DEFAULT_MINUTES);
   const [sounds, setSounds] = useState(true);
   const [autoPlay, setAutoPlay] = useState(true);
   const [vibration, setVibration] = useState(true);
   const [theme, setTheme] = useState<Theme>("system");
   return (
     <SettingsPage
-      minutes={minutes}
-      onMinutesChange={setMinutes}
       sounds={sounds}
       onSoundsChange={setSounds}
       autoPlay={autoPlay}
@@ -133,7 +129,6 @@ function InstallDemo() {
 
 /** Home and progress screens with fixture props. Later steps add more sections. */
 export function HomeScreens() {
-  const [minutes, setMinutes] = useState<Minutes>(DEFAULT_MINUTES);
   return (
     <>
       <Section label="First visit">
@@ -143,10 +138,9 @@ export function HomeScreens() {
         <Home
           streakDays={4}
           streakPetals={4}
+          lessonTitle="Please, thank you, sorry"
           dueCount={12}
-          hasNewLesson
-          minutes={minutes}
-          onMinutesChange={setMinutes}
+          hasLeftovers
           onStart={noop}
           wordOfTheDay={{ et: "pood", en: "shop", unit: 4 }}
           todayHref="#"

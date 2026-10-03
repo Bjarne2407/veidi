@@ -71,12 +71,12 @@ describe("HomeEntry without a session", () => {
     session(null);
   });
 
-  it("shows the first-visit screen and starts a guest into the session", async () => {
+  it("shows the first-visit screen and starts a guest into a lesson session", async () => {
     anonymous.mockResolvedValue({ data: {}, error: null });
     render(<HomeEntry />);
     await click("Start");
     expect(anonymous).toHaveBeenCalledOnce();
-    expect(push).toHaveBeenCalledWith("/session");
+    expect(push).toHaveBeenCalledWith("/session?kind=lesson");
   });
 
   it("sends a closed beta to /closed", async () => {

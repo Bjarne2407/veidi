@@ -1,10 +1,7 @@
-import { type Minutes, MinutesPicker } from "@/components/home/minutes-picker";
 import { SettingsGroup } from "@/components/settings/settings-group";
 import { SettingsSwitchRow } from "@/components/settings/settings-switch-row";
 
 export interface SessionsGroupProps {
-  minutes: Minutes;
-  onMinutesChange: (minutes: Minutes) => void;
   sounds: boolean;
   onSoundsChange: (on: boolean) => void;
   autoPlay: boolean;
@@ -13,20 +10,10 @@ export interface SessionsGroupProps {
   onVibrationChange: (on: boolean) => void;
 }
 
-/** The "Sessions" group: usual length and the three switches. */
+/** The "Sessions" group: the three switches. */
 export function SessionsGroup(props: SessionsGroupProps) {
   return (
     <SettingsGroup title="Sessions">
-      <div className="flex flex-col items-stretch gap-3 px-4 py-3">
-        <MinutesPicker
-          label="Usual length"
-          value={props.minutes}
-          onChange={props.onMinutesChange}
-          compact
-          className="bg-paper mb-0"
-          labelClassName="text-ink mt-0 mb-0 text-base font-semibold"
-        />
-      </div>
       <SettingsSwitchRow
         label="Sounds"
         hint="A soft chime for right answers"

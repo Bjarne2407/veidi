@@ -120,7 +120,7 @@ export async function failEvents(page: Page, how: Failure): Promise<void> {
 // From the home page: the first card of a new learner, answered once and left unsent.
 export async function answerOneCard(page: Page): Promise<void> {
   await page.goto("/");
-  await page.getByRole("button", { name: /^Start/ }).click();
+  await page.getByRole("button", { name: /^New lesson: / }).click();
   await practiseLesson(page);
   await answerCard(page, await nextCard(page));
 }

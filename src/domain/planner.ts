@@ -49,7 +49,8 @@ export interface Session {
   // Topic tag of the last item shown, so the next one can vary it.
   readonly lastTopic: string | null;
   // A review only: cards due at its start (reviews due today, learning due
-  // within LEARN_AHEAD_MS), set by its first plan. Zero means leftovers.
+  // within LEARN_AHEAD_MS but the card just shown unless due now), set by its
+  // first plan; home's "Review {n} phrases" reads it. Zero means leftovers.
   readonly dueAtStart: number | null;
   // Leftover rounds planned so far (past the dialogue check); every 6th is a
   // sound drill while the session drilled none.
@@ -219,15 +220,15 @@ function planReview(
   if (start.answers >= REVIEW_BATCH) return { activity: null, session: start };
   const all = entries(content, progress);
   const reviewsDue = all.filter((e) => isReviewDue(e.card, nowMs, offsetMin));
-  const soon = learningDueBy(all, nowMs + LEARN_AHEAD_MS, start);
+  // Learn-ahead never repeats the card just shown; a card due now may follow itself.
+  const dueNow = learningDueBy(all, nowMs, start);
+  const last = justShown(progress);
+  const soon = learningDueBy(all, nowMs + LEARN_AHEAD_MS, start).filter(
+    (e) => e.id !== last || dueNow.includes(e),
+  );
   const dueAtStart = start.dueAtStart ?? reviewsDue.length + soon.length;
   const session = start.dueAtStart === null ? { ...start, dueAtStart } : start;
-  // Learn-ahead never repeats the card just shown; a card due now may follow itself.
-  const last = justShown(progress);
-  const pick =
-    learningDueBy(all, nowMs, start)[0] ??
-    pickReview(reviewsDue, start, nowMs, offsetMin) ??
-    soon.find((e) => e.id !== last);
+  const pick = dueNow[0] ?? pickReview(reviewsDue, start, nowMs, offsetMin) ?? soon[0];
   if (pick) return { activity: cardActivity(pick), session };
   if (!session.dueAtStart) return planExtra(content, progress, session, nowMs, offsetMin, all);
   return { activity: dialogueFor(content, progress, session), session };

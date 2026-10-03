@@ -50,7 +50,7 @@ test("a visitor with an invite link gets in and the invite is used up", async ({
   await expect(page).toHaveURL(/\/$/);
   await start(page);
 
-  await expect(page).toHaveURL(/\/session$/);
+  await expect(page).toHaveURL(/\/session\?kind=lesson$/);
   await expect(lessonIntro(page)).toBeVisible();
   await expectNoSeriousViolations(page);
 
@@ -75,7 +75,7 @@ test("a new visitor without a link gets in once signup is public", async ({ page
   await page.goto("/");
   await start(page);
 
-  await expect(page).toHaveURL(/\/session$/);
+  await expect(page).toHaveURL(/\/session\?kind=lesson$/);
   await expect(lessonIntro(page)).toBeVisible();
   const [guest] = await db.select().from(user);
   expect(guest?.isAnonymous).toBe(true);
@@ -114,7 +114,7 @@ test("a new visitor gets in once the admin switches signup to public", async ({
 
   await page.goto("/");
   await start(page);
-  await expect(page).toHaveURL(/\/session$/);
+  await expect(page).toHaveURL(/\/session\?kind=lesson$/);
   await expect(lessonIntro(page)).toBeVisible();
 });
 

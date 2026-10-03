@@ -13,7 +13,6 @@ import { useDeleteAccount } from "@/components/save-progress/use-delete-account"
 import { LoadingSkeleton } from "@/components/settings/loading-skeleton";
 import { SettingsPage } from "@/components/settings/settings-page";
 
-import { useMinutes } from "../_learner/use-minutes";
 import { appVersion } from "./app-version";
 
 function BackHome() {
@@ -168,7 +167,6 @@ interface SettingsScreenProps {
 }
 
 function SettingsScreen({ userId, account }: SettingsScreenProps) {
-  const { minutes, setMinutes } = useMinutes();
   const { settings, update } = useDeviceSettings();
   const remove = useDeleteAccount(userId);
   const logOut = useLogOut(userId);
@@ -176,8 +174,6 @@ function SettingsScreen({ userId, account }: SettingsScreenProps) {
   return (
     <>
       <SettingsPage
-        minutes={minutes}
-        onMinutesChange={setMinutes}
         sounds={settings.sounds}
         onSoundsChange={(sounds) => {
           update({ sounds });
