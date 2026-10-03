@@ -21,7 +21,7 @@ export default async function AdminAccessPage() {
         <CreateInviteForm />
       </AdminPanel>
       <SignUpPanel mode={mode} className="lg:col-span-4" />
-      <div className="lg:col-span-12">
+      <div className="bg-paper-2 min-w-0 rounded-tile p-4 lg:col-span-12">
         <InviteList invites={invites} />
       </div>
     </div>
