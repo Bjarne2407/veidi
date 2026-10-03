@@ -93,12 +93,14 @@ test("a new visitor gets in once the admin switches signup to public", async ({
     await panel.goto("/admin");
     await expect(panel.getByText("Invite only", { exact: true })).toBeVisible();
     await expectNoSeriousViolations(panel);
-    await panel.getByRole("switch", { name: "Public" }).click();
-    await expect(panel.getByText("Public", { exact: true }).first()).toBeVisible();
-    await expect(panel.getByRole("switch", { name: "Public" })).toBeChecked();
+    const toggle = panel.getByRole("switch", { name: "Anyone can sign up" });
+    await toggle.click();
+    await panel.getByRole("button", { name: "Turn on" }).click();
+    await expect(panel.getByText("Public", { exact: true })).toBeVisible();
+    await expect(toggle).toBeChecked();
     // The page is read again from the server: the mode is stored, not only shown.
     await panel.reload();
-    await expect(panel.getByRole("switch", { name: "Public" })).toBeChecked();
+    await expect(toggle).toBeChecked();
   } finally {
     await adminSide.close();
   }

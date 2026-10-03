@@ -9,56 +9,66 @@ vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));
 
 afterEach(cleanup);
 
+function current(): string[] {
+  return screen
+    .getAllByRole("link")
+    .filter((l) => l.getAttribute("aria-current") === "page")
+    .map((l) => l.getAttribute("href") ?? "");
+}
+
 describe("AdminNav", () => {
-  it("marks only the current section, and /admin only on an exact match", () => {
-    nav.pathname = "/admin/reports";
-    render(<AdminNav />);
+  it("lists the five links in order with their hrefs", () => {
+    nav.pathname = "/admin";
+    render(<AdminNav openReports={0} />);
     expect(screen.getByRole("navigation", { name: "Admin" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Reports" }).getAttribute("aria-current")).toBe("page");
-    expect(screen.getByRole("link", { name: "Access" }).getAttribute("aria-current")).toBeNull();
-    expect(screen.getByRole("link", { name: "Users" }).getAttribute("aria-current")).toBeNull();
-  });
-
-  it("marks Access on /admin", () => {
-    nav.pathname = "/admin";
-    render(<AdminNav />);
-    expect(screen.getByRole("link", { name: "Access" }).getAttribute("aria-current")).toBe("page");
-    expect(screen.getByRole("link", { name: "Access" }).className).toContain("bg-paper-2");
-    expect(screen.getByRole("link", { name: "Users" }).className).not.toContain("bg-paper-2");
-  });
-
-  it("lists the five admin links in order with their hrefs", () => {
-    nav.pathname = "/admin";
-    render(<AdminNav />);
     const links = screen.getAllByRole("link");
     expect(links.map((l) => l.textContent)).toEqual([
-      "Access",
+      "Overview",
       "Reports",
-      "Users",
-      "Analytics",
+      "People",
       "Content",
+      "Invites",
     ]);
     expect(links.map((l) => l.getAttribute("href"))).toEqual([
       "/admin",
       "/admin/reports",
       "/admin/users",
-      "/admin/analytics",
       "/admin/content",
+      "/admin/invites",
     ]);
   });
 
-  it.each(["Analytics", "Content"])("marks only %s as current on its own page", (label) => {
-    nav.pathname = `/admin/${label.toLowerCase()}`;
-    render(<AdminNav />);
-    const current = screen
-      .getAllByRole("link")
-      .filter((l) => l.getAttribute("aria-current") === "page");
-    expect(current.map((l) => l.textContent)).toEqual([label]);
+  it.each([
+    ["/admin", "/admin"],
+    ["/admin/reports", "/admin/reports"],
+    ["/admin/users", "/admin/users"],
+    ["/admin/users/abc", "/admin/users"],
+    ["/admin/content", "/admin/content"],
+    ["/admin/invites", "/admin/invites"],
+  ])("marks only the matching link as current on %s", (pathname, href) => {
+    nav.pathname = pathname;
+    render(<AdminNav openReports={0} />);
+    expect(current()).toEqual([href]);
   });
 
-  it("wraps the links onto a second row instead of overflowing", () => {
+  it("puts the current link on the paper surface", () => {
+    nav.pathname = "/admin/content";
+    render(<AdminNav openReports={0} />);
+    expect(screen.getByRole("link", { name: "Content" }).className).toContain("bg-paper");
+    expect(screen.getByRole("link", { name: "People" }).className).not.toContain("bg-paper");
+  });
+
+  it("shows no badge on Reports when nothing is open", () => {
     nav.pathname = "/admin";
-    render(<AdminNav />);
-    expect(screen.getByRole("navigation", { name: "Admin" }).className).toContain("flex-wrap");
+    render(<AdminNav openReports={0} />);
+    expect(screen.getByRole("link", { name: "Reports" }).textContent).toBe("Reports");
+  });
+
+  it("shows the open count on Reports and keeps its name starting with Reports", () => {
+    nav.pathname = "/admin";
+    render(<AdminNav openReports={3} />);
+    const link = screen.getByRole("link", { name: "Reports 3" });
+    expect(link.textContent).toBe("Reports 3");
+    expect(screen.queryByRole("link", { name: "Reports" })).toBeNull();
   });
 });
