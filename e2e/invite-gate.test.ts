@@ -95,6 +95,13 @@ test("a new visitor gets in once the admin switches signup to public", async ({
     await expectNoSeriousViolations(panel);
     const toggle = panel.getByRole("switch", { name: "Anyone can sign up" });
     await toggle.click();
+    // Check the open dialog once its opening transition is over, not mid-fade.
+    const confirm = panel.getByRole("dialog", { name: "Let anyone sign up?" });
+    await expect(confirm).toBeVisible();
+    await confirm.evaluate((el) =>
+      Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
+    );
+    await expectNoSeriousViolations(panel);
     await panel.getByRole("button", { name: "Turn on" }).click();
     await expect(panel.getByText("Public", { exact: true })).toBeVisible();
     await expect(toggle).toBeChecked();

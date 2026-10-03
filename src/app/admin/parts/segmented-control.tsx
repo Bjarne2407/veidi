@@ -29,7 +29,7 @@ export function SegmentedControl<T extends string>({
             onChange(o.value);
           }}
           className={cn(
-            "min-h-8 rounded-[9px] px-2.5 py-1 text-sm font-semibold",
+            "relative min-h-8 rounded-[9px] before:absolute before:-inset-y-1.5 before:inset-x-0 before:content-[''] px-2.5 py-1 text-sm font-semibold",
             o.value === value ? "bg-paper text-ink" : "text-ink-2",
           )}
         >

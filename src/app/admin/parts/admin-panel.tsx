@@ -22,7 +22,10 @@ export function AdminPanel({
         <h2 className="text-base font-bold">{title}</h2>
         {aside}
         {link ? (
-          <Link href={link.href} className="text-brand text-sm font-semibold whitespace-nowrap">
+          <Link
+            href={link.href}
+            className="text-ink text-sm font-semibold whitespace-nowrap underline"
+          >
             {link.label}
           </Link>
         ) : null}

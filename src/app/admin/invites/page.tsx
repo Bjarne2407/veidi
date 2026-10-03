@@ -16,7 +16,7 @@ export default async function AdminAccessPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="text-xl font-semibold text-ink">Access</h2>
+      <h1 className="text-xl font-semibold text-ink">Access</h1>
       <Panel>
         <AccessSwitch mode={mode} />
       </Panel>
