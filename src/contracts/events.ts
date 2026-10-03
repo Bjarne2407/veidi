@@ -96,12 +96,36 @@ const timeEventSchema = z.strictObject({
   data: z.strictObject({ ms: z.int().positive() }),
 });
 
+// A finished unit test (plan 57): a gate after the unit's last lesson, or a
+// test-out of a unit not started. The reducer works the score out from the
+// lists, so a replay never re-grades. almost and missed are subsets of asked.
+export const UNIT_TEST_MODES = ["gate", "out"] as const;
+const unitTestEventSchema = z.strictObject({
+  id: eventIdSchema,
+  at: atMsSchema,
+  offsetMin: offsetMinSchema,
+  kind: z.literal("test"),
+  ref: z.literal("unit"),
+  data: z
+    .strictObject({
+      unit: z.int().positive(),
+      mode: z.enum(UNIT_TEST_MODES),
+      asked: z.array(itemIdSchema).min(1).max(20),
+      almost: z.array(itemIdSchema),
+      missed: z.array(itemIdSchema),
+    })
+    .refine((d) => [...d.almost, ...d.missed].every((id) => d.asked.includes(id)), {
+      message: "almost and missed must be items that were asked",
+    }),
+});
+
 export const eventSchema = z.discriminatedUnion("kind", [
   answerEventSchema,
   soundEventSchema,
   dialogueEventSchema,
   lessonEventSchema,
   timeEventSchema,
+  unitTestEventSchema,
 ]);
 
 export type ProgressEvent = z.infer<typeof eventSchema>;
@@ -111,3 +135,4 @@ export type SoundEvent = Extract<ProgressEvent, { kind: "sound" }>;
 export type DialogueEvent = Extract<ProgressEvent, { kind: "dialogue" }>;
 export type LessonEvent = Extract<ProgressEvent, { kind: "lesson" }>;
 export type TimeEvent = Extract<ProgressEvent, { kind: "time" }>;
+export type UnitTestEvent = Extract<ProgressEvent, { kind: "test" }>;

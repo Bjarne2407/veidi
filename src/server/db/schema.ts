@@ -137,7 +137,7 @@ export const event = pgTable(
     index("event_user_id_at_idx").on(table.userId, table.at),
     check(
       "event_kind_check",
-      sql`${table.kind} in ('answer', 'sound', 'dialogue', 'lesson', 'time')`,
+      sql`${table.kind} in ('answer', 'sound', 'dialogue', 'lesson', 'time', 'test')`,
     ),
     check(
       "event_offset_min_check",

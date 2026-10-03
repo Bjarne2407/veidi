@@ -71,6 +71,17 @@ export const dialogueStateSchema = z.strictObject({
   of: z.int().positive(),
 });
 
+// Unit tests (plan 57): 20 phrases of the unit, passed with 16 right.
+export const UNIT_TEST_SIZE = 20;
+export const UNIT_TEST_PASS = 16;
+
+// The last attempt at a unit's test: one attempt per unit per day.
+export const unitTestStateSchema = z.strictObject({
+  lastDay: dayKeySchema,
+  passed: z.boolean(),
+});
+export type UnitTestState = z.infer<typeof unitTestStateSchema>;
+
 export const SPEED_WINDOW = 50;
 export const ANSWER_MS_WINDOW = 200;
 
@@ -85,5 +96,7 @@ export const progressStateSchema = z.strictObject({
   // Lesson → day it was introduced.
   lessons: z.record(lessonIdSchema, dayKeySchema),
   dialogues: z.record(dialogueIdSchema, dialogueStateSchema),
+  // Unit number (as a string) → its last test attempt.
+  tests: z.record(z.string().regex(/^[1-9]\d*$/), unitTestStateSchema),
 });
 export type ProgressState = z.infer<typeof progressStateSchema>;
