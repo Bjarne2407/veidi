@@ -7,6 +7,8 @@ interface LessonProgressProps {
   newLesson?: boolean;
   /** Replaces "New lesson" as the kicker and drops the count and the segments ("You can now say"). */
   kicker?: string;
+  /** The first screen's kicker: "New lesson", or "Lesson" on a learned lesson's page. */
+  name?: string;
 }
 
 /**
@@ -20,13 +22,14 @@ export function LessonProgress({
   total,
   newLesson = false,
   kicker: label,
+  name = "New lesson",
 }: LessonProgressProps) {
   const kicker = "text-ink-3 m-0 text-sm font-normal";
   return (
     <div className="grid gap-2 px-5 pt-2">
       <div className="text-ink-3 flex justify-between gap-3 text-sm">
         {label !== undefined || index === 0 || newLesson ? (
-          <p className={kicker}>{label ?? "New lesson"}</p>
+          <p className={kicker}>{label ?? name}</p>
         ) : (
           <h1 className={kicker}>{title}</h1>
         )}

@@ -13,9 +13,12 @@ import { LessonIntroDemo } from "@/components/exercise/lesson-intro-demo";
 import { SoundDrillCardDemo } from "@/components/exercise/sound-drill-card-demo";
 import { TypingCardDemo } from "@/components/exercise/typing-card-demo";
 import { WordTilesCardDemo } from "@/components/exercise/word-tiles-card-demo";
+import { returningLearner } from "@/components/progress/__fixtures__/progress-fixtures";
+import { ProgressPage } from "@/components/progress/progress-page";
 import { env } from "@/server/env";
 
 import { CanNowSayDemo } from "../../session/can-now-say-demo";
+import { HomeScreens } from "./home";
 
 export const metadata: Metadata = {
   title: "Screens",
@@ -75,6 +78,31 @@ function LessonIntroStates() {
       </ScreenState>
       <ScreenState id="can-now-say" title="You can now say">
         <CanNowSayDemo />
+      </ScreenState>
+    </>
+  );
+}
+
+function LessonOrReviewStates() {
+  return (
+    <>
+      <ScreenState id="home-both" title="Home, a new lesson or a review">
+        <HomeScreens state="home-both" />
+      </ScreenState>
+      <ScreenState id="home-review" title="Home, only a review">
+        <HomeScreens state="home-review" />
+      </ScreenState>
+      <ScreenState id="home-lesson" title="Home, only a new lesson">
+        <HomeScreens state="home-lesson" />
+      </ScreenState>
+      <ScreenState id="home-done" title="Home, all done for today">
+        <HomeScreens state="home-done" />
+      </ScreenState>
+      <ScreenState id="progress-lessons" title="Progress, a unit open to its lessons">
+        <ProgressPage {...returningLearner} />
+      </ScreenState>
+      <ScreenState id="lesson-page" title="Lesson page, a learned lesson">
+        <HomeScreens state="lesson-page" />
       </ScreenState>
     </>
   );
@@ -242,6 +270,7 @@ export default async function ScreensPage() {
     <main>
       <h1 className="sr-only">Screens</h1>
       <LessonIntroStates />
+      <LessonOrReviewStates />
       <WordTilesStates />
       <TypingStates />
       <ClozeAndDictationStates />
