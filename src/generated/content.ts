@@ -2978,7 +2978,7 @@ export const content = {
               "id": "c03-3-11",
               "et": "Kas sa oled ameeriklane? Ei, ma olen kanadalane.",
               "en": "Are you American? No, I'm Canadian. (to a friend)",
-              "note": "A kas question and the easy no from lesson 1, with two nationalities from unit 2.",
+              "note": "A kas question and the easy no from lesson 1, with ameeriklane from unit 2 and a new nationality. Forms: kanadalane, kanadalase, kanadalast.",
               "alt": [
                 "Kas sa oled ameeriklane? Ei, mina olen kanadalane.",
                 "Kas sina oled ameeriklane? Ei, ma olen kanadalane.",
@@ -3004,6 +3004,7 @@ export const content = {
               "id": "c03-3-12",
               "et": "Kes on inglane ja kes on šotlane?",
               "en": "Who is English and who is Scottish?",
+              "note": "Forms: inglane, inglase, inglast; šotlane, šotlase, šotlast.",
               "cloze": "inglane",
               "hint": "an English person",
               "tags": [
