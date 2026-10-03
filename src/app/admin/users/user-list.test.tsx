@@ -21,6 +21,9 @@ const anna: UserRowProps = {
   answers: 0,
   currentUnit: null,
   isBanned: false,
+  days: Array.from({ length: 30 }, () => null),
+  lastActiveDay: null,
+  daysSinceActive: null,
 };
 
 describe("UserList", () => {

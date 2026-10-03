@@ -20,6 +20,13 @@ const saved: UserRowProps = {
   answers: 340,
   currentUnit: 3,
   isBanned: false,
+  days: Array.from({ length: 30 }, (_, i) => ({
+    day: `2026-02-${String(i - 19).padStart(2, "0")}`,
+    minutes: 0,
+    answers: 0,
+  })).map((d, i) => (i < 20 ? null : d)),
+  lastActiveDay: "2026-02-10",
+  daysSinceActive: 0,
 };
 
 function renderRow(props: UserRowProps) {
