@@ -70,7 +70,7 @@ graph LR
   P39 --> P43[43 harness-chores]
   P45[45 admin-shell-overview] --> P46[46 admin-people-reports] & P47[47 admin-content-invites]
   P48[48 session-pacing] & P46 --> P49[49 petal-and-time]
-  P44[44 lesson-intro] & P49 --> P50[50 first-lesson] --> P51[51 lesson-or-review, after its mockup]
+  P44[44 lesson-intro] & P49 --> P50[50 first-lesson] --> P51[51 lesson-or-review]
   P28 --> P32[32 mail-cap]
   C8[C8 verbatim gaps]
   P29[29 learning-design] --> C9[C9 content refactor]
@@ -143,7 +143,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 48 | [session-pacing](48-session-pacing.md) | the contract PR (`TILE_CORRECT_TO_TYPING` 1) | domain |
 | 49 | [petal-and-time](49-petal-and-time.md) | 48, 46 | domain + ui |
 | 50 | [first-lesson](50-first-lesson.md) | 44, 49 | content + ui |
-| 51 | [lesson-or-review](51-lesson-or-review.md) | 50, its mockup (not ready) | domain + ui |
+| 51 | [lesson-or-review](51-lesson-or-review.md) | 50 | domain + ui |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan

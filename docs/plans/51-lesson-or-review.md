@@ -1,16 +1,6 @@
 # 51 lesson-or-review
 
-Wave 13 · depends on 50 and on its mockup (see "Not ready yet") · lane `domain + ui` · branch `pr/51-lesson-or-review` · coder `opus`
-
-## Not ready yet
-
-This plan changes home and the progress page, which have round 5
-mockups (UX5), and adds a lesson page that has none. It must not start
-before `docs/plans/51-lesson-or-review-mockup.html` exists, drawn in a
-session with Bjarne, and the rules marked "to confirm" below are
-confirmed there. That session also rewrites the steps with the
-mockup's sizes and copy, as plan 44's did. Until then the orchestrator
-skips this plan.
+Wave 13 · depends on 50 (merged) · lane `domain + ui` · branch `pr/51-lesson-or-review` · coder `opus`
 
 ## Goal
 
@@ -20,88 +10,226 @@ reviews and leftovers as the planner sees fit. Nothing says whether this
 is something new or a repetition, and there is no way back to a lesson
 that was introduced earlier.
 
-Decided by Bjarne on 2026-10-02 (decision P17):
+After this plan home offers the new lesson and the review as two
+starts, the session says which one it is, and Progress opens each
+unit's lessons so a learned lesson can be read and practised again.
 
-- Home offers the new lesson and the review as two separate starts. The
-  session says which one it is.
-- A lesson that was introduced can be opened again from Progress: its
-  notes and phrases to read and hear, and "Practice these" to answer its
-  phrases again.
-- Answers given in such a practice count like any other answer: they are
-  stored and move the schedule.
-- Going back is by lesson, not by past session. The event log has no
-  sessions, and a session id would be a contract change nobody needs
-  for this.
+Decided by Bjarne on 2026-10-02 and 2026-10-03 (decision P17); nothing
+in this list is reopened:
 
-To confirm in the mockup session:
-
-- A lesson session is the lesson and its own phrases, both showings,
-  and ends there, whatever the minutes picker says. The picker sets the
-  length of a review.
-- A review session never starts a lesson. With nothing due it is the
-  leftovers (plan 48: weak-spot cards, with at most one sound drill
-  between them) and then ends; with no leftovers either it has nothing
-  to show, so home must not offer it.
-- With no lesson available (the unit gate, the load check) home shows
-  only the review, and the other way round.
-- What home says when neither is there.
-- Where the lessons sit on the progress page (under their unit's row),
-  and what a lesson that is not introduced yet looks like.
-- The words on the two buttons and in the session's top bar.
+- The reference is `docs/plans/51-lesson-or-review-mockup.html` (round
+  8). It replaces round 5's screen 2 (home) and the unit list of screen
+  11 (an exception to UX5); everything it doesn't draw stays as it is.
+- Session kinds. `lesson`: the next lesson (plan 44's cards, plan 50's
+  groups), then only that lesson's cards until each had its second
+  showing, then the summary. It ignores the minutes picker. `review`:
+  never a lesson; learning cards due, reviews due, then the leftovers
+  (plan 48: weak-spot cards, at most one sound drill between them), for
+  the picked minutes. `practice`: one learned lesson's cards, each once,
+  in an order hashed from the card id and its `reps`, in the mode
+  `modeFor` gives, then the summary; no budget.
+- Answers in every kind are stored as normal `answer` events and move
+  the schedule; time counts for the day and the petal (plan 49).
+- Home, four states (mockup row 1):
+  - lesson and reviews: "New lesson: {title}" as the accent, "or", the
+    picker, "Review {n} phrases" in primary ink;
+  - only reviews: the picker and "Review {n} phrases" as the accent;
+  - only a lesson: "New lesson: {title}" as the accent, no picker;
+  - neither: the sub line "All done for today." and a quiet "Practice
+    anyway", which starts a `review`; it is hidden when a fresh review
+    session would have no activity at all.
+  "Review {n} phrases" counts what `dueCount` counts; "Review 1 phrase"
+  for one. When reviews are not due but leftovers exist, home is in the
+  "neither" state with "Practice anyway".
+- The first visit's "Start" (`start-screen.tsx`) starts a `lesson`.
+- "Keep going" on the summary starts what home would offer first: a
+  `lesson` if one is available, else a `review`; with neither and no
+  leftovers the button is hidden.
+- The session's top bar names the kind left of the meter: "New lesson"
+  or "Review" (`practice` says "Review"). The meter of a `lesson`
+  fills by answers over twice the lesson's live items, of a `practice`
+  by answers over its cards, of a `review` by time as now.
+- Progress: each unit row opens and closes (a button with
+  `aria-expanded` and a chevron); the active unit is open at first.
+  Under it its lessons: a learned lesson (introduced) has a filled
+  check and links to its page; the others are greyed with an empty
+  circle and no link. Locked units open too, all lessons greyed.
+- The lesson page `/lesson/{id}` shows plan 44's cards for a learned
+  lesson under a back bar with "Unit {n}"; the first screen's kicker is
+  "Lesson" where a new lesson says "New lesson"; the last screen lists
+  all phrases in one list (no groups); "Practice these" starts a
+  `practice` of that lesson. A lesson that is not introduced, or an
+  unknown id, shows the not-found page.
+- Copy, all of it new: "New lesson: {title}", "Review {n} phrases",
+  "Review 1 phrase", "or", "All done for today.", "Practice anyway",
+  "New lesson" and "Review" in the top bar, "Lesson", "Unit {n}" on the
+  lesson page's bar. Kept: "Tere tagasi!", `home-copy.ts`'s sub lines,
+  "How long today?", the picker, "Start" on the first visit, "Practice
+  these", "Continue", "Back". Anything else is missing copy:
+  `/escalate`.
 
 Not part of this plan: replaying a past session, a session id on
-events, free practice that leaves the schedule alone, the unit gate.
+events, free practice that leaves the schedule alone, the unit gate, the
+summary's look, the admin.
 
 ## Owns
 
-Final list after the mockup session. Expected:
-
-- `src/domain/planner.ts` and its tests (a session kind).
-- `src/client/session-controller.ts` and its tests (the kind, and a
-  practice run over one lesson's cards).
-- `src/components/home/home.tsx`, `home-copy.ts`,
-  `src/app/_learner/home-screen.tsx` and their tests.
-- `src/app/session/session-entry.tsx`, `session-loop.tsx`,
-  `src/components/exercise/exercise-top-bar.tsx` and their tests.
+- `src/domain/planner.ts` and `src/domain/planner*.test.ts`,
+  `src/domain/__fixtures__/` (new fixtures only).
+- `src/client/session-controller.ts` and its tests.
+- `src/app/session/page.tsx`, `src/app/session/session-entry.tsx`,
+  `src/app/session/session-loop.tsx`,
+  `src/app/session/session-progress.ts`,
+  `src/app/session/session-step.tsx` and their tests; a new
+  `src/app/session/session-kind.ts` with its test.
+- `src/components/exercise/exercise-top-bar.tsx`,
+  `src/components/exercise/exercise-screen.tsx`,
+  `src/components/exercise/lesson-intro.tsx`,
+  `src/components/exercise/lesson-progress.tsx` and their tests.
+- `src/components/home/home.tsx`, `src/components/home/home-copy.ts`,
+  `src/app/_learner/home-screen.tsx`,
+  `src/app/_learner/home-stats.ts` and their tests.
 - `src/app/progress/progress-view.ts`,
-  `src/components/progress/progress-page.tsx`, `unit-row.tsx`,
-  `progress-types.ts` and their tests; a new route for the lesson page.
-- `e2e/session.ts` and a new e2e test.
+  `src/components/progress/progress-page.tsx`,
+  `src/components/progress/unit-row.tsx`,
+  `src/components/progress/progress-types.ts`,
+  `src/components/progress/progress-copy.ts`,
+  `src/components/progress/__fixtures__/progress-fixtures.ts` and their
+  tests; a new `src/components/progress/lesson-list.tsx` with its test.
+- New: `src/app/lesson/` (the route, its entry and tests).
+- `src/app/dev/screens/page.tsx`, `src/app/dev/screens/home.tsx`,
+  `src/app/dev/screens/page.test.tsx` (new states).
+- `e2e/session.ts`, a new `e2e/lesson-or-review.test.ts`, and other
+  files in `e2e/` only on the lines that press home's start button.
+
+Off limits: everything else. By name: `src/contracts/**`,
+`content/**`, `src/app/globals.css` (no new token), the summary
+components, `src/components/home/first-visit.tsx` (its Start stays).
 
 ## Read first
 
+- `docs/plans/51-lesson-or-review-mockup.html` in a browser and as
+  source; round 5's screens 2 and 11 for what stays.
 - `docs/decisions.md` P4, P5, P17, UX5, UX8.
 - `docs/plans/48-session-pacing.md`, `49-petal-and-time.md`,
-  `50-first-lesson.md`.
-- `src/domain/planner.ts` (`planNext`, `hadItsLesson`, `newSession`).
-- `src/components/home/home.tsx`, `src/app/_learner/home-screen.tsx`,
-  `src/app/session/session-loop.tsx`.
+  `50-first-lesson.md` (what they changed in the planner, controller and
+  lesson intro).
+- `src/domain/planner.ts` (`newSession`, `planNext`, `hadItsLesson`,
+  `planExtra`, `modeFor`); `src/client/session-controller.ts`.
+- `src/app/session/session-loop.tsx`, `session-entry.tsx`,
+  `session-progress.ts`; `src/app/_learner/home-screen.tsx`,
+  `start-screen.tsx`; `src/components/home/home.tsx`, `home-copy.ts`.
 - `src/app/progress/progress-view.ts`, `src/components/progress/*.tsx`.
-- `src/components/exercise/lesson-intro.tsx` (plans 44 and 50).
+- `src/components/exercise/lesson-intro.tsx`, `lesson-cards.ts`,
+  `phrase-groups.ts` (plans 44 and 50).
+- `node_modules/next/dist/docs/` on dynamic routes (`params` is a
+  Promise) and on `useSearchParams` with Suspense, before steps 2 and 5.
+- `.claude/rules/domain.md`, `.claude/rules/ui.md`,
+  `.claude/rules/tests.md`.
 
 ## Steps
 
-A sketch, replaced after the mockup session:
+1. Session kinds in the planner. `newSession(startMs, minutes, kind)`
+   with `kind` `{ kind: "lesson" } | { kind: "review" } | { kind:
+   "practice"; lessonId }`; `Session` keeps it. `lesson`: no budget;
+   the note drill, the next lesson when `lessonStatus` is `ok` (else no
+   activity), then learning and relearning cards of that lesson due now
+   or within `LEARN_AHEAD_MS`, then no activity. `review`: as today's
+   timed session with `hadItsLesson` true from the start. `practice`:
+   no budget; the lesson's introduced cards not yet seen in this
+   session, in hashed order, then no activity → verify: planner tests on
+   plan 48's first-day fixture: a `lesson` session introduces the
+   lesson, shows each card twice and ends, with no review and no other
+   lesson's card; a `review` never returns a lesson, also with one
+   available; a `practice` returns exactly the lesson's introduced cards
+   once each, the same order on every run, and none of another lesson;
+   a `lesson` with no lesson available returns no activity at once.
 
-1. The planner takes a session kind. `lesson`: the note drill, the
-   lesson, then only learning and relearning cards, due or due soon.
-   `review`: everything but a lesson → verify: planner tests for both
-   kinds on plan 48's first-day fixture.
-2. Home shows the starts that exist and passes the kind to the session
-   route; the top bar names it → verify: component tests for the four
-   combinations of "lesson available" and "reviews due".
-3. Progress lists each unit's lessons; an introduced lesson links to
-   its page → verify: view-model and component tests.
-4. The lesson page shows the lesson with plan 44's screens (notes,
-   then every group of phrases); "Practice these" runs its introduced
-   cards once each in a mixed order, in the mode `modeFor` gives, and
-   records the answers; then the summary → verify: a controller test
-   that the run holds exactly the lesson's cards once, that each answer
-   is a normal `answer` event, and that the time counts for the day.
-5. E2E: start a lesson from home, finish it, see only the review on
-   home; open the lesson from Progress and practise it → verify: `bash
-   scripts/e2e.sh` on the new test, both projects.
+2. The session knows its kind. `session-kind.ts` parses `kind` and
+   `lesson` from the URL (`/session?kind=lesson|review|practice`,
+   `&lesson={id}` for practice; no `kind` means `lesson` when one is
+   available, else `review`) and decides "keep going" as the goal says.
+   The controller takes the kind and passes it to `newSession`.
+   `ExerciseTopBar` takes `label` and shows it left of the meter as in
+   the mockup; `sessionProgress` fills by kind → verify: tests for the
+   parser (each kind, an unknown kind, practice without a lesson or with
+   one that is not introduced: `review`), for "keep going" in the three
+   cases, for the meter of each kind, and that the top bar shows "New
+   lesson" and "Review"; `session-loop.test.tsx`: a `lesson` round ends
+   with the summary after the lesson's cards.
+
+3. Home. `Home` takes the next lesson's title (or none), the due count
+   and whether leftovers exist, and renders the four states of the
+   mockup; the buttons go to `/session?kind=lesson` and
+   `/session?kind=review`. `home-screen.tsx` works them out with
+   `lessonStatus`, `dueCount` and `planNext` on a fresh `review`
+   session. On `lg` the starts sit in the right panel as the picker does
+   today → verify: component tests for the four states (which buttons,
+   which is accent, picker shown or not, "Review 1 phrase"), and that
+   "Practice anyway" is hidden when there are no leftovers; the e2e
+   lines that press home's start button use the new names.
+
+4. Progress. `progressView` gives each unit its lessons with `learned`
+   and the lesson id; `UnitRow` becomes a button that opens and closes,
+   with `lesson-list.tsx` under it as in the mockup; the active unit is
+   open at first → verify: view-model tests (learned and not learned,
+   a locked unit's lessons all not learned); component tests for the
+   open and closed row, `aria-expanded`, links only on learned lessons
+   (`/lesson/{id}`), the chevron's turn.
+
+5. The lesson page. A `/lesson/[id]` route under the learner gate (as
+   `/progress`), rendering `LessonIntro` in a `revise` mode: the back
+   bar with "Unit {n}", "Lesson" as the first screen's kicker, all
+   phrases on the last screen, "Practice these" going to
+   `/session?kind=practice&lesson={id}`. Not introduced or unknown:
+   `notFound()` → verify: tests for the revise mode (kicker, one list of
+   all live phrases, no groups, the link), for a not introduced and an
+   unknown id; `/dev/screens` has `home-both`, `home-review`,
+   `home-lesson`, `home-done`, `progress-lessons`, `lesson-page`.
+
+6. E2E. New `e2e/lesson-or-review.test.ts`, a fresh guest at 375 × 812:
+   the first visit's "Start" runs a `lesson` (top bar "New lesson") to
+   the summary; home then offers no new lesson the same day (plan 48's
+   one a day in units 1 to 3) and "All done for today." or a review;
+   Progress shows unit 1 open with lesson 1 linked; its page shows 4
+   screens and "Practice these" runs a session labelled "Review" with
+   lesson 1's phrases only; axe has nothing serious on home, Progress and
+   the lesson page → verify: `bash scripts/e2e.sh
+   e2e/lesson-or-review.test.ts` green in both projects; the full suite
+   in the local gate.
+
+## Finish (adds to implement-plan)
+
+Screenshots from `pnpm build && pnpm start` into `<main
+checkout>/.claude/review-assets/51-lesson-or-review/`: at 375 × 812,
+light and dark, `home-both`, `home-review`, `home-done`,
+`session-label`, `progress-lessons`, `lesson-page-phrases`; at 1280 ×
+800, light, `desktop-home`. The review runs four lenses, the design
+lens against the mockup.
 
 ## Done when
 
-- Written after the mockup session.
+- Home shows the four states of the mockup and starts the right kind
+  (step 3).
+- A `lesson` session holds only its lesson and ends after the second
+  showings; a `review` never starts a lesson; a `practice` holds one
+  lesson's cards once each (steps 1, 2).
+- The top bar says "New lesson" or "Review" (step 2).
+- Progress opens a unit to its lessons and a learned lesson's page can
+  be read and practised (steps 4, 5, 6).
+- `pnpm test:cov` keeps the domain floor.
+- `git diff --stat origin/main...HEAD -- . ':!docs/plans'` lists only
+  files under "Owns".
+- The local gate is green on the pushed head and the four-lens review
+  has no blocking findings.
+
+## Commits
+
+1. `feat(domain): a session is a new lesson, a review or a lesson's practice`
+2. `feat(app): the session knows its kind and says it in the top bar`
+3. `feat(ui): home offers the new lesson and the review as two starts`
+4. `feat(ui): progress opens each unit to its lessons`
+5. `feat(app): a learned lesson has its own page to read and practise`
+6. `test(test): e2e for a new lesson, a review and a lesson's practice`
+
+PR title: `feat(app): new lesson or review, and a way back to every lesson`.
