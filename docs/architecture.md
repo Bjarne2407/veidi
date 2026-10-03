@@ -86,9 +86,12 @@ the engineering rules are in `docs/standards.md`.
   form can't be used to spam strangers or burn the Brevo quota.
 - Hosting: Cloudflare Workers with `@opennextjs/cloudflare`. Workers Builds
   deploys the GitHub branch `production`; `scripts/release.sh` moves it to a
-  green `main` commit (A16). App pages and audio are static
-  assets (free, unlimited, not counted as requests). Only `/api/*`, auth
-  and `/admin` run as Worker code. Data at rest only in Neon
+  green `main` commit (A16). Audio is a static asset (free, unlimited, not
+  counted as requests). Prerendered pages are read from the build's cache in
+  Workers static assets and answered before Next loads, so a page view runs
+  almost no Worker code. That needs `opennextjs-cloudflare deploy`, which
+  uploads the cache; a plain `wrangler deploy` would not. Only `/api/*`, auth
+  and `/admin` run the Next server. Data at rest only in Neon
   `eu-central-1`.
 - Workers Paid since 2026-10-03 (A2): 30 s CPU per request by default and
   10 million requests a month included. The Free plan's 10 ms CPU was not
