@@ -3,7 +3,7 @@ import type { StreakView, UnitView, WeakSkill } from "@/components/progress/prog
 import type { Content } from "@/contracts/content";
 import type { ProgressState } from "@/contracts/progress";
 import { addDaysKey, dayKey, dayNumber } from "@/domain/days";
-import { EARLY_UNITS, streak, tagStats, unitStatus, weakest } from "@/domain/stats";
+import { EARLY_UNITS, hasPetal, streak, tagStats, unitStatus, weakest } from "@/domain/stats";
 
 import { petalsThisWeek } from "../_learner/home-stats";
 
@@ -29,17 +29,17 @@ const mondayOf = (today: string): string =>
 const practised = (progress: ProgressState, key: string): number =>
   progress.days[key]?.practiceMs ?? 0;
 
-// Practised days in the week that starts on `monday`, 0 to 7.
+// Days with a petal in the week that starts on `monday`, 0 to 7.
 function weekPetals(progress: ProgressState, monday: string): number {
   let n = 0;
-  for (let i = 0; i < DAYS_A_WEEK; i++) if (practised(progress, addDaysKey(monday, i))) n++;
+  for (let i = 0; i < DAYS_A_WEEK; i++) if (hasPetal(progress.days[addDaysKey(monday, i)])) n++;
   return n;
 }
 
-// The longest run of consecutive practised days on record.
+// The longest run of consecutive days with a petal on record.
 function longestStreak(progress: ProgressState): number {
   const numbers = Object.keys(progress.days)
-    .filter((k) => practised(progress, k))
+    .filter((k) => hasPetal(progress.days[k]))
     .map(dayNumber)
     .sort((a, b) => a - b);
   let best = 0;
