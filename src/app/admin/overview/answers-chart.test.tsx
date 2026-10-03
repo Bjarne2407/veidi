@@ -50,14 +50,14 @@ describe("AnswersChart", () => {
     expect(screen.getAllByText("Wrong")).toHaveLength(2);
     const table = screen.getByRole("table", { name: "Answers a day, 30 days" });
     expect(within(table).getAllByRole("row")).toHaveLength(31);
-    expect(lastRow("Answers a day, 30 days")).toBe("Sep 303958");
+    expect(lastRow("Answers a day, 30 days")).toBe("30 Sep3958");
   });
 
   it("switches to people", () => {
     render(<AnswersChart data={DATA} />);
     fireEvent.click(screen.getByRole("button", { name: "People" }));
     expect(screen.getByRole("heading", { name: "People a day, 30 days" })).toBeTruthy();
-    expect(lastRow("People a day, 30 days")).toBe("Sep 3029");
+    expect(lastRow("People a day, 30 days")).toBe("30 Sep29");
     expect(screen.queryByText("Wrong")).toBeNull();
   });
 
@@ -65,6 +65,6 @@ describe("AnswersChart", () => {
     render(<AnswersChart data={DATA} />);
     fireEvent.click(screen.getByRole("button", { name: "Minutes" }));
     expect(screen.getByRole("heading", { name: "Minutes a day, 30 days" })).toBeTruthy();
-    expect(lastRow("Minutes a day, 30 days")).toBe("Sep 30129");
+    expect(lastRow("Minutes a day, 30 days")).toBe("30 Sep129");
   });
 });

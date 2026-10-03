@@ -18,7 +18,7 @@ export function AdminPanel({
 }) {
   return (
     <section className={cn("bg-paper-2 min-w-0 rounded-tile p-4", className)}>
-      <header className="mb-3.5 flex items-baseline justify-between gap-3">
+      <header className="mb-3.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2">
         <h2 className="text-base font-bold">{title}</h2>
         {aside}
         {link ? (

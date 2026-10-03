@@ -59,28 +59,28 @@ export default async function AdminOverviewPage() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
       <OverviewHead loadedAt={now.toISOString()} />
       <OverviewTiles daily={daily} people={people} />
-      <div className="order-3 min-w-0 lg:order-none lg:col-span-8">
+      <div className="order-3 min-w-0 lg:order-none [&>*]:h-full lg:col-span-8">
         <AnswersChart data={daily} />
       </div>
-      <div className="order-6 min-w-0 lg:order-none lg:col-span-4">
+      <div className="order-6 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
         <InviteFunnel funnel={funnel} />
       </div>
-      <div className="order-7 min-w-0 lg:order-none lg:col-span-4">
+      <div className="order-7 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
         <PracticeHours hours={hours} />
       </div>
-      <div className="order-8 min-w-0 lg:order-none lg:col-span-4">
+      <div className="order-8 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
         <ReachPanel units={reachUnits(content.units, starts)} />
       </div>
-      <div className="order-9 min-w-0 lg:order-none lg:col-span-4">
+      <div className="order-9 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
         <HardestPhrasesPanel rows={hardest} />
       </div>
-      <div className="order-5 min-w-0 lg:order-none lg:col-span-4">
+      <div className="order-5 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
         <LatestSessionsPanel sessions={sessions} />
       </div>
-      <div className="order-2 min-w-0 lg:order-none lg:col-span-4">
+      <div className="order-2 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
         <OpenReportsPanel groups={groups} items={items} />
       </div>
-      <div className="order-10 min-w-0 lg:order-none lg:col-span-4">
+      <div className="order-10 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
         <InvitesPanel invites={invites} />
       </div>
     </div>

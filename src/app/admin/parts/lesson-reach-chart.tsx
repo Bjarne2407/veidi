@@ -8,7 +8,7 @@ export interface ReachUnit {
 export function LessonReachChart({ units, height = 176 }: { units: ReachUnit[]; height?: number }) {
   const max = Math.max(1, ...units.flatMap((u) => u.lessons.map((l) => l.users)));
   return (
-    <div role="img" aria-label="People who started each lesson" className="flex gap-1.5 md:gap-4">
+    <div role="img" aria-label="People who started each lesson" className="flex gap-1.5">
       {units.map((u) => (
         <div
           key={u.unit}
@@ -21,11 +21,11 @@ export function LessonReachChart({ units, height = 176 }: { units: ReachUnit[]; 
                 key={l.lessonId}
                 data-lesson={l.lessonId}
                 title={`Unit ${u.unit}, lesson ${i + 1}\n${l.users} people started`}
-                className="flex h-full flex-1 items-end px-px md:px-[3px]"
+                className="flex h-full flex-1 items-end px-px"
               >
                 {l.users > 0 ? (
                   <div
-                    className="bg-brand w-full rounded-[2px]"
+                    className="bg-brand w-full min-w-px rounded-[2px]"
                     style={{ height: `max(2px, ${(l.users / max) * 100}%)` }}
                   />
                 ) : null}

@@ -6,14 +6,13 @@ import type { DailyOverview } from "@/server/admin/overview-daily";
 
 import { type AnswersMode, MODE_TITLE } from "./answers-mode";
 
-// "2026-09-07" -> "Sep 7". The string is read as UTC midnight and printed in UTC, so the
-// day never shifts with the viewer's time zone.
-function formatDay(day: string): string {
-  return new Date(`${day}T00:00:00Z`).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+// "2026-09-07" -> "7 Sep". The string is read as UTC midnight and printed in UTC, so the
+// day never shifts with the viewer's time zone. The month comes from en-US ("Sep", not
+// the en-GB "Sept").
+export function formatDay(day: string): string {
+  const date = new Date(`${day}T00:00:00Z`);
+  const month = date.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
+  return `${date.getUTCDate()} ${month}`;
 }
 
 const COLUMNS: Record<AnswersMode, { key: keyof DailyOverview; label: string }[]> = {
@@ -52,7 +51,7 @@ export function AnswersBars({ data, mode }: { data: DailyOverview[]; mode: Answe
               tickLine={false}
               axisLine={{ stroke: "var(--rule)" }}
             />
-            <YAxis allowDecimals={false} width={32} tick={TICK} tickLine={false} axisLine={false} />
+            <YAxis allowDecimals={false} width={40} tick={TICK} tickLine={false} axisLine={false} />
             <Tooltip
               labelFormatter={(day) => (typeof day === "string" ? formatDay(day) : "")}
               cursor={{ fill: "var(--brand-soft)" }}

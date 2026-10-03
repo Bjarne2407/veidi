@@ -16,8 +16,8 @@ export function TrackRow({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3 text-sm">
-        <span className="text-ink-2">{label}</span>
-        <span className="font-semibold">{value}</span>
+        <span className="min-w-0 font-semibold break-words">{label}</span>
+        <span className="text-ink-2 whitespace-nowrap">{value}</span>
       </div>
       <div className="bg-paper-3 mt-1.5 h-1.5 overflow-hidden rounded-pill">
         <div

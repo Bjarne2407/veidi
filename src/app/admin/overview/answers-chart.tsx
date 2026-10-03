@@ -22,7 +22,7 @@ export function AnswersChart({ data }: { data: DailyOverview[] }) {
     <AdminPanel
       title={MODE_TITLE[mode]}
       aside={
-        <div className="flex flex-1 items-center justify-between gap-3">
+        <div className="flex flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <span className="text-ink-2 flex gap-3 text-xs">
             {mode === "answers" ? (
               <>

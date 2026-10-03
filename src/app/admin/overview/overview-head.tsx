@@ -19,7 +19,7 @@ export function OverviewHead({ loadedAt }: { loadedAt: string }) {
   return (
     <div className="col-span-full flex min-h-10 items-center justify-between gap-4">
       <h1 className="text-xl font-bold tracking-tight">Overview</h1>
-      <span className="text-ink-3 text-sm tabular-nums">{text}</span>
+      <span className="text-ink-3 text-sm">{text}</span>
     </div>
   );
 }
