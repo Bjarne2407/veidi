@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veidi · round 9 · unit tests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Round 9 (2026-10-03, decision P19): a unit ends with a unit test, and a
+   unit not started yet can be tested out of. Builds on round 8
+   (docs/plans/51-lesson-or-review-mockup.html) without its minutes picker
+   (P5 as amended). Tokens are the app's; nothing here adds a colour or a
+   size. */
+:root, [data-theme="light"] {
+  --paper: #f5f6f2; --paper-2: #eceee9; --paper-3: #e2e5e1;
+  --ink: #1c2b4a; --ink-2: #4a5670; --ink-3: #616c83; --rule: #d6dae0;
+  --brand: #4568cf; --brand-ink: #ffffff; --brand-soft: #e1e8fa; --pg-beak: #e0a43a;
+}
+[data-theme="dark"] {
+  --paper: #121a2b; --paper-2: #1a2439; --paper-3: #222e47;
+  --ink: #e6e9ef; --ink-2: #a9b2c4; --ink-3: #818ba0; --rule: #2a3550;
+  --brand: #8da6f2; --brand-ink: #0f1626; --brand-soft: #223262; --pg-beak: #e8b557;
+}
+:root {
+  --t-xs: 0.75rem; --t-sm: 0.875rem; --t-md: 1rem; --t-lg: 1.25rem; --t-xl: 1.5rem; --t-3xl: 2.5rem;
+  --r-btn: 18px; --r-md: 20px; --r-tile: 14px; --r-pill: 999px; --w-exercise: 560px; --w-tablet: 600px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px; background: #cfd3da; font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: #1c2b4a; }
+body > h1 { font-size: 1.5rem; margin: 0 0 4px; }
+body > p, body > ul { margin: 0 0 16px; max-width: 75ch; }
+.shots { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; margin: 8px 0 48px; }
+figure { margin: 0; }
+figcaption { font-size: var(--t-sm); margin-top: 8px; font-weight: 600; max-width: 375px; }
+button { font-family: inherit; }
+
+.frame { width: 375px; height: 812px; overflow-y: auto; border-radius: 28px; background: var(--paper); color: var(--ink); font-size: var(--t-md); line-height: 1.5; display: flex; flex-direction: column; }
+.frame.desktop { width: 1280px; height: 800px; border-radius: 12px; }
+
+/* App bar (home, unchanged). */
+.appbar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 8px 16px; }
+.wordmark { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: var(--t-lg); letter-spacing: -.02em; }
+.wordmark svg { width: 24px; height: 24px; }
+.right { display: flex; align-items: center; gap: 8px; }
+.streak-mini { display: inline-flex; align-items: center; gap: 4px; background: var(--paper-2); border-radius: var(--r-pill); padding: 4px 14px 4px 6px; font-weight: 700; }
+.streak-mini svg { width: 28px; height: 28px; }
+.icon-btn { width: 44px; height: 44px; border: 0; background: none; border-radius: 999px; color: var(--ink-2); display: grid; place-items: center; padding: 0; flex: none; }
+.icon-btn svg { width: 20px; height: 20px; }
+
+/* Home. The greeting is round 5's. */
+.home { flex: 1; display: flex; flex-direction: column; padding: 0 24px 16px; max-width: var(--w-tablet); width: 100%; margin: 0 auto; }
+.greet { display: grid; justify-items: center; text-align: center; }
+.peng svg { width: 104px; height: 104px; }
+.floe { width: 150px; height: 14px; border-radius: 50%; background: var(--paper-3); margin-top: -4px; }
+.greet h1 { font-size: var(--t-3xl); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin: 16px 0 2px; }
+.sub { margin: 0; color: var(--ink-2); }
+
+/* The two starts. The new lesson is the screen's accent (the main action);
+   the review is primary ink with the minutes picker right above it, since
+   the picker only sets the length of a review. With one start only, that
+   start is the accent. */
+.starts { display: grid; gap: 12px; margin-top: 24px; text-align: center; }
+.btn { border: 0; border-radius: var(--r-btn); padding: 15px 20px; font-weight: 600; font-size: var(--t-md); line-height: 1.2; width: 100%; }
+.btn-accent { background: var(--brand); color: var(--brand-ink); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-quiet { background: none; color: var(--ink-2); font-weight: 500; }
+.btn small { display: block; font-weight: 500; font-size: var(--t-sm); opacity: .85; margin-top: 2px; }
+.or { display: flex; align-items: center; gap: 12px; color: var(--ink-3); font-size: var(--t-sm); margin: 4px 0 0; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.seg-label { font-size: var(--t-sm); color: var(--ink-3); margin: 0; }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--paper-2); border-radius: var(--r-btn); padding: 4px; gap: 4px; }
+.seg button { border: 0; background: none; border-radius: var(--r-tile); padding: 12px 0; font-weight: 600; color: var(--ink-2); }
+.seg button b { font-size: var(--t-lg); display: block; line-height: 1.1; }
+.seg button small { font-size: var(--t-xs); font-weight: 500; }
+.seg button.on { background: var(--brand); color: var(--brand-ink); }
+.grow { flex: 1; }
+.footer-links { display: flex; justify-content: center; gap: 14px; padding-top: 12px; }
+.credit { margin: 6px 0 0; text-align: center; font-size: var(--t-xs); color: var(--ink-3); }
+.footer-links span { font-size: var(--t-xs); color: var(--ink-3); text-decoration: underline; }
+
+/* Session top bar: the kind sits left of the meter, small, ink-3. */
+.topbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; }
+.kind { font-size: var(--t-sm); font-weight: 600; color: var(--ink-3); flex: none; }
+.meter { flex: 1; height: 5px; background: var(--paper-3); border-radius: 99px; overflow: hidden; }
+.meter span { display: block; width: 35%; height: 100%; background: var(--brand); border-radius: inherit; }
+.bud { width: 30px; height: 30px; flex: none; }
+.column { flex: 1; display: flex; flex-direction: column; max-width: var(--w-exercise); width: 100%; margin: 0 auto; }
+.prompt { padding: 32px 20px; display: grid; gap: 8px; }
+.prompt .kicker { font-size: var(--t-sm); color: var(--ink-3); margin: 0; }
+.prompt h2 { margin: 0; font-size: var(--t-xl); line-height: 1.3; }
+.answer { margin: 8px 20px; border: 2px solid var(--rule); border-radius: var(--r-btn); padding: 14px 16px; color: var(--ink-3); }
+.foot { margin-top: auto; position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--rule); padding: 16px 16px 32px; display: flex; gap: 8px; }
+.foot .btn { width: auto; }
+.foot .btn-accent { flex: 1; }
+
+/* Progress: the unit list, with the lessons of an open unit underneath.
+   Units are buttons now (they open and close); the open one shows ▾. */
+.ptop { display: flex; align-items: center; gap: 8px; padding: 8px 12px 8px 8px; }
+.ptop .title { font-weight: 700; font-size: var(--t-lg); }
+.prog { padding: 8px 16px 24px; display: grid; gap: 12px; max-width: var(--w-tablet); width: 100%; margin: 0 auto; }
+.sec-title { margin: 8px 0 0; font-weight: 700; }
+.units { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.unit { background: var(--paper-2); border-radius: var(--r-md); }
+.unit > button { width: 100%; border: 0; background: none; color: var(--ink); display: grid; grid-template-columns: 40px 1fr auto 20px; gap: 2px 12px; align-items: center; padding: 12px 12px 12px 12px; text-align: left; font-size: var(--t-md); }
+.unit .badge { grid-row: 1 / span 2; width: 40px; height: 40px; display: grid; place-items: center; }
+.unit .badge svg { width: 40px; height: 40px; }
+.unit b { font-weight: 600; }
+.unit small { color: var(--ink-2); font-size: var(--t-xs); grid-column: 2; }
+.unit .pct { grid-row: 1 / span 2; grid-column: 3; font-weight: 700; font-size: var(--t-sm); color: var(--ink-2); }
+.unit .chev { grid-row: 1 / span 2; grid-column: 4; color: var(--ink-3); width: 20px; height: 20px; }
+.unit.open .chev { transform: rotate(180deg); }
+.unit.locked { background: none; box-shadow: inset 0 0 0 2px var(--paper-2); }
+.unit.locked .badge { color: var(--ink-3); }
+.unit.locked .badge svg { width: 22px; height: 22px; }
+.lessons { list-style: none; margin: 0; padding: 0 8px 8px 60px; display: grid; gap: 2px; }
+.lessons a, .lessons span.todo { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 8px; border-radius: var(--r-tile); color: var(--ink); text-decoration: none; }
+.lessons a:hover { background: var(--paper); }
+.lessons .mark { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 99px; }
+.lessons a .mark { background: var(--brand); color: var(--brand-ink); }
+.lessons a .mark svg { width: 14px; height: 14px; }
+.lessons .todo { color: var(--ink-3); }
+.lessons .todo .mark { box-shadow: inset 0 0 0 2px var(--rule); }
+.lessons .go { margin-left: auto; color: var(--ink-3); width: 18px; height: 18px; flex: none; }
+.lessons .lt { flex: 1; font-weight: 500; }
+
+/* The lesson page: plan 44's cards, under a back bar instead of the session's top bar. */
+.where { padding: 8px 20px 0; display: grid; gap: 8px; }
+.where .line { display: flex; justify-content: space-between; gap: 12px; font-size: var(--t-sm); color: var(--ink-3); }
+.where p { margin: 0; }
+.segments { display: flex; gap: 4px; }
+.segments i { flex: 1; height: 4px; border-radius: 99px; background: var(--rule); }
+.segments i.on { background: var(--ink); }
+.card { margin: auto 0; padding: 24px 20px; display: grid; gap: 20px; color: var(--ink-2); }
+.card h1 { margin: 0; font-size: var(--t-3xl); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.card p { margin: 0; font-size: var(--t-lg); line-height: 1.45; }
+.card b { color: var(--ink); }
+.card i { font-style: normal; font-weight: 600; color: var(--ink); }
+.list { padding: 24px 16px; }
+.phrases { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.phrases li { background: var(--paper-2); border-radius: var(--r-md); }
+.row { width: 100%; border: 0; background: none; color: var(--ink); padding: 12px 16px 12px 12px; display: flex; align-items: center; gap: 12px; text-align: left; }
+.spk { flex: none; width: 40px; height: 40px; border-radius: 999px; background: var(--paper); color: var(--brand); display: grid; place-items: center; }
+.spk svg { width: 20px; height: 20px; }
+.et { display: block; font-size: var(--t-lg); line-height: 1.25; font-weight: 600; }
+.en { display: block; font-size: var(--t-sm); color: var(--ink-2); }
+
+/* Desktop home: round 5's two panels. */
+.desktop .home { max-width: 1040px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 48px 32px 24px; align-content: start; }
+.desktop .greet, .desktop .starts { background: var(--paper-2); border-radius: var(--r-md); padding: 32px; margin: 0; }
+.desktop .grow { display: none; }
+.desktop .seg { background: var(--paper); }
+.desktop .footer-links { grid-column: 1 / -1; }
+
+/* Round 9 additions, from round 8's pieces only. */
+.count { font-size: var(--t-sm); font-weight: 600; color: var(--ink-3); flex: none; font-variant-numeric: tabular-nums; }
+.result { flex: 1; display: flex; flex-direction: column; padding: 24px 20px 0; gap: 12px; }
+.result .peng { display: grid; justify-items: center; }
+.result h1 { margin: 8px 0 0; font-size: var(--t-3xl); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; text-align: center; }
+.result .score { margin: 0; text-align: center; font-size: var(--t-lg); color: var(--ink-2); }
+.result .score b { color: var(--ink); }
+.result p.say { margin: 0; color: var(--ink-2); text-align: center; }
+.result .sec-title { margin: 12px 0 0; font-size: var(--t-sm); color: var(--ink-3); font-weight: 600; }
+.intro { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 20px; gap: 16px; }
+.intro .kicker { margin: 0; font-size: var(--t-sm); color: var(--ink-3); }
+.intro h1 { margin: 0; font-size: var(--t-3xl); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.intro p { margin: 0; font-size: var(--t-lg); line-height: 1.45; color: var(--ink-2); }
+.intro p b { color: var(--ink); }
+.unit .test { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 8px 8px 60px; padding: 4px 8px; min-height: 48px; border-radius: var(--r-tile); }
+.unit .test span { font-weight: 600; }
+.unit .test small { color: var(--ink-2); font-size: var(--t-xs); }
+.btn-small { width: auto; padding: 9px 14px; font-size: var(--t-sm); border-radius: var(--r-tile); }
+.btn-soft { background: var(--brand-soft); color: var(--ink); }
+.unit-wrap { position: relative; }
+.unit-wrap .to { position: absolute; right: 44px; top: 16px; }
+.unit-wrap > button { padding-right: 140px; }
+.first { flex: 1; display: flex; flex-direction: column; padding: 16px 20px 16px; text-align: center; }
+.first h1 { margin: 20px 0 2px; font-size: 4rem; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
+.first .peng svg { width: 160px; height: 160px; }
+.first .floe { width: 180px; margin: -4px auto 0; }
+.first .actions { margin-top: auto; display: grid; gap: 4px; }
+.first .testout { margin: 4px 0 0; font-size: var(--t-sm); color: var(--ink-2); }
+.first .testout u { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Round 9 · unit tests</h1>
+<p>Decided by Bjarne on 2026-10-03 (P19): a unit ends with a test of 20 typed phrases, 16 right opens the next unit, a failed test comes back the next day, and a unit not started yet can be tested out of. A passed test-out saves the whole unit as known; the missed phrases come back the next day. There is no minutes picker any more (P5 as amended).</p>
+<p>Copy, all of it new: "Unit {n} test", "20 phrases · 16 to pass", "Unit {n} test again tomorrow.", the intro screens, "Start the test", "{x} of 20", "Passed", "Not yet", "Unit {n} done", "Start unit {n}", "Test out of unit {n}", "Test out", "Opens after the unit {n} test", "Unit test", "Passed, {x} of 20", "To pass", "Again tomorrow", "Unit {n}, passed", "Nothing is saved.", "({k} more below)", "Already know some Estonian?", and the result lines below. Kept: everything round 8 has, "Home".</p>
+<p>Scores with a typo show as halves ("17.5 of 20").</p>
+
+<h2>Home and the test</h2>
+<div class="shots" id="home"></div>
+<h2>Results</h2>
+<div class="shots" id="results"></div>
+<h2>Progress and the first visit</h2>
+<div class="shots" id="more"></div>
+<h2>Dark and desktop</h2>
+<div class="shots" id="dark"></div>
+<template id="appbar">
+  <div class="appbar">
+    <span class="wordmark"><span data-flower="7"></span>Veidi</span>
+    <div class="right">
+      <span class="streak-mini" aria-label="2-day streak"><span data-flower="2"></span>2</span>
+      <button class="icon-btn" aria-label="Progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-7"/></svg></button>
+      <button class="icon-btn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    </div>
+  </div>
+</template>
+
+<template id="greet">
+  <section class="greet">
+    <div class="peng"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="58" rx="28" ry="34" fill="var(--ink)"/><ellipse cx="50" cy="64" rx="18" ry="24" fill="var(--paper)"/><circle cx="42" cy="40" r="3" fill="var(--paper)"/><circle cx="58" cy="40" r="3" fill="var(--paper)"/><path d="M45 47h10l-5 6z" fill="var(--pg-beak)"/><circle cx="64" cy="22" r="6" fill="var(--brand)"/></svg></div>
+    <div class="floe"></div>
+    <h1>Tere tagasi!</h1>
+    <p class="sub" data-sub></p>
+  </section>
+</template>
+
+<template id="links">
+  <div class="grow"></div>
+  <div class="footer-links"><span>Report a mistake</span><span>Privacy</span><span>Impressum</span></div>
+  <p class="credit">Audio: Neurokõne by TartuNLP, University of Tartu. Phrases are written with AI help and checked automatically, not by a native speaker. Please report mistakes.</p>
+</template>
+
+<template id="speaker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg></template>
+
+
+<script>
+// Mockup only: builds the frames from small pieces so light, dark and
+// desktop show the same markup. Nothing here plays audio or navigates.
+
+// Mockup only: builds the frames from small pieces so light, dark and
+// desktop show the same markup. Nothing here plays audio or navigates.
+const tpl = (id) => document.getElementById(id).content.cloneNode(true);
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; };
+
+function flower(filled) {
+  let petals = '';
+  for (let i = 0; i < 7; i += 1) {
+    const a = (i / 7) * Math.PI * 2 - Math.PI / 2;
+    const x = 20 + Math.cos(a) * 11, y = 20 + Math.sin(a) * 11;
+    petals += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.2" fill="${i < filled ? 'var(--brand)' : 'none'}" stroke="${i < filled ? 'none' : 'var(--rule)'}" stroke-width="1.6"/>`;
+  }
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${petals}<circle cx="20" cy="20" r="5" fill="var(--ink)"/></svg>`;
+}
+const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+const GO = '<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const CLOSE = '<button class="icon-btn" aria-label="End session"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+const FLAG = '<button class="icon-btn" aria-label="Report a mistake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4h11l-2.5 4.5L17 13H6"/></svg></button>';
+const BUD = '<svg class="bud" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="var(--brand-soft)"/><circle cx="20" cy="20" r="4" fill="var(--pg-beak)"/></svg>';
+const BACK = '<button class="icon-btn" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>';
+
+function fill(root) {
+  root.querySelectorAll('[data-flower]').forEach((s) => { s.innerHTML = flower(Number(s.dataset.flower)); });
+  root.querySelectorAll('.spk').forEach((s) => s.append(tpl('speaker')));
+}
+
+
+const PENG = document.querySelector('#greet').content.querySelector('.peng').outerHTML;
+
+function home({ sub, test, review }) {
+  const frag = document.createDocumentFragment();
+  frag.append(tpl('appbar'));
+  const main = document.createElement('main');
+  main.className = 'home';
+  main.append(tpl('greet'));
+  main.querySelector('[data-sub]').textContent = sub;
+  const starts = document.createElement('section');
+  starts.className = 'starts';
+  if (test) starts.append(el(`<button class="btn btn-accent">Unit ${test} test<small>20 phrases · 16 to pass</small></button>`));
+  if (test && review) starts.append(el('<p class="or">or</p>'));
+  if (review) starts.append(el(`<button class="btn ${test ? 'btn-primary' : 'btn-accent'}">Review ${review} phrases</button>`));
+  main.append(starts, tpl('links'));
+  frag.append(main);
+  return frag;
+}
+
+function intro({ kicker, title, text, back }) {
+  return el(`<div class="ptop">${BACK.replace('aria-label="Back"', `aria-label="${back}"`)}<span class="title"></span></div>
+  <div class="column"><div class="intro"><p class="kicker">${kicker}</p><h1>${title}</h1><p>${text}</p></div>
+  <div class="foot"><button class="btn btn-accent">Start the test</button></div></div>`);
+}
+
+function question(unit, n, kicker, prompt, width) {
+  return el(`<div class="column">
+    <div class="topbar">${CLOSE}<span class="kind">Unit ${unit} test</span><div class="meter"><span style="width:${width}%"></span></div><span class="count">${n} of 20</span>${FLAG}</div>
+    <div class="prompt"><p class="kicker">${kicker}</p><h2>${prompt}</h2></div>
+    <div class="answer">Type in Estonian</div>
+    <div class="foot"><button class="btn btn-accent">Check</button></div>
+  </div>`);
+}
+
+function phraseList(rows) {
+  return `<ul class="phrases">${rows.map(([et, en]) => `<li><button class="row"><span class="spk"></span><span><span class="et">${et}</span><span class="en">${en}</span></span></button></li>`).join('')}</ul>`;
+}
+
+function result({ title, score, say, missed, missedTitle, buttons }) {
+  return el(`<div class="column"><div class="result">${PENG}<h1>${title}</h1><p class="score">${score}</p><p class="say">${say}</p>
+    ${missed ? `<p class="sec-title">${missedTitle}</p>${phraseList(missed)}` : ''}</div>
+    <div class="foot">${buttons}</div></div>`);
+}
+
+function progress() {
+  return el(`<div class="ptop">${BACK}<span class="title">Progress</span></div>
+  <div class="prog">
+    <p class="sec-title">Units</p>
+    <ul class="units">
+      <li class="unit"><button aria-expanded="false"><span class="badge" data-flower="5"></span><b>Hello and how Estonian sounds</b><small>Unit 1, passed</small><span class="pct">70%</span>${CHEV}</button></li>
+      <li class="unit open"><button aria-expanded="true"><span class="badge" data-flower="2"></span><b>Who I am and who you are</b><small>Unit 2, 20% steady</small><span class="pct">20%</span>${CHEV}</button>
+        <ul class="lessons" aria-label="Lessons of unit 2">
+          <li><a href="#"><span class="mark">${CHECK}</span><span class="lt">I, you, he, she</span>${GO}</a></li>
+          <li><a href="#"><span class="mark">${CHECK}</span><span class="lt">Sina or teie</span>${GO}</a></li>
+          <li><a href="#"><span class="mark">${CHECK}</span><span class="lt">We, they and where we are from</span>${GO}</a></li>
+        </ul>
+        <div class="test"><span>Unit test<br><small>To pass: 16 of 20</small></span><button class="btn btn-accent btn-small">Start</button></div>
+      </li>
+      <li class="unit locked unit-wrap"><button aria-expanded="false"><span class="badge">${LOCK}</span><b>Asking and answering</b><small>Opens after the unit 2 test</small><span class="pct"></span>${CHEV}</button><span class="to"><button class="btn btn-soft btn-small">Test out</button></span></li>
+      <li class="unit locked unit-wrap"><button aria-expanded="false"><span class="badge">${LOCK}</span><b>What I do every day</b><small>Opens after the unit 3 test</small><span class="pct"></span>${CHEV}</button><span class="to"><button class="btn btn-soft btn-small">Test out</button></span></li>
+    </ul>
+  </div>`);
+}
+
+function firstVisit() {
+  return el(`<div class="appbar"><span class="wordmark"><span data-flower="7"></span>Veidi</span></div>
+  <main class="first"><div class="peng">${PENG.replace('class="peng"', '')}</div><div class="floe"></div>
+    <h1>Tere!</h1><p class="sub">That's hello in Estonian. Veidi means "a little": a few minutes a day, starting with your first words right now.</p>
+    <div class="actions"><button class="btn btn-accent">Start</button><button class="btn btn-quiet">I already have progress</button>
+    <p class="testout">Already know some Estonian? <u>Test out of unit 1</u></p></div>
+    <p class="credit">Phrases are written with AI help and checked automatically, not by a native speaker. Please report mistakes.</p>
+  </main>`);
+}
+
+function shot(target, content, caption, { theme = 'light', desktop = false } = {}) {
+  const figure = document.createElement('figure');
+  const frame = document.createElement('div');
+  frame.className = desktop ? 'frame desktop' : 'frame';
+  frame.dataset.theme = theme;
+  frame.append(content);
+  fill(frame);
+  const cap = document.createElement('figcaption');
+  cap.textContent = caption;
+  figure.append(frame, cap);
+  document.getElementById(target).append(figure);
+}
+
+
+const MISSED = [['Tere õhtust!', 'Good evening!'], ['Nägemist!', 'Bye! / See you!']];
+const TEST_NEXT = { sub: 'Welcome back. Unit 1 is learned: pass its test to open unit 2.', test: 1, review: 12 };
+const TRIED = { sub: 'Unit 1 test again tomorrow. 12 reviews are ready.', review: 12 };
+const PASS = { title: 'Passed', score: '<b>18 of 20</b>', say: 'Unit 2 is open.', missed: MISSED, missedTitle: 'These two come back in your reviews', buttons: '<button class="btn btn-quiet">Home</button><button class="btn btn-accent">Start unit 2</button>' };
+const FAIL = { title: 'Not yet', score: '<b>13 of 20</b>, and 16 pass', say: 'The phrases you missed come back in your reviews. You can take the test again tomorrow.', missed: [...MISSED, ['Head ööd!', 'Good night!']], missedTitle: 'Missed (4 more below)', buttons: '<button class="btn btn-accent">Home</button>' };
+const OUT_PASS = { title: 'Unit 4 done', score: '<b>19 of 20</b>', say: 'All 39 phrases of unit 4 are saved. You will see them again in about a week, and the one you missed tomorrow.', missed: [['Kus sa elad?', 'Where do you live? (to a friend)']], missedTitle: 'Comes back tomorrow', buttons: '<button class="btn btn-quiet">Home</button><button class="btn btn-accent">Test out of unit 5</button>' };
+const OUT_FAIL = { title: 'Not yet', score: '<b>11 of 20</b>, and 16 pass', say: 'Nothing is saved. Unit 4 starts with its first lesson, and you can test out again tomorrow.', buttons: '<button class="btn btn-accent">Home</button>' };
+
+shot('home', home(TEST_NEXT), 'Home · the unit is learned: its test is the accent, where "New lesson" was');
+shot('home', home(TRIED), 'Home · test failed today: only the review, the sub line says when the test is back');
+shot('home', intro({ kicker: 'Unit 1 test', title: 'Hello and how Estonian sounds', text: '<b>20 phrases</b> from this unit, typed. Get <b>16 right</b> to open unit 2. A typo counts half.', back: 'Home' }), 'Test intro · from home');
+shot('home', question(1, 7, 'Type in Estonian', 'Good evening!', 35), 'Test · the top bar names the test and counts the questions; feedback as in a review');
+shot('results', result(PASS), 'Result · passed: the next unit starts from here');
+shot('results', result(FAIL), 'Result · not yet: missed phrases listed, retake tomorrow');
+shot('results', intro({ kicker: 'Test out', title: 'What I do every day', text: 'Already know unit 4? Answer <b>20 phrases</b>, typed. With <b>16 right</b> the whole unit is saved as known and you skip its lessons.', back: 'Progress' }), 'Test-out intro · from Progress or the first visit');
+shot('results', result(OUT_PASS), 'Test-out result · passed: the next test-out is one tap away');
+shot('results', result(OUT_FAIL), 'Test-out result · not yet: nothing saved');
+shot('more', progress(), 'Progress · a learned unit ends with its test; units not started have "Test out"');
+shot('more', firstVisit(), 'First visit · a small link under the two buttons');
+shot('dark', home(TEST_NEXT), 'Home · unit test, dark', { theme: 'dark' });
+shot('dark', result(PASS), 'Result · passed, dark', { theme: 'dark' });
+shot('dark', home(TEST_NEXT), 'Home · desktop, round 5\'s two panels', { desktop: true });
+</script>
+</body>
+</html>

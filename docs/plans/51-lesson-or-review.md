@@ -20,6 +20,8 @@ in this list is reopened:
 - The reference is `docs/plans/51-lesson-or-review-mockup.html` (round
   8). It replaces round 5's screen 2 (home) and the unit list of screen
   11 (an exception to UX5); everything it doesn't draw stays as it is.
+  Its minutes picker is gone (P5 as amended on 2026-10-03): wherever the
+  mockup draws "How long today?" and the picker, the build has nothing.
 - Session kinds. `lesson`: the next lesson, the one `lessonStatus`
   names (plan 44's cards, plan 50's groups); then only that lesson's cards until each had its second
   showing, then the summary. A card answered wrong comes back within
@@ -31,21 +33,33 @@ in this list is reopened:
   lesson session left early is not resumed: the lesson counts as
   introduced, and its learning cards come back in the next review like
   any learning card due.
-  It ignores the minutes picker. `review`:
-  never a lesson; learning cards due, reviews due, then the leftovers
-  (plan 48: weak-spot cards, at most one sound drill between them), for
-  the picked minutes. `practice`: one learned lesson's cards, each once,
+  `review`:
+  never a lesson; learning cards due, reviews due, then a waiting
+  dialogue of a finished unit, then the summary. It ends after
+  `REVIEW_BATCH` = 30 card answers even when more are due ("Keep going"
+  starts the next 30). With nothing due at its start ("Practice
+  anyway"), it runs the leftovers (plan 48: weak-spot cards, at most one
+  sound drill between them) up to the same 30 answers. `practice`: one learned lesson's cards, each once,
   in an order hashed from `order:{id}:{reps}` (not the input `modeFor`
   hashes, so the order is not grouped by mode), ties broken by id, in
   the mode `modeFor` gives, then the summary; no budget. The order is
   the same for the same progress (planning twice from one state).
+- No minutes anywhere (P5 as amended on 2026-10-03). `newSession` takes
+  no minutes and no kind has a time budget, so the timed-session rules
+  (`hadItsLesson`, `REVIEW_SHARE_WITH_LESSON`, `FIRST_LESSON_FIT` and the
+  time check in `lessonThatFits`) go. The picker leaves home and the
+  session, Settings loses its "Usual length" row, and
+  `src/components/home/minutes-picker.tsx` and
+  `src/app/_learner/use-minutes.ts` are deleted. The stored `minutes`
+  setting stays in `src/contracts/api.ts`, the database and the export,
+  unread (contracts are frozen; removing it is a later contract PR).
 - Answers in every kind are stored as normal `answer` events and move
   the schedule; time counts for the day and the petal (plan 49).
 - Home, four states (mockup row 1):
-  - lesson and reviews: "New lesson: {title}" as the accent, "or", the
-    picker, "Review {n} phrases" in primary ink;
-  - only reviews: the picker and "Review {n} phrases" as the accent;
-  - only a lesson: "New lesson: {title}" as the accent, no picker;
+  - lesson and reviews: "New lesson: {title}" as the accent, "or",
+    "Review {n} phrases" in primary ink;
+  - only reviews: "Review {n} phrases" as the accent;
+  - only a lesson: "New lesson: {title}" as the accent;
   - neither: the sub line "All done for today." and a quiet "Practice
     anyway", which starts a `review`; it is hidden when a fresh review
     session would have no activity at all.
@@ -64,7 +78,8 @@ in this list is reopened:
   or "Review" (`practice` says "Review"). The meter of a `lesson`
   fills by the lesson's cards that are done (left learning, or due
   later than `LEARN_AHEAD_MS`) over its live items, of a `practice` by
-  answers over its cards, of a `review` by time as now.
+  answers over its cards, of a `review` by answers over the cards due
+  at its start, at most 30 (over 30 for "Practice anyway").
 - Progress: each unit row opens and closes (a button with
   `aria-expanded` and a chevron); the active unit is open at first.
   Under it its lessons: a learned lesson (introduced) has a filled
@@ -86,8 +101,9 @@ in this list is reopened:
   "Review 1 phrase", "or", "All done for today.", "Practice anyway",
   "New lesson" and "Review" in the top bar, "Lesson", "Unit {n}" on the
   lesson page's bar. Kept: "Tere tagasi!", `home-copy.ts`'s sub lines,
-  "How long today?", the picker, "Start" on the first visit, "Practice
-  these", "Continue", "Back". Anything else is missing copy:
+  "Start" on the first visit, "Practice these", "Continue", "Back".
+  Removed: "How long today?", the picker's labels and Settings' "Usual
+  length". Anything else is missing copy:
   `/escalate`.
 
 Not part of this plan: replaying a past session, a session id on
@@ -131,6 +147,16 @@ summary's look, the admin.
   `src/app/session/session-summary-screen.tsx` and
   `src/components/summary/session-summary.tsx` with their tests, only
   for an optional `onKeepGoing` that hides "Keep going" when absent.
+- Deleted: `src/components/home/minutes-picker.tsx`,
+  `src/app/_learner/use-minutes.ts` and their tests.
+- `src/components/settings/sessions-group.tsx`,
+  `src/components/settings/settings-page.tsx`,
+  `src/app/settings/settings-entry.tsx`,
+  `src/app/settings/settings-entry.fixtures.tsx` and their tests, only to
+  drop the "Usual length" row.
+- `src/app/_learner/start-screen.tsx` (its comment about the 10-minute
+  default) and `scripts/simulate-learner.ts` with its test (sessions by
+  kind instead of 10 minutes).
 - `src/app/dev/screens/page.tsx`, `src/app/dev/screens/home.tsx`,
   `src/app/dev/screens/page.test.tsx` (new states).
 - `e2e/session.ts`, a new `e2e/lesson-or-review.test.ts`, and other
@@ -146,7 +172,7 @@ is ported (L6).
 
 - `docs/plans/51-lesson-or-review-mockup.html` in a browser and as
   source; round 5's screens 2 and 11 for what stays.
-- `docs/decisions.md` P4, P5, P17, UX5, UX8.
+- `docs/decisions.md` P4, P5 (as amended 2026-10-03), P17, UX5, UX8.
 - `docs/plans/48-session-pacing.md`, `49-petal-and-time.md`,
   `50-first-lesson.md` (what they changed in the planner, controller and
   lesson intro).
@@ -165,27 +191,31 @@ is ported (L6).
 
 ## Steps
 
-1. Session kinds in the planner. `newSession(startMs, minutes, kind)`
+1. Session kinds in the planner. `newSession(startMs, kind)`
    with `kind` `{ kind: "lesson" } | { kind: "review" } | { kind:
    "practice"; lessonId }`; `Session` keeps it, and `planNext` branches
    on it. `lesson`: no budget; the note drill and the next lesson when
    `lessonStatus` is `ok` (else no activity); then
    learning and relearning cards of that lesson due now or within
    `LEARN_AHEAD_MS`, the card just shown included when it is the only
-   one left, then no activity. `review`: today's planner without any lesson: it
-   never calls `lessonThatFits`, not for an overdue lesson, not after
-   the reviews' share and not in `planLast` (where `hadItsLesson` would
-   today offer one), whatever the budget, Open included. `practice`: no
-   budget; the lesson's live, introduced cards not yet seen in this
+   one left, then no activity. `review`: today's planner without any lesson and
+   without a budget: it never calls `lessonThatFits`, not for an overdue
+   lesson and not in `planLast`; learning cards due, reviews due, a
+   waiting dialogue, then no activity, ending after `REVIEW_BATCH` card
+   answers; with nothing due at its start, leftovers up to the same
+   batch. `practice`: the lesson's live, introduced cards not yet seen in this
    session,
    in the order above, then no activity → verify: planner tests on plan
    48's first-day fixture: a `lesson` session introduces the lesson,
    shows each card twice and ends, with no review and no other lesson's
    card; the same with one answer Again, also on the last card left
    (that card comes back, the session ends after it with the meter
-   full); `lesson` and `practice` still return a
-   card with the clock past the picked minutes; a `review` never returns
-   a lesson with one available, timed with its extras run out and Open;
+   full); no kind ends by the clock (a card is still returned an hour
+   after the start); a `review` never returns a lesson with one
+   available, also with its leftovers run out; a `review` with 45 cards
+   due ends after 30 answers and a fresh `review` then returns the
+   remaining due cards; a `review` with due cards returns no weak-spot
+   card after the last due one;
    a fresh `review` with only leftovers returns a weak-spot card and
    with neither returns no activity at once; a `review` with an overdue
    lesson (P4's floor) still returns no lesson, while `lessonStatus`
@@ -203,9 +233,9 @@ is ported (L6).
    The golden session in `planner-golden.test.ts`
    runs as `{ kind: "review" }`; its inline snapshot changes as
    expected: the u02 lesson line and its cards drop out, the later lines
-   move earlier (the dialogue to about +0:40), and the freed time to
-   +10:00 fills with weak-spot extras and at most one sound drill under
-   the same rules; every other line keeps its kind and order. The PR
+   move earlier (the dialogue to about +0:40), and the session ends after
+   the dialogue instead of filling the time to +10:00 with weak-spot
+   extras; every other line keeps its kind and order. The PR
    body shows that diff and explains each new line (no blind
    `-u`). The lesson flow is covered by the explicit assertions above, no
    second snapshot (`.claude/rules/tests.md` allows only the golden).
@@ -231,12 +261,12 @@ is ported (L6).
 
 3. Home. `Home` takes the next lesson's title (or none), the due count
    and whether leftovers exist, and renders the four states of the
-   mockup; the buttons go to `/session?kind=lesson` and
+   mockup without the picker; the buttons go to `/session?kind=lesson` and
    `/session?kind=review`. `home-screen.tsx` works them out with
    `lessonStatus`, `dueCount` and `planNext` on a fresh `review`
-   session. On `lg` the starts sit in the right panel as the picker does
-   today → verify: component tests for the four states (which buttons,
-   which is accent, picker shown or not, "Review 1 phrase", and where
+   session. On `lg` the starts sit in the right panel where the picker
+   was → verify: component tests for the four states (which buttons,
+   which is accent, no picker in any state, "Review 1 phrase", and where
    each goes: `/session?kind=lesson` for the new lesson,
    `/session?kind=review` for the review and "Practice anyway"), and
    that
@@ -324,7 +354,7 @@ lens against the mockup.
 
 1. `feat(domain): a session is a new lesson, a review or a lesson's practice`
 2. `feat(app): the session knows its kind and says it in the top bar`
-3. `feat(ui): home offers the new lesson and the review as two starts`
+3. `feat(ui): home offers the new lesson and the review as two starts` (with the picker and Settings' "Usual length" removed)
 4. `feat(ui): progress opens each unit to its lessons`
 5. `feat(app): a learned lesson has its own page to read and practise`
 6. `test(test): e2e for a new lesson, a review and a lesson's practice`
