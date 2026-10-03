@@ -219,4 +219,15 @@ describe("typing card", () => {
     fireEvent.keyDown(box(), { key: "Enter" });
     expect(onAnswer).toHaveBeenCalledWith("tere");
   });
+
+  it("grows with a long answer from two lines up to four, then scrolls", () => {
+    setup();
+    type("see on väga pikk vastus ".repeat(12));
+    const cls = box().classList;
+    expect(cls).toContain("field-sizing-content");
+    expect(cls).toContain("min-h-[2.5em]");
+    expect(cls).toContain("max-h-[5em]");
+    expect(cls).toContain("overflow-y-auto");
+    expect(cls).not.toContain("overflow-hidden");
+  });
 });
