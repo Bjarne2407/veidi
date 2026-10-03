@@ -275,6 +275,18 @@ describe("session controller, other behaviour", () => {
     expect(played).toEqual([SCALE[0], SCALE[1], SCALE[2], WRONG_NOTE]);
   });
 
+  it("counts an answer's ms from markShown, not from the group's screen", () => {
+    const r = rig(10, afterLessonOne());
+    const card = r.controller.current();
+    if (card?.kind !== "card") throw new Error("expected a card");
+    r.clock.ms += 30_000;
+    r.controller.markShown();
+    r.clock.ms += 5_000;
+    r.controller.answerCard(rightAnswer(card));
+    const answer = r.events.find((e) => e.kind === "answer");
+    expect(answer?.kind === "answer" ? answer.data.ms : -1).toBe(5_000);
+  });
+
   it("throws when an action does not match the activity on screen", () => {
     expect(() => rig(10).controller.answerCard("x")).toThrow("no card on screen");
   });

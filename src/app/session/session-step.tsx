@@ -7,8 +7,8 @@ import { ReportSheet } from "@/components/report/report-sheet";
 import type { Activity } from "@/contracts/activity";
 import type { Item } from "@/contracts/content";
 
-import { CardStep } from "./card-step";
 import { DialogueStep } from "./dialogue-step";
+import { GroupStep } from "./group-step";
 import { LessonStep } from "./lesson-step";
 import type { Run } from "./run";
 import { SoundStep } from "./sound-step";
@@ -31,7 +31,7 @@ interface SessionStepProps {
 function StepBody({ activity, item, run }: Pick<SessionStepProps, "activity" | "item" | "run">) {
   switch (activity.kind) {
     case "card":
-      return item ? <CardStep activity={activity} item={item} run={run} /> : null;
+      return item ? <GroupStep activity={activity} item={item} run={run} /> : null;
     case "lesson":
       return <LessonStep activity={activity} run={run} />;
     case "sound":

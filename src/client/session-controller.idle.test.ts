@@ -119,6 +119,25 @@ describe("session controller, idle cap", () => {
     expect(slices(r)).toEqual([180_000]);
   });
 
+  it("caps a card slice that held a group's screen at 180 seconds", () => {
+    const r = onCard();
+    r.clock.ms += 24 * MIN;
+    r.controller.markShown();
+    r.clock.ms += 5 * MIN;
+    answer(r);
+    expect(slices(r)).toEqual([180_000]);
+  });
+
+  it("goes back to the card cap on the slice after a group's screen", () => {
+    const r = onCard();
+    r.controller.markShown();
+    r.clock.ms += 20_000;
+    answer(r);
+    r.clock.ms += 24 * MIN;
+    answer(r);
+    expect(slices(r)).toEqual([20_000, 60_000]);
+  });
+
   it("logs a 20 second card as 20 seconds", () => {
     const r = onCard();
     r.clock.ms += 20_000;
