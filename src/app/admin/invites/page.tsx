@@ -1,12 +1,12 @@
-import { Panel } from "@/components/kit/panel";
 import { getSignupMode } from "@/server/access";
 import { listInvitesWithMembers } from "@/server/admin/access";
 import { db } from "@/server/db/client";
 
-import { AccessSwitch } from "../access-switch";
+import { AdminPanel } from "../parts/admin-panel";
 import { requireAdminPage } from "../require-admin-page";
 import { CreateInviteForm } from "./create-invite-form";
 import { InviteList } from "./invite-list";
+import { SignUpPanel } from "./sign-up-panel";
 
 export const dynamic = "force-dynamic";
 
@@ -15,15 +15,15 @@ export default async function AdminAccessPage() {
   const [mode, invites] = await Promise.all([getSignupMode(db), listInvitesWithMembers()]);
 
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-semibold text-ink">Access</h1>
-      <Panel>
-        <AccessSwitch mode={mode} />
-      </Panel>
-      <Panel>
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <h1 className="text-xl font-semibold text-ink lg:col-span-12">Invites</h1>
+      <AdminPanel title="New invite" className="lg:col-span-8">
         <CreateInviteForm />
-      </Panel>
-      <InviteList invites={invites} />
+      </AdminPanel>
+      <SignUpPanel mode={mode} className="lg:col-span-4" />
+      <div className="lg:col-span-12">
+        <InviteList invites={invites} />
+      </div>
     </div>
   );
 }
