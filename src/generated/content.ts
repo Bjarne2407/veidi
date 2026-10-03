@@ -1972,7 +1972,7 @@ export const content = {
         {
           "id": "u03-1",
           "title": "Yes or no: kas",
-          "situation": "You join a weekend sports club. The organizer checks a few things with you before you sign up.",
+          "situation": "You collect your key at the dorm office. The clerk checks your details with you first.",
           "grammar": "<p>English builds a yes/no question by swapping words or adding <i>do</i>: <i>you are</i> becomes <i>are you</i>. Estonian keeps the sentence exactly as it is and puts <b>kas</b> in front. <i>kas</i> has no meaning of its own. It just announces: a question is coming.</p><table><tr><td><i>Sa oled eestlane.</i></td><td>You are Estonian.</td></tr><tr><td><i><b>Kas</b> sa oled eestlane?</i></td><td>Are you Estonian?</td></tr><tr><td><i>See on sinu telefon.</i></td><td>This is your phone.</td></tr><tr><td><i><b>Kas</b> see on sinu telefon?</i></td><td>Is this your phone?</td></tr></table><p>In everyday speech you also hear the question without <i>kas</i>. Then the verb moves to the very front: <i>Oled sa valmis?</i>, are you ready? Both are correct. <i>kas</i> is the safe choice while you learn.</p><p><b>Answering.</b> Estonian has no short answer like <i>yes, I am</i> built from a helper verb. You repeat the verb itself, in the right form: <i>Kas sa oled tudeng? Jah, olen.</i> <i>Kas siin on vaba? Jah, on.</i> A full sentence is always fine too: <i>Jah, see on minu kott.</i></p><p>For a no, the easiest way is <i>ei</i> plus the right answer: <i>Ei, ma olen hispaanlane.</i> The full <i>I am not</i> is <i>ma ei ole</i>. Learn <i>Ei, ma ei ole eestlane</i> as a chunk for now; unit 4 explains how saying no works.</p>",
           "sound": {
             "note": "<p>A question with <i>kas</i> does not need a rising voice. <i>kas</i> already marks the question, so Estonians often let the voice fall at the end, as in a statement. Rising is not wrong, but falling sounds more at home.</p><p>The <b>k</b> in <i>kas</i> and <i>kott</i> has no puff of air after it, unlike English <i>k</i>. Estonian <b>b</b>, <b>d</b>, <b>g</b> are not voiced either, so to an English ear they sound close to <i>p</i>, <i>t</i>, <i>k</i>. What tells them apart between two vowels is length: a written <b>p</b>, <b>t</b> or <b>k</b> there is held longer. Each pair below differs only in that.</p>",
@@ -2259,8 +2259,8 @@ export const content = {
         {
           "id": "u03-2",
           "title": "Who, what, where, when",
-          "situation": "At the club you look around, ask who people are, where things are and when the first practice is.",
-          "grammar": "<p>Questions that ask for information start with a question word. You already know <i>mis</i> from <i>Mis teie nimi on?</i> and <i>kust</i> from <i>Kust sa pärit oled?</i> Here are the rest for now:</p><table><tr><td><b>kes</b></td><td>who</td><td><i>Kes see on?</i></td></tr><tr><td><b>mis</b></td><td>what</td><td><i>Mis see on?</i></td></tr><tr><td><b>kus</b></td><td>where</td><td><i>Kus on tualett?</i></td></tr><tr><td><b>kust</b></td><td>where from</td><td><i>Kust sa pärit oled?</i></td></tr><tr><td><b>millal</b></td><td>when</td><td><i>Millal on eksam?</i></td></tr><tr><td><b>kuidas</b></td><td>how</td><td><i>Kuidas läheb?</i></td></tr></table><p>A question word never needs <i>kas</i> as well. Pick one or the other.</p><p>Age is asked just like in English: <i>Kui vana sa oled?</i>, literally how old are you. <i>kui</i> means how, before a describing word.</p><p><b>Word order.</b> The question word comes first, and usually the verb comes straight after it: <i>Kus on tualett?</i> With a short pronoun (<i>ma</i>, <i>sa</i>, <i>ta</i>, <i>su</i>) the pronoun often slips in first and the verb goes to the end: <i>Kus sa oled?</i>, <i>Mis su nimi on?</i> Learn both patterns as you meet them.</p><p>The answer is an ordinary sentence. Here Estonian has one firm rule: <b>the verb is the second part of the sentence</b>. Usually the person or thing comes first: <i>Eksam on homme</i>, the exam is tomorrow. If you start with something else, such as <i>homme</i> (tomorrow) or <i>täna</i> (today), the verb still stays in second place and the rest moves behind it: <i>Homme on eksam</i>. Never <i>Homme eksam on</i>. English does this only in a few set phrases, such as <i>here comes the bus</i>.</p>",
+          "situation": "Your first day on campus. You ask who people are, where the library is and when the lecture is.",
+          "grammar": "<p>Questions that ask for information start with a question word. You already know <i>mis</i> from <i>Mis teie nimi on?</i> and <i>kust</i> from <i>Kust sa pärit oled?</i> Here are the rest for now:</p><table><tr><td><b>kes</b></td><td>who</td><td><i>Kes see on?</i></td></tr><tr><td><b>mis</b></td><td>what</td><td><i>Mis see on?</i></td></tr><tr><td><b>kus</b></td><td>where</td><td><i>Kus on tualett?</i></td></tr><tr><td><b>kust</b></td><td>where from</td><td><i>Kust sa pärit oled?</i></td></tr><tr><td><b>millal</b></td><td>when</td><td><i>Millal on loeng?</i></td></tr><tr><td><b>kuidas</b></td><td>how</td><td><i>Kuidas läheb?</i></td></tr></table><p>A question word never needs <i>kas</i> as well. Pick one or the other.</p><p>Age is asked just like in English: <i>Kui vana sa oled?</i>, literally how old are you. <i>kui</i> means how, before a describing word.</p><p><b>Word order.</b> The question word comes first, and usually the verb comes straight after it: <i>Kus on tualett?</i> With a short pronoun (<i>ma</i>, <i>sa</i>, <i>ta</i>, <i>su</i>) the pronoun often slips in first and the verb goes to the end: <i>Kus sa oled?</i>, <i>Mis su nimi on?</i> Learn both patterns as you meet them.</p><p>The answer is an ordinary sentence. Here Estonian has one firm rule: <b>the verb is the second part of the sentence</b>. Usually the person or thing comes first: <i>Loeng on homme</i>, the lecture is tomorrow. If you start with something else, such as <i>homme</i> (tomorrow) or <i>täna</i> (today), the verb still stays in second place and the rest moves behind it: <i>Homme on loeng</i>. Never <i>Homme loeng on</i>. English does this only in a few set phrases, such as <i>here comes the bus</i>.</p>",
           "sound": {
             "note": "<p>Several question words are short, one-syllable words, and length matters around them. <i>kus</i> (where) has a short <i>u</i>; stretch it and you say <i>kuus</i>, six. The same goes for the pronoun <i>te</i> and the word <i>tee</i> (tea, or road). Each pair below differs only in length.</p>",
             "pairs": [
@@ -2338,6 +2338,25 @@ export const content = {
                 "olema",
                 "mina",
                 "kolleeg"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c03-2-10",
+              "et": "See on minu toakaaslane Jonas.",
+              "en": "That's my roommate Jonas.",
+              "note": "Forms: toakaaslane, toakaaslase, toakaaslast.",
+              "cloze": "toakaaslane",
+              "hint": "roommate",
+              "tags": [
+                "t:home",
+                "g:olema-present"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "mina",
+                "toakaaslane"
               ]
             },
             {
@@ -2371,6 +2390,24 @@ export const content = {
                 "see",
                 "olema",
                 "sõnaraamat"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c03-2-11",
+              "et": "See on raamatukogu.",
+              "en": "It's the library.",
+              "note": "Forms: raamatukogu, raamatukogu, raamatukogu.",
+              "cloze": "raamatukogu",
+              "hint": "library",
+              "tags": [
+                "t:work-study",
+                "g:olema-present"
+              ],
+              "words": [
+                "see",
+                "olema",
+                "raamatukogu"
               ]
             },
             {
@@ -2460,6 +2497,25 @@ export const content = {
                 "millal",
                 "olema",
                 "eksam"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c03-2-12",
+              "et": "Millal on loeng?",
+              "en": "When is the lecture?",
+              "note": "Forms: loeng, loengu, loengut.",
+              "cloze": "Millal",
+              "hint": "when",
+              "tags": [
+                "g:questions",
+                "g:word-order-v2",
+                "t:work-study"
+              ],
+              "words": [
+                "millal",
+                "olema",
+                "loeng"
               ]
             },
             {
@@ -2477,13 +2533,31 @@ export const content = {
                 "eksam",
                 "olema",
                 "homme"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c03-2-13",
+              "et": "Loeng on homme.",
+              "en": "The lecture is tomorrow.",
+              "cloze": "homme",
+              "hint": "tomorrow",
+              "tags": [
+                "g:word-order-v2",
+                "g:olema-present",
+                "t:work-study"
+              ],
+              "words": [
+                "loeng",
+                "olema",
+                "homme"
               ]
             },
             {
               "id": "c03-2-09",
               "et": "Homme on eksam.",
               "en": "Tomorrow there's an exam.",
-              "note": "homme comes first, so on stays second and eksam moves behind it.",
+              "note": "homme comes first, so on stays second and eksam moves behind it. Forms: eksam, eksami, eksamit.",
               "strict": true,
               "cloze": "on",
               "hint": "is",
@@ -2539,15 +2613,15 @@ export const content = {
             }
           ],
           "shadow": [
-            "Kes see on? See on minu kolleeg Ahmed.",
+            "Kes see on? See on minu toakaaslane Jonas.",
             "Kus on tualett? Tualett on seal.",
-            "Millal on eksam? Homme on eksam."
+            "Millal on loeng? Loeng on homme."
           ]
         },
         {
           "id": "u03-3",
           "title": "Numbers, age and class questions",
-          "situation": "The organizer fills out your sign-up form: phone number, age, and a check that everything is right.",
+          "situation": "At the dorm office you fill out a form: phone number, room number, and a check that everything is right.",
           "grammar": "<p>The numbers up to ten are enough for a phone number:</p><table><tr><td>0 <i>null</i></td><td>1 <i>üks</i></td><td>2 <i>kaks</i></td><td>3 <i>kolm</i></td></tr><tr><td>4 <i>neli</i></td><td>5 <i>viis</i></td><td>6 <i>kuus</i></td><td>7 <i>seitse</i></td></tr><tr><td>8 <i>kaheksa</i></td><td>9 <i>üheksa</i></td><td>10 <i>kümme</i></td><td></td></tr></table><p>Give a phone number one digit at a time: <i>viis kaks null …</i>. Estonian cell phone numbers usually start with 5. The question is <i>Mis su telefoninumber on?</i>, with the verb at the end as in <i>Mis su nimi on?</i> Politely: <i>Mis teie telefoninumber on?</i></p><p>Age is asked just like in English: <i>Kui vana sa oled?</i>, literally how old are you. The answer can be the bare number, or the number plus <i>aastat vana</i>, years old: <i>Ta on kuus aastat vana.</i> Take <i>aastat vana</i> as a chunk. Numbers above ten come in unit 6.</p><p>A few questions keep a class or a form moving. All of them follow the pattern from lesson 1: <i>Kas see on õige?</i> (is this right?), <i>Kas kõik on selge?</i> (is everything clear?). The opposite of <i>õige</i> is <i>vale</i>, wrong. To ask for a word, say <i>Kuidas see eesti keeles on?</i>, literally how is that in Estonian.</p>",
           "sound": {
             "note": "<p>Two numbers start with <b>ü</b>: <i>üks</i> and <i>üheksa</i>. Say <i>ee</i> as in <i>see</i> and round your lips as for <i>oo</i>. If the lips round but the tongue slides back, you get <b>u</b>, and a different word. Each pair below differs only in <b>ü</b> against <b>u</b>.</p><p>Stress stays on the first syllable, even in longer numbers: <i>KA-hek-sa</i>, <i>Ü-hek-sa</i>, <i>SEIT-se</i>.</p>",
@@ -2619,6 +2693,31 @@ export const content = {
                 "väga",
                 "lahke",
                 "kolleeg"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c03-3-13",
+              "et": "Mul on üks väga lahke toakaaslane.",
+              "en": "I have one very kind roommate.",
+              "note": "A chunk. mul on = I have; having is explained in unit 9.",
+              "alt": [
+                "Minul on üks väga lahke toakaaslane."
+              ],
+              "cloze": "üks",
+              "hint": "one",
+              "tags": [
+                "t:numbers-prices",
+                "t:home",
+                "g:olema-present"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "üks",
+                "väga",
+                "lahke",
+                "toakaaslane"
               ]
             },
             {
@@ -2655,6 +2754,30 @@ export const content = {
               ],
               "words": [
                 "mina",
+                "olema",
+                "number",
+                "kolm"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c03-3-14",
+              "et": "Minu tuba on number kolm.",
+              "en": "My room is number three.",
+              "note": "Forms: tuba, toa, tuba; number, numbri, numbrit.",
+              "alt": [
+                "Mu tuba on number kolm."
+              ],
+              "cloze": "kolm",
+              "hint": "three",
+              "tags": [
+                "t:numbers-prices",
+                "t:home",
+                "g:olema-present"
+              ],
+              "words": [
+                "mina",
+                "tuba",
                 "olema",
                 "number",
                 "kolm"
@@ -2904,15 +3027,15 @@ export const content = {
       ],
       "dialogue": {
         "id": "u03-dialogue",
-        "title": "Signing up at the club",
+        "title": "At the dorm office",
         "lines": [
           {
             "who": "Kadri",
-            "et": "Tere! Kas te olete Daniel?",
-            "en": "Hello! Are you Daniel?"
+            "et": "Tere! Kas te olete Jonas?",
+            "en": "Hello! Are you Jonas?"
           },
           {
-            "who": "Daniel",
+            "who": "Jonas",
             "et": "Jah, olen. Tere!",
             "en": "Yes, I am. Hello!"
           },
@@ -2922,9 +3045,9 @@ export const content = {
             "en": "I'm Kadri. What's your last name?"
           },
           {
-            "who": "Daniel",
-            "et": "Okafor.",
-            "en": "Okafor."
+            "who": "Jonas",
+            "et": "Weber.",
+            "en": "Weber."
           },
           {
             "who": "Kadri",
@@ -2932,9 +3055,9 @@ export const content = {
             "en": "Where are you from?"
           },
           {
-            "who": "Daniel",
-            "et": "Ma olen pärit Nigeeriast.",
-            "en": "I'm from Nigeria."
+            "who": "Jonas",
+            "et": "Ma olen pärit Saksamaalt.",
+            "en": "I'm from Germany."
           },
           {
             "who": "Kadri",
@@ -2942,9 +3065,9 @@ export const content = {
             "en": "Are you a student?"
           },
           {
-            "who": "Daniel",
-            "et": "Ei, ma olen arst.",
-            "en": "No, I'm a doctor."
+            "who": "Jonas",
+            "et": "Jah, ma olen vahetusüliõpilane.",
+            "en": "Yes, I'm an exchange student."
           },
           {
             "who": "Kadri",
@@ -2952,7 +3075,7 @@ export const content = {
             "en": "What's your phone number?"
           },
           {
-            "who": "Daniel",
+            "who": "Jonas",
             "et": "Viis kolm kaks üks null neli kaheksa.",
             "en": "Five three two one zero four eight."
           },
@@ -2962,7 +3085,7 @@ export const content = {
             "en": "Sorry, once more, please."
           },
           {
-            "who": "Daniel",
+            "who": "Jonas",
             "et": "Viis kolm kaks üks null neli kaheksa.",
             "en": "Five three two one zero four eight."
           },
@@ -2972,42 +3095,42 @@ export const content = {
             "en": "Thanks! Is this right?"
           },
           {
-            "who": "Daniel",
-            "et": "Jah, see on õige. Millal on trenn?",
-            "en": "Yes, that's right. When is practice?"
+            "who": "Jonas",
+            "et": "Jah, see on õige. Kus on köök?",
+            "en": "Yes, that's right. Where is the kitchen?"
           },
           {
             "who": "Kadri",
-            "et": "Homme on trenn. Kas kõik on selge?",
-            "en": "Practice is tomorrow. Is everything clear?"
+            "et": "Köök on seal. Kas kõik on selge?",
+            "en": "The kitchen is over there. Is everything clear?"
           },
           {
-            "who": "Daniel",
+            "who": "Jonas",
             "et": "Jah, kõik on selge. Aitäh!",
             "en": "Yes, everything is clear. Thanks!"
           }
         ],
         "questions": [
           {
-            "q": "Where is Daniel from?",
+            "q": "Where is Jonas from?",
             "options": [
               "Spain",
-              "Nigeria",
+              "Germany",
               "Estonia"
             ],
             "answer": 1
           },
           {
-            "q": "What does Daniel do?",
+            "q": "What does Jonas say about himself?",
             "options": [
-              "He's a student",
               "He's a teacher",
-              "He's a doctor"
+              "He's a doctor",
+              "He's an exchange student"
             ],
             "answer": 2
           },
           {
-            "q": "What does Kadri ask Daniel to say again?",
+            "q": "What does Kadri ask Jonas to say again?",
             "options": [
               "His last name",
               "His phone number",
@@ -3016,10 +3139,10 @@ export const content = {
             "answer": 1
           },
           {
-            "q": "When is practice?",
+            "q": "Where is the kitchen?",
             "options": [
-              "Today",
-              "Tomorrow"
+              "Here",
+              "Over there"
             ],
             "answer": 1
           }
@@ -8452,7 +8575,7 @@ export const content = {
               "id": "c09-1-15",
               "et": "Sõnaraamat on elutoas laual.",
               "en": "The dictionary is on the table in the living room.",
-              "note": "Two places in a row: in the room takes -s, on the table takes -l.",
+              "note": "Two places in a row: in the room takes -s, on the table takes -l. Forms: sõnaraamat, sõnaraamatu, sõnaraamatut.",
               "strict": true,
               "cloze": "laual",
               "hint": "on the table",
@@ -11069,7 +11192,7 @@ export const content = {
               "id": "c11-1-20",
               "et": "Kas sa tunned minu kolleegi?",
               "en": "Do you know my colleague? (to a friend)",
-              "note": "tundma = to know a person. It takes the partitive: kolleeg, kolleegi.",
+              "note": "tundma = to know a person. It takes the partitive: kolleeg, kolleegi. Forms: kolleeg, kolleegi, kolleegi.",
               "cloze": "tunned",
               "hint": "know (a person)",
               "tags": [
@@ -13674,7 +13797,6 @@ export const audio = {
   "Eile töötasin ma kodus ja õhtul vaatasime filmi.": "/audio/23e8181bf822.m4a",
   "Eile töötasin ma kodus.": "/audio/b0d3e7a92414.m4a",
   "Eile õhtul vaatasime filmi.": "/audio/e72989991501.m4a",
-  "Eksam on homme.": "/audio/16a609f5cd20.m4a",
   "Ema on köögis ja lapsed on elutoas.": "/audio/310552187f51.m4a",
   "Ema on köögis.": "/audio/71ff10f5362c.m4a",
   "Ema on turul.": "/audio/6ae946c2825d.m4a",
@@ -13782,7 +13904,7 @@ export const audio = {
   "Kes on inglane ja kes on šotlane?": "/audio/30253e18909a.m4a",
   "Kes on number neli?": "/audio/17633429133c.m4a",
   "Kes see on?": "/audio/31a849b12453.m4a",
-  "Kes see on? See on minu kolleeg Ahmed.": "/audio/2c80dacbdac6.m4a",
+  "Kes see on? See on minu toakaaslane Jonas.": "/audio/b6849f0e27c4.m4a",
   "Kilo suhkrut, palun.": "/audio/7e07121ead62.m4a",
   "Kirjuta mulle!": "/audio/5bc7d5cb91ea.m4a",
   "Kohtumiseni!": "/audio/c9380a406e13.m4a",
@@ -13833,6 +13955,7 @@ export const audio = {
   "Laupäev ja pühapäev on vabad päevad.": "/audio/1b00f69ebb5d.m4a",
   "Laupäeval lähen ma turule.": "/audio/bd113e58ccf6.m4a",
   "Laupäeval läksime me randa.": "/audio/b9d5ee8f1f66.m4a",
+  "Loeng on homme.": "/audio/82be5341b1a8.m4a",
   "Ma armastan sind.": "/audio/4f24c0c6212c.m4a",
   "Ma armastan šokolaadi!": "/audio/696244740715.m4a",
   "Ma ei joo kohvi.": "/audio/ef0eda040700.m4a",
@@ -13960,8 +14083,8 @@ export const audio = {
   "Mida te õpite?": "/audio/ef053266459e.m4a",
   "Millal kontsert algab?": "/audio/5670f4e2cad8.m4a",
   "Millal kontsert algab? Kontsert algab kell seitse.": "/audio/2f166e853a2c.m4a",
-  "Millal on eksam?": "/audio/10125d3d220b.m4a",
-  "Millal on eksam? Homme on eksam.": "/audio/b0e41d5dea51.m4a",
+  "Millal on loeng?": "/audio/22883055595c.m4a",
+  "Millal on loeng? Loeng on homme.": "/audio/32f1025be9f3.m4a",
   "Millal su sünnipäev on?": "/audio/ee59ac3e6434.m4a",
   "Mina olen Tom ja tema on Kai.": "/audio/c01203b237e9.m4a",
   "Mina olen prantslane, aga tema on itaallane.": "/audio/350ff4e7bc5f.m4a",
@@ -13976,6 +14099,7 @@ export const audio = {
   "Minu sõber tuleb ülehomme Nigeeriast külla.": "/audio/4d7aa894affd.m4a",
   "Minu sünnipäev on kolmandal märtsil.": "/audio/639d1ea07372.m4a",
   "Minu telefon on vana.": "/audio/7faaa55ede74.m4a",
+  "Minu tuba on number kolm.": "/audio/897913d9792b.m4a",
   "Minu vend tuli eile Kanadast.": "/audio/da1692d15ffd.m4a",
   "Minu venna nimi on Jaan.": "/audio/958313366a82.m4a",
   "Minu õe sünnipäev on kahekümnendal juulil.": "/audio/fd192bfefa08.m4a",
@@ -14019,7 +14143,6 @@ export const audio = {
   "Mul on külm ja mul on nälg.": "/audio/a3401eccb2da.m4a",
   "Mul on külm.": "/audio/ab7dcc49be64.m4a",
   "Mul on küsimus.": "/audio/c651600520e5.m4a",
-  "Mul on number kolm.": "/audio/15a467028025.m4a",
   "Mul on nälg.": "/audio/73e5e9e124a4.m4a",
   "Mul on paha olla.": "/audio/0b211c2ba2dc.m4a",
   "Mul on palavik ja kõht valutab.": "/audio/17d347042b5e.m4a",
@@ -14029,7 +14152,7 @@ export const audio = {
   "Mul on vend ja õde.": "/audio/27e2282138ba.m4a",
   "Mul on väga kahju.": "/audio/b60a28d1d571.m4a",
   "Mul on väga kahju. Paranemist!": "/audio/329d420be99a.m4a",
-  "Mul on üks väga lahke kolleeg.": "/audio/6da1a15aac21.m4a",
+  "Mul on üks väga lahke toakaaslane.": "/audio/b425b4eb1182.m4a",
   "Mul pole aega.": "/audio/ac367f2fd6ac.m4a",
   "Mul valutab kõht.": "/audio/be6c5fcfde09.m4a",
   "Mul valutab pea.": "/audio/71ca9ec2fb75.m4a",
@@ -14113,16 +14236,16 @@ export const audio = {
   "See on kott. Need on kotid.": "/audio/e2076db4b43c.m4a",
   "See on liiga kallis.": "/audio/14fefd9ba1ec.m4a",
   "See on minu esimene talv Eestis.": "/audio/5a84ea484690.m4a",
-  "See on minu kolleeg Ahmed.": "/audio/9972b42e7200.m4a",
   "See on minu oma.": "/audio/48d9b95953c2.m4a",
   "See on minu raamat.": "/audio/f05bcba3d2ae.m4a",
   "See on minu sõbra korter.": "/audio/6675980d757e.m4a",
+  "See on minu toakaaslane Jonas.": "/audio/ee7c76ac756d.m4a",
   "See on minu õpetaja.": "/audio/e043eee1f52e.m4a",
   "See on odav, ainult üks euro.": "/audio/d6b524336797.m4a",
   "See on odav.": "/audio/ee91f9072055.m4a",
+  "See on raamatukogu.": "/audio/236959d6f4f3.m4a",
   "See on siin lähedal.": "/audio/6440e4c903d4.m4a",
   "See on sinine.": "/audio/e917a9aa4687.m4a",
-  "See on sõnaraamat.": "/audio/76f8c66bb137.m4a",
   "See on väike, aga hea.": "/audio/d0a2e297d43c.m4a",
   "Selge, tulge sisse!": "/audio/a1b70e00b44a.m4a",
   "Siin on soe ja päike paistab.": "/audio/c57e3dd58f34.m4a",
@@ -14424,21 +14547,21 @@ export const dialogueAudio = {
     "/audio/9e973284534e.m4a"
   ],
   "u03-dialogue": [
-    "/audio/b00dd7182e59.m4a",
+    "/audio/19fbf1e6952d.m4a",
     "/audio/127546ded4d9.m4a",
     "/audio/9c9ce346887a.m4a",
-    "/audio/78c13eb94d78.m4a",
+    "/audio/b6bf70034e2a.m4a",
     "/audio/c5d3daac90b8.m4a",
-    "/audio/9f2f1e5d4b54.m4a",
+    "/audio/8a1c6dc3a147.m4a",
     "/audio/f6ef749db1fe.m4a",
-    "/audio/290c66580c71.m4a",
+    "/audio/b2a92d3597b3.m4a",
     "/audio/faea6863031d.m4a",
     "/audio/64711f36cf0f.m4a",
     "/audio/ab3d6ea1811f.m4a",
     "/audio/64711f36cf0f.m4a",
     "/audio/f47fb279e67b.m4a",
-    "/audio/76efacbcef29.m4a",
-    "/audio/394f0525351c.m4a",
+    "/audio/995c73446193.m4a",
+    "/audio/a1696320b40b.m4a",
     "/audio/948d971b835c.m4a"
   ],
   "u04-dialogue": [
