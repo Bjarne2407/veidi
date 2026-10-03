@@ -19,12 +19,14 @@ const DIALOGUE_DONE = { "u01-dialogue": { day: "2026-09-25", score: 1, of: 1 } }
 // u01-w0 to u01-w4 are t:people, the u02 items t:food.
 const PEOPLE = ["u01-w0", "u01-w1", "u01-w2", "u01-w3", "u01-w4"];
 
+// No review time, so no card here is the one just shown (step 3's rule has its own tests).
 const learning = (dueAtMs: number, reps: number): CardState =>
   card({
     state: "learning",
     step: reps ? 1 : 0,
     stabilityDays: null,
     difficulty: null,
+    lastReviewAtMs: null,
     dueAtMs,
     reps,
   });

@@ -132,6 +132,14 @@ function learningDueBy(all: readonly Entry[], limitMs: number, session: Session)
     .map(({ e }) => e);
 }
 
+// The card answered last. From the progress, not the session, so it holds
+// across "keep going" (plan 48).
+const justShown = (progress: ProgressState): string | undefined =>
+  Object.entries(progress.cards).reduce<[string | undefined, number]>(
+    (last, [id, { lastReviewAtMs: at }]) => (at !== null && at > last[1] ? [id, at] : last),
+    [undefined, -Infinity],
+  )[0];
+
 // Most-forgotten first; among the five weakest, avoid repeating the last topic.
 function pickReview(
   reviewsDue: readonly Entry[],
@@ -200,12 +208,9 @@ export function planNext(
   if (learningDue) return cardPlan(learningDue);
 
   const today = dayKey(nowMs, offsetMin);
-  const reviewsDue = all.filter(
-    (e) =>
-      e.card.state === "review" &&
-      e.card.dueAtMs !== null &&
-      dayKey(e.card.dueAtMs, offsetMin) <= today,
-  );
+  const isDueToday = ({ dueAtMs }: CardState): boolean =>
+    dueAtMs !== null && dayKey(dueAtMs, offsetMin) <= today;
+  const reviewsDue = all.filter((e) => e.card.state === "review" && isDueToday(e.card));
   // Never in an open session: its budget is Infinity.
   const reviewsHadTheirShare = elapsedMs >= REVIEW_SHARE_WITH_LESSON * session.budgetMs;
   if (next && (!reviewsDue.length || reviewsHadTheirShare)) return lessonPlan(next.lesson);
@@ -213,7 +218,9 @@ export function planNext(
   const review = pickReview(reviewsDue, session, nowMs, offsetMin);
   if (review) return cardPlan(review);
 
-  const soon = learningDueBy(all, nowMs + LEARN_AHEAD_MS, session)[0];
+  // Learn-ahead never repeats the card just shown; a card due now may follow itself.
+  const last = justShown(progress);
+  const soon = learningDueBy(all, nowMs + LEARN_AHEAD_MS, session).find((e) => e.id !== last);
   if (soon) return cardPlan(soon);
 
   return planLast(content, progress, session, nowMs, offsetMin, all);
@@ -377,12 +384,8 @@ function soundDrillFor(
     .filter((t) => !session.soundDone.has(t) && (!only || only.has(t)))
     .sort((a, b) => accuracy(a) - accuracy(b))[0];
   if (tag === undefined) return null;
-  const seen = new Set<string>();
-  const pairs = soundPairs(content, progress, tag).filter((p) => {
-    const key = p.words.map((w) => w.et).join("|");
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  const key = (p: SoundPair): string => p.words.map((w) => w.et).join("|");
+  const found = soundPairs(content, progress, tag);
+  const pairs = found.filter((p, n) => found.findIndex((q) => key(q) === key(p)) === n);
   return { kind: "sound", tag, pairs };
 }
