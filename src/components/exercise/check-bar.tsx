@@ -16,7 +16,7 @@ export function CheckBar({ inputRef, disabled, onCheck }: CheckBarProps) {
     <>
       <div
         role="presentation"
-        className="grid gap-2 px-3 py-2 md:flex md:items-center md:justify-between md:px-0"
+        className="grid gap-2 px-4 py-2 md:flex md:items-center md:justify-between md:px-0"
         // A disabled button has pointer-events none, so the press lands here. Either way the field keeps focus.
         onMouseDown={(e) => {
           e.preventDefault();
@@ -30,7 +30,7 @@ export function CheckBar({ inputRef, disabled, onCheck }: CheckBarProps) {
           full
           disabled={disabled}
           onClick={onCheck}
-          className="md:w-auto md:min-w-40"
+          className="md:ml-auto md:w-auto md:min-w-40"
         >
           Check
         </Button>

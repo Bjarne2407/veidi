@@ -34,6 +34,11 @@ describe("check bar", () => {
     expect(field.value).toBe("õ");
   });
 
+  it("keeps Check on the right when the letter bar is hidden", () => {
+    setup();
+    expect(screen.getByRole("button", { name: "Check" }).classList).toContain("md:ml-auto");
+  });
+
   it("keeps Check outside the hidden wrapper", () => {
     const { onCheck } = setup();
     const check = screen.getByRole("button", { name: "Check" });
@@ -52,7 +57,10 @@ describe("check bar focus", () => {
         <CheckBar inputRef={inputRef} disabled onCheck={vi.fn()} />
       </>,
     );
+    inputRef.current?.focus();
+    expect(document.activeElement).toBe(inputRef.current);
     const notPrevented = fireEvent.mouseDown(screen.getByRole("button", { name: "Check" }));
     expect(notPrevented).toBe(false);
+    expect(document.activeElement).toBe(inputRef.current);
   });
 });
