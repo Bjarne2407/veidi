@@ -28,4 +28,20 @@ describe("SegmentedControl", () => {
     fireEvent.click(screen.getByRole("button", { name: "Answers" }));
     expect(onChange).toHaveBeenCalledWith("answers");
   });
+
+  it("renders links with aria-current when given hrefs", () => {
+    render(
+      <SegmentedControl
+        options={options}
+        value="people"
+        hrefs={{ answers: "/x", people: "/x?range=all" }}
+      />,
+    );
+    const people = screen.getByRole("link", { name: "People" });
+    expect(people.getAttribute("href")).toBe("/x?range=all");
+    expect(people.getAttribute("aria-current")).toBe("true");
+    expect(screen.getByRole("link", { name: "Answers" }).getAttribute("aria-current")).toBeNull();
+    expect(people.className).toContain("before:-inset-y-1.5");
+    expect(screen.queryByRole("button")).toBeNull();
+  });
 });

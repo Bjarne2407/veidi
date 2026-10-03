@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { lessonRows, percent, phraseRows } from "./shape";
+import { lessonRows, parseRange, percent, phraseRows } from "./shape";
 
 const list = {
   units: [
@@ -46,21 +46,31 @@ describe("lessonRows", () => {
 });
 
 describe("phraseRows", () => {
-  it("rounds the rate and falls back to the raw id", () => {
+  it("rounds the rate, labels the lesson and leaves the text out for an item that left", () => {
     const rows = phraseRows(
       [
         { itemId: "a", attempts: 3 * 3, wrong: 2, openReports: 0 },
         { itemId: "gone", attempts: 5, wrong: 5, openReports: 0 },
       ],
-      new Map([["a", "Tere"]]),
+      new Map([["a", { et: "Tere", en: "Hello", unit: 2, lessonPosition: 3 }]]),
     );
-    expect(rows.map((r) => [r.phrase, r.rate])).toEqual([
-      ["Tere", 22],
-      ["gone", 100],
+    expect(rows.map((r) => [r.et, r.en, r.lesson, r.rate])).toEqual([
+      ["Tere", "Hello", "2.3", 22],
+      [null, null, null, 100],
     ]);
   });
 
   it("returns 0 for a zero whole", () => {
     expect(percent(0, 0)).toBe(0);
+  });
+});
+
+describe("parseRange", () => {
+  it("reads all and falls back to 30 days for anything else", () => {
+    expect(parseRange("all")).toBe("all");
+    expect(parseRange("30d")).toBe("30d");
+    expect(parseRange("week")).toBe("30d");
+    expect(parseRange(["all", "all"])).toBe("30d");
+    expect(parseRange(undefined)).toBe("30d");
   });
 });
