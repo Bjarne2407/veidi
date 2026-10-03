@@ -73,7 +73,7 @@ graph LR
   P44[44 lesson-intro] & P49 --> P50[50 first-lesson] --> P51[51 lesson-or-review]
   P45 --> P52[52 quiet-e2e]
   P53[53 sound-reliability] -. merges before .-> P54[54 check-under-the-field]
-  P51 --> P57[57 unit-tests, after the contract PR] --> P58[58 unit-test-screens] --> P59[59 listening-off-and-dont-know]
+  P51 --> P57[57 unit-tests, after the contract PR] --> P58[58 unit-test-screens with 59 listening-off-and-dont-know, stacked on 57]
   P28 --> P32[32 mail-cap]
   C8[C8 verbatim gaps]
   P29[29 learning-design] --> C9[C9 content refactor]
@@ -153,8 +153,8 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 55 | [erasmus-content](55-erasmus-content.md) | nothing; 55a first, then one PR per unit in unit order | content |
 | 56 | [page-cache](56-page-cache.md) | 51 (Bjarne, 2026-10-03: after the learner plans; Workers Paid keeps the site up) | server |
 | 57 | [unit-tests](57-unit-tests.md) | 51, the contract PR (`test` event, `tests` in progress) | domain |
-| 58 | [unit-test-screens](58-unit-test-screens.md) | 57 | ui |
-| 59 | [listening-off-and-dont-know](59-listening-off-and-dont-know.md) | 58 | domain + ui |
+| 58 | [unit-test-screens](58-unit-test-screens.md), includes 59 | 57 (stacked on its steps 1 to 4, see its Order) | domain + ui |
+| 59 | [listening-off-and-dont-know](59-listening-off-and-dont-know.md) | built inside 58 | domain + ui |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan

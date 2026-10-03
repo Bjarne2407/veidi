@@ -1,6 +1,6 @@
 # 59 listening-off-and-dont-know
 
-Wave 16 · depends on 58 (merged) · lane `domain + ui` · branch `pr/59-listening-off-and-dont-know` · coder `sonnet`
+Wave 15 · built inside plan 58 (Bjarne, 2026-10-03): no branch, worktree or PR of its own. Plan 58's Order and Owns say when and where each step below runs.
 
 ## Goal
 
