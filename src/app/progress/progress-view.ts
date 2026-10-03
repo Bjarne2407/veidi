@@ -104,19 +104,24 @@ function unitViews(content: Content, progress: ProgressState): UnitView[] {
   let active: number | null = null;
   return content.units.map((u) => {
     const status = unitStatus(content, progress, u.unit);
-    if (status.solid) return { number: u.unit, name: u.title, state: "done" };
-    const started = u.lessons.some((l) => progress.lessons[l.id] !== undefined);
+    const lessons = u.lessons.map((l) => ({
+      id: l.id,
+      title: l.title,
+      learned: progress.lessons[l.id] !== undefined,
+    }));
+    if (status.solid) return { number: u.unit, name: u.title, state: "done", lessons };
+    const started = lessons.some((l) => l.learned);
     if (active === null || started) {
       active = u.unit;
       const pct = status.items ? (status.ready / status.items) * PERCENT : 0;
       const petals = Math.min(PETALS, Math.max(1, Math.round((pct / PERCENT) * PETALS)));
-      return { number: u.unit, name: u.title, state: "active", steadyPct: pct, petals };
+      return { number: u.unit, name: u.title, state: "active", steadyPct: pct, petals, lessons };
     }
     const hint =
       u.unit === active + 1 && u.unit > EARLY_UNITS
         ? `Opens when unit ${String(active)} is 70% steady`
         : `Opens after unit ${String(u.unit - 1)}`;
-    return { number: u.unit, name: u.title, state: "locked", unlockHint: hint };
+    return { number: u.unit, name: u.title, state: "locked", unlockHint: hint, lessons };
   });
 }
 

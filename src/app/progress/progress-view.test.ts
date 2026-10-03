@@ -124,3 +124,31 @@ describe("progressView", () => {
     expect(view.units[0]?.state).toBe("active");
   });
 });
+
+describe("progressView lessons", () => {
+  it("gives each unit its lessons in content order with id and title", () => {
+    const view = progressView(CONTENT, emptyState(), NOW, 0);
+    expect(view.units).toHaveLength(CONTENT.units.length);
+    view.units.forEach((u, i) => {
+      const lessons = CONTENT.units[i]?.lessons ?? [];
+      expect(u.lessons.map((l) => [l.id, l.title])).toEqual(lessons.map((l) => [l.id, l.title]));
+    });
+  });
+
+  it("marks an introduced lesson learned and the others not", () => {
+    const unit = progressView(CONTENT, withLesson([]), NOW, 0).units[0];
+    expect(unit?.lessons.map((l) => [l.id, l.learned])).toEqual(
+      CONTENT.units[0]?.lessons.map((l, i) => [l.id, i === 0]),
+    );
+  });
+
+  it("lists a locked unit's lessons, none of them learned", () => {
+    const units = progressView(CONTENT, withLesson([]), NOW, 0).units;
+    const locked = units.filter((u) => u.state === "locked");
+    expect(locked.length).toBeGreaterThan(0);
+    for (const u of locked) {
+      expect(u.lessons.length).toBeGreaterThan(0);
+      expect(u.lessons.every((l) => !l.learned)).toBe(true);
+    }
+  });
+});

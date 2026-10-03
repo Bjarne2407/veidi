@@ -25,9 +25,11 @@ const FOOTER_LINK =
   "text-ink-3 decoration-rule inline-flex min-h-11 items-center p-1 text-xs underline underline-offset-3 " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-/** Round 5 screen 11 and its day-one empty state. Plain view-model in, no logic. */
+/** Round 5 screen 11 and its day-one empty state, the unit list as round 8 draws it. */
 export function ProgressPage(props: ProgressPageProps) {
   const { streak } = props;
+  // The active unit opens at first; with more than one active, the first of them.
+  const openUnit = props.units.find((u) => u.state === "active")?.number;
   return (
     <div className="bg-paper text-ink flex min-h-dvh flex-col">
       <ProgressTopBar
@@ -52,7 +54,7 @@ export function ProgressPage(props: ProgressPageProps) {
           <h2 className="mt-2 mb-0 text-left text-base font-bold">Units</h2>
           <ul aria-label="Units" className="m-0 grid list-none gap-2 p-0">
             {props.units.map((u) => (
-              <UnitRow key={u.number} unit={u} />
+              <UnitRow key={u.number} unit={u} openAtFirst={u.number === openUnit} />
             ))}
           </ul>
         </div>
