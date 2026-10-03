@@ -5,7 +5,7 @@ import { type SubmitEvent, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
-import { sendAdminRequest } from "./send-admin-request";
+import { sendAdminRequest } from "../send-admin-request";
 
 const FIELD =
   "min-h-11 w-full rounded-md border-2 border-rule bg-transparent px-3.5 py-2 text-base text-ink outline-none focus:border-brand";

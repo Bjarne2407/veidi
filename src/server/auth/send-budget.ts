@@ -19,7 +19,7 @@ const BREVO_RESET_ZONE = "Europe/Paris";
 // Veidi's day starts this long before Brevo's.
 const RESET_LEAD_MS = 30 * 60 * 1000;
 
-const BUDGET_MAX = 270;
+export const BUDGET_MAX = 270;
 const NEW_ADDRESS_MAX = 150;
 // The counts at 50, 80 and 100 % of the budget. Each gets one log line a day,
 // and the 80 % one a mail to the operator.

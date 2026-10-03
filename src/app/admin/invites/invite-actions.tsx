@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
-import { sendAdminRequest } from "./send-admin-request";
+import { sendAdminRequest } from "../send-admin-request";
 
 export function InviteActions({ code, revoked }: { code: string; revoked: boolean }) {
   const router = useRouter();
