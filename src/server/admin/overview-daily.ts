@@ -25,6 +25,8 @@ interface DailyOverviewRow extends Record<string, unknown> {
 // people: distinct users with any event that day. right: `answer` events whose
 // data.result is ok or almost. wrong: result wrong. minutes: the day's `time` events'
 // data.ms summed, divided by 60000 and rounded to whole minutes in SQL (round half up).
+// Each slice counts at most one hour: ms is written by the learner and the contract does not
+// bound it, so one huge value must not overflow the sum.
 // `day` is formatted in SQL so it never passes through a JS Date.
 export async function dailyOverview(now: Date): Promise<DailyOverview[]> {
   const result = await db.execute<DailyOverviewRow>(sql`
@@ -36,7 +38,7 @@ export async function dailyOverview(now: Date): Promise<DailyOverview[]> {
           as right_count,
         (count(*) filter (where kind = 'answer' and data->>'result' = 'wrong'))::int
           as wrong_count,
-        coalesce(sum((data->>'ms')::numeric) filter (where kind = 'time'), 0) as ms
+        coalesce(sum(least((data->>'ms')::numeric, 3600000)) filter (where kind = 'time'), 0) as ms
       from event
       group by 1
     )

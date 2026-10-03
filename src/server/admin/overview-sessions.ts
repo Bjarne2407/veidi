@@ -25,9 +25,11 @@ export interface LatestSession {
 // starts (at - ms) at most 5 minutes after the slice before it ended (its at). A break of
 // exactly 5:00 stays one session. The per-event values (app day) are computed here, before
 // `today` is joined anywhere, so offset_min is never ambiguous.
+// Each slice counts at most one hour (3600000 ms): ms is written by the learner and the
+// contract does not bound it, so one huge value must not overflow the timestamp maths.
 // Columns: user_id, first_start, last_at, last_offset_min, last_day, ms.
 const SESSIONS = sql`slices as (
-    select user_id, id, at, offset_min, ${EVENT_DAY} as day, (data->>'ms')::bigint as ms
+    select user_id, id, at, offset_min, ${EVENT_DAY} as day, least((data->>'ms')::bigint, 3600000) as ms
     from event
     where kind = 'time'
   ), linked as (

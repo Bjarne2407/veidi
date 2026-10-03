@@ -107,4 +107,10 @@ describe("dailyOverview", () => {
     expect(rows.reduce((n, r) => n + r.right, 0)).toBe(5);
     expect(rows.reduce((n, r) => n + r.wrong, 0)).toBe(3);
   });
+
+  it("counts a huge time slice as one hour without overflowing", async () => {
+    await spent("a", local(0, 10), 200_000_000_000_000);
+    const rows = await dailyOverview(NOW);
+    expect(rows[29]?.minutes).toBe(60);
+  });
 });

@@ -264,3 +264,19 @@ describe("latestSessions", () => {
     expect(rows.map((r) => r.endedAt)).toEqual(["2026-03-09T09:03:00.000Z"]);
   });
 });
+
+describe("sessions with a huge time slice", () => {
+  beforeEach(async () => {
+    await resetDatabase();
+    await addUser("a");
+  });
+
+  it("counts the slice as one hour in latestSessions and practiceHours", async () => {
+    await slice("a", at(9, 0), 200_000_000_000_000);
+    const sessions = await latestSessions(NOW);
+    expect(sessions).toHaveLength(1);
+    expect(sessions[0]?.ms).toBe(3_600_000);
+    const hours = await practiceHours(NOW);
+    expect(hours).toEqual([{ weekday: 1, hour: 11, count: 1 }]);
+  });
+});
