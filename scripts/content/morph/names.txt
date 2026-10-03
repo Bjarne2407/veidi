@@ -2,6 +2,7 @@ Ahmed
 Aisha
 Emily
 Hana
+Jonas
 Lena
 Lucas
 Mateo
@@ -13,3 +14,4 @@ Pablo
 Pontu
 Priya
 Sam
+Weber
