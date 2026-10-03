@@ -84,4 +84,24 @@ describe("event queries", () => {
     expect(queries).toHaveLength(1);
     expect(queries[0]).toMatch(/^select /);
   });
+
+  it("stores a unit test event and reads it back as sent", async () => {
+    const test = {
+      id: uuidv7(),
+      at: Date.now() - 1000,
+      offsetMin: 180,
+      kind: "test",
+      ref: "unit",
+      data: {
+        unit: 1,
+        mode: "gate",
+        asked: ["u01-1-01", "u01-1-02"],
+        almost: [],
+        missed: ["u01-1-02"],
+      },
+    } satisfies PostEventsRequest["events"][number];
+
+    expect(await insertEvents("u1", [test])).toBe(1);
+    expect(await listEvents("u1")).toEqual([test]);
+  });
 });

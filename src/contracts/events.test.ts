@@ -112,11 +112,20 @@ describe("event schema", () => {
     expect(() => roundTrip(testData({ almost: ["u01-3-01"] }))).toThrow();
   });
 
-  it("rejects a test with no item or more than 20 asked, a unit below 1 or an unknown mode", () => {
+  it("rejects a test that repeats an item or has one both almost and missed", () => {
+    expect(() =>
+      roundTrip(testData({ asked: ["u01-1-01", "u01-1-01"], almost: [], missed: [] })),
+    ).toThrow();
+    expect(() => roundTrip(testData({ missed: ["d01-06", "d01-06"] }))).toThrow();
+    expect(() => roundTrip(testData({ almost: ["d01-06"], missed: ["d01-06"] }))).toThrow();
+  });
+
+  it("rejects a test with no item or more than 20 asked, a unit outside 1 to 99 or an unknown mode", () => {
     const many = Array.from({ length: 21 }, (_, i) => `u01-1-${String(i + 1).padStart(2, "0")}`);
     expect(() => roundTrip(testData({ asked: [], almost: [], missed: [] }))).toThrow();
     expect(() => roundTrip(testData({ asked: many, almost: [], missed: [] }))).toThrow();
     expect(() => roundTrip(testData({ unit: 0 }))).toThrow();
+    expect(() => roundTrip(testData({ unit: 100 }))).toThrow();
     expect(() => roundTrip(testData({ mode: "practice" }))).toThrow();
     expect(() => roundTrip({ ...samples[6], ref: "u01" })).toThrow();
   });
