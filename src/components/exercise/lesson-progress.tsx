@@ -3,6 +3,8 @@ interface LessonProgressProps {
   /** Zero-based index of the current screen. */
   index: number;
   total: number;
+  /** Show "New lesson" as the kicker on any screen (a group screen on its own). */
+  newLesson?: boolean;
 }
 
 /**
@@ -10,12 +12,16 @@ interface LessonProgressProps {
  * title is on the card), the count, and one segment per screen. Segments are ink, not brand, so
  * they don't read as a second session meter.
  */
-export function LessonProgress({ title, index, total }: LessonProgressProps) {
+export function LessonProgress({ title, index, total, newLesson = false }: LessonProgressProps) {
   const kicker = "text-ink-3 m-0 text-sm font-normal";
   return (
     <div className="grid gap-2 px-5 pt-2">
       <div className="text-ink-3 flex justify-between gap-3 text-sm">
-        {index === 0 ? <p className={kicker}>New lesson</p> : <h1 className={kicker}>{title}</h1>}
+        {index === 0 || newLesson ? (
+          <p className={kicker}>New lesson</p>
+        ) : (
+          <h1 className={kicker}>{title}</h1>
+        )}
         <span>
           {index + 1} of {total}
         </span>

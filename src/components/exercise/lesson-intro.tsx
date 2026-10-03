@@ -19,6 +19,8 @@ interface LessonIntroProps {
   onPractise: () => void;
   /** A control for the open phrase row, next to its Slow pill (the report button). */
   renderReport?: (item: Item) => ReactNode;
+  /** Shows this group of phrases alone, as one screen: "k of n" for its number among the lesson's groups. */
+  group?: { items: readonly Item[]; index: number; count: number };
 }
 
 /** The first ancestor that scrolls (the session's div), or null when the window does. */
@@ -77,12 +79,45 @@ function Pairs({
   );
 }
 
-export function LessonIntro({ lesson, audio, onPractise, renderReport }: LessonIntroProps) {
+function GroupScreen({
+  lesson,
+  group,
+  audio,
+  onPractise,
+  renderReport,
+}: LessonIntroProps & { group: NonNullable<LessonIntroProps["group"]> }) {
+  return (
+    <section aria-label="New lesson" className="flex flex-1 flex-col">
+      <LessonProgress title={lesson.title} index={group.index} total={group.count} newLesson />
+      <div className={`${CARD} mb-auto grid gap-5 px-4 py-6`}>
+        <h1 className="text-ink px-1 text-3xl leading-[1.05] font-bold tracking-tight">
+          {lesson.title}
+        </h1>
+        <PhraseList items={group.items} audio={audio} renderReport={renderReport} />
+      </div>
+      <LessonFooter
+        canGoBack={false}
+        isLast
+        onBack={noop}
+        onContinue={noop}
+        onPractise={onPractise}
+      />
+    </section>
+  );
+}
+
+const noop = () => undefined;
+
+export function LessonIntro(props: LessonIntroProps) {
+  return props.group ? <GroupScreen {...props} group={props.group} /> : <Cards {...props} />;
+}
+
+function Cards({ lesson, audio, onPractise, renderReport }: LessonIntroProps) {
   const screens = lessonCards(lesson);
   const [index, setIndex] = useState(0);
   // A ref callback also runs on the first mount, so it is passed only after a change of screen.
   const [moved, setMoved] = useState(false);
-  const screen = screens[index] ?? { kind: "phrases" as const };
+  const screen = screens[index];
   const go = (to: number) => {
     setIndex(to);
     setMoved(true);
@@ -92,7 +127,7 @@ export function LessonIntro({ lesson, audio, onPractise, renderReport }: LessonI
   return (
     <section aria-label="New lesson" className="flex flex-1 flex-col">
       <LessonProgress title={lesson.title} index={index} total={screens.length} />
-      {screen.kind === "note" ? (
+      {screen?.kind === "note" ? (
         <div key={index} ref={ref} tabIndex={-1} className={`${CARD} my-auto grid gap-5 px-5 py-6`}>
           {index === 0 ? (
             <h1 className="text-ink text-3xl leading-[1.05] font-bold tracking-tight">
@@ -107,7 +142,7 @@ export function LessonIntro({ lesson, audio, onPractise, renderReport }: LessonI
         </div>
       ) : (
         <div key={index} ref={ref} tabIndex={-1} className={`${CARD} mb-auto px-4 py-6`}>
-          <PhraseList items={lesson.items} audio={audio} renderReport={renderReport} />
+          <PhraseList items={screen?.items ?? []} audio={audio} renderReport={renderReport} />
         </div>
       )}
       <LessonFooter
