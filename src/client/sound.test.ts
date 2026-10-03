@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { nextAnswer, SCALE, tapNote, WRONG_NOTE } from "@/client/kannel-notes";
 import { createKannel, renderString } from "@/client/sound";
@@ -17,13 +17,29 @@ function seeded(): () => number {
 }
 
 /** A Web Audio fake that records which buffer each started source played. */
-function fakeAudio(state: AudioContextState = "suspended") {
-  const created: Float32Array[] = [];
+function fakeAudio(state: AudioContextState = "suspended", resumeMs = 0) {
   const started: { data: Float32Array | undefined; at: number; gain: number }[] = [];
-  const resume = vi.fn(() => Promise.resolve());
+  // Resumes at once by default; else after resumeMs, or never (Infinity), with the clock moved on.
+  const run = () => {
+    if (audio.state === "closed") return;
+    audio.state = "running";
+    if (resumeMs > 0) audio.currentTime = 2;
+  };
+  const resume = vi.fn(() => {
+    if (resumeMs === 0) {
+      run();
+      return Promise.resolve();
+    }
+    if (resumeMs === Infinity) return new Promise<void>(() => undefined);
+    return new Promise<void>((done) => {
+      setTimeout(() => {
+        run();
+        done();
+      }, resumeMs);
+    });
+  });
   const createBuffer = vi.fn((_channels: number, length: number) => {
     const data = new Float32Array(length);
-    created.push(data);
     return {
       copyToChannel: (src: Float32Array) => {
         data.set(src);
@@ -49,19 +65,17 @@ function fakeAudio(state: AudioContextState = "suspended") {
       return source;
     },
     createBiquadFilter: () => ({ type: "", frequency: { value: 0 }, connect: vi.fn() }),
-    createGain: () => {
-      const node = { gain: { value: 0 }, connect: vi.fn() };
-      Object.defineProperty(node.gain, "value", {
-        set(v: number) {
+    createGain: () => ({
+      gain: {
+        set value(v: number) {
           lastGain = v;
         },
-        get: () => lastGain,
-      });
-      return node;
-    },
+      },
+      connect: vi.fn(),
+    }),
   };
   let lastGain = 0;
-  return { audio: audio as unknown as AudioContext, created, started, resume, createBuffer };
+  return { audio: audio as unknown as AudioContext, started, resume, createBuffer };
 }
 
 /** How well the buffer repeats itself every `lag` samples, after removing its mean (1 is perfect). */
@@ -89,6 +103,9 @@ function detectPitch(data: Float32Array | undefined, candidates: readonly number
   return scored.reduce((best, c) => (c.score > best.score ? c : best)).f;
 }
 
+const kannelOn = (fake: { audio: AudioContext }) =>
+  createKannel({ isEnabled: () => true, createContext: () => fake.audio });
+
 function setup(enabled = true) {
   const fake = fakeAudio();
   const createContext = vi.fn(() => fake.audio);
@@ -110,11 +127,8 @@ describe("kannel note sequence", () => {
     expect(freqs).toEqual([293.66, 329.63, 369.99]);
   });
 
-  it("counts almost as right", () => {
+  it("counts almost as right, plays low D3 on wrong and starts again from D4", () => {
     expect(nextAnswer(1, "almost")).toEqual({ freq: 329.63, kind: "right", run: 2 });
-  });
-
-  it("plays low D3 on wrong and starts again from D4", () => {
     const wrong = nextAnswer(4, "wrong");
     expect(wrong).toEqual({ freq: 146.83, kind: "wrong", run: 0 });
     expect(nextAnswer(wrong.run, "right").freq).toBe(293.66);
@@ -124,10 +138,8 @@ describe("kannel note sequence", () => {
     expect(nextAnswer(8, "right").freq).toBe(880);
     expect(nextAnswer(20, "right").freq).toBe(880);
   });
-});
 
-describe("tap notes", () => {
-  it("cycles D5, E5, B from the first tap", () => {
+  it("cycles tap notes D5, E5, B from the first tap", () => {
     expect([1, 2, 3, 4].map(tapNote)).toEqual([587.33, 659.25, 493.88, 587.33]);
   });
 });
@@ -138,6 +150,10 @@ describe("kannel playback", () => {
     for (const r of ["right", "almost", "wrong", "right"] as const) kannel.playAnswer(r);
     expect(started).toHaveLength(4);
     expect([0, 1, 2, 3].map(pitch)).toEqual([293.66, 329.63, WRONG_NOTE, 293.66]);
+    kannel.playAnswer("right");
+    kannel.resetRun();
+    kannel.playAnswer("right");
+    expect([4, 5].map(pitch)).toEqual([329.63, 293.66]);
   });
 
   it("renders each pitch's buffer once across repeated plays", () => {
@@ -150,25 +166,12 @@ describe("kannel playback", () => {
     expect(createBuffer).toHaveBeenCalledTimes(4);
   });
 
-  it("starts the climb again from D4 after resetRun", () => {
-    const { kannel, started, pitch } = setup();
-    kannel.playAnswer("right");
-    kannel.playAnswer("right");
-    kannel.resetRun();
-    kannel.playAnswer("right");
-    expect([0, 1, 2].map(pitch)).toEqual([293.66, 329.63, 293.66]);
-    expect(started).toHaveLength(3);
-  });
-
-  it("plays taps quietly, cycling D5, E5, B", () => {
+  it("plays taps quietly, cycling D5, E5, B, and the wrong sound quieter than a right one", () => {
     const { kannel, started, pitch } = setup();
     for (let i = 0; i < 4; i++) kannel.playTap();
     expect(started.map((s) => s.gain)).toEqual([0.18, 0.18, 0.18, 0.18]);
     expect([0, 1, 2, 3].map(pitch)).toEqual([587.33, 659.25, 493.88, 587.33]);
-  });
-
-  it("makes the wrong sound quieter than a right one", () => {
-    const { kannel, started } = setup();
+    started.length = 0;
     kannel.playAnswer("right");
     kannel.playAnswer("wrong");
     expect(started.map((s) => s.gain)).toEqual([0.28, 0.2]);
@@ -183,11 +186,35 @@ describe("kannel playback", () => {
     expect(started.map((s) => s.at)).toEqual([1, 1.12, 1.24].map(closeTo));
   });
 
-  it("resumes a suspended context on unlock", () => {
-    const { kannel, resume, createContext } = setup();
-    kannel.unlock();
+  it.each(["suspended", "interrupted"] as const)("resumes a %s context and plays", (state) => {
+    const fake = fakeAudio(state);
+    const createContext = vi.fn(() => fake.audio);
+    const kannel = createKannel({ isEnabled: () => true, createContext });
+    kannel.playTap();
     expect(createContext).toHaveBeenCalledTimes(1);
-    expect(resume).toHaveBeenCalledTimes(1);
+    expect(fake.resume).toHaveBeenCalledTimes(1);
+    expect(fake.started).toHaveLength(1);
+  });
+
+  it("does not resume a running context, however often it is unlocked", () => {
+    const fake = fakeAudio("running");
+    const kannel = kannelOn(fake);
+    for (let i = 0; i < 3; i++) kannel.unlock();
+    kannel.playTap();
+    expect(fake.resume).not.toHaveBeenCalled();
+    expect(fake.started).toHaveLength(1);
+  });
+
+  it("drops a closed context and makes a new one on the next play", () => {
+    const closed = fakeAudio("closed");
+    const fresh = fakeAudio("running");
+    const createContext = vi.fn().mockReturnValueOnce(closed.audio).mockReturnValue(fresh.audio);
+    const kannel = createKannel({ isEnabled: () => true, createContext });
+    kannel.unlock();
+    kannel.playTap();
+    expect(createContext).toHaveBeenCalledTimes(2);
+    expect(closed.started).toHaveLength(0);
+    expect(fresh.started).toHaveLength(1);
   });
 
   it("creates and plays nothing while Sounds is off", () => {
@@ -226,6 +253,55 @@ describe("kannel playback", () => {
   });
 });
 
+describe("kannel while the context resumes", () => {
+  function waiting(resumeMs: number) {
+    vi.useFakeTimers();
+    const fake = fakeAudio("suspended", resumeMs);
+    return { ...fake, kannel: kannelOn(fake) };
+  }
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it("starts a chord once after a 50 ms resume, keeping its spacing", async () => {
+    const { kannel, started, resume } = waiting(50);
+    kannel.playChord();
+    expect(started).toHaveLength(0);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(started.map((s) => s.at)).toEqual([2, 2.09, 2.18, 2.27].map(closeTo));
+    expect(resume).toHaveBeenCalled();
+  });
+
+  it.each([500, Infinity])("drops plucks after a %f ms resume, warning once", async (ms) => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { kannel, started } = waiting(ms);
+    kannel.playChord();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(started).toHaveLength(0);
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it("plays nothing when resume resolves but the context stays interrupted", async () => {
+    const { kannel, started, resume } = waiting(0);
+    resume.mockImplementation(() => Promise.resolve());
+    kannel.playTap();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(started).toHaveLength(0);
+  });
+
+  it("asks to resume on every unlock but warns once while it stays stuck", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { kannel, resume } = waiting(Infinity);
+    for (let i = 0; i < 4; i++) {
+      kannel.unlock();
+      await vi.advanceTimersByTimeAsync(2000);
+    }
+    expect(resume).toHaveBeenCalledTimes(4);
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("karplus-strong string", () => {
   const data = renderString(440, SAMPLE_RATE, { damp: 0.997, bright: 0.55 }, seeded());
   const peak = (from: number, to: number) =>
@@ -236,11 +312,8 @@ describe("karplus-strong string", () => {
     expect(peak(0, data.length)).toBeCloseTo(1, 5);
   });
 
-  it("decays as the string rings out", () => {
+  it("decays as the string rings out, at the requested pitch", () => {
     expect(peak(data.length - 200, data.length)).toBeLessThan(peak(0, 200));
-  });
-
-  it("rings at the requested pitch", () => {
     expect(detectPitch(data, [220, 330, 440, 587.33])).toBe(440);
   });
 

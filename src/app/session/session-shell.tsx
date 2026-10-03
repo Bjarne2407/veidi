@@ -22,6 +22,8 @@ export function SessionShell({
     <div
       ref={ref}
       onPointerDownCapture={onGesture}
+      onPointerUpCapture={onGesture}
+      onClickCapture={onGesture}
       onKeyDownCapture={onGesture}
       className="bg-paper text-ink fixed inset-x-0 top-0 overflow-y-auto bottom-[var(--kb-offset,0px)]"
     >

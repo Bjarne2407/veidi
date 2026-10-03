@@ -18,6 +18,8 @@ const PLUCK: Voice = { gain: 0.28, damp: 0.997, bright: 0.55 };
 const THUD: Voice = { gain: 0.2, damp: 0.985, bright: 0.3 };
 const LOW_PASS_HZ = 3600;
 const BUFFER_SECONDS = 2.2;
+/** A pluck that has to wait for the context to resume is dropped after this long: late sound is worse than none. */
+const LATE_MS = 150;
 
 /**
  * Fills a mono buffer with a plucked string: a softened noise burst circulating
@@ -77,16 +79,93 @@ function defaultContext(): AudioContext | undefined {
 
 type Pluck = (freq: number, voice: Voice, when?: number, gain?: number) => void;
 
-/** The Web Audio side: lazy context, cached buffers, one pluck through low-pass and gain. */
+const isRunning = (audio: AudioContext): boolean => audio.state === "running";
+
+/**
+ * Asks the context to resume on every call, so one lands inside the gesture the browser
+ * accepts. Callers share one promise per stretch of not running; the first resume to settle
+ * settles it. It never rejects, and warns once per context until that context runs again.
+ */
+function createResumer(): (audio: AudioContext) => Promise<boolean> {
+  let stretch:
+    { audio: AudioContext; promise: Promise<boolean>; settle: (ok: boolean) => void } | undefined;
+  let warnedFor: AudioContext | undefined;
+  return (audio) => {
+    const attempt: Promise<boolean> = audio.resume().then(
+      () => true,
+      (error: unknown) => {
+        warn(error);
+        return false;
+      },
+    );
+    if (stretch?.audio === audio) {
+      void attempt.then(stretch.settle);
+      return stretch.promise;
+    }
+    let settle: (ok: boolean) => void = () => undefined;
+    const promise = new Promise<boolean>((done) => {
+      settle = done;
+    });
+    const timer = setTimeout(() => {
+      if (warnedFor === audio) return;
+      warnedFor = audio;
+      warn(new Error(`Audio context did not resume within ${LATE_MS} ms`));
+    }, LATE_MS);
+    const current = { audio, promise, settle };
+    stretch = current;
+    void promise.then((ok) => {
+      clearTimeout(timer);
+      if (stretch === current) stretch = undefined;
+      if (ok && isRunning(audio)) warnedFor = undefined;
+    });
+    void attempt.then(settle);
+    return promise;
+  };
+}
+
+/** One pluck through low-pass and gain, started at the context's clock plus `when`. */
+function startPluck(audio: AudioContext, data: AudioBuffer, when: number, gain: number): void {
+  const source = audio.createBufferSource();
+  const filter = audio.createBiquadFilter();
+  const level = audio.createGain();
+  source.buffer = data;
+  filter.type = "lowpass";
+  filter.frequency.value = LOW_PASS_HZ;
+  level.gain.value = gain;
+  source.connect(filter);
+  filter.connect(level);
+  level.connect(audio.destination);
+  source.start(audio.currentTime + when);
+}
+
+/** Resolves true if the context is running, or resumes within LATE_MS of this ask. */
+async function runsInTime(audio: AudioContext, resume: Promise<boolean>): Promise<boolean> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<false>((done) => {
+    timer = setTimeout(() => {
+      done(false);
+    }, LATE_MS);
+  });
+  const resumed = await Promise.race([resume, late]);
+  clearTimeout(timer);
+  return resumed && isRunning(audio);
+}
+
+/** The Web Audio side: lazy context, cached buffers, plucks that never play late. */
 function createPlucker(options: KannelOptions): { pluck: Pluck; unlock: () => void } {
   const { isEnabled, createContext = defaultContext, random = Math.random } = options;
   let ctx: AudioContext | undefined;
   const buffers = new Map<string, AudioBuffer>();
+  const resume = createResumer();
 
-  function context(): AudioContext | undefined {
+  function context(): { audio: AudioContext; resumed?: Promise<boolean> } | undefined {
+    if (ctx?.state === "closed") ctx = undefined;
     ctx ??= createContext();
-    if (ctx?.state === "suspended") void ctx.resume().catch(warn);
-    return ctx;
+    if (!ctx) return undefined;
+    // Not "running" covers "suspended" and Safari's "interrupted".
+    if (isRunning(ctx)) return { audio: ctx };
+    const resumed = resume(ctx);
+    return isRunning(ctx) ? { audio: ctx } : { audio: ctx, resumed };
   }
 
   function buffer(audio: AudioContext, freq: number, voice: Voice): AudioBuffer {
@@ -103,19 +182,21 @@ function createPlucker(options: KannelOptions): { pluck: Pluck; unlock: () => vo
   const pluck: Pluck = (freq, voice, when = 0, gain = voice.gain) => {
     if (!isEnabled()) return;
     try {
-      const audio = context();
-      if (!audio) return;
-      const source = audio.createBufferSource();
-      const filter = audio.createBiquadFilter();
-      const level = audio.createGain();
-      source.buffer = buffer(audio, freq, voice);
-      filter.type = "lowpass";
-      filter.frequency.value = LOW_PASS_HZ;
-      level.gain.value = gain;
-      source.connect(filter);
-      filter.connect(level);
-      level.connect(audio.destination);
-      source.start(audio.currentTime + when);
+      const got = context();
+      if (!got) return;
+      const { audio, resumed } = got;
+      const data = buffer(audio, freq, voice);
+      if (!resumed) {
+        startPluck(audio, data, when, gain);
+        return;
+      }
+      void runsInTime(audio, resumed).then((ok) => {
+        try {
+          if (ok && ctx === audio) startPluck(audio, data, when, gain);
+        } catch (error) {
+          warn(error);
+        }
+      });
     } catch (error) {
       warn(error);
     }
