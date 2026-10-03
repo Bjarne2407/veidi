@@ -25,7 +25,7 @@ export const inputModeSchema = z.enum(["tiles", "typing"]);
 export type InputMode = z.infer<typeof inputModeSchema>;
 
 // Tiles ↔ typing, rule in docs/standards.md.
-export const TILE_CORRECT_TO_TYPING = 2;
+export const TILE_CORRECT_TO_TYPING = 1;
 export const TILE_CORRECT_TO_TYPING_AFTER_FALLBACK = 1;
 export const TYPED_WRONG_TO_TILES = 2;
 
