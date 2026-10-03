@@ -15,6 +15,8 @@ import { TypingCardDemo } from "@/components/exercise/typing-card-demo";
 import { WordTilesCardDemo } from "@/components/exercise/word-tiles-card-demo";
 import { env } from "@/server/env";
 
+import { CanNowSayDemo } from "../../session/can-now-say-demo";
+
 export const metadata: Metadata = {
   title: "Screens",
   robots: { index: false, follow: false },
@@ -67,6 +69,12 @@ function LessonIntroStates() {
       </ScreenState>
       <ScreenState id="lesson-intro-wide-table" title="Lesson intro, a six-cell table">
         <LessonIntroDemo fixture="wide-table" />
+      </ScreenState>
+      <ScreenState id="lesson-group" title="Lesson intro, the second of three groups">
+        <LessonIntroDemo fixture="eleven" group={1} />
+      </ScreenState>
+      <ScreenState id="can-now-say" title="You can now say">
+        <CanNowSayDemo />
       </ScreenState>
     </>
   );

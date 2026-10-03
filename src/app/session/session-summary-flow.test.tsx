@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createSessionController, type SessionController } from "@/client/session-controller";
@@ -9,7 +9,7 @@ import { dayKey } from "@/domain/days";
 import { newSession } from "@/domain/planner";
 import { emptyState } from "@/domain/reducer";
 
-import { CONTENT } from "../_learner/content";
+import { AUDIO, CONTENT } from "../_learner/content";
 import { deviceOffsetMin } from "../_learner/save-gate";
 import { SessionLoop } from "./session-loop";
 
@@ -53,6 +53,19 @@ function finishedWith(dayMs: number, sessionMs: number): SessionController {
     progress: () => state,
     events: () => [time, answer, answer],
   } as unknown as SessionController;
+}
+
+// A finished session that introduced lesson 1 and answered its first phrases with `results`.
+function finishedAnswering(results: ("ok" | "almost" | "wrong")[]): SessionController {
+  const base = finishedWith(3 * MINUTE_MS, 3 * MINUTE_MS);
+  const answers = results.map((result, n): ProgressEvent => ({
+    ...BASE,
+    id: `r${String(n)}`,
+    kind: "answer",
+    ref: LESSON?.items[n]?.id ?? "?",
+    data: { mode: "tiles", result, rating: 3, ms: 1000 },
+  }));
+  return { ...base, events: () => answers };
 }
 
 const finished = () => finishedWith(3 * MINUTE_MS, 3 * MINUTE_MS);
@@ -135,6 +148,84 @@ describe("session summary", () => {
     const second = vi.mocked(createSessionController).mock.calls[1]?.[0];
     expect(second?.progress).toBe(ended.progress());
     expect(second?.minutes).toBe(10);
+  });
+});
+
+describe("what you can now say, before the summary", () => {
+  const made: string[] = [];
+  class FakeAudio extends EventTarget {
+    playbackRate = 1;
+    constructor(readonly src: string) {
+      super();
+      made.push(src);
+    }
+    play = () => Promise.resolve();
+    pause = vi.fn();
+  }
+  const shadowDone = () => {
+    for (let i = 0; i < (LESSON?.shadow.length ?? 0); i++) {
+      fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    }
+  };
+  const region = () => screen.queryByRole("region", { name: "You can now say" });
+
+  beforeEach(() => {
+    made.length = 0;
+    vi.stubGlobal("Audio", FakeAudio);
+  });
+
+  it("lists the phrases answered right after the shadowing, plays one on a tap, and Continue leads to the summary", () => {
+    vi.mocked(createSessionController).mockImplementation(() =>
+      finishedAnswering(["ok", "wrong", "almost"]),
+    );
+    setup(false);
+    expect(region()).toBeNull();
+    shadowDone();
+    made.length = 0;
+    const shown = region();
+    expect(shown).not.toBeNull();
+    expect(screen.getAllByRole("main")).toHaveLength(1);
+    const rows = within(screen.getByRole("list", { name: "Phrases" })).getAllByRole("listitem");
+    const [first, , third] = LESSON?.items ?? [];
+    expect(rows.map((r) => r.textContent)).toEqual([
+      expect.stringContaining(first?.et ?? "?"),
+      expect.stringContaining(third?.et ?? "?"),
+    ]);
+    fireEvent.click(within(rows[1]!).getByRole("button", { name: /^Play / }));
+    expect(made).toEqual([AUDIO[third?.et ?? "?"]]);
+    expect(screen.queryByRole("heading", { name: "Homseni!" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(region()).toBeNull();
+    expect(screen.getByRole("heading", { name: "Homseni!" })).toBeTruthy();
+  });
+
+  it("goes straight to the summary when every card of the lesson was wrong", () => {
+    vi.mocked(createSessionController).mockImplementation(() =>
+      finishedAnswering(["wrong", "wrong"]),
+    );
+    setup(false);
+    shadowDone();
+    expect(region()).toBeNull();
+    expect(screen.getByRole("heading", { name: "Homseni!" })).toBeTruthy();
+  });
+
+  it("goes straight to the summary when no card of the lesson was reached", () => {
+    vi.mocked(createSessionController).mockImplementation(() => finishedAnswering([]));
+    setup(false);
+    shadowDone();
+    expect(region()).toBeNull();
+    expect(screen.getByRole("heading", { name: "Homseni!" })).toBeTruthy();
+  });
+
+  it("goes straight to the summary in a session without a new lesson", () => {
+    vi.mocked(createSessionController).mockImplementation(() => {
+      const base = finishedAnswering(["ok", "ok"]);
+      return { ...base, session: () => newSession(Date.now(), 10) };
+    });
+    setup(false);
+    for (const button of screen.queryAllByRole("button", { name: "Done" })) fireEvent.click(button);
+    expect(region()).toBeNull();
+    expect(screen.getByRole("heading", { name: "Homseni!" })).toBeTruthy();
   });
 });
 

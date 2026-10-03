@@ -113,6 +113,13 @@ export const AUDIO_FIXTURE: Readonly<Record<string, string>> = {
   "Palun korda.": "/audio/fixture-korda.m4a",
   kore: "/audio/fixture-kore.m4a",
   kõre: "/audio/fixture-kore-o.m4a",
+  // The phrases of `lessonWithItems`.
+  ...Object.fromEntries(
+    Array.from({ length: 16 }, (_, n) => [
+      `Fraas ${String(n + 1)}`,
+      `/audio/fixture-fraas-${String(n + 1)}.m4a`,
+    ]),
+  ),
 };
 
 /** Word tiles card for "I don't understand." (round 5, exercise 4). */

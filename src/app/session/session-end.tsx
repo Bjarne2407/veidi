@@ -7,6 +7,8 @@ import { ShadowingCard } from "@/components/exercise/shadowing-card";
 import type { FlightRect } from "@/components/summary/bud-flight";
 
 import { AUDIO, CONTENT } from "../_learner/content";
+import { canNowSay } from "./can-now-say";
+import { CanNowSayScreen } from "./can-now-say-screen";
 import type { Run } from "./run";
 import { SessionSummaryScreen } from "./session-summary-screen";
 import { shadowLines } from "./shadow-lines";
@@ -27,7 +29,24 @@ export function SessionEnd({
   const { settings } = useDeviceSettings();
   const [lines] = useState(() => shadowLines(CONTENT, run.controller.session(), AUDIO));
   const [at, setAt] = useState(0);
+  // Read once: the session is over, and the answers it holds do not change.
+  const [lessons] = useState(() =>
+    canNowSay(CONTENT, run.controller.session(), run.controller.events()),
+  );
   const line = lines[at];
+  const saying = lessons[at - lines.length];
+  if (!line && saying)
+    return (
+      <main>
+        <CanNowSayScreen
+          key={saying.lesson.id}
+          {...saying}
+          onContinue={() => {
+            setAt(at + 1);
+          }}
+        />
+      </main>
+    );
   if (!line)
     return (
       <SessionSummaryScreen

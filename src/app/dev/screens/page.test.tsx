@@ -28,6 +28,8 @@ const SCREENS = [
   "lesson-intro-no-sound",
   "lesson-intro-cards",
   "lesson-intro-wide-table",
+  "lesson-group",
+  "can-now-say",
   "word-tiles-empty",
   "word-tiles-building",
   "word-tiles-correct",
