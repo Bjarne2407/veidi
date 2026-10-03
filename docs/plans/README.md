@@ -9,7 +9,7 @@ dependency order; a worker reads exactly one of them.
 |---|---|
 | `docs/plans/kickoff.md` | How to start an orchestrator run |
 | `docs/standards.md` | Every decided standard; 00 turns it into rules and lint |
-| `00`–`55`, `C-content.md` | One plan per PR |
+| `00`–`58`, `C-content.md` | One plan per PR |
 | `docs/plans/blocked.md` | Questions a run couldn't decide, and Bjarne's answers |
 | `docs/plans/runs/` | Run logs, handovers, retros and start prompts |
 
@@ -73,6 +73,7 @@ graph LR
   P44[44 lesson-intro] & P49 --> P50[50 first-lesson] --> P51[51 lesson-or-review]
   P45 --> P52[52 quiet-e2e]
   P53[53 sound-reliability] -. merges before .-> P54[54 check-under-the-field]
+  P51 --> P57[57 unit-tests, after the contract PR] --> P58[58 unit-test-screens]
   P28 --> P32[32 mail-cap]
   C8[C8 verbatim gaps]
   P29[29 learning-design] --> C9[C9 content refactor]
@@ -150,6 +151,8 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 53 | [sound-reliability](53-sound-reliability.md) | nothing | client |
 | 54 | [check-under-the-field](54-check-under-the-field.md) | nothing (merges after 53 if both are open) | ui |
 | 55 | [erasmus-content](55-erasmus-content.md) | nothing; 55a first, then one PR per unit in unit order | content |
+| 57 | [unit-tests](57-unit-tests.md) | 51, the contract PR (`test` event, `tests` in progress) | domain |
+| 58 | [unit-test-screens](58-unit-test-screens.md) | 57 | ui |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan
