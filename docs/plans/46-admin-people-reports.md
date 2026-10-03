@@ -59,6 +59,11 @@ reopening a resolved report from the page.
 - Last active: "Today", "Yesterday", "{n} days ago" by app days, "Never"
   without an event. Streak and Unit show "–" at 0 and before the first
   lesson.
+- Streak: the app days in a row that earned a petal, a day's `time`
+  events' `ms` summed to at least 180,000 (P5 as amended on 2026-10-02,
+  the same edge as the domain's `hasPetal` in plan 49); today without
+  it yet does not break the streak. Moved here from plan 49 on
+  2026-10-03 (Bjarne), so 49 runs beside this plan.
 - Sorting: a click on a column header sorts by it, a second click turns
   the direction; the sorted header shows "↓" or "↑" and carries
   `aria-sort`. Every column sorts except Last 30 days and the button.
@@ -133,6 +138,7 @@ an `/escalate`. Also not owned: the rest of `src/app/admin/**`,
 ## Read first
 
 - The mockup's People and Reports pages, both sizes, both themes.
+- `docs/decisions.md` P5 (a day counts from 3 minutes of practice).
 - `docs/plans/45-admin-shell-overview.md` ("The shell", `parts/`,
   `itemsFor`).
 - `src/server/admin/users.ts` (the day and streak SQL, one statement)
@@ -146,14 +152,16 @@ an `/escalate`. Also not owned: the rest of `src/app/admin/**`,
    minutes and the answers of each of the 30 app days ending on the
    page's one today (`todayCte`), null for the days before the person's
    first day (the account's creation day, as defined under "People"),
-   and the day of the last event. Still one statement → verify:
+   and the day of the last event; the streak counts a day from 180,000
+   ms of `time` events. Still one statement → verify:
    integration test with a person whose account was created on today
    minus 5 (24 nulls, then 6 cells: the creation day through today), an
    event on the day before the account was created not in the strip, a
    day with two sessions summed, an answer just before the 4 am
    rollover counted on the day before, and a person without events (no
    nulls from the creation day on, every cell 0 minutes and 0 answers,
-   no last event day).
+   no last event day), and the streak over a day of 1 minute, one of
+   179,999 ms and one of exactly 180,000 ms (only the last counts).
 2. People table at `lg`: columns, strip, sorting, menu → verify:
    component tests for the start order, a click and a second click on
    Streak, `aria-sort`, people without events staying last, the menu's
@@ -199,6 +207,8 @@ a group, play the clip`.
 - Both pages match the mockup at 1280 px and work at 390 px.
 - Ban, unban, delete and resolve do what they did before, through the
   same routes.
+- A day under 3 minutes of practice doesn't count for the Streak
+  column (step 1).
 - `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm test:int`,
   `pnpm knip` and `bash scripts/local-gate.sh` are green, output in the
   PR body.
