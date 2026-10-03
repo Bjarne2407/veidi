@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { LessonReachChart } from "./lesson-reach-chart";
@@ -40,5 +40,12 @@ describe("LessonReachChart", () => {
     expect(container.querySelector("[data-lesson='u01-2']")?.getAttribute("title")).toBe(
       "Unit 1, lesson 2\n4 people started",
     );
+  });
+
+  it("gives the numbers as a table with one row per lesson", () => {
+    render(<LessonReachChart units={units} />);
+    const table = screen.getByRole("table", { name: "People who started each lesson" });
+    const rows = within(table).getAllByRole("row");
+    expect(rows.map((r) => r.textContent)).toEqual(["UnitLessonPeople", "118", "124", "210"]);
   });
 });
