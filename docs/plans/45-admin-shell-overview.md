@@ -96,6 +96,10 @@ its first slice's start to its last slice's `at`, it ended at that last
      whole minutes. Under it the same comparison as Active today.
    - People: every `user` row. Under it "{n} joined this week" (created
      on today or the 6 days before). Its sparkline is the running total.
+     The day an account was created is the app day of
+     `user.created_at`, read like an event at `todayCte`'s offset with
+     the 4 am rollover (a `user` row has no `offset_min`); plan 46 reads
+     it the same way for its strip.
 3. "Answers a day, 30 days": one stacked bar a day, right below, wrong
    on top (`--brand`, `--wrong`), with the legend "Right", "Wrong". A
    segmented control switches to People (distinct users a day) and
@@ -105,14 +109,16 @@ its first slice's start to its last slice's `at`, it ended at that last
    browser only, with the screen-reader table the current chart has.
 4. "From invite to habit": the funnel of `analyticsFunnel`, each stage
    with its count, a bar as a share of Invited, and from the second
-   stage on "{p}% of the step before".
+   stage on "{p}% of the step before". Where the number it divides by is
+   0, the share is "0%" and the bar is empty.
 5. "When people practise": 7 rows (Mon to Sun) by 24 hours. A cell is
    the number of sessions (as defined above) of the last 30 days that
    ended in that hour of that weekday, in the learner's own time (the
    last slice's `at` plus its `offset_min`). Five shades: empty, then
    four equal steps up to the
    busiest cell. Under it "Busiest: {weekday} around {HH}:00." for the
-   busiest cell; no line while there are no sessions. Hovering a cell
+   busiest cell (on a tie the earliest weekday, then the earliest hour);
+   no line while there are no sessions. Hovering a cell
    shows weekday, hour and count.
 6. "How far people got": one bar per lesson in content order, grouped by
    unit with the unit number under each group; the bar is the number of
@@ -134,8 +140,12 @@ its first slice's start to its last slice's `at`, it ended at that last
    and "{m} min, {a} answers · unit {u}", plus " · started a new
    lesson" when the session has a `lesson` event. A session's answers
    and lesson events are the user's events between its first slice's
-   start and its last slice's `at`. Minutes round up to at least 1.
-   Empty: "No sessions yet." Link "People".
+   start and its last slice's `at`. Minutes round up to at least 1. The
+   unit is the person's furthest unit (decided by Bjarne on
+   2026-10-03): the highest unit they have a `lesson` event for, as
+   `current_unit` in `src/server/admin/users.ts` computes it. Without a
+   `lesson` event the " · unit {u}" part is left out. Empty: "No
+   sessions yet." Link "People".
 9. "Open reports": the three newest open report groups: phrase (or, for
    a report without an item, the first line of its note), English, how
    long ago, and "{category}, {n} reports · Unit {u} · {lesson title}"
@@ -227,7 +237,8 @@ rest of `src/app/admin/content/**`, `src/app/api/admin/**`,
    at the end of step 6, not before → verify: integration test for the
    status function (no reports, two open reports on one item plus one
    without an item gives 2, a resolved one is not counted, a mail row
-   for today and one for yesterday); `page.int.test.ts` of both pages
+   for today and one for yesterday, the mode "invite" and the mode
+   "public"); `page.int.test.ts` of both pages
    passes the existing guard helpers.
 2. Item lookup. `itemsFor(ids)` in `src/server/admin/content-items.ts`
    returns per known id the Estonian, the English, the unit number, the
@@ -256,7 +267,12 @@ rest of `src/app/admin/content/**`, `src/app/api/admin/**`,
      sides of the 4 am rollover and of the 30-day edge, an `almost`
      counted as right, two users with different `offset_min`.
    - people: the total, joined this week, and the running total for
-     each of the last 14 days.
+     each of the last 14 days. Test, with the creation day read as
+     defined under the tile: an account created at 03:59 local on today
+     minus 6 (its app day is today minus 7, not this week) and one at
+     04:00 (this week), an account created after midnight UTC that is
+     still today by the app day, and one account on each side of the
+     14-day edge of the running total.
    - practice hours: weekday (1 = Monday) and hour with a count, only
      cells with sessions. Test: a session of several slices counts
      once, in the hour of its last slice; a session ending at 23:30 UTC
@@ -266,7 +282,9 @@ rest of `src/app/admin/content/**`, `src/app/api/admin/**`,
      lesson event, answers just outside the window not counted, more
      than five sessions, a break of 4 minutes between two slices staying
      one session with the minutes of both, a break of 6 minutes making
-     two, and two users practising at the same time staying apart.
+     two, two users practising at the same time staying apart, a
+     person whose furthest unit is 3 practising unit 1 reviews (unit 3),
+     and a person without a `lesson` event (no unit).
    - newest invites: four, newest first, revoked ones left out.
    - `phraseErrorRates`, the 30-day filter: an answer on each side of
      the 30-day edge, and an item with 5 attempts of which only 4 are

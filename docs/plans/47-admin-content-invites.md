@@ -51,9 +51,11 @@ Reports pages (46), a contract change, editing content from the admin
   "Unit {n}" under each group, and on the right of the title "People
   who started each lesson. Biggest drop: after unit {u}, lesson {l}."
   The drop is the largest fall in people from one lesson to the next in
-  content order; the first such pair on a tie; the second sentence is
-  left out while fewer than two lessons were started, and while the
-  largest fall is 0 (nothing dropped).
+  content order, counting only pairs whose later lesson somebody
+  started (since plan 45 the chart also lists lessons nobody started,
+  and the fall to those is not a drop); the first such pair on a tie.
+  The second sentence is left out while fewer than two lessons were
+  started, and while that largest fall is 0 or less.
 - Empty table: the existing sentence "No phrases with 5 or more attempts
   and a wrong answer yet."
 - Below `lg`: one column. The table becomes rows: phrase and English,
@@ -138,7 +140,10 @@ as it is), the rest of `src/app/admin/**`, `src/app/api/admin/**`,
 3. The two side panels and the reach chart with its drop sentence →
    verify: unit tests for the drop (a clear largest fall, a tie, fewer
    than two lessons started, two lessons with the same number of people
-   giving no drop sentence), component tests for a mode at "–" and for
+   giving no drop sentence, people 10, 9, 9, 0, 0 giving "after unit 1,
+   lesson 1" and not the fall to the unstarted lessons, a later lesson
+   with more people than the one before giving no sentence), component
+   tests for a mode at "–" and for
    all five kinds at 0.
 4. Invites form and sign-up panel → verify: the existing form tests
    pass against the one-row form; a component test that the panel uses
