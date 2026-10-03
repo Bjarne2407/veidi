@@ -1,9 +1,5 @@
-"use client";
-
-import { useState } from "react";
-
 import { AdminPanel } from "../parts/admin-panel";
-import { timeAgo } from "../parts/time-ago";
+import { TimeAgoText } from "./time-ago-text";
 
 export interface SessionRow {
   userId: string;
@@ -15,10 +11,8 @@ export interface SessionRow {
   unit: number | null;
 }
 
-// `now` is for tests; in the browser it is the clock. The server's render and the
-// browser's differ by the time between them, so the time text is allowed to differ.
+// `now` is for tests; the time text is a client leaf that reads the clock otherwise.
 export function LatestSessionsPanel({ sessions, now }: { sessions: SessionRow[]; now?: number }) {
-  const [at] = useState(() => now ?? Date.now());
   return (
     <AdminPanel title="Latest sessions" link={{ href: "/admin/users", label: "People" }}>
       {sessions.length === 0 ? (
@@ -34,13 +28,7 @@ export function LatestSessionsPanel({ sessions, now }: { sessions: SessionRow[];
               >
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="min-w-0 font-semibold break-words">{s.email ?? "Guest"}</span>
-                  <time
-                    dateTime={s.endedAt}
-                    suppressHydrationWarning
-                    className="text-ink-3 text-xs whitespace-nowrap tabular-nums"
-                  >
-                    {timeAgo(new Date(s.endedAt), at)}
-                  </time>
+                  <TimeAgoText at={s.endedAt} now={now} />
                 </div>
                 <p className="text-ink-3 text-xs">
                   {min} min, {s.answers} answers

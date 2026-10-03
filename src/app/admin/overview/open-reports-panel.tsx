@@ -1,12 +1,8 @@
-"use client";
-
-import { useState } from "react";
-
 import type { ReportCategory } from "@/contracts/api";
 import type { ItemInfo } from "@/server/admin/content-items";
 
 import { AdminPanel } from "../parts/admin-panel";
-import { timeAgo } from "../parts/time-ago";
+import { TimeAgoText } from "./time-ago-text";
 
 // Same wording as src/app/admin/reports/report-row.tsx, which does not export it.
 const CATEGORY_LABELS: Record<ReportCategory, string> = {
@@ -28,8 +24,8 @@ export interface OpenReportGroup {
   note: string | null;
 }
 
-// `groups` are the open ones to show, newest first. `now` is for tests; in the browser it is
-// the clock.
+// `groups` are the open ones to show, newest first. `now` is for tests; the time text is a
+// client leaf that reads the clock otherwise.
 export function OpenReportsPanel({
   groups,
   items,
@@ -39,7 +35,6 @@ export function OpenReportsPanel({
   items: ReadonlyMap<string, ItemInfo>;
   now?: number;
 }) {
-  const [at] = useState(() => now ?? Date.now());
   return (
     <AdminPanel title="Open reports" link={{ href: "/admin/reports", label: "All reports" }}>
       {groups.length === 0 ? (
@@ -62,13 +57,7 @@ export function OpenReportsPanel({
                   >
                     {title}
                   </span>
-                  <time
-                    dateTime={g.createdAt}
-                    suppressHydrationWarning
-                    className="text-ink-3 text-xs whitespace-nowrap tabular-nums"
-                  >
-                    {timeAgo(new Date(g.createdAt), at)}
-                  </time>
+                  <TimeAgoText at={g.createdAt} now={now} />
                 </div>
                 {item ? <p className="text-ink-2 text-sm break-words">{item.en}</p> : null}
                 <p className="text-ink-3 mt-0.5 text-xs">

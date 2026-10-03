@@ -15,6 +15,10 @@ export function formatDay(day: string): string {
   return `${date.getUTCDate()} ${month}`;
 }
 
+// The tooltip's title: the day as "30 Sep".
+export const tooltipLabel = (day: unknown): string =>
+  typeof day === "string" ? formatDay(day) : "";
+
 const COLUMNS: Record<AnswersMode, { key: keyof DailyOverview; label: string }[]> = {
   answers: [
     { key: "right", label: "Right" },
@@ -53,7 +57,7 @@ export function AnswersBars({ data, mode }: { data: DailyOverview[]; mode: Answe
             />
             <YAxis allowDecimals={false} width={40} tick={TICK} tickLine={false} axisLine={false} />
             <Tooltip
-              labelFormatter={(day) => (typeof day === "string" ? formatDay(day) : "")}
+              labelFormatter={tooltipLabel}
               cursor={{ fill: "var(--brand-soft)" }}
               contentStyle={TOOLTIP}
             />
