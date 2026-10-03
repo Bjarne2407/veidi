@@ -1,6 +1,11 @@
 # 58 unit-test-screens
 
-Wave 15 · depends on 57 (merged) · lane `ui` · branch `pr/58-unit-test-screens` · coder `sonnet`
+Wave 15 · depends on 57 (stacked: starts on 57's branch once its steps 1 to 4 are pushed, see Order) · lane `domain + ui` · branch `pr/58-unit-test-screens` · coder `sonnet`
+
+Includes plan 59 (Bjarne, 2026-10-03): `docs/plans/59-listening-off-and-dont-know.md`
+is built in this plan's branch and PR, never on its own. Its Goal, its
+decided list (UX11), Read first, Steps, Finish and Done when apply here
+as written; the step order and the owned paths are the ones below.
 
 ## Goal
 
@@ -53,8 +58,29 @@ nothing in this list is reopened:
 - Copy is the mockup's, all of it listed in its second paragraph.
   Anything else is missing copy: `/escalate`.
 
-Not part of this plan: the domain and the controller (plan 57), the
-summary's look for lessons and reviews, the admin, sounds for passing.
+Not part of this plan: the domain and the controller of the unit test
+(plan 57), the summary's look for lessons and reviews, the admin,
+sounds for passing.
+
+## Order
+
+The orchestrator creates this plan's worktree from `origin/pr/57-unit-tests`
+once 57's steps 1 to 4 (`unitTest`, `testStatus`, the reducer, the `test`
+session kind) are pushed, while 57 is still open.
+
+- Phase A, on 57's branch: 58 steps 1 to 4, then 59 step 1 (the setting)
+  and 59 step 4 (the buttons, the sheet and the Settings row as
+  components with props; the session wiring waits for phase B). Nothing
+  in phase A touches a file plan 57 owns; the ownership hook refuses it.
+- After 57 merges: rebase onto `origin/main` (take main's side on 57's
+  files; this branch never changed them), rerun the phase A verifies.
+- Phase B: 59 step 2 (planner and unit test without listening), 59 step 3
+  (the controller and the session wiring), then the two e2e steps, 58
+  step 5 and 59 step 5.
+- Then the Finish below, one local gate, one PR.
+
+If 57 is not merged when phase A is done, stop with
+`PARKED: phase A done, waiting for 57` and wait for the orchestrator.
 
 ## Owns
 
@@ -77,11 +103,41 @@ summary's look for lessons and reviews, the admin, sounds for passing.
   `src/components/progress/__fixtures__/progress-fixtures.ts` and their
   tests; new `src/components/progress/unit-test-row.tsx` with its test.
 - `src/app/dev/screens/` (new states).
-- New `e2e/unit-test.test.ts`; `e2e/session.ts` only to answer a test.
+- New `e2e/unit-test.test.ts`; `e2e/session.ts` only to answer a test
+  and to tap plan 59's new buttons.
+- Plan 59's paths that plan 57 doesn't own:
+  `src/client/device-settings.ts`, `src/client/use-device-settings.ts`
+  and their tests; `src/app/session/card-step.tsx`,
+  `src/app/session/sound-step.tsx`, `src/app/session/dialogue-step.tsx`
+  and their tests; `src/components/exercise/word-tiles-card.tsx`,
+  `src/components/exercise/typing-card.tsx`,
+  `src/components/exercise/cloze-card.tsx`,
+  `src/components/exercise/dictation-card.tsx`,
+  `src/components/exercise/check-bar.tsx`,
+  `src/components/exercise/sound-drill-card.tsx`,
+  `src/components/exercise/listening-quiz.tsx`,
+  `src/components/exercise/shadowing-card.tsx`,
+  `src/components/exercise/answer-result-sheet.tsx`,
+  `src/components/exercise/feedback-sheet.tsx` and their tests and
+  demos; new `src/components/exercise/listening-off-sheet.tsx` with its
+  test; `src/components/settings/sessions-group.tsx`,
+  `src/components/settings/settings-page.tsx`,
+  `src/app/settings/settings-entry.tsx` and their tests; new
+  `e2e/listening-off.test.ts`.
 
-Off limits: everything else. By name: `src/contracts/**`, `src/domain/**`,
-`src/client/**`, `content/**`, `src/app/globals.css` (no new token).
-Nothing from the mockup's `<head>` is ported (L6).
+Off limits: everything else. By name: `src/contracts/**`, `content/**`,
+`src/server/**`, `src/client/sound.ts`, `src/app/globals.css` (no new
+token), and `src/domain/**` and `src/client/**` apart from the paths
+listed in this section and the next. Nothing from the mockup's `<head>`
+is ported (L6).
+
+## Owns after 57 merges
+
+Phase B only, once plan 57's worktree is gone (they are 57's while it is
+open, so they are not in "Owns"): `src/domain/planner.ts` and
+`src/domain/planner*.test.ts`, `src/domain/unit-test.ts` and its test,
+`src/client/session-controller.ts` and its tests, each only for plan
+59's step 2 and 3.
 
 ## Read first
 
@@ -131,17 +187,19 @@ Nothing from the mockup's `<head>` is ported (L6).
 
 Screenshots from `pnpm build && pnpm start` into `<main
 checkout>/.claude/review-assets/58-unit-test-screens/`: at 375 × 812,
-light and dark, every `/dev/screens` state named in step 5; at 1280 ×
-800, light, `desktop-home-test`. The review runs four lenses, the design
-lens against the mockup.
+light and dark, every `/dev/screens` state named in step 5 and plan 59's
+Finish list; at 1280 × 800, light, `desktop-home-test`. The review runs
+four lenses, the design lens against this plan's mockup and, for plan
+59's links and sheet, round 5.
 
 ## Done when
 
 - Home, the intro, the test, the four results, Progress and the first
   visit match the mockup (steps 1 to 4).
 - A guest can test out of unit 1 from the first visit (step 5).
+- Plan 59's Done when, all of it.
 - `git diff --stat origin/main...HEAD -- . ':!docs/plans'` lists only
-  files under "Owns".
+  files under "Owns" and "Owns after 57 merges".
 - The local gate is green on the pushed head and the four-lens review
   has no blocking findings.
 
@@ -151,6 +209,14 @@ lens against the mockup.
 2. `feat(app): the unit test has an intro, a counted top bar and a result`
 3. `feat(ui): progress shows each unit's test and test-out`
 4. `feat(ui): the first visit can test out of unit 1`
-5. `test(test): e2e for a test-out from the first visit`
+5. `feat(client): a device setting turns listening exercises off`
+6. `feat(ui): the buttons, the listening-off sheet and the settings row`
+7. `feat(domain): no listening exercises while listening is off`
+8. `feat(app): "I don't know" and "Can't listen now" in the session`
+9. `test(test): e2e for a test-out from the first visit`
+10. `test(test): e2e for listening off and "I don't know"`
 
-PR title: `feat(ui): unit tests and test-out on home, Progress and the first visit`.
+Ten commits, above implement-plan's 3 to 8: two plans in one PR
+(Bjarne, 2026-10-03).
+
+PR title: `feat(ui): unit tests and test-out, listening off and "I don't know"`.
