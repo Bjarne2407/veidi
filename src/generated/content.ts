@@ -916,8 +916,8 @@ export const content = {
         {
           "id": "u02-1",
           "title": "I, you, he, she",
-          "situation": "First day of a language course. You sit down next to a new classmate and say who you are.",
-          "grammar": "<p>Estonian pronouns come in two versions, a short one and a long one. The short ones are what you hear most. The long ones add weight, the way English speakers stress a word: <i>MINA olen Tom</i>, <i>I</i> am Tom (and somebody else is not).</p><table><tr><td><b>ma</b></td><td><b>mina</b></td><td>I</td></tr><tr><td><b>sa</b></td><td><b>sina</b></td><td>you (one person you know well)</td></tr><tr><td><b>ta</b></td><td><b>tema</b></td><td>he, she</td></tr><tr><td><b>me</b></td><td><b>meie</b></td><td>we</td></tr><tr><td><b>te</b></td><td><b>teie</b></td><td>you (several people, or one person politely)</td></tr><tr><td><b>nad</b></td><td><b>nemad</b></td><td>they</td></tr></table><p><b>ta means both he and she.</b> Estonian has no gender, so one word is enough. The name or the situation tells you who is meant.</p><p>The verb <b>olema</b> (to be) changes with the person, just as English has am, are and is. This lesson has the singular: <i>ma olen</i> (I am), <i>sa oled</i> (you are), <i>ta on</i> (he or she is).</p><p>After the verb, a job or a nationality stays in its dictionary form, and there is no word for a or an: <i>Ma olen tudeng</i> is I'm a student. Nationalities are written with a lowercase letter, and many end in <b>-lane</b>: <i>eestlane</i> (an Estonian), <i>kanadalane</i> (a Canadian), <i>ameeriklane</i> (an American).</p><p>You know <i>Minu nimi on …</i> from unit 1. The same works for anyone: <i>Tema nimi on Omar</i>, his name is Omar.</p>",
+          "situation": "Orientation day at the university. You sit down next to another exchange student and say who you are.",
+          "grammar": "<p>Estonian pronouns come in two versions, a short one and a long one. The short ones are what you hear most. The long ones add weight, the way English speakers stress a word: <i>MINA olen Tom</i>, <i>I</i> am Tom (and somebody else is not).</p><table><tr><td><b>ma</b></td><td><b>mina</b></td><td>I</td></tr><tr><td><b>sa</b></td><td><b>sina</b></td><td>you (one person you know well)</td></tr><tr><td><b>ta</b></td><td><b>tema</b></td><td>he, she</td></tr><tr><td><b>me</b></td><td><b>meie</b></td><td>we</td></tr><tr><td><b>te</b></td><td><b>teie</b></td><td>you (several people, or one person politely)</td></tr><tr><td><b>nad</b></td><td><b>nemad</b></td><td>they</td></tr></table><p><b>ta means both he and she.</b> Estonian has no gender, so one word is enough. The name or the situation tells you who is meant.</p><p>The verb <b>olema</b> (to be) changes with the person, just as English has am, are and is. This lesson has the singular: <i>ma olen</i> (I am), <i>sa oled</i> (you are), <i>ta on</i> (he or she is).</p><p>After the verb, a job or a nationality stays in its dictionary form, and there is no word for a or an: <i>Ma olen tudeng</i> is I'm a student. Nationalities are written with a lowercase letter, and many end in <b>-lane</b>: <i>eestlane</i> (an Estonian), <i>sakslane</i> (a German), <i>ameeriklane</i> (an American).</p><p>You know <i>Minu nimi on …</i> from unit 1. The same works for anyone: <i>Tema nimi on Omar</i>, his name is Omar.</p>",
           "sound": {
             "note": "<p>The short pronouns <i>ma</i>, <i>sa</i>, <i>me</i> and <i>te</i> have short vowels. Keep them short: stretch the vowel and you say a different word. Each pair below differs only in length.</p>",
             "pairs": [
@@ -1051,6 +1051,24 @@ export const content = {
                 "mina",
                 "olema",
                 "kanadalane"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c02-1-08",
+              "et": "Ma olen sakslane.",
+              "en": "I'm German.",
+              "note": "Nationalities are written with a lowercase letter. Forms: sakslane, sakslase, sakslast.",
+              "cloze": "sakslane",
+              "hint": "a German",
+              "tags": [
+                "t:personal-data",
+                "g:olema-present"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "sakslane"
               ]
             },
             {
@@ -1086,6 +1104,24 @@ export const content = {
                 "mina",
                 "olema",
                 "arst"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c02-1-09",
+              "et": "Ma olen vahetusüliõpilane.",
+              "en": "I'm an exchange student.",
+              "note": "vahetus (exchange) + üliõpilane (university student). Forms: vahetusüliõpilane, vahetusüliõpilase, vahetusüliõpilast.",
+              "cloze": "vahetusüliõpilane",
+              "hint": "exchange student",
+              "tags": [
+                "t:personal-data",
+                "g:olema-present"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "vahetusüliõpilane"
               ]
             },
             {
@@ -1472,7 +1508,7 @@ export const content = {
             }
           ],
           "shadow": [
-            "Mis teie nimi on? Minu nimi on Priya.",
+            "Mis teie nimi on? Minu nimi on Pablo.",
             "Meeldiv tutvuda! Ja sina?",
             "Te olete väga lahke. Aitäh!"
           ]
@@ -1480,8 +1516,8 @@ export const content = {
         {
           "id": "u02-3",
           "title": "We, they and where we are from",
-          "situation": "The class goes around the room: who everyone is and which country they come from.",
-          "grammar": "<p>Here is the whole of <b>olema</b> in the present:</p><table><tr><td><i>ma olen</i></td><td>I am</td><td><i>me oleme</i></td><td>we are</td></tr><tr><td><i>sa oled</i></td><td>you are</td><td><i>te olete</i></td><td>you are</td></tr><tr><td><i>ta on</i></td><td>he, she is</td><td><i>nad on</i></td><td>they are</td></tr></table><p><i>ta on</i> and <i>nad on</i> share one form. The other four have their own ending: <b>-n</b> for I, <b>-d</b> for you, <b>-me</b> for we, <b>-te</b> for you plural. Almost every Estonian verb uses these endings, so this table pays off in unit 4.</p><p>Because the ending already shows the person, you may leave out the pronoun: <i>Olen tudeng</i> is also correct. That does not work with <i>on</i>, which could be anyone.</p><p>With <i>me</i>, <i>te</i> and <i>nad</i>, a noun after the verb usually takes the plural ending <b>-d</b>: <i>Me oleme tudengid</i>, we are students. Plurals come in unit 5; for now learn the two plural sentences here as chunks. Some words never change, such as <i>valmis</i> (ready): <i>Me oleme valmis</i>.</p><p>To say where you come from, use <b>pärit</b> (originally from) and add <b>-st</b> to the country: <i>Ma olen pärit Austraaliast</i>. Country names ending in <b>-maa</b> take <b>-lt</b> instead: <i>Iirimaalt</i>, <i>Inglismaalt</i>. Learn your own country as a chunk; these endings are explained later. The question is <i>Kust sa pärit oled?</i>, or politely <i>Kust te pärit olete?</i></p>",
+          "situation": "The welcome party for exchange students: who everyone is and which country they come from.",
+          "grammar": "<p>Here is the whole of <b>olema</b> in the present:</p><table><tr><td><i>ma olen</i></td><td>I am</td><td><i>me oleme</i></td><td>we are</td></tr><tr><td><i>sa oled</i></td><td>you are</td><td><i>te olete</i></td><td>you are</td></tr><tr><td><i>ta on</i></td><td>he, she is</td><td><i>nad on</i></td><td>they are</td></tr></table><p><i>ta on</i> and <i>nad on</i> share one form. The other four have their own ending: <b>-n</b> for I, <b>-d</b> for you, <b>-me</b> for we, <b>-te</b> for you plural. Almost every Estonian verb uses these endings, so this table pays off in unit 4.</p><p>Because the ending already shows the person, you may leave out the pronoun: <i>Olen tudeng</i> is also correct. That does not work with <i>on</i>, which could be anyone.</p><p>With <i>me</i>, <i>te</i> and <i>nad</i>, a noun after the verb usually takes the plural ending <b>-d</b>: <i>Me oleme tudengid</i>, we are students. Plurals come in unit 5; for now learn the three plural sentences here as chunks. Some words never change, such as <i>valmis</i> (ready): <i>Me oleme valmis</i>.</p><p>To say where you come from, use <b>pärit</b> (originally from) and add <b>-st</b> to the country: <i>Ta on pärit Itaaliast</i>. Country names ending in <b>-maa</b> take <b>-lt</b> instead: <i>Saksamaalt</i>, <i>Inglismaalt</i>. Learn your own country as a chunk; these endings are explained later. The question is <i>Kust sa pärit oled?</i>, or politely <i>Kust te pärit olete?</i></p>",
           "sound": {
             "note": "<p>The Estonian <b>r</b> is a short roll with the tip of the tongue, as in <i>pärit</i>, <i>sõber</i> and <i>iirlane</i>. Keep it apart from <b>l</b>: in the first two pairs, r against l is the only difference.</p><p>The last pair is <b>ä</b> against <b>a</b>, the vowel in <i>pärit</i>. For <i>ä</i>, open your mouth as for English <i>cat</i>.</p>",
             "pairs": [
@@ -1618,6 +1654,24 @@ export const content = {
               ]
             },
             {
+              "id": "c02-3-11",
+              "et": "Me oleme kõik vahetusüliõpilased.",
+              "en": "We're all exchange students.",
+              "note": "A chunk. vahetusüliõpilased is the plural of vahetusüliõpilane. kõik = all.",
+              "cloze": "kõik",
+              "hint": "all",
+              "tags": [
+                "t:personal-data",
+                "g:olema-present"
+              ],
+              "words": [
+                "meie",
+                "olema",
+                "kõik",
+                "vahetusüliõpilane"
+              ]
+            },
+            {
               "id": "u01-3-05",
               "et": "Nad on eestlased.",
               "en": "They're Estonians.",
@@ -1685,6 +1739,25 @@ export const content = {
                 "olema",
                 "pärit",
                 "Austraalia"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c02-3-08",
+              "et": "Ma olen pärit Saksamaalt.",
+              "en": "I'm from Germany.",
+              "note": "A chunk. Countries ending in -maa take -lt, not -st.",
+              "cloze": "pärit",
+              "hint": "originally from",
+              "tags": [
+                "t:personal-data",
+                "g:olema-present"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "pärit",
+                "Saksamaa"
               ]
             },
             {
@@ -1704,6 +1777,26 @@ export const content = {
                 "olema",
                 "pärit",
                 "Iirimaa"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c02-3-09",
+              "et": "Ta on pärit Itaaliast.",
+              "en": "He / She is from Italy.",
+              "note": "A chunk. Most countries add -st: Itaalia, Itaaliast.",
+              "strict": true,
+              "cloze": "Itaaliast",
+              "hint": "from Italy",
+              "tags": [
+                "t:personal-data",
+                "g:olema-present"
+              ],
+              "words": [
+                "tema",
+                "olema",
+                "pärit",
+                "Itaalia"
               ]
             },
             {
@@ -1724,13 +1817,34 @@ export const content = {
                 "aga",
                 "tema",
                 "šotlane"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c02-3-10",
+              "et": "Mina olen prantslane, aga tema on itaallane.",
+              "en": "I'm French, but he's / she's Italian.",
+              "note": "aga = but. The long forms mina and tema carry the contrast. Forms: prantslane, prantslase, prantslast; itaallane, itaallase, itaallast.",
+              "cloze": "itaallane",
+              "hint": "an Italian",
+              "tags": [
+                "t:personal-data",
+                "g:pronouns"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "prantslane",
+                "aga",
+                "tema",
+                "itaallane"
               ]
             },
             {
               "id": "c02-3-07",
               "et": "Ma ei saa aru. Mida see tähendab?",
               "en": "I don't understand. What does that mean?",
-              "note": "Two chunks from unit 1, for when a classmate names a country or a job you do not know.",
+              "note": "Two chunks from unit 1, for when someone names a country or a job you do not know.",
               "cloze": "tähendab",
               "hint": "means",
               "tags": [
@@ -1748,45 +1862,45 @@ export const content = {
             }
           ],
           "shadow": [
-            "Kust sa pärit oled? Ma olen pärit Austraaliast.",
+            "Kust sa pärit oled? Ma olen pärit Saksamaalt.",
             "Me oleme tudengid. Nad on eestlased.",
-            "Mina olen inglane, aga tema on šotlane."
+            "Mina olen prantslane, aga tema on itaallane."
           ]
         }
       ],
       "dialogue": {
         "id": "u02-dialogue",
-        "title": "First day of the course",
+        "title": "Orientation day",
         "lines": [
           {
-            "who": "Tom",
-            "et": "Tere! Mina olen Tom.",
-            "en": "Hi! I'm Tom."
+            "who": "Lena",
+            "et": "Tere! Mina olen Lena.",
+            "en": "Hi! I'm Lena."
           },
           {
-            "who": "Priya",
-            "et": "Tere, Tom! Minu nimi on Priya.",
-            "en": "Hi, Tom! My name is Priya."
+            "who": "Pablo",
+            "et": "Tere, Lena! Minu nimi on Pablo.",
+            "en": "Hi, Lena! My name is Pablo."
           },
           {
-            "who": "Tom",
+            "who": "Lena",
             "et": "Meeldiv tutvuda! Kust sa pärit oled?",
             "en": "Nice to meet you! Where are you from?"
           },
           {
-            "who": "Priya",
-            "et": "Ma olen pärit Indiast. Ja sina?",
-            "en": "I'm from India. And you?"
+            "who": "Pablo",
+            "et": "Ma olen pärit Hispaaniast. Ja sina?",
+            "en": "I'm from Spain. And you?"
           },
           {
-            "who": "Tom",
-            "et": "Ma olen šotlane. Ma olen tudeng.",
-            "en": "I'm Scottish. I'm a student."
+            "who": "Lena",
+            "et": "Ma olen sakslane. Ma olen vahetusüliõpilane.",
+            "en": "I'm German. I'm an exchange student."
           },
           {
-            "who": "Priya",
-            "et": "Mina olen arst.",
-            "en": "I'm a doctor."
+            "who": "Pablo",
+            "et": "Mina olen ka vahetusüliõpilane.",
+            "en": "I'm an exchange student too."
           },
           {
             "who": "Mari",
@@ -1794,7 +1908,7 @@ export const content = {
             "en": "Good morning! I'm Mari Tamm, your teacher."
           },
           {
-            "who": "Priya",
+            "who": "Pablo",
             "et": "Tere hommikust!",
             "en": "Good morning!"
           },
@@ -1804,9 +1918,9 @@ export const content = {
             "en": "What's your name?"
           },
           {
-            "who": "Tom",
-            "et": "Minu nimi on Tom.",
-            "en": "My name is Tom."
+            "who": "Lena",
+            "et": "Minu nimi on Lena.",
+            "en": "My name is Lena."
           },
           {
             "who": "Mari",
@@ -1816,20 +1930,20 @@ export const content = {
         ],
         "questions": [
           {
-            "q": "Where is Priya from?",
+            "q": "Where is Pablo from?",
             "options": [
-              "Scotland",
-              "India",
+              "Germany",
+              "Spain",
               "Estonia"
             ],
             "answer": 1
           },
           {
-            "q": "What does Tom do?",
+            "q": "What does Lena do?",
             "options": [
-              "He's a doctor",
-              "He's a teacher",
-              "He's a student"
+              "She's a doctor",
+              "She's a teacher",
+              "She's an exchange student"
             ],
             "answer": 2
           },
@@ -1838,12 +1952,12 @@ export const content = {
             "options": [
               "The teacher",
               "A student",
-              "Priya's friend"
+              "Pablo's friend"
             ],
             "answer": 0
           },
           {
-            "q": "Which you does Mari use when she asks Tom's name?",
+            "q": "Which you does Mari use when she asks Lena's name?",
             "options": [
               "sina, as with a friend",
               "teie, the polite form"
@@ -13667,7 +13781,7 @@ export const audio = {
   "Kus sa elad? Ma elan siin.": "/audio/a54e91c75b05.m4a",
   "Kus sa oled?": "/audio/767832236a5c.m4a",
   "Kust sa pärit oled?": "/audio/9a33ef31929f.m4a",
-  "Kust sa pärit oled? Ma olen pärit Austraaliast.": "/audio/98a69c750a56.m4a",
+  "Kust sa pärit oled? Ma olen pärit Saksamaalt.": "/audio/01f0bde1920e.m4a",
   "Kust sa tuled?": "/audio/3bedd7a5e418.m4a",
   "Kust sa tuled? Ma tulen ülikoolist.": "/audio/54f670683d95.m4a",
   "Kuula mind!": "/audio/9312d5d372f1.m4a",
@@ -13714,18 +13828,18 @@ export const audio = {
   "Ma lähen tööle.": "/audio/f2da78d28db1.m4a",
   "Ma lähen ülikooli.": "/audio/4e8e61c1151f.m4a",
   "Ma maksan kaardiga.": "/audio/4ce67bad285a.m4a",
-  "Ma olen arst.": "/audio/5d7230882247.m4a",
   "Ma olen kakskümmend kaks aastat vana.": "/audio/d7ec9e15e74e.m4a",
-  "Ma olen kanadalane.": "/audio/6401a786b4fd.m4a",
   "Ma olen kodus.": "/audio/5d5d7b7b7f66.m4a",
   "Ma olen poes.": "/audio/236018f6a39b.m4a",
   "Ma olen praegu tööl.": "/audio/ddd0b8db6f1d.m4a",
   "Ma olen praegu tööl. Ema on turul.": "/audio/410c6b62d213.m4a",
-  "Ma olen pärit Austraaliast.": "/audio/f4e60bd321ef.m4a",
   "Ma olen pärit Indiast, aga ma elan siin.": "/audio/a401155a17f9.m4a",
+  "Ma olen pärit Saksamaalt.": "/audio/9b8eea43de6a.m4a",
+  "Ma olen sakslane.": "/audio/79fab7a3c723.m4a",
   "Ma olen teie õpetaja.": "/audio/3026c559ccb3.m4a",
   "Ma olen tudeng.": "/audio/259977fb78cc.m4a",
   "Ma olen tudeng. Ta on õpetaja.": "/audio/e4ea8c8c5580.m4a",
+  "Ma olen vahetusüliõpilane.": "/audio/356639e32cad.m4a",
   "Ma olen väga väsinud.": "/audio/3a73bf803c29.m4a",
   "Ma ootan siin.": "/audio/e27cd66eafb2.m4a",
   "Ma ootan sind.": "/audio/dba1e4568fc8.m4a",
@@ -13771,6 +13885,7 @@ export const audio = {
   "Me läheme välja.": "/audio/557b8963a0f0.m4a",
   "Me maksame eraldi.": "/audio/76c980eddb64.m4a",
   "Me nägime metsas põtra.": "/audio/94a8961ddc62.m4a",
+  "Me oleme kõik vahetusüliõpilased.": "/audio/14c4cf76ea52.m4a",
   "Me oleme tudengid.": "/audio/ba2bca97f4f5.m4a",
   "Me oleme tudengid. Nad on eestlased.": "/audio/0af5b3f5a802.m4a",
   "Me oleme valmis.": "/audio/2f713b73c871.m4a",
@@ -13808,7 +13923,7 @@ export const audio = {
   "Millal on eksam? Homme on eksam.": "/audio/b0e41d5dea51.m4a",
   "Millal su sünnipäev on?": "/audio/ee59ac3e6434.m4a",
   "Mina olen Tom ja tema on Kai.": "/audio/c01203b237e9.m4a",
-  "Mina olen inglane, aga tema on šotlane.": "/audio/71233c7e946e.m4a",
+  "Mina olen prantslane, aga tema on itaallane.": "/audio/350ff4e7bc5f.m4a",
   "Mine koju ja puhka!": "/audio/0f6514678286.m4a",
   "Minu ema on õpetaja.": "/audio/47ef77089a4e.m4a",
   "Minu kingad on mustad.": "/audio/3886bc26e93e.m4a",
@@ -13845,7 +13960,7 @@ export const audio = {
   "Mis sul viga on?": "/audio/dec185fb4c28.m4a",
   "Mis sul viga on? Mul valutab pea.": "/audio/345fe628a0dd.m4a",
   "Mis teie nimi on?": "/audio/edbd202c58c0.m4a",
-  "Mis teie nimi on? Minu nimi on Priya.": "/audio/701041f0f1da.m4a",
+  "Mis teie nimi on? Minu nimi on Pablo.": "/audio/c505485ad097.m4a",
   "Mis värvi see on?": "/audio/aa5df1556fba.m4a",
   "Mis värvi see on? See on sinine.": "/audio/d1f0c791bb82.m4a",
   "Mitmendal mail kontsert on?": "/audio/e4db41a32c44.m4a",
@@ -13992,7 +14107,7 @@ export const audio = {
   "Ta on minu sõber.": "/audio/e3c1f05b9de4.m4a",
   "Ta on noor.": "/audio/382a1a613c28.m4a",
   "Ta on pikk.": "/audio/0846ae915776.m4a",
-  "Ta on pärit Iirimaalt.": "/audio/d70dab4c6ddb.m4a",
+  "Ta on pärit Itaaliast.": "/audio/cba3de99d1c5.m4a",
   "Ta on tubli, ta ärkab vara ja töötab.": "/audio/49e5a0dc808d.m4a",
   "Ta on täna haige.": "/audio/cdafec32aeab.m4a",
   "Ta on õpetaja.": "/audio/7462849caf76.m4a",
@@ -14256,16 +14371,16 @@ export const dialogueAudio = {
     "/audio/ee23d0860649.m4a"
   ],
   "u02-dialogue": [
-    "/audio/2d88abe3c454.m4a",
-    "/audio/be4d77f98f4c.m4a",
+    "/audio/079f2481678d.m4a",
+    "/audio/ab457e55d228.m4a",
     "/audio/ed76d573daac.m4a",
-    "/audio/8ac8e4a2c5b4.m4a",
-    "/audio/920e2d872807.m4a",
-    "/audio/aeaa584ef4a2.m4a",
+    "/audio/764c0d602151.m4a",
+    "/audio/eae94ef0676a.m4a",
+    "/audio/f0725238a315.m4a",
     "/audio/fd3f7ea06892.m4a",
     "/audio/5d0a981a90d7.m4a",
     "/audio/8d19f5ed9fe9.m4a",
-    "/audio/664bcf040bc0.m4a",
+    "/audio/32b1a3d4435f.m4a",
     "/audio/9e973284534e.m4a"
   ],
   "u03-dialogue": [
