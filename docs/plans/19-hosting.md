@@ -28,15 +28,22 @@ yet.
       tracking off.
       Done 2026-10-01: domain authenticated (brevo-code TXT, two DKIM
       CNAMEs), no branded subdomain, API keys `veidi-production` and
-      `veidi-local` in 1Password. Open: the three settings.
-- [ ] Cloudflare: Workers enabled on the account that holds veidi.app, the
+      `veidi-local` in 1Password. 2026-10-02: log retention 1 month and
+      per-contact pixel tracking consent on (Bjarne). Anonymous tracking
+      could not be switched on; with the consent feature on and the code's
+      `contactPixelTrackingConsent: false`, Brevo's help says it tracks
+      neither opens nor clicks. The support request was not sent (Bjarne).
+      Open: the raw headers of one mail, to see that no pixel is in it.
+- [x] Cloudflare: Workers enabled on the account that holds veidi.app, the
       GitHub repo connected (Workers Builds).
-- [ ] Neon: project in `eu-central-1`, a `main` branch, connection string
+      Done 2026-10-01: Worker `veidi`, branch `production`, builds for
+      other branches off, account password and two-factor login set.
+- [x] Neon: project in `eu-central-1`, a `main` branch, connection string
       into the Worker's secrets.
       Done 2026-10-01: project `veidi`, Postgres 18, database `veidi`; the
       Console calls the default branch `production`. Open: the direct
       connection string goes into the Hyperdrive config and the build
-      variables, not a Worker secret (see below).
+      variables, not a Worker secret (see below). Done 2026-10-02.
 - [ ] mailbox.org Standard with veidi.app as custom domain, address
       hello@veidi.app; MX records to mailbox.org in Cloudflare DNS; one SPF
       record naming mailbox.org (Brevo needs no SPF entry on its shared
@@ -46,13 +53,14 @@ yet.
       Done 2026-10-01: aliases hello@ and postmaster@, 4 MX, 4 DKIM CNAMEs,
       SPF, one DMARC record (`p=none`, reports to postmaster@), mail tested
       both ways. Open: the mail client and the AV-Vertrag.
-- [ ] Worker env (Bjarne enters them): `OPERATOR_NAME`,
+- [x] Worker env (Bjarne enters them): `OPERATOR_NAME`,
       `OPERATOR_ADDRESS`, `CONTACT_EMAIL`, `OPERATOR_EMAIL`. Values from the
       legal review, never committed.
-- [ ] Cloudflare: Bot Fight Mode stays off (it sets a cookie, L6).
+- [x] Cloudflare: Bot Fight Mode stays off (it sets a cookie, L6).
+      Checked 2026-10-02: `/` sets no cookie.
 - [ ] Neon: note how to take a manual snapshot before a risky change (A2).
 - [ ] DPAs accepted (Cloudflare, Neon, Brevo, mailbox.org), see `docs/legal.md`.
-- [ ] Secrets entered by Bjarne himself: Worker secrets in the Cloudflare
+- [x] Secrets entered by Bjarne himself: Worker secrets in the Cloudflare
       dashboard. Agents never see the values.
 
 ## Steps
@@ -128,11 +136,13 @@ Decided in blocked.md "28 security-audit deploy-preconditions": this plan
 works through them, the first three before go-live.
 
 1. `DEPLOY_ENV=production` at build and at runtime: runtime is in
-   `wrangler.jsonc`; the build variable is entered in Workers Builds. Open.
+   `wrangler.jsonc`; the build variable is entered in Workers Builds. Done:
+   the deployed `/` sends HSTS, which the build adds only with it.
 2. Build only in Workers Builds, never deploy from the laptop. Rule.
 3. After the deploy: `/dev/kit` and `/dev/screens` 404; HSTS and the CSP on
    `/`; `/cdn-cgi/handler/scheduled` not 200; sign-out with
-   `Origin: http://veidi.app` is 403. Part of the hosting gate. Open.
+   `Origin: http://veidi.app` is 403. Part of the hosting gate. Done
+   2026-10-02, see below.
 4. `workers_dev: false`, `preview_urls: false`, `observability` explicit.
    Done in `wrangler.jsonc`.
 5. `public/_headers`: nosniff on every static asset, immutable caching for
@@ -140,13 +150,76 @@ works through them, the first three before go-live.
 6. Driver: Hyperdrive (A16) in place of Neon's pooler. Repeat the audit's
    burst (3.5 E6) once after the deploy; a rate limiting rule on `/api/` is
    Bjarne's call. Open.
-7. Zone: Always Use HTTPS, minimum TLS 1.2, Bot Fight Mode off. Bjarne. Open.
+7. Zone: Always Use HTTPS, minimum TLS 1.2, Bot Fight Mode off. Bjarne. Done
+   2026-10-02, checked from outside, see below.
 8. Secrets as secrets; never set `BETTER_AUTH_SECRETS`,
    `BETTER_AUTH_TRUSTED_ORIGINS` or `BETTER_AUTH_TELEMETRY`. At the env step.
 9. Brevo: per-contact tracking consent feature on (or the code's
    `contactPixelTrackingConsent: false` is ignored), log retention 1 month,
-   support asked about transactional tracking. Bjarne. Open.
+   support asked about transactional tracking. Bjarne. Consent feature and
+   retention done 2026-10-02; support not asked.
 10. Paperwork: `docs/legal.md` (signing deferred, see there).
+
+## First deploy and hosting gate (2026-10-02)
+
+veidi.app is live since 13:46 UTC on main `7d2162d`, released with
+`scripts/release.sh` (hosted `ci` and `e2e` green on that commit).
+
+What the first deploy needed beyond this plan:
+
+- The deploy command in Workers Builds is
+  `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgres://build:build@127.0.0.1:5432/build pnpm exec opennextjs-cloudflare deploy --env=production`.
+  OpenNext's deploy starts wrangler's platform proxy for the environment,
+  and the proxy refuses a Hyperdrive binding without a local connection
+  string. The address is a dummy and is never connected to. Follow-up: a
+  `localConnectionString` on the binding in `wrangler.jsonc`, then the
+  prefix can go.
+- Build variables (ten): `DATABASE_URL`, `BETTER_AUTH_SECRET`,
+  `BREVO_API_KEY`, `OPERATOR_NAME`, `OPERATOR_ADDRESS`, `OPERATOR_EMAIL`,
+  `ADMIN_USER_IDS`, `DEPLOY_ENV`, `BETTER_AUTH_URL`, `CONTACT_EMAIL`.
+  Runtime (six, all type Secret, or a deploy removes them): the same
+  without `DATABASE_URL` (plan 35) and without the three that
+  `wrangler.jsonc` sets.
+- The build image takes Node 24 from `.nvmrc` and pnpm 11.10.0 from
+  `packageManager`; no version variable is needed.
+- The first user: the database is empty and sign-up is invite-only, so the
+  first invite was one `INSERT INTO invite` in Neon's SQL editor. Bjarne
+  signed up with it; his id went into the `ADMIN_USER_IDS` secret in the
+  dashboard (a secret edit deploys, no second release) and into the build
+  variable.
+- `release.sh` printed "No new migrations." although the build applied all
+  four to the empty database: it compares `drizzle/` between two commits.
+- `drizzle-kit migrate` warns that pg 9 will read `sslmode=require` with
+  libpq's weaker meaning. Before that upgrade the build's `DATABASE_URL`
+  should say `sslmode=verify-full`.
+
+The gate, checked from outside with curl and openssl:
+
+| Check | Result |
+| --- | --- |
+| `/dev/kit`, `/dev/screens` | 404 |
+| HSTS and CSP on `/` | both sent, with nosniff, `x-frame-options: DENY`, referrer and permissions policy |
+| `/cdn-cgi/handler/scheduled` | 404 |
+| Sign-out with `Origin: http://veidi.app` | 403 `INVALID_ORIGIN` with a session cookie (200 without any cookie: nothing to protect) |
+| `http://veidi.app/` | 301 to https |
+| TLS 1.0, 1.1 | refused; 1.2 and 1.3 accepted |
+| Static assets | nosniff on all, immutable caching on `/_next/static/*`, `/_headers` 404 |
+| Cloudflare injections on `/impressum` | none (no analytics beacon, no email obfuscation), no cookie on `/` |
+| `veidi.bjarne-0004.workers.dev` | 404 |
+| Guest sign-in without an invite | 403 `signup_closed` |
+| Worker size | 21.7 MiB of 64 MiB (dry run before the release, on `25b0794`) |
+
+Seen by Bjarne, reported as fine, no figures recorded here: the login mail
+from hello@veidi.app (it arrived, he signed up with its code), CPU per
+request in the Workers dashboard, an event row in Neon, `/admin` with his
+id. Hyperdrive in front of Neon works: sign-up and sign-in ran through it.
+
+Still open: the retention cron's first run (04:00 UTC, look at the
+Worker's logs on 2026-10-03); the audit's burst (note 6) and the rate
+limiting rule; the mail's raw headers (DKIM, DMARC, footer, pixel) written
+down; DMARC beyond `p=none`; the mail client for hello@; the Neon snapshot
+note. If the mail carries no pixel, the privacy page's sentence about one
+says more than happens; rewording it is Bjarne's call.
 
 ## Done when
 
