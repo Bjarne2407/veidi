@@ -374,8 +374,9 @@ parents from Japan.
 `content/pipeline/validation.md` (its 55 sections), `scripts/content/morph/names.txt`
 (new names only), and in 55a `docs/content.md`,
 `docs/plans/C-content.md` (the rules paragraph),
-`.claude/skills/content-stage/SKILL.md` (the argument table and step 1). No change
-to `src/contracts/`, no new dependency.
+`.claude/skills/content-stage/SKILL.md` (the argument table and step 1).
+
+Off limits: `src/contracts/`, no new dependency.
 
 ## Escalate if
 
