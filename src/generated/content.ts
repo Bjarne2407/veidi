@@ -11690,8 +11690,8 @@ export const content = {
         {
           "id": "u11-1",
           "title": "What's the date today? The week and the date",
-          "situation": "Your phone is dead and a classmate has no watch either. You work out with your classmate what the date is and how long until the weekend.",
-          "grammar": "<p><b>kell</b> means a clock or a watch, and it is also the word for <i>o'clock</i>.</p><p>Days and months are written with a small letter, unlike English. <i>ülehomme</i> is the day after tomorrow. Saturday and Sunday together are <i>nädalavahetus</i>, the weekend, literally the change of the week.</p><p>Ordinal numbers say which one in a row: <i>first</i>, <i>second</i>, <i>fifth</i>. The first three are their own words. From four on, most end in <b>-s</b>:</p><table><tr><td><i>esimene</i></td><td>first</td></tr><tr><td><i>teine</i></td><td>second</td></tr><tr><td><i>kolmas</i></td><td>third</td></tr><tr><td><i>neljas</i></td><td>fourth</td></tr><tr><td><i>viies</i></td><td>fifth</td></tr><tr><td><i>kuues</i></td><td>sixth</td></tr><tr><td><i>seitsmes</i></td><td>seventh</td></tr><tr><td><i>kaheksas</i></td><td>eighth</td></tr><tr><td><i>üheksas</i></td><td>ninth</td></tr><tr><td><i>kümnes</i></td><td>tenth</td></tr></table><p><b>Saying the date.</b> Ask <i>Mis kuupäev täna on?</i> (what's the date today?). The answer is the ordinal plus the month, both in the base form: <i>Täna on viies mai.</i> In writing, a dot after the number makes it an ordinal: <i>5. mai</i>. The day comes first, as in British English.</p><p>The months are <i>jaanuar, veebruar, märts, aprill, mai, juuni, juuli, august, september, oktoober, november, detsember</i>, all with a small letter.</p>",
+          "situation": "You and your roommate look at the semester calendar on the kitchen wall: what the date is today, which months are coming, when the exams are and how long until the weekend.",
+          "grammar": "<p>Days and months are written with a small letter, unlike English. <i>ülehomme</i> is the day after tomorrow. Saturday and Sunday together are <i>nädalavahetus</i>, the weekend, literally the change of the week.</p><p>Ordinal numbers say which one in a row: <i>first</i>, <i>second</i>, <i>fifth</i>. The first three are their own words. From four on, most end in <b>-s</b>:</p><table><tr><td><i>esimene</i></td><td>first</td></tr><tr><td><i>teine</i></td><td>second</td></tr><tr><td><i>kolmas</i></td><td>third</td></tr><tr><td><i>neljas</i></td><td>fourth</td></tr><tr><td><i>viies</i></td><td>fifth</td></tr><tr><td><i>kuues</i></td><td>sixth</td></tr><tr><td><i>seitsmes</i></td><td>seventh</td></tr><tr><td><i>kaheksas</i></td><td>eighth</td></tr><tr><td><i>üheksas</i></td><td>ninth</td></tr><tr><td><i>kümnes</i></td><td>tenth</td></tr></table><p><b>Saying the date.</b> Ask <i>Mis kuupäev täna on?</i> (what's the date today?). The answer is the ordinal plus the month, both in the base form: <i>Täna on viies november.</i> In writing, a dot after the number makes it an ordinal: <i>5. november</i>. The day comes first, as in British English.</p><p>The months are <i>jaanuar, veebruar, märts, aprill, mai, juuni, juuli, august, september, oktoober, november, detsember</i>, all with a small letter.</p>",
           "sound": {
             "note": "<p><i>tema</i> (he, she) has a short <b>e</b>, like the vowel in <i>bed</i>. <i>teema</i> (a topic) holds the <b>e</b> long, twice as long, with the mouth in the same place. It never slides into an English <i>ay</i>. That is the first pair.</p><p><i>varu</i> (a spare, a supply) has a rolled <b>r</b>, one quick tap of the tongue tip behind the top teeth. You hear the same tap in <i>reede</i>, Friday. <i>valu</i> (pain) has a clear <b>l</b>, as in <i>lamp</i>. That is the second pair.</p>",
             "pairs": [
@@ -11818,6 +11818,26 @@ export const content = {
                 "olema",
                 "viies",
                 "mai"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-1-22",
+              "et": "Täna on viies november.",
+              "en": "Today is the fifth of November.",
+              "note": "Written: 5. november. The dot makes the number an ordinal. Forms: november, novembri, novembrit.",
+              "strict": true,
+              "cloze": "viies",
+              "hint": "fifth",
+              "tags": [
+                "g:ordinals-dates",
+                "t:time-calendar"
+              ],
+              "words": [
+                "täna",
+                "olema",
+                "viies",
+                "november"
               ]
             },
             {
@@ -11836,6 +11856,25 @@ export const content = {
                 "olema",
                 "esimene",
                 "juuni"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-1-23",
+              "et": "Homme on esimene detsember.",
+              "en": "Tomorrow is the first of December.",
+              "note": "Forms: detsember, detsembri, detsembrit.",
+              "cloze": "detsember",
+              "hint": "December",
+              "tags": [
+                "g:ordinals-dates",
+                "t:time-calendar"
+              ],
+              "words": [
+                "homme",
+                "olema",
+                "esimene",
+                "detsember"
               ]
             },
             {
@@ -11874,6 +11913,26 @@ export const content = {
                 "sina",
                 "tervis",
                 "olema"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-1-24",
+              "et": "Mis kuu praegu on?",
+              "en": "What month is it now?",
+              "note": "kuu = a month, and also the moon. praegu = now. Forms: kuu, kuu, kuud.",
+              "cloze": "kuu",
+              "hint": "month",
+              "tags": [
+                "g:questions",
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "mis",
+                "kuu",
+                "praegu",
+                "olema"
               ]
             },
             {
@@ -11894,6 +11953,24 @@ export const content = {
                 "viis",
                 "minema",
                 "kesklinn"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-1-25",
+              "et": "Oktoober, november, detsember.",
+              "en": "October, November, December.",
+              "note": "Months take a capital letter only at the start of a sentence. Forms: oktoober, oktoobri, oktoobrit.",
+              "cloze": "november",
+              "hint": "November",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "oktoober",
+                "november",
+                "detsember"
               ]
             },
             {
@@ -11915,6 +11992,26 @@ export const content = {
                 "ja",
                 "kõht",
                 "valutama"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-1-26",
+              "et": "Detsember on pime kuu.",
+              "en": "December is a dark month.",
+              "note": "pime = dark. In December, daylight in Estonia lasts only about six hours.",
+              "cloze": "pime",
+              "hint": "dark",
+              "tags": [
+                "g:adjectives-basic",
+                "t:time-calendar",
+                "t:weather"
+              ],
+              "words": [
+                "detsember",
+                "olema",
+                "pime",
+                "kuu"
               ]
             },
             {
@@ -11936,6 +12033,25 @@ export const content = {
                 "veel",
                 "üks",
                 "küsimus"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-1-27",
+              "et": "Jaanuar on eksamikuu.",
+              "en": "January is exam month.",
+              "note": "eksamikuu = exam month (eksam + kuu). Forms: jaanuar, jaanuari, jaanuari; eksamikuu, eksamikuu, eksamikuud.",
+              "cloze": "eksamikuu",
+              "hint": "exam month",
+              "tags": [
+                "g:clock-days-months",
+                "t:time-calendar",
+                "t:work-study"
+              ],
+              "words": [
+                "jaanuar",
+                "olema",
+                "eksamikuu"
               ]
             },
             {
@@ -11956,6 +12072,25 @@ export const content = {
                 "tundma",
                 "mina",
                 "kolleeg"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-1-28",
+              "et": "Praegu on november.",
+              "en": "It's November now.",
+              "note": "praegu comes first, so on stays second and november moves behind it.",
+              "cloze": "Praegu",
+              "hint": "now",
+              "tags": [
+                "g:word-order-v2",
+                "g:clock-days-months",
+                "t:time-calendar"
+              ],
+              "words": [
+                "praegu",
+                "olema",
+                "november"
               ]
             },
             {
@@ -11981,13 +12116,13 @@ export const content = {
           ],
           "shadow": [
             "Ülehomme on nädalavahetus!",
-            "Mis kuupäev täna on? Täna on viies mai."
+            "Mis kuupäev täna on? Täna on viies november."
           ]
         },
         {
           "id": "u11-2",
-          "title": "When? On Monday, in May, in the evening",
-          "situation": "You and a new roommate compare your weeks: when you work, when the language course starts, when the stores are busy. Then you tell them what the seasons are like here and back home.",
+          "title": "When? On Monday, in November, in the evening",
+          "situation": "You and a classmate compare your weeks: when you have lectures, when it gets dark, when the exams are. Then you tell them what the seasons are like here and back home.",
           "grammar": "<p>English uses three small words for time: <i>at</i> five, <i>on</i> Monday, <i>in</i> May. Estonian uses no small word at all. It uses endings you already know from the place cases.</p><p><b>Clock times</b> need nothing: put <b>kell</b> before the number. <i>kell viis</i> is at five. <i>Kontsert algab kell seitse</i>, the concert starts at seven. To ask, say <i>Mis kell?</i> (at what time?) or <i>Millal?</i> (when?).</p><p><b>Days</b>, <b>parts of the day</b> and <b>seasons</b> take the <b>-l</b> ending from unit 9, the one for <i>on</i> and <i>at</i>. It goes on the stem form, as always:</p><table><tr><td><i>esmaspäev</i></td><td><i>esmaspäeval</i></td><td>on Monday</td></tr><tr><td><i>reede</i></td><td><i>reedel</i></td><td>on Friday</td></tr><tr><td><i>nädalavahetus</i></td><td><i>nädalavahetusel</i></td><td>on the weekend</td></tr><tr><td><i>hommik</i></td><td><i>hommikul</i></td><td>in the morning</td></tr><tr><td><i>päev</i></td><td><i>päeval</i></td><td>in the daytime</td></tr><tr><td><i>õhtu</i></td><td><i>õhtul</i></td><td>in the evening</td></tr><tr><td><i>öö</i></td><td><i>öösel</i></td><td>at night (a one-off form)</td></tr><tr><td><i>kevad, suvi</i></td><td><i>kevadel, suvel</i></td><td>in spring, in summer</td></tr><tr><td><i>sügis, talv</i></td><td><i>sügisel, talvel</i></td><td>in fall, in winter</td></tr></table><p><b>Months</b> are different. They take <b>-s</b>, the <i>in</i> ending from unit 8, as if a month were a room you are inside: <i>mais</i>, in May. The months are <i>jaanuar, veebruar, märts, aprill, mai, juuni, juuli, august, september, oktoober, november, detsember</i>, all with a small letter. Most just add <b>-s</b>: <i>jaanuaris, märtsis, juulis</i>. The last four lose an <b>e</b> first: <i>septembris, oktoobris, novembris, detsembris</i>.</p><p>Some time words never change: <i>täna</i>, <i>homme</i>, <i>praegu</i> (now), <i>iga päev</i> (every day). A time word often starts the sentence. The verb then stays second and the person comes after it: <i>Laupäeval lähen ma turule.</i></p>",
           "sound": {
             "note": "<p><i>lõik</i> (a slice, a section) has <b>õ</b>: lips flat and spread, tongue pulled back, a sound between the vowels of <i>but</i> and <i>bird</i>. <i>loik</i> (a puddle) has a plain round <b>o</b>, as in <i>lot</i>. That is the first pair.</p><p><i>säde</i> (a spark) has <b>ä</b>, the vowel of <i>cat</i>, with the mouth open. <i>sade</i> (rain or snow, what falls from the sky) has <b>a</b>, like a short <i>father</i>. The same <b>ä</b> is in <i>päev</i>, and you hear it in every day of the week. That is the second pair.</p>",
@@ -12039,6 +12174,29 @@ export const content = {
                 "esmaspäev",
                 "ja",
                 "teisipäev"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-2-19",
+              "et": "Mul on esmaspäeval ja teisipäeval loengud.",
+              "en": "I have lectures on Monday and Tuesday.",
+              "note": "esmaspäev, esmaspäeval: the -l ending means on. loeng, loengud: the plural -d.",
+              "strict": true,
+              "cloze": "esmaspäeval",
+              "hint": "on Monday",
+              "tags": [
+                "g:time-expressions-cases",
+                "g:having-adessive",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "esmaspäev",
+                "ja",
+                "teisipäev",
+                "loeng"
               ]
             },
             {
@@ -12157,6 +12315,26 @@ export const content = {
                 "siin",
                 "väga",
                 "ilus"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-2-20",
+              "et": "Novembris on väga pime.",
+              "en": "It's very dark in November.",
+              "note": "november, novembris: months take -s and the e drops out. Seasons take -l instead: talvel.",
+              "strict": true,
+              "cloze": "Novembris",
+              "hint": "in November",
+              "tags": [
+                "g:time-expressions-cases",
+                "t:weather"
+              ],
+              "words": [
+                "november",
+                "olema",
+                "väga",
+                "pime"
               ]
             },
             {
@@ -12194,13 +12372,33 @@ export const content = {
                 "olema",
                 "juba",
                 "soe"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-2-21",
+              "et": "Jaanuaris on eksamid.",
+              "en": "The exams are in January.",
+              "note": "Months take -s, the in ending: jaanuar, jaanuaris.",
+              "strict": true,
+              "cloze": "Jaanuaris",
+              "hint": "in January",
+              "tags": [
+                "g:time-expressions-cases",
+                "g:plural-nominative",
+                "t:work-study"
+              ],
+              "words": [
+                "jaanuar",
+                "olema",
+                "eksam"
               ]
             },
             {
               "id": "c11-2-15",
               "et": "Brasiilias on detsembris suvi.",
               "en": "In Brazil it's summer in December.",
-              "note": "detsember, detsembris: the e drops out. Forms: detsember, detsembri, detsembrit.",
+              "note": "detsember, detsembris: the e drops out. Forms: detsember, detsembri, detsembrit; suvi, suve, suve.",
               "strict": true,
               "cloze": "detsembris",
               "hint": "in December",
@@ -12257,6 +12455,28 @@ export const content = {
                 "oskama",
                 "nädalavahetus",
                 "puhkama"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-2-22",
+              "et": "Nädalavahetusel lähen ma Tallinnasse.",
+              "en": "On the weekend I'm going to Tallinn.",
+              "note": "The time word comes first, so the verb comes before ma. Tallinnasse = to Tallinn, with -sse from unit 8.",
+              "strict": true,
+              "cloze": "Nädalavahetusel",
+              "hint": "on the weekend",
+              "tags": [
+                "g:time-expressions-cases",
+                "g:word-order-v2",
+                "g:inner-place-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "nädalavahetus",
+                "minema",
+                "mina",
+                "Tallinn"
               ]
             },
             {
@@ -12286,13 +12506,13 @@ export const content = {
           "shadow": [
             "Laupäeval lähen ma turule.",
             "Õhtul olen ma kodus.",
-            "Suvel on siin väga ilus, aga talvel sajab palju lund."
+            "Novembris on väga pime, aga talvel sajab palju lund."
           ]
         },
         {
           "id": "u11-4",
-          "title": "On the ninth of May at seven: dates and times",
-          "situation": "You and a new roommate plan the weeks ahead: on which date the concert is, what time it starts, when the movie begins and when your lesson ends.",
+          "title": "On the twentieth of January: dates and times",
+          "situation": "You and your roommate plan the weeks before the winter break: on which date your exam is, what time the concert and the movie start, when your lesson ends and when you have to be back after the holidays.",
           "grammar": "<p><b>Clock times</b> need nothing: put <b>kell</b> before the number. <i>kell viis</i> is at five. <i>Kontsert algab kell seitse</i>, the concert starts at seven. To ask, say <i>Mis kell?</i> (at what time?) or <i>Millal?</i> (when?).</p><p>You can combine a clock time with a part of the day from lesson 2: <i>kell seitse hommikul</i> is 7 a.m., <i>kell üheksa õhtul</i> is 9 p.m.</p><p>Ordinal numbers say which one in a row: <i>first</i>, <i>second</i>, <i>fifth</i>. The first three are their own words. From four on, most end in <b>-s</b>:</p><table><tr><td><i>esimene</i></td><td>first</td><td><i>esimesel</i></td></tr><tr><td><i>teine</i></td><td>second</td><td><i>teisel</i></td></tr><tr><td><i>kolmas</i></td><td>third</td><td><i>kolmandal</i></td></tr><tr><td><i>neljas</i></td><td>fourth</td><td><i>neljandal</i></td></tr><tr><td><i>viies</i></td><td>fifth</td><td><i>viiendal</i></td></tr><tr><td><i>kuues</i></td><td>sixth</td><td><i>kuuendal</i></td></tr><tr><td><i>seitsmes</i></td><td>seventh</td><td><i>seitsmendal</i></td></tr><tr><td><i>kaheksas</i></td><td>eighth</td><td><i>kaheksandal</i></td></tr><tr><td><i>üheksas</i></td><td>ninth</td><td><i>üheksandal</i></td></tr><tr><td><i>kümnes</i></td><td>tenth</td><td><i>kümnendal</i></td></tr><tr><td><i>kaheteistkümnes</i></td><td>twelfth</td><td><i>kaheteistkümnendal</i></td></tr><tr><td><i>kahekümnes</i></td><td>twentieth</td><td><i>kahekümnendal</i></td></tr><tr><td><i>kahekümne neljas</i></td><td>24th</td><td><i>kahekümne neljandal</i></td></tr></table><p><b>On a date.</b> To say when something happens, both words take <b>-l</b>, the ending for days from lesson 2. The ordinal adds <b>-ndal</b> in place of its <b>-s</b>: <i>viies, viiendal</i>. <i>esimene</i> and <i>teine</i> just take <b>-l</b> on their stem form: <i>esimesel, teisel</i>. The third column of the table shows these forms. So <i>on the fifth of May</i> is <i>viiendal mail</i>, and <i>on the third of March</i> is <i>kolmandal märtsil</i>. To ask, use <i>Millal?</i> or, for the exact date, <i>Mitmendal?</i>, on which one?</p><p>The same forms work for anything in a row: <i>teisel korrusel</i>, on the second floor.</p>",
           "sound": {
             "note": "<p><i>lõik</i> (a slice, a section) has <b>õ</b>: lips flat and spread, tongue pulled back, a sound between the vowels of <i>but</i> and <i>bird</i>. <i>loik</i> (a puddle) has a plain round <b>o</b>, as in <i>lot</i>. That is the first pair.</p><p><i>säde</i> (a spark) has <b>ä</b>, the vowel of <i>cat</i>, with the mouth open. <i>sade</i> (rain or snow, what falls from the sky) has <b>a</b>, like a short <i>father</i>. The same <b>ä</b> is in <i>päev</i>, and you hear it in every day of the week. That is the second pair.</p>",
@@ -12363,6 +12583,27 @@ export const content = {
                 "mai",
                 "kontsert",
                 "olema"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-4-05",
+              "et": "Mitmendal jaanuaril eksam on?",
+              "en": "What date in January is the exam?",
+              "note": "Mitmendal? On which one? Asks for the exact date.",
+              "strict": true,
+              "cloze": "Mitmendal",
+              "hint": "on which (date)",
+              "tags": [
+                "g:ordinals-dates",
+                "g:questions",
+                "t:work-study"
+              ],
+              "words": [
+                "mitmes",
+                "jaanuar",
+                "eksam",
+                "olema"
               ]
             },
             {
@@ -12382,6 +12623,26 @@ export const content = {
                 "olema",
                 "üheksas",
                 "mai"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-4-06",
+              "et": "Eksam on kahekümnendal jaanuaril.",
+              "en": "The exam is on the twentieth of January.",
+              "strict": true,
+              "cloze": "kahekümnendal",
+              "hint": "on the twentieth",
+              "tags": [
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "eksam",
+                "olema",
+                "kahekümnes",
+                "jaanuar"
               ]
             },
             {
@@ -12498,6 +12759,28 @@ export const content = {
                 "olema",
                 "teine",
                 "korrus"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-4-07",
+              "et": "Minu tuba on teisel korrusel.",
+              "en": "My room is on the second floor.",
+              "note": "teine, teisel. korrus = a floor, a story. Estonians count the ground floor as the first, esimene korrus, so teine korrus is one floor up, as in American English. Forms: korrus, korruse, korrust.",
+              "strict": true,
+              "cloze": "teisel",
+              "hint": "on the second",
+              "tags": [
+                "g:ordinals-dates",
+                "g:outer-place-cases",
+                "t:home"
+              ],
+              "words": [
+                "mina",
+                "tuba",
+                "olema",
+                "teine",
+                "korrus"
               ]
             },
             {
@@ -12548,6 +12831,33 @@ export const content = {
                 "mai",
                 "arst",
                 "juures",
+                "olema"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-4-08",
+              "et": "Ma pean viiendal jaanuaril Tartus tagasi olema.",
+              "en": "I have to be back in Tartu on the fifth of January.",
+              "note": "pidama takes the ma-form: olema. tagasi = back, from unit 8.",
+              "strict": true,
+              "cloze": "viiendal",
+              "hint": "on the fifth",
+              "tags": [
+                "g:modal-verbs",
+                "g:infinitives",
+                "g:inner-place-cases",
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "mina",
+                "pidama",
+                "viies",
+                "jaanuar",
+                "Tartu",
+                "tagasi",
                 "olema"
               ]
             },
@@ -12600,15 +12910,15 @@ export const content = {
             }
           ],
           "shadow": [
-            "Kontsert on üheksandal mail.",
+            "Eksam on kahekümnendal jaanuaril.",
             "Millal kontsert algab? Kontsert algab kell seitse.",
             "Ma ärkan kell seitse hommikul."
           ]
         },
         {
           "id": "u11-3",
-          "title": "The fifth of May: dates and birthdays",
-          "situation": "A friend asks when your birthday is, and you tell them the date. Then they tell you about the Estonian holidays: Independence Day in February, Midsummer in June and Christmas in December.",
+          "title": "The tenth of November: dates and birthdays",
+          "situation": "A friend asks when your birthday is, and you tell them the date. Then they tell you about the Estonian fall and winter holidays: mardipäev and kadripäev in November, the Christmas market, Christmas Eve and New Year's Eve.",
           "grammar": "<p>Ordinal numbers say which one in a row: <i>first</i>, <i>second</i>, <i>fifth</i>. The first three are their own words. From four on, most end in <b>-s</b>:</p><table><tr><td><i>esimene</i></td><td>first</td><td><i>esimesel</i></td></tr><tr><td><i>teine</i></td><td>second</td><td><i>teisel</i></td></tr><tr><td><i>kolmas</i></td><td>third</td><td><i>kolmandal</i></td></tr><tr><td><i>neljas</i></td><td>fourth</td><td><i>neljandal</i></td></tr><tr><td><i>viies</i></td><td>fifth</td><td><i>viiendal</i></td></tr><tr><td><i>kuues</i></td><td>sixth</td><td><i>kuuendal</i></td></tr><tr><td><i>seitsmes</i></td><td>seventh</td><td><i>seitsmendal</i></td></tr><tr><td><i>kaheksas</i></td><td>eighth</td><td><i>kaheksandal</i></td></tr><tr><td><i>üheksas</i></td><td>ninth</td><td><i>üheksandal</i></td></tr><tr><td><i>kümnes</i></td><td>tenth</td><td><i>kümnendal</i></td></tr><tr><td><i>kaheteistkümnes</i></td><td>twelfth</td><td><i>kaheteistkümnendal</i></td></tr><tr><td><i>kahekümnes</i></td><td>twentieth</td><td><i>kahekümnendal</i></td></tr><tr><td><i>kahekümne neljas</i></td><td>24th</td><td><i>kahekümne neljandal</i></td></tr></table><p>In a long ordinal like <i>kahekümne neljas</i>, only the last word acts as the ordinal. The first word stays as it is.</p><p><b>On a date.</b> To say when something happens, both words take <b>-l</b>, the ending for days from lesson 2. The ordinal adds <b>-ndal</b> in place of its <b>-s</b>: <i>viies, viiendal</i>. <i>esimene</i> and <i>teine</i> just take <b>-l</b> on their stem form: <i>esimesel, teisel</i>. The third column of the table shows these forms. So <i>on the fifth of May</i> is <i>viiendal mail</i>, and <i>on the third of March</i> is <i>kolmandal märtsil</i>. To ask, use <i>Millal?</i> or, for the exact date, <i>Mitmendal?</i>, on which one?</p><p>Some holiday wishes are set phrases. Learn them whole: <i>Palju õnne!</i> (happy birthday, congratulations), <i>Häid jõule!</i> (merry Christmas), <i>Head uut aastat!</i> (happy New Year). <i>jõulud</i>, Christmas, is always plural in Estonian.</p>",
           "sound": {
             "note": "<p><i>pank</i> (a bank) ends in a firm <b>k</b>, held a moment longer than the English one. <i>pang</i> (a bucket) ends in <b>g</b>, which in Estonian is a short, soft <i>k</i> with no buzz of the voice. That is the first pair.</p><p><i>tuba</i> (a room) has a short <b>u</b>, like <i>put</i>. <i>tuuba</i> (a tuba, the instrument) holds the <b>u</b> long, like <i>pool</i>. That is the second pair.</p>",
@@ -12764,6 +13074,28 @@ export const content = {
                 "kakskümmend",
                 "neljas",
                 "juuni"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-3-23",
+              "et": "Jõululaupäev on kahekümne neljandal detsembril.",
+              "en": "Christmas Eve is on the twenty-fourth of December.",
+              "note": "Only the last word takes -ndal. kahekümne stays as it is. Christmas Eve is the main day of Christmas in Estonia: families eat together and open presents that evening. Forms: jõululaupäev, jõululaupäeva, jõululaupäeva.",
+              "strict": true,
+              "cloze": "neljandal",
+              "hint": "on the fourth (24th)",
+              "tags": [
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "jõululaupäev",
+                "olema",
+                "kakskümmend",
+                "neljas",
+                "detsember"
               ]
             },
             {
@@ -12833,6 +13165,27 @@ export const content = {
                 "Eesti",
                 "vabariik",
                 "aastapäev"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-3-24",
+              "et": "Mardipäev on kümnendal novembril.",
+              "en": "St. Martin's Day is on the tenth of November.",
+              "note": "On mardipäev, children dress up in costumes and go door to door, singing for sweets. It is the Estonian answer to Halloween. november, novembril: the e drops out. Forms: mardipäev, mardipäeva, mardipäeva.",
+              "strict": true,
+              "cloze": "kümnendal",
+              "hint": "on the tenth",
+              "tags": [
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "mardipäev",
+                "olema",
+                "kümnes",
+                "november"
               ]
             },
             {
@@ -12855,6 +13208,28 @@ export const content = {
                 "kakskümmend",
                 "neljas",
                 "veebruar"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-3-25",
+              "et": "Kadripäev on kahekümne viiendal novembril.",
+              "en": "St. Catherine's Day is on the twenty-fifth of November.",
+              "note": "On kadripäev, children dress up in costumes again and go door to door, as on mardipäev. Together the two days are the Estonian answer to Halloween. Forms: kadripäev, kadripäeva, kadripäeva.",
+              "strict": true,
+              "cloze": "viiendal",
+              "hint": "on the fifth (25th)",
+              "tags": [
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "kadripäev",
+                "olema",
+                "kakskümmend",
+                "viies",
+                "november"
               ]
             },
             {
@@ -12878,6 +13253,27 @@ export const content = {
                 "olema",
                 "viies",
                 "oktoober"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-3-26",
+              "et": "Jõuluturg on Raekoja platsil.",
+              "en": "The Christmas market is on Town Hall Square.",
+              "note": "jõulud + turg = jõuluturg. Raekoja plats, Town Hall Square, is the old main square in Tartu and in Tallinn. A square takes -l, like a market: platsil. Forms: jõuluturg, jõuluturu, jõuluturgu; raekoda, raekoja, raekoda; plats, platsi, platsi.",
+              "strict": true,
+              "cloze": "platsil",
+              "hint": "on the square",
+              "tags": [
+                "g:outer-place-cases",
+                "g:genitive-possession",
+                "t:holidays"
+              ],
+              "words": [
+                "jõuluturg",
+                "olema",
+                "raekoda",
+                "plats"
               ]
             },
             {
@@ -12900,6 +13296,28 @@ export const content = {
                 "meeldima",
                 "jaanipäev",
                 "tantsima"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c11-3-27",
+              "et": "Vana-aastaõhtu on kolmekümne esimesel detsembril.",
+              "en": "New Year's Eve is on the thirty-first of December.",
+              "note": "vana-aastaõhtu = New Year's Eve, literally the evening of the old year. kolmkümmend becomes kolmekümne, as kakskümmend becomes kahekümne, and only esimene takes -l: esimesel. Forms: vana-aastaõhtu, vana-aastaõhtu, vana-aastaõhtut.",
+              "strict": true,
+              "cloze": "esimesel",
+              "hint": "on the first (31st)",
+              "tags": [
+                "g:ordinals-dates",
+                "g:time-expressions-cases",
+                "t:holidays"
+              ],
+              "words": [
+                "vana-aastaõhtu",
+                "olema",
+                "kolmkümmend",
+                "esimene",
+                "detsember"
               ]
             },
             {
@@ -12929,51 +13347,51 @@ export const content = {
           ],
           "shadow": [
             "Minu sünnipäev on kolmandal märtsil.",
-            "Jaanipäev on kahekümne neljandal juunil."
+            "Jõululaupäev on kahekümne neljandal detsembril."
           ]
         }
       ],
       "dialogue": {
         "id": "u11-dialogue",
-        "title": "A movie on Saturday",
+        "title": "The Christmas market on Saturday",
         "lines": [
           {
             "who": "Siim",
-            "et": "Tere, Priya! Kas sul on reedel aega?",
-            "en": "Hi, Priya! Do you have time on Friday?"
+            "et": "Tere, Giulia! Kas sul on reedel aega?",
+            "en": "Hi, Giulia! Do you have time on Friday?"
           },
           {
-            "who": "Priya",
+            "who": "Giulia",
             "et": "Tere, Siim! Reedel? Mis kell?",
             "en": "Hi, Siim! On Friday? What time?"
           },
           {
             "who": "Siim",
-            "et": "Õhtul. Kinos on uus eesti film.",
-            "en": "In the evening. There's a new Estonian movie at the movie theater."
+            "et": "Õhtul. Raekoja platsil on jõuluturg.",
+            "en": "In the evening. There's a Christmas market on Town Hall Square."
           },
           {
-            "who": "Priya",
-            "et": "Kahjuks töötan ma reede õhtul.",
-            "en": "Unfortunately I work on Friday evening."
+            "who": "Giulia",
+            "et": "Kahjuks on mul reede õhtul loeng.",
+            "en": "Unfortunately I have a lecture on Friday evening."
           },
           {
             "who": "Siim",
-            "et": "Aga laupäeval? Film algab laupäeval kell pool kaheksa.",
-            "en": "What about Saturday? On Saturday the movie starts at half past seven."
+            "et": "Aga laupäeval? Laupäeval on jõuluturul kell pool kaheksa kontsert.",
+            "en": "What about Saturday? On Saturday there's a concert at the Christmas market at half past seven."
           },
           {
-            "who": "Priya",
+            "who": "Giulia",
             "et": "Laupäev sobib hästi. Kus me kohtume?",
             "en": "Saturday works well. Where should we meet?"
           },
           {
             "who": "Siim",
-            "et": "Kohtume kino ees, kell veerand kaheksa.",
-            "en": "Let's meet in front of the movie theater, at a quarter past seven."
+            "et": "Kohtume raekoja ees, kell veerand kaheksa.",
+            "en": "Let's meet in front of the town hall, at a quarter past seven."
           },
           {
-            "who": "Priya",
+            "who": "Giulia",
             "et": "Tore! Muide, laupäeval on minu sünnipäev.",
             "en": "Great! By the way, Saturday is my birthday."
           },
@@ -12983,48 +13401,48 @@ export const content = {
             "en": "Really? What's the date on Saturday?"
           },
           {
-            "who": "Priya",
-            "et": "Kaheteistkümnes aprill.",
-            "en": "The twelfth of April."
+            "who": "Giulia",
+            "et": "Kaheteistkümnes detsember.",
+            "en": "The twelfth of December."
           },
           {
             "who": "Siim",
-            "et": "Siis on kino minu kingitus!",
-            "en": "Then the movie's on me!"
+            "et": "Siis on kuum šokolaad minu kingitus!",
+            "en": "Then the hot chocolate's on me!"
           },
           {
-            "who": "Priya",
-            "et": "Aitäh, sa oled väga lahke! Indias on aprillis juba palav, aga siin on veel külm.",
-            "en": "Thanks, you're very kind! In India it's already hot in April, but here it's still cold."
+            "who": "Giulia",
+            "et": "Aitäh, sa oled väga lahke! Itaalias sajab detsembris vihma, aga siin sajab juba lund.",
+            "en": "Thanks, you're very kind! In Italy it rains in December, but here it's already snowing."
           },
           {
             "who": "Siim",
-            "et": "Jah, aga mais on juba soe.",
-            "en": "Yes, but in May it's already warm."
+            "et": "Jah, aga lumi on ilus.",
+            "en": "Yes, but the snow is beautiful."
           },
           {
-            "who": "Priya",
+            "who": "Giulia",
             "et": "Hästi. Näeme laupäeval!",
             "en": "Good. See you on Saturday!"
           },
           {
             "who": "Siim",
-            "et": "Näeme! Kell veerand kaheksa kino ees.",
-            "en": "See you! A quarter past seven in front of the movie theater."
+            "et": "Näeme! Kell veerand kaheksa raekoja ees.",
+            "en": "See you! A quarter past seven in front of the town hall."
           }
         ],
         "questions": [
           {
-            "q": "Why can't Priya go on Friday?",
+            "q": "Why can't Giulia go on Friday?",
             "options": [
               "She is sick",
-              "She works in the evening",
-              "She is in India"
+              "She has a lecture in the evening",
+              "She is in Italy"
             ],
             "answer": 1
           },
           {
-            "q": "When does the movie start on Saturday?",
+            "q": "When does the concert start on Saturday?",
             "options": [
               "At a quarter past seven",
               "At half past eight",
@@ -13035,27 +13453,27 @@ export const content = {
           {
             "q": "Where do they meet?",
             "options": [
-              "In front of the movie theater",
-              "At Priya's apartment",
-              "At the market"
+              "In front of the town hall",
+              "At Giulia's apartment",
+              "At the movie theater"
             ],
             "answer": 0
           },
           {
             "q": "What is special about Saturday?",
             "options": [
-              "It is a holiday",
-              "It is Priya's birthday",
+              "It is Christmas Eve",
+              "It is Giulia's birthday",
               "It is Siim's birthday"
             ],
             "answer": 1
           },
           {
-            "q": "What is the date of Priya's birthday?",
+            "q": "What is the date of Giulia's birthday?",
             "options": [
-              "The second of April",
-              "The twelfth of May",
-              "The twelfth of April"
+              "The second of December",
+              "The twelfth of November",
+              "The twelfth of December"
             ],
             "answer": 2
           }
@@ -13653,7 +14071,7 @@ export const content = {
               "id": "c12-2-16",
               "et": "Veebruaris käisin ma arsti juures.",
               "en": "In February I went to the doctor.",
-              "note": "arsti juures = at the doctor's, with the place word from unit 8. The month takes -s: veebruar, veebruaris.",
+              "note": "arsti juures = at the doctor's, with the place word from unit 8. The month takes -s: veebruar, veebruaris. Forms: veebruar, veebruari, veebruari.",
               "cloze": "juures",
               "hint": "at, by",
               "tags": [
@@ -14530,8 +14948,8 @@ export const audio = {
   "Apteek on panga kõrval.": "/audio/93c5f67175cd.m4a",
   "Arve, palun.": "/audio/da763b0b78c0.m4a",
   "Brasiilias on detsembris suvi.": "/audio/a30a2da7493c.m4a",
-  "Buss number viis läheb kesklinna.": "/audio/5d18fb19206c.m4a",
   "Bussipeatus on ülikooli ees.": "/audio/7c05f10122c8.m4a",
+  "Detsember on pime kuu.": "/audio/332e10f58abd.m4a",
   "Eelmisel aastal elasin ma Mehhikos.": "/audio/a833cffe8e16.m4a",
   "Eelmisel nädalal õppisin ma palju.": "/audio/7f77201e2009.m4a",
   "Ei, aitäh.": "/audio/c5cd4639ee1f.m4a",
@@ -14546,6 +14964,7 @@ export const audio = {
   "Eile töötasin ma kodus ja õhtul vaatasime filmi.": "/audio/23e8181bf822.m4a",
   "Eile töötasin ma kodus.": "/audio/b0d3e7a92414.m4a",
   "Eile õhtul vaatasime filmi.": "/audio/e72989991501.m4a",
+  "Eksam on kahekümnendal jaanuaril.": "/audio/06f59a13c681.m4a",
   "Ema on turul.": "/audio/6ae946c2825d.m4a",
   "Esimene lumi!": "/audio/2be2ea097021.m4a",
   "Esimene lumi! Aga talv on siin pikk ja pime.": "/audio/e8c4ed7b716f.m4a",
@@ -14559,7 +14978,7 @@ export const audio = {
   "Helista mulle!": "/audio/fe39c211bb0c.m4a",
   "Hetk, palun.": "/audio/fcdecc46cd59.m4a",
   "Homme on eksam.": "/audio/bf0eb98e1782.m4a",
-  "Homme on esimene juuni.": "/audio/8b6067d3740d.m4a",
+  "Homme on esimene detsember.": "/audio/7aedca3cc5a5.m4a",
   "Homme on teisipäev.": "/audio/6b178e87f99e.m4a",
   "Homme sõidame edasi Viljandisse.": "/audio/708d15fe4f38.m4a",
   "Homme sõidame edasi Viljandisse. Kohtumiseni!": "/audio/5e0642ff2bd8.m4a",
@@ -14574,7 +14993,8 @@ export const audio = {
   "Ilusad lilled!": "/audio/5b9337a95871.m4a",
   "Ja sina?": "/audio/e0e5f482a011.m4a",
   "Ja teie?": "/audio/92485e94a2d7.m4a",
-  "Jaanipäev on kahekümne neljandal juunil.": "/audio/5e2aca6356c0.m4a",
+  "Jaanuar on eksamikuu.": "/audio/4b28fef31c9c.m4a",
+  "Jaanuaris on eksamid.": "/audio/a5d67844a27b.m4a",
   "Jah, meeldib.": "/audio/73f35aff1270.m4a",
   "Jah, muidugi.": "/audio/8840d0b46293.m4a",
   "Jah, natuke.": "/audio/38b5a15c8bb9.m4a",
@@ -14590,7 +15010,10 @@ export const audio = {
   "Järgmisel nädalal on mul puhkus.": "/audio/36edc771baad.m4a",
   "Järgmisel nädalal on mul puhkus. Näeme!": "/audio/ec2aa08d5cb3.m4a",
   "Jõulud on detsembris.": "/audio/85f850024137.m4a",
+  "Jõululaupäev on kahekümne neljandal detsembril.": "/audio/929fdc15e712.m4a",
+  "Jõuluturg on Raekoja platsil.": "/audio/0c1b79610534.m4a",
   "Kaasa, palun.": "/audio/225627995d40.m4a",
+  "Kadripäev on kahekümne viiendal novembril.": "/audio/c192cd19f0ab.m4a",
   "Kahjuks mitte.": "/audio/537999343a62.m4a",
   "Kaks kohvi, palun.": "/audio/194aea598389.m4a",
   "Kaks õlut, palun.": "/audio/9bbf6154a31b.m4a",
@@ -14619,7 +15042,6 @@ export const audio = {
   "Kas sa tahad täna peole tulla?": "/audio/c355afa48f16.m4a",
   "Kas sa tuled ka?": "/audio/7afac4f17384.m4a",
   "Kas sa tuled peole?": "/audio/03ed43564e5a.m4a",
-  "Kas sa tunned minu kolleegi?": "/audio/9829e2a47dd6.m4a",
   "Kas sa tunned teda?": "/audio/fc2dcd589986.m4a",
   "Kas see buss läheb kesklinna?": "/audio/fd04715fe4ab.m4a",
   "Kas see on kaugel?": "/audio/83145443e5f8.m4a",
@@ -14668,7 +15090,6 @@ export const audio = {
   "Kollased mütsid on odavad.": "/audio/47f67cc9fbc3.m4a",
   "Kontsert algab kell seitse.": "/audio/003b5ae57bbc.m4a",
   "Kontsert algas kell seitse.": "/audio/150b5c9d3b35.m4a",
-  "Kontsert on üheksandal mail.": "/audio/a146ddb61083.m4a",
   "Kotid on seal.": "/audio/116c437f8bbd.m4a",
   "Kotid on suured ja rasked.": "/audio/981011efa3b9.m4a",
   "Kott on tooli kõrval.": "/audio/c8177921cab5.m4a",
@@ -14683,7 +15104,6 @@ export const audio = {
   "Kuidas läheb? Hästi, aitäh!": "/audio/9340995e9e97.m4a",
   "Kuidas reis oli?": "/audio/fcc90e8224d0.m4a",
   "Kuidas see eesti keeles on?": "/audio/f2253ef60585.m4a",
-  "Kuidas su tervis on?": "/audio/eddf940228af.m4a",
   "Kuidas, palun?": "/audio/e0afbaf6dae4.m4a",
   "Kus on bussipeatus?": "/audio/a16693fc2e35.m4a",
   "Kus on köök?": "/audio/94d9e0ca9d6e.m4a",
@@ -14716,7 +15136,6 @@ export const audio = {
   "Ma ei joo kohvi. Ma joon teed.": "/audio/900d6858999c.m4a",
   "Ma ei lähe täna ülikooli.": "/audio/72675c24d2dc.m4a",
   "Ma ei lähe täna ülikooli. Me läheme välja.": "/audio/5050de6458ec.m4a",
-  "Ma ei oska nädalavahetusel puhata.": "/audio/a2f63678eaee.m4a",
   "Ma ei oska tantsida.": "/audio/cf858bbf13b9.m4a",
   "Ma ei saa aru.": "/audio/8d6608aeb861.m4a",
   "Ma ei saa aru. Mida see tähendab?": "/audio/e64587a28450.m4a",
@@ -14772,8 +15191,8 @@ export const audio = {
   "Ma otsin juustu.": "/audio/0dfe149272c1.m4a",
   "Ma pean essee kirjutama.": "/audio/fb469a273935.m4a",
   "Ma pean täna kodutööd tegema.": "/audio/3c24c2f49fa2.m4a",
+  "Ma pean viiendal jaanuaril Tartus tagasi olema.": "/audio/6bdc3e273fca.m4a",
   "Ma pean õppima.": "/audio/6a039ae21b36.m4a",
-  "Ma pean üheksandal mail arsti juures olema.": "/audio/c9c3641125f7.m4a",
   "Ma räägin inglise keelt.": "/audio/85bddaeee32f.m4a",
   "Ma räägin natuke eesti keelt.": "/audio/a71d2eacfac0.m4a",
   "Ma sain sõbralt kirja.": "/audio/cbb2f37834e3.m4a",
@@ -14791,14 +15210,13 @@ export const audio = {
   "Ma tahan täna välja minna.": "/audio/42aabe4c9914.m4a",
   "Ma tulen kohe.": "/audio/4d5ce9958bbc.m4a",
   "Ma tulen poest.": "/audio/e897fe1a93b3.m4a",
-  "Ma töötan esmaspäeval ja teisipäeval.": "/audio/72f6e9a28cec.m4a",
   "Ma ärkan kell seitse hommikul.": "/audio/0c3014bebe47.m4a",
   "Ma ärkan vara ja söön kodus.": "/audio/504dd2741ffb.m4a",
   "Ma ärkan vara.": "/audio/b36266b7b22b.m4a",
   "Ma õpin Tartu Ülikoolis.": "/audio/89763fcd4bcb.m4a",
   "Ma õpin eesti keelt.": "/audio/ccd4156e0d85.m4a",
   "Ma õpin iga päev eesti keelt.": "/audio/d463a860ef53.m4a",
-  "Mais on juba soe.": "/audio/71ce32d5967c.m4a",
+  "Mardipäev on kümnendal novembril.": "/audio/bca12786b7eb.m4a",
   "Me elame koos.": "/audio/67b0ee29dcd0.m4a",
   "Me jalutasime pargis.": "/audio/8c23e69b706e.m4a",
   "Me läheme kinno.": "/audio/a9abff50b8ed.m4a",
@@ -14822,7 +15240,6 @@ export const audio = {
   "Meeldiv tutvuda!": "/audio/94d219cd950f.m4a",
   "Meeldiv tutvuda! Ja sina?": "/audio/2eca2204cc4a.m4a",
   "Meie kassile meeldib talvel laua all magada.": "/audio/2e62aad5aa5e.m4a",
-  "Meie kooli sünnipäev on viiendal oktoobril.": "/audio/6685d178dab7.m4a",
   "Meie õpetaja on eestlane.": "/audio/a6093e8edaec.m4a",
   "Meil on väike korter.": "/audio/43b38db8d6f8.m4a",
   "Meile meeldib koos süüa teha.": "/audio/e80aff9989df.m4a",
@@ -14849,7 +15266,6 @@ export const audio = {
   "Mine koju ja puhka!": "/audio/0f6514678286.m4a",
   "Minu ema on õpetaja.": "/audio/47ef77089a4e.m4a",
   "Minu kingad on mustad.": "/audio/3886bc26e93e.m4a",
-  "Minu korter on teisel korrusel.": "/audio/942d16fd68e7.m4a",
   "Minu nimi on Anna.": "/audio/69a37f5fcb22.m4a",
   "Minu number on viis neli null üheksa kaks seitse kolm.": "/audio/9c6ef17a02b0.m4a",
   "Minu sõber elab Saaremaal.": "/audio/887b18d31279.m4a",
@@ -14859,6 +15275,7 @@ export const audio = {
   "Minu toakaaslane on elutoas ja pidu on köögis!": "/audio/5e8414a643e7.m4a",
   "Minu toakaaslane on elutoas.": "/audio/888241a075c9.m4a",
   "Minu tuba on number kolm.": "/audio/897913d9792b.m4a",
+  "Minu tuba on teisel korrusel.": "/audio/492a10b0380f.m4a",
   "Minu vend tuli eile Kanadast.": "/audio/da1692d15ffd.m4a",
   "Minu venna nimi on Jaan.": "/audio/958313366a82.m4a",
   "Minu õe sünnipäev on kahekümnendal juulil.": "/audio/fd192bfefa08.m4a",
@@ -14872,8 +15289,9 @@ export const audio = {
   "Mis kell film algab?": "/audio/4c14d060e83e.m4a",
   "Mis kell on?": "/audio/ed9a86aa5182.m4a",
   "Mis kell on? Kell on pool kolm.": "/audio/2f8d961b6525.m4a",
+  "Mis kuu praegu on?": "/audio/49f389b18cf1.m4a",
   "Mis kuupäev täna on?": "/audio/5e7e807fc006.m4a",
-  "Mis kuupäev täna on? Täna on viies mai.": "/audio/a0ed5c52811c.m4a",
+  "Mis kuupäev täna on? Täna on viies november.": "/audio/6d0fe2424917.m4a",
   "Mis need on?": "/audio/62ae1a0c00a1.m4a",
   "Mis päev täna on?": "/audio/3ee8b55b1ece.m4a",
   "Mis päev täna on? Täna on neljapäev, homme on reede.": "/audio/c8cdad5269c8.m4a",
@@ -14887,12 +15305,12 @@ export const audio = {
   "Mis teie nimi on? Minu nimi on Pablo.": "/audio/c505485ad097.m4a",
   "Mis värvi see on?": "/audio/aa5df1556fba.m4a",
   "Mis värvi see on? See on sinine.": "/audio/d1f0c791bb82.m4a",
-  "Mitmendal mail kontsert on?": "/audio/e4db41a32c44.m4a",
+  "Mitmendal jaanuaril eksam on?": "/audio/0cb218b5c53d.m4a",
   "Mitu inimest?": "/audio/e3f5ce9849e4.m4a",
   "Muidugi, pole probleemi.": "/audio/3b30872fcaee.m4a",
   "Mul ei ole autot.": "/audio/e3f42c5bb876.m4a",
   "Mul ei ole kella.": "/audio/b38c8117a310.m4a",
-  "Mul on arstile veel üks küsimus.": "/audio/f09ab057ac4e.m4a",
+  "Mul on esmaspäeval ja teisipäeval loengud.": "/audio/e21517ef013b.m4a",
   "Mul on hea meel!": "/audio/301f8c2ef45a.m4a",
   "Mul on homme eksam.": "/audio/d6b6bc1b97e1.m4a",
   "Mul on igav.": "/audio/889dbf1964fa.m4a",
@@ -14905,7 +15323,6 @@ export const audio = {
   "Mul on loengus igav.": "/audio/2127bd6c1f5d.m4a",
   "Mul on nälg.": "/audio/73e5e9e124a4.m4a",
   "Mul on paha olla.": "/audio/0b211c2ba2dc.m4a",
-  "Mul on palavik ja kõht valutab.": "/audio/17d347042b5e.m4a",
   "Mul on palavik.": "/audio/f2c8c088446b.m4a",
   "Mul on seinal oma lemmiklooma pilt.": "/audio/8b237db42942.m4a",
   "Mul on täna aeg arsti juures.": "/audio/ee55ebe137cd.m4a",
@@ -14941,14 +15358,17 @@ export const audio = {
   "Need raamatud on uued. See on liiga kallis.": "/audio/21746816ecd0.m4a",
   "Need sokid on rohelised.": "/audio/cb92482ec062.m4a",
   "Neil on maja maal.": "/audio/8794191ef007.m4a",
+  "Novembris on väga pime, aga talvel sajab palju lund.": "/audio/575959d30117.m4a",
+  "Novembris on väga pime.": "/audio/610f900b904a.m4a",
   "Nädalas on seitse päeva.": "/audio/2cea48de7ba5.m4a",
+  "Nädalavahetusel lähen ma Tallinnasse.": "/audio/e399c6fe44f6.m4a",
   "Nädalavahetusel lähen ma matkama.": "/audio/65ae06560c8e.m4a",
   "Nädalavahetusel lähen ma matkama. Kas sa tuled ka?": "/audio/2a09a34b7089.m4a",
   "Näeme järgmisel nädalal!": "/audio/0c43add6896f.m4a",
   "Nägemist!": "/audio/53421cdbf694.m4a",
   "Nõiad, vampiirid ja kummitused!": "/audio/13fd80f85228.m4a",
+  "Oktoober, november, detsember.": "/audio/25c8b590c73c.m4a",
   "Oled sa valmis?": "/audio/729a595c58ea.m4a",
-  "Omari õele meeldib jaanipäeval tantsida.": "/audio/394eff926e7c.m4a",
   "Oota natuke!": "/audio/5c1873c915fd.m4a",
   "Oota natuke! Vaata, buss tuleb!": "/audio/7ff3c0250970.m4a",
   "Padjad ja tekid on seal.": "/audio/1f730d9ba05f.m4a",
@@ -14977,6 +15397,7 @@ export const audio = {
   "Pood ei ole kaugel.": "/audio/9922df7127c8.m4a",
   "Pood on nurga taga.": "/audio/e10d234af4a5.m4a",
   "Pood on nurga taga. See ei ole kaugel.": "/audio/61f6f6dfce73.m4a",
+  "Praegu on november.": "/audio/33f98e7a41a6.m4a",
   "Punane kleit on väga ilus.": "/audio/0a82306df52d.m4a",
   "Päike paistab.": "/audio/953ba08e3ff1.m4a",
   "Raamat on laual.": "/audio/38cd25b727a1.m4a",
@@ -15020,8 +15441,6 @@ export const audio = {
   "Suur aitäh! Palun väga!": "/audio/58a037b2092c.m4a",
   "Suvel kavatsen ma Eestis reisida.": "/audio/810c0ac8f173.m4a",
   "Suvel lähen ma Pärnusse.": "/audio/be320851252b.m4a",
-  "Suvel on siin väga ilus, aga talvel sajab palju lund.": "/audio/3a34627823cf.m4a",
-  "Suvel on siin väga ilus.": "/audio/757414b90fe9.m4a",
   "Sõnaraamat on elutoas laual.": "/audio/a19d1d32c64a.m4a",
   "Sügis on ilus, aga vihmane.": "/audio/e4f3dfeef1ae.m4a",
   "Sügis on siin vihmane ja tuuline.": "/audio/f4d6b82c142b.m4a",
@@ -15081,13 +15500,12 @@ export const audio = {
   "Tutvuge, see on Lucas. Ta on hispaanlane.": "/audio/f135d45fdc34.m4a",
   "Täna hommikul jõin ma kaks tassi kohvi.": "/audio/d1b1398ef642.m4a",
   "Täna hommikul ärkasin ma kell kuus.": "/audio/c7024cd5a161.m4a",
-  "Täna on Eesti Vabariigi aastapäev.": "/audio/2859ab290e2b.m4a",
   "Täna on esmaspäev.": "/audio/c247fb5fc6a3.m4a",
   "Täna on ilus ilm.": "/audio/4cfd3b3765f5.m4a",
   "Täna on kolmas oktoober.": "/audio/e675f82df005.m4a",
   "Täna on neljapäev, homme on reede.": "/audio/51462b01bf02.m4a",
   "Täna on soe.": "/audio/b0840d17ac81.m4a",
-  "Täna on viies mai.": "/audio/f5a4db39c412.m4a",
+  "Täna on viies november.": "/audio/3fa08b8e5b66.m4a",
   "Täna on väga tuuline.": "/audio/edd9ddc999f4.m4a",
   "Täna õhtul lähen ma kinno.": "/audio/b01f9402bbf3.m4a",
   "Tänan!": "/audio/8af4f18912a7.m4a",
@@ -15100,8 +15518,8 @@ export const audio = {
   "Vabandust, ma ei saa aru. Palun korrake.": "/audio/fefd8473ba6b.m4a",
   "Vabandust, mul on vale number.": "/audio/5303d9cabf4d.m4a",
   "Vabandust, mul pole aega.": "/audio/d7a4702a9847.m4a",
-  "Vabariigi aastapäev on kahekümne neljandal veebruaril.": "/audio/3cc7267b41a2.m4a",
   "Valge särk on liiga väike.": "/audio/2533839cb08f.m4a",
+  "Vana-aastaõhtu on kolmekümne esimesel detsembril.": "/audio/d7b2426d3e7a.m4a",
   "Vannitoa uks on kinni.": "/audio/a5717e233880.m4a",
   "Varsti on suvi!": "/audio/6c45b301e684.m4a",
   "Veebruaris käisin ma arsti juures.": "/audio/c439bf4a93a9.m4a",
@@ -15434,21 +15852,21 @@ export const dialogueAudio = {
     "/audio/0ee18c3beb79.m4a"
   ],
   "u11-dialogue": [
-    "/audio/c62dd0f44e7e.m4a",
+    "/audio/ae9499fe61b2.m4a",
     "/audio/82d0fc7da6c7.m4a",
-    "/audio/8f8ad90dc2b6.m4a",
-    "/audio/59f34b81fef2.m4a",
-    "/audio/bf2a07e48c90.m4a",
+    "/audio/51254adeb39a.m4a",
+    "/audio/cc1ec5fbbce8.m4a",
+    "/audio/088140a85a09.m4a",
     "/audio/075750593ade.m4a",
-    "/audio/7cb9c4b9faea.m4a",
+    "/audio/49931678e99f.m4a",
     "/audio/4de93e7a8ed5.m4a",
     "/audio/e5eb67b5a75f.m4a",
-    "/audio/4cc8cb57273a.m4a",
-    "/audio/0a7c71c095d6.m4a",
-    "/audio/7638a29b55cb.m4a",
-    "/audio/30f3f94591af.m4a",
+    "/audio/9527d2f18f9f.m4a",
+    "/audio/36d231dc4036.m4a",
+    "/audio/93f0f3809f2f.m4a",
+    "/audio/db464dd0c0b8.m4a",
     "/audio/39c66d8d72c4.m4a",
-    "/audio/b66eb402846d.m4a"
+    "/audio/7000479a42f0.m4a"
   ],
   "u12-dialogue": [
     "/audio/7545087edbb1.m4a",
