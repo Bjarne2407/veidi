@@ -18,7 +18,7 @@ export const content = {
         {
           "id": "u01-1",
           "title": "Hello and goodbye",
-          "situation": "Walking into a hostel and greeting the person at the desk, at any time of day.",
+          "situation": "Arriving at your student dorm in Tartu and greeting the person at the desk, at any time of day.",
           "grammar": "<p>Good news first: Estonian is written the way it sounds. Each letter stands for one sound, and every letter is spoken, including the <b>h</b> in <i>aitäh</i> and <i>õhtu</i>. Once you know the letters, you can read any word aloud.</p><p><b>Stress is always on the first syllable</b>: <i>TE-re</i>, <i>HOM-mi-kust</i>, <i>NÄ-ge-mist</i>. English moves stress around (<i>reCEPtion</i>, <i>HOStel</i>); Estonian never does, even in long words.</p><p>The greetings for the time of day are all <i>tere</i> plus a word: <i>tere hommikust</i> (morning), <i>tere päevast</i> (day), <i>tere õhtust</i> (evening). Learn them whole. Plain <i>tere</i> works at any hour.</p>",
           "items": [
             {
@@ -110,6 +110,21 @@ export const content = {
               "words": [
                 "tere",
                 "tulema"
+              ]
+            },
+            {
+              "id": "c01-1-10",
+              "et": "Tere tulemast Tartusse!",
+              "en": "Welcome to Tartu!",
+              "note": "A set phrase, so learn it whole. Tartusse means into Tartu; that form comes much later.",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "tere",
+                "tulema",
+                "Tartu"
               ]
             },
             {
@@ -210,7 +225,7 @@ export const content = {
         {
           "id": "u01-2",
           "title": "Please, thank you, sorry",
-          "situation": "Being polite at the hostel desk: thanking, saying sorry, answering yes or no.",
+          "situation": "Being polite at the dorm desk: thanking, saying sorry, answering yes or no.",
           "grammar": "<p>Most letters are the Latin ones you know. Four vowels are new:</p><table><tr><td><b>ä</b></td><td>like the <i>a</i> in <i>cat</i></td><td><i>päev</i>, <i>aitäh</i></td></tr><tr><td><b>ö</b></td><td>the vowel of <i>bird</i> (no r), with rounded lips</td><td><i>öö</i></td></tr><tr><td><b>ü</b></td><td>say <i>ee</i> as in <i>see</i>, then round your lips as for <i>oo</i></td><td><i>üks</i></td></tr><tr><td><b>õ</b></td><td>no English match: say a short <i>o</i>, keep your tongue still and pull your lips flat into a smile</td><td><i>õhtu</i></td></tr></table><p>A few consonants to watch: <b>j</b> is English <i>y</i> (<i>jah</i> sounds like <i>yah</i>). <b>r</b> is a light roll with the tip of the tongue. <b>š</b> is <i>sh</i>, so <i>tšau</i> sounds like <i>chow</i>.</p><p>Two vowels side by side are both spoken: <i>ai</i> in <i>aitäh</i> is close to English <i>eye</i>, and <i>head</i> is <i>he-ad</i>, two sounds, nothing like English <i>head</i>.</p><p>In English, <i>ship</i> and <i>sheep</i> differ in the quality of the vowel. In Estonian, <b>length alone</b> can make a different word. One letter is short, a double letter is long:</p><table><tr><td><i>ma</i></td><td>I</td><td><i>maa</i></td><td>land</td></tr><tr><td><i>te</i></td><td>you (several)</td><td><i>tee</i></td><td>tea, road</td></tr></table><p>Consonants work the same way. In <i>linna</i> the <b>n</b> is held, like the <i>nn</i> in English <i>unnamed</i>. In <i>suur</i> (big) and <i>probleem</i> hold the double vowel clearly longer than a single one.</p><p>There is a third length, called <b>overlong</b>: some long sounds are held a little longer still. Spelling does not show it, so you learn it by ear. For now, the rule that matters is: double letter, longer sound.</p><p><b>b, d, g</b> are softer than in English: short and without voice. <b>p, t, k</b> are longer, and <b>pp, tt, kk</b> longer again. None of them has the puff of air of English <i>p</i> in <i>pin</i>; think of the <i>p</i> in <i>spin</i>.</p><p><i>Palun</i> is the busiest word in this lesson. It means <i>please</i>, but also <i>you're welcome</i> and <i>here you are</i> when you hand something over.</p>",
           "sound": {
             "note": "<p>Listen for the difference in length. In the first five pairs the sound is the same, short then long. Double the time you spend on the double letter.</p><p>The last two pairs show <b>g/d</b> against <b>kk/t</b>: the difference is mostly length, not voice.</p>",
@@ -511,7 +526,7 @@ export const content = {
         {
           "id": "u01-3",
           "title": "Sorry, I don't understand",
-          "situation": "The receptionist talks fast. You ask her to repeat and to slow down.",
+          "situation": "The desk clerk talks fast. You ask her to repeat and to slow down.",
           "grammar": "<p>Estonian has <b>no words for a, an or the</b>. <i>keel</i> means language, a language or the language; the situation makes it clear. That is one reason Estonian phrases are short.</p><p>There is also <b>no grammatical gender</b>. Nouns are not masculine or feminine, and nothing has to agree with them. In the next unit you will see that one word, <i>ta</i>, means both he and she.</p><p>What Estonian has instead is endings. <i>eesti keel</i> is the Estonian language, but in <i>ma räägin eesti keelt</i> (I speak Estonian) it becomes <i>keelt</i>. Those endings come step by step in later units. For now, learn every phrase in this lesson <b>whole</b>, as a chunk, the way you learned <i>Minu nimi on …</i>.</p><p>Two of the phrases are polite requests to a stranger: <i>korrake</i> (repeat) and <i>rääkige</i> (speak). The <i>-ke</i>/<i>-ge</i> ending is the form for a stranger or for several people. With <i>palun</i> in front, they sound friendly.</p>",
           "sound": {
             "note": "<p>Keep the stress on the first syllable even in long words: <i>AEG-la-se-malt</i>, <i>TÄ-hen-dab</i>, <i>KOR-ra-ke</i>. English speakers tend to stress the middle of long words, which makes them hard to recognize.</p><p>The <b>rr</b> in <i>korrake</i> is a longer roll than the single <b>r</b> in <i>korv</i>.</p><p>The new vowels change meaning, so it pays to hear them apart. Each pair below differs in one vowel only.</p><p><b>õ</b> vs <b>o</b>: for <i>o</i> your lips are round, for <i>õ</i> they are flat. <b>ü</b> vs <b>u</b>, <b>ö</b> vs <b>o</b>, <b>ä</b> vs <b>a</b>: the first sound of each pair is made further forward in the mouth.</p>",
@@ -782,6 +797,26 @@ export const content = {
               "words": [
                 "jah",
                 "palun"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c01-3-08",
+              "et": "Kas te räägite saksa keelt?",
+              "en": "Do you speak German? (polite)",
+              "note": "A chunk. saksa = German, keel = language.",
+              "cloze": "saksa",
+              "hint": "German",
+              "tags": [
+                "t:not-understanding",
+                "g:no-articles-gender"
+              ],
+              "words": [
+                "kas",
+                "teie",
+                "rääkima",
+                "saksa",
+                "keel"
               ]
             },
             {
@@ -821,7 +856,7 @@ export const content = {
       ],
       "dialogue": {
         "id": "u01-dialogue",
-        "title": "At the hostel desk",
+        "title": "At the dorm desk",
         "lines": [
           {
             "who": "Liis",
@@ -829,9 +864,9 @@ export const content = {
             "en": "Good evening! Welcome!"
           },
           {
-            "who": "Sam",
-            "et": "Tere! Minu nimi on Sam.",
-            "en": "Hi! My name is Sam."
+            "who": "Lena",
+            "et": "Tere! Minu nimi on Lena.",
+            "en": "Hi! My name is Lena."
           },
           {
             "who": "Liis",
@@ -839,7 +874,7 @@ export const content = {
             "en": "Nice to meet you! How's it going?"
           },
           {
-            "who": "Sam",
+            "who": "Lena",
             "et": "Vabandust, ma ei saa aru. Palun rääkige aeglasemalt.",
             "en": "Sorry, I don't understand. Please speak more slowly."
           },
@@ -849,7 +884,7 @@ export const content = {
             "en": "(slowly) How's it going?"
           },
           {
-            "who": "Sam",
+            "who": "Lena",
             "et": "Hästi, aitäh!",
             "en": "Fine, thanks!"
           },
@@ -859,7 +894,7 @@ export const content = {
             "en": "Do you speak Estonian?"
           },
           {
-            "who": "Sam",
+            "who": "Lena",
             "et": "Jah, natuke.",
             "en": "Yes, a little."
           },
@@ -869,7 +904,7 @@ export const content = {
             "en": "Very good! Good night!"
           },
           {
-            "who": "Sam",
+            "who": "Lena",
             "et": "Aitäh! Head ööd!",
             "en": "Thanks! Good night!"
           }
@@ -885,7 +920,7 @@ export const content = {
             "answer": 2
           },
           {
-            "q": "What does Sam ask Liis to do?",
+            "q": "What does Lena ask Liis to do?",
             "options": [
               "Speak more slowly",
               "Speak English",
@@ -894,7 +929,7 @@ export const content = {
             "answer": 0
           },
           {
-            "q": "How much Estonian does Sam speak?",
+            "q": "How much Estonian does Lena speak?",
             "options": [
               "None at all",
               "A little",
@@ -15281,7 +15316,6 @@ export const audio = {
   "Jah, natuke.": "/audio/38b5a15c8bb9.m4a",
   "Jah, olen.": "/audio/5540cdbd24a8.m4a",
   "Jah, on.": "/audio/0e2bdd4550fc.m4a",
-  "Jah, palun.": "/audio/6dafb68f6a5f.m4a",
   "Jah, palun. Ei, aitäh.": "/audio/4e104c9e58f9.m4a",
   "Jah, see on minu kott.": "/audio/48c4dd9b2f76.m4a",
   "Jah.": "/audio/4f39463082b7.m4a",
@@ -15343,6 +15377,7 @@ export const audio = {
   "Kas te elate siin?": "/audio/ce9a4273c20e.m4a",
   "Kas te olete tudeng?": "/audio/2b3256318e80.m4a",
   "Kas te räägite inglise keelt?": "/audio/143e1734641a.m4a",
+  "Kas te räägite saksa keelt?": "/audio/d59127db8494.m4a",
   "Kas te saaksite aeglasemalt rääkida?": "/audio/4f0a74cd51a7.m4a",
   "Kas te saaksite natuke oodata?": "/audio/e480a0455f3e.m4a",
   "Kas teil on kliendikaart?": "/audio/297e910cc9a0.m4a",
@@ -15757,6 +15792,7 @@ export const audio = {
   "Tema nimi on Omar. Ta on minu sõber.": "/audio/f1fd2f26b23e.m4a",
   "Tere hommikust!": "/audio/d0404e8003e3.m4a",
   "Tere päevast!": "/audio/9ffadd68d060.m4a",
+  "Tere tulemast Tartusse!": "/audio/9b554feb5d76.m4a",
   "Tere tulemast!": "/audio/cc38b5a3e826.m4a",
   "Tere õhtust!": "/audio/c18d19a65808.m4a",
   "Tere õhtust! Minu nimi on Anna.": "/audio/221491d66809.m4a",
@@ -15986,7 +16022,7 @@ export const audio = {
 export const dialogueAudio = {
   "u01-dialogue": [
     "/audio/b25caf2c278a.m4a",
-    "/audio/779dfe6fae9f.m4a",
+    "/audio/85205464a3d7.m4a",
     "/audio/de75066e9f01.m4a",
     "/audio/39a152ec748e.m4a",
     "/audio/5827d6950164.m4a",
