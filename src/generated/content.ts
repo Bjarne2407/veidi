@@ -9361,7 +9361,7 @@ export const content = {
               "id": "c09-2-07",
               "et": "Minu õel on uus auto.",
               "en": "My sister has a new car.",
-              "note": "õde, õe, õel.",
+              "note": "õde, õe, õel. Forms: auto, auto, autot.",
               "strict": true,
               "cloze": "õel",
               "hint": "sister (has)",
