@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { type RefObject, useEffect } from "react";
+import type { RefObject } from "react";
 
 import { useReducedMotion } from "@/components/kit/use-reduced-motion";
 
@@ -20,13 +20,6 @@ interface AnswerBoxProps {
   compact?: boolean;
   /** Focus entered or left the field. */
   onFocusChange?: (focused: boolean) => void;
-}
-
-/** The field opens ready to type. Pass `false` to leave focus alone. */
-export function useFocusOnMount(ref: RefObject<HTMLElement | null>, enabled: boolean | undefined) {
-  useEffect(() => {
-    if (enabled !== false) ref.current?.focus({ preventScroll: true });
-  }, [ref, enabled]);
 }
 
 const BORDER = {

@@ -220,9 +220,8 @@ describe("typing card", () => {
     expect(onAnswer).toHaveBeenCalledWith("tere");
   });
 
-  it("grows with a long answer from two lines up to four, then scrolls", () => {
+  it("sizes the box to its content between 2.5em and 5em and scrolls past that", () => {
     setup();
-    type("see on väga pikk vastus ".repeat(12));
     const cls = box().classList;
     expect(cls).toContain("field-sizing-content");
     expect(cls).toContain("min-h-[2.5em]");

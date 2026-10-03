@@ -2,11 +2,11 @@
 
 import { useRef, useState } from "react";
 
-import { useFocusOnMount } from "@/components/exercise/answer-box";
 import { type AnswerResult, AnswerResultSheet } from "@/components/exercise/answer-result-sheet";
 import { CheckBar } from "@/components/exercise/check-bar";
 import { GapInput } from "@/components/exercise/gap-input";
 import { PromptPanel } from "@/components/exercise/prompt-panel";
+import { useFocusOnMount } from "@/components/exercise/use-focus-on-mount";
 import { useResultFeedback } from "@/components/exercise/use-result-feedback";
 import type { FeedbackState } from "@/components/kit/feedback-badge";
 

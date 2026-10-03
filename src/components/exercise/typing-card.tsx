@@ -3,10 +3,11 @@
 import { cn } from "cn";
 import { type ReactNode, useRef, useState } from "react";
 
-import { AnswerBox, useFocusOnMount } from "@/components/exercise/answer-box";
+import { AnswerBox } from "@/components/exercise/answer-box";
 import { type AnswerResult, AnswerResultSheet } from "@/components/exercise/answer-result-sheet";
 import { CheckBar } from "@/components/exercise/check-bar";
 import { PromptPanel } from "@/components/exercise/prompt-panel";
+import { useFocusOnMount } from "@/components/exercise/use-focus-on-mount";
 import { useResultFeedback } from "@/components/exercise/use-result-feedback";
 import type { FeedbackState } from "@/components/kit/feedback-badge";
 
