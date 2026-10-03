@@ -1,4 +1,30 @@
 import type { ProgressPageProps } from "@/components/progress/progress-page";
+import type { LessonView } from "@/components/progress/progress-types";
+
+// Lesson titles of units 1 to 5 as they are in content/.
+const TITLES: Record<number, readonly string[]> = {
+  1: ["Hello and goodbye", "Please, thank you, sorry", "Sorry, I don't understand"],
+  2: ["I, you, he, she", "Sina or teie", "We, they and where we are from"],
+  3: ["Yes or no: kas", "Who, what, where, when", "Numbers, age and class questions"],
+  4: [
+    "I live, you work: verb endings",
+    "Saying no, and verbs that change",
+    "Come, wait, look: commands",
+  ],
+  5: [
+    "One bag, two bags: the plural",
+    "Big, small, new, old: describing things",
+    "Red, black, green: colors and clothes",
+  ],
+};
+
+/** Unit `unit`'s three lessons, the first `learned` of them introduced. */
+const lessons = (unit: number, learned: number): LessonView[] =>
+  (TITLES[unit] ?? []).map((title, i) => ({
+    id: `u0${String(unit)}-${String(i + 1)}`,
+    title,
+    learned: i < learned,
+  }));
 
 const hrefs = {
   backHref: "#",
@@ -31,15 +57,23 @@ export const returningLearner: ProgressPageProps = {
     { name: "Numbers", examples: "kaks, kolm", strength: 0.55 },
   ],
   units: [
-    { number: 1, name: "Meeting people", state: "done" },
-    { number: 2, name: "Survival phrases", state: "done" },
-    { number: 3, name: "Café and restaurant", state: "done" },
-    { number: 4, name: "Shopping", state: "active", steadyPct: 60, petals: 4 },
+    { number: 1, name: "Meeting people", state: "done", lessons: lessons(1, 3) },
+    { number: 2, name: "Survival phrases", state: "done", lessons: lessons(2, 3) },
+    { number: 3, name: "Café and restaurant", state: "done", lessons: lessons(3, 3) },
+    {
+      number: 4,
+      name: "Shopping",
+      state: "active",
+      steadyPct: 60,
+      petals: 4,
+      lessons: lessons(4, 2),
+    },
     {
       number: 5,
       name: "Prices and paying",
       state: "locked",
       unlockHint: "Opens when unit 4 is 70% steady",
+      lessons: lessons(5, 0),
     },
   ],
 };
@@ -53,14 +87,28 @@ export const dayOne: ProgressPageProps = {
   minutesThisWeek: 4,
   weakSkills: [],
   units: [
-    { number: 1, name: "Meeting people", state: "active", steadyPct: 5, petals: 1 },
+    {
+      number: 1,
+      name: "Meeting people",
+      state: "active",
+      steadyPct: 5,
+      petals: 1,
+      lessons: lessons(1, 1),
+    },
     {
       number: 2,
       name: "Survival phrases",
       state: "locked",
       unlockHint: "Opens when unit 1 is 70% steady",
+      lessons: lessons(2, 0),
     },
-    { number: 3, name: "Café and restaurant", state: "locked", unlockHint: "Opens after unit 2" },
+    {
+      number: 3,
+      name: "Café and restaurant",
+      state: "locked",
+      unlockHint: "Opens after unit 2",
+      lessons: lessons(3, 0),
+    },
   ],
 };
 

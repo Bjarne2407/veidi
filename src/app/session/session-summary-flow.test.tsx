@@ -49,7 +49,7 @@ function finishedWith(dayMs: number, sessionMs: number): SessionController {
   };
   return {
     current: () => null,
-    session: () => ({ ...newSession(now, 10), lessons: LESSON ? [LESSON.id] : [] }),
+    session: () => ({ ...newSession(now, { kind: "lesson" }), lessons: LESSON ? [LESSON.id] : [] }),
     progress: () => state,
     events: () => [time, answer, answer],
   } as unknown as SessionController;
@@ -95,7 +95,7 @@ afterEach(() => {
 });
 
 const setup = (isGuest: boolean) =>
-  render(<SessionLoop progress={progress} minutes={10} isGuest={isGuest} />);
+  render(<SessionLoop progress={progress} kind={{ kind: "lesson" }} isGuest={isGuest} />);
 
 // Shadowing comes first when the lesson has lines: click through it.
 function toSummary() {
@@ -138,7 +138,7 @@ describe("session summary", () => {
     expect(push).toHaveBeenLastCalledWith("/save");
   });
 
-  it("starts a new session from where the last one ended on Keep going", () => {
+  it("starts a new lesson from where the last one ended on Keep going", () => {
     setup(false);
     toSummary();
     expect(createSessionController).toHaveBeenCalledTimes(1);
@@ -147,7 +147,8 @@ describe("session summary", () => {
     expect(createSessionController).toHaveBeenCalledTimes(2);
     const second = vi.mocked(createSessionController).mock.calls[1]?.[0];
     expect(second?.progress).toBe(ended.progress());
-    expect(second?.minutes).toBe(10);
+    // The ended progress has no lesson introduced, so the next one is there to start.
+    expect(second?.kind).toEqual({ kind: "lesson" });
   });
 });
 
@@ -220,7 +221,7 @@ describe("what you can now say, before the summary", () => {
   it("goes straight to the summary in a session without a new lesson", () => {
     vi.mocked(createSessionController).mockImplementation(() => {
       const base = finishedAnswering(["ok", "ok"]);
-      return { ...base, session: () => newSession(Date.now(), 10) };
+      return { ...base, session: () => newSession(Date.now(), { kind: "lesson" }) };
     });
     setup(false);
     for (const button of screen.queryAllByRole("button", { name: "Done" })) fireEvent.click(button);

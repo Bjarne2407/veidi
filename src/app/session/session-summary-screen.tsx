@@ -24,7 +24,8 @@ interface Props {
   /** Where the meter's bud was, read once on arrival. Without it there is no flight. */
   flightFrom?: () => FlightRect | undefined;
   onDone: () => void;
-  onKeepGoing: () => void;
+  /** Without it the summary has no "Keep going" (nothing to start). */
+  onKeepGoing?: () => void;
 }
 
 const MINUTE_MS = 60_000;
@@ -83,7 +84,7 @@ export function SessionSummaryScreen({ run, flightFrom, onDone, onKeepGoing }: P
           setLanded(true);
         }}
         onDone={onDone}
-        onKeepGoing={onKeepGoing}
+        {...(onKeepGoing ? { onKeepGoing } : {})}
       />
       <InstallSheet open={installOpen} onGotIt={closeInstall} onNotNow={closeInstall} />
     </>

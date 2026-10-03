@@ -54,6 +54,7 @@ const setup = () =>
       activity={ACTIVITY}
       item={undefined}
       run={run}
+      label="Review"
       minutes={2}
       progress={0.3}
       onEnd={vi.fn()}

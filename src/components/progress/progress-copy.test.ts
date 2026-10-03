@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { unitFigure, unitSubtitle } from "./progress-copy";
 import type { UnitView } from "./progress-types";
 
-const active = (steadyPct: number): UnitView => ({
+type Unit = Omit<UnitView, "lessons">;
+
+const active = (steadyPct: number): Unit => ({
   number: 4,
   name: "Shopping",
   state: "active",
@@ -23,7 +25,7 @@ describe("unitSubtitle", () => {
     expect(unitSubtitle({ number: 1, name: "Meeting people", state: "done" })).toBe("Unit 1");
   });
   it("shows the unlock hint when locked", () => {
-    const u: UnitView = { number: 5, name: "x", state: "locked", unlockHint: "Opens after unit 4" };
+    const u: Unit = { number: 5, name: "x", state: "locked", unlockHint: "Opens after unit 4" };
     expect(unitSubtitle(u)).toBe("Opens after unit 4");
   });
 });
@@ -37,7 +39,7 @@ describe("rounding and gaps", () => {
     expect(unitSubtitle({ number: 6, name: "x", state: "locked" })).toBe("Unit 6");
   });
   it("treats an active unit without a percentage as just started at 0%", () => {
-    const u: UnitView = { number: 2, name: "x", state: "active" };
+    const u: Unit = { number: 2, name: "x", state: "active" };
     expect(unitSubtitle(u)).toBe("Unit 2, just started");
     expect(unitFigure(u)).toBe("0%");
   });

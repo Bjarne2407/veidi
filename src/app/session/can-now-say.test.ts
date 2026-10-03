@@ -46,7 +46,7 @@ const answer = (ref: string, result: "ok" | "almost" | "wrong"): ProgressEvent =
   data: { mode: "tiles", result, rating: 3, ms: 1000 },
 });
 
-const session = (lessons: string[]) => ({ ...newSession(0, 10), lessons });
+const session = (lessons: string[]) => ({ ...newSession(0, { kind: "lesson" }), lessons });
 
 describe("what the learner can now say", () => {
   it("lists the phrases answered right, a typo included, in lesson order", () => {

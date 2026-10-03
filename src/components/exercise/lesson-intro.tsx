@@ -21,6 +21,8 @@ interface LessonIntroProps {
   renderReport?: (item: Item) => ReactNode;
   /** Shows this group of phrases alone, as one screen: "k of n" for its number among the lesson's groups. */
   group?: { items: readonly Item[]; index: number; count: number };
+  /** A learned lesson read again (its page): named "Lesson", with all its phrases on the last screen. */
+  revise?: boolean;
 }
 
 /** The first ancestor that scrolls (the session's div), or null when the window does. */
@@ -112,8 +114,17 @@ export function LessonIntro(props: LessonIntroProps) {
   return props.group ? <GroupScreen {...props} group={props.group} /> : <Cards {...props} />;
 }
 
-function Cards({ lesson, audio, onPractise, renderReport }: LessonIntroProps) {
+/** The new lesson's screens; read again, the last one lists all live phrases instead of the first group. */
+function screensOf(lesson: Lesson, revise: boolean): LessonScreen[] {
   const screens = lessonCards(lesson);
+  if (!revise) return screens;
+  const live = lesson.items.filter((item) => item.removed !== true);
+  return screens.map((screen) => (screen.kind === "phrases" ? { ...screen, items: live } : screen));
+}
+
+function Cards({ lesson, audio, onPractise, renderReport, revise = false }: LessonIntroProps) {
+  const screens = screensOf(lesson, revise);
+  const name = revise ? "Lesson" : "New lesson";
   const [index, setIndex] = useState(0);
   // A ref callback also runs on the first mount, so it is passed only after a change of screen.
   const [moved, setMoved] = useState(false);
@@ -125,8 +136,8 @@ function Cards({ lesson, audio, onPractise, renderReport }: LessonIntroProps) {
   const ref = moved ? showFromTop : undefined;
 
   return (
-    <section aria-label="New lesson" className="flex flex-1 flex-col">
-      <LessonProgress title={lesson.title} index={index} total={screens.length} />
+    <section aria-label={name} className="flex flex-1 flex-col">
+      <LessonProgress title={lesson.title} index={index} total={screens.length} name={name} />
       {screen?.kind === "note" ? (
         <div key={index} ref={ref} tabIndex={-1} className={`${CARD} my-auto grid gap-5 px-5 py-6`}>
           {index === 0 ? (

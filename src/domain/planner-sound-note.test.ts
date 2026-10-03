@@ -1,5 +1,5 @@
-// Blocked.md "09 sound drill placement": a sound drill right after the
-// lesson's sound note, plus the leftover-time drills as before.
+// Blocked.md "09 sound drill placement": in a lesson session, a sound drill
+// right after the lesson's sound note.
 import { describe, expect, it } from "vitest";
 
 import { activitySchema } from "@/contracts/activity";
@@ -42,7 +42,7 @@ const justU011 = (fields: Partial<ProgressState> = {}): ProgressState =>
   });
 
 const afterLesson = (id: string, fields: Partial<Session> = {}): Session => ({
-  ...newSession(NOW - 2 * 60_000, 10),
+  ...newSession(NOW - 2 * 60_000, { kind: "lesson" }),
   lessons: [id],
   ...fields,
 });
@@ -81,44 +81,22 @@ describe("planNext: sound drill after the lesson's sound note", () => {
     expect(plan(justU011(), session).activity).toMatchObject({ kind: "card", id: "u01-w0" });
   });
 
-  it("skips the note drill when an earlier lesson's drill already took that sound this session", () => {
-    // An open session: u01-1's note drilled s:length, then u01-2 (note: s:length only) came in.
+  it("goes on to the lesson's cards once the session drilled any sound, one drill a session", () => {
+    // u01-2's note is s:length only; the session drilled s:vowel (plan 48: one drill).
     const state = progress({
-      lessons: { "u01-1": TODAY, "u01-2": TODAY },
+      lessons: { "u01-1": "2026-09-29", "u01-2": TODAY },
       cards: {
         ...Object.fromEntries(UNIT1_ITEMS.slice(0, 5).map((id) => [id, card()])),
         ...freshCards(UNIT1_ITEMS.slice(5)),
       },
     });
-    const session: Session = {
-      ...newSession(NOW - 2 * 60_000, null),
-      lessons: ["u01-1", "u01-2"],
-      soundDone: new Set(["s:length"]),
-      seen: new Set(UNIT1_ITEMS.slice(0, 5)),
-    };
+    const session = afterLesson("u01-2", { soundDone: new Set(["s:vowel"]) });
     expect(plan(state, session).activity).toMatchObject({ kind: "card", id: "u01-w5" });
-    // Without that earlier drill the note drill comes first.
+    // Without that drill the note drill comes first.
     expect(plan(state, { ...session, soundDone: new Set() }).activity).toMatchObject({
       kind: "sound",
       tag: "s:length",
     });
-  });
-
-  it("goes on to a card after a lesson's note once the session drilled any sound", () => {
-    // s:vowel was drilled after u01-1; u01-2's note is s:length only (plan 48: one drill).
-    const state = progress({
-      lessons: { "u01-1": TODAY, "u01-2": TODAY },
-      cards: {
-        ...Object.fromEntries(UNIT1_ITEMS.slice(0, 5).map((id) => [id, card()])),
-        ...freshCards(UNIT1_ITEMS.slice(5)),
-      },
-    });
-    const session = afterLesson("u01-2", {
-      lessons: ["u01-1", "u01-2"],
-      soundDone: new Set(["s:vowel"]),
-      seen: new Set(UNIT1_ITEMS.slice(0, 5)),
-    });
-    expect(plan(state, session).activity).toMatchObject({ kind: "card", id: "u01-w5" });
   });
 
   it("does not put the drill mid-lesson once the lesson's cards have started", () => {
@@ -140,7 +118,7 @@ describe("planNext: sound drill after the lesson's sound note", () => {
   });
 
   it("leaves the lesson's other sound for another session, not a filler drill", () => {
-    // Cards settled for a week, dialogue played: only extras are left.
+    // Cards settled for a week, dialogue played: nothing of the lesson is left.
     const state = progress({
       lessons: { "u01-1": TODAY },
       cards: Object.fromEntries(
@@ -152,10 +130,7 @@ describe("planNext: sound drill after the lesson's sound note", () => {
       soundDone: new Set(["s:vowel"]),
       seen: new Set(UNIT1_ITEMS.slice(0, 5)),
     });
-    // No drill as a filler: with nothing left, the next lesson follows (P4).
-    expect(plan(state, session).activity).toMatchObject({
-      kind: "lesson",
-      lesson: { id: "u01-2" },
-    });
+    // No drill as a filler and no second lesson: the lesson session ends (P17).
+    expect(plan(state, session).activity).toBeNull();
   });
 });

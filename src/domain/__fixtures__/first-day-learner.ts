@@ -16,8 +16,9 @@ import { type AnswerMode, eventSchema, type ProgressEvent } from "@/contracts/ev
 import type { ProgressState } from "@/contracts/progress";
 import { FIRST_DAY_CONTENT } from "@/domain/__fixtures__/first-day-content";
 import { answersFor, grade, msPerChar, ratingFor } from "@/domain/grading";
-import { newSession, planNext, type Session } from "@/domain/planner";
+import { newSession, planNext, type Session, type SessionKind } from "@/domain/planner";
 import { apply, emptyState } from "@/domain/reducer";
+import { lessonStatus } from "@/domain/stats";
 
 // 2026-10-02 17:00 in Tallinn (+180), the start of the first session.
 export const FIRST_DAY_START = Date.UTC(2026, 9, 2, 14, 0);
@@ -30,7 +31,6 @@ const PICK_MS = 3_000;
 const DIALOGUE_MS = 60_000;
 // Reading the summary before "keep going".
 const KEEP_GOING_MS = 10_000;
-type SessionMinutes = Parameters<typeof newSession>[1];
 
 // A session that plans this many activities is a bug, not a long session.
 const MAX_MOVES = 500;
@@ -60,8 +60,8 @@ export interface SessionRun {
 }
 
 export interface Learner {
-  // One session of `minutes` from the learner's clock, played to its end.
-  session: (minutes: SessionMinutes) => SessionRun;
+  // One session of `kind` from the learner's clock, played to its end.
+  session: (kind: SessionKind) => SessionRun;
   // Time passes without practice.
   wait: (ms: number) => void;
   progress: () => ProgressState;
@@ -139,7 +139,11 @@ function answerCard(run: Run, activity: CardActivity): void {
     speedMsPerChar,
   });
   log(run, "answer", activity.id, { mode, result, rating, ms, answer });
-  patch(run, { seen: new Set(run.session.seen).add(activity.id), lastTopic: topicOf(item) });
+  patch(run, {
+    seen: new Set(run.session.seen).add(activity.id),
+    answers: run.session.answers + 1,
+    lastTopic: topicOf(item),
+  });
 }
 
 function drill(run: Run, activity: SoundActivity): void {
@@ -174,8 +178,8 @@ function play(run: Run, activity: Activity): void {
   if (ms > 0) log(run, "time", "session", { ms });
 }
 
-function playSession(run: Run, minutes: SessionMinutes): SessionRun {
-  run.session = newSession(run.nowMs, minutes);
+function playSession(run: Run, kind: SessionKind): SessionRun {
+  run.session = newSession(run.nowMs, kind);
   run.sliceStartMs = run.nowMs;
   const moves: Move[] = [];
   for (;;) {
@@ -204,14 +208,14 @@ export function createLearner(
     offsetMin,
     items,
     progress: emptyState(),
-    session: newSession(startMs, 10),
+    session: newSession(startMs, { kind: "lesson" }),
     nowMs: startMs,
     sliceStartMs: startMs,
     seq: 0,
     answers: 0,
   };
   return {
-    session: (minutes) => playSession(run, minutes),
+    session: (kind) => playSession(run, kind),
     wait: (ms) => {
       run.nowMs += ms;
     },
@@ -220,13 +224,20 @@ export function createLearner(
   };
 }
 
-// The first day of plan 48's goal: a 10-minute session, then "keep going"
-// twice, each a fresh 10-minute session from the state reached.
+// The first day of plan 48's goal: the first visit's lesson session, then
+// "keep going" twice, each a fresh session from the state reached: a lesson
+// when one may start, else a review (plan 51).
 export function firstDay(learner: Learner = createLearner()): SessionRun[] {
-  const runs = [learner.session(10)];
+  const runs = [learner.session({ kind: "lesson" })];
   for (let n = 0; n < 2; n++) {
     learner.wait(KEEP_GOING_MS);
-    runs.push(learner.session(10));
+    const ls = lessonStatus(
+      FIRST_DAY_CONTENT,
+      learner.progress(),
+      learner.nowMs(),
+      FIRST_DAY_OFFSET,
+    );
+    runs.push(learner.session({ kind: ls.ok ? "lesson" : "review" }));
   }
   return runs;
 }

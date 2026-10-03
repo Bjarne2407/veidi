@@ -5,7 +5,6 @@ import { type ReactNode, useRef, useState } from "react";
 import { FirstVisit } from "@/components/home/first-visit";
 import { Home } from "@/components/home/home";
 import { InstallSheet } from "@/components/home/install-sheet";
-import { DEFAULT_MINUTES, type Minutes } from "@/components/home/minutes-picker";
 import { NotFound } from "@/components/home/not-found";
 import { FlowerMeter } from "@/components/kit/flower-meter";
 import {
@@ -21,6 +20,9 @@ import type { FlightRect } from "@/components/summary/bud-flight";
 import { SessionSummary } from "@/components/summary/session-summary";
 import { Button } from "@/components/ui/button";
 
+import { AUDIO, CONTENT } from "../../_learner/content";
+import { LessonPage } from "../../lesson/lesson-page";
+
 function Section({ label, children }: { label: string; children: ReactNode }) {
   return (
     <section aria-label={label} className="border-rule border-b">
@@ -33,15 +35,12 @@ function Section({ label, children }: { label: string; children: ReactNode }) {
 const noop = () => undefined;
 
 function SettingsDemo() {
-  const [minutes, setMinutes] = useState<Minutes>(DEFAULT_MINUTES);
   const [sounds, setSounds] = useState(true);
   const [autoPlay, setAutoPlay] = useState(true);
   const [vibration, setVibration] = useState(true);
   const [theme, setTheme] = useState<Theme>("system");
   return (
     <SettingsPage
-      minutes={minutes}
-      onMinutesChange={setMinutes}
       sounds={sounds}
       onSoundsChange={setSounds}
       autoPlay={autoPlay}
@@ -131,9 +130,46 @@ function InstallDemo() {
   );
 }
 
-/** Home and progress screens with fixture props. Later steps add more sections. */
-export function HomeScreens() {
-  const [minutes, setMinutes] = useState<Minutes>(DEFAULT_MINUTES);
+const LESSON = "Please, thank you, sorry";
+
+/** Plan 51's home states: due count, next lesson and leftovers. */
+const HOME_STATES = {
+  "home-both": { lessonTitle: LESSON, dueCount: 12, hasLeftovers: true },
+  "home-review": { lessonTitle: null, dueCount: 12, hasLeftovers: true },
+  "home-lesson": { lessonTitle: LESSON, dueCount: 0, hasLeftovers: true },
+  "home-done": { lessonTitle: null, dueCount: 0, hasLeftovers: true },
+} as const;
+
+/** A dev state that needs a client callback, for the screens page's light and dark wrappers. */
+type ScreenStateId = keyof typeof HOME_STATES | "lesson-page";
+
+function PlanState({ state }: { state: ScreenStateId }) {
+  if (state === "lesson-page") {
+    const lesson = CONTENT.units[0]?.lessons[0];
+    return lesson ? (
+      <LessonPage lesson={lesson} unit={1} audio={AUDIO} progressHref="#" onPractise={noop} />
+    ) : null;
+  }
+  return (
+    <Home
+      streakDays={4}
+      streakPetals={4}
+      {...HOME_STATES[state]}
+      onStart={noop}
+      wordOfTheDay={{ et: "pood", en: "shop", unit: 4 }}
+      todayHref="#"
+      progressHref="#"
+      settingsHref="#"
+    />
+  );
+}
+
+/**
+ * Home and progress screens with fixture props. With `state`, that one screen alone (the screens
+ * page wraps it in light and dark).
+ */
+export function HomeScreens({ state }: { state?: ScreenStateId }) {
+  if (state) return <PlanState state={state} />;
   return (
     <>
       <Section label="First visit">
@@ -143,10 +179,9 @@ export function HomeScreens() {
         <Home
           streakDays={4}
           streakPetals={4}
+          lessonTitle="Please, thank you, sorry"
           dueCount={12}
-          hasNewLesson
-          minutes={minutes}
-          onMinutesChange={setMinutes}
+          hasLeftovers
           onStart={noop}
           wordOfTheDay={{ et: "pood", en: "shop", unit: 4 }}
           todayHref="#"

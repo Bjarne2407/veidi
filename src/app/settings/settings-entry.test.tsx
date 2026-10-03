@@ -50,8 +50,6 @@ function signedIn(user: object | null) {
   m.useSession.mockReturnValue(hookValue(user));
 }
 
-const puts: unknown[] = [];
-
 beforeEach(async () => {
   // A fresh module per test resets the once-per-module log out flag.
   vi.resetModules();
@@ -60,7 +58,6 @@ beforeEach(async () => {
   localStorage.clear();
   m.replace.mockReset();
   m.calls.length = 0;
-  puts.length = 0;
   m.useProgress.mockReturnValue(progressOf(emptyState()));
   m.signOut.mockReset().mockImplementation(() => {
     m.calls.push("signOut");
@@ -83,10 +80,7 @@ beforeEach(async () => {
   vi.stubGlobal("location", { replace: m.locationReplace });
   vi.stubGlobal(
     "fetch",
-    vi.fn((_url: string, init?: RequestInit) => {
-      if (init?.method === "PUT" && typeof init.body === "string") puts.push(JSON.parse(init.body));
-      return Promise.resolve(Response.json({ minutes: 10, retention: 0.9 }));
-    }),
+    vi.fn(() => Promise.resolve(Response.json({ minutes: 10, retention: 0.9 }))),
   );
 });
 
@@ -127,18 +121,6 @@ describe("settings route", () => {
     render(<SettingsEntry />);
     fireEvent.click(screen.getByRole("radio", { name: /Dark/ }));
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
-  });
-
-  it("saves a changed session length", async () => {
-    signedIn({ isAnonymous: false, email: "alex@example.com" });
-    render(<SettingsEntry />);
-    await waitFor(() => {
-      expect(fetch).toHaveBeenCalled();
-    });
-    fireEvent.click(screen.getByRole("radio", { name: /15/ }));
-    await waitFor(() => {
-      expect(puts).toEqual([{ minutes: 15, retention: 0.9 }]);
-    });
   });
 
   it("shows the email of a saved account and logs out to the start", async () => {

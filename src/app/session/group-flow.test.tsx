@@ -7,6 +7,7 @@ import type { UseProgress } from "@/client/use-progress";
 import { phraseGroups } from "@/components/exercise/phrase-groups";
 import type { ProgressEvent } from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
+import type { SessionKind } from "@/domain/planner";
 import { apply, emptyState } from "@/domain/reducer";
 
 import { CONTENT } from "../_learner/content";
@@ -22,6 +23,9 @@ vi.mock("@/client/env", () => ({ clientEnv: { NEXT_PUBLIC_COMMIT: "test-commit" 
 vi.mock("@/components/report/post-report", () => ({ postReport: vi.fn() }));
 
 const LESSON = CONTENT.units[0]!.lessons[0]!;
+const LESSON_KIND: SessionKind = { kind: "lesson" };
+// Cards from an earlier session come back in a review.
+const REVIEW_KIND: SessionKind = { kind: "review" };
 const GROUPS = phraseGroups(LESSON);
 const LIVE = GROUPS.flat();
 
@@ -82,7 +86,7 @@ function answerRight(): string {
 
 describe("a phrase group's screen in the session", () => {
   it("shows each group right before its first card, with only that group's rows", () => {
-    render(<SessionLoop progress={progressOf(emptyState())} minutes={10} isGuest={false} />);
+    render(<SessionLoop progress={progressOf(emptyState())} kind={LESSON_KIND} isGuest={false} />);
     practiseLesson();
     const order: string[] = [];
     const answered = new Set<string>();
@@ -120,7 +124,7 @@ describe("a phrase group's screen for cards from an earlier session", () => {
     apply(emptyState(), stamp({ kind: "lesson", ref: LESSON.id, data: {} }, 99), CONTENT);
 
   it("opens a round of never-answered cards with their group", () => {
-    render(<SessionLoop progress={progressOf(introduced())} minutes={10} isGuest={false} />);
+    render(<SessionLoop progress={progressOf(introduced())} kind={REVIEW_KIND} isGuest={false} />);
     expect(groupOnScreen()).toBe(0);
     fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
     expect(screen.getByRole("button", { name: "Check" })).toBeTruthy();

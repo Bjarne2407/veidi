@@ -23,7 +23,7 @@ async function screenText(page: Page, path: string, ready: string): Promise<stri
 // Starts a session from home and returns what its first screen says, once it has loaded.
 async function firstScreenOfSession(page: Page): Promise<string> {
   await page.goto("/");
-  await page.getByRole("button", { name: /^Start/ }).click();
+  await page.getByRole("button", { name: /^Review \d+ phrases?$/ }).click();
   const step = await currentStep(page);
   await expectNoSeriousViolations(page);
   return `${step}\n${await page.locator("main").innerText()}`;

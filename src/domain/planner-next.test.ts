@@ -45,11 +45,10 @@ function unit1Done(cards: Record<string, CardState> = {}): ProgressState {
 const finished = (cards: Record<string, CardState>): ProgressState =>
   progress({ lessons: FINISHED, dialogues: DIALOGUE_DONE, cards });
 
-// A session of `minutes` that started `elapsedMs` ago.
-const running = (elapsedMs: number, minutes: 5 | 10 | 15 | null = 10): Session =>
-  newSession(NOW - elapsedMs, minutes);
+const REVIEW = newSession(NOW, { kind: "review" });
+const LESSON = newSession(NOW, { kind: "lesson" });
 
-const plan = (state: ProgressState, session: Session = running(0), nowMs = NOW) =>
+const plan = (state: ProgressState, session: Session = REVIEW, nowMs = NOW) =>
   planNext(PLANNER_CONTENT, state, session, nowMs, OFFSET);
 
 // Review modes vary per session and card (tested with the extras), so only these fields.
@@ -65,14 +64,7 @@ describe("estimateLessonMs", () => {
 });
 
 describe("planNext", () => {
-  it("returns nothing once the budget is used up, with the session unchanged", () => {
-    const session = running(10 * MIN);
-    const result = plan(unit1Done({ "u02-kohv": learning(NOW) }), session);
-    expect(result.activity).toBeNull();
-    expect(result.session).toBe(session);
-  });
-
-  it("puts the earliest due learning card before due reviews and the lesson", () => {
+  it("puts the earliest due learning card before due reviews, counting what is due at the start", () => {
     const state = unit1Done({
       "u01-w0": card({ dueAtMs: NOW }),
       "u01-gone": learning(NOW - 60 * MIN),
@@ -80,62 +72,25 @@ describe("planNext", () => {
       "u02-tee": learning(NOW - 1_000),
       "u02-vesi": learning(null),
     });
-    const session = running(0);
-    const result = plan(state, session);
+    const result = plan(state);
     expect(result.activity).toMatchObject(cardPick("u02-kohv"));
-    expect(result.session).toBe(session);
+    // u01-w0, u02-kohv and u02-tee; not the removed item nor the card without a due time.
+    expect(result.session).toEqual({ ...REVIEW, dueAtStart: 3 });
+    expect(plan(state, result.session).session).toBe(result.session);
   });
 
-  it("starts the lesson when no reviews are due", () => {
-    expect(plan(unit1Done()).activity).toEqual({ kind: "lesson", lesson: LESSON_U02 });
-  });
-
-  it("gives due reviews the first half of the budget, then the lesson", () => {
-    const state = unit1Done({ "u01-w0": card({ dueAtMs: NOW }) });
-    expect(plan(state, running(0)).activity).toMatchObject(cardPick("u01-w0"));
-    expect(plan(state, running(5 * MIN - 1)).activity).toMatchObject(cardPick("u01-w0"));
-    expect(plan(state, running(5 * MIN)).activity).toEqual({ kind: "lesson", lesson: LESSON_U02 });
-  });
-
-  it("never ends the reviews' share in an open session", () => {
-    const state = unit1Done({ "u01-w0": card({ dueAtMs: NOW }) });
-    expect(plan(state, running(120 * MIN, null)).activity).toMatchObject(cardPick("u01-w0"));
-    expect(plan(unit1Done(), running(120 * MIN, null)).activity).toEqual({
-      kind: "lesson",
-      lesson: LESSON_U02,
+  it("starts the next lesson in a lesson session, with reviews and learning cards due", () => {
+    const state = unit1Done({ "u01-w0": card({ dueAtMs: NOW }), "u01-w9": learning(NOW - MIN) });
+    expect(plan(state, LESSON)).toEqual({
+      activity: { kind: "lesson", lesson: LESSON_U02 },
+      session: LESSON,
     });
   });
 
-  it("starts the first lesson of a session with 60% of its estimate left", () => {
-    // As units 4 and 5: the day's first lesson in units 1 to 3 has no time check.
-    const left = (ms: number) =>
-      planNext(LATE_CONTENT, unit1Done(), running(10 * MIN - ms), NOW, OFFSET).activity;
-    expect(left(0.6 * U02_ESTIMATE_MS)).toEqual({ kind: "lesson", lesson: LESSON_U02 });
-    expect(left(0.6 * U02_ESTIMATE_MS - 1)?.kind).toBe("dialogue");
-  });
-
-  it("keeps a timed session to one lesson while anything else is left", () => {
-    // u01-2's sound drill is done, so its note does not come first.
-    const session: Session = {
-      ...running(0),
-      lessons: ["u01-2"],
-      soundDone: new Set(["s:length"]),
-    };
-    expect(plan(unit1Done(), session).activity?.kind).toBe("dialogue");
-  });
-
-  it("starts a second lesson once nothing else is left, only if it fits completely", () => {
-    const left = (ms: number): Session => ({
-      ...running(10 * MIN - ms),
-      lessons: ["u01-2"],
-      dialoguesDone: new Set(["u01-dialogue"]),
-      soundDone: new Set(["s:length", "s:vowel"]),
-    });
-    // As units 4 and 5: the day's first lesson in units 1 to 3 has no time check.
-    const late = (s: Session) => planNext(LATE_CONTENT, unit1Done(), s, NOW, OFFSET);
-    const session = left(U02_ESTIMATE_MS);
-    expect(late(session)).toEqual({ activity: { kind: "lesson", lesson: LESSON_U02 }, session });
-    expect(late(left(U02_ESTIMATE_MS - 1)).activity).toBeNull();
+  it("introduces one lesson per lesson session", () => {
+    // u01-2's sound drill is done and its cards settled: nothing of it is left.
+    const session: Session = { ...LESSON, lessons: ["u01-2"], soundDone: new Set(["s:length"]) };
+    expect(plan(unit1Done(), session).activity).toBeNull();
   });
 
   it("does not start a lesson held back by the unit gate", () => {
@@ -144,8 +99,7 @@ describe("planNext", () => {
       dialogues: DIALOGUE_DONE,
     });
     // As units 4 and 5: in units 1 to 3 the day's first lesson skips the gate.
-    const activity = planNext(LATE_CONTENT, state, running(0), NOW, OFFSET).activity;
-    expect(activity?.kind).not.toBe("lesson");
+    expect(planNext(LATE_CONTENT, state, LESSON, NOW, OFFSET).activity).toBeNull();
   });
 
   describe("due reviews", () => {
@@ -159,7 +113,7 @@ describe("planNext", () => {
 
     it("skips the last topic among the five weakest", () => {
       const state = finished({ "u01-w0": aged(9), "u01-w5": aged(5) });
-      const session = { ...running(0), lastTopic: "t:people" };
+      const session = { ...REVIEW, lastTopic: "t:people" };
       expect(plan(state, session).activity).toMatchObject(cardPick("u01-w5"));
     });
 
@@ -178,7 +132,7 @@ describe("planNext", () => {
         "u01-w3": aged(6),
         "u01-w4": aged(5),
       });
-      const session = { ...running(0), lastTopic: "t:people" };
+      const session = { ...REVIEW, lastTopic: "t:people" };
       expect(plan(state, session).activity).toMatchObject(cardPick("u01-w0"));
     });
 
@@ -187,7 +141,7 @@ describe("planNext", () => {
         finished({ "u01-w0": card({ dueAtMs: ms, lastReviewAtMs: NOW - 9 * DAY_MS }) });
       // 03:59 on 1 October in Tallinn still belongs to 30 September.
       expect(plan(dueAt(Date.UTC(2026, 9, 1, 0, 59))).activity).toMatchObject(cardPick("u01-w0"));
-      // 04:00 is the next day, so it is only offered as an extra.
+      // 04:00 is the next day, so it is only offered as a leftover.
       expect(plan(dueAt(Date.UTC(2026, 9, 1, 1, 0))).activity).toMatchObject({
         id: "u01-w0",
         isExtra: true,
@@ -210,12 +164,13 @@ describe("planNext", () => {
   it("never mutates its inputs", () => {
     const state = deepFreeze(unit1Done({ "u01-w0": card({ dueAtMs: NOW }) }));
     const content = deepFreeze(structuredClone(PLANNER_CONTENT));
-    const session = deepFreeze(running(9 * MIN));
-    expect(() => planNext(content, state, session, NOW, OFFSET)).not.toThrow();
-    expect(session.extraCount).toBe(0);
+    for (const session of [deepFreeze(REVIEW), deepFreeze(LESSON)]) {
+      expect(() => planNext(content, state, session, NOW, OFFSET)).not.toThrow();
+      expect(session.dueAtStart).toBeNull();
+    }
   });
 
-  it("never mutates its inputs when planning extras", () => {
+  it("never mutates its inputs when planning leftovers", () => {
     const content = deepFreeze(structuredClone(PLANNER_CONTENT));
     const state = deepFreeze(
       progress({
@@ -225,8 +180,8 @@ describe("planNext", () => {
         tags: { "g:case": { accuracy: 0.3, count: 10 }, "s:length": { accuracy: 0.9, count: 10 } },
       }),
     );
-    const weakSpot = deepFreeze(running(0));
-    const soundTurn = deepFreeze({ ...running(0), extraCount: 5 });
+    const weakSpot = deepFreeze(REVIEW);
+    const soundTurn = deepFreeze({ ...REVIEW, extraCount: 5 });
     expect(planNext(content, state, weakSpot, NOW, OFFSET).activity).toMatchObject({
       id: "u01-w5",
       focus: "g:case",

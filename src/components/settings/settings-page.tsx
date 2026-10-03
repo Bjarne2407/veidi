@@ -1,5 +1,4 @@
 import { CreditAndDisclaimer } from "@/components/footer/credit-and-disclaimer";
-import type { Minutes } from "@/components/home/minutes-picker";
 import { ReportRow } from "@/components/settings/report-row";
 import { SessionsGroup } from "@/components/settings/sessions-group";
 import { SettingsGroup } from "@/components/settings/settings-group";
@@ -11,8 +10,6 @@ import { type Theme, ThemePicker } from "@/components/settings/theme-picker";
 type SettingsAccount = { kind: "saved"; email: string } | { kind: "guest" };
 
 export interface SettingsPageProps {
-  minutes: Minutes;
-  onMinutesChange: (minutes: Minutes) => void;
   sounds: boolean;
   onSoundsChange: (on: boolean) => void;
   autoPlay: boolean;
@@ -77,8 +74,6 @@ export function SettingsPage(props: SettingsPageProps) {
       <SettingsTopBar backHref={props.backHref} />
       <main className="mx-auto grid w-full max-w-(--w-exercise) gap-2 px-4 pt-2 pb-8 text-left md:pt-4">
         <SessionsGroup
-          minutes={props.minutes}
-          onMinutesChange={props.onMinutesChange}
           sounds={props.sounds}
           onSoundsChange={props.onSoundsChange}
           autoPlay={props.autoPlay}

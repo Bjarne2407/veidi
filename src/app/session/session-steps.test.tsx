@@ -79,7 +79,7 @@ describe("session end", () => {
   it("shadows the lesson's lines, then shows the summary with a way on", () => {
     const lesson = CONTENT.units[0]?.lessons[0];
     if (!lesson) throw new Error("no lesson");
-    const session = { ...newSession(0, 10), lessons: [lesson.id] };
+    const session = { ...newSession(0, { kind: "lesson" }), lessons: [lesson.id] };
     const onFinish = vi.fn();
     const run = fakeRun({ session: () => session });
     render(<SessionEnd run={run} onFinish={onFinish} onKeepGoing={vi.fn()} />);
@@ -94,7 +94,7 @@ describe("session end", () => {
   });
 
   it("goes straight to the summary when there is nothing to shadow", () => {
-    const run = fakeRun({ session: () => newSession(0, 10) });
+    const run = fakeRun({ session: () => newSession(0, { kind: "lesson" }) });
     render(<SessionEnd run={run} onFinish={vi.fn()} onKeepGoing={vi.fn()} />);
     expect(screen.getByRole("heading", { name: "Homseni!" })).toBeTruthy();
   });

@@ -28,7 +28,7 @@ const CONTENT: Content = {
 const AUDIO = { A1: "/a1.m4a", A2: "/a2.m4a", B1: "/b1.m4a", Tere: "/tere.m4a" };
 
 function session(patch: Partial<Session>): Session {
-  return { ...newSession(0, 10), ...patch };
+  return { ...newSession(0, { kind: "lesson" }), ...patch };
 }
 
 describe("shadowLines", () => {

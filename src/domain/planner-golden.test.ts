@@ -1,5 +1,5 @@
 // Golden session (plan 09 step 5, the one snapshot the standards allow): a
-// scripted 10-minute session run the way the session controller (plan 14)
+// scripted review session (plan 51) run the way the session controller (plan 14)
 // would, against fixture content and a fixed clock.
 import { describe, expect, it } from "vitest";
 
@@ -134,7 +134,7 @@ function complete(
       const seen = new Set([...session.seen, activity.id]);
       return [
         [answer(make, state, at, activity.id, activity.mode, result)],
-        { ...session, seen, lastTopic: topic },
+        { ...session, seen, answers: session.answers + 1, lastTopic: topic },
       ];
     }
     case "lesson": {
@@ -160,7 +160,7 @@ function complete(
 function runSession(): string[] {
   const make = eventMaker();
   let state = history(make);
-  let session = newSession(NOW, 10);
+  let session = newSession(NOW, { kind: "review" });
   let nowMs = NOW;
   let answers = 0;
   const lines: string[] = [];
@@ -182,33 +182,12 @@ function runSession(): string[] {
 }
 
 describe("golden session", () => {
-  it("plans a scripted 10-minute session in a stable order", () => {
+  it("plans a scripted review session in a stable order", () => {
     expect(runSession()).toMatchInlineSnapshot(`
       [
         "+0:00 card u01-w0 produce",
         "+0:20 card u01-w1 produce",
-        "+0:40 lesson u02-1",
-        "+1:40 card u02-kohv tiles",
-        "+2:00 card u02-tee tiles",
-        "+2:20 card u02-vesi tiles",
-        "+2:40 card u02-tee tiles",
-        "+3:00 card u02-kohv produce",
-        "+3:20 card u02-tee produce",
-        "+3:40 card u02-vesi cloze",
-        "+4:00 card u02-tee produce",
-        "+4:20 dialogue u01-dialogue",
-        "+5:50 card u01-w2 produce extra focus=m:produce",
-        "+6:10 card u02-tee produce",
-        "+6:30 card u01-w3 produce extra focus=m:produce",
-        "+6:50 card u02-tee produce",
-        "+7:10 card u01-w4 produce extra focus=m:produce",
-        "+7:30 card u02-tee produce",
-        "+7:50 card u01-w5 produce extra focus=m:produce",
-        "+8:10 card u02-tee produce",
-        "+8:30 card u01-w6 produce extra focus=m:produce",
-        "+8:50 card u02-tee produce",
-        "+9:10 sound s:vowel pairs=1",
-        "+9:55 card u02-tee produce",
+        "+0:40 dialogue u01-dialogue",
       ]
     `);
   });

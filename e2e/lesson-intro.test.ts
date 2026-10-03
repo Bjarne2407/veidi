@@ -131,6 +131,10 @@ test("every screen of a fresh guest's first lesson fits a 375 by 812 phone", asy
   await expect(said.getByRole("list", { name: "Phrases" })).toBeVisible();
   await expectFits(page, await scroller(said, page), "Continue");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  // One screen for each new lesson of the session: the next one names another lesson.
-  await expect(said.getByRole("heading", { level: 1 })).not.toHaveText(TITLE);
+  // A new lesson session holds one lesson (plan 51): after its screen comes the summary. WebKit
+  // opens the install sheet over it, which hides the page from the accessibility tree.
+  await expect(said).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Homseni!", includeHidden: true }),
+  ).toBeAttached();
 });

@@ -10,8 +10,6 @@ afterEach(cleanup);
 
 function setup(over: Partial<SettingsPageProps> = {}) {
   const props: SettingsPageProps = {
-    minutes: 10,
-    onMinutesChange: vi.fn(),
     sounds: true,
     onSoundsChange: vi.fn(),
     autoPlay: true,
@@ -47,7 +45,7 @@ describe("SettingsPage", () => {
     for (const t of ["Sessions", "Look", "Account", "Your data", "About"]) {
       expect(screen.getByText(t)).toBeTruthy();
     }
-    expect(screen.getByRole("radiogroup", { name: "Usual length" })).toBeTruthy();
+    expect(screen.queryByText("Usual length")).toBeNull();
     for (const n of ["Sounds", "Play phrases automatically", "Vibration"]) {
       expect(screen.getByRole("switch", { name: new RegExp(`^${n}`) })).toBeTruthy();
     }
@@ -98,12 +96,6 @@ describe("SettingsPage", () => {
     const p = setup();
     fireEvent.keyDown(screen.getByRole("radio", { name: "Auto" }), { key: "ArrowRight" });
     expect(p.onThemeChange).toHaveBeenCalledExactlyOnceWith("light");
-  });
-
-  it("calls onMinutesChange from the Usual length picker", () => {
-    const p = setup();
-    fireEvent.click(screen.getByRole("radio", { name: "15 minutes" }));
-    expect(p.onMinutesChange).toHaveBeenCalledExactlyOnceWith(15);
   });
 
   it("shows the email and Log out for a saved account", () => {

@@ -28,7 +28,7 @@ function firstSession(): { activities: Activity[]; ended: boolean } {
   const controller = createSessionController({
     content: CONTENT,
     progress: emptyState(),
-    minutes: 10,
+    kind: { kind: "lesson" },
     now: () => clock.ms,
     offsetMin: () => OFFSET_MIN,
     record: (input): ProgressEvent =>

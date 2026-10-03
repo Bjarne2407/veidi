@@ -32,10 +32,13 @@ function afterLapse(cards: Record<string, CardState> = {}): ProgressState {
   return apply(before, answerEvent("u02-kohv", "produce", "wrong", 1, NOW), PLANNER_CONTENT);
 }
 
-// The 15-minute session that showed u02-kohv, and a fresh one from the same progress.
+// The review that showed u02-kohv, and a fresh one from the same progress.
 const sessions: [string, Session][] = [
-  ["the same session", { ...newSession(NOW - MIN, 15), seen: new Set(["u02-kohv"]) }],
-  ['a "keep going" round', newSession(LATER, 10)],
+  [
+    "the same session",
+    { ...newSession(NOW - MIN, { kind: "review" }), seen: new Set(["u02-kohv"]) },
+  ],
+  ['a "keep going" round', newSession(LATER, { kind: "review" })],
 ];
 
 const plan = (state: ProgressState, session: Session, nowMs = LATER) =>
@@ -51,8 +54,8 @@ describe("planNext: the card just shown", () => {
   });
 
   describe.each(sessions)("in %s", (_, session) => {
-    it("goes to the extras rather than learn ahead to it", () => {
-      expect(plan(afterLapse(), session)).not.toMatchObject({ kind: "card" });
+    it("ends rather than learn ahead to it", () => {
+      expect(plan(afterLapse(), session)).toBeNull();
     });
 
     it("lets another card due soon come first", () => {
@@ -69,6 +72,22 @@ describe("planNext: the card just shown", () => {
         kind: "card",
         id: "u02-kohv",
       });
+    });
+  });
+
+  describe("in a fresh review", () => {
+    const due = (state: ProgressState, nowMs = LATER) =>
+      planNext(PLANNER_CONTENT, state, newSession(nowMs, { kind: "review" }), nowMs, OFFSET).session
+        .dueAtStart;
+
+    it("does not count it as due while learn-ahead would skip it", () => {
+      expect(due(afterLapse())).toBe(0);
+    });
+
+    it("counts it once it is due now, and another card due soon either way", () => {
+      expect(due(afterLapse(), NOW + 10 * MIN)).toBe(1);
+      const vesi = card({ state: "learning", step: 1, dueAtMs: NOW + 15 * MIN, reps: 1 });
+      expect(due(afterLapse({ "u02-vesi": vesi }))).toBe(1);
     });
   });
 });

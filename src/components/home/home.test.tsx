@@ -5,7 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CREDIT_TEXT, CREDIT_URL, DISCLAIMER } from "@/components/footer/credit";
 
 import { Home, type HomeProps } from "./home";
-import { DEFAULT_MINUTES } from "./minutes-picker";
 
 beforeEach(() => {
   vi.stubGlobal("matchMedia", () => ({
@@ -23,10 +22,9 @@ afterEach(() => {
 const props: HomeProps = {
   streakDays: 4,
   streakPetals: 4,
+  lessonTitle: "Please, thank you, sorry",
   dueCount: 12,
-  hasNewLesson: true,
-  minutes: 10,
-  onMinutesChange: vi.fn(),
+  hasLeftovers: true,
   onStart: vi.fn(),
   wordOfTheDay: { et: "pood", en: "shop", unit: 4 },
   todayHref: "/",
@@ -34,24 +32,81 @@ const props: HomeProps = {
   settingsHref: "/settings",
 };
 
-describe("Home", () => {
-  it("starts on the default 10 minutes", () => {
-    render(<Home {...props} minutes={DEFAULT_MINUTES} />);
-    const checked = screen.getAllByRole("radio").filter((r) => r.ariaChecked === "true");
-    expect(checked.map((r) => r.getAttribute("aria-label"))).toEqual(["10 minutes"]);
-    expect(screen.getByRole("button", { name: "Start 10 minutes" })).toBeTruthy();
+const LESSON = "New lesson: Please, thank you, sorry";
+
+// The buttons in main outside the footer (the starts), in order, the accent one marked.
+function starts(): string[] {
+  return within(screen.getByRole("main"))
+    .getAllByRole("button")
+    .filter((b) => !b.closest("footer"))
+    .map((b) => `${b.textContent}${b.className.includes("bg-brand") ? " (accent)" : ""}`);
+}
+
+describe("Home: the four states", () => {
+  it.each<[string, Partial<HomeProps>, string[]]>([
+    ["a lesson and reviews", {}, [`${LESSON} (accent)`, "Review 12 phrases"]],
+    ["only reviews", { lessonTitle: null }, ["Review 12 phrases (accent)"]],
+    ["only a lesson, leftovers or not", { dueCount: 0 }, [`${LESSON} (accent)`]],
+    ["neither, with leftovers", { lessonTitle: null, dueCount: 0 }, ["Practice anyway"]],
+    ["neither, without leftovers", { lessonTitle: null, dueCount: 0, hasLeftovers: false }, []],
+  ])("with %s offers %j and no picker", (_, over, names) => {
+    render(<Home {...props} {...over} />);
+    expect(starts()).toEqual(names);
+    expect(screen.queryByRole("radiogroup")).toBeNull();
+    expect(screen.queryByText("How long today?")).toBeNull();
   });
 
+  it("puts the review in primary ink beside the lesson, with or between them", () => {
+    render(<Home {...props} />);
+    expect(screen.getByRole("button", { name: "Review 12 phrases" }).className).toContain("bg-ink");
+    const or = screen.getByText("or");
+    const lesson = screen.getByRole("button", { name: LESSON });
+    const review = screen.getByRole("button", { name: "Review 12 phrases" });
+    expect(lesson.compareDocumentPosition(or) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(or.compareDocumentPosition(review) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("has no or with one start", () => {
+    render(<Home {...props} lessonTitle={null} />);
+    expect(screen.queryByText("or")).toBeNull();
+  });
+
+  it("says Review 1 phrase for one", () => {
+    render(<Home {...props} dueCount={1} />);
+    expect(screen.getByRole("button", { name: "Review 1 phrase" })).toBeTruthy();
+  });
+
+  it("says all done for today with neither", () => {
+    render(<Home {...props} lessonTitle={null} dueCount={0} />);
+    expect(screen.getByText("All done for today.")).toBeTruthy();
+  });
+
+  it.each([
+    [LESSON, {}, "/session?kind=lesson"],
+    ["Review 12 phrases", {}, "/session?kind=review"],
+    ["Practice anyway", { lessonTitle: null, dueCount: 0 }, "/session?kind=review"],
+  ])("%s goes to %s", (name, over, href) => {
+    const onStart = vi.fn();
+    render(<Home {...props} {...over} onStart={onStart} />);
+    fireEvent.click(screen.getByRole("button", { name }));
+    expect(onStart).toHaveBeenCalledExactlyOnceWith(href);
+  });
+
+  it("keeps the starts in the right panel from lg, centred below lg", () => {
+    render(<Home {...props} />);
+    const panel = screen.getByRole("button", { name: LESSON }).closest("section");
+    expect(panel?.className).toContain("lg:bg-paper-2");
+    expect(panel?.textContent).toContain("Word of the day");
+    expect(screen.getByRole("button", { name: LESSON }).parentElement?.className).toContain(
+      "text-center",
+    );
+  });
+});
+
+describe("Home", () => {
   it("tucks the floe 4px up under the penguin feet", () => {
     const { container } = render(<Home {...props} />);
     expect(container.querySelector("div.rounded-\\[50\\%\\]")?.className).toContain("-mt-1 ");
-  });
-
-  it("centres the minutes label below lg and keeps it left from lg", () => {
-    render(<Home {...props} />);
-    const section = screen.getByText("How long today?").closest("section");
-    expect(section?.className).toContain("text-center");
-    expect(section?.className).toContain("lg:text-left");
   });
 
   it("has the report sheet in the footer", () => {
@@ -65,25 +120,6 @@ describe("Home", () => {
     render(<Home {...props} />);
     expect(screen.getByRole("heading", { level: 1, name: "Tere tagasi!" })).toBeTruthy();
     expect(screen.getByText("Welcome back. 12 reviews and a new lesson are ready.")).toBeTruthy();
-  });
-
-  it("labels the start button with the minutes it was given", () => {
-    const { rerender } = render(<Home {...props} minutes={5} />);
-    expect(screen.getByRole("button", { name: "Start 5 minutes" })).toBeTruthy();
-    rerender(<Home {...props} minutes={15} />);
-    expect(screen.getByRole("button", { name: "Start 15 minutes" })).toBeTruthy();
-    rerender(<Home {...props} minutes="open" />);
-    expect(screen.getByRole("button", { name: "Start" })).toBeTruthy();
-  });
-
-  it("calls onStart and reports a minutes pick", () => {
-    const onStart = vi.fn();
-    const onMinutesChange = vi.fn();
-    render(<Home {...props} onStart={onStart} onMinutesChange={onMinutesChange} />);
-    fireEvent.click(screen.getByRole("radio", { name: /^15/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Start 10 minutes" }));
-    expect(onMinutesChange).toHaveBeenCalledExactlyOnceWith(15);
-    expect(onStart).toHaveBeenCalledTimes(1);
   });
 
   it("renders the word of the day and the footer links", () => {

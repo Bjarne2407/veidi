@@ -60,7 +60,11 @@ describe("ProgressPage for a returning learner", () => {
 
   it("lists five units with Done, 60% and a locked hint", () => {
     render(<ProgressPage {...returningLearner} />);
-    const items = within(screen.getByRole("list", { name: "Units" })).getAllByRole("listitem");
+    const list = screen.getByRole("list", { name: "Units" });
+    // The open unit's lessons are list items too, one level down.
+    const items = within(list)
+      .getAllByRole("listitem")
+      .filter((li) => li.parentElement === list);
     expect(items).toHaveLength(5);
     expect(screen.getAllByText("Done")).toHaveLength(3);
     expect(screen.getByText("60%")).toBeTruthy();
@@ -143,5 +147,46 @@ describe("ProgressPage on day one", () => {
     expect(screen.getByText("5%")).toBeTruthy();
     expect(screen.getByText("Opens when unit 1 is 70% steady")).toBeTruthy();
     expect(screen.getByText("Opens after unit 2")).toBeTruthy();
+  });
+});
+
+describe("ProgressPage unit list", () => {
+  const expanded = (name: RegExp) =>
+    screen.getByRole("button", { name }).getAttribute("aria-expanded");
+
+  it("opens the active unit at first and keeps the others closed", () => {
+    render(<ProgressPage {...returningLearner} />);
+    expect(expanded(/Shopping/)).toBe("true");
+    for (const n of [/Meeting people/, /Survival phrases/, /Café and restaurant/, /Prices/]) {
+      expect(expanded(n)).toBe("false");
+    }
+    expect(screen.getByRole("link", { name: "I live, you work: verb endings" })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Hello and goodbye" })).toBeNull();
+  });
+
+  it("opens only the first active unit when there are more", () => {
+    const units = returningLearner.units.map((u) =>
+      u.number === 5 ? { ...u, state: "active" as const, steadyPct: 5, petals: 1 } : u,
+    );
+    render(<ProgressPage {...returningLearner} units={units} />);
+    expect(expanded(/Shopping/)).toBe("true");
+    expect(expanded(/Prices and paying/)).toBe("false");
+  });
+
+  it("links only learned lessons, to their pages", () => {
+    render(<ProgressPage {...dayOne} />);
+    expect(screen.getByRole("link", { name: "Hello and goodbye" }).getAttribute("href")).toBe(
+      "/lesson/u01-1",
+    );
+    for (const name of ["Please, thank you, sorry", "Sorry, I don't understand"]) {
+      const lesson = screen.getByRole("link", { name });
+      expect(lesson.getAttribute("aria-disabled")).toBe("true");
+      expect(lesson.hasAttribute("href")).toBe(false);
+    }
+    const hrefs = screen
+      .getAllByRole("link")
+      .map((a) => a.getAttribute("href") ?? "")
+      .filter((h) => h.startsWith("/lesson/"));
+    expect(hrefs).toEqual(["/lesson/u01-1"]);
   });
 });

@@ -35,7 +35,6 @@ const DAY_MS = 86_400_000;
 const MINUTE_MS = 60_000;
 const WEEKS = 12;
 const DAYS = WEEKS * 7;
-const MINUTES = 10;
 // The gap schedule skips Saturday and Sunday (day index 5 and 6 of each week).
 const DAYS_OFF: readonly number[] = [5, 6];
 const STARVED_AFTER_DAYS = 7;
@@ -144,14 +143,14 @@ function lessonIntroMs(lesson: Lesson, progress: ProgressState): number {
   return Math.round(estimateLessonMs(lesson, progress) - items * 2 * secPerReview(progress) * 1000);
 }
 
-// A session controller on the simulated clock. It stamps events like
+// A session controller of a kind on the simulated clock. It stamps events like
 // useProgress does, except that a rating of Easy is stored as Good.
-function controllerFor(l: Learner): SessionController {
+function controllerFor(l: Learner, kind: "lesson" | "review"): SessionController {
   const profileHash = hash32(l.profile.name);
   return createSessionController({
     content: l.content,
     progress: l.state,
-    minutes: MINUTES,
+    kind: { kind },
     now: () => l.clock.ms,
     offsetMin: () => OFFSET_MIN,
     record: (input) => {
@@ -213,6 +212,13 @@ function perform(l: Learner, c: SessionController, activity: Activity, tally: Ta
   }
 }
 
+// Plays a session to its end; the learner's state moves on to where it ended. Returns its lessons.
+function run(l: Learner, c: SessionController, tally: Tally): readonly string[] {
+  for (let a = c.current(); a; a = c.current()) perform(l, c, a, tally);
+  l.state = c.progress();
+  return c.session().lessons;
+}
+
 // ok, "ok overdue" (the lesson floor), finished, "gate ready/need" or "load projected/cap".
 function statusText(l: Learner): string {
   const status = lessonStatus(l.content, l.state, l.clock.ms, OFFSET_MIN);
@@ -238,13 +244,11 @@ function simulateDay(l: Learner, dayIndex: number) {
   };
   // Answers on cards that were in review state when answered, and all answers.
   const tally = { reviews: 0, answers: 0 };
-  let lessonIds: readonly string[] = [];
-  if (practised) {
-    const c = controllerFor(l);
-    for (let a = c.current(); a; a = c.current()) perform(l, c, a, tally);
-    l.state = c.progress();
-    lessonIds = c.session().lessons;
-  }
+  // The review home offers when cards are due (one batch), then the new lesson if one may start.
+  const review = practised ? controllerFor(l, "review") : null;
+  if (review?.session().dueAtStart) run(l, review, tally);
+  const hasLesson = practised && lessonStatus(l.content, l.state, l.clock.ms, OFFSET_MIN).ok;
+  const lessonIds: readonly string[] = hasLesson ? run(l, controllerFor(l, "lesson"), tally) : [];
   const practiceMs = l.state.days[dayKey(startMs, OFFSET_MIN)]?.practiceMs ?? 0;
   return {
     ...atStart,
@@ -301,7 +305,7 @@ function inputLines(content: Content): string[] {
     "== Inputs ==",
     `seed: ${SEED} (per profile: FNV-1a of "seed:profile name" into mulberry32)`,
     `start: ${dayKey(START_MS, OFFSET_MIN)} (a Monday), every session at 19:00 local, offsetMin ${OFFSET_MIN}`,
-    `length: ${WEEKS} weeks (${DAYS} days), one ${MINUTES}-minute session per practised day, no extra round`,
+    `length: ${WEEKS} weeks (${DAYS} days); per practised day a review when cards are due (one batch), then a new lesson when one may start; no leftovers`,
     `accuracy: ${ACCURACIES.join(", ")} % · seconds per answer: ${speeds.join(", ")}`,
     "schedules: daily = every day; gaps = Saturday and Sunday off every week",
     "answer: data.ms = seconds per answer × 1000, and the clock moves on by the same",

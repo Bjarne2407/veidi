@@ -24,11 +24,13 @@ const DIALOGUE_DONE = { [DIALOGUE.id]: { day: "2026-09-25", score: 1, of: 1 } };
 const aged = (days: number): CardState => card({ lastReviewAtMs: NOW - days * DAY_MS });
 const tag = (accuracy: number, count = 10): TagState => ({ accuracy, count });
 
-// Every lesson and the dialogue done, nothing due: only extras are left.
+// Every lesson and the dialogue done, nothing due: a review has only leftovers.
 const extras = (fields: Partial<ProgressState> = {}): ProgressState =>
   progress({ lessons: FINISHED, dialogues: DIALOGUE_DONE, ...fields });
 
-const plan = (state: ProgressState, session: Session = newSession(NOW, 10)) =>
+const REVIEW = newSession(NOW, { kind: "review" });
+
+const plan = (state: ProgressState, session: Session = REVIEW) =>
   planNext(PLANNER_CONTENT, state, session, NOW, OFFSET);
 
 describe("fixture", () => {
@@ -37,37 +39,33 @@ describe("fixture", () => {
   });
 });
 
-describe("planNext extras: dialogue", () => {
+describe("planNext leftovers: dialogue", () => {
   it("offers the unplayed dialogue of a finished unit, without counting an extra", () => {
-    const session = newSession(NOW, 10);
-    const result = plan(progress({ lessons: FINISHED }), session);
+    const result = plan(progress({ lessons: FINISHED }));
     expect(result.activity).toEqual({ kind: "dialogue", unit: 1, dialogue: DIALOGUE });
-    expect(result.session).toBe(session);
+    expect(result.session).toEqual({ ...REVIEW, dueAtStart: 0 });
   });
 
   it("skips a dialogue played this session or before", () => {
-    const session = { ...newSession(NOW, 10), dialoguesDone: new Set([DIALOGUE.id]) };
+    const session = { ...REVIEW, dialoguesDone: new Set([DIALOGUE.id]) };
     expect(plan(progress({ lessons: FINISHED }), session).activity?.kind).not.toBe("dialogue");
     expect(plan(extras()).activity?.kind).not.toBe("dialogue");
   });
 
   it("waits until every lesson of the unit is introduced", () => {
-    // 30 s left: too little for lesson u01-2, the second lesson today.
-    const session = newSession(NOW - 570_000, 10);
     const cards = { "u01-w0": aged(9) };
-    const result = plan(progress({ lessons: { "u01-1": "2026-09-30" }, cards }), session);
+    const result = plan(progress({ lessons: { "u01-1": "2026-09-30" }, cards }));
     expect(result.activity).toMatchObject({ kind: "card", id: "u01-w0", isExtra: true });
   });
 });
 
-describe("planNext extras: weak spots", () => {
+describe("planNext leftovers: weak spots", () => {
   it("counts one extra and picks the least recalled card of the weakest tag", () => {
     const state = extras({
       cards: { "u01-w0": aged(9), "u01-w5": aged(5) },
       tags: { "g:case": tag(0.3), "g:greeting": tag(0.6) },
     });
-    const session = newSession(NOW, 10);
-    const result = plan(state, session);
+    const result = plan(state);
     expect(result.activity).toMatchObject({
       kind: "card",
       id: "u01-w5",
@@ -75,8 +73,8 @@ describe("planNext extras: weak spots", () => {
       focus: "g:case",
     });
     expect(() => activitySchema.parse(result.activity)).not.toThrow();
-    expect(result.session).toEqual({ ...session, extraCount: 1 });
-    expect(session.extraCount).toBe(0);
+    expect(result.session).toEqual({ ...REVIEW, dueAtStart: 0, extraCount: 1 });
+    expect(REVIEW.extraCount).toBe(0);
   });
 
   it("never focuses on a sound tag", () => {
@@ -111,7 +109,7 @@ describe("planNext extras: weak spots", () => {
       },
       tags: { "g:case": tag(0.3) },
     });
-    const session = { ...newSession(NOW, 10), seen: new Set(["u01-w5"]) };
+    const session = { ...REVIEW, seen: new Set(["u01-w5"]) };
     expect(plan(state, session).activity).toMatchObject({ id: "u01-w8", focus: "g:case" });
   });
 
@@ -142,11 +140,11 @@ describe("planNext extras: weak spots", () => {
   });
 });
 
-describe("planNext extras: sound drill", () => {
+describe("planNext leftovers: sound drill", () => {
   const withCard = extras({ cards: { "u01-w0": aged(9) } });
 
   it("drills a sound on every 6th extra", () => {
-    const at = (extraCount: number) => plan(withCard, { ...newSession(NOW, 10), extraCount });
+    const at = (extraCount: number) => plan(withCard, { ...REVIEW, extraCount });
     expect(at(5).activity).toEqual({
       kind: "sound",
       tag: "s:length",
@@ -158,7 +156,7 @@ describe("planNext extras: sound drill", () => {
   });
 
   it("drills the least accurate sound, and none once the session drilled one", () => {
-    const session = { ...newSession(NOW, 10), extraCount: 5 };
+    const session = { ...REVIEW, extraCount: 5 };
     const tags = { "s:length": tag(0.9), "s:vowel": tag(0.2) };
     expect(plan({ ...withCard, tags }, session).activity).toEqual({
       kind: "sound",
@@ -170,15 +168,15 @@ describe("planNext extras: sound drill", () => {
   });
 
   it("offers the card on a 6th extra when no lesson with sounds is introduced", () => {
-    // u02-1 has no sound note; a timed session that had its lesson, unit 1 not done.
+    // u02-1 has no sound note; unit 1 not done.
     const state = progress({ lessons: { "u02-1": "2026-09-22" }, cards: { "u02-kohv": aged(9) } });
-    const session = { ...newSession(NOW, 10), extraCount: 5, lessons: ["u02-1"] };
+    const session = { ...REVIEW, extraCount: 5 };
     expect(plan(state, session).activity).toMatchObject({ id: "u02-kohv", isExtra: true });
   });
 
   it("offers a card on the 6th extra when every sound is done", () => {
     const session = {
-      ...newSession(NOW, 10),
+      ...REVIEW,
       extraCount: 5,
       soundDone: new Set(["s:length", "s:vowel"]),
     };
@@ -186,19 +184,18 @@ describe("planNext extras: sound drill", () => {
   });
 
   it("ends the session with no drill when no card is left, on a 6th extra too (P4)", () => {
-    const session = newSession(NOW, 10);
-    expect(plan(extras(), session)).toEqual({
+    expect(plan(extras())).toEqual({
       activity: null,
-      session: { ...session, extraCount: 1 },
+      session: { ...REVIEW, dueAtStart: 0, extraCount: 1 },
     });
-    expect(plan(extras(), { ...session, extraCount: 5 }).activity).toBeNull();
+    expect(plan(extras(), { ...REVIEW, extraCount: 5 }).activity).toBeNull();
   });
 
   it("returns no activity when nothing is left, still counting the extra", () => {
-    const session = { ...newSession(NOW, 10), soundDone: new Set(["s:length", "s:vowel"]) };
+    const session = { ...REVIEW, soundDone: new Set(["s:length", "s:vowel"]) };
     expect(plan(extras(), session)).toEqual({
       activity: null,
-      session: { ...session, extraCount: 1 },
+      session: { ...session, dueAtStart: 0, extraCount: 1 },
     });
   });
 });
@@ -230,7 +227,7 @@ describe("card mode", () => {
         dialogues: DIALOGUE_DONE,
         cards: { [id]: card({ dueAtMs: NOW }) },
       }),
-      newSession(startMs, 10),
+      newSession(startMs, { kind: "review" }),
       nowMs,
       OFFSET,
     ).activity;

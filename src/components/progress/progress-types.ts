@@ -19,6 +19,15 @@ export interface WeakSkill {
   strength: number;
 }
 
+/** One lesson under an open unit. */
+export interface LessonView {
+  id: string;
+  /** The lesson's title from content. */
+  title: string;
+  /** Introduced: it links to its page. */
+  learned: boolean;
+}
+
 export interface UnitView {
   number: number;
   name: string;
@@ -29,6 +38,8 @@ export interface UnitView {
   petals?: number;
   /** Locked units: what opens them. */
   unlockHint?: string;
+  /** The unit's lessons in content order. */
+  lessons: readonly LessonView[];
 }
 
 export interface ProgressHrefs {

@@ -17,7 +17,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function setup(props: { progress?: number; offline?: boolean } = {}) {
+function setup(props: { progress?: number; offline?: boolean; label?: string } = {}) {
   const onEnd = vi.fn();
   const onReport = vi.fn();
   render(
@@ -39,6 +39,22 @@ describe("exercise top bar", () => {
     cleanup();
     setup({ progress: 1 });
     expect(screen.getByRole("progressbar").getAttribute("aria-label")).toBe("7 of 7 petals");
+  });
+
+  it.each(["New lesson", "Review"])("names the session %s left of the meter", (label) => {
+    setup({ label });
+    const name = screen.getByText(label);
+    const meter = screen.getByRole("progressbar");
+    expect(name.compareDocumentPosition(meter) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(name.compareDocumentPosition(screen.getByRole("button", { name: "End session" }))).toBe(
+      Node.DOCUMENT_POSITION_PRECEDING,
+    );
+  });
+
+  it("names no kind without a label", () => {
+    setup();
+    expect(screen.queryByText("New lesson")).toBeNull();
+    expect(screen.queryByText("Review")).toBeNull();
   });
 
   it("shows the offline pill only when offline", () => {

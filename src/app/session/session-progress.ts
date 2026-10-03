@@ -1,21 +1,47 @@
-import type { ProgressEvent } from "@/contracts/events";
-import type { Session } from "@/domain/planner";
+import type { Content } from "@/contracts/content";
+import type { ProgressState } from "@/contracts/progress";
+import { LEARN_AHEAD_MS, REVIEW_BATCH, type Session } from "@/domain/planner";
+
+const liveItemIds = (content: Content, lessonId: string | undefined): string[] =>
+  content.units
+    .flatMap((unit) => unit.lessons)
+    .find((lesson) => lesson.id === lessonId)
+    ?.items.filter((item) => !item.removed)
+    .map((item) => item.id) ?? [];
+
+const share = (done: number, of: number): number =>
+  of > 0 ? Math.min(1, Math.max(0, done / of)) : 0;
 
 /**
- * How many answered cards fill the meter of an open session, which has no time to measure.
- * A stand-in until the product picks a number (see the plan 14 report).
+ * The flower meter's value, 0 to 1, by the session's kind (plan 51). A lesson: its live items
+ * whose card is done (left learning, or due later than LEARN_AHEAD_MS) over all of them. A
+ * practice: answers over the lesson's cards. A review: answers over the cards due at its start,
+ * at most REVIEW_BATCH; a review of leftovers (nothing due at its start) over REVIEW_BATCH.
  */
-export const OPEN_SESSION_CARDS = 20;
-
-/** The flower meter's value, 0 to 1: time spent over the budget, or answers over a fixed count when open. */
 export function sessionProgress(
   session: Session,
-  events: readonly ProgressEvent[],
+  content: Content,
+  progress: ProgressState,
   nowMs: number,
 ): number {
-  const raw =
-    session.budgetMs === Infinity
-      ? events.filter((e) => e.kind === "answer").length / OPEN_SESSION_CARDS
-      : (nowMs - session.startMs) / session.budgetMs;
-  return Math.min(1, Math.max(0, raw));
+  const { kind } = session;
+  if (kind.kind === "lesson") {
+    const items = liveItemIds(content, session.lessons[0]);
+    const done = items.filter((id) => {
+      const card = progress.cards[id];
+      if (!card) return false;
+      return (
+        card.state === "review" || card.dueAtMs === null || card.dueAtMs > nowMs + LEARN_AHEAD_MS
+      );
+    });
+    return share(done.length, items.length);
+  }
+  if (kind.kind === "practice") {
+    const cards = liveItemIds(content, kind.lessonId).filter((id) => progress.cards[id]);
+    return share(session.answers, cards.length);
+  }
+  if (session.dueAtStart === null) return 0;
+  const batch =
+    session.dueAtStart === 0 ? REVIEW_BATCH : Math.min(session.dueAtStart, REVIEW_BATCH);
+  return share(session.answers, batch);
 }

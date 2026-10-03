@@ -43,7 +43,7 @@ function runWith(dayMs: number, sessionMs: number): Run {
     controller: {
       progress: () => state,
       events: () => [time],
-      session: () => newSession(0, 10),
+      session: () => newSession(0, { kind: "lesson" }),
     } as unknown as SessionController,
     refresh: vi.fn(),
   };

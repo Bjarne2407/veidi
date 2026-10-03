@@ -1,7 +1,6 @@
 import { Footer } from "@/components/footer/footer";
 import { HomeAppBar } from "@/components/home/home-app-bar";
-import { dueCopy, startLabel } from "@/components/home/home-copy";
-import { type Minutes, MinutesPicker } from "@/components/home/minutes-picker";
+import { dueCopy, reviewLabel } from "@/components/home/home-copy";
 import { WordOfTheDay, type WordOfTheDayData } from "@/components/home/word-of-the-day";
 import { Penguin } from "@/components/kit/penguin";
 import type { PenguinWord } from "@/components/kit/use-penguin-taps";
@@ -11,11 +10,14 @@ import { Button } from "@/components/ui/button";
 export interface HomeProps {
   streakDays: number;
   streakPetals: number;
+  /** The next lesson's title when one may start now. */
+  lessonTitle: string | null;
+  /** Cards a review would show soon; zero hides the review start. */
   dueCount: number;
-  hasNewLesson: boolean;
-  minutes: Minutes;
-  onMinutesChange: (minutes: Minutes) => void;
-  onStart: () => void;
+  /** A review with nothing due still has something: shows "Practice anyway" when nothing else is offered. */
+  hasLeftovers: boolean;
+  /** Opens a session: `/session?kind=lesson` or `/session?kind=review`. */
+  onStart: (href: string) => void;
   wordOfTheDay?: WordOfTheDayData;
   /** What the penguin says when tapped; without words it is not a button. */
   penguinWords?: readonly PenguinWord[];
@@ -27,7 +29,49 @@ export interface HomeProps {
   settingsHref: string;
 }
 
-/** Round 5 screen 2. Controlled: the caller owns and remembers `minutes`. */
+const LESSON_HREF = "/session?kind=lesson";
+const REVIEW_HREF = "/session?kind=review";
+
+/**
+ * The starts in the mockup's four states (plan 51): the new lesson as the accent, "or", the
+ * review in primary ink; one start alone is the accent; with neither, a quiet "Practice anyway"
+ * when a review has leftovers.
+ */
+function Starts({ lessonTitle, dueCount, hasLeftovers, onStart }: HomeProps) {
+  const start = (href: string) => () => {
+    onStart(href);
+  };
+  return (
+    <div className="mt-6 grid gap-3 text-center lg:mt-0">
+      {lessonTitle !== null ? (
+        <Button variant="accent" full onClick={start(LESSON_HREF)}>
+          New lesson: {lessonTitle}
+        </Button>
+      ) : null}
+      {lessonTitle !== null && dueCount > 0 ? (
+        <p className="text-ink-3 before:bg-rule after:bg-rule mt-1 mb-0 flex items-center gap-3 text-sm before:h-px before:flex-1 before:content-[''] after:h-px after:flex-1 after:content-['']">
+          or
+        </p>
+      ) : null}
+      {dueCount > 0 ? (
+        <Button
+          variant={lessonTitle !== null ? "primary" : "accent"}
+          full
+          onClick={start(REVIEW_HREF)}
+        >
+          {reviewLabel(dueCount)}
+        </Button>
+      ) : null}
+      {lessonTitle === null && dueCount === 0 && hasLeftovers ? (
+        <Button variant="quiet" full onClick={start(REVIEW_HREF)}>
+          Practice anyway
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
+/** Round 5 screen 2, with plan 51's starts in the right panel where the picker was. */
 export function Home(props: HomeProps) {
   const { wordOfTheDay: word } = props;
   return (
@@ -55,20 +99,11 @@ export function Home(props: HomeProps) {
             Tere tagasi!
           </h1>
           <p className="text-ink-2 m-0 md:text-lg md:leading-[1.45]">
-            {dueCopy(props.dueCount, props.hasNewLesson)}
+            {dueCopy(props.dueCount, props.lessonTitle !== null)}
           </p>
         </section>
         <section className="lg:bg-paper-2 flex flex-col text-center lg:rounded-lg lg:p-8 lg:text-left">
-          <MinutesPicker
-            label="How long today?"
-            value={props.minutes}
-            onChange={props.onMinutesChange}
-            className="lg:bg-paper"
-            labelClassName="lg:text-ink lg:mt-0 lg:text-base lg:font-bold"
-          />
-          <Button variant="accent" full onClick={props.onStart}>
-            {startLabel(props.minutes)}
-          </Button>
+          <Starts {...props} />
           {word ? <WordOfTheDay {...word} /> : null}
         </section>
         <div className="flex-1 lg:hidden" />

@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { count, eq } from "drizzle-orm";
 
 import { db } from "@/server/db/client";
@@ -9,14 +9,6 @@ import { freshDatabase } from "./database";
 import { answerCard, eventsInOutbox, nextCard, practiseLesson } from "./session";
 
 const OFFLINE_ANSWERS = 3;
-
-async function dueReviews(page: Page): Promise<number> {
-  const text = await page
-    .getByText(/\d+ reviews?/)
-    .first()
-    .innerText();
-  return Number(/(\d+) reviews?/.exec(text)?.[1]);
-}
 
 async function answersOnServer(): Promise<number> {
   const [row] = await db.select({ n: count() }).from(event).where(eq(event.kind, "answer"));
@@ -33,10 +25,8 @@ test("three answers given offline survive a reload and reach the server once onl
   await page.getByRole("button", { name: "Start" }).click();
   await practiseLesson(page);
 
-  // Home, to see what is due before any card is answered.
   await page.goto("/");
-  const dueBefore = await dueReviews(page);
-  await page.getByRole("button", { name: /^Start/ }).click();
+  await page.getByRole("button", { name: /^Review \d+ phrases?$/ }).click();
 
   // One card online: the first answer event reaches the server.
   await answerCard(page, await nextCard(page));
@@ -71,6 +61,8 @@ test("three answers given offline survive a reload and reach the server once onl
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Tere tagasi!" })).toBeVisible();
   await expect.poll(answersOnServer).toBe(1 + OFFLINE_ANSWERS);
-  expect(await dueReviews(page)).toBe(dueBefore - 1 - OFFLINE_ANSWERS);
+  // Home's review count holds learning cards due within 20 minutes (plan 51), so it no longer
+  // drops per answer; the emptied outbox shows the offline answers left the browser.
+  await expect.poll(() => eventsInOutbox(page)).toBe(0);
   await expectNoSeriousViolations(page);
 });

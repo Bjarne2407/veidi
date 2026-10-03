@@ -4,6 +4,8 @@ import { LeaveSessionSheet } from "@/components/exercise/leave-session-sheet";
 import { FlowerMeter } from "@/components/kit/flower-meter";
 
 interface ExerciseTopBarProps {
+  /** The session's kind, left of the meter: "New lesson" or "Review". */
+  label?: string;
   /** Session progress, 0 to 1. The flower opens a petal at each seventh. */
   progress: number;
   /** Whole minutes spent so far, for the leave sheet. */
@@ -33,8 +35,9 @@ const ICON = {
 const ICON_BUTTON =
   "text-ink-2 hover:bg-paper-2 grid size-11 flex-none place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-/** Close, the flower meter, a quiet offline pill when offline, and report a mistake. */
+/** Close, the session's kind, the flower meter, a quiet offline pill when offline, and report a mistake. */
 export function ExerciseTopBar({
+  label,
   progress,
   minutes,
   offline = false,
@@ -60,6 +63,7 @@ export function ExerciseTopBar({
           </button>
         }
       />
+      {label ? <span className="text-ink-3 flex-none text-sm font-semibold">{label}</span> : null}
       <FlowerMeter progress={progress} {...(budRef ? { budRef } : {})} />
       {offline ? (
         <span

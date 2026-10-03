@@ -1,23 +1,24 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { authClient } from "@/client/auth-client";
 import type * as SessionControllerModule from "@/client/session-controller";
 import { createSessionController } from "@/client/session-controller";
-import { type UseProgress, useProgress } from "@/client/use-progress";
+import { useProgress } from "@/client/use-progress";
+import type { ProgressState } from "@/contracts/progress";
 import { emptyState } from "@/domain/reducer";
 
 import { CONTENT } from "../_learner/content";
-import { HomeScreen } from "../_learner/home-screen";
-import { resetLastChosenMinutes } from "../_learner/use-minutes";
 import { SessionEntry } from "./session-entry";
 
 const push = vi.fn();
 const replace = vi.fn();
+const query = vi.hoisted(() => ({ search: "" }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push, replace }),
   usePathname: () => "/session",
+  useSearchParams: () => new URLSearchParams(query.search),
 }));
 vi.mock("@/client/use-progress", () => ({ useProgress: vi.fn() }));
 vi.mock("@/client/auth-client", () => ({
@@ -35,12 +36,17 @@ function signedIn(isAnonymous: boolean) {
   } as unknown as ReturnType<typeof authClient.useSession>);
 }
 
-beforeEach(() => {
+function loaded(state: ProgressState) {
   vi.mocked(useProgress).mockReturnValue({
-    state: emptyState(),
+    state,
     isLoaded: true,
     record: vi.fn(),
   } as unknown as ReturnType<typeof useProgress>);
+}
+
+beforeEach(() => {
+  query.search = "";
+  loaded(emptyState());
   vi.stubGlobal("matchMedia", () => ({
     matches: false,
     addEventListener: vi.fn(),
@@ -51,28 +57,17 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
-  resetLastChosenMinutes();
   vi.unstubAllGlobals();
   vi.clearAllMocks();
 });
 
-const settings = (minutes: number | null) =>
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(() => Promise.resolve(Response.json({ minutes, retention: 0.9 }))),
-  );
-
 describe("session route while loading", () => {
-  const waiting = () =>
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() => new Promise<Response>(() => undefined)),
-    );
-
-  it("shows the skeleton after 300 ms while the saved minutes load", () => {
+  it("shows the skeleton after 300 ms while the sign-in is still checked", () => {
     vi.useFakeTimers();
-    signedIn(false);
-    waiting();
+    vi.mocked(authClient.useSession).mockReturnValue({
+      data: null,
+      isPending: true,
+    } as unknown as ReturnType<typeof authClient.useSession>);
     render(<SessionEntry />);
     expect(screen.queryByRole("status", { name: "Loading" })).toBeNull();
     act(() => {
@@ -80,90 +75,45 @@ describe("session route while loading", () => {
     });
     expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy();
   });
-
-  it("counts the 300 ms from the start of the route, not from the minutes phase", () => {
-    vi.useFakeTimers();
-    waiting();
-    vi.mocked(authClient.useSession).mockReturnValue({
-      data: null,
-      isPending: true,
-    } as unknown as ReturnType<typeof authClient.useSession>);
-    const view = render(<SessionEntry />);
-    act(() => {
-      vi.advanceTimersByTime(250);
-    });
-    signedIn(false);
-    view.rerender(<SessionEntry />);
-    expect(screen.queryByRole("status", { name: "Loading" })).toBeNull();
-    act(() => {
-      vi.advanceTimersByTime(50);
-    });
-    expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy();
-  });
 });
 
 describe("session route", () => {
-  it("starts with the saved minutes, so a reload keeps the choice", async () => {
+  it("starts a new lesson when the URL names no kind and one is available", async () => {
     signedIn(false);
-    settings(15);
     render(<SessionEntry />);
     await waitFor(() => {
       expect(createSessionController).toHaveBeenCalledTimes(1);
     });
     expect(vi.mocked(createSessionController).mock.calls[0]?.[0]).toMatchObject({
-      minutes: 15,
+      kind: { kind: "lesson" },
       content: CONTENT,
     });
     expect(screen.getByRole("region", { name: "New lesson" })).toBeTruthy();
   });
 
-  it("starts with the minutes picked on home even when saving them failed", async () => {
-    signedIn(false);
-    vi.spyOn(console, "warn").mockImplementation(() => undefined);
-    vi.stubGlobal(
-      "fetch",
-      vi.fn((_url: string, init?: RequestInit) =>
-        init?.method === "PUT"
-          ? Promise.reject(new Error("offline"))
-          : Promise.resolve(Response.json({ minutes: 10, retention: 0.9 })),
-      ),
-    );
-    const home = render(
-      <HomeScreen progress={{ state: emptyState(), isLoaded: true } as UseProgress} />,
-    );
-    fireEvent.click(screen.getByRole("radio", { name: "5 minutes" }));
-    fireEvent.click(screen.getByRole("button", { name: /start/i }));
-    expect(push).toHaveBeenCalledWith("/session");
-    home.unmount();
-    render(<SessionEntry />);
-    await waitFor(() => {
-      expect(createSessionController).toHaveBeenCalledTimes(1);
-    });
-    expect(vi.mocked(createSessionController).mock.calls[0]?.[0].minutes).toBe(5);
-  });
-
-  it("starts with an open session when that is the saved choice", async () => {
-    signedIn(false);
-    settings(null);
-    render(<SessionEntry />);
-    await waitFor(() => {
-      expect(createSessionController).toHaveBeenCalledTimes(1);
-    });
-    expect(vi.mocked(createSessionController).mock.calls[0]?.[0].minutes).toBeNull();
-  });
-
-  it("defaults to 10 minutes when the settings cannot be read", async () => {
+  it("starts the kind the URL names", async () => {
     signedIn(true);
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() => Promise.resolve(new Response("no", { status: 500 }))),
-    );
-    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    query.search = "kind=review";
     render(<SessionEntry />);
     await waitFor(() => {
       expect(createSessionController).toHaveBeenCalledTimes(1);
     });
-    expect(vi.mocked(createSessionController).mock.calls[0]?.[0].minutes).toBe(10);
+    expect(vi.mocked(createSessionController).mock.calls[0]?.[0].kind).toEqual({ kind: "review" });
+  });
+
+  it("starts a practice of the lesson the URL names once it is introduced", async () => {
+    const lesson = CONTENT.units[0]!.lessons[0]!.id;
+    signedIn(false);
+    loaded({ ...emptyState(), lessons: { [lesson]: "2026-09-01" } });
+    query.search = `kind=practice&lesson=${lesson}`;
+    render(<SessionEntry />);
+    await waitFor(() => {
+      expect(createSessionController).toHaveBeenCalledTimes(1);
+    });
+    expect(vi.mocked(createSessionController).mock.calls[0]?.[0].kind).toEqual({
+      kind: "practice",
+      lessonId: lesson,
+    });
   });
 
   it("sends a signed-out visitor home once the server confirms there is no session", async () => {
@@ -172,7 +122,6 @@ describe("session route", () => {
       isPending: false,
     } as unknown as ReturnType<typeof authClient.useSession>);
     vi.mocked(authClient.getSession).mockResolvedValue({ data: null, error: null });
-    settings(10);
     render(<SessionEntry />);
     await waitFor(() => {
       expect(replace).toHaveBeenCalledWith("/");
@@ -189,7 +138,6 @@ describe("session route", () => {
       data: { user: { id: "u1", isAnonymous: true } },
       error: null,
     });
-    settings(10);
     render(<SessionEntry />);
     await waitFor(() => {
       expect(authClient.getSession).toHaveBeenCalled();

@@ -44,7 +44,13 @@ function answered(lesson: string, id: string, answers: Answer[]): ProgressState 
 function modeOf(state: ProgressState, id: string): string | undefined {
   const cards = { [id]: { ...state.cards[id]!, dueAtMs: NOW } };
   const only = progress({ lessons: FINISHED, dialogues: DIALOGUE_DONE, cards });
-  const activity = planNext(PLANNER_CONTENT, only, newSession(NOW, 10), NOW, OFFSET).activity;
+  const activity = planNext(
+    PLANNER_CONTENT,
+    only,
+    newSession(NOW, { kind: "review" }),
+    NOW,
+    OFFSET,
+  ).activity;
   return activity?.kind === "card" && activity.id === id ? activity.mode : undefined;
 }
 
@@ -105,7 +111,9 @@ describe("card mode: tiles before typing", () => {
       },
       tags: { "m:tiles": { accuracy: 0.2, count: 10 } },
     });
-    expect(planNext(PLANNER_CONTENT, state, newSession(NOW, 10), NOW, OFFSET).activity).toEqual({
+    expect(
+      planNext(PLANNER_CONTENT, state, newSession(NOW, { kind: "review" }), NOW, OFFSET).activity,
+    ).toEqual({
       kind: "card",
       id: "u01-w5",
       mode: "tiles",

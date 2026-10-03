@@ -111,11 +111,12 @@ const introducedAt = (atMs: number) => ({
   lastWrongAnswers: [],
 });
 
-// The next activity of a fresh open session; never lesson A again.
+// The next activity of a fresh review, where the cards are served. A fresh
+// lesson session from the same state must never start lesson A again.
 function plan(v: Content, state: ProgressState, nowMs = NOW): Plan {
-  const next = planNext(v, state, newSession(nowMs, null), nowMs, OFFSET);
-  expect(next.activity).not.toMatchObject({ kind: "lesson", lesson: { id: A } });
-  return next;
+  const lesson = planNext(v, state, newSession(nowMs, { kind: "lesson" }), nowMs, OFFSET);
+  expect(lesson.activity).not.toMatchObject({ kind: "lesson", lesson: { id: A } });
+  return planNext(v, state, newSession(nowMs, { kind: "review" }), nowMs, OFFSET);
 }
 
 describe("the log under the content it was written against (v1)", () => {

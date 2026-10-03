@@ -10,7 +10,7 @@ import { ERROR_COPY } from "@/components/save-progress/copy";
 
 import { playPenguinDrop, playPenguinTap } from "./penguin-talk";
 
-/** First visit: Start makes a guest and opens lesson 1. The session route defaults to 10 minutes (no picker: lesson 1 does not fit in 5). */
+/** First visit: Start makes a guest and opens lesson 1 as a lesson session. */
 export function StartScreen() {
   const router = useRouter();
   const [failed, setFailed] = useState(false);
@@ -23,7 +23,7 @@ export function StartScreen() {
     try {
       const { error } = await authClient.signIn.anonymous();
       if (!error) {
-        router.push("/session");
+        router.push("/session?kind=lesson");
         return;
       }
       if (error.code === "signup_closed") {

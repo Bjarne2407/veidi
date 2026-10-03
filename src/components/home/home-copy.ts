@@ -1,5 +1,3 @@
-import type { Minutes } from "./minutes-picker";
-
 /** The sub line under "Tere tagasi!". */
 export function dueCopy(dueCount: number, hasNewLesson: boolean): string {
   const reviews =
@@ -7,10 +5,10 @@ export function dueCopy(dueCount: number, hasNewLesson: boolean): string {
   if (reviews && hasNewLesson) return `Welcome back. ${reviews} and a new lesson are ready.`;
   if (reviews) return `Welcome back. ${reviews} ${dueCount === 1 ? "is" : "are"} ready.`;
   if (hasNewLesson) return "Welcome back. A new lesson is ready.";
-  return "Welcome back.";
+  return "All done for today.";
 }
 
-/** Label on the start button. "Open" has no mockup copy, so it stays plain. */
-export function startLabel(minutes: Minutes): string {
-  return minutes === "open" ? "Start" : `Start ${String(minutes)} minutes`;
+/** The review start: "Review 1 phrase", "Review {n} phrases". */
+export function reviewLabel(dueCount: number): string {
+  return dueCount === 1 ? "Review 1 phrase" : `Review ${String(dueCount)} phrases`;
 }

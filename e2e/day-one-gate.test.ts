@@ -60,7 +60,7 @@ test("a guest may try for a day, then every learning screen is a gate until they
   await page.getByRole("button", { name: "End session" }).last().click();
   await expect(page.getByRole("heading", { name: "Keep your progress" })).toBeVisible();
   await page.getByRole("link", { name: "Not now" }).click();
-  await expect(page.getByRole("button", { name: /^Start/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Review \d+ phrases?$/ })).toBeVisible();
 
   // Events made after the jump would be refused as coming from the future: sync them first.
   // Sync waits a second after the last event, so wait until the outbox is empty, then count.
@@ -71,7 +71,7 @@ test("a guest may try for a day, then every learning screen is a gate until they
   // A minute before the next 4 am it is still day one; a minute after, it is not.
   await page.clock.fastForward(Math.max(0, (await untilNextFourAm(page)) - MINUTE));
   await page.goto("/");
-  await expect(page.getByRole("button", { name: /^Start/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Review \d+ phrases?$/ })).toBeVisible();
   await page.clock.fastForward(2 * MINUTE);
 
   await expectGate(page, "/");
@@ -110,5 +110,5 @@ test("a guest may try for a day, then every learning screen is a gate until they
   // Signing up from the gate lets the guest back in on day two.
   await signInWithCode(page, EMAIL);
   await expect(page.getByRole("heading", { name: "Tere tagasi!" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Start/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Review \d+ phrases?$/ })).toBeVisible();
 });

@@ -1,32 +1,35 @@
 import { describe, expect, it } from "vitest";
 
-import { SESSION_MINUTES } from "@/contracts/api";
 import { NOW } from "@/domain/__fixtures__/planner-content";
 import { newSession } from "@/domain/planner";
 
 describe("newSession", () => {
-  it.each(SESSION_MINUTES)("gives a %i minute session its budget in ms", (minutes) => {
-    expect(newSession(NOW, minutes).budgetMs).toBe(minutes * 60_000);
-  });
-
-  it("gives an open session an unlimited budget", () => {
-    expect(newSession(NOW, null).budgetMs).toBe(Infinity);
-  });
-
-  it("starts at the given time with nothing seen or done", () => {
-    const session = newSession(NOW, 10);
+  it("starts at the given time, of the given kind, with nothing seen or done", () => {
+    const session = newSession(NOW, { kind: "review" });
     expect(session.startMs).toBe(NOW);
+    expect(session.kind).toEqual({ kind: "review" });
     expect([...session.seen]).toEqual([]);
+    expect(session.answers).toBe(0);
     expect(session.lastTopic).toBeNull();
+    expect(session.dueAtStart).toBeNull();
     expect(session.extraCount).toBe(0);
     expect([...session.soundDone]).toEqual([]);
     expect([...session.dialoguesDone]).toEqual([]);
     expect(session.lessons).toEqual([]);
   });
 
+  it("has no time budget", () => {
+    expect(newSession(NOW, { kind: "lesson" })).not.toHaveProperty("budgetMs");
+  });
+
+  it("needs a kind", () => {
+    // @ts-expect-error: a session has no default kind.
+    expect(newSession(NOW).kind).toBeUndefined();
+  });
+
   it("returns fresh sets each time", () => {
-    const a = newSession(NOW, 5);
-    const b = newSession(NOW, 5);
+    const a = newSession(NOW, { kind: "lesson" });
+    const b = newSession(NOW, { kind: "lesson" });
     expect(a.seen).not.toBe(b.seen);
     expect(a.soundDone).not.toBe(b.soundDone);
     expect(a.dialoguesDone).not.toBe(b.dialoguesDone);
