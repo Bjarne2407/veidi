@@ -8,8 +8,8 @@ argument-hint: "<stage, e.g. C4, or a C9 form: C9a, C9b note-check, C9b unit 05,
 
 ## Arguments
 
-For C1 to C8 the argument is the section name (`C4`). For C9 the branch
-must be the one below (`git branch --show-current`). If it is another one,
+For C1 to C8 the argument is the section name (`C4`). For C9 and plan 55
+the branch must be the one below (`git branch --show-current`). If it is another one,
 reply `BLOCKED:` with both branch names and stop.
 
 | Argument         | Branch                                                   |
@@ -20,6 +20,8 @@ reply `BLOCKED:` with both branch names and stop.
 | `C9c unit NN`    | `pr/C9-c-unit-NN`                                        |
 | `C9d`            | `pr/C9-d-validation`                                     |
 | `C9 fix`         | `pr/C9-fix-<slug>` (the night's was `pr/C9-fix-decided`) |
+| `55a`            | `pr/55-a-docs`                                           |
+| `55 unit NN`     | `pr/55-unit-NN`                                          |
 
 NN is the two-digit unit. The word `unit` may be left out (`C9b 05` is
 `pr/C9-b-unit-05`).
@@ -30,6 +32,10 @@ NN is the two-digit unit. The word `unit` may be left out (`C9b 05` is
    `docs/plans/C-content.md`. They are binding. Then the `$ARGUMENTS`
    section. For C9 that is the C9 introduction, "Shared rules for C9" and
    the stage's subsection; a unit lead also reads its unit's budget row.
+   For `55a` and `55 unit NN` it is `docs/plans/55-erasmus-content.md`
+   instead: all of it, then its step 0 (`55a`) or step 1 and the unit's
+   section. Plan 55's grep is the one in "Rules for every stage"
+   (`bjarne` and `hamburg` only); it replaces the grep of step 4.
 2. Read only the inputs your stage lists (the previous stage's output
    file, the unit format in `src/contracts/content.ts`, old units where
    listed). Never read another stage's reasoning or PR discussion.

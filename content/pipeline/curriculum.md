@@ -12,7 +12,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 - Topics: t-greetings, t-survival, t-not-understanding
 - Grammar: g-sounds-alphabet, g-sound-length, g-no-articles-gender
 - Vocabulary: Greetings for the time of day, thanks, sorry, please, yes and no, and the words for asking someone to repeat.
-- Situation idea: Arriving at a hostel reception and saying hello, then asking the receptionist to say it again more slowly.
+- Situation idea: u01-1 arriving at your student dorm in Tartu and greeting the person at the desk; u01-2 being polite at the dorm desk; u01-3 the desk clerk talks fast.
 
 ## Unit 2: Who I am and who you are (A1)
 
@@ -20,7 +20,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 - Topics: t-greetings, t-personal-data, t-social
 - Grammar: g-pronouns, g-formal-informal-address, g-olema-present
 - Vocabulary: Names, countries and nationalities, jobs, the pronouns, and the you forms for friends and strangers.
-- Situation idea: Meeting a new classmate and then a teacher on the first day of a course.
+- Situation idea: u02-1 orientation day, you sit next to another exchange student; u02-2 the Estonian course starts; u02-3 the welcome party: who is from where.
 
 ## Unit 3: Asking and answering (A1)
 
@@ -28,7 +28,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 - Topics: t-personal-data, t-not-understanding
 - Grammar: g-questions, g-word-order-v2
 - Vocabulary: Question words (who, what, where, when, how), age, phone numbers up to ten, and short classroom phrases.
-- Situation idea: Filling in a sign-up form by answering a friendly organiser's questions.
+- Situation idea: u03-1 collecting your key at the dorm office, the clerk checks your details; u03-2 first day on campus: who people are, where the library is, when the lecture is; u03-3 the dorm form: phone number, room number.
 
 ## Unit 4: What I do every day (A1)
 
@@ -36,7 +36,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 - Topics: t-daily-routine, t-work-study
 - Grammar: g-verb-present-regular, g-negation, g-irregular-verb-forms, g-imperative
 - Vocabulary: Common daily verbs (live, work, study, eat, drink, go, come, have), and short commands such as come, wait, look.
-- Situation idea: Describing a normal weekday to a flatmate and giving a couple of quick instructions.
+- Situation idea: u04-1 your first breakfast with your new flatmate in the dorm kitchen; u04-2 a day without lectures; u04-3 friends come over to the dorm kitchen.
 
 ## Unit 5: Things, plurals and describing (A1)
 
@@ -44,7 +44,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 - Topics: t-shopping, t-clothes-colours
 - Grammar: g-noun-forms-basic, g-plural-nominative, g-adjectives-basic
 - Vocabulary: Everyday objects, clothes, colours, size and quality adjectives.
-- Situation idea: Looking through a market stall and saying what is big, small, new or old.
+- Situation idea: u05-1 moving into your dorm room, things everywhere; u05-2 a second-hand shop, buying winter clothes; u05-3 the Halloween party in the dorm: costumes and colors.
 
 ## Unit 6: Numbers, prices and food (A1)
 
@@ -52,7 +52,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 - Topics: t-food-drink, t-numbers-prices, t-shopping
 - Grammar: g-numbers-cardinal, g-clock-days-months, g-partitive-uses, g-comitative-abessive
 - Vocabulary: Numbers to a hundred, euros and cents, clock times, days, basic foods and drinks, quantities such as a cup or a kilo.
-- Situation idea: Buying two coffees, one with milk and one without, and paying at a counter.
+- Situation idea: u06-1 the Christmas market on Town Hall Square: prices; u06-4 the first week of lectures: what time, which day; u06-2 the supermarket checkout, then a bar with friends; u06-3 the university café between lectures.
 
 ## Unit 7: Wanting, being able, having to (A1)
 
@@ -60,7 +60,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 - Topics: t-free-time, t-phone-messages, t-food-drink
 - Grammar: g-infinitives, g-modal-verbs, g-polite-conditional-fixed
 - Vocabulary: Verbs of wanting, ability and duty, hobbies, and set phrases for asking politely.
-- Situation idea: Phoning a cafe to ask if a table is free and saying what you would like.
+- Situation idea: u07-1 a new friend asks what you like doing in your free time; u07-2 exam week: you have to study; u07-4 party and sauna plans; u07-3 calling a café.
 
 ## Unit 8: My home and my town (A1)
 
@@ -68,7 +68,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 - Topics: t-home, t-family-people, t-transport-directions
 - Grammar: g-genitive-possession, g-inner-place-cases, g-short-illative, g-place-words
 - Vocabulary: Rooms and furniture, places in town, family members, and words such as under, next to, in front of.
-- Situation idea: Showing a visitor around a flat and telling them where the shop is.
+- Situation idea: u08-1 visiting an Estonian friend's flat; u08-2 in town: library, café, movies, the city center; u08-3 a visitor asks you the way; u08-4 where you live and study.
 
 ## Unit 9: Places, people and what I have (A1)
 
@@ -76,7 +76,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 - Topics: t-free-time, t-work-study, t-family-people
 - Grammar: g-outer-place-cases, g-pronoun-object-allative, g-having-adessive
 - Vocabulary: Public places and events, family and friends, common possessions, and giving and asking for things.
-- Situation idea: Chatting with a colleague about family, pets and what each of you has at home.
+- Situation idea: u09-1 a busy day between lectures, work and a party; u09-2 a classmate asks about your family and your flatmates.
 
 ## Unit 10: Likes, feelings and the weather (A1)
 
@@ -92,7 +92,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 - Topics: t-time-calendar, t-holidays
 - Grammar: g-ordinals-dates, g-time-expressions-cases
 - Vocabulary: Months, parts of the day, ordinals, and common public holidays.
-- Situation idea: Agreeing a time and day to meet, and giving a birthday date.
+- Situation idea: u11-1 you and your flatmate look at the semester calendar; u11-2 when you have lectures, when it gets dark, when exams are; u11-4 dates before the winter break; u11-3 autumn and winter holidays: birthdays, mardipäev, kadripäev, the Christmas market, Christmas Eve, New Year's Eve.
 
 ## Unit 12: Plans and what happened (A1)
 
@@ -100,7 +100,7 @@ Units 1 to 12 are A1 and carry only A1 points, units 13 to 26 are A2. Points kee
 - Topics: t-holidays, t-writing
 - Grammar: g-future-with-present, g-simple-past
 - Vocabulary: Travel and weekend activities, common verbs in the past, and words such as yesterday and last week.
-- Situation idea: Writing a short postcard about a trip and what you will do tomorrow.
+- Situation idea: u12-1 plans for the winter break and trips; u12-2 Monday after a weekend: what you did; u12-4 the Halloween party and the trip, in the past; u12-3 a postcard from Tallinn.
 
 ## Unit 13: Small repairs and starting to do (A2)
 

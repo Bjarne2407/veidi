@@ -23,15 +23,16 @@ Validation checks:
   forms are flagged.
 - Coverage of the EKI A1 list per unit (internal only, see Copyright).
 - Sequencing: each phrase only uses grammar from its unit or earlier.
-- English-speaker fit: no leftover German or Bjarne references, grammar notes
-  start from zero. `grep -i "bjarne\|german\|saksa\|hamburg"` finds nothing
-  unintended.
+- English-speaker fit: no leftover Bjarne references, no notes for speakers
+  of one language, grammar notes start from zero. `grep -i "bjarne\|hamburg"`
+  finds nothing unintended. German and *saksa* are allowed since P18.
 - Independent back-translation: a fresh session translates the Estonian to
   English without seeing the given English; mismatches are flagged.
 - No sentence matches a source verbatim (short everyday phrases excepted).
 
 Content rules for English speakers: replace Bjarne-specific phrases with
-neutral ones (a few rotating names, several home countries), keep
+neutral ones (a few rotating names, several home countries from all over
+the world, Germany among them, no notes for speakers of one language), keep
 "Minu nimi on …" as the learner's own pattern, explain cases from zero,
 compare õ/ü/ä to English sounds where possible.
 

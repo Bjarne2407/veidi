@@ -17,9 +17,11 @@ stage, so validation never grades its own work (`docs/content.md`). Each stage i
 - Old units in `~/Nordakademie/5-semester-tartu/learn-estonian/lessons/`
   are read-only input. Keep their item IDs where an item survives, so the
   ID lock stays meaningful.
-- No references to Bjarne, German, Hamburg or Germany in committed
-  content. `grep -ri "bjarne\|german\|saksa\|hamburg" content/ | grep -v '^content/pipeline/validation\.md:'` must find
+- No references to Bjarne or Hamburg in committed content.
+  `grep -ri "bjarne\|hamburg" content/ | grep -v '^content/pipeline/validation\.md:'` must find
   nothing unintended (`validation.md` quotes the command, so it is left out).
+  German and *saksa* are allowed since P18: several home countries from all
+  over the world, Germany among them, no notes for speakers of one language.
 
 ## C1 research · depends on 00 · `pr/C1-research` · coder `sonnet`
 
