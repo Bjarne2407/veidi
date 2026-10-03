@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 export type Mode = "normal" | "slow";
 
 // Round 5 speaks the slow button at rate 0.65.
-export const SLOW_RATE = 0.65;
+const SLOW_RATE = 0.65;
 
 export interface Playing {
   /** The `src` given to `play`, also when the `slowSrc` recording is what plays. */
