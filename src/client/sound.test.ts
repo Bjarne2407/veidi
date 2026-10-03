@@ -214,10 +214,10 @@ describe("kannel playback", () => {
     expect(fake.resume).toHaveBeenCalledTimes(1);
   });
 
-  it("does not resume a context that is already running", () => {
+  it("does not resume a running context, however often it is unlocked", () => {
     const fake = fakeAudio("running");
     const kannel = createKannel({ isEnabled: () => true, createContext: () => fake.audio });
-    kannel.unlock();
+    for (let i = 0; i < 3; i++) kannel.unlock();
     kannel.playTap();
     expect(fake.resume).not.toHaveBeenCalled();
     expect(fake.started).toHaveLength(1);
