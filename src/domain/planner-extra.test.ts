@@ -52,10 +52,10 @@ describe("planNext extras: dialogue", () => {
   });
 
   it("waits until every lesson of the unit is introduced", () => {
-    // 30 s left: too little for lesson u01-2.
+    // 30 s left: too little for lesson u01-2, the second lesson today.
     const session = newSession(NOW - 570_000, 10);
     const cards = { "u01-w0": aged(9) };
-    const result = plan(progress({ lessons: { "u01-1": "2026-09-20" }, cards }), session);
+    const result = plan(progress({ lessons: { "u01-1": "2026-09-30" }, cards }), session);
     expect(result.activity).toMatchObject({ kind: "card", id: "u01-w0", isExtra: true });
   });
 });

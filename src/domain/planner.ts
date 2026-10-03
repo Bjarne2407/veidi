@@ -158,7 +158,7 @@ function pickReview(
 
 // The next lesson, and whether it is overdue, if it may start and fits the time
 // left. The first lesson of a session may run a little over; a second one must
-// fit completely.
+// fit completely. The day's first in units 1 to 3 needs no time check (P4).
 function lessonThatFits(
   content: Content,
   progress: ProgressState,
@@ -170,7 +170,10 @@ function lessonThatFits(
   if (!ls.ok) return null;
   const leftMs = session.budgetMs - (nowMs - session.startMs);
   const share = session.lessons.length ? 1 : FIRST_LESSON_FIT;
-  const fits = leftMs === Infinity || leftMs >= share * estimateLessonMs(ls.lesson, progress);
+  const fits =
+    ls.early === true ||
+    leftMs === Infinity ||
+    leftMs >= share * estimateLessonMs(ls.lesson, progress);
   return fits ? ls : null;
 }
 

@@ -70,9 +70,11 @@ describe("unitStatus", () => {
 
 describe("lessonStatus", () => {
   it("offers the first lesson not yet introduced", () => {
+    // The first lesson of the day in unit 1: early, so no time check either.
     expect(lessonStatus(PLANNER_CONTENT, progress(), NOW, OFFSET)).toEqual({
       ok: true,
       lesson: PLANNER_CONTENT.units[0]!.lessons[0],
+      early: true,
     });
   });
 
@@ -81,6 +83,7 @@ describe("lessonStatus", () => {
     expect(lessonStatus(PLANNER_CONTENT, state, NOW, OFFSET)).toEqual({
       ok: true,
       lesson: LESSON_U01_2,
+      early: true,
     });
   });
 

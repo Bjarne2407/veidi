@@ -34,6 +34,8 @@ const unitBefore = (ready: number): Record<string, CardState> =>
 const status = (unit: 2 | 3 | 4, cards: Record<string, CardState>, lessons = EARLIER) =>
   lessonStatus(renumbered(unit - 2), progress({ cards, lessons }), NOW, OFFSET);
 
+// The day's first lesson in units 1 to 3, flagged so the planner skips its time check too.
+const EARLY = { ok: true, lesson: NEXT, early: true };
 const gated = (unit: number) => ({
   ok: false,
   reason: "gate",
@@ -45,12 +47,12 @@ const gated = (unit: number) => ({
 
 describe("lessonStatus: the first lesson of a day in units 1 to 3", () => {
   it("starts unit 2's lesson with unit 1 not solid, and gates a second one the same day", () => {
-    expect(status(2, unitBefore(6))).toEqual({ ok: true, lesson: NEXT });
+    expect(status(2, unitBefore(6))).toEqual(EARLY);
     expect(status(2, unitBefore(6), TODAY_TOO)).toEqual(gated(1));
   });
 
   it("starts unit 3's lesson with unit 2 not solid, and gates a second one the same day", () => {
-    expect(status(3, unitBefore(6))).toEqual({ ok: true, lesson: NEXT });
+    expect(status(3, unitBefore(6))).toEqual(EARLY);
     expect(status(3, unitBefore(6), TODAY_TOO)).toEqual(gated(2));
   });
 
@@ -69,7 +71,7 @@ describe("lessonStatus: the first lesson of a day in units 1 to 3", () => {
         NOW,
         OFFSET,
       );
-    expect(slow(EARLIER)).toEqual({ ok: true, lesson: NEXT });
+    expect(slow(EARLIER)).toEqual(EARLY);
     expect(slow(TODAY_TOO)).toEqual({
       ok: false,
       reason: "load",
@@ -83,7 +85,7 @@ describe("lessonStatus: the first lesson of a day in units 1 to 3", () => {
     expect(status(4, unitBefore(6))).toEqual(gated(3));
   });
 
-  it("still answers overdue first, after 5 practised days without a new lesson", () => {
+  it("still answers overdue first, early too as the day's first lesson", () => {
     const practised = { practiceMs: 5 * 60_000, reviews: 20 };
     const days = Object.fromEntries(
       ["2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28", "2026-09-29"].map((k) => [
@@ -96,6 +98,7 @@ describe("lessonStatus: the first lesson of a day in units 1 to 3", () => {
       ok: true,
       lesson: NEXT,
       overdue: true,
+      early: true,
     });
   });
 });

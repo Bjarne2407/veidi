@@ -107,12 +107,11 @@ describe("planNext", () => {
   });
 
   it("starts the first lesson of a session with 60% of its estimate left", () => {
-    const left = (ms: number) => running(10 * MIN - ms);
-    expect(plan(unit1Done(), left(0.6 * U02_ESTIMATE_MS)).activity).toEqual({
-      kind: "lesson",
-      lesson: LESSON_U02,
-    });
-    expect(plan(unit1Done(), left(0.6 * U02_ESTIMATE_MS - 1)).activity?.kind).toBe("dialogue");
+    // As units 4 and 5: the day's first lesson in units 1 to 3 has no time check.
+    const left = (ms: number) =>
+      planNext(LATE_CONTENT, unit1Done(), running(10 * MIN - ms), NOW, OFFSET).activity;
+    expect(left(0.6 * U02_ESTIMATE_MS)).toEqual({ kind: "lesson", lesson: LESSON_U02 });
+    expect(left(0.6 * U02_ESTIMATE_MS - 1)?.kind).toBe("dialogue");
   });
 
   it("keeps a timed session to one lesson while anything else is left", () => {
@@ -132,10 +131,11 @@ describe("planNext", () => {
       dialoguesDone: new Set(["u01-dialogue"]),
       soundDone: new Set(["s:length", "s:vowel"]),
     });
+    // As units 4 and 5: the day's first lesson in units 1 to 3 has no time check.
+    const late = (s: Session) => planNext(LATE_CONTENT, unit1Done(), s, NOW, OFFSET);
     const session = left(U02_ESTIMATE_MS);
-    const result = plan(unit1Done(), session);
-    expect(result).toEqual({ activity: { kind: "lesson", lesson: LESSON_U02 }, session });
-    expect(plan(unit1Done(), left(U02_ESTIMATE_MS - 1)).activity).toBeNull();
+    expect(late(session)).toEqual({ activity: { kind: "lesson", lesson: LESSON_U02 }, session });
+    expect(late(left(U02_ESTIMATE_MS - 1)).activity).toBeNull();
   });
 
   it("does not start a lesson held back by the unit gate", () => {
