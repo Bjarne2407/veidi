@@ -2,14 +2,16 @@ import { cn } from "cn";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// A rounded panel with a title and an optional link on the right.
+// A rounded panel with a title, an optional aside next to it and an optional link on the right.
 export function AdminPanel({
   title,
+  aside,
   link,
   className,
   children,
 }: {
   title: string;
+  aside?: ReactNode;
   link?: { href: string; label: string };
   className?: string;
   children: ReactNode;
@@ -18,6 +20,7 @@ export function AdminPanel({
     <section className={cn("bg-paper-2 min-w-0 rounded-tile p-4", className)}>
       <header className="mb-3.5 flex items-baseline justify-between gap-3">
         <h2 className="text-base font-bold">{title}</h2>
+        {aside}
         {link ? (
           <Link href={link.href} className="text-brand text-sm font-semibold whitespace-nowrap">
             {link.label}

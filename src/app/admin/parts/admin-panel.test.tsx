@@ -27,4 +27,19 @@ describe("AdminPanel", () => {
     expect(screen.queryByRole("link")).toBeNull();
     expect(container.querySelector("section")?.className).toContain("col-span-4");
   });
+
+  it("shows an aside in the header, before the link", () => {
+    const { container } = render(
+      <AdminPanel
+        title="Answers"
+        aside={<span>legend</span>}
+        link={{ href: "/admin/users", label: "People" }}
+      >
+        <p>x</p>
+      </AdminPanel>,
+    );
+    const header = container.querySelector("header");
+    expect(header?.contains(screen.getByText("legend"))).toBe(true);
+    expect(header?.textContent).toBe("AnswerslegendPeople");
+  });
 });
