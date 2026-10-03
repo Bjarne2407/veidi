@@ -190,6 +190,34 @@ describe("kannel playback", () => {
     expect(resume).toHaveBeenCalledTimes(1);
   });
 
+  it("resumes an interrupted context, as Safari leaves it after a call", () => {
+    const fake = fakeAudio("interrupted");
+    const kannel = createKannel({ isEnabled: () => true, createContext: () => fake.audio });
+    kannel.playTap();
+    expect(fake.resume).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not resume a context that is already running", () => {
+    const fake = fakeAudio("running");
+    const kannel = createKannel({ isEnabled: () => true, createContext: () => fake.audio });
+    kannel.unlock();
+    kannel.playTap();
+    expect(fake.resume).not.toHaveBeenCalled();
+    expect(fake.started).toHaveLength(1);
+  });
+
+  it("drops a closed context and makes a new one on the next play", () => {
+    const closed = fakeAudio("closed");
+    const fresh = fakeAudio("running");
+    const createContext = vi.fn().mockReturnValueOnce(closed.audio).mockReturnValue(fresh.audio);
+    const kannel = createKannel({ isEnabled: () => true, createContext });
+    kannel.unlock();
+    kannel.playTap();
+    expect(createContext).toHaveBeenCalledTimes(2);
+    expect(closed.started).toHaveLength(0);
+    expect(fresh.started).toHaveLength(1);
+  });
+
   it("creates and plays nothing while Sounds is off", () => {
     const { kannel, createContext, started } = setup(false);
     kannel.unlock();

@@ -84,8 +84,10 @@ function createPlucker(options: KannelOptions): { pluck: Pluck; unlock: () => vo
   const buffers = new Map<string, AudioBuffer>();
 
   function context(): AudioContext | undefined {
+    if (ctx?.state === "closed") ctx = undefined;
     ctx ??= createContext();
-    if (ctx?.state === "suspended") void ctx.resume().catch(warn);
+    // Not "running" covers "suspended" and Safari's "interrupted".
+    if (ctx && ctx.state !== "running") void ctx.resume().catch(warn);
     return ctx;
   }
 
