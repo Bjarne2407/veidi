@@ -41,6 +41,9 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
+  document.querySelectorAll("audio").forEach((clip) => {
+    clip.remove();
+  });
   localStorage.clear();
 });
 
@@ -63,6 +66,7 @@ describe("the Sounds switch", () => {
   it("leaves the word clips alone when the switch moves", async () => {
     const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => undefined);
     const muted = vi.spyOn(HTMLMediaElement.prototype, "muted", "set");
+    document.body.append(document.createElement("audio"));
     const { result } = await mount(true);
     act(() => {
       result.current.update({ sounds: false });
