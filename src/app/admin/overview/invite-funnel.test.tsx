@@ -45,6 +45,25 @@ describe("InviteFunnel", () => {
     expect(widths).toEqual(["100%", "50%", "40%", "20%", "10%", "5%"]);
   });
 
+  it("shows 0% of the step before and an empty bar for a zero stage after a non-zero one", () => {
+    render(
+      <InviteFunnel
+        funnel={{
+          invited: 10,
+          started: 6,
+          lessonOneDone: 4,
+          saved: 0,
+          backNextDay: 0,
+          activeAfter7Days: 0,
+        }}
+      />,
+    );
+    const items = screen.getAllByRole("listitem");
+    expect(items[4]?.textContent).toContain("Back next day");
+    expect(items[4]?.textContent).toContain("0% of the step before");
+    expect(screen.getAllByTestId("funnel-bar")[4]?.style.width).toBe("0%");
+  });
+
   it("shows 0% and empty bars when everything is zero", () => {
     const zero = {
       invited: 0,

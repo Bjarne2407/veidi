@@ -19,6 +19,11 @@ const UNITS = [
 ];
 
 describe("ReachPanel", () => {
+  it("names the last unit's number when the numbers have a gap", () => {
+    render(<ReachPanel units={[UNITS[0]!, { ...UNITS[2]!, unit: 5 }]} />);
+    expect(screen.getByText("People who started each lesson, units 1 to 5.")).toBeTruthy();
+  });
+
   it("names the number of units drawn and links to the content page", () => {
     render(<ReachPanel units={UNITS} />);
     expect(screen.getByRole("heading", { name: "How far people got" })).toBeTruthy();
