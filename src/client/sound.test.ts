@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { nextAnswer, SCALE, tapNote, WRONG_NOTE } from "@/client/kannel-notes";
 import { createKannel, renderString } from "@/client/sound";
@@ -17,10 +17,27 @@ function seeded(): () => number {
 }
 
 /** A Web Audio fake that records which buffer each started source played. */
-function fakeAudio(state: AudioContextState = "suspended") {
+function fakeAudio(state: AudioContextState = "suspended", resumeMs = 0) {
   const created: Float32Array[] = [];
   const started: { data: Float32Array | undefined; at: number; gain: number }[] = [];
-  const resume = vi.fn(() => Promise.resolve());
+  // Resumes at once by default; else after resumeMs, or never (Infinity), with the clock moved on.
+  const run = () => {
+    if (audio.state === "closed") return;
+    audio.state = "running";
+    if (resumeMs > 0) audio.currentTime = 2;
+  };
+  const resume = vi.fn(() => {
+    if (resumeMs === 0) run();
+    return new Promise<void>((done) => {
+      if (resumeMs === 0) done();
+      else if (resumeMs < Infinity) {
+        setTimeout(() => {
+          run();
+          done();
+        }, resumeMs);
+      }
+    });
+  });
   const createBuffer = vi.fn((_channels: number, length: number) => {
     const data = new Float32Array(length);
     created.push(data);
@@ -251,6 +268,37 @@ describe("kannel playback", () => {
     }).not.toThrow();
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();
+  });
+});
+
+describe("kannel while the context resumes", () => {
+  function waiting(resumeMs: number) {
+    vi.useFakeTimers();
+    const fake = fakeAudio("suspended", resumeMs);
+    const kannel = createKannel({ isEnabled: () => true, createContext: () => fake.audio });
+    return { ...fake, kannel };
+  }
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it("starts a chord once after a 50 ms resume, keeping its spacing", async () => {
+    const { kannel, started, resume } = waiting(50);
+    kannel.playChord();
+    expect(started).toHaveLength(0);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(started.map((s) => s.at)).toEqual([2, 2.09, 2.18, 2.27].map(closeTo));
+    expect(resume).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([500, Infinity])("drops plucks after a %f ms resume, warning once", async (ms) => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { kannel, started } = waiting(ms);
+    kannel.playChord();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(started).toHaveLength(0);
+    expect(warn).toHaveBeenCalledTimes(1);
   });
 });
 
