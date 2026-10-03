@@ -49,3 +49,16 @@ describe("LessonReachChart", () => {
     expect(rows.map((r) => r.textContent)).toEqual(["UnitLessonPeople", "118", "124", "210"]);
   });
 });
+
+describe("LessonReachChart unitWord", () => {
+  it("writes Unit before each number only when asked", () => {
+    const plain = render(<LessonReachChart units={units} />);
+    expect(plain.container.textContent).not.toContain("Unit 1Unit");
+    expect(plain.container.querySelector("[aria-hidden] span.text-center")?.textContent).toBe("1");
+    cleanup();
+    const worded = render(<LessonReachChart units={units} unitWord />);
+    expect(worded.container.querySelector("[aria-hidden] span.text-center")?.textContent).toBe(
+      "Unit 1",
+    );
+  });
+});

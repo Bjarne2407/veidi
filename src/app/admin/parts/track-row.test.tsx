@@ -23,3 +23,13 @@ describe("TrackRow", () => {
     expect(bar(container).style.width).toBe("100%");
   });
 });
+
+describe("TrackRow note", () => {
+  it("shows the note after the value and leaves it out otherwise", () => {
+    render(<TrackRow label="Typing" value="27%" note="2310 answers" share={0.27} />);
+    expect(screen.getByText("2310 answers")).toBeTruthy();
+    cleanup();
+    const { container } = render(<TrackRow label="Typing" value="27%" share={0.27} />);
+    expect(container.textContent).toBe("Typing27%");
+  });
+});

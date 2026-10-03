@@ -1,33 +1,15 @@
 // Pure shaping for the content quality page; the content is passed in so tests can fake it.
-import type { ErrorRange, LessonStarts, PhraseErrorRate } from "@/server/admin/content-quality";
-
-export interface LessonList {
-  units: readonly { lessons: readonly { id: string; title?: string }[] }[];
-}
-
-export interface LessonRowData {
-  lessonId: string;
-  title: string | null;
-  users: number;
-  /** Bar width as a whole percent of the first lesson's count. */
-  pct: number;
-}
+import type { ReportCategory } from "@/contracts/api";
+import type {
+  CategoryReports,
+  ErrorRange,
+  ModeErrorRate,
+  PhraseErrorRate,
+} from "@/server/admin/content-quality";
 
 // Whole percent, 0 when the denominator is 0.
 export function percent(part: number, whole: number): number {
   return whole > 0 ? Math.round((part / whole) * 100) : 0;
-}
-
-// Every lesson of the content in order, 0 where nobody started it.
-// Ids that are not in the content are ignored.
-export function lessonRows(list: LessonList, starts: LessonStarts[]): LessonRowData[] {
-  const counts = new Map(starts.map((s) => [s.lessonId, s.users]));
-  const lessons = list.units.flatMap((u) => u.lessons);
-  const first = counts.get(lessons[0]?.id ?? "") ?? 0;
-  return lessons.map((l) => {
-    const users = counts.get(l.id) ?? 0;
-    return { lessonId: l.id, title: l.title ?? null, users, pct: percent(users, first) };
-  });
 }
 
 export interface PhraseRowData extends PhraseErrorRate {
@@ -66,4 +48,68 @@ export function phraseRows(
 // The range the page shows: only "all" widens it, anything else is the last 30 days.
 export function parseRange(value: string | string[] | undefined): ErrorRange {
   return value === "all" ? "all" : "30d";
+}
+
+export interface ModeRowData {
+  mode: ModeErrorRate["mode"];
+  label: string;
+  /** "34%", or "–" for a mode without answers. */
+  value: string;
+  answers: number;
+  /** Bar fill between 0 and 1; 0 for a mode without answers. */
+  share: number;
+}
+
+// Display order and wording of the exercise modes.
+const MODE_LABELS: readonly [ModeErrorRate["mode"], string][] = [
+  ["dictate", "Dictation"],
+  ["produce", "Typing"],
+  ["cloze", "Gap"],
+  ["tiles", "Word tiles"],
+];
+
+export function modeRows(rates: readonly ModeErrorRate[]): ModeRowData[] {
+  const byMode = new Map(rates.map((r) => [r.mode, r]));
+  return MODE_LABELS.map(([mode, label]) => {
+    const share = byMode.get(mode)?.wrongShare ?? null;
+    return {
+      mode,
+      label,
+      value: share === null ? "–" : `${Math.round(share * 100)}%`,
+      answers: byMode.get(mode)?.answers ?? 0,
+      share: share ?? 0,
+    };
+  });
+}
+
+export interface KindRowData {
+  category: ReportCategory;
+  label: string;
+  reports: number;
+  /** Bar fill as a share of the largest count, between 0 and 1. */
+  share: number;
+}
+
+// The report sheet's order and wording (src/components/report/report-sheet.tsx). The order
+// also settles a tie in count.
+const KIND_LABELS: readonly [ReportCategory, string][] = [
+  ["estonian", "Estonian is wrong"],
+  ["translation", "Translation is wrong"],
+  ["audio", "Audio sounds wrong"],
+  ["bug", "App bug"],
+  ["other", "Other"],
+];
+
+// All five kinds, most reports first, a tie in the report sheet's order.
+export function kindRows(counts: readonly CategoryReports[]): KindRowData[] {
+  const byCategory = new Map(counts.map((c) => [c.category, c.reports]));
+  const rows = KIND_LABELS.map(([category, label]) => ({
+    category,
+    label,
+    reports: byCategory.get(category) ?? 0,
+  }));
+  const max = Math.max(0, ...rows.map((r) => r.reports));
+  return rows
+    .map((r) => ({ ...r, share: max === 0 ? 0 : r.reports / max }))
+    .sort((a, b) => b.reports - a.reports);
 }

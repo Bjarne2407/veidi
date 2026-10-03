@@ -1,13 +1,21 @@
 import { content } from "@/generated/content";
 import { itemsFor } from "@/server/admin/content-items";
-import { lessonStarts, phraseErrorRates } from "@/server/admin/content-quality";
+import {
+  lessonStarts,
+  modeErrorRates,
+  phraseErrorRates,
+  reportsByCategory,
+} from "@/server/admin/content-quality";
 
+import { reachUnits } from "../overview/reach-units";
 import { AdminPanel } from "../parts/admin-panel";
 import { SegmentedControl } from "../parts/segmented-control";
 import { requireAdminPage } from "../require-admin-page";
-import { LessonDropOff } from "./lesson-drop-off";
 import { PhraseErrors } from "./phrase-errors";
-import { lessonRows, parseRange, phraseRows } from "./shape";
+import { ReachBrowser } from "./reach-browser";
+import { reachSentence } from "./reach-drop";
+import { kindRows, modeRows, parseRange, phraseRows } from "./shape";
+import { ModeErrors, ReportKinds } from "./side-panels";
 
 export const dynamic = "force-dynamic";
 
@@ -24,8 +32,15 @@ export default async function AdminContentPage({
 }) {
   await requireAdminPage();
   const range = parseRange((await searchParams).range);
-  const [rates, starts] = await Promise.all([phraseErrorRates(new Date(), range), lessonStarts()]);
+  const now = new Date();
+  const [rates, modes, kinds, starts] = await Promise.all([
+    phraseErrorRates(now, range),
+    modeErrorRates(now),
+    reportsByCategory(now),
+    lessonStarts(),
+  ]);
   const items = itemsFor(rates.map((r) => r.itemId));
+  const units = reachUnits(content.units, starts);
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
@@ -40,10 +55,21 @@ export default async function AdminContentPage({
       >
         <PhraseErrors rows={phraseRows(rates, items)} />
       </AdminPanel>
-      <div className="flex flex-col gap-4 lg:col-span-12">
-        <h2 className="text-lg font-semibold text-ink">Lesson drop-off</h2>
-        <LessonDropOff rows={lessonRows(content, starts)} />
+      <div className="flex flex-col gap-4 lg:col-span-4">
+        <AdminPanel title="Wrong answers by exercise, 30 days">
+          <ModeErrors rows={modeRows(modes)} />
+        </AdminPanel>
+        <AdminPanel title="Reports by kind, 30 days">
+          <ReportKinds rows={kindRows(kinds)} />
+        </AdminPanel>
       </div>
+      <AdminPanel
+        title="How far people got"
+        aside={<span className="text-ink-3 text-xs">{reachSentence(units)}</span>}
+        className="lg:col-span-12"
+      >
+        <ReachBrowser units={units} />
+      </AdminPanel>
     </div>
   );
 }

@@ -1,49 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { lessonRows, parseRange, percent, phraseRows } from "./shape";
-
-const list = {
-  units: [
-    {
-      lessons: [
-        { id: "u01-1", title: "One" },
-        { id: "u01-2", title: "Two" },
-      ],
-    },
-    {
-      lessons: [
-        { id: "u02-1", title: "Three" },
-        { id: "u02-2", title: "Four" },
-      ],
-    },
-  ],
-};
-
-describe("lessonRows", () => {
-  it("lists every lesson, with 0 for gaps and for lessons nobody started", () => {
-    const rows = lessonRows(list, [
-      { lessonId: "u02-1", users: 1 },
-      { lessonId: "u01-1", users: 4 },
-    ]);
-    expect(rows.map((r) => [r.lessonId, r.users, r.pct])).toEqual([
-      ["u01-1", 4, 100],
-      ["u01-2", 0, 0],
-      ["u02-1", 1, 25],
-      ["u02-2", 0, 0],
-    ]);
-  });
-
-  it("ignores lesson ids that are not in the content", () => {
-    const rows = lessonRows(list, [{ lessonId: "zz-9", users: 3 }]);
-    expect(rows.map((r) => r.lessonId)).toEqual(["u01-1", "u01-2", "u02-1", "u02-2"]);
-    expect(rows.every((r) => r.users === 0)).toBe(true);
-  });
-
-  it("gives 0 percent without dividing by zero when nobody started lesson 1", () => {
-    const rows = lessonRows(list, [{ lessonId: "u01-2", users: 2 }]);
-    expect(rows.map((r) => r.pct)).toEqual([0, 0, 0, 0]);
-  });
-});
+import { kindRows, modeRows, parseRange, percent, phraseRows } from "./shape";
 
 describe("phraseRows", () => {
   it("rounds the rate, labels the lesson and leaves the text out for an item that left", () => {
@@ -72,5 +29,76 @@ describe("parseRange", () => {
     expect(parseRange("week")).toBe("30d");
     expect(parseRange(["all", "all"])).toBe("30d");
     expect(parseRange(undefined)).toBe("30d");
+  });
+});
+
+describe("modeRows", () => {
+  it("orders Dictation, Typing, Gap, Word tiles and rounds the share", () => {
+    const rows = modeRows([
+      { mode: "tiles", answers: 30, wrong: 3, wrongShare: 0.1 },
+      { mode: "produce", answers: 27, wrong: 9, wrongShare: 1 / 3 },
+      { mode: "cloze", answers: 8, wrong: 1, wrongShare: 0.125 },
+      { mode: "dictate", answers: 4, wrong: 4, wrongShare: 1 },
+    ]);
+    expect(rows.map((r) => [r.label, r.value, r.answers, r.share])).toEqual([
+      ["Dictation", "100%", 4, 1],
+      ["Typing", "33%", 27, 1 / 3],
+      ["Gap", "13%", 8, 0.125],
+      ["Word tiles", "10%", 30, 0.1],
+    ]);
+  });
+
+  it("shows a dash and an empty bar for a mode without answers", () => {
+    const rows = modeRows([
+      { mode: "tiles", answers: 0, wrong: 0, wrongShare: null },
+      { mode: "produce", answers: 5, wrong: 0, wrongShare: 0 },
+      { mode: "cloze", answers: 0, wrong: 0, wrongShare: null },
+      { mode: "dictate", answers: 0, wrong: 0, wrongShare: null },
+    ]);
+    expect(rows.map((r) => [r.value, r.share])).toEqual([
+      ["–", 0],
+      ["0%", 0],
+      ["–", 0],
+      ["–", 0],
+    ]);
+  });
+});
+
+describe("kindRows", () => {
+  it("lists most first with bars as a share of the largest", () => {
+    const rows = kindRows([
+      { category: "estonian", reports: 2 },
+      { category: "translation", reports: 8 },
+      { category: "audio", reports: 4 },
+      { category: "bug", reports: 1 },
+      { category: "other", reports: 0 },
+    ]);
+    expect(rows.map((r) => [r.label, r.reports, r.share])).toEqual([
+      ["Translation is wrong", 8, 1],
+      ["Audio sounds wrong", 4, 0.5],
+      ["Estonian is wrong", 2, 0.25],
+      ["App bug", 1, 0.125],
+      ["Other", 0, 0],
+    ]);
+  });
+
+  it("keeps the report sheet's order on a tie and lists all five at 0 without dividing by zero", () => {
+    const rows = kindRows([
+      { category: "other", reports: 3 },
+      { category: "bug", reports: 3 },
+      { category: "audio", reports: 0 },
+      { category: "translation", reports: 0 },
+      { category: "estonian", reports: 0 },
+    ]);
+    expect(rows.map((r) => r.category)).toEqual([
+      "bug",
+      "other",
+      "estonian",
+      "translation",
+      "audio",
+    ]);
+    const none = kindRows([]);
+    expect(none).toHaveLength(5);
+    expect(none.every((r) => r.reports === 0 && r.share === 0)).toBe(true);
   });
 });

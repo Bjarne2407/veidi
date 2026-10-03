@@ -20,10 +20,13 @@ vi.mock("next/navigation", async () => (await import("../test-helpers")).navigat
 // Call through to the real queries.
 const ratesSpy = vi.spyOn(queryModule, "phraseErrorRates");
 const startsSpy = vi.spyOn(queryModule, "lessonStarts");
+const modesSpy = vi.spyOn(queryModule, "modeErrorRates");
+const kindsSpy = vi.spyOn(queryModule, "reportsByCategory");
 const noParams = { searchParams: Promise.resolve({}) };
 const withRange = (range: string | string[]) => ({ searchParams: Promise.resolve({ range }) });
 const queries = () => ratesSpy.mock.calls.length;
-const allQueries = () => queries() + startsSpy.mock.calls.length;
+const allQueries = () =>
+  queries() + startsSpy.mock.calls.length + modesSpy.mock.calls.length + kindsSpy.mock.calls.length;
 
 describe("AdminContentPage", () => {
   beforeEach(async () => {
@@ -31,6 +34,8 @@ describe("AdminContentPage", () => {
     await setSignupMode("public");
     ratesSpy.mockClear();
     startsSpy.mockClear();
+    modesSpy.mockClear();
+    kindsSpy.mockClear();
   });
 
   it("returns no data to a guest, a plain user, a signed-out caller or an admin signed in 13 hours ago", async () => {
@@ -40,6 +45,8 @@ describe("AdminContentPage", () => {
   it("serves a fresh admin and runs each query once", async () => {
     await expectFreshAdminServed(() => AdminContentPage(noParams), queries);
     expect(startsSpy).toHaveBeenCalledTimes(1);
+    expect(modesSpy).toHaveBeenCalledTimes(1);
+    expect(kindsSpy).toHaveBeenCalledTimes(1);
   });
 
   it("asks for all time with ?range=all", async () => {
