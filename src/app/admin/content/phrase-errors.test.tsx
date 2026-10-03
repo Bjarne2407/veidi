@@ -9,7 +9,9 @@ afterEach(cleanup);
 describe("PhraseErrors", () => {
   it("shows the phrase marked as Estonian with its counts and rate", () => {
     render(
-      <PhraseErrors rows={[{ itemId: "a", phrase: "Tere", attempts: 8, wrong: 2, rate: 25 }]} />,
+      <PhraseErrors
+        rows={[{ itemId: "a", phrase: "Tere", attempts: 8, wrong: 2, openReports: 0, rate: 25 }]}
+      />,
     );
     expect(screen.getByText("Tere").getAttribute("lang")).toBe("et");
     const item = screen.getByRole("listitem");
@@ -23,7 +25,9 @@ describe("PhraseErrors", () => {
   it("shows the raw id for an item no longer in the content", () => {
     render(
       <PhraseErrors
-        rows={[{ itemId: "old-1", phrase: "old-1", attempts: 5, wrong: 5, rate: 100 }]}
+        rows={[
+          { itemId: "old-1", phrase: "old-1", attempts: 5, wrong: 5, openReports: 0, rate: 100 },
+        ]}
       />,
     );
     expect(screen.getByText("old-1")).toBeTruthy();

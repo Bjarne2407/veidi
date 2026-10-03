@@ -49,8 +49,8 @@ describe("phraseRows", () => {
   it("rounds the rate and falls back to the raw id", () => {
     const rows = phraseRows(
       [
-        { itemId: "a", attempts: 3 * 3, wrong: 2 },
-        { itemId: "gone", attempts: 5, wrong: 5 },
+        { itemId: "a", attempts: 3 * 3, wrong: 2, openReports: 0 },
+        { itemId: "gone", attempts: 5, wrong: 5, openReports: 0 },
       ],
       new Map([["a", "Tere"]]),
     );
