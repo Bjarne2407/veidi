@@ -3,7 +3,7 @@ import { expect, type Page } from "@playwright/test";
 
 import { expectNoSeriousViolations } from "./axe";
 import { mailCodes } from "./server-log";
-import { answerCard, currentStep, lessonOneIds } from "./session";
+import { answerCard, currentStep, lessonOneIds, practiseLesson } from "./session";
 
 /**
  * From the session's first screen: lesson 1's intro, its sound drill, then cards until every
@@ -27,7 +27,7 @@ export async function playLessonOne(page: Page): Promise<void> {
       if (introduced)
         throw new Error(`a second lesson came with lesson 1 phrases left: ${[...todo].join()}`);
       introduced = true;
-      await page.getByRole("button", { name: "Practice these" }).click();
+      await practiseLesson(page);
       continue;
     }
     const id = await answerCard(page, step);

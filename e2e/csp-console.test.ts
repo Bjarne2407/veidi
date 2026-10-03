@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { freshDatabase } from "./database";
+import { lessonIntro } from "./session";
 
 test("the first visit, the session and settings raise no Content Security Policy violation", async ({
   page,
@@ -34,11 +35,11 @@ test("the first visit, the session and settings raise no Content Security Policy
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Tere!" })).toBeVisible();
   await page.getByRole("button", { name: "Start" }).click();
-  await expect(page.getByRole("button", { name: "Practice these" })).toBeVisible();
+  await expect(lessonIntro(page)).toBeVisible();
 
   // A reload opens the session by its address, as a guest who already started.
   await page.goto("/session");
-  await expect(page.getByRole("button", { name: "Practice these" })).toBeVisible();
+  await expect(lessonIntro(page)).toBeVisible();
 
   await page.goto("/settings");
   await expect(page.getByText("Download my data")).toBeVisible();

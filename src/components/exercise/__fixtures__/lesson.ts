@@ -54,6 +54,45 @@ export const LESSON_FIXTURE: Lesson = {
   shadow: ["Kas sa räägid inglise keelt?"],
 };
 
+/** Round 7 cards: three grammar paragraphs (the second with a table), two sound paragraphs, one pair. */
+export const CARDS_LESSON_FIXTURE: Lesson = {
+  ...LESSON_FIXTURE,
+  id: "cards-lesson",
+  title: "Hello and goodbye",
+  grammar:
+    "<p>Good news first: Estonian is written the way it sounds.</p>" +
+    "<p>Four vowels are new:</p>" +
+    "<table><tr><td><b>ä</b></td><td>like the <i>a</i> in <i>cat</i></td><td><i>päev</i></td></tr>" +
+    "<tr><td><b>ö</b></td><td>the vowel of <i>bird</i></td><td><i>öö</i></td></tr></table>" +
+    "<p><b>Stress is always on the first syllable</b>: <i>TE-re</i>.</p>",
+  sound: {
+    note:
+      "<p><b>õ</b> vs <b>o</b>: for <i>o</i> your lips are round.</p>" +
+      "<p>For <i>õ</i> they are flat.</p>",
+    pairs: [
+      {
+        tag: "s:o-õ",
+        words: [
+          { et: "kore", en: "nice" },
+          { et: "kõre", en: "hoarse" },
+        ],
+      },
+    ],
+  },
+};
+
+/** u09-1 (content/unit-09.json): one paragraph and the first three rows of its six-cell table. */
+export const WIDE_TABLE_LESSON_FIXTURE: Lesson = {
+  ...LESSON_FIXTURE,
+  id: "wide-table-lesson",
+  title: "On and at",
+  grammar:
+    "<p>The first use is the English <i>on</i>: on a surface.</p>" +
+    "<table><tr><td><i>laud</i></td><td><i>laua</i></td><td><i>laua<b>l</b></i></td><td><i>laua<b>le</b></i></td><td><i>laua<b>lt</b></i></td><td>table</td></tr>" +
+    "<tr><td><i>töö</i></td><td><i>töö</i></td><td><i>töö<b>l</b></i></td><td><i>töö<b>le</b></i></td><td><i>töö<b>lt</b></i></td><td>work</td></tr>" +
+    "<tr><td><i>turg</i></td><td><i>turu</i></td><td><i>turu<b>l</b></i></td><td><i>turu<b>le</b></i></td><td><i>turu<b>lt</b></i></td><td>market</td></tr></table>",
+};
+
 /** Audio paths keyed by Estonian text, the shape of `audio` in src/generated/content.ts. */
 export const AUDIO_FIXTURE: Readonly<Record<string, string>> = {
   "Kas sa räägid inglise keelt?": "/audio/fixture-kas.m4a",

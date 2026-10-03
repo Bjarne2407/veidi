@@ -6,7 +6,7 @@ import { event } from "@/server/db/schema";
 
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
-import { answerCard, eventsInOutbox, nextCard } from "./session";
+import { answerCard, eventsInOutbox, nextCard, practiseLesson } from "./session";
 
 const OFFLINE_ANSWERS = 3;
 
@@ -31,7 +31,7 @@ test("three answers given offline survive a reload and reach the server once onl
   await freshDatabase();
   await page.goto("/");
   await page.getByRole("button", { name: "Start" }).click();
-  await page.getByRole("button", { name: "Practice these" }).click();
+  await practiseLesson(page);
 
   // Home, to see what is due before any card is answered.
   await page.goto("/");

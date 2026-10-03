@@ -8,7 +8,7 @@ import { report, user } from "@/server/db/schema";
 import { adminContext, createAdmin } from "./admin";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
-import { answerCard, cardItemId, nextCard, phraseOf } from "./session";
+import { answerCard, cardItemId, nextCard, phraseOf, practiseLesson } from "./session";
 
 const NOTE = "the Estonian here is wrong";
 
@@ -37,7 +37,7 @@ test("a report sent from an answer sheet is stored with the phrase and shows in 
   await createAdmin();
   await page.goto("/");
   await page.getByRole("button", { name: "Start" }).click();
-  await page.getByRole("button", { name: "Practice these" }).click();
+  await practiseLesson(page);
 
   // A card with a text prompt; dictation cards have none to look the phrase up by.
   let step = await nextCard(page);
@@ -100,7 +100,7 @@ test("the Report a mistake link on home stores a report with no phrase", async (
   await freshDatabase();
   await page.goto("/");
   await page.getByRole("button", { name: "Start" }).click();
-  await page.getByRole("button", { name: "Practice these" }).click();
+  await practiseLesson(page);
   await page.goto("/");
 
   await page.getByRole("button", { name: "Report a mistake" }).click();

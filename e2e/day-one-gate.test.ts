@@ -8,7 +8,7 @@ import { event } from "@/server/db/schema";
 import { signInWithCode } from "./accounts";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
-import { answerCard, eventsInOutbox, nextCard } from "./session";
+import { answerCard, eventsInOutbox, nextCard, practiseLesson } from "./session";
 
 const EMAIL = "anna@example.com";
 const GATE_TITLE = "Save your progress to keep learning";
@@ -52,7 +52,7 @@ test("a guest may try for a day, then every learning screen is a gate until they
   // Day one: one card, then End session early leads to the skippable save prompt (P5).
   await page.goto("/");
   await page.getByRole("button", { name: "Start" }).click();
-  await page.getByRole("button", { name: "Practice these" }).click();
+  await practiseLesson(page);
   await answerCard(page, await nextCard(page));
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByRole("button", { name: "End session" }).click();

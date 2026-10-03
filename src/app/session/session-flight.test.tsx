@@ -11,6 +11,7 @@ import { emptyState } from "@/domain/reducer";
 
 import { CONTENT } from "../_learner/content";
 import { deviceOffsetMin } from "../_learner/save-gate";
+import { practiseLesson } from "./lesson-intro.fixtures";
 import { SessionLoop } from "./session-loop";
 import { useBudRect } from "./use-bud-rect";
 
@@ -100,7 +101,7 @@ afterEach(() => {
 
 function toSummary() {
   render(<SessionLoop progress={progress} minutes={10} isGuest={false} />);
-  fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
+  practiseLesson();
 }
 
 describe("session end flight", () => {
@@ -168,7 +169,7 @@ describe("session end flight", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Not now" }));
     fireEvent.click(screen.getByRole("button", { name: /Keep going/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
+    practiseLesson();
     expect(document.querySelector("[data-flyer]")).not.toBeNull();
     expect(animate).toHaveBeenCalledTimes(2);
   });

@@ -7,6 +7,7 @@ import type { ProgressEvent } from "@/contracts/events";
 import { emptyState } from "@/domain/reducer";
 
 import { CONTENT } from "../_learner/content";
+import { practiseLesson, toPhrases } from "./lesson-intro.fixtures";
 import { SessionLoop } from "./session-loop";
 import { TRIALS } from "./sound-trials";
 
@@ -52,7 +53,7 @@ const setup = (isGuest = false) =>
 
 // Practising starts with the lesson's sound drill: pick the first word each trial, then go on.
 function practise() {
-  fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
+  practiseLesson();
   while (screen.queryByText("Which word did you hear?")) {
     fireEvent.keyDown(screen.getByText("Which word did you hear?"), { key: "1" });
     const sheet = screen.getByRole("status", { name: "Feedback" });
@@ -69,24 +70,26 @@ describe("session loop", () => {
       ["lesson", LESSON?.id],
       ...Array.from({ length: TRIALS }, () => ["sound", expect.any(String) as string]),
     ]);
-    expect(screen.queryByRole("button", { name: "Practice these" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "New lesson" })).toBeNull();
     expect(screen.getByRole("button", { name: "Check" })).toBeTruthy();
   });
 
   it("has exactly one main landmark holding the top bar and the lesson", () => {
     setup();
+    toPhrases();
     const mains = screen.getAllByRole("main");
     expect(mains).toHaveLength(1);
     expect(within(mains[0]!).getByRole("progressbar")).toBeTruthy();
     expect(within(mains[0]!).getByRole("list", { name: "Phrases" })).toBeTruthy();
   });
 
-  it("puts a report flag on every phrase of the lesson, besides the top bar's", () => {
+  it("puts a report button in the open phrase only, besides the top bar's", () => {
     setup();
+    toPhrases();
     const phrases = screen.getByRole("list", { name: "Phrases" });
-    expect(within(phrases).getAllByRole("button", { name: "Report a mistake" })).toHaveLength(
-      LESSON?.items.length ?? -1,
-    );
+    expect(within(phrases).queryByRole("button", { name: "Report a mistake" })).toBeNull();
+    fireEvent.click(within(phrases).getAllByRole("button", { expanded: false })[0]!);
+    expect(within(phrases).getAllByRole("button", { name: "Report a mistake" })).toHaveLength(1);
   });
 
   it("shows the answer sheet after Check and moves to the next card on Continue", () => {

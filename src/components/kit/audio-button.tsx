@@ -1,12 +1,9 @@
 "use client";
 
 import { cn } from "cn";
-import { type MouseEvent, useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
 
-type Mode = "normal" | "slow";
-
-// Round 5 speaks the slow button at rate 0.65.
-const SLOW_RATE = 0.65;
+import { type Playing, useClip } from "./use-clip";
 
 interface AudioButtonProps {
   src: string;
@@ -52,33 +49,8 @@ function stayPut(e: MouseEvent<HTMLButtonElement>) {
   e.preventDefault();
 }
 
-function useClip(src: string, slowSrc: string | undefined) {
-  const [playing, setPlaying] = useState<Mode | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  const stop = () => {
-    audioRef.current?.pause();
-    audioRef.current = null;
-  };
-
-  useEffect(() => stop, []);
-
-  const play = (mode: Mode) => {
-    stop();
-    const audio = new Audio(mode === "slow" && slowSrc ? slowSrc : src);
-    if (mode === "slow" && !slowSrc) audio.playbackRate = SLOW_RATE;
-    audioRef.current = audio;
-    const idle = () => {
-      if (audioRef.current !== audio) return;
-      audioRef.current = null;
-      setPlaying(null);
-    };
-    audio.addEventListener("ended", idle);
-    audio.addEventListener("error", idle);
-    setPlaying(mode);
-    audio.play().catch(idle);
-  };
-  return { playing, play };
+function modeOf(playing: Playing | null) {
+  return playing?.mode ?? null;
 }
 
 export function AudioButton({
@@ -89,11 +61,12 @@ export function AudioButton({
   slow = true,
   className,
 }: AudioButtonProps) {
-  const { playing, play } = useClip(src, slowSrc);
+  const { playing, play } = useClip();
   const { button, icon, brand } = SIZES[size];
   const keep = keepFocus ? { onMouseDown: stayPut } : {};
-  const main = playing === "normal";
-  const slowing = playing === "slow";
+  const mode = modeOf(playing);
+  const main = mode === "normal";
+  const slowing = mode === "slow";
   return (
     <span className={cn("inline-flex items-center", brand ? "gap-3" : "gap-1.5", className)}>
       <button
@@ -102,7 +75,7 @@ export function AudioButton({
         {...keep}
         data-state={main ? "playing" : "idle"}
         onClick={() => {
-          play("normal");
+          play(src, "normal", slowSrc);
         }}
         className={cn(
           ROUND,
@@ -119,7 +92,7 @@ export function AudioButton({
           {...keep}
           data-state={slowing ? "playing" : "idle"}
           onClick={() => {
-            play("slow");
+            play(src, "slow", slowSrc);
           }}
           className={cn(
             ROUND,

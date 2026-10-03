@@ -1,7 +1,7 @@
 import { expect, type Page, type Request, test } from "@playwright/test";
 
 import { freshDatabase } from "./database";
-import { answerCard, currentStep, nextCard } from "./session";
+import { answerCard, currentStep, nextCard, practiseLesson } from "./session";
 
 // A page stuck on its Loading skeleton fails here, well before the test's own timeout.
 const LOADED_WITHIN_MS = 20_000;
@@ -70,7 +70,7 @@ async function navigateDuringEventsPost(page: Page, path: string): Promise<void>
   await freshDatabase();
   await page.goto("/");
   await page.getByRole("button", { name: "Start" }).click();
-  await page.getByRole("button", { name: "Practice these" }).click();
+  await practiseLesson(page);
   const card = await nextCard(page);
 
   const events = networkEvents(page);

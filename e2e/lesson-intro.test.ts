@@ -1,0 +1,104 @@
+import { expect, type Locator, type Page, test } from "@playwright/test";
+
+import { content } from "@/generated/content";
+
+import { expectNoSeriousViolations } from "./axe";
+import { freshDatabase } from "./database";
+import { currentStep, lessonIntro } from "./session";
+
+test.use({ viewport: { width: 375, height: 812 } });
+
+const SCREENS = 9;
+const TITLE = content.units[0].lessons[0].title;
+
+// The window does not scroll in a session: the first ancestor with overflow-y auto or scroll does.
+async function scroller(page: Page): Promise<Locator> {
+  const marked = await lessonIntro(page).evaluate((node) => {
+    for (let el = node.parentElement; el; el = el.parentElement) {
+      const { overflowY } = getComputedStyle(el);
+      if (overflowY === "auto" || overflowY === "scroll") {
+        el.setAttribute("data-test-scroller", "");
+        return true;
+      }
+    }
+    return false;
+  });
+  expect(marked, "the lesson intro has a scrolling ancestor").toBe(true);
+  return page.locator("[data-test-scroller]");
+}
+
+async function measure(box: Locator) {
+  return box.evaluate((el) => ({
+    scrollHeight: el.scrollHeight,
+    clientHeight: el.clientHeight,
+    scrollWidth: el.scrollWidth,
+    clientWidth: el.clientWidth,
+    scrollTop: el.scrollTop,
+  }));
+}
+
+async function expectFits(page: Page, box: Locator, main: string): Promise<void> {
+  await expect(page.getByRole("button", { name: main, exact: true })).toBeInViewport({ ratio: 1 });
+  const { scrollWidth, clientWidth } = await measure(box);
+  expect(scrollWidth, "the scroller scrolls sideways").toBeLessThanOrEqual(clientWidth);
+  const page_ = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(page_, "the page is wider than the viewport").toBeLessThanOrEqual(375);
+  await expectNoSeriousViolations(page);
+}
+
+test("every screen of a fresh guest's first lesson fits a 375 by 812 phone", async ({ page }) => {
+  await freshDatabase();
+  await page.goto("/");
+  await page.getByRole("button", { name: "Start" }).click();
+  const intro = lessonIntro(page);
+  await expect(intro).toBeVisible();
+  const box = await scroller(page);
+  const next = page.getByRole("button", { name: "Continue", exact: true });
+  const back = page.getByRole("button", { name: "Back", exact: true });
+
+  await expect(intro.getByText(`1 of ${SCREENS}`, { exact: true })).toBeVisible();
+  await expect(intro.getByRole("heading", { level: 1 })).toHaveText(TITLE);
+
+  for (let n = 1; n < SCREENS; n++) {
+    await expect(intro.getByText(`${n} of ${SCREENS}`, { exact: true })).toBeVisible();
+    await expectFits(page, box, "Continue");
+    const { scrollHeight, clientHeight } = await measure(box);
+    expect(
+      scrollHeight,
+      `screen ${n} scrolls (${scrollHeight} > ${clientHeight})`,
+    ).toBeLessThanOrEqual(clientHeight);
+    if (n === 2) {
+      await back.click();
+      await expect(intro.getByText(`1 of ${SCREENS}`, { exact: true })).toBeVisible();
+      await expect(intro.getByRole("heading", { level: 1 })).toHaveText(TITLE);
+      await expect(back).toHaveCount(0);
+      await next.click();
+      await expect(intro.getByText(`2 of ${SCREENS}`, { exact: true })).toBeVisible();
+    }
+    await next.click();
+  }
+
+  await expect(intro.getByText(`${SCREENS} of ${SCREENS}`, { exact: true })).toBeVisible();
+  const phrases = intro.getByRole("list", { name: "Phrases" });
+  await expect(phrases).toBeVisible();
+  await expectFits(page, box, "Practice these");
+
+  await phrases
+    .getByRole("button", { name: /^Play / })
+    .first()
+    .click();
+  await expect(phrases.getByRole("button", { name: "Report a mistake" })).toBeVisible();
+  await expectFits(page, box, "Practice these");
+
+  await box.evaluate((el) => {
+    el.scrollTo({ top: el.scrollHeight });
+  });
+  await expect.poll(async () => (await measure(box)).scrollTop).toBeGreaterThan(0);
+  await back.click();
+  await expect(intro.getByText(`${SCREENS - 1} of ${SCREENS}`, { exact: true })).toBeVisible();
+  await expect.poll(async () => (await measure(box)).scrollTop).toBe(0);
+
+  await next.click();
+  await page.getByRole("button", { name: "Practice these", exact: true }).click();
+  expect(await currentStep(page)).not.toBe("lesson");
+});
