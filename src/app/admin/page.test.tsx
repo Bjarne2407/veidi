@@ -8,17 +8,40 @@ import AdminOverviewPage from "./page";
 vi.mock("next/dynamic", () => ({ default: vi.fn(() => () => null) }));
 vi.mock("./require-admin-page", () => ({ requireAdminPage: () => Promise.resolve() }));
 vi.mock("@/server/admin/analytics", () => ({
-  analyticsFunnel: () => Promise.resolve([]),
+  analyticsFunnel: () =>
+    Promise.resolve({
+      invited: 0,
+      started: 0,
+      lessonOneDone: 0,
+      saved: 0,
+      backNextDay: 0,
+      activeAfter7Days: 0,
+    }),
 }));
 vi.mock("@/server/admin/content-items", () => ({ itemsFor: () => new Map() }));
 vi.mock("@/server/admin/content-quality", () => ({
   lessonStarts: () => Promise.resolve([]),
   phraseErrorRates: () => Promise.resolve([]),
 }));
-vi.mock("@/server/admin/overview-daily", () => ({ dailyOverview: () => Promise.resolve([]) }));
+vi.mock("@/server/admin/overview-daily", () => ({
+  dailyOverview: () =>
+    Promise.resolve(
+      Array.from({ length: 30 }, (_, i) => ({
+        day: `2026-09-${String(i + 1).padStart(2, "0")}`,
+        people: i,
+        right: i * 2,
+        wrong: i % 3,
+        minutes: i + 1,
+      })),
+    ),
+}));
 vi.mock("@/server/admin/overview-people", () => ({
   peopleOverview: () =>
-    Promise.resolve({ total: 0, active: 0, new: 0, guests: 0, saved: 0, invited: 0 }),
+    Promise.resolve({
+      total: 20,
+      joinedThisWeek: 3,
+      running: Array.from({ length: 14 }, (_, i) => i + 6),
+    }),
   newestInvites: () => Promise.resolve([]),
 }));
 vi.mock("@/server/admin/overview-sessions", () => ({
@@ -43,5 +66,12 @@ describe("AdminOverviewPage", () => {
       "Hardest phrases",
       "Invites",
     ]);
+  });
+
+  it("puts the tiles before the open reports", async () => {
+    render(await AdminOverviewPage());
+    const tile = screen.getByText("Active today");
+    const reports = screen.getByRole("heading", { name: "Open reports" });
+    expect(tile.compareDocumentPosition(reports) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
