@@ -24,6 +24,9 @@ const READY_STABILITY_DAYS = 3;
 // never goes more than 5 days without a new lesson. Days off don't count, so
 // with days off the calendar gap is longer.
 const LESSON_FLOOR_PRACTISED_DAYS = 5;
+// Decision P4 (2026-10-02): in units 1 to 3 the first new lesson of a day
+// starts whatever the unit gate and the load check say.
+export const EARLY_UNITS = 3;
 const FORECAST_DAYS = 7;
 const WEAKEST_MIN_COUNT = 5;
 const LEECH_LAPSES = 5;
@@ -164,7 +167,8 @@ function isLessonOverdue(progress: ProgressState, today: DayKey): boolean {
 
 // Whether the next lesson may start now: the previous unit must be solid, and
 // its items must not push a coming day's reviews over the daily capacity.
-// Neither holds back a lesson that is overdue (decision P4).
+// Neither holds back a lesson that is overdue, nor the first lesson of a day
+// in units 1 to 3 (decision P4).
 export function lessonStatus(
   content: Content,
   progress: ProgressState,
@@ -176,6 +180,8 @@ export function lessonStatus(
   const lesson = next.lesson;
   const today = dayKey(nowMs, offsetMin);
   if (isLessonOverdue(progress, today)) return { ok: true, lesson, overdue: true };
+  const startedToday = Object.values(progress.lessons).includes(today);
+  if (next.unit <= EARLY_UNITS && !startedToday) return { ok: true, lesson };
   if (next.unit > 1) {
     const prev = unitStatus(content, progress, next.unit - 1);
     if (!prev.solid) {

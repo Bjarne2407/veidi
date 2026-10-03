@@ -11,6 +11,7 @@ import {
   UNIT1_ITEMS,
 } from "@/domain/__fixtures__/planner-content";
 import { deepFreeze } from "@/domain/__fixtures__/reducer-content";
+import { LATE_CONTENT } from "@/domain/__fixtures__/renumbered-content";
 import { estimateLessonMs, newSession, planNext, type Session } from "@/domain/planner";
 
 const MIN = 60_000;
@@ -142,7 +143,9 @@ describe("planNext", () => {
       lessons: { "u01-1": "2026-09-20", "u01-2": "2026-09-21" },
       dialogues: DIALOGUE_DONE,
     });
-    expect(plan(state).activity?.kind).not.toBe("lesson");
+    // As units 4 and 5: in units 1 to 3 the day's first lesson skips the gate.
+    const activity = planNext(LATE_CONTENT, state, running(0), NOW, OFFSET).activity;
+    expect(activity?.kind).not.toBe("lesson");
   });
 
   describe("due reviews", () => {

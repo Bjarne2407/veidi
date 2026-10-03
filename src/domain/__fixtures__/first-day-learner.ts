@@ -21,22 +21,22 @@ import { apply, emptyState } from "@/domain/reducer";
 
 // 2026-10-02 17:00 in Tallinn (+180), the start of the first session.
 export const FIRST_DAY_START = Date.UTC(2026, 9, 2, 14, 0);
-export const FIRST_DAY_OFFSET = 180;
+const FIRST_DAY_OFFSET = 180;
 // Reading a lesson's intro screens.
-export const INTRO_MS = 47_000;
+const INTRO_MS = 47_000;
 // Picks in one sound drill: TRIALS in src/app/session/sound-trials.ts.
-export const SOUND_PICKS = 6;
-export const PICK_MS = 3_000;
-export const DIALOGUE_MS = 60_000;
+const SOUND_PICKS = 6;
+const PICK_MS = 3_000;
+const DIALOGUE_MS = 60_000;
 // Reading the summary before "keep going".
-export const KEEP_GOING_MS = 10_000;
+const KEEP_GOING_MS = 10_000;
 type SessionMinutes = Parameters<typeof newSession>[1];
 
 // A session that plans this many activities is a bug, not a long session.
 const MAX_MOVES = 500;
 
 // The nth answer time: 3, 4, 5, 3, 4, 5 … s.
-export const answerMs = (n: number): number => 3_000 + (n % 3) * 1_000;
+const answerMs = (n: number): number => 3_000 + (n % 3) * 1_000;
 
 // One planned activity, as the learner met it.
 export interface Move {

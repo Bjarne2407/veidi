@@ -14,6 +14,7 @@ import {
   progress,
   UNIT1_ITEMS,
 } from "@/domain/__fixtures__/planner-content";
+import { LATE_CONTENT } from "@/domain/__fixtures__/renumbered-content";
 import { lessonStatus } from "@/domain/stats";
 
 const MIN = 60_000;
@@ -33,11 +34,12 @@ const practisedOn = (...keys: string[]): Record<string, DayState> =>
 const FOUR_DAYS = ["2026-09-26", "2026-09-27", "2026-09-28", "2026-09-29"];
 const FIVE_DAYS = ["2026-09-25", ...FOUR_DAYS];
 
-const GATED = { ok: false, reason: "gate", lesson: LESSON_U02, unit: 1, ready: 6, need: 7 };
+// Units 4 and 5 (LATE_CONTENT): past the early units, the gate holds as it always did.
+const GATED = { ok: false, reason: "gate", lesson: LESSON_U02, unit: 4, ready: 6, need: 7 };
 const OVERDUE = { ok: true, lesson: LESSON_U02, overdue: true };
 
 const gatedAfter = (days: Record<string, DayState>, lessons: Record<string, string> = UNIT1_DONE) =>
-  lessonStatus(PLANNER_CONTENT, progress({ cards: underGate(), lessons, days }), NOW, OFFSET);
+  lessonStatus(LATE_CONTENT, progress({ cards: underGate(), lessons, days }), NOW, OFFSET);
 
 describe("lessonStatus: a new lesson at least every 5 practised days", () => {
   it("offers a gated lesson as overdue after 5 practised days without a new lesson", () => {
@@ -84,7 +86,7 @@ describe("lessonStatus: a new lesson at least every 5 practised days", () => {
       cards["u01-w1"] = card({ dueAtMs: NOW + 3 * DAY_MS });
       cards["u01-w2"] = card({ dueAtMs: NOW + 3 * DAY_MS });
       const state = progress({ recentAnswerMs: [60_000], lessons: UNIT1_DONE, cards, days });
-      return lessonStatus(PLANNER_CONTENT, state, NOW, OFFSET);
+      return lessonStatus(LATE_CONTENT, state, NOW, OFFSET);
     };
 
     it("offers a lesson held back by load as overdue after 5 practised days", () => {
@@ -105,12 +107,12 @@ describe("lessonStatus: a new lesson at least every 5 practised days", () => {
   it("marks a lesson that could start anyway as overdue too", () => {
     const cards = Object.fromEntries(UNIT1_ITEMS.map((id) => [id, card()]));
     const state = progress({ cards, lessons: UNIT1_DONE, days: practisedOn(...FIVE_DAYS) });
-    expect(lessonStatus(PLANNER_CONTENT, state, NOW, OFFSET)).toEqual(OVERDUE);
+    expect(lessonStatus(LATE_CONTENT, state, NOW, OFFSET)).toEqual(OVERDUE);
   });
 
   it("is never overdue before the first lesson was started", () => {
     const state = progress({ days: practisedOn(...FIVE_DAYS) });
-    expect(lessonStatus(PLANNER_CONTENT, state, NOW, OFFSET)).toEqual({
+    expect(lessonStatus(LATE_CONTENT, state, NOW, OFFSET)).toEqual({
       ok: true,
       lesson: LESSON_U01_1,
     });
@@ -119,7 +121,7 @@ describe("lessonStatus: a new lesson at least every 5 practised days", () => {
   it("has nothing overdue once the course is finished", () => {
     const lessons = { ...UNIT1_DONE, "u02-1": "2026-09-21" };
     const state = progress({ lessons, days: practisedOn(...FIVE_DAYS) });
-    expect(lessonStatus(PLANNER_CONTENT, state, NOW, OFFSET)).toEqual({
+    expect(lessonStatus(LATE_CONTENT, state, NOW, OFFSET)).toEqual({
       ok: false,
       reason: "finished",
     });

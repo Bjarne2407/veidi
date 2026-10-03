@@ -5,7 +5,14 @@ import { eventSchema } from "@/contracts/events";
 import { replay } from "@/domain/reducer";
 import { content as generated } from "@/generated/content";
 
-import { type GapDay, isStarved, longestLessonGap, profiles, simulate } from "./simulate-learner";
+import {
+  earlyMissed,
+  type GapDay,
+  isStarved,
+  longestLessonGap,
+  profiles,
+  simulate,
+} from "./simulate-learner";
 
 // A day with a new lesson, and n days without one, each with `left` lessons not started yet.
 const lessonDay = (left = 5): GapDay => ({ lessonsStarted: 1, lessonsRemaining: left });
@@ -48,6 +55,19 @@ describe("longestLessonGap and isStarved", () => {
   it("takes the longest of several runs", () => {
     const days = [...quietDays(3), lessonDay(), ...quietDays(5), lessonDay(4), ...quietDays(1, 4)];
     expect(longestLessonGap(days)).toBe(5);
+  });
+});
+
+describe("earlyMissed", () => {
+  it("counts practised days without a new lesson while early lessons remain", () => {
+    // 3 lessons in units 4 and on; the early ones are gone once 3 or fewer remain.
+    const day = (lessonsStarted: number, lessonsRemaining: number, practised = true) => ({
+      lessonsStarted,
+      lessonsRemaining,
+      practised,
+    });
+    const days = [day(1, 5), day(0, 5), day(0, 5, false), day(1, 4), day(1, 3), day(0, 3)];
+    expect(earlyMissed(days, 3)).toBe(1);
   });
 });
 

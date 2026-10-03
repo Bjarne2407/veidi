@@ -10,6 +10,7 @@ import {
   progress,
   UNIT1_ITEMS,
 } from "@/domain/__fixtures__/planner-content";
+import { LATE_CONTENT } from "@/domain/__fixtures__/renumbered-content";
 import { retrievability } from "@/domain/srs";
 import {
   leeches,
@@ -83,9 +84,11 @@ describe("lessonStatus", () => {
     });
   });
 
+  // The gate and the load check as units 4 and 5 (LATE_CONTENT): in units 1 to
+  // 3 the first lesson of a day skips both (stats-early-units.test.ts).
   it("opens the gate at exactly 70% ready", () => {
     const state = progress({ cards: unit1Cards(7), lessons: UNIT1_DONE });
-    expect(lessonStatus(PLANNER_CONTENT, state, NOW, OFFSET)).toEqual({
+    expect(lessonStatus(LATE_CONTENT, state, NOW, OFFSET)).toEqual({
       ok: true,
       lesson: LESSON_U02,
     });
@@ -93,11 +96,11 @@ describe("lessonStatus", () => {
 
   it("closes the gate below 70% ready", () => {
     const state = progress({ cards: unit1Cards(6), lessons: UNIT1_DONE });
-    expect(lessonStatus(PLANNER_CONTENT, state, NOW, OFFSET)).toEqual({
+    expect(lessonStatus(LATE_CONTENT, state, NOW, OFFSET)).toEqual({
       ok: false,
       reason: "gate",
       lesson: LESSON_U02,
-      unit: 1,
+      unit: 4,
       ready: 6,
       need: 7,
     });
@@ -119,7 +122,7 @@ describe("lessonStatus", () => {
       // Today's 10 new cards plus the lesson's 3.
       const cards = unit1Cards(10);
       for (const id of UNIT1_ITEMS) cards[id] = { ...cards[id]!, introducedAtMs: NOW };
-      expect(lessonStatus(PLANNER_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
+      expect(lessonStatus(LATE_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
         ok: false,
         reason: "load",
         lesson: LESSON_U02,
@@ -130,7 +133,7 @@ describe("lessonStatus", () => {
 
     it("allows the lesson when projected reviews just fit", () => {
       const cards = { ...unit1Cards(10), "u01-w0": card({ introducedAtMs: NOW - DAY_MS / 4 }) };
-      expect(lessonStatus(PLANNER_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
+      expect(lessonStatus(LATE_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
         ok: true,
         lesson: LESSON_U02,
       });
@@ -141,7 +144,7 @@ describe("lessonStatus", () => {
       cards["u01-w0"] = card({ dueAtMs: NOW });
       cards["u01-w1"] = card({ dueAtMs: NOW + 3 * DAY_MS });
       cards["u01-w2"] = card({ dueAtMs: NOW + 3 * DAY_MS });
-      expect(lessonStatus(PLANNER_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
+      expect(lessonStatus(LATE_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
         ok: false,
         reason: "load",
         lesson: LESSON_U02,
@@ -157,7 +160,7 @@ describe("lessonStatus", () => {
         "u01-w0": card({ introducedAtMs: NOW }),
         "u01-gone": card({ dueAtMs: NOW + DAY_MS }),
       };
-      expect(lessonStatus(PLANNER_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
+      expect(lessonStatus(LATE_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
         ok: true,
         lesson: LESSON_U02,
       });
@@ -169,7 +172,7 @@ describe("lessonStatus", () => {
         "u01-w0": card({ dueAtMs: NOW + DAY_MS }),
         "u01-gone": card({ introducedAtMs: NOW }),
       };
-      expect(lessonStatus(PLANNER_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
+      expect(lessonStatus(LATE_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
         ok: true,
         lesson: LESSON_U02,
       });

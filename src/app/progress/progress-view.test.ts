@@ -43,11 +43,35 @@ describe("progressView", () => {
     expect(view.unitsDone).toBe(0);
     expect(view.weakSkills).toEqual([]);
     expect(view.units[0]).toMatchObject({ number: 1, state: "active", steadyPct: 0, petals: 1 });
-    expect(view.units[1]).toMatchObject({
-      state: "locked",
-      unlockHint: "Opens when unit 1 is 70% steady",
-    });
+    // Units 2 and 3 open without the 70% gate (plan 48), unit 4 behind unit 3's.
+    expect(view.units[1]).toMatchObject({ state: "locked", unlockHint: "Opens after unit 1" });
     expect(view.units[2]).toMatchObject({ state: "locked", unlockHint: "Opens after unit 2" });
+    expect(view.units[3]).toMatchObject({ state: "locked", unlockHint: "Opens after unit 3" });
+  });
+
+  it("shows a unit with a started lesson active while the unit before is not solid", () => {
+    // Unit 1's first lesson and unit 2's first lesson started, nothing steady yet.
+    const u2 = CONTENT.units[1]?.lessons[0]?.id;
+    const state = withLesson([event({ kind: "lesson", ref: u2, data: {} }, NOW - DAY_MS, 98)]);
+    const units = progressView(CONTENT, state, NOW, 0).units;
+    expect(units.slice(0, 2).map((u) => u.state)).toEqual(["active", "active"]);
+    expect(units[2]).toMatchObject({ state: "locked", unlockHint: "Opens after unit 2" });
+    expect(units[3]).toMatchObject({ state: "locked", unlockHint: "Opens after unit 3" });
+  });
+
+  it("locks unit 4 behind unit 3's 70% gate as before", () => {
+    // A lesson started in each of units 1, 2 and 3, nothing steady yet.
+    const started = [1, 2].map((u, n) =>
+      event(
+        { kind: "lesson", ref: CONTENT.units[u]?.lessons[0]?.id, data: {} },
+        NOW - DAY_MS,
+        97 + n,
+      ),
+    );
+    const units = progressView(CONTENT, withLesson(started), NOW, 0).units;
+    expect(units.map((u) => u.state).slice(0, 4)).toEqual(["active", "active", "active", "locked"]);
+    expect(units[3]).toMatchObject({ unlockHint: "Opens when unit 3 is 70% steady" });
+    expect(units[4]).toMatchObject({ state: "locked", unlockHint: "Opens after unit 4" });
   });
 
   it("reports the real streak, the longest run, this week's petals and minutes", () => {
