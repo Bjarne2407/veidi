@@ -116,6 +116,14 @@ summary's look, the admin.
   `src/components/progress/__fixtures__/progress-fixtures.ts` and their
   tests; a new `src/components/progress/lesson-list.tsx` with its test.
 - New: `src/app/lesson/` (the route, its entry and tests).
+- The tests that call `newSession` today, only to pass a kind:
+  `src/domain/reducer.content-change.test.ts`,
+  `src/app/session/session-summary-flow.test.tsx`,
+  `src/app/session/session-flight.test.tsx`,
+  `src/app/session/session-summary-screen.test.tsx`,
+  `src/app/session/shadow-lines.test.ts`,
+  `src/app/session/session-steps.test.tsx`, and any other caller
+  `grep -rn "newSession(" src scripts` lists.
 - `src/app/dev/screens/page.tsx`, `src/app/dev/screens/home.tsx`,
   `src/app/dev/screens/page.test.tsx` (new states).
 - `e2e/session.ts`, a new `e2e/lesson-or-review.test.ts`, and other
@@ -183,7 +191,9 @@ is ported (L6).
    same order when planned twice from one state, and none of another
    lesson; a `practice` of an unknown or not introduced lesson returns
    no activity at once; a `lesson` with no lesson available returns no
-   activity at once. The golden session in `planner-golden.test.ts`
+   activity at once. `kind` is required. `reducer.content-change.test.ts` runs as `{ kind:
+   "lesson" }`, so its "never lesson A again" guard is still exercised.
+   The golden session in `planner-golden.test.ts`
    runs as `{ kind: "review" }`; the only expected change in its inline
    snapshot is that the lesson line and its new cards drop out, the rest
    of the order as it was, and the PR body shows that diff (no blind
