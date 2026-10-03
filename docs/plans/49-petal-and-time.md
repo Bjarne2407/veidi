@@ -1,6 +1,6 @@
 # 49 petal-and-time
 
-Wave 11 · depends on 48 and 46 (both merged) · lane `domain + ui` · branch `pr/49-petal-and-time` · coder `sonnet`
+Wave 11 · depends on 48 (merged) · lane `domain + ui` · branch `pr/49-petal-and-time` · coder `sonnet`
 
 ## Goal
 
@@ -34,7 +34,9 @@ Decided by Bjarne on 2026-10-02 (P5 as amended that day):
   petal." with "1 more minute" for one, where n is the rest to 3
   minutes, rounded up. Anything else is missing copy: `/escalate`.
 
-Not part of this plan: the session budget (a timed session still ends by
+Not part of this plan: the admin's streak column (plan 46 counts a day
+there from 180,000 ms; moved on 2026-10-03 so this plan runs beside 46),
+the session budget (a timed session still ends by
 the clock, also when the tab was idle), the flower meter in the top bar,
 `dailyCapacity` and the lesson floor (they keep reading `practiceMs`,
 which is now the capped time), an answer's own `ms`, any contract.
@@ -56,9 +58,6 @@ cap in the e2e seed, if any.
   `src/app/session/session-flight.test.tsx`.
 - `src/components/summary/session-summary.tsx`,
   `src/components/summary/summary-streak.tsx` and their tests.
-- The admin's streak query and its tests, step 2: in
-  `src/server/admin/users.ts` today; plan 46 rewrites it, so this plan
-  starts after 46 and changes the query where 46 left it.
 
 ## Read first
 
@@ -70,7 +69,6 @@ cap in the e2e seed, if any.
   slices, `flushTime`, `advance`, `end`).
 - `src/app/session/session-summary-screen.tsx`, `session-end.tsx`,
   `src/components/summary/*.tsx`, `use-bud-flight.ts`.
-- `src/server/admin/users.ts`, the day and streak SQL as plan 46 left it.
 - `.claude/rules/domain.md`, `.claude/rules/ui.md`.
 
 ## Steps
@@ -83,8 +81,7 @@ cap in the e2e seed, if any.
    yesterday), at exactly 3 min, and two sessions of 2 min on one day.
 
 2. Everything that counts days uses it. `petalsThisWeek`, `weekPetals`
-   and `longestStreak` call `hasPetal`. The admin's streak query sums a
-   day's `time` events and counts the day from 180,000 ms → verify:
+   and `longestStreak` call `hasPetal` → verify:
    their tests with a 1-minute day, a day of 179,999 ms and one of
    exactly 180,000 ms, the same edge as `hasPetal`;
    `grep -rn "practiceMs" src --include=*.ts --include=*.tsx | grep -v
@@ -127,8 +124,8 @@ cap in the e2e seed, if any.
 
 - A second and third session on one day never bloom a petal or pop the
   count (step 4).
-- A day under 3 minutes has no petal on home, on progress, in the
-  summary and in the admin's streak (steps 1, 2).
+- A day under 3 minutes has no petal on home, on progress and in the
+  summary (steps 1, 2); the admin's streak is plan 46's.
 - An idle tab adds at most the cap to the day (step 3).
 - `pnpm test:cov` keeps the domain floor.
 - `git diff --stat origin/main...HEAD -- . ':!docs/plans'` lists only
@@ -139,7 +136,7 @@ cap in the e2e seed, if any.
 ## Commits
 
 1. `feat(domain): a day earns its petal from 3 minutes of practice`
-2. `feat(app): home, progress and the admin count petal days`
+2. `feat(app): home and progress count petal days`
 3. `fix(client): an idle tab adds at most a capped slice of practice`
 4. `fix(ui): today's petal blooms once a day`
 

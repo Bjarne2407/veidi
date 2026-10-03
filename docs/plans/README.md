@@ -69,7 +69,7 @@ graph LR
   P39 --> P42[42 wrangler-flags]
   P39 --> P43[43 harness-chores]
   P45[45 admin-shell-overview] --> P46[46 admin-people-reports] & P47[47 admin-content-invites]
-  P48[48 session-pacing] & P46 --> P49[49 petal-and-time]
+  P48[48 session-pacing] --> P49[49 petal-and-time]
   P44[44 lesson-intro] & P49 --> P50[50 first-lesson] --> P51[51 lesson-or-review]
   P45 --> P52[52 quiet-e2e]
   P53[53 sound-reliability] -. merges before .-> P54[54 check-under-the-field]
@@ -143,7 +143,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 46 | [admin-people-reports](46-admin-people-reports.md) | 45 | server + ui |
 | 47 | [admin-content-invites](47-admin-content-invites.md) | 45 | server + ui |
 | 48 | [session-pacing](48-session-pacing.md) | the contract PR (`TILE_CORRECT_TO_TYPING` 1) | domain |
-| 49 | [petal-and-time](49-petal-and-time.md) | 48, 46 | domain + ui |
+| 49 | [petal-and-time](49-petal-and-time.md) | 48 | domain + ui |
 | 50 | [first-lesson](50-first-lesson.md) | 44, 49 | content + ui |
 | 51 | [lesson-or-review](51-lesson-or-review.md) | 50 | domain + ui |
 | 52 | [quiet-e2e](52-quiet-e2e.md) | 45 | test |
