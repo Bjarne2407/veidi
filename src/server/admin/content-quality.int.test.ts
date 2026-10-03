@@ -12,11 +12,21 @@ async function addUser(id: string) {
   await db.insert(user).values({ id, name: id, email: `${id}@example.com` });
 }
 
-async function addEvent(userId: string, kind: string, ref: string, data: object = {}) {
+// 10:00 UTC on 2026-03-10, offset 0: the app's today is 2026-03-10 and the 30 days start
+// on 2026-02-09 (04:00 UTC is where each app day begins).
+const NOW = new Date(Date.UTC(2026, 2, 10, 10));
+
+async function addEvent(
+  userId: string,
+  kind: string,
+  ref: string,
+  data: object = {},
+  at: Date = NOW,
+) {
   await db.insert(event).values({
     id: randomUUID(),
     userId,
-    at: new Date(Date.UTC(2026, 2, 10, 10)),
+    at,
     offsetMin: 0,
     kind,
     ref,
@@ -24,8 +34,8 @@ async function addEvent(userId: string, kind: string, ref: string, data: object 
   } as typeof event.$inferInsert);
 }
 
-async function answers(userId: string, ref: string, results: string[]) {
-  for (const result of results) await addEvent(userId, "answer", ref, { result });
+async function answers(userId: string, ref: string, results: string[], at: Date = NOW) {
+  for (const result of results) await addEvent(userId, "answer", ref, { result }, at);
 }
 
 beforeEach(async () => {
@@ -36,23 +46,23 @@ beforeEach(async () => {
 
 describe("phraseErrorRates", () => {
   it("gives an empty list for an empty database", async () => {
-    expect(await phraseErrorRates()).toEqual([]);
+    expect(await phraseErrorRates(NOW)).toEqual([]);
   });
 
   it("leaves out 4 attempts and keeps 5", async () => {
     await answers("a", "four", ["wrong", "ok", "ok", "ok"]);
     await answers("a", "five", ["wrong", "ok", "ok", "ok", "ok"]);
-    expect(await phraseErrorRates()).toEqual([{ itemId: "five", attempts: 5, wrong: 1 }]);
+    expect(await phraseErrorRates(NOW)).toEqual([{ itemId: "five", attempts: 5, wrong: 1 }]);
   });
 
   it("counts almost and ok as right", async () => {
     await answers("a", "x", ["wrong", "almost", "almost", "ok", "ok", "wrong"]);
-    expect(await phraseErrorRates()).toEqual([{ itemId: "x", attempts: 6, wrong: 2 }]);
+    expect(await phraseErrorRates(NOW)).toEqual([{ itemId: "x", attempts: 6, wrong: 2 }]);
   });
 
   it("leaves out a phrase answered right five times", async () => {
     await answers("a", "x", ["ok", "ok", "almost", "ok", "ok"]);
-    expect(await phraseErrorRates()).toEqual([]);
+    expect(await phraseErrorRates(NOW)).toEqual([]);
   });
 
   it("orders by rate, then attempts, then item id", async () => {
@@ -72,14 +82,14 @@ describe("phraseErrorRates", () => {
       "ok",
     ]);
     await answers("a", "worst", ["wrong", "wrong", "wrong", "wrong", "ok"]);
-    const ids = (await phraseErrorRates()).map((r) => r.itemId);
+    const ids = (await phraseErrorRates(NOW)).map((r) => r.itemId);
     expect(ids).toEqual(["worst", "tie-a", "tie-b", "more", "low"]);
   });
 
   it("puts higher attempts first at the same rate", async () => {
     await answers("a", "small", ["wrong", "ok", "ok", "ok", "ok"]);
     await answers("a", "big", ["wrong", "wrong", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"]);
-    expect((await phraseErrorRates()).map((r) => r.itemId)).toEqual(["big", "small"]);
+    expect((await phraseErrorRates(NOW)).map((r) => r.itemId)).toEqual(["big", "small"]);
   });
 
   it("returns at most the limit, keeping the worst", async () => {
@@ -88,7 +98,7 @@ describe("phraseErrorRates", () => {
       // p00 is the worst; each later one has one more right answer.
       await answers("a", ref, ["wrong", ...Array<string>(4 + i).fill("ok")]);
     }
-    const rows = await phraseErrorRates();
+    const rows = await phraseErrorRates(NOW);
     expect(rows).toHaveLength(ERROR_RATE_LIMIT);
     expect(rows[0]?.itemId).toBe("p00");
   });
@@ -96,20 +106,37 @@ describe("phraseErrorRates", () => {
   it("adds attempts across several users", async () => {
     await answers("a", "x", ["wrong", "ok", "ok"]);
     await answers("b", "x", ["wrong", "ok"]);
-    expect(await phraseErrorRates()).toEqual([{ itemId: "x", attempts: 5, wrong: 2 }]);
+    expect(await phraseErrorRates(NOW)).toEqual([{ itemId: "x", attempts: 5, wrong: 2 }]);
   });
 
   it("ignores events that are not answers", async () => {
     await answers("a", "x", ["wrong", "ok", "ok", "ok"]);
     await addEvent("a", "lesson", "x");
     await addEvent("a", "time", "x", { ms: 1 });
-    expect(await phraseErrorRates()).toEqual([]);
+    expect(await phraseErrorRates(NOW)).toEqual([]);
+  });
+
+  it("counts an answer on the first of the 30 days and not one a minute earlier", async () => {
+    const first = new Date(Date.UTC(2026, 1, 9, 4, 0));
+    const before = new Date(Date.UTC(2026, 1, 9, 3, 59));
+    // Inside: 5 answers from 04:00 on 02-09 (the first app day of the window) -> kept.
+    await answers("a", "inside", ["wrong", "ok", "ok", "ok", "ok"], first);
+    // 5 answers at 03:59 on 02-09 (app day 02-08, outside) -> 0 attempts, left out.
+    await answers("a", "outside", ["wrong", "ok", "ok", "ok", "ok"], before);
+    expect(await phraseErrorRates(NOW)).toEqual([{ itemId: "inside", attempts: 5, wrong: 1 }]);
+  });
+
+  it("counts the 5 attempts only inside the 30 days", async () => {
+    // 4 answers inside + 1 older one = 5 in the log, but only 4 inside -> left out.
+    await answers("a", "x", ["wrong", "ok", "ok", "ok"]);
+    await answers("a", "x", ["wrong"], new Date(Date.UTC(2026, 1, 1, 10)));
+    expect(await phraseErrorRates(NOW)).toEqual([]);
   });
 
   it("treats a ref with SQL characters as data", async () => {
     const ref = "x'; drop table event; --";
     await answers("a", ref, ["wrong", "ok", "ok", "ok", "ok"]);
-    expect(await phraseErrorRates()).toEqual([{ itemId: ref, attempts: 5, wrong: 1 }]);
+    expect(await phraseErrorRates(NOW)).toEqual([{ itemId: ref, attempts: 5, wrong: 1 }]);
   });
 });
 

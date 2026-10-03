@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminContentPage() {
   await requireAdminPage();
-  const [rates, starts] = await Promise.all([phraseErrorRates(), lessonStarts()]);
+  const [rates, starts] = await Promise.all([phraseErrorRates(new Date()), lessonStarts()]);
   const phrases = phrasesFor(rates.map((r) => r.itemId));
 
   return (
