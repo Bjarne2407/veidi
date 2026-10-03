@@ -13,6 +13,7 @@ import {
   progress,
   UNIT1_ITEMS,
 } from "@/domain/__fixtures__/planner-content";
+import { LATE_CONTENT } from "@/domain/__fixtures__/renumbered-content";
 import { newSession, planNext, type Session } from "@/domain/planner";
 
 const MIN = 60_000;
@@ -50,8 +51,9 @@ function unit1Done(
 const running = (elapsedMs: number, minutes: 5 | 10 | 15 | null = 10): Session =>
   newSession(NOW - elapsedMs, minutes);
 
+// As units 4 and 5, where the gate and the load check still hold the day's first lesson.
 const plan = (state: ProgressState, session: Session = running(0)) =>
-  planNext(PLANNER_CONTENT, state, session, NOW, OFFSET);
+  planNext(LATE_CONTENT, state, session, NOW, OFFSET);
 
 const DUE_REVIEW = { kind: "card", id: "u01-w0", isExtra: false };
 

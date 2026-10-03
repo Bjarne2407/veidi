@@ -52,10 +52,11 @@ describe("planNext extras: dialogue", () => {
   });
 
   it("waits until every lesson of the unit is introduced", () => {
-    // 30 s left: too little for lesson u01-2.
+    // 30 s left: too little for lesson u01-2, the second lesson today.
     const session = newSession(NOW - 570_000, 10);
-    const result = plan(progress({ lessons: { "u01-1": "2026-09-20" } }), session);
-    expect(result.activity?.kind).toBe("sound");
+    const cards = { "u01-w0": aged(9) };
+    const result = plan(progress({ lessons: { "u01-1": "2026-09-30" }, cards }), session);
+    expect(result.activity).toMatchObject({ kind: "card", id: "u01-w0", isExtra: true });
   });
 });
 
@@ -156,16 +157,23 @@ describe("planNext extras: sound drill", () => {
     expect(at(11).activity?.kind).toBe("sound");
   });
 
-  it("drills the least accurate sound not done this session", () => {
+  it("drills the least accurate sound, and none once the session drilled one", () => {
     const session = { ...newSession(NOW, 10), extraCount: 5 };
-    const state = extras({ tags: { "s:length": tag(0.9), "s:vowel": tag(0.2) } });
-    expect(plan(state, session).activity).toEqual({
+    const tags = { "s:length": tag(0.9), "s:vowel": tag(0.2) };
+    expect(plan({ ...withCard, tags }, session).activity).toEqual({
       kind: "sound",
       tag: "s:vowel",
       pairs: [SOUND_PAIRS.kala],
     });
     const lengthDone = { ...session, soundDone: new Set(["s:length"]) };
-    expect(plan(withCard, lengthDone).activity).toMatchObject({ tag: "s:vowel" });
+    expect(plan(withCard, lengthDone).activity).toMatchObject({ id: "u01-w0", isExtra: true });
+  });
+
+  it("offers the card on a 6th extra when no lesson with sounds is introduced", () => {
+    // u02-1 has no sound note; a timed session that had its lesson, unit 1 not done.
+    const state = progress({ lessons: { "u02-1": "2026-09-22" }, cards: { "u02-kohv": aged(9) } });
+    const session = { ...newSession(NOW, 10), extraCount: 5, lessons: ["u02-1"] };
+    expect(plan(state, session).activity).toMatchObject({ id: "u02-kohv", isExtra: true });
   });
 
   it("offers a card on the 6th extra when every sound is done", () => {
@@ -177,8 +185,13 @@ describe("planNext extras: sound drill", () => {
     expect(plan(withCard, session).activity).toMatchObject({ id: "u01-w0", isExtra: true });
   });
 
-  it("falls back to a sound drill when no card is left", () => {
-    expect(plan(extras()).activity).toMatchObject({ kind: "sound", tag: "s:length" });
+  it("ends the session with no drill when no card is left, on a 6th extra too (P4)", () => {
+    const session = newSession(NOW, 10);
+    expect(plan(extras(), session)).toEqual({
+      activity: null,
+      session: { ...session, extraCount: 1 },
+    });
+    expect(plan(extras(), { ...session, extraCount: 5 }).activity).toBeNull();
   });
 
   it("returns no activity when nothing is left, still counting the extra", () => {

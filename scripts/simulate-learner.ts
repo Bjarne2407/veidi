@@ -11,14 +11,20 @@ import { pathToFileURL } from "node:url";
 import { TRIALS } from "@/app/session/sound-trials";
 import { createSessionController, type SessionController } from "@/client/session-controller";
 import type { Activity, CardActivity } from "@/contracts/activity";
-import { type Content, contentSchema, type Item, type Lesson } from "@/contracts/content";
+import { type Content, contentSchema, type Lesson } from "@/contracts/content";
 import { type ProgressEvent, RATING } from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
 import { dayKey } from "@/domain/days";
 import { answersFor } from "@/domain/grading";
 import { estimateLessonMs } from "@/domain/planner";
 import { emptyState } from "@/domain/reducer";
-import { dailyCapacity, dueForecast, lessonStatus, secPerReview } from "@/domain/stats";
+import {
+  dailyCapacity,
+  dueForecast,
+  EARLY_UNITS,
+  lessonStatus,
+  secPerReview,
+} from "@/domain/stats";
 import { content as generated } from "@/generated/content";
 
 const SEED = 20_261_001;
@@ -57,20 +63,16 @@ export function profiles() {
 
 export type Profile = ReturnType<typeof profiles>[number];
 
-// What the gap counter reads of a day.
-export interface GapDay {
-  lessonsStarted: number;
-  // Lessons not started yet after this day.
-  lessonsRemaining: number;
-}
+// What the gap counter reads of a day: lessons started, and lessons not
+// started yet after it.
+export type GapDay = Pick<DayRecord, "lessonsStarted" | "lessonsRemaining">;
 
 // The longest run of calendar days without a new lesson while lessons remain.
 // Days off and days with nothing due are days too, so they count. Days after
 // the course's last lesson was started don't, and a run still open on the last
 // day counts as far as it got.
 export function longestLessonGap(days: readonly GapDay[]): number {
-  let run = 0;
-  let longest = 0;
+  let [run, longest] = [0, 0];
   for (const day of days) {
     run = day.lessonsStarted > 0 || day.lessonsRemaining === 0 ? 0 : run + 1;
     longest = Math.max(longest, run);
@@ -81,6 +83,12 @@ export function longestLessonGap(days: readonly GapDay[]): number {
 // Plan 29's bar: more than 7 days in a row without a new lesson.
 export const isStarved = (days: readonly GapDay[]): boolean =>
   longestLessonGap(days) > STARVED_AFTER_DAYS;
+
+// Practised days without a new lesson while lessons of units 1 to 3 remain
+// (`later` = lessons in units 4 and on). Plan 48: 0 for a learner who
+// practises daily, unless a lesson doesn't fit the session.
+export const earlyMissed = (days: readonly (GapDay & { practised: boolean })[], later: number) =>
+  days.filter((d) => d.practised && d.lessonsStarted === 0 && d.lessonsRemaining > later).length;
 
 // FNV-1a over the string, as an unsigned 32-bit number.
 function hash32(s: string): number {
@@ -110,32 +118,25 @@ function eventId(atMs: number, seq: number, profileHash: number): string {
   return `${time.slice(0, 8)}-${time.slice(8)}-7${count.slice(0, 3)}-8${count.slice(3)}-${hex(profileHash, 12)}`;
 }
 
-interface Learner {
-  profile: Profile;
-  content: Content;
-  items: ReadonlyMap<string, Item>;
-  clock: { ms: number };
-  // True with the profile's accuracy.
-  isHit: () => boolean;
-  events: ProgressEvent[];
-  state: ProgressState;
-}
-
 const allLessons = (content: Content): Lesson[] => content.units.flatMap((unit) => unit.lessons);
 
-function newLearner(profile: Profile, content: Content): Learner {
+function newLearner(profile: Profile, content: Content) {
   const random = prng(hash32(`${SEED}:${profile.name}`));
   const lessons = allLessons(content);
+  const events: ProgressEvent[] = [];
   return {
     profile,
     content,
     items: new Map(lessons.flatMap((lesson) => lesson.items).map((item) => [item.id, item])),
     clock: { ms: START_MS },
+    // True with the profile's accuracy.
     isHit: () => random() < profile.accuracy,
-    events: [],
+    events,
     state: emptyState(),
   };
 }
+
+type Learner = ReturnType<typeof newLearner>;
 
 // The part of estimateLessonMs that isn't answers: LESSON_BASE_MS + items × LESSON_ITEM_MS.
 function lessonIntroMs(lesson: Lesson, progress: ProgressState): number {
@@ -185,11 +186,11 @@ function answer(l: Learner, c: SessionController, card: CardActivity, tally: Tal
 // Does the activity on screen the way the session UI would, on the simulated clock.
 function perform(l: Learner, c: SessionController, activity: Activity, tally: Tally): void {
   const answerMs = l.profile.secPerAnswer * 1000;
+  if (activity.kind === "card") {
+    answer(l, c, activity, tally);
+    return;
+  }
   switch (activity.kind) {
-    case "card": {
-      answer(l, c, activity, tally);
-      return;
-    }
     case "lesson": {
       l.clock.ms += lessonIntroMs(activity.lesson, c.progress());
       c.completeLesson();
@@ -262,10 +263,10 @@ export type DayRecord = ReturnType<typeof simulateDay>;
 // and dailyCapacity say after the last day.
 export function simulate(profile: Profile, content: Content, days = DAYS) {
   const l = newLearner(profile, content);
-  const records = Array.from({ length: days }, (_, dayIndex) => simulateDay(l, dayIndex));
   return {
     profile,
-    days: records,
+    // Runs the days first: the fields below read the learner after the last one.
+    days: Array.from({ length: days }, (_, dayIndex) => simulateDay(l, dayIndex)),
     events: l.events,
     state: l.state,
     secPerReview: secPerReview(l.state),
@@ -315,7 +316,7 @@ function inputLines(content: Content): string[] {
 }
 
 // One row of the summary table; the fields are its columns.
-function summaryRow(sim: Simulation): Row {
+function summaryRow(sim: Simulation, later: number): Row {
   const practised = sim.days.filter((d) => d.practised);
   // Practised days without a new lesson while lessons remain, by the status at session start.
   const blocked = (status: string): number =>
@@ -329,6 +330,7 @@ function summaryRow(sim: Simulation): Row {
     lessonsStarted: sum(sim.days.map((d) => d.lessonsStarted)),
     lastLessonDay: sim.days.findLast((d) => d.lessonsStarted > 0)?.day ?? "-",
     longestGap: longestLessonGap(sim.days),
+    earlyMissed: earlyMissed(sim.days, later),
     starved: isStarved(sim.days) ? "yes" : "no",
     gateDays: blocked("gate"),
     loadDays: blocked("load"),
@@ -343,6 +345,7 @@ function summaryRow(sim: Simulation): Row {
 function main(): void {
   const content = contentSchema.parse(generated);
   const sims = profiles().map((profile) => simulate(profile, content));
+  const later = content.units.filter((u) => u.unit > EARLY_UNITS).flatMap((u) => u.lessons).length;
   const lines = inputLines(content);
   if (!process.argv.includes("--summary")) {
     lines.push(
@@ -359,10 +362,11 @@ function main(): void {
     "",
     "== Summary ==",
     "lessonsStarted = in the whole run. longestGap = days in a row without a new lesson while",
-    "lessons remain. gateDays, loadDays, okDays = practised days without a new lesson while lessons",
+    "lessons remain. earlyMissed = practised days without a new lesson while lessons of units 1 to 3",
+    "remain. gateDays, loadDays, okDays = practised days without a new lesson while lessons",
     "remain, by lessonStatus at session start. maxDue = most cards due at a session start.",
     "reviewsPerDay = mean per practised day. secPerReview, dailyCapacity = after the last day.",
-    ...table(sims.map(summaryRow)),
+    ...table(sims.map((sim) => summaryRow(sim, later))),
   );
   console.log(lines.join("\n"));
 }

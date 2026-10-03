@@ -3,7 +3,7 @@ import type { StreakView, UnitView, WeakSkill } from "@/components/progress/prog
 import type { Content } from "@/contracts/content";
 import type { ProgressState } from "@/contracts/progress";
 import { addDaysKey, dayKey, dayNumber } from "@/domain/days";
-import { streak, tagStats, unitStatus, weakest } from "@/domain/stats";
+import { EARLY_UNITS, streak, tagStats, unitStatus, weakest } from "@/domain/stats";
 
 import { petalsThisWeek } from "../_learner/home-stats";
 
@@ -96,20 +96,24 @@ function weakSkills(
   }));
 }
 
-// Done units first; the first unit that is not solid is active, the rest are locked behind it.
+// Done units first; the first unit that is not solid is active, and so is a
+// later one with a lesson started (units 1 to 3 open without the gate, plan
+// 48). The rest are locked: in units 1 to 3 behind the unit before, further on
+// behind the 70% gate of the last active unit.
 function unitViews(content: Content, progress: ProgressState): UnitView[] {
   let active: number | null = null;
   return content.units.map((u) => {
     const status = unitStatus(content, progress, u.unit);
     if (status.solid) return { number: u.unit, name: u.title, state: "done" };
-    if (active === null) {
+    const started = u.lessons.some((l) => progress.lessons[l.id] !== undefined);
+    if (active === null || started) {
       active = u.unit;
       const pct = status.items ? (status.ready / status.items) * PERCENT : 0;
       const petals = Math.min(PETALS, Math.max(1, Math.round((pct / PERCENT) * PETALS)));
       return { number: u.unit, name: u.title, state: "active", steadyPct: pct, petals };
     }
     const hint =
-      u.unit === active + 1
+      u.unit === active + 1 && u.unit > EARLY_UNITS
         ? `Opens when unit ${String(active)} is 70% steady`
         : `Opens after unit ${String(u.unit - 1)}`;
     return { number: u.unit, name: u.title, state: "locked", unlockHint: hint };

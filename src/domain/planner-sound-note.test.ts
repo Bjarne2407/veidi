@@ -21,7 +21,14 @@ const DIALOGUE_DONE = { "u01-dialogue": { day: TODAY, score: 1, of: 1 } };
 
 // A card just introduced: learning, due now.
 const fresh = (): CardState =>
-  card({ state: "learning", step: 0, stabilityDays: null, difficulty: null, dueAtMs: NOW });
+  card({
+    state: "learning",
+    step: 0,
+    stabilityDays: null,
+    difficulty: null,
+    dueAtMs: NOW,
+    reps: 0,
+  });
 
 const freshCards = (ids: readonly string[]): Record<string, CardState> =>
   Object.fromEntries(ids.map((id) => [id, fresh()]));
@@ -97,6 +104,23 @@ describe("planNext: sound drill after the lesson's sound note", () => {
     });
   });
 
+  it("goes on to a card after a lesson's note once the session drilled any sound", () => {
+    // s:vowel was drilled after u01-1; u01-2's note is s:length only (plan 48: one drill).
+    const state = progress({
+      lessons: { "u01-1": TODAY, "u01-2": TODAY },
+      cards: {
+        ...Object.fromEntries(UNIT1_ITEMS.slice(0, 5).map((id) => [id, card()])),
+        ...freshCards(UNIT1_ITEMS.slice(5)),
+      },
+    });
+    const session = afterLesson("u01-2", {
+      lessons: ["u01-1", "u01-2"],
+      soundDone: new Set(["s:vowel"]),
+      seen: new Set(UNIT1_ITEMS.slice(0, 5)),
+    });
+    expect(plan(state, session).activity).toMatchObject({ kind: "card", id: "u01-w5" });
+  });
+
   it("does not put the drill mid-lesson once the lesson's cards have started", () => {
     const session = afterLesson("u01-1", { seen: new Set(["u01-w0"]) });
     expect(plan(justU011(), session).activity).toMatchObject({ kind: "card", id: "u01-w0" });
@@ -115,7 +139,7 @@ describe("planNext: sound drill after the lesson's sound note", () => {
     });
   });
 
-  it("leaves the lesson's other sound to the leftover-time drills", () => {
+  it("leaves the lesson's other sound for another session, not a filler drill", () => {
     // Cards settled for a week, dialogue played: only extras are left.
     const state = progress({
       lessons: { "u01-1": TODAY },
@@ -128,8 +152,10 @@ describe("planNext: sound drill after the lesson's sound note", () => {
       soundDone: new Set(["s:vowel"]),
       seen: new Set(UNIT1_ITEMS.slice(0, 5)),
     });
-    const result = plan(state, session);
-    expect(result.activity).toMatchObject({ kind: "sound", tag: "s:length" });
-    expect(result.session.extraCount).toBe(1);
+    // No drill as a filler: with nothing left, the next lesson follows (P4).
+    expect(plan(state, session).activity).toMatchObject({
+      kind: "lesson",
+      lesson: { id: "u01-2" },
+    });
   });
 });

@@ -58,7 +58,7 @@ can't be checked, the review lens named in the last column catches it.
 ## Product rules decided with the standards
 
 - **Tiles ↔ typing** (per card, derived in the reducer): a new card starts
-  on tiles; 2 correct tile answers → typing; 2 wrong typed answers in a
+  on tiles; 1 correct tile answer → typing; 2 wrong typed answers in a
   row → back to tiles (a typo doesn't count as wrong and doesn't reset);
   from a fallback, 1 correct tile answer → typing again. Cloze and
   dictation cards follow the same rule. FSRS rating for tile answers:

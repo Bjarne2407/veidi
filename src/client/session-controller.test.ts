@@ -59,10 +59,10 @@ function stamped(input: object, at: number): ProgressEvent {
   return eventSchema.parse({ ...input, id: uuidv7(), at, offsetMin: OFFSET_MIN });
 }
 
-// Progress after lesson 1 was introduced the day before.
+// Progress after lesson 1 was introduced an hour before, the same day.
 function afterLessonOne(): ProgressState {
   const lesson = { kind: "lesson", ref: FIRST_LESSON?.id, data: {} };
-  return replay([stamped(lesson, START - 24 * 3_600_000)], CONTENT);
+  return replay([stamped(lesson, START - 3_600_000)], CONTENT);
 }
 
 function rig(minutes: 5 | 10 | 15 | null, progress = emptyState()): Rig {

@@ -11,6 +11,7 @@ import {
   UNIT1_ITEMS,
 } from "@/domain/__fixtures__/planner-content";
 import { deepFreeze } from "@/domain/__fixtures__/reducer-content";
+import { LATE_CONTENT } from "@/domain/__fixtures__/renumbered-content";
 import { estimateLessonMs, newSession, planNext, type Session } from "@/domain/planner";
 
 const MIN = 60_000;
@@ -27,6 +28,7 @@ const learning = (dueAtMs: number | null): CardState =>
     stabilityDays: null,
     difficulty: null,
     lastReviewAtMs: null,
+    reps: 0,
     dueAtMs,
   });
 
@@ -105,12 +107,11 @@ describe("planNext", () => {
   });
 
   it("starts the first lesson of a session with 60% of its estimate left", () => {
-    const left = (ms: number) => running(10 * MIN - ms);
-    expect(plan(unit1Done(), left(0.6 * U02_ESTIMATE_MS)).activity).toEqual({
-      kind: "lesson",
-      lesson: LESSON_U02,
-    });
-    expect(plan(unit1Done(), left(0.6 * U02_ESTIMATE_MS - 1)).activity?.kind).toBe("dialogue");
+    // As units 4 and 5: the day's first lesson in units 1 to 3 has no time check.
+    const left = (ms: number) =>
+      planNext(LATE_CONTENT, unit1Done(), running(10 * MIN - ms), NOW, OFFSET).activity;
+    expect(left(0.6 * U02_ESTIMATE_MS)).toEqual({ kind: "lesson", lesson: LESSON_U02 });
+    expect(left(0.6 * U02_ESTIMATE_MS - 1)?.kind).toBe("dialogue");
   });
 
   it("keeps a timed session to one lesson while anything else is left", () => {
@@ -130,10 +131,11 @@ describe("planNext", () => {
       dialoguesDone: new Set(["u01-dialogue"]),
       soundDone: new Set(["s:length", "s:vowel"]),
     });
+    // As units 4 and 5: the day's first lesson in units 1 to 3 has no time check.
+    const late = (s: Session) => planNext(LATE_CONTENT, unit1Done(), s, NOW, OFFSET);
     const session = left(U02_ESTIMATE_MS);
-    const result = plan(unit1Done(), session);
-    expect(result).toEqual({ activity: { kind: "lesson", lesson: LESSON_U02 }, session });
-    expect(plan(unit1Done(), left(U02_ESTIMATE_MS - 1)).activity).toBeNull();
+    expect(late(session)).toEqual({ activity: { kind: "lesson", lesson: LESSON_U02 }, session });
+    expect(late(left(U02_ESTIMATE_MS - 1)).activity).toBeNull();
   });
 
   it("does not start a lesson held back by the unit gate", () => {
@@ -141,7 +143,9 @@ describe("planNext", () => {
       lessons: { "u01-1": "2026-09-20", "u01-2": "2026-09-21" },
       dialogues: DIALOGUE_DONE,
     });
-    expect(plan(state).activity?.kind).not.toBe("lesson");
+    // As units 4 and 5: in units 1 to 3 the day's first lesson skips the gate.
+    const activity = planNext(LATE_CONTENT, state, running(0), NOW, OFFSET).activity;
+    expect(activity?.kind).not.toBe("lesson");
   });
 
   describe("due reviews", () => {
@@ -192,7 +196,7 @@ describe("planNext", () => {
 
     it("ignores cards of removed items", () => {
       const state = finished({ "u01-gone": card({ dueAtMs: NOW }) });
-      expect(plan(state).activity).toMatchObject({ kind: "sound" });
+      expect(plan(state).activity).toBeNull();
     });
   });
 
@@ -200,9 +204,7 @@ describe("planNext", () => {
     expect(plan(finished({ "u02-kohv": learning(NOW + 20 * MIN) })).activity).toMatchObject(
       cardPick("u02-kohv"),
     );
-    expect(plan(finished({ "u02-kohv": learning(NOW + 21 * MIN) })).activity).toMatchObject({
-      kind: "sound",
-    });
+    expect(plan(finished({ "u02-kohv": learning(NOW + 21 * MIN) })).activity).toBeNull();
   });
 
   it("never mutates its inputs", () => {
