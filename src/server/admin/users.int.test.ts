@@ -157,7 +157,30 @@ describe("listUsers", () => {
     expect(row?.streak).toBe(1);
     expect(row?.lastActiveDay).toBe("2026-03-09");
     expect(row?.daysSinceActive).toBe(1);
+    // The answer after now is not counted, and the last event is the one yesterday.
+    expect(row?.answers).toBe(0);
+    expect(row?.lastActiveAt).toBe(new Date(local(-1, 12)).toISOString());
     expect(row?.days).toEqual(fullStrip({ 9: [3, 0] }));
+  });
+
+  it("measures streaks against the one today, clamping a person whose offset is ahead of it", async () => {
+    const now = new Date(Date.UTC(2026, 2, 10, 3, 0));
+    // -5 h: 22:50 local on 03-09, the newest event in the log, so today is 2026-03-09.
+    await addUser("west");
+    await seedTime("west", [Date.UTC(2026, 2, 10, 2, 50)], -300);
+    // +3 h: 05:30 local on 03-10 is app day 03-10, a day after today. Their run is 03-08 to 03-10.
+    await addUser("east", { createdAt: new Date(Date.UTC(2026, 1, 1)) });
+    await seedTime(
+      "east",
+      [Date.UTC(2026, 2, 10, 2, 30), local(-1, 12, 0, 180), local(-2, 12, 0, 180)],
+      180,
+    );
+    const rows = await byId(now);
+    expect(rows.get("west")?.streak).toBe(1);
+    const east = rows.get("east");
+    expect(east).toMatchObject({ streak: 3, daysSinceActive: 0, lastActiveDay: "2026-03-09" });
+    // 03-10 is not on the strip, which ends on today.
+    expect(east?.days.at(-1)).toEqual({ day: "2026-03-09", minutes: 3, answers: 0 });
   });
 
   it("counts a streak day from exactly 180,000 ms, not from 179,999 or one minute", async () => {
@@ -212,6 +235,17 @@ describe("listUsers", () => {
     ]);
     expect(row?.lastActiveDay).toBe("2026-03-10");
     expect(row?.daysSinceActive).toBe(0);
+    // Created at 03:30 local on 03-06 is still app day 03-05; at 04:00 local it is 03-06.
+    await addUser("before-4", { createdAt: new Date(Date.UTC(2026, 2, 6, 1, 30)) });
+    await addUser("at-4", { createdAt: new Date(Date.UTC(2026, 2, 6, 2, 0)) });
+    const rows = await byId();
+    const lead = (id: string) =>
+      rows
+        .get(id)
+        ?.days.slice(23, 26)
+        .map((d) => d?.day ?? null);
+    expect(lead("before-4")).toEqual([null, "2026-03-05", "2026-03-06"]);
+    expect(lead("at-4")).toEqual([null, null, "2026-03-06"]);
   });
 
   it("gives a person without events zero cells from the creation day and no last event day", async () => {

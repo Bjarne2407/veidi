@@ -67,6 +67,8 @@ const userStats = (now: Date) => sql`
         -- and fail the whole list. A longer ref does not match and counts as no unit.
         max(substring(ref from '^u([0-9]{1,4})-')::int) filter (where kind = 'lesson') as current_unit
       from event
+      -- Same cut as per_day: an event after now is no activity yet.
+      where at <= cast(${now.toISOString()} as timestamptz)
       group by user_id
     ), per_day as (
       select user_id, ${EVENT_DAY} as day,
@@ -103,8 +105,10 @@ const userStats = (now: Date) => sql`
 // Newest joined first, with the numbers of the progress log, in one statement.
 //
 // Streak: consecutive app days that earned the streak (180,000 ms of `time` events summed over
-// the day), alive while the last such day is today or yesterday. A day after "today" (clock
-// ahead, changed offset) gives 0.
+// the day), alive while the last such day is today or yesterday. Events are cut at `now`, but
+// "today" is read at the offset of the newest event in the log, so a person whose offset is ahead
+// of it can have a day after today: that counts as today (streak kept, 0 days since active, last
+// active day clamped to today).
 // Gaps and islands over the distinct streak days: day minus its row number is
 // constant inside a run. Days active counts distinct days with any event.
 //
@@ -124,7 +128,7 @@ export async function listUsers(now: Date): Promise<AdminUser[]> {
       u.created_at at time zone 'UTC' as joined_at,
       p.last_at,
       case
-        when r.last_day between t.day - 1 and t.day
+        when r.last_day >= t.day - 1
         then r.len else 0
       end as streak,
       coalesce(d.days_active, 0) as days_active,
@@ -132,8 +136,10 @@ export async function listUsers(now: Date): Promise<AdminUser[]> {
       p.current_unit,
       coalesce(u.banned, false) as is_banned,
       strip.days,
-      to_char(d.last_day, 'YYYY-MM-DD') as last_active_day,
-      t.day - d.last_day as days_since_active
+      -- case, not least/greatest: those skip a null and would turn no events into today
+      to_char(case when d.last_day > t.day then t.day else d.last_day end, 'YYYY-MM-DD')
+        as last_active_day,
+      case when d.last_day > t.day then 0 else t.day - d.last_day end as days_since_active
     from "user" u
     cross join today t
     left join invite i on i.code = u.invite_code
