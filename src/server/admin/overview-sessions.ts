@@ -68,6 +68,7 @@ export async function practiceHours(now: Date): Promise<PracticeHour[]> {
       from sessions s
       cross join today t
       where s.last_day between t.day - 29 and t.day
+        and s.last_at <= cast(${now.toISOString()} as timestamptz)
     )
     select
       extract(isodow from local_at)::int as weekday,

@@ -95,6 +95,12 @@ describe("practiceHours", () => {
     ]);
   });
 
+  it("does not count a session whose last slice is after now, even on today's app day", async () => {
+    // NOW is 10:00 UTC on 03-10; this slice ends 11:00 UTC, still app day 03-10.
+    await slice("a", Date.UTC(2026, 2, 10, 11, 0), MIN);
+    expect(await practiceHours(NOW)).toEqual([]);
+  });
+
   it("gives nothing for an empty log", async () => {
     expect(await practiceHours(NOW)).toEqual([]);
   });
