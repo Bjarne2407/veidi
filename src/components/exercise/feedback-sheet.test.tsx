@@ -20,6 +20,14 @@ afterEach(() => {
 });
 
 describe("feedback sheet", () => {
+  it("is fixed to the bottom of the viewport, not positioned in its parent", () => {
+    render(<FeedbackSheet state="correct" onContinue={vi.fn()} />);
+    const sheet = screen.getByRole("status", { name: "Feedback" });
+    expect(sheet.classList.contains("fixed")).toBe(true);
+    expect(sheet.classList.contains("bottom-0")).toBe(true);
+    expect(sheet.classList.contains("absolute")).toBe(false);
+  });
+
   it("moves focus to Continue when it appears", () => {
     render(<FeedbackSheet state="correct" onContinue={vi.fn()} />);
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Continue" }));

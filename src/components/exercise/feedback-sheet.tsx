@@ -38,7 +38,7 @@ const TITLE_COLOUR: Record<FeedbackState, string> = {
 };
 
 /**
- * Slides up over the bottom of the exercise screen (`ExerciseScreen` is its positioning parent).
+ * Slides up over the bottom of the viewport and stays there (`fixed`), whatever the card scrolls to.
  * On a phone it is a sheet; from md up it is one bar across the screen, content in the exercise column.
  * Focus moves to Continue when it appears, so Enter continues after the card locks.
  */
@@ -54,7 +54,7 @@ export function FeedbackSheet({ state, title, answer, sub, onContinue }: Feedbac
       aria-label="Feedback"
       data-state={state}
       className={cn(
-        "absolute inset-x-0 bottom-0 z-10 flex min-h-70 flex-col gap-1.5 rounded-t-lg px-5 pt-5 pb-[34px] text-left",
+        "fixed inset-x-0 bottom-0 z-10 flex min-h-70 flex-col gap-1.5 rounded-t-lg px-5 pt-5 pb-[34px] text-left",
         "md:min-h-0 md:flex-row md:items-center md:gap-5 md:px-[max(20px,calc((100%-var(--w-exercise))/2))] md:pb-6",
         "starting:translate-y-[40%] starting:opacity-40 transition-[transform,opacity] duration-(--dur) ease-(--ease-out)",
         SURFACE[state],
