@@ -81,17 +81,16 @@ type Pluck = (freq: number, voice: Voice, when?: number, gain?: number) => void;
 
 const isRunning = (audio: AudioContext): boolean => audio.state === "running";
 
-/** One resume per stretch of not running; its promise says whether it worked and never rejects. */
+/**
+ * Asks the context to resume on every call, so one lands inside the gesture the browser
+ * accepts. Callers share one promise per stretch of not running; the first resume to settle
+ * settles it. It never rejects, and warns once per context until that context runs again.
+ */
 function createResumer(): (audio: AudioContext) => Promise<boolean> {
-  let resuming: Promise<boolean> | undefined;
-  let target: AudioContext | undefined;
+  let stretch:
+    { audio: AudioContext; promise: Promise<boolean>; settle: (ok: boolean) => void } | undefined;
+  let warnedFor: AudioContext | undefined;
   return (audio) => {
-    if (resuming && target === audio) return resuming;
-    target = audio;
-    const timer = setTimeout(() => {
-      resuming = undefined;
-      warn(new Error(`Audio context did not resume within ${LATE_MS} ms`));
-    }, LATE_MS);
     const attempt: Promise<boolean> = audio.resume().then(
       () => true,
       (error: unknown) => {
@@ -99,12 +98,28 @@ function createResumer(): (audio: AudioContext) => Promise<boolean> {
         return false;
       },
     );
-    resuming = attempt;
-    void attempt.then(() => {
-      clearTimeout(timer);
-      if (resuming === attempt) resuming = undefined;
+    if (stretch?.audio === audio) {
+      void attempt.then(stretch.settle);
+      return stretch.promise;
+    }
+    let settle: (ok: boolean) => void = () => undefined;
+    const promise = new Promise<boolean>((done) => {
+      settle = done;
     });
-    return attempt;
+    const timer = setTimeout(() => {
+      if (warnedFor === audio) return;
+      warnedFor = audio;
+      warn(new Error(`Audio context did not resume within ${LATE_MS} ms`));
+    }, LATE_MS);
+    const current = { audio, promise, settle };
+    stretch = current;
+    void promise.then((ok) => {
+      clearTimeout(timer);
+      if (stretch === current) stretch = undefined;
+      if (ok && isRunning(audio)) warnedFor = undefined;
+    });
+    void attempt.then(settle);
+    return promise;
   };
 }
 
