@@ -34,8 +34,7 @@ NN is the two-digit unit. The word `unit` may be left out (`C9b 05` is
    the stage's subsection; a unit lead also reads its unit's budget row.
    For `55a` and `55 unit NN` it is `docs/plans/55-erasmus-content.md`
    instead: all of it, then its step 0 (`55a`) or step 1 and the unit's
-   section. Plan 55's grep is the one in "Rules for every stage"
-   (`bjarne` and `hamburg` only); it replaces the grep of step 4.
+   section.
 2. Read only the inputs your stage lists (the previous stage's output
    file, the unit format in `src/contracts/content.ts`, old units where
    listed). Never read another stage's reasoning or PR discussion.
@@ -46,7 +45,7 @@ NN is the two-digit unit. The word `unit` may be left out (`C9b 05` is
    inputs above. Don't pass your own reasoning along.
 4. After each unit or check, run the stage's verify yourself:
    `pnpm content:check` / `pnpm content:build`, the stage's script, and
-   `grep -ri "bjarne\|german\|saksa\|hamburg" content/ | grep -v '^content/pipeline/validation\.md:'` (must be clean).
+   `grep -ri "bjarne\|hamburg" content/ | grep -v '^content/pipeline/validation\.md:'` (must be clean).
    C9's verify list is the one in "Shared rules for C9" and in the stage's
    own "→ verify" paragraph. Commit per unit: `feat(content): unit NN <title>`;
    C9b and C9c unit commits are `feat(content): unit NN recycling and chunks`.

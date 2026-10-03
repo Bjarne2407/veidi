@@ -12,8 +12,8 @@ paths:
 - Everything written from scratch; no sentence copied from any source.
 - EKI lists stay in `content/_internal/` (gitignored). No list, excerpt or
   coverage number in a committed file.
-- No references to Bjarne, German, Hamburg or Germany:
-  `grep -ri "bjarne\|german\|saksa\|hamburg" content/ | grep -v '^content/pipeline/validation\.md:'` must be clean.
+- No references to Bjarne or Hamburg:
+  `grep -ri "bjarne\|hamburg" content/ | grep -v '^content/pipeline/validation\.md:'` must be clean.
 - A naturalness judgement call ("grammatical but odd") goes to
   `docs/plans/blocked.md`, never rewritten on a hunch.
 - `pnpm content:check` after every change.
