@@ -48,8 +48,8 @@ cap in the e2e seed, if any.
 - `src/domain/stats.ts` (only `streak` and the new petal rule) and
   `src/domain/stats.test.ts`.
 - `src/app/_learner/home-stats.ts` and its test.
-- `src/app/progress/progress-view.ts` and its test (only `practised`,
-  `weekPetals`, `longestStreak`).
+- `src/app/progress/progress-view.ts` and its test (only `weekPetals` and
+  `longestStreak`; `practised` keeps returning a day's ms for `weekMs`).
 - `src/client/session-controller.ts` and its tests.
 - `src/app/session/session-summary-screen.tsx` and its tests,
   `src/app/session/session-summary-flow.test.tsx`,

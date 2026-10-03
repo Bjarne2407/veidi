@@ -108,9 +108,10 @@ words, so their clips exist), any other unit's content.
    rule unchanged; `e2e/lesson-intro.test.ts` expects "1 of 4" and four
    screens; `src/app/session/first-session.content.test.ts` (app code
    may import the real content and the domain, domain tests may not)
-   runs `newSession` and `planNext` on `CONTENT` with an empty progress,
-   applies the lesson event for `u01-1` and shows that the next activity
-   is a card, not a sound drill.
+   drives the whole first session through `createSessionController` on
+   `CONTENT` with an empty progress and an injected clock (the lesson
+   with `completeLesson()`, every card answered right) until the
+   session ends, and asserts that no activity was `sound`.
 
 2. Groups. `phrase-groups.ts` exports one pure function from a lesson
    to its groups of live items. `lessonCards` ends with the first group
@@ -118,7 +119,7 @@ words, so their clips exist), any other unit's content.
    optional group to show alone (the header with the lesson's title, the
    list, the footer with "Practice these", no "Back") → verify: tests
    for 1, 4, 5, 8, 9, 11, 13 and 16 items (1; 4; 3, 2; 4, 4; 3, 3, 3;
-   then the sizes above), for a lesson with no live items (no groups),
+   4, 4, 3; 4, 3, 3, 3; 4, 4, 4, 4), for a lesson with no live items (no groups),
    for a removed item (left
    out before grouping), that the groups joined are the live items in
    order; `lesson-intro.test.tsx`: the last intro screen lists the first

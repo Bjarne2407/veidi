@@ -108,7 +108,8 @@ and 50), the home screen, any copy.
    showing of the first lesson goes through the learn-ahead pick (the
    test asserts that no card of it was due yet), is not the lesson's
    order, holds the same 11 ids, and is the same order on every run; a
-   test with several cards answered before and due now, also mixed; a
+   test with several cards answered before and due now, also mixed, and
+   one of them with a topic other than `lastTopic` comes first; a
    test that first showings stay in lesson order; a pick holding both
    kinds returns the never-answered cards first.
 
@@ -133,7 +134,9 @@ and 50), the home screen, any copy.
    cards, never in place of a missing one → verify: on the fixture no
    session has more than one drill; a session with nothing due, no
    lesson and no weak-spot card gets `activity: null` at once and no
-   drill; `planner-extra.test.ts` and `planner-sound-note.test.ts`
+   drill; a session that drilled one tag and then starts a lesson with
+   a sound note goes on to a card, not a drill; the step 1 baseline test
+   is rewritten to the final behaviour and renamed after it; `planner-extra.test.ts` and `planner-sound-note.test.ts`
    updated, and the diff of the inline snapshot in
    `planner-golden.test.ts`, each changed expectation named and
    explained in the PR body (no `-u` refresh without that).
@@ -148,7 +151,9 @@ and 50), the home screen, any copy.
    range reads "Opens after unit N" (the copy that exists) → verify:
    stats tests for the first lesson of a day in unit 2 and in unit 3
    with the unit before not solid (`ok`), a second one the same day
-   (`gate`), unit 4 (`gate` as before), and an overdue lesson in unit 2
+   (`gate`), the gate passing but `projected > cap` in unit 2 (first of
+   the day `ok`, a second `load`), unit 4 (`gate` as before), and an
+   overdue lesson in unit 2
    that answers `overdue` (the overdue rule still first); `progress-view.test.ts`: unit 2 with a started lesson
    and unit 1 not solid is `active`, a locked unit 3 reads "Opens after
    unit 2", unit 4 is locked with the 70% hint as before; `pnpm tsx scripts/simulate-learner.ts --summary` before
