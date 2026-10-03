@@ -3037,7 +3037,7 @@ export const content = {
         {
           "id": "u04-1",
           "title": "I live, you work: verb endings",
-          "situation": "You move into a shared apartment. Over breakfast your new roommate asks where you live, what you do and who is coming over.",
+          "situation": "Your first breakfast with your new roommate in the dorm kitchen. They ask where you live, what you do and who is coming over.",
           "grammar": "<p>An Estonian dictionary lists a verb in its <b>ma-form</b>: <i>elama</i> (to live), <i>töötama</i> (to work), <i>tulema</i> (to come). Take off <i>-ma</i> and you have the stem: <i>ela-</i>, <i>tööta-</i>, <i>tule-</i>.</p><p>English changes the verb only for he, she and it: <i>I live</i>, but <i>she lives</i>. Estonian adds an ending for every person. You already know the pattern from <i>olema</i>: <i>ma ole<b>n</b></i>, <i>sa ole<b>d</b></i>. Most verbs take the same endings:</p><table><tr><td><i>ma ela<b>n</b></i></td><td>I live</td></tr><tr><td><i>sa ela<b>d</b></i></td><td>you live (one friend)</td></tr><tr><td><i>ta ela<b>b</b></i></td><td>he / she lives</td></tr><tr><td><i>me ela<b>me</b></i></td><td>we live</td></tr><tr><td><i>te ela<b>te</b></i></td><td>you live (several, or polite)</td></tr><tr><td><i>nad ela<b>vad</b></i></td><td>they live</td></tr></table><p>The same endings go on <i>tööta-</i>: <i>ma töötan</i>, <i>ta töötab</i>, <i>nad töötavad</i>. Since the ending already shows who it is, people often leave out <i>ma</i> or <i>sa</i> in speech: <i>Elan siin.</i> Keeping the pronoun is always correct.</p><p>Estonian has one present form where English has two. <i>Ma töötan</i> is both <i>I work</i> and <i>I am working</i>. It also covers plans: <i>Nad tulevad homme</i>, they are coming tomorrow.</p><p>Questions work as in unit 3, with no extra <i>do</i>. The verb itself goes into the question: <i>Kas te elate siin?</i>, do you live here? <i>Kus sa elad?</i>, where do you live?</p>",
           "sound": {
             "note": "<p>Stress stays on the first syllable, however many endings follow: <i>E-la-vad</i>, <i>TÖÖ-ta-me</i>. Let the endings run on lightly after it.</p><p>The pronouns <i>ma</i>, <i>sa</i> and <i>ta</i> have a short vowel. Hold it longer and you get a different word. Each pair below differs only in length.</p>",
@@ -3295,6 +3295,27 @@ export const content = {
                 "vara",
                 "ja",
                 "töötama"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c04-1-10",
+              "et": "Me elame koos.",
+              "en": "We live together.",
+              "alt": [
+                "Meie elame koos."
+              ],
+              "strict": true,
+              "cloze": "elame",
+              "hint": "live (we)",
+              "tags": [
+                "g:verb-present-regular",
+                "t:daily-routine"
+              ],
+              "words": [
+                "meie",
+                "elama",
+                "koos"
               ]
             },
             {
@@ -3329,7 +3350,7 @@ export const content = {
         {
           "id": "u04-2",
           "title": "Saying no, and verbs that change",
-          "situation": "It is your day off. Your roommate asks what you are doing and where you are going, and you say what you are not doing today.",
+          "situation": "A day without lectures. Your roommate asks what you are doing and where you are going, and you say what you are not doing today.",
           "grammar": "<p><b>Saying no.</b> English adds <i>do not</i>: <i>I work</i>, <i>I do not work</i>. Estonian puts <b>ei</b> in front of the verb and drops the person ending. What is left is the same for everyone:</p><table><tr><td><i>ma töötan</i></td><td><i>ma <b>ei tööta</b></i></td><td>I don't work</td></tr><tr><td><i>sa töötad</i></td><td><i>sa <b>ei tööta</b></i></td><td>you don't work</td></tr><tr><td><i>nad töötavad</i></td><td><i>nad <b>ei tööta</b></i></td><td>they don't work</td></tr></table><p>A quick way to find the form: take the I-form and drop the <i>-n</i>. <i>tean</i> (I know) gives <i>ei tea</i>, <i>räägin</i> gives <i>ei räägi</i>, <i>olen</i> gives <i>ei ole</i>. You met this in unit 1 with <i>Ma ei saa aru</i>. In speech <i>ei ole</i> often shrinks to <b>pole</b>: <i>Ta pole kodus</i>, he or she isn't at home.</p><p><b>Verbs that change.</b> A few very common verbs do not keep the stem of their ma-form. The endings are the regular ones; only the stem moves.</p><table><tr><td><i>minema</i> (to go)</td><td><i>ma lähen, sa lähed, ta läheb, me läheme, te lähete, nad lähevad</i></td><td><i>ei lähe</i></td></tr><tr><td><i>tegema</i> (to do, make)</td><td><i>ma teen, sa teed, ta teeb, me teeme, te teete, nad teevad</i></td><td><i>ei tee</i></td></tr></table><p>Other verbs change one consonant inside: <i>rääkima</i> (to speak) gives <i>ma räägin</i>, <i>õppima</i> (to study, learn) gives <i>ma õpin</i>. So learn the I-form together with each new verb. It shows you the stem, and the stem gives you every other form.</p>",
           "sound": {
             "note": "<p>The <b>ä</b> in <i>lähen</i> and <i>räägin</i> is close to the <i>a</i> in English <i>cat</i>: mouth wide open, tongue forward. Estonian <b>a</b> is further back, as in <i>father</i>. Each pair below differs only in <b>ä</b> against <b>a</b>.</p>",
@@ -3397,6 +3418,28 @@ export const content = {
                 "ei",
                 "töötama",
                 "täna"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c04-2-07",
+              "et": "Ma ei lähe täna ülikooli.",
+              "en": "I'm not going to the university today.",
+              "note": "A chunk. ülikooli is (to) the university, like koju. ei lähe is lähen minus the -n. Forms: ülikool, ülikooli, ülikooli.",
+              "strict": true,
+              "cloze": "lähe",
+              "hint": "go (after ei)",
+              "tags": [
+                "g:negation",
+                "g:irregular-verb-forms",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "minema",
+                "täna",
+                "ülikool"
               ]
             },
             {
@@ -3623,13 +3666,13 @@ export const content = {
           "shadow": [
             "Mida sa teed? Ma õpin eesti keelt.",
             "Kuhu sa lähed? Ma lähen koju.",
-            "Ma ei tööta täna. Me läheme välja."
+            "Ma ei lähe täna ülikooli. Me läheme välja."
           ]
         },
         {
           "id": "u04-3",
           "title": "Come, wait, look: commands",
-          "situation": "Friends come over to the apartment. You call them in, ask them to sit down and hurry your flatmate along.",
+          "situation": "Friends come over to the dorm kitchen. You call them in, ask them to sit down and hurry your roommate along.",
           "grammar": "<p>To tell <b>one friend</b> to do something, use the form you already know from <i>ei</i>: the I-form without <i>-n</i>.</p><table><tr><td><i>ma tulen</i></td><td><i><b>Tule!</b></i></td><td>Come!</td></tr><tr><td><i>ma ootan</i></td><td><i><b>Oota!</b></i></td><td>Wait!</td></tr><tr><td><i>ma vaatan</i></td><td><i><b>Vaata!</b></i></td><td>Look!</td></tr><tr><td><i>ma räägin</i></td><td><i><b>Räägi!</b></i></td><td>Speak!</td></tr></table><p>One common verb breaks the rule: <i>minema</i> (to go) gives <b>Mine!</b>, not <i>lähe</i>.</p><p>To a <b>stranger</b>, or to more than one person, the command ends in <b>-ge</b> or <b>-ke</b>: <i>Tulge!</i>, <i>Istuge!</i>, <i>Oodake!</i>, <i>Vaadake!</i>. The stem sometimes shifts, as in <i>oota</i> and <i>oodake</i>, so learn these forms whole. You know one from unit 1: <i>Palun korrake</i>.</p><p>Add <i>palun</i> to make any command a polite request: <i>Palun oodake siin.</i> English does the same with <i>please</i>. How to say <i>don't</i> comes later in the course.</p>",
           "sound": {
             "note": "<p>Commands are short and the stress falls on the first syllable: <i>TU-le</i>, <i>OO-ta</i>, <i>VAA-ta</i>. A single consonant between vowels is short; a double one is held. Each pair below differs only in that.</p>",
@@ -3911,7 +3954,7 @@ export const content = {
       ],
       "dialogue": {
         "id": "u04-dialogue",
-        "title": "A weekday in the apartment",
+        "title": "A weekday in the dorm",
         "lines": [
           {
             "who": "Katrin",
@@ -3919,27 +3962,27 @@ export const content = {
             "en": "Good morning! You're up early."
           },
           {
-            "who": "Lucas",
-            "et": "Jah, ma töötan täna kodus. Ja sina?",
-            "en": "Yes, I'm working from home today. And you?"
+            "who": "Emily",
+            "et": "Jah, aga ma ei lähe täna ülikooli. Ma õpin kodus eesti keelt.",
+            "en": "Yes, but I'm not going to the university today. I'm studying Estonian at home."
           },
           {
             "who": "Katrin",
-            "et": "Ma ei tööta täna. Ma õpin eesti keelt. Homme on eksam.",
-            "en": "I'm not working today. I'm studying Estonian. There's an exam tomorrow."
-          },
-          {
-            "who": "Lucas",
             "et": "Sa räägid juba hästi.",
             "en": "You already speak well."
           },
           {
-            "who": "Katrin",
-            "et": "Aitäh!",
-            "en": "Thanks!"
+            "who": "Emily",
+            "et": "Aitäh! Ja sina?",
+            "en": "Thanks! And you?"
           },
           {
-            "who": "Lucas",
+            "who": "Katrin",
+            "et": "Ma õpin ka kodus. Homme on eksam.",
+            "en": "I'm studying at home too. There's an exam tomorrow."
+          },
+          {
+            "who": "Emily",
             "et": "Oota! Kas see on sinu telefon?",
             "en": "Wait! Is this your phone?"
           },
@@ -3950,11 +3993,11 @@ export const content = {
           },
           {
             "who": "Katrin",
-            "et": "Lucas, see on Maria. Me õpime koos.",
-            "en": "Lucas, this is Maria. We study together."
+            "et": "Emily, see on Maria. Me õpime koos.",
+            "en": "Emily, this is Maria. We study together."
           },
           {
-            "who": "Lucas",
+            "who": "Emily",
             "et": "Tere, Maria! Tule sisse. Palun istuge.",
             "en": "Hello, Maria! Come in. Please sit down."
           },
@@ -3964,32 +4007,32 @@ export const content = {
             "en": "Thanks! Are you learning Estonian too?"
           },
           {
-            "who": "Lucas",
+            "who": "Emily",
             "et": "Natuke. Aga ma ei räägi hästi.",
             "en": "A little. But I don't speak it well."
           }
         ],
         "questions": [
           {
-            "q": "What is Lucas doing today?",
+            "q": "What is Emily not doing today?",
             "options": [
-              "Working from home",
-              "Studying for an exam",
-              "Going out"
+              "Going to the university",
+              "Studying Estonian",
+              "Getting up early"
             ],
             "answer": 0
           },
           {
             "q": "Why is Katrin studying?",
             "options": [
-              "She starts a new job",
+              "She starts a new course",
               "She has an exam tomorrow",
-              "Lucas asks her to"
+              "Emily asks her to"
             ],
             "answer": 1
           },
           {
-            "q": "What does Lucas find?",
+            "q": "What does Emily find?",
             "options": [
               "Her bag",
               "Her dictionary",
@@ -4002,7 +4045,7 @@ export const content = {
             "options": [
               "Katrin's teacher",
               "Someone Katrin studies with",
-              "Lucas's colleague"
+              "Emily's sister"
             ],
             "answer": 1
           }
@@ -13797,6 +13840,8 @@ export const audio = {
   "Ma armastan šokolaadi!": "/audio/696244740715.m4a",
   "Ma ei joo kohvi.": "/audio/ef0eda040700.m4a",
   "Ma ei joo kohvi. Ma joon teed.": "/audio/900d6858999c.m4a",
+  "Ma ei lähe täna ülikooli.": "/audio/72675c24d2dc.m4a",
+  "Ma ei lähe täna ülikooli. Me läheme välja.": "/audio/5050de6458ec.m4a",
   "Ma ei oska nädalavahetusel puhata.": "/audio/a2f63678eaee.m4a",
   "Ma ei oska tantsida.": "/audio/cf858bbf13b9.m4a",
   "Ma ei saa aru.": "/audio/8d6608aeb861.m4a",
@@ -13807,8 +13852,6 @@ export const audio = {
   "Ma ei söö liha.": "/audio/f8406eadc045.m4a",
   "Ma ei taha täna süüa teha.": "/audio/6f6aaa64a2fa.m4a",
   "Ma ei tea.": "/audio/b07e95de333e.m4a",
-  "Ma ei tööta täna.": "/audio/a1442a807ddb.m4a",
-  "Ma ei tööta täna. Me läheme välja.": "/audio/e86a2cb2e31f.m4a",
   "Ma elan Tartus.": "/audio/9953b8603429.m4a",
   "Ma elan koos sõbraga.": "/audio/2459ebf396f1.m4a",
   "Ma elan siin.": "/audio/dd61e17d9f14.m4a",
@@ -13876,6 +13919,7 @@ export const audio = {
   "Ma õpin eesti keelt.": "/audio/ccd4156e0d85.m4a",
   "Ma õpin iga päev eesti keelt.": "/audio/d463a860ef53.m4a",
   "Mais on juba soe.": "/audio/71ce32d5967c.m4a",
+  "Me elame koos.": "/audio/67b0ee29dcd0.m4a",
   "Me jalutasime pargis.": "/audio/8c23e69b706e.m4a",
   "Me läheme kinno.": "/audio/a9abff50b8ed.m4a",
   "Me läheme kohvikusse.": "/audio/a249d094c522.m4a",
@@ -14108,7 +14152,6 @@ export const audio = {
   "Ta on noor.": "/audio/382a1a613c28.m4a",
   "Ta on pikk.": "/audio/0846ae915776.m4a",
   "Ta on pärit Itaaliast.": "/audio/cba3de99d1c5.m4a",
-  "Ta on tubli, ta ärkab vara ja töötab.": "/audio/49e5a0dc808d.m4a",
   "Ta on täna haige.": "/audio/cdafec32aeab.m4a",
   "Ta on õpetaja.": "/audio/7462849caf76.m4a",
   "Ta oskab hästi laulda.": "/audio/6ea550b184ac.m4a",
@@ -14403,13 +14446,13 @@ export const dialogueAudio = {
   ],
   "u04-dialogue": [
     "/audio/d899fdda0b54.m4a",
-    "/audio/612b03785b48.m4a",
-    "/audio/22a8e091a021.m4a",
+    "/audio/f3bcc01bc8d7.m4a",
     "/audio/feaa573d7fba.m4a",
-    "/audio/4e076419dc92.m4a",
+    "/audio/e81c6aa78291.m4a",
+    "/audio/821f50779aae.m4a",
     "/audio/838fe72aeca6.m4a",
     "/audio/9976f877ab23.m4a",
-    "/audio/25a6da012fee.m4a",
+    "/audio/1daeaf98fd0d.m4a",
     "/audio/27926b75c835.m4a",
     "/audio/22ec31cd2e89.m4a",
     "/audio/526da07bc182.m4a"
