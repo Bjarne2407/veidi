@@ -71,4 +71,15 @@ describe("AdminNav", () => {
     expect(link.textContent).toBe("Reports 3");
     expect(screen.queryByRole("link", { name: "Reports" })).toBeNull();
   });
+
+  it("scrolls the current link into view on load", () => {
+    nav.pathname = "/admin/content";
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    render(<AdminNav openReports={0} />);
+    delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(scrollIntoView).toHaveBeenCalledWith({ inline: "nearest", block: "nearest" });
+    expect(scrollIntoView.mock.contexts[0]).toBe(screen.getByRole("link", { name: "Content" }));
+  });
 });

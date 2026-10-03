@@ -8,6 +8,7 @@ import { latestSessions, practiceHours } from "@/server/admin/overview-sessions"
 import { listReports } from "@/server/admin/reports";
 
 import { AnswersChart } from "./overview/answers-chart";
+import { firstOpenGroups } from "./overview/first-open-groups";
 import { HardestPhrasesPanel } from "./overview/hardest-phrases-panel";
 import { InviteFunnel } from "./overview/invite-funnel";
 import { InvitesPanel } from "./overview/invites-panel";
@@ -18,28 +19,15 @@ import { OverviewTiles } from "./overview/overview-tiles";
 import { PracticeHours } from "./overview/practice-hours";
 import { ReachPanel } from "./overview/reach-panel";
 import { reachUnits } from "./overview/reach-units";
-import { groupReports, type ReportGroup } from "./parts/group-reports";
+import { groupReports } from "./parts/group-reports";
 import { requireAdminPage } from "./require-admin-page";
 
 export const dynamic = "force-dynamic";
 
-// The three newest open groups, with only the fields the panel draws.
-function firstOpen(groups: ReportGroup[]) {
-  return groups
-    .filter((g) => !g.resolved)
-    .slice(0, 3)
-    .map(({ key, itemId, count, createdAt, category, note }) => ({
-      key,
-      itemId,
-      count,
-      createdAt,
-      category,
-      note,
-    }));
-}
+const cell = "min-w-0 [&>*]:h-full";
 
-// Desktop: a 12-column grid. Below lg one column, in the order the plan gives; `order-*`
-// reorders it there and `lg:order-none` hands the desktop order back to the DOM.
+// Desktop: a 12-column grid. The DOM is the phone order; `lg:order-*` sets the desktop rows
+// (chart, funnel; hours, reach, hardest; sessions, reports, invites).
 export default async function AdminOverviewPage() {
   await requireAdminPage();
   const now = new Date();
@@ -57,7 +45,7 @@ export default async function AdminOverviewPage() {
       newestInvites(),
     ]);
 
-  const openReports = firstOpen(groupReports(reports));
+  const openReports = firstOpenGroups(groupReports(reports));
   const hardestThree = phrases.slice(0, 3);
   const items = itemsFor([
     ...openReports.flatMap((g) => (g.itemId === null ? [] : [g.itemId])),
@@ -75,28 +63,28 @@ export default async function AdminOverviewPage() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
       <OverviewHead loadedAt={now.toISOString()} />
       <OverviewTiles daily={daily} people={people} />
-      <div className="order-3 min-w-0 lg:order-none [&>*]:h-full lg:col-span-8">
-        <AnswersChart data={daily} />
-      </div>
-      <div className="order-6 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
-        <InviteFunnel funnel={funnel} />
-      </div>
-      <div className="order-7 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
-        <PracticeHours hours={hours} />
-      </div>
-      <div className="order-8 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
-        <ReachPanel units={reachUnits(content.units, starts)} />
-      </div>
-      <div className="order-9 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
-        <HardestPhrasesPanel rows={hardest} />
-      </div>
-      <div className="order-5 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
-        <LatestSessionsPanel sessions={sessions} />
-      </div>
-      <div className="order-2 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
+      <div className={`${cell} lg:order-7 lg:col-span-4`}>
         <OpenReportsPanel groups={openReports} items={items} />
       </div>
-      <div className="order-10 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
+      <div className={`${cell} lg:order-1 lg:col-span-8`}>
+        <AnswersChart data={daily} />
+      </div>
+      <div className={`${cell} lg:order-6 lg:col-span-4`}>
+        <LatestSessionsPanel sessions={sessions} />
+      </div>
+      <div className={`${cell} lg:order-2 lg:col-span-4`}>
+        <InviteFunnel funnel={funnel} />
+      </div>
+      <div className={`${cell} lg:order-3 lg:col-span-4`}>
+        <PracticeHours hours={hours} />
+      </div>
+      <div className={`${cell} lg:order-4 lg:col-span-4`}>
+        <ReachPanel units={reachUnits(content.units, starts)} />
+      </div>
+      <div className={`${cell} lg:order-5 lg:col-span-4`}>
+        <HardestPhrasesPanel rows={hardest} />
+      </div>
+      <div className={`${cell} lg:order-8 lg:col-span-4`}>
         <InvitesPanel invites={invites} />
       </div>
     </div>

@@ -6,6 +6,7 @@ import type { ItemInfo } from "@/server/admin/content-items";
 import type { AdminReport } from "@/server/admin/reports";
 
 import { groupReports } from "../parts/group-reports";
+import { firstOpenGroups } from "./first-open-groups";
 import { OpenReportsPanel } from "./open-reports-panel";
 
 afterEach(cleanup);
@@ -40,11 +41,7 @@ const report = (over: Partial<AdminReport> = {}): AdminReport => {
 
 const renderPanel = (reports: AdminReport[], items = ITEMS) =>
   render(
-    <OpenReportsPanel
-      groups={groupReports(reports).filter((g) => !g.resolved)}
-      items={items}
-      now={NOW}
-    />,
+    <OpenReportsPanel groups={firstOpenGroups(groupReports(reports))} items={items} now={NOW} />,
   );
 
 describe("OpenReportsPanel", () => {

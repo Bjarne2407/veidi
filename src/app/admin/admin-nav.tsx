@@ -15,6 +15,13 @@ const LINKS = [
 const LINK =
   "text-ink-2 rounded-pill lg:rounded-sm flex min-h-11 shrink-0 items-center justify-between gap-2 px-3.5 py-2 font-semibold whitespace-nowrap no-underline lg:px-3";
 
+// On a phone the row scrolls sideways; bring the current link into view when it mounts.
+function scrollToCurrent(link: HTMLAnchorElement | null) {
+  if (link && typeof link.scrollIntoView === "function") {
+    link.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }
+}
+
 export function AdminNav({ openReports }: { openReports: number }) {
   const pathname = usePathname();
   return (
@@ -32,6 +39,7 @@ export function AdminNav({ openReports }: { openReports: number }) {
             key={href}
             href={href}
             aria-current={isActive ? "page" : undefined}
+            ref={isActive ? scrollToCurrent : undefined}
             className={cn(LINK, isActive && "bg-paper text-ink")}
           >
             {label}
