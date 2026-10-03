@@ -108,7 +108,7 @@ describe("a phrase group's screen in the session", () => {
       o.startsWith("group") ? o : String(LIVE.findIndex((i) => i.id === o)),
     );
     expect(labels).toEqual(
-      "0 1 2 3 group-1 4 5 6 7 group-2 8 9 10".split(" ").map((l) => l.replace("-", " ")),
+      "0 1 2 3 group-1 4 5 6 7 group-2 8 9 10 11".split(" ").map((l) => l.replace("-", " ")),
     );
     expect(order.filter((o) => o.startsWith("group"))).toEqual(["group 1", "group 2"]);
     for (const g of [1, 2]) {

@@ -90,12 +90,13 @@ function answerDueCards(r: Rig): void {
 }
 
 // A rig standing on a sound drill (a lesson session right after lesson 2's
-// intro, lesson 1 done before; lesson 1 has no sound) or on the first unit's
-// dialogue (a review with all its lessons introduced), with no events yet.
+// intro, lesson 1 done the day before so lesson 2 is the day's first and skips
+// the load check; lesson 1 has no sound) or on the first unit's dialogue (a
+// review with all its lessons introduced), with no events yet.
 function onKind(kind: "sound" | "dialogue"): Rig {
   let r =
     kind === "sound"
-      ? rig(introduced(1), { kind: "lesson" })
+      ? rig(introduced(1), { kind: "lesson" }, START + 24 * 60 * MIN)
       : rig(introduced(CONTENT.units[0]?.lessons.length ?? 0), { kind: "review" });
   if (kind === "sound") r.controller.completeLesson();
   // The dialogue comes once the due cards are answered, a review batch at a time.
