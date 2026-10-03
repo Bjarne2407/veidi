@@ -123,7 +123,7 @@ reopening a resolved report from the page.
   the report grouping, a new prop where one is needed; nothing that is
   there changes.
 
-Not owned: every other part. The segmented control, the track row and
+Off limits: every other part. The segmented control, the track row and
 the reach chart are plan 47's to extend; the panel, the tag and the
 formatters are closed to both plans, and a change one of them needs is
 an `/escalate`. Also not owned: the rest of `src/app/admin/**`,

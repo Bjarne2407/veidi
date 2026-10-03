@@ -215,7 +215,7 @@ strings quoted above, and:
   returns every lesson (step 5); `src/app/admin/content/page.tsx` only
   if that changes a call.
 
-Not owned: `src/app/admin/reports/**`, `src/app/admin/users/**`, the
+Off limits: `src/app/admin/reports/**`, `src/app/admin/users/**`, the
 rest of `src/app/admin/content/**`, `src/app/api/admin/**`,
 `src/contracts/**`, `src/components/**`.
 
