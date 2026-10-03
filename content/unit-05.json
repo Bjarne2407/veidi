@@ -6,7 +6,7 @@
     {
       "id": "u05-1",
       "title": "One bag, two bags: the plural",
-      "situation": "You are packing up after a weekend at a friend's place. Books, bags and keys are everywhere, and you sort out what is where.",
+      "situation": "You are moving into your dorm room. Bags, books and keys are everywhere, and you sort out what is where.",
       "grammar": "<p>English nouns hardly change: <i>book</i>, <i>books</i>, <i>book's</i>. Estonian nouns change their ending much more, depending on their job in the sentence. The form you have used so far, <i>kott</i> (bag) or <i>raamat</i> (book), is the <b>base form</b>. It is the one in the dictionary and the one that does the action or gets described: <i>See on minu raamat.</i></p><p>Every noun has a second key form, the <b>stem form</b>. It often looks a little different from the base form, and there is no safe rule to guess it, so dictionaries list it next to the base form. From now on, learn each noun as a pair:</p><table><tr><td><i>raamat</i></td><td><i>raamatu</i></td><td>book</td></tr><tr><td><i>kott</i></td><td><i>koti</i></td><td>bag</td></tr><tr><td><i>pood</i></td><td><i>poe</i></td><td>store</td></tr><tr><td><i>laps</i></td><td><i>lapse</i></td><td>child</td></tr><tr><td><i>võti</i></td><td><i>võtme</i></td><td>key</td></tr><tr><td><i>auto</i></td><td><i>auto</i></td><td>car</td></tr></table><p>The stem form will carry many endings later in the course. The first one is the <b>plural</b>: add <b>-d</b> to the stem form. <i>raamatu</i> gives <i>raamatu<b>d</b></i>, <i>koti</i> gives <i>koti<b>d</b></i>, <i>poe</i> gives <i>poe<b>d</b></i>, <i>võtme</i> gives <i>võtme<b>d</b></i>. That is why <i>kott</i> becomes <i>kotid</i> with one <i>t</i>, and <i>võti</i> becomes <i>võtmed</i>: the stem was already different.</p><p><i>see</i> (this, that) has its own plural, <b>need</b> (these, those). The verb stays <i>on</i>, just as <i>ta on</i> and <i>nad on</i> share one form: <i>See on kott. Need on kotid.</i></p>",
       "sound": {
         "note": "<p>The plural <b>-d</b> is short and soft. Estonian <b>d</b>, <b>b</b> and <b>g</b> have no buzz of the voice and no puff of air, so they sit between English <i>d</i> and <i>t</i>. At the end of a word, stop cleanly and don't add a vowel after it: <i>kotid</i>, not <i>kotidə</i>.</p><p>Estonian <b>t</b> is held a little longer and firmer than <b>d</b>. Each pair below differs only in <b>d</b> against <b>t</b> at the end.</p>",
@@ -82,6 +82,17 @@
           "words": ["kott", "olema", "seal"]
         },
         {
+          "id": "c05-1-11",
+          "et": "Padjad ja tekid on seal.",
+          "en": "The pillows and blankets are over there.",
+          "note": "padi, padja, padjad · tekk, teki, tekid. Forms: padi, padja, patja; tekk, teki, tekki.",
+          "cloze": "Padjad",
+          "hint": "pillows",
+          "strict": true,
+          "tags": ["g:plural-nominative", "g:noun-forms-basic", "t:home"],
+          "words": ["padi", "ja", "tekk", "olema", "seal"]
+        },
+        {
           "id": "c05-1-05",
           "et": "Kus on võtmed?",
           "en": "Where are the keys?",
@@ -103,6 +114,16 @@
           "words": ["võti", "olema", "siin"]
         },
         {
+          "id": "c05-1-10",
+          "et": "Kus on minu laadija?",
+          "en": "Where's my charger?",
+          "note": "laadija comes from laadima, to charge. Forms: laadija, laadija, laadijat.",
+          "cloze": "laadija",
+          "hint": "charger",
+          "tags": ["g:questions", "g:noun-forms-basic", "t:home"],
+          "words": ["kus", "olema", "mina", "laadija"]
+        },
+        {
           "id": "c05-1-07",
           "et": "Lapsed on kodus.",
           "en": "The children are at home.",
@@ -111,7 +132,19 @@
           "hint": "children",
           "strict": true,
           "tags": ["g:plural-nominative", "t:family-people"],
-          "words": ["laps", "olema", "kodu"]
+          "words": ["laps", "olema", "kodu"],
+          "removed": true
+        },
+        {
+          "id": "c05-1-09",
+          "et": "Toakaaslased on kodus.",
+          "en": "The roommates are at home.",
+          "note": "toa- from tuba (room) + kaaslane (companion). toakaaslane, toakaaslase, toakaaslased. Forms: toakaaslane, toakaaslase, toakaaslast.",
+          "cloze": "Toakaaslased",
+          "hint": "roommates",
+          "strict": true,
+          "tags": ["g:plural-nominative", "t:home"],
+          "words": ["toakaaslane", "olema", "kodu"]
         },
         {
           "id": "c05-1-08",
@@ -145,7 +178,7 @@
     {
       "id": "u05-2",
       "title": "Big, small, new, old: describing things",
-      "situation": "You walk past the stalls at a weekend flea market and say what you see: this bag is big, that phone is old, those books are new.",
+      "situation": "You look for cheap winter clothes in a second-hand shop and say what you see: this jacket is warm, that bag is big, those books are new.",
       "grammar": "<p>A describing word, an <b>adjective</b>, can stand in two places, just as in English.</p><p><b>After on:</b> <i>Kott on suur.</i> The bag is big. <i>See on odav.</i> It's cheap.</p><p><b>Before the noun:</b> <i>suur kott</i>, a big bag. <i>See kott on väga suur.</i> This bag is very big. Here <i>see</i> works like English <i>this</i> or <i>that</i> before a noun.</p><p>There is no gender to match, since Estonian has none. What does change is <b>number</b>. When the thing is plural, the adjective gets <b>-d</b> as well, and it is built the same way as a noun plural, on the stem form:</p><table><tr><td><i>suur</i></td><td><i>suure</i></td><td><i>suure<b>d</b></i></td><td>big</td></tr><tr><td><i>väike</i></td><td><i>väikese</i></td><td><i>väikese<b>d</b></i></td><td>small</td></tr><tr><td><i>uus</i></td><td><i>uue</i></td><td><i>uue<b>d</b></i></td><td>new</td></tr><tr><td><i>vana</i></td><td><i>vana</i></td><td><i>vana<b>d</b></i></td><td>old</td></tr><tr><td><i>ilus</i></td><td><i>ilusa</i></td><td><i>ilusa<b>d</b></i></td><td>beautiful, nice</td></tr><tr><td><i>kallis</i></td><td><i>kalli</i></td><td><i>kalli<b>d</b></i></td><td>expensive</td></tr></table><p>So: <i>Raamat on uus.</i> <i>Raamatud on uue<b>d</b>.</i> And before the noun: <i>uued raamatud</i>, new books. With the other endings you will meet later, the adjective follows the noun too; that comes step by step.</p><p>Two small words make adjectives stronger: <b>väga</b> (very) and <b>liiga</b> (too). <i>väga ilus</i>, very nice. <i>liiga kallis</i>, too expensive.</p>",
       "sound": {
         "note": "<p>Many adjectives have a long vowel: <i>suur</i>, <i>uus</i>, <i>uued</i>, <i>suured</i>. Hold the double vowel clearly longer than a single one. In <i>väike</i> the <i>äi</i> glides in one syllable: <i>VÄI-ke</i>.</p><p>Consonants count too. A single consonant between vowels is short, a double one is held. Each pair below differs only in that.</p>",
@@ -231,7 +264,19 @@
           "cloze": "värske",
           "hint": "fresh",
           "tags": ["g:adjectives-basic", "t:shopping"],
-          "words": ["kas", "see", "olema", "värske"]
+          "words": ["kas", "see", "olema", "värske"],
+          "removed": true
+        },
+        {
+          "id": "c05-2-08",
+          "et": "Need kindad on soojad.",
+          "en": "These gloves are warm.",
+          "note": "kinnas, kinda, kindad · soe, sooja, soojad. Forms: kinnas, kinda, kinnast.",
+          "cloze": "soojad",
+          "hint": "warm (plural)",
+          "strict": true,
+          "tags": ["g:adjectives-basic", "g:plural-nominative", "t:clothes-colours"],
+          "words": ["see", "kinnas", "olema", "soe"]
         },
         {
           "id": "c05-2-05",
@@ -302,8 +347,8 @@
     {
       "id": "u05-3",
       "title": "Red, black, green: colors and clothes",
-      "situation": "At a clothes stall at the market you look through hats, scarves and shoes, ask about colors and say what fits and what doesn't.",
-      "grammar": "<p>Colors are adjectives, so everything from lesson 2 applies: <i>Müts on punane.</i> The hat is red. <i>punane müts</i>, a red hat.</p><p>Many colors end in <b>-ne</b>. Their stem form ends in <b>-se</b>, and the plural in <b>-sed</b>:</p><table><tr><td><i>punane</i></td><td><i>punase</i></td><td><i>punased</i></td><td>red</td></tr><tr><td><i>sinine</i></td><td><i>sinise</i></td><td><i>sinised</i></td><td>blue</td></tr><tr><td><i>roheline</i></td><td><i>rohelise</i></td><td><i>rohelised</i></td><td>green</td></tr><tr><td><i>kollane</i></td><td><i>kollase</i></td><td><i>kollased</i></td><td>yellow</td></tr></table><p>The others you learn as pairs, like any word: <i>must, musta</i> (black), <i>valge, valge</i> (white), <i>hall, halli</i> (gray), <i>pruun, pruuni</i> (brown). Plural: <i>mustad</i>, <i>valged</i>, <i>hallid</i>, <i>pruunid</i>.</p><p>Clothes work the same way: <i>särk, särgi</i> (shirt), <i>kleit, kleidi</i> (dress), <i>müts, mütsi</i> (hat), <i>king, kinga</i> (shoe), <i>sokk, soki</i> (sock), <i>jope, jope</i> (jacket). So a pair of black shoes is <i>mustad kingad</i>.</p><p>To ask about a color, say <b>Mis värvi see on?</b>, what color is it. <i>värv</i> is color; take <i>mis värvi</i> as a chunk for now. To offer a choice, put <b>või</b> (or) in between: <i>Hall või pruun?</i></p>",
+      "situation": "It's Halloween, and the dorm has a costume party. You find a costume and a hat at a second-hand shop, then talk about colors and costumes at the party.",
+      "grammar": "<p>Colors are adjectives, so everything from lesson 2 applies: <i>Müts on punane.</i> The hat is red. <i>punane müts</i>, a red hat.</p><p>Many colors end in <b>-ne</b>. Their stem form ends in <b>-se</b>, and the plural in <b>-sed</b>:</p><table><tr><td><i>punane</i></td><td><i>punase</i></td><td><i>punased</i></td><td>red</td></tr><tr><td><i>sinine</i></td><td><i>sinise</i></td><td><i>sinised</i></td><td>blue</td></tr><tr><td><i>roheline</i></td><td><i>rohelise</i></td><td><i>rohelised</i></td><td>green</td></tr><tr><td><i>kollane</i></td><td><i>kollase</i></td><td><i>kollased</i></td><td>yellow</td></tr></table><p>The others you learn as pairs, like any word: <i>must, musta</i> (black), <i>valge, valge</i> (white), <i>hall, halli</i> (gray), <i>pruun, pruuni</i> (brown), <i>oranž, oranži</i> (orange). Plural: <i>mustad</i>, <i>valged</i>, <i>hallid</i>, <i>pruunid</i>, <i>oranžid</i>.</p><p>Clothes work the same way: <i>särk, särgi</i> (shirt), <i>kleit, kleidi</i> (dress), <i>müts, mütsi</i> (hat), <i>king, kinga</i> (shoe), <i>sokk, soki</i> (sock), <i>jope, jope</i> (jacket). So a pair of black shoes is <i>mustad kingad</i>.</p><p>To ask about a color, say <b>Mis värvi see on?</b>, what color is it. <i>värv</i> is color; take <i>mis värvi</i> as a chunk for now. To offer a choice, put <b>või</b> (or) in between: <i>Hall või pruun?</i></p>",
       "sound": {
         "note": "<p>Keep the Estonian <b>r</b> a quick tap or roll of the tongue tip, as in <i>roheline</i>, <i>pruun</i> and <i>särk</i>. The English r, with the tongue pulled back, can sound unclear to Estonian ears. The first pair differs only in <b>r</b> against <b>l</b>.</p><p><i>hall</i> (gray) has a back <b>a</b>, as in <i>father</i>. Open the mouth wide and push the tongue forward, and you get <b>ä</b>, as in <i>cat</i>, and a different word. That is the second pair.</p>",
         "pairs": [
@@ -412,70 +457,112 @@
           "hint": "or",
           "tags": ["g:adjectives-basic", "t:clothes-colours"],
           "words": ["hall", "või", "pruun"]
+        },
+        {
+          "id": "c05-3-10",
+          "et": "Sinu kostüüm on väga lahe!",
+          "en": "Your costume is really cool!",
+          "note": "lahe is the everyday word for cool, great. Forms: kostüüm, kostüümi, kostüümi; lahe, laheda, lahedat.",
+          "cloze": "lahe",
+          "hint": "cool",
+          "tags": ["g:adjectives-basic", "t:clothes-colours"],
+          "words": ["sina", "kostüüm", "olema", "väga", "lahe"]
+        },
+        {
+          "id": "c05-3-11",
+          "et": "Ma olen must kass.",
+          "en": "I'm a black cat.",
+          "note": "No word for a, as in Ma olen tudeng. Forms: kass, kassi, kassi.",
+          "cloze": "must",
+          "hint": "black",
+          "tags": ["g:adjectives-basic", "g:olema-present", "t:clothes-colours"],
+          "words": ["mina", "olema", "must", "kass"]
+        },
+        {
+          "id": "c05-3-12",
+          "et": "Kõrvitsad on oranžid.",
+          "en": "The pumpkins are orange.",
+          "note": "kõrvits, kõrvitsa, kõrvitsad · oranž, oranži, oranžid. Forms: kõrvits, kõrvitsa, kõrvitsat; oranž, oranži, oranži.",
+          "cloze": "oranžid",
+          "hint": "orange (plural)",
+          "strict": true,
+          "tags": ["g:adjectives-basic", "g:plural-nominative", "t:clothes-colours"],
+          "words": ["kõrvits", "olema", "oranž"]
+        },
+        {
+          "id": "c05-3-13",
+          "et": "Nõiad, vampiirid ja kummitused!",
+          "en": "Witches, vampires and ghosts!",
+          "note": "nõid, nõia, nõiad · vampiir, vampiiri, vampiirid · kummitus, kummituse, kummitused. Forms: nõid, nõia, nõida; vampiir, vampiiri, vampiiri; kummitus, kummituse, kummitust.",
+          "cloze": "Nõiad",
+          "hint": "witches",
+          "strict": true,
+          "tags": ["g:plural-nominative", "t:holidays"],
+          "words": ["nõid", "vampiir", "ja", "kummitus"]
         }
       ],
       "shadow": [
         "Mis värvi see on? See on sinine.",
         "Minu kingad on mustad.",
-        "Hall või pruun? Ma lihtsalt vaatan."
+        "Sinu kostüüm on väga lahe! Ma olen must kass."
       ]
     }
   ],
   "dialogue": {
     "id": "u05-dialogue",
-    "title": "At the market stall",
+    "title": "At the second-hand shop",
     "lines": [
-      { "who": "Siim", "et": "Tere päevast!", "en": "Good afternoon!" },
-      { "who": "Nora", "et": "Tere! Ma lihtsalt vaatan.", "en": "Hello! I'm just looking." },
+      { "who": "Kertu", "et": "Tere päevast!", "en": "Good afternoon!" },
+      { "who": "Marie", "et": "Tere! Ma lihtsalt vaatan.", "en": "Hello! I'm just looking." },
       {
-        "who": "Siim",
-        "et": "Palun! Mütsid on siin, sallid on seal.",
-        "en": "Go ahead! The hats are here, the scarves are over there."
+        "who": "Kertu",
+        "et": "Palun! Mütsid on siin, kostüümid on seal.",
+        "en": "Go ahead! The hats are here, the costumes are over there."
       },
-      { "who": "Nora", "et": "Mis värvi see sall on?", "en": "What color is this scarf?" },
+      { "who": "Marie", "et": "Mis värvi see müts on?", "en": "What color is this hat?" },
       {
-        "who": "Siim",
-        "et": "See on roheline. Aga need on sinised ja hallid.",
-        "en": "It's green. But these ones are blue and gray."
+        "who": "Kertu",
+        "et": "See on hall. Aga need on mustad ja punased.",
+        "en": "It's gray. But these ones are black and red."
       },
-      { "who": "Nora", "et": "Kas see müts on uus?", "en": "Is this hat new?" },
+      { "who": "Marie", "et": "Kas see müts on uus?", "en": "Is this hat new?" },
       {
-        "who": "Siim",
+        "who": "Kertu",
         "et": "Ei, see on vana, aga väga soe.",
         "en": "No, it's old, but very warm."
       },
-      { "who": "Nora", "et": "Ja need kingad?", "en": "And these shoes?" },
+      { "who": "Marie", "et": "Ja see kostüüm?", "en": "And this costume?" },
       {
-        "who": "Siim",
-        "et": "Need on uued. Punased ja väga ilusad!",
-        "en": "They're new. Red and very nice!"
+        "who": "Kertu",
+        "et": "See on nõid! Must ja oranž, väga lahe.",
+        "en": "It's a witch! Black and orange, really cool."
       },
       {
-        "who": "Nora",
-        "et": "Jah, ilusad, aga liiga väikesed.",
-        "en": "Yes, nice, but too small."
+        "who": "Marie",
+        "et": "Jah, lahe, aga liiga väike.",
+        "en": "Yes, cool, but too small."
       },
       {
-        "who": "Siim",
-        "et": "Kahju. Aga see kott? See on odav.",
-        "en": "Too bad. But what about this bag? It's cheap."
+        "who": "Kertu",
+        "et": "Kahju. Aga see must kass? See on suur ja odav.",
+        "en": "Too bad. But what about this black cat? It's big and cheap."
       },
       {
-        "who": "Nora",
-        "et": "Oi, suur ja must. Väga hea!",
-        "en": "Oh, big and black. Very good!"
+        "who": "Marie",
+        "et": "Oi, must kass! Väga hea!",
+        "en": "Oh, a black cat! Very good!"
       }
     ],
     "questions": [
       {
-        "q": "What does Nora say when she arrives?",
+        "q": "What does Marie say when she arrives?",
         "options": ["She is just looking", "She needs a hat", "She is in a hurry"],
         "answer": 0
       },
       {
-        "q": "What color is the first scarf Nora asks about?",
-        "options": ["Blue", "Gray", "Green"],
-        "answer": 2
+        "q": "What color is the first hat Marie asks about?",
+        "options": ["Black", "Gray", "Red"],
+        "answer": 1
       },
       {
         "q": "What is true about the hat?",
@@ -483,13 +570,13 @@
         "answer": 1
       },
       {
-        "q": "Why are the red shoes no good for Nora?",
-        "options": ["They are too expensive", "They are old", "They are too small"],
+        "q": "Why is the witch costume no good for Marie?",
+        "options": ["It is too expensive", "It is old", "It is too small"],
         "answer": 2
       },
       {
-        "q": "What is the bag like?",
-        "options": ["Small and white", "Big, black and cheap", "Old and heavy"],
+        "q": "What is the black cat costume like?",
+        "options": ["Small and white", "Big and cheap", "Old and heavy"],
         "answer": 1
       }
     ]
