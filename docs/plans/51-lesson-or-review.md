@@ -201,9 +201,12 @@ is ported (L6).
    activity at once. `kind` is required. `reducer.content-change.test.ts` runs as `{ kind:
    "lesson" }`, so its "never lesson A again" guard is still exercised.
    The golden session in `planner-golden.test.ts`
-   runs as `{ kind: "review" }`; the only expected change in its inline
-   snapshot is that the lesson line and its new cards drop out, the rest
-   of the order as it was, and the PR body shows that diff (no blind
+   runs as `{ kind: "review" }`; its inline snapshot changes as
+   expected: the u02 lesson line and its cards drop out, the later lines
+   move earlier (the dialogue to about +0:40), and the freed time to
+   +10:00 fills with weak-spot extras and at most one sound drill under
+   the same rules; every other line keeps its kind and order. The PR
+   body shows that diff and explains each new line (no blind
    `-u`). The lesson flow is covered by the explicit assertions above, no
    second snapshot (`.claude/rules/tests.md` allows only the golden).
 
