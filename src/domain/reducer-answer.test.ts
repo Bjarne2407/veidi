@@ -181,10 +181,9 @@ describe("apply for answer events", () => {
 
   it("walks one card through tiles, typing, fallbacks and typing again", () => {
     const walk: [AnswerData["mode"], AnswerData["result"], string][] = [
-      ["tiles", "ok", "tiles 1 0 false"],
-      ["tiles", "wrong", "tiles 1 0 false"],
-      ["produce", "wrong", "tiles 1 0 false"], // typed answer on a tiles card
-      ["tiles", "almost", "typing 0 0 false"],
+      ["tiles", "wrong", "tiles 0 0 false"],
+      ["produce", "wrong", "tiles 0 0 false"], // typed answer on a tiles card
+      ["tiles", "almost", "typing 0 0 false"], // one correct tile answer, a typo counts
       ["tiles", "ok", "typing 0 0 false"], // tile answer on a typing card
       ["produce", "wrong", "typing 0 1 false"],
       ["produce", "almost", "typing 0 1 false"],

@@ -67,25 +67,20 @@ describe("card mode: tiles before typing", () => {
     expect(modeOf(state, "u01-w0")).toBe("tiles");
   });
 
-  it("keeps tiles after one correct tile answer", () => {
-    expect(modeOf(answered("u01-1", "u01-w0", [TILE_OK]), "u01-w0")).toBe("tiles");
-  });
-
-  it("types a card settled by two correct tile answers", () => {
-    const state = answered("u01-1", "u01-w0", [TILE_OK, TILE_OK]);
+  it("types a card after one correct tile answer", () => {
+    const state = answered("u01-1", "u01-w0", [TILE_OK]);
     expect(state.cards["u01-w0"]!.inputMode).toBe("typing");
     expect(modeOf(state, "u01-w0")).toBe(typedModeOf(state, "u01-w0"));
   });
 
   it("gives a card that fell back after two wrong typed answers tiles again", () => {
-    const state = answered("u01-1", "u01-w0", [TILE_OK, TILE_OK, TYPED_WRONG, TYPED_WRONG]);
+    const state = answered("u01-1", "u01-w0", [TILE_OK, TYPED_WRONG, TYPED_WRONG]);
     expect(state.cards["u01-w0"]!.hasFallenBack).toBe(true);
     expect(modeOf(state, "u01-w0")).toBe("tiles");
   });
 
   it("types a fallen-back card again after one correct tile answer", () => {
     const state = answered("u01-1", "u01-w0", [
-      TILE_OK,
       TILE_OK,
       TYPED_WRONG,
       TYPED_WRONG,
@@ -96,7 +91,7 @@ describe("card mode: tiles before typing", () => {
 
   it("gives a gap item on tiles tiles, and a typed mode once it is typed", () => {
     expect(modeOf(answered("u02-1", "u02-vesi", []), "u02-vesi")).toBe("tiles");
-    const typed = answered("u02-1", "u02-vesi", [TILE_OK, TILE_OK]);
+    const typed = answered("u02-1", "u02-vesi", [TILE_OK]);
     expect(modeOf(typed, "u02-vesi")).toBe(typedModeOf(typed, "u02-vesi"));
   });
 
