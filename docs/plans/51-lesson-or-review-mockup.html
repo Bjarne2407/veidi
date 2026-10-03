@@ -78,6 +78,7 @@ button { font-family: inherit; }
 .seg button.on { background: var(--brand); color: var(--brand-ink); }
 .grow { flex: 1; }
 .footer-links { display: flex; justify-content: center; gap: 14px; padding-top: 12px; }
+.credit { margin: 6px 0 0; text-align: center; font-size: var(--t-xs); color: var(--ink-3); }
 .footer-links span { font-size: var(--t-xs); color: var(--ink-3); text-decoration: underline; }
 
 /* Session top bar: the kind sits left of the meter, small, ink-3. */
@@ -194,6 +195,7 @@ button { font-family: inherit; }
 <template id="links">
   <div class="grow"></div>
   <div class="footer-links"><span>Report a mistake</span><span>Privacy</span><span>Impressum</span></div>
+  <p class="credit">Audio: Neurokõne by TartuNLP, University of Tartu. Phrases are written with AI help and checked automatically, not by a native speaker. Please report mistakes.</p>
 </template>
 
 <template id="speaker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg></template>
@@ -277,7 +279,7 @@ function progress() {
 }
 
 function lessonPage(screen) {
-  const top = `<div class="ptop">${BACK}<span class="title">Unit 1</span></div>`;
+  const top = `<div class="ptop">${BACK.replace('aria-label="Back"', 'aria-label="Progress"')}<span class="title">Unit 1</span></div>`;
   const seg = (at, n) => `<div class="segments" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="${i < at ? 'on' : ''}"></i>`).join('')}</div>`;
   if (screen === 'first') {
     return el(`${top}<div class="column"><div class="where"><div class="line"><p>Lesson</p><span>1 of 4</span></div>${seg(1, 4)}</div>

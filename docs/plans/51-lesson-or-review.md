@@ -20,16 +20,17 @@ in this list is reopened:
 - The reference is `docs/plans/51-lesson-or-review-mockup.html` (round
   8). It replaces round 5's screen 2 (home) and the unit list of screen
   11 (an exception to UX5); everything it doesn't draw stays as it is.
-- Session kinds. `lesson`: the most recently introduced lesson while
-  any of its cards is still in learning (a lesson session left early is
-  finished first), else the next lesson (plan 44's cards, plan 50's
-  groups); then only that lesson's cards until each had its second
+- Session kinds. `lesson`: the next lesson, the one `lessonStatus`
+  names (plan 44's cards, plan 50's groups); then only that lesson's cards until each had its second
   showing, then the summary. A card answered wrong comes back within
   the session as it does today, so the session runs until every card of
   the lesson has left learning or is due later than `LEARN_AHEAD_MS`.
   In this kind only, the card just shown may come back through
   learn-ahead when no other card of the lesson is left (an exception to
-  plan 48's rule, so the last card of a lesson is never stranded).
+  plan 48's rule, so the last card of a lesson is never stranded). A
+  lesson session left early is not resumed: the lesson counts as
+  introduced, and its learning cards come back in the next review like
+  any learning card due.
   It ignores the minutes picker. `review`:
   never a lesson; learning cards due, reviews due, then the leftovers
   (plan 48: weak-spot cards, at most one sound drill between them), for
@@ -49,7 +50,8 @@ in this list is reopened:
     anyway", which starts a `review`; it is hidden when a fresh review
     session would have no activity at all.
   "Review {n} phrases" counts what `dueCount` counts; "Review 1 phrase"
-  for one. When reviews are not due but leftovers exist, home is in the
+  for one. The footer stays as today, with the credit and the
+  disclaimer (P16). When reviews are not due but leftovers exist, home is in the
   "neither" state with "Practice anyway".
 - The first visit's "Start" (`start-screen.tsx`) starts a `lesson`.
 - "Keep going" on the summary starts what home would offer first: a
@@ -152,30 +154,32 @@ is ported (L6).
 1. Session kinds in the planner. `newSession(startMs, minutes, kind)`
    with `kind` `{ kind: "lesson" } | { kind: "review" } | { kind:
    "practice"; lessonId }`; `Session` keeps it, and `planNext` branches
-   on it. `lesson`: no budget; the most recently introduced lesson
-   while any of its cards is in learning, else the note drill and the
-   next lesson when `lessonStatus` is `ok` (else no activity); then
+   on it. `lesson`: no budget; the note drill and the next lesson when
+   `lessonStatus` is `ok` (else no activity); then
    learning and relearning cards of that lesson due now or within
    `LEARN_AHEAD_MS`, the card just shown included when it is the only
    one left, then no activity. `review`: today's planner without any lesson: it
    never calls `lessonThatFits`, not for an overdue lesson, not after
    the reviews' share and not in `planLast` (where `hadItsLesson` would
    today offer one), whatever the budget, Open included. `practice`: no
-   budget; the lesson's introduced cards not yet seen in this session,
+   budget; the lesson's live, introduced cards not yet seen in this
+   session,
    in the order above, then no activity → verify: planner tests on plan
    48's first-day fixture: a `lesson` session introduces the lesson,
    shows each card twice and ends, with no review and no other lesson's
    card; the same with one answer Again, also on the last card left
    (that card comes back, the session ends after it with the meter
-   full); a `lesson` session started after one that ended early
-   finishes the earlier lesson's learning cards and introduces nothing; `lesson` and `practice` still return a
+   full); `lesson` and `practice` still return a
    card with the clock past the picked minutes; a `review` never returns
    a lesson with one available, timed with its extras run out and Open;
    a fresh `review` with only leftovers returns a weak-spot card and
    with neither returns no activity at once; a `practice` returns
-   exactly the lesson's introduced cards once each, the same order when
-   planned twice from one state, and none of another lesson; a `lesson`
-   with no lesson available returns no activity at once.
+   exactly the lesson's live, introduced cards once each (a removed
+   item with a card is left out), each in the mode `modeFor` gives, the
+   same order when planned twice from one state, and none of another
+   lesson; a `practice` of an unknown or not introduced lesson returns
+   no activity at once; a `lesson` with no lesson available returns no
+   activity at once.
 
 2. The session knows its kind. `session-kind.ts` parses `kind` and
    `lesson` from the URL (`/session?kind=lesson|review|practice`,
@@ -210,7 +214,9 @@ is ported (L6).
    "Practice anyway" is hidden when there are no leftovers; a
    `home-stats` test that maps progress fixtures to each of the four
    states, including "nothing due but leftovers" (neither, with
-   "Practice anyway") and "nothing at all" (neither, without it); the e2e
+   "Practice anyway") and "nothing at all" (neither, without it), and
+   one with a known number of due cards whose review count equals
+   `dueCount`; the e2e
    lines that press home's start button use the new names.
 
 4. Progress. `progressView` gives each unit its lessons with `learned`
@@ -244,7 +250,8 @@ is ported (L6).
 6. E2E. New `e2e/lesson-or-review.test.ts`, a fresh guest at 375 × 812:
    the first visit's "Start" runs a `lesson` (top bar "New lesson") to
    the summary, every card answered right through `e2e/session.ts`;
-   home then shows no "Review" start (the lesson's cards graduated and
+   home then shows "Tere tagasi!" and either "New lesson: …" or "All
+   done for today.", and no "Review" start (the lesson's cards graduated and
    are not due). Whether it offers lesson 2 depends on the load check
    and is covered by step 3's `home-stats` test, not here;
    Progress shows unit 1 open with lesson 1 linked; its page shows 4
