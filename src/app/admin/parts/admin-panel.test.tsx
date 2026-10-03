@@ -18,6 +18,18 @@ describe("AdminPanel", () => {
     expect(screen.getByRole("link", { name: "People" }).getAttribute("href")).toBe("/admin/users");
   });
 
+  it("gives the link a 44 px hit area through a before: pseudo element", () => {
+    render(
+      <AdminPanel title="Hours" link={{ href: "/admin/users", label: "People" }}>
+        <p>x</p>
+      </AdminPanel>,
+    );
+    const cls = screen.getByRole("link", { name: "People" }).className;
+    expect(cls).toContain("before:absolute");
+    expect(cls).toContain("before:-inset-y-3");
+    expect(cls).toContain("before:-inset-x-2");
+  });
+
   it("has no link without one and takes a class for the grid span", () => {
     const { container } = render(
       <AdminPanel title="Hours" className="col-span-4">

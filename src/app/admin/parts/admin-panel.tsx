@@ -24,7 +24,7 @@ export function AdminPanel({
         {link ? (
           <Link
             href={link.href}
-            className="text-ink text-sm font-semibold whitespace-nowrap underline"
+            className="text-ink relative text-sm font-semibold whitespace-nowrap underline before:absolute before:-inset-x-2 before:-inset-y-3 before:content-['']"
           >
             {link.label}
           </Link>
