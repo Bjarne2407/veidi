@@ -192,7 +192,8 @@ function move(): boolean {
   return true;
 }
 
-describe("a lesson round", () => {
+// The round walks every card of lesson 1 twice through the UI: far past 5 s on a loaded machine.
+describe("a lesson round", { timeout: 30_000 }, () => {
   it("names itself New lesson and ends with the summary after the lesson's cards", () => {
     grading.allRight = true;
     setup();
