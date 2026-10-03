@@ -5172,7 +5172,7 @@ export const content = {
         {
           "id": "u06-1",
           "title": "Eleven to a hundred: numbers and prices",
-          "situation": "You are at a Saturday market with a few euros in your pocket. You ask what things cost and listen for the numbers in the answer.",
+          "situation": "It is December and the Christmas market is up on Town Hall Square. You go from stall to stall, ask what things cost and listen for the numbers in the answer.",
           "grammar": "<p>You know <i>üks</i> to <i>kümme</i>. Every number up to a hundred is built from those ten words and two endings.</p><p><b>11 to 19</b>: add <b>-teist</b> to the small number. There are no special words like English <i>eleven</i> and <i>twelve</i>.</p><table><tr><td><i>üks<b>teist</b></i></td><td>11</td><td><i>kuus<b>teist</b></i></td><td>16</td></tr><tr><td><i>kaks<b>teist</b></i></td><td>12</td><td><i>seitse<b>teist</b></i></td><td>17</td></tr><tr><td><i>kolm<b>teist</b></i></td><td>13</td><td><i>kaheksa<b>teist</b></i></td><td>18</td></tr><tr><td><i>neli<b>teist</b></i></td><td>14</td><td><i>üheksa<b>teist</b></i></td><td>19</td></tr><tr><td><i>viis<b>teist</b></i></td><td>15</td><td></td><td></td></tr></table><p><b>Tens</b>: add <b>-kümmend</b>. <i>kaks<b>kümmend</b></i> (20), <i>kolm<b>kümmend</b></i> (30), <i>neli<b>kümmend</b></i> (40), <i>viis<b>kümmend</b></i> (50), up to <i>üheksa<b>kümmend</b></i> (90). Watch the spelling: on its own, ten is <i>kümme</i>; as part of a bigger number it is <i>-kümmend</i>.</p><p><b>In between</b>: say the ten, then the small number, as two words. <i>kakskümmend viis</i> is 25, <i>nelikümmend kaks</i> is 42. A hundred is <b>sada</b>.</p><p><b>Prices.</b> The money words are <i>euro</i> and <i>sent</i> (cent). After <i>üks</i> nothing changes: <i>üks euro</i>. After any number from two up, the word changes its ending: <i>kaks euro<b>t</b></i>, <i>viiskümmend sen<b>ti</b></i>. This form is the <b>partitive</b>, and lesson 3 is all about it. You have already met it in <i>kuus aasta<b>t</b> vana</i>.</p><p>To ask a price, say <b>Kui palju see maksab?</b>, how much does it cost. <i>maksma</i> means both to cost and to pay: <i>see maksab</i>, it costs; <i>ma maksan</i>, I pay. In speech the word for cents is often dropped: <i>kaheksa eurot viiskümmend</i>, eight fifty. In writing, Estonian uses a comma: 8,50 €.</p>",
           "sound": {
             "note": "<p>Stress stays on the very first syllable, however long the number gets: <i>KAKS-küm-mend</i>, <i>Ü-hek-sa-teist</i>. Say the rest lightly and quickly. <i>euro</i> starts with <i>e</i> gliding into <i>u</i>, <i>EU-ro</i>, not English <i>yoo-ro</i>.</p><p><b>ö</b> is an <i>e</i> said with rounded lips, with the tongue staying forward. Let the tongue slide back and you get <b>o</b>, and a different word. That is the first pair. The second pair differs only in length: <i>juust</i> (cheese) has a long <i>uu</i>, <i>just</i> (exactly) a short <i>u</i>.</p>",
@@ -5352,6 +5352,28 @@ export const content = {
                 "ainult",
                 "üks",
                 "euro"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c06-1-05",
+              "et": "Piparkook on odav, ainult üks euro.",
+              "en": "The gingerbread cookie is cheap, only one euro.",
+              "note": "After üks, euro does not change. ainult = only. Forms: piparkook, piparkoogi, piparkooki.",
+              "strict": true,
+              "cloze": "euro",
+              "hint": "euro",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "piparkook",
+                "olema",
+                "odav",
+                "ainult",
+                "üks",
+                "euro"
               ]
             },
             {
@@ -5387,6 +5409,25 @@ export const content = {
                 "kott",
                 "maksma",
                 "kolmkümmend",
+                "euro"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c06-1-06",
+              "et": "Hõõgvein maksab viis eurot.",
+              "en": "Mulled wine costs five euros.",
+              "note": "Forms: hõõgvein, hõõgveini, hõõgveini.",
+              "cloze": "viis",
+              "hint": "five",
+              "tags": [
+                "g:numbers-cardinal",
+                "t:numbers-prices"
+              ],
+              "words": [
+                "hõõgvein",
+                "maksma",
+                "viis",
                 "euro"
               ]
             },
@@ -5434,7 +5475,7 @@ export const content = {
         {
           "id": "u06-4",
           "title": "What time is it? Clock and days",
-          "situation": "Your phone is dead and a classmate has no watch either. You ask a stranger the time, then work out with your classmate what day it is and how long until the weekend.",
+          "situation": "It is the first week of lectures and the schedule is still new to you. You check with a classmate what time it is, which day it is and how long until the weekend.",
           "grammar": "<p><b>11 to 19</b>: add <b>-teist</b> to the small number. There are no special words like English <i>eleven</i> and <i>twelve</i>.</p><table><tr><td><i>üks<b>teist</b></i></td><td>11</td><td><i>kaks<b>teist</b></i></td><td>12</td></tr></table><p>To ask the time, say <i>Mis kell on?</i> <b>kell</b> means a clock or a watch, and it is also the word for <i>o'clock</i>. The answer is literally <i>the clock is three</i>: <i>Kell on kolm.</i></p><p>Half hours work differently from English. Estonian counts <b>toward</b> the next hour. <i>pool kolm</i> is half of the way to three, so <b>2:30</b>. If you know British English, be careful: <i>half three</i> there means 3:30, but <i>pool kolm</i> is 2:30. Quarters follow the same idea:</p><table><tr><td><i>Kell on kaks.</i></td><td>2:00</td></tr><tr><td><i>Kell on veerand kolm.</i></td><td>2:15, a quarter of the way to three</td></tr><tr><td><i>Kell on pool kolm.</i></td><td>2:30, half of the way to three</td></tr><tr><td><i>Kell on kolmveerand kolm.</i></td><td>2:45, three quarters of the way to three</td></tr><tr><td><i>Kell on täpselt kolm.</i></td><td>exactly 3:00</td></tr></table><p>Schedules, stores and tickets use the 24-hour clock, written with a dot: <i>18.00</i>. You say it as a plain number, <i>kell kaheksateist</i>.</p><p>The days of the week all end in <b>päev</b>, day, except Friday. The first four simply count: Monday is the first day, Tuesday the second, and so on.</p><table><tr><td><i>esmaspäev</i></td><td>Monday (the first day)</td></tr><tr><td><i>teisipäev</i></td><td>Tuesday (the second day)</td></tr><tr><td><i>kolmapäev</i></td><td>Wednesday (the third day)</td></tr><tr><td><i>neljapäev</i></td><td>Thursday (the fourth day)</td></tr><tr><td><i>reede</i></td><td>Friday</td></tr><tr><td><i>laupäev</i></td><td>Saturday</td></tr><tr><td><i>pühapäev</i></td><td>Sunday (the holy day)</td></tr></table><p>Days are written with a small letter, unlike English. To ask the day, say <i>Mis päev täna on?</i> Answer with <i>täna</i> (today) or <i>homme</i> (tomorrow): <i>Täna on reede.</i></p>",
           "sound": {
             "note": "<p>Stress stays on the very first syllable, however long the number gets: <i>KAKS-küm-mend</i>, <i>Ü-hek-sa-teist</i>. Say the rest lightly and quickly. <i>euro</i> starts with <i>e</i> gliding into <i>u</i>, <i>EU-ro</i>, not English <i>yoo-ro</i>.</p><p><b>ö</b> is an <i>e</i> said with rounded lips, with the tongue staying forward. Let the tongue slide back and you get <b>o</b>, and a different word. That is the first pair. The second pair differs only in length: <i>juust</i> (cheese) has a long <i>uu</i>, <i>just</i> (exactly) a short <i>u</i>.</p>",
@@ -5710,7 +5751,7 @@ export const content = {
         {
           "id": "u06-2",
           "title": "Two coffees, please: the partitive",
-          "situation": "You stop at a small cafe on the way to work, order for yourself and a colleague, and say what you do and don't eat.",
+          "situation": "At the supermarket checkout the cashier asks you a couple of quick questions. In the evening you meet friends at a bar, order for the table and say what you do and don't eat.",
           "grammar": "<p>In lesson 1 <i>euro</i> became <i>eurot</i> after a number. That form is the <b>partitive</b>. Its name says what it is for: a <b>part</b> of something, an amount you don't count out exactly. English has nothing like it; the closest is <i>some</i>, as in <i>some coffee</i>.</p><p>Each noun has its own partitive. Sometimes it looks like the stem form from unit 5, sometimes it adds <b>-t</b> or <b>-d</b>, and a few words change more. Learn it as the third form of every noun:</p><table><tr><td><i>kohv</i></td><td><i>kohvi</i></td><td><i>kohvi</i></td><td>coffee</td></tr><tr><td><i>piim</i></td><td><i>piima</i></td><td><i>piima</i></td><td>milk</td></tr><tr><td><i>tee</i></td><td><i>tee</i></td><td><i>tee<b>d</b></i></td><td>tea</td></tr><tr><td><i>õlu</i></td><td><i>õlle</i></td><td><i>õlu<b>t</b></i></td><td>beer</td></tr><tr><td><i>leib</i></td><td><i>leiva</i></td><td><i>leiba</i></td><td>(dark) bread</td></tr><tr><td><i>juust</i></td><td><i>juustu</i></td><td><i>juustu</i></td><td>cheese</td></tr><tr><td><i>vesi</i></td><td><i>vee</i></td><td><i>vett</i></td><td>water</td></tr><tr><td><i>inimene</i></td><td><i>inimese</i></td><td><i>inimes<b>t</b></i></td><td>person</td></tr></table><p>For now, use the partitive in three places.</p><p><b>1. After a number from two up</b>, and after <b>mitu</b> (how many). The noun stays singular: <i>kaks kohvi</i>, two coffees; <i>kolm teed</i>, three teas; <i>Mitu inimest?</i>, how many people? Measure words work the same way: <i>klaas vett</i>, a glass of water; <i>kilo suhkrut</i>, a kilo of sugar.</p><p><b>2. For what you eat, drink or look for.</b> <i>Ma joon kohvi.</i> I drink coffee. <i>Ma otsin juustu.</i> I'm looking for cheese. <i>mida</i>, which you know from <i>Mida sa teed?</i>, is the partitive of <i>mis</i>. <i>jooma</i> (to drink) changes its stem: <i>ma joon, sa jood, ta joob</i>.</p><p><b>3. After ei.</b> <i>Ma ei joo kohvi.</i> I don't drink coffee. <i>Piima pole.</i> There's no milk.</p><p>When you simply name a thing, it stays in the base form: <i>Üks kohv, palun.</i> One coffee, please.</p>",
           "sound": {
             "note": "<p>The partitive often sounds like the stem form with a heavier middle. <i>supp</i> (soup) has the stem form <i>supi</i> and the partitive <i>suppi</i>. <i>kook</i> (cake) has <i>koogi</i> and <i>kooki</i>. The only difference is the consonant in the middle: short and soft in the stem form, long and firm in the partitive. <i>vesi</i> works the same way: hold the <b>tt</b> in <i>vett</i>.</p><p>Each pair below differs only in that middle consonant. Listen for it; it tells you which form you are hearing.</p>",
@@ -5797,6 +5838,26 @@ export const content = {
               "words": [
                 "kolm",
                 "tee",
+                "palun"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c06-2-04",
+              "et": "Kaks õlut, palun.",
+              "en": "Two beers, please.",
+              "note": "After kaks, the partitive. Forms: õlu, õlle, õlut.",
+              "strict": true,
+              "cloze": "õlut",
+              "hint": "beers",
+              "tags": [
+                "g:partitive-uses",
+                "g:numbers-cardinal",
+                "t:food-drink"
+              ],
+              "words": [
+                "kaks",
+                "õlu",
                 "palun"
               ]
             },
@@ -5908,6 +5969,27 @@ export const content = {
                 "ei",
                 "jooma",
                 "kohv"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c06-2-05",
+              "et": "Kas kotti on vaja?",
+              "en": "Do you need a bag? (cashier)",
+              "note": "A chunk. on vaja = is needed. What is needed takes the partitive. Forms: kott, koti, kotti.",
+              "strict": true,
+              "cloze": "kotti",
+              "hint": "bag",
+              "tags": [
+                "g:partitive-uses",
+                "g:questions",
+                "t:shopping"
+              ],
+              "words": [
+                "kas",
+                "kott",
+                "olema",
+                "vaja"
               ]
             },
             {
@@ -5982,6 +6064,25 @@ export const content = {
                 "kilo",
                 "suhkur",
                 "palun"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c06-2-06",
+              "et": "Kas teil on kliendikaart?",
+              "en": "Do you have a loyalty card? (cashier)",
+              "note": "A chunk. teil on = you have (polite); having is explained in unit 9. Forms: kliendikaart, kliendikaardi, kliendikaarti.",
+              "cloze": "kliendikaart",
+              "hint": "loyalty card",
+              "tags": [
+                "g:questions",
+                "t:shopping"
+              ],
+              "words": [
+                "kas",
+                "teie",
+                "olema",
+                "kliendikaart"
               ]
             }
           ],
@@ -5994,7 +6095,7 @@ export const content = {
         {
           "id": "u06-3",
           "title": "With milk, without sugar: -ga and -ta",
-          "situation": "At the counter of a busy coffee bar you say how you want your drink, ask what is in the food, and pay.",
+          "situation": "Between lectures you grab something at the university café. At the counter you say how you want your drink, ask what is in the food, and pay.",
           "grammar": "<p>English puts <i>with</i> and <i>without</i> in front of a word. Estonian adds an ending to the <b>stem form</b> you learned in unit 5.</p><p><b>-ga</b> means <b>with</b>. <b>-ta</b> means <b>without</b>.</p><table><tr><td><i>piim</i></td><td><i>piima</i></td><td><i>piima<b>ga</b></i></td><td><i>piima<b>ta</b></i></td><td>milk</td></tr><tr><td><i>suhkur</i></td><td><i>suhkru</i></td><td><i>suhkru<b>ga</b></i></td><td><i>suhkru<b>ta</b></i></td><td>sugar</td></tr><tr><td><i>liha</i></td><td><i>liha</i></td><td><i>liha<b>ga</b></i></td><td><i>liha<b>ta</b></i></td><td>meat</td></tr><tr><td><i>sõber</i></td><td><i>sõbra</i></td><td><i>sõbra<b>ga</b></i></td><td></td><td>friend</td></tr><tr><td><i>kaart</i></td><td><i>kaardi</i></td><td><i>kaardi<b>ga</b></i></td><td></td><td>card</td></tr></table><p><i>Kohv piimaga.</i> Coffee with milk. <i>Tee sidruniga.</i> Tea with lemon.</p><p>With <i>-ta</i>, people usually put <b>ilma</b> in front as well. It adds nothing new, it just makes the <i>without</i> easier to hear: <i>ilma suhkruta</i>, without sugar.</p><p><i>-ga</i> also means <b>by</b> or <b>using</b>: <i>Ma maksan kaardiga.</i> I'll pay by card. And it works on pronouns, on the <i>minu</i> and <i>sinu</i> forms you know: <i>minuga</i>, with me; <i>sinuga</i>, with you. <i>Tule minuga!</i> Come with me!</p><p>To say that you do something together with a person, you can add <i>koos</i>: <i>Ma elan koos sõbraga.</i> I live with a friend.</p>",
           "sound": {
             "note": "<p>The <b>g</b> in <i>-ga</i> is the Estonian <b>g</b>: no buzz of the voice and no puff of air. It is softer and shorter than <b>k</b>, so <i>piimaga</i> never turns into <i>piimaka</i>. At the end of a word the same holds for <b>d</b> and <b>t</b>. That is the first pair.</p><p><b>õ</b>, as in <i>sõbraga</i> and <i>õlu</i>, has no English match. Say <i>o</i>, then spread your lips as for a smile and keep the tongue where it is. The second pair differs only in <b>õ</b> against <b>o</b>.</p>",
@@ -6220,6 +6321,26 @@ export const content = {
                 "elama",
                 "koos",
                 "sõber"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c06-3-06",
+              "et": "Ma elan koos toakaaslasega.",
+              "en": "I live with a roommate.",
+              "note": "koos = together. -ga goes on the stem form: toakaaslase + ga. Forms: toakaaslane, toakaaslase, toakaaslast.",
+              "strict": true,
+              "cloze": "toakaaslasega",
+              "hint": "with a roommate",
+              "tags": [
+                "g:comitative-abessive",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "elama",
+                "koos",
+                "toakaaslane"
               ]
             },
             {
@@ -6262,7 +6383,7 @@ export const content = {
       ],
       "dialogue": {
         "id": "u06-dialogue",
-        "title": "Two coffees at the counter",
+        "title": "At the Christmas market",
         "lines": [
           {
             "who": "Liis",
@@ -6270,64 +6391,54 @@ export const content = {
             "en": "Hello! What would you like?"
           },
           {
-            "who": "Omar",
-            "et": "Tere! Kaks kohvi, palun.",
-            "en": "Hello! Two coffees, please."
+            "who": "Kasia",
+            "et": "Tere! Kaks hõõgveini, palun.",
+            "en": "Hello! Two mulled wines, please."
           },
           {
             "who": "Liis",
-            "et": "Piimaga või ilma?",
-            "en": "With milk or without?"
+            "et": "Alkoholiga või ilma?",
+            "en": "With alcohol or without?"
           },
           {
-            "who": "Omar",
-            "et": "Üks piimaga ja üks ilma.",
-            "en": "One with milk and one without."
-          },
-          {
-            "who": "Liis",
-            "et": "Suhkruga?",
-            "en": "With sugar?"
-          },
-          {
-            "who": "Omar",
-            "et": "Ei, aitäh. Ilma suhkruta.",
-            "en": "No, thanks. Without sugar."
+            "who": "Kasia",
+            "et": "Üks alkoholiga ja üks ilma. Kui palju piparkook maksab?",
+            "en": "One with alcohol and one without. How much is a gingerbread cookie?"
           },
           {
             "who": "Liis",
-            "et": "Siin või kaasa?",
-            "en": "For here or to go?"
+            "et": "Ainult üks euro.",
+            "en": "Only one euro."
           },
           {
-            "who": "Omar",
-            "et": "Kaasa, palun. Kui palju see maksab?",
-            "en": "To go, please. How much is it?"
+            "who": "Kasia",
+            "et": "Üks piparkook ka, palun.",
+            "en": "One gingerbread cookie too, please."
           },
           {
             "who": "Liis",
-            "et": "Kokku kuus eurot kakskümmend.",
-            "en": "Six twenty in total."
+            "et": "Kokku üksteist eurot.",
+            "en": "Eleven euros in total."
           },
           {
-            "who": "Omar",
+            "who": "Kasia",
             "et": "Ma maksan kaardiga.",
             "en": "I'll pay by card."
           },
           {
             "who": "Liis",
-            "et": "Aitäh! Kohvid on kohe valmis.",
-            "en": "Thank you! The coffees will be ready in a moment."
+            "et": "Aitäh! Kõik on valmis.",
+            "en": "Thank you! It's all ready."
           },
           {
-            "who": "Omar",
+            "who": "Kasia",
             "et": "Suur aitäh!",
             "en": "Thanks a lot!"
           }
         ],
         "questions": [
           {
-            "q": "How many coffees does Omar order?",
+            "q": "How many mulled wines does Kasia order?",
             "options": [
               "One",
               "Two",
@@ -6336,38 +6447,38 @@ export const content = {
             "answer": 1
           },
           {
-            "q": "How does he want them?",
+            "q": "How does she want them?",
             "options": [
-              "Both with milk",
-              "Both without milk",
-              "One with milk and one without"
+              "Both with alcohol",
+              "Both without alcohol",
+              "One with alcohol and one without"
             ],
             "answer": 2
           },
           {
-            "q": "What about sugar?",
+            "q": "What else does she buy?",
             "options": [
-              "No sugar in either",
-              "Sugar in one",
-              "Sugar in both"
+              "A gingerbread cookie",
+              "A coffee",
+              "Nothing else"
             ],
             "answer": 0
           },
           {
-            "q": "How much does he pay?",
+            "q": "How much does she pay?",
             "options": [
-              "€2.60",
-              "€16.20",
-              "€6.20"
+              "€1",
+              "€10",
+              "€11"
             ],
             "answer": 2
           },
           {
-            "q": "How does he pay?",
+            "q": "How does she pay?",
             "options": [
               "By card",
               "In cash",
-              "His friend pays"
+              "Her friend pays"
             ],
             "answer": 0
           }
@@ -13976,6 +14087,7 @@ export const audio = {
   "Homme sõidan ma rongiga Tartusse.": "/audio/bd839abb8c52.m4a",
   "Häid jõule!": "/audio/4e1d6d4563bb.m4a",
   "Hästi, aitäh!": "/audio/cd1b63e7159b.m4a",
+  "Hõõgvein maksab viis eurot.": "/audio/656c32629f7b.m4a",
   "Ilm oli väga ilus.": "/audio/c018d847e299.m4a",
   "Ilma suhkruta, palun.": "/audio/0ebf1c18e3e4.m4a",
   "Ilusad lilled!": "/audio/5b9337a95871.m4a",
@@ -13999,9 +14111,11 @@ export const audio = {
   "Kaasa, palun.": "/audio/225627995d40.m4a",
   "Kahjuks mitte.": "/audio/537999343a62.m4a",
   "Kaks kohvi, palun.": "/audio/194aea598389.m4a",
+  "Kaks õlut, palun.": "/audio/9bbf6154a31b.m4a",
   "Kallis Liis!": "/audio/25b765c55e5c.m4a",
   "Kallis Liis! Tervitused Pärnust!": "/audio/1365f0218691.m4a",
   "Kanadas on talv väga külm.": "/audio/5d1862792e21.m4a",
+  "Kas kotti on vaja?": "/audio/f54b98c6d15c.m4a",
   "Kas kõik on selge?": "/audio/37c5880ea596.m4a",
   "Kas kõik on selge? Jah, kõik on selge.": "/audio/f232f366a295.m4a",
   "Kas ma pean kohe maksma?": "/audio/cf05fcedc367.m4a",
@@ -14044,6 +14158,7 @@ export const audio = {
   "Kas te räägite inglise keelt?": "/audio/143e1734641a.m4a",
   "Kas te saaksite aeglasemalt rääkida?": "/audio/4f0a74cd51a7.m4a",
   "Kas te saaksite natuke oodata?": "/audio/e480a0455f3e.m4a",
+  "Kas teil on kliendikaart?": "/audio/297e910cc9a0.m4a",
   "Kas teil on täna vaba laud?": "/audio/01687736aaf7.m4a",
   "Kas teile meeldib Eesti?": "/audio/a7f86d10cdc2.m4a",
   "Kass on laua all.": "/audio/475fad21234b.m4a",
@@ -14060,14 +14175,12 @@ export const audio = {
   "Kes on number neli?": "/audio/17633429133c.m4a",
   "Kes see on?": "/audio/31a849b12453.m4a",
   "Kes see on? See on minu toakaaslane Jonas.": "/audio/b6849f0e27c4.m4a",
-  "Kilo suhkrut, palun.": "/audio/7e07121ead62.m4a",
   "Kirjuta mulle!": "/audio/5bc7d5cb91ea.m4a",
   "Kohtumiseni!": "/audio/c9380a406e13.m4a",
   "Kohv piimaga, ilma suhkruta.": "/audio/f9c59f7aae33.m4a",
   "Kohv piimaga.": "/audio/91602c3e66cb.m4a",
   "Kokku kaheksa eurot viiskümmend.": "/audio/d424495c3701.m4a",
   "Kollased mütsid on odavad.": "/audio/47f67cc9fbc3.m4a",
-  "Kolm teed, palun.": "/audio/0e26caf2bebd.m4a",
   "Kontsert algab kell seitse.": "/audio/003b5ae57bbc.m4a",
   "Kontsert algas kell seitse.": "/audio/150b5c9d3b35.m4a",
   "Kontsert on üheksandal mail.": "/audio/a146ddb61083.m4a",
@@ -14114,7 +14227,6 @@ export const audio = {
   "Loeng on homme.": "/audio/82be5341b1a8.m4a",
   "Ma armastan sind.": "/audio/4f24c0c6212c.m4a",
   "Ma armastan šokolaadi!": "/audio/696244740715.m4a",
-  "Ma ei joo kohvi.": "/audio/ef0eda040700.m4a",
   "Ma ei joo kohvi. Ma joon teed.": "/audio/900d6858999c.m4a",
   "Ma ei lähe täna ülikooli.": "/audio/72675c24d2dc.m4a",
   "Ma ei lähe täna ülikooli. Me läheme välja.": "/audio/5050de6458ec.m4a",
@@ -14129,7 +14241,7 @@ export const audio = {
   "Ma ei taha täna süüa teha.": "/audio/6f6aaa64a2fa.m4a",
   "Ma ei tea.": "/audio/b07e95de333e.m4a",
   "Ma elan Tartus.": "/audio/9953b8603429.m4a",
-  "Ma elan koos sõbraga.": "/audio/2459ebf396f1.m4a",
+  "Ma elan koos toakaaslasega.": "/audio/2c87c2b17b51.m4a",
   "Ma elan siin.": "/audio/dd61e17d9f14.m4a",
   "Ma helistan sulle hiljem.": "/audio/a0c02c58f249.m4a",
   "Ma helistan sulle hiljem. Ütle talle tervist!": "/audio/a456cc9a18f2.m4a",
@@ -14368,6 +14480,7 @@ export const audio = {
   "Piim on külmkapis.": "/audio/cd029635cdc7.m4a",
   "Piima pole.": "/audio/14154055ca7c.m4a",
   "Pilt on seinal.": "/audio/3c46765fa0ab.m4a",
+  "Piparkook on odav, ainult üks euro.": "/audio/b56ad81d7886.m4a",
   "Poed on täna kinni.": "/audio/9c9d9d2381ad.m4a",
   "Pole probleemi.": "/audio/1cdcd135e34f.m4a",
   "Pood ei ole kaugel.": "/audio/9922df7127c8.m4a",
@@ -14388,7 +14501,6 @@ export const audio = {
   "See ei ole vale, see on õige.": "/audio/50cab19a8758.m4a",
   "See film meeldib mulle väga.": "/audio/b5ad5206079f.m4a",
   "See jope on soe.": "/audio/59ae19d9a220.m4a",
-  "See kott maksab kolmkümmend eurot.": "/audio/44f3f37cee30.m4a",
   "See kott on väga suur.": "/audio/778f6d0b6047.m4a",
   "See maksab kaks eurot.": "/audio/e19e9832bd23.m4a",
   "See on Kai.": "/audio/942671afdb03.m4a",
@@ -14401,7 +14513,6 @@ export const audio = {
   "See on minu sõbra korter.": "/audio/6675980d757e.m4a",
   "See on minu toakaaslane Jonas.": "/audio/ee7c76ac756d.m4a",
   "See on minu õpetaja.": "/audio/e043eee1f52e.m4a",
-  "See on odav, ainult üks euro.": "/audio/d6b524336797.m4a",
   "See on odav.": "/audio/ee91f9072055.m4a",
   "See on raamatukogu.": "/audio/236959d6f4f3.m4a",
   "See on siin lähedal.": "/audio/6440e4c903d4.m4a",
@@ -14756,16 +14867,14 @@ export const dialogueAudio = {
   ],
   "u06-dialogue": [
     "/audio/536e607ddb18.m4a",
-    "/audio/3e052898142b.m4a",
-    "/audio/6403115b9f5a.m4a",
-    "/audio/481680d922b2.m4a",
-    "/audio/c58cf20ec207.m4a",
-    "/audio/58f195bd8da3.m4a",
-    "/audio/f3d4b8c51d97.m4a",
-    "/audio/9bb19fe85266.m4a",
-    "/audio/6b4182f8a393.m4a",
+    "/audio/6ab186bec795.m4a",
+    "/audio/600a4a0bf4bf.m4a",
+    "/audio/96cf105b54f6.m4a",
+    "/audio/d81945e10fae.m4a",
+    "/audio/29a31e635b30.m4a",
+    "/audio/068562d9a1e2.m4a",
     "/audio/eeb8f3bc11a5.m4a",
-    "/audio/900c072ddd9d.m4a",
+    "/audio/021f93807b6d.m4a",
     "/audio/8f4234ae5460.m4a"
   ],
   "u07-dialogue": [
