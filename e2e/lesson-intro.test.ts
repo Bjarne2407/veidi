@@ -8,7 +8,7 @@ import { currentStep, lessonIntro } from "./session";
 
 test.use({ viewport: { width: 375, height: 812 } });
 
-const SCREENS = 9;
+const SCREENS = 4;
 const TITLE = content.units[0].lessons[0].title;
 
 // The window does not scroll in a session: the first ancestor with overflow-y auto or scroll does.

@@ -9,7 +9,6 @@ import { emptyState } from "@/domain/reducer";
 import { CONTENT } from "../_learner/content";
 import { practiseLesson, toPhrases } from "./lesson-intro.fixtures";
 import { SessionLoop } from "./session-loop";
-import { TRIALS } from "./sound-trials";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => "/session" }));
@@ -68,7 +67,6 @@ describe("session loop", () => {
     practise();
     expect(events.filter((e) => e.kind !== "time").map((e) => [e.kind, e.ref])).toEqual([
       ["lesson", LESSON?.id],
-      ...Array.from({ length: TRIALS }, () => ["sound", expect.any(String) as string]),
     ]);
     expect(screen.queryByRole("region", { name: "New lesson" })).toBeNull();
     expect(screen.getByRole("button", { name: "Check" })).toBeTruthy();

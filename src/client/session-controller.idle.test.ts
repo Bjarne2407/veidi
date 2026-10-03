@@ -76,16 +76,22 @@ function answer(r: Rig, right = false): void {
   r.controller.next();
 }
 
-// A rig standing on a sound drill (right after lesson 1's intro) or on the
-// first unit's dialogue (all its lessons introduced), with no events yet.
-function onKind(kind: "sound" | "dialogue"): Rig {
-  const r = kind === "sound" ? rig() : rig(introduced(CONTENT.units[0]?.lessons.length ?? 0));
-  if (kind === "sound") r.controller.completeLesson();
-  // The dialogue comes as an extra, once the due cards are answered.
-  for (let i = 0; i < 500 && kind === "dialogue" && r.controller.current()?.kind === "card"; i++) {
+// Answers cards until the activity on screen is no longer one.
+function answerDueCards(r: Rig): void {
+  for (let i = 0; i < 500 && r.controller.current()?.kind === "card"; i++) {
     r.clock.ms += 8_000;
     answer(r, true);
   }
+}
+
+// A rig standing on a sound drill (right after lesson 2's intro, lesson 1 done
+// before; lesson 1 has no sound) or on the first unit's dialogue (all its
+// lessons introduced), with no events yet.
+function onKind(kind: "sound" | "dialogue"): Rig {
+  const r = rig(introduced(kind === "sound" ? 1 : (CONTENT.units[0]?.lessons.length ?? 0)));
+  // Lesson 2 and the dialogue come once the due cards are answered.
+  answerDueCards(r);
+  if (kind === "sound") r.controller.completeLesson();
   if (r.controller.current()?.kind !== kind) throw new Error(`expected a ${kind}`);
   r.events.length = 0;
   return r;

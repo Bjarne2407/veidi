@@ -167,9 +167,9 @@ describe("session controller, first session from empty progress (10 minutes)", (
     expect(Object.keys(r.controller.progress().cards)).toHaveLength(
       FIRST_LESSON?.items.filter((i) => !i.removed).length ?? -1,
     );
-    expect(r.controller.current()?.kind).toBe("sound");
-    r.controller.completeSound();
-    expect(r.controller.current()?.kind).toBe("card");
+    const next = r.controller.current();
+    expect(next?.kind).toBe("card");
+    expect(FIRST_LESSON?.items.map((i) => i.id)).toContain(next?.kind === "card" ? next.id : "");
     r.clock.ms += ANSWER_MS;
     expect(r.controller.answerCard("kraaks").result).toBe("wrong");
     const ref = r.events.find((e) => e.kind === "answer")?.ref ?? "";
