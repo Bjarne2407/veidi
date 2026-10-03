@@ -128,4 +128,40 @@ describe("cloze card", () => {
     fireEvent.keyDown(gap(), { key: "Enter" });
     expect(onContinue).toHaveBeenCalledOnce();
   });
+
+  it("puts Check right after the field with no spacer between", () => {
+    setup();
+    expect(gap().compareDocumentPosition(check()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelector(".grow.md\\:hidden")).toBeNull();
+  });
+
+  it("keeps focus in the field when a disabled Check is pressed", () => {
+    setup();
+    gap().focus();
+    const notPrevented = fireEvent.mouseDown(check());
+    expect(notPrevented).toBe(false);
+    expect(document.activeElement).toBe(gap());
+  });
+
+  it("focuses the gap on mount", () => {
+    setup();
+    expect(document.activeElement).toBe(gap());
+  });
+
+  it("sets the keyboard hints on the gap", () => {
+    setup();
+    expect(gap().getAttribute("enterkeyhint")).toBe("done");
+    expect(gap().getAttribute("autocorrect")).toBe("off");
+    expect(gap().getAttribute("autocapitalize")).toBe("off");
+  });
+
+  it("ignores Enter while composing and checks on Enter after it", () => {
+    const { onAnswer } = setup();
+    type("räägin");
+    fireEvent.keyDown(gap(), { key: "Enter", isComposing: true });
+    fireEvent.keyDown(gap(), { key: "Enter", keyCode: 229 });
+    expect(onAnswer).not.toHaveBeenCalled();
+    fireEvent.keyDown(gap(), { key: "Enter" });
+    expect(onAnswer).toHaveBeenCalledWith("räägin");
+  });
 });

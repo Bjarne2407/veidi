@@ -31,6 +31,8 @@ export function GapInput({ value, onChange, onEnter, inputRef, state, readOnly }
       aria-label="Missing word"
       autoComplete="off"
       autoCapitalize="off"
+      autoCorrect="off"
+      enterKeyHint="done"
       spellCheck={false}
       // At least the mockup's 5.2ch, wider for longer words.
       style={{ width: `${String(Math.max(5.2, value.length + 1))}ch` }}
@@ -38,7 +40,9 @@ export function GapInput({ value, onChange, onEnter, inputRef, state, readOnly }
         onChange(e.target.value);
       }}
       onKeyDown={(e) => {
-        if (e.key !== "Enter") return;
+        // An Enter that commits an IME composition is not a check. Safari reports it with keyCode 229 after compositionend.
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- keyCode 229 is the only signal Safari gives
+        if (e.key !== "Enter" || e.nativeEvent.isComposing || e.keyCode === 229) return;
         e.preventDefault();
         onEnter();
       }}

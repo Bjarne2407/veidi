@@ -183,4 +183,50 @@ describe("typing card", () => {
     expect(label.className).not.toContain("flex-1");
     expect(label.parentElement?.className).toContain("text-center");
   });
+
+  it("puts Check right after the field with no spacer between", () => {
+    setup();
+    expect(box().compareDocumentPosition(check()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelector(".grow.md\\:hidden")).toBeNull();
+  });
+
+  it("keeps focus in the field when a disabled Check is pressed", () => {
+    setup();
+    box().focus();
+    const notPrevented = fireEvent.mouseDown(check());
+    expect(notPrevented).toBe(false);
+    expect(document.activeElement).toBe(box());
+  });
+
+  it("focuses the field on mount", () => {
+    setup();
+    expect(document.activeElement).toBe(box());
+  });
+
+  it("sets the keyboard hints on the field", () => {
+    setup();
+    expect(box().getAttribute("enterkeyhint")).toBe("done");
+    expect(box().getAttribute("autocorrect")).toBe("off");
+    expect(box().getAttribute("autocapitalize")).toBe("off");
+  });
+
+  it("ignores Enter while composing and checks on Enter after it", () => {
+    const { onAnswer } = setup();
+    type("tere");
+    fireEvent.keyDown(box(), { key: "Enter", isComposing: true });
+    fireEvent.keyDown(box(), { key: "Enter", keyCode: 229 });
+    expect(onAnswer).not.toHaveBeenCalled();
+    fireEvent.keyDown(box(), { key: "Enter" });
+    expect(onAnswer).toHaveBeenCalledWith("tere");
+  });
+
+  it("sizes the box to its content between 2.5em and 5em and scrolls past that", () => {
+    setup();
+    const cls = box().classList;
+    expect(cls).toContain("field-sizing-content");
+    expect(cls).toContain("min-h-[2.5em]");
+    expect(cls).toContain("max-h-[5em]");
+    expect(cls).toContain("overflow-y-auto");
+    expect(cls).not.toContain("overflow-hidden");
+  });
 });

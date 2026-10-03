@@ -7,6 +7,7 @@ import { AnswerBox } from "@/components/exercise/answer-box";
 import { type AnswerResult, AnswerResultSheet } from "@/components/exercise/answer-result-sheet";
 import { CheckBar } from "@/components/exercise/check-bar";
 import { PromptPanel } from "@/components/exercise/prompt-panel";
+import { useFocusOnMount } from "@/components/exercise/use-focus-on-mount";
 import { useResultFeedback } from "@/components/exercise/use-result-feedback";
 import type { FeedbackState } from "@/components/kit/feedback-badge";
 
@@ -30,6 +31,8 @@ interface TypingCardProps {
   compact?: boolean;
   /** Focus entered or left the answer box. */
   onFocusChange?: (focused: boolean) => void;
+  /** Focus the answer box on mount. */
+  autoFocus?: boolean;
 }
 
 /** Keyed by the caller with the item id, so state starts fresh for each item. */
@@ -43,6 +46,7 @@ export function TypingCard({
   onFeedback,
   compact = false,
   onFocusChange,
+  autoFocus,
 }: TypingCardProps) {
   const [value, setValue] = useState(initialValue);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -52,6 +56,8 @@ export function TypingCard({
   // Locked from the first check, so a second Enter or tap before `result` arrives is ignored.
   const locked = checked || submitted;
   const empty = value.trim() === "";
+
+  useFocusOnMount(inputRef, autoFocus);
 
   const act = () => {
     if (checked) onContinue();
@@ -80,7 +86,6 @@ export function TypingCard({
           {...(onFocusChange ? { onFocusChange } : {})}
         />
       </div>
-      <div className="grow md:hidden" />
       <CheckBar inputRef={inputRef} disabled={empty || locked} onCheck={act} />
       {result ? <AnswerResultSheet result={result} typed={value} onContinue={onContinue} /> : null}
     </div>

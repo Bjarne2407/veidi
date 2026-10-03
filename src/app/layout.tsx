@@ -39,7 +39,8 @@ export const metadata: Metadata = {
 };
 
 // --paper (light) in globals.css, matches the manifest theme_color.
-// resizes-content: the on-screen keyboard shrinks the layout, so the letter bar and Check stay above it.
+// resizes-content: on Android the on-screen keyboard shrinks the layout, so the session shell
+// scrolls instead of the keyboard covering it.
 export const viewport: Viewport = { themeColor: "#F5F6F2", interactiveWidget: "resizes-content" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

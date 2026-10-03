@@ -59,6 +59,8 @@ export function AnswerBox({
         aria-label={label}
         autoComplete="off"
         autoCapitalize="off"
+        autoCorrect="off"
+        enterKeyHint="done"
         spellCheck={false}
         onFocus={() => {
           onFocusChange?.(true);
@@ -70,11 +72,13 @@ export function AnswerBox({
           onChange(e.target.value);
         }}
         onKeyDown={(e) => {
-          if (e.key !== "Enter") return;
+          // An Enter that commits an IME composition is not a check. Safari reports it with keyCode 229 after compositionend.
+          // eslint-disable-next-line @typescript-eslint/no-deprecated -- keyCode 229 is the only signal Safari gives
+          if (e.key !== "Enter" || e.nativeEvent.isComposing || e.keyCode === 229) return;
           e.preventDefault();
           onEnter();
         }}
-        className="text-ink placeholder:text-ink-3 caret-brand read-only:caret-transparent block h-[2.5em] w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-center text-2xl leading-tight font-semibold tracking-tight outline-none"
+        className="text-ink placeholder:text-ink-3 caret-brand read-only:caret-transparent field-sizing-content block max-h-[5em] min-h-[2.5em] w-full resize-none overflow-y-auto border-0 bg-transparent p-0 text-center text-2xl leading-tight font-semibold tracking-tight outline-none"
       />
     </div>
   );

@@ -46,6 +46,7 @@ export function DictationCard({ audioSrc, ...rest }: DictationCardProps) {
   const compact = focused && phone;
   return (
     <TypingCard
+      autoFocus={false}
       label="Write what you hear"
       prompt={
         <AudioButton
