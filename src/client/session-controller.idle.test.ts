@@ -76,16 +76,22 @@ function answer(r: Rig, right = false): void {
   r.controller.next();
 }
 
-// A rig standing on a sound drill (right after lesson 1's intro) or on the
-// first unit's dialogue (all its lessons introduced), with no events yet.
-function onKind(kind: "sound" | "dialogue"): Rig {
-  const r = kind === "sound" ? rig() : rig(introduced(CONTENT.units[0]?.lessons.length ?? 0));
-  if (kind === "sound") r.controller.completeLesson();
-  // The dialogue comes as an extra, once the due cards are answered.
-  for (let i = 0; i < 500 && kind === "dialogue" && r.controller.current()?.kind === "card"; i++) {
+// Answers cards until the activity on screen is no longer one.
+function answerDueCards(r: Rig): void {
+  for (let i = 0; i < 500 && r.controller.current()?.kind === "card"; i++) {
     r.clock.ms += 8_000;
     answer(r, true);
   }
+}
+
+// A rig standing on a sound drill (right after lesson 2's intro, lesson 1 done
+// before; lesson 1 has no sound) or on the first unit's dialogue (all its
+// lessons introduced), with no events yet.
+function onKind(kind: "sound" | "dialogue"): Rig {
+  const r = rig(introduced(kind === "sound" ? 1 : (CONTENT.units[0]?.lessons.length ?? 0)));
+  // Lesson 2 and the dialogue come once the due cards are answered.
+  answerDueCards(r);
+  if (kind === "sound") r.controller.completeLesson();
   if (r.controller.current()?.kind !== kind) throw new Error(`expected a ${kind}`);
   r.events.length = 0;
   return r;
@@ -111,6 +117,25 @@ describe("session controller, idle cap", () => {
     r.clock.ms += 11 * MIN;
     r.controller.completeLesson();
     expect(slices(r)).toEqual([180_000]);
+  });
+
+  it("caps a card slice that held a group's screen at 180 seconds", () => {
+    const r = onCard();
+    r.clock.ms += 24 * MIN;
+    r.controller.markShown();
+    r.clock.ms += 5 * MIN;
+    answer(r);
+    expect(slices(r)).toEqual([180_000]);
+  });
+
+  it("goes back to the card cap on the slice after a group's screen", () => {
+    const r = onCard();
+    r.controller.markShown();
+    r.clock.ms += 20_000;
+    answer(r);
+    r.clock.ms += 24 * MIN;
+    answer(r);
+    expect(slices(r)).toEqual([20_000, 60_000]);
   });
 
   it("logs a 20 second card as 20 seconds", () => {

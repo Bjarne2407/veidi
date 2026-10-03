@@ -58,7 +58,13 @@ export function lessonIntro(page: Page): Locator {
   return page.getByRole("region", { name: "New lesson" });
 }
 
-/** From any card of a lesson intro: steps through the cards and presses "Practice these". */
+/** The screen after the shadowing lines that lists the phrases of a new lesson answered right. */
+export function canNowSay(page: Page): Locator {
+  return page.getByRole("region", { name: "You can now say" });
+}
+
+/**
+ * From any card of a lesson intro, or the screen of a later group of phrases: steps through the cards and presses "Practice these". */
 export async function practiseLesson(page: Page): Promise<void> {
   const practise = page.getByRole("button", { name: "Practice these" });
   const next = page.getByRole("button", { name: "Continue" });
@@ -73,7 +79,8 @@ export async function practiseLesson(page: Page): Promise<void> {
   throw new Error('"Practice these" did not show after 20 cards of the lesson intro');
 }
 
-export type Step = "lesson" | "sound" | "tiles" | "typing" | "cloze" | "dictation";
+export type Step =
+  "lesson" | "said" | "shadow" | "sound" | "tiles" | "typing" | "cloze" | "dictation";
 
 const LABEL = {
   tiles: "Build it in Estonian",
@@ -83,22 +90,32 @@ const LABEL = {
 } as const;
 
 const SOUND_LABEL = "Which word did you hear?";
+const SHADOW_LABEL = /^Shadowing · /;
 
 /**
- * Which activity is on screen: the lesson intro, a sound drill trial or the kind of card. A
+ * Which activity is on screen: a lesson intro or group of phrases, a sound drill trial, the kind of
+ * card, a shadowing line or "You can now say". A
  * dialogue quiz is not driven here, and fails with the text of what is showing.
  */
 export async function currentStep(page: Page): Promise<Step> {
   const lesson = lessonIntro(page);
+  const said = canNowSay(page);
+  const shadow = page.getByText(SHADOW_LABEL);
   const sound = page.getByText(SOUND_LABEL, { exact: true });
   const screens = (["tiles", "typing", "cloze", "dictation"] as const).map((step) => ({
     step,
     label: page.getByText(LABEL[step], { exact: true }),
   }));
   await expect(
-    lesson.or(sound).or(page.getByText(/^(Build it|Write|Fill the)/).first()),
+    lesson
+      .or(said)
+      .or(shadow)
+      .or(sound)
+      .or(page.getByText(/^(Build it|Write|Fill the)/).first()),
   ).toBeVisible();
   if (await lesson.isVisible()) return "lesson";
+  if (await said.isVisible()) return "said";
+  if (await shadow.isVisible()) return "shadow";
   if (await sound.isVisible()) return "sound";
   for (const { step, label } of screens) if (await label.isVisible()) return step;
   throw new Error("no known activity on screen");
@@ -107,7 +124,7 @@ export async function currentStep(page: Page): Promise<Step> {
 /** The content id of the card on screen, found by its English prompt. Not for dictation cards. */
 export async function cardItemId(
   page: Page,
-  step: Exclude<Step, "lesson" | "sound" | "dictation">,
+  step: Exclude<Step, "lesson" | "said" | "shadow" | "sound" | "dictation">,
 ): Promise<string> {
   return (await promptAfter(page, LABEL[step])).id;
 }
@@ -125,7 +142,7 @@ async function check(page: Page, state: RegExp): Promise<void> {
  */
 export async function answerCard(
   page: Page,
-  step: Exclude<Step, "lesson">,
+  step: Exclude<Step, "lesson" | "said" | "shadow">,
 ): Promise<string | undefined> {
   if (step === "tiles") {
     const { et, id } = await promptAfter(page, LABEL.tiles);
@@ -153,17 +170,41 @@ export async function answerCard(
 }
 
 /**
- * From a session screen after the lesson intro: answers sound drill trials until a card is
- * showing, and returns its kind. Sound trials make no answer events, cards do.
+ * From a session screen after the lesson intro: answers sound drill trials, steps through the
+ * screen of a later group of phrases and "You can now say", until a card is showing, and returns
+ * its kind. Sound trials make no answer events, cards do.
  */
-export async function nextCard(page: Page): Promise<Exclude<Step, "lesson" | "sound">> {
+export async function nextCard(
+  page: Page,
+): Promise<Exclude<Step, "lesson" | "said" | "shadow" | "sound">> {
   for (;;) {
     const step = await currentStep(page);
-    if (step === "lesson") throw new Error("a lesson intro, not a card");
-    if (step !== "sound") return step;
-    await answerCard(page, step);
-    await page.getByRole("button", { name: "Continue" }).click();
+    if (step === "lesson") await practiseLesson(page);
+    else if (step === "said") await page.getByRole("button", { name: "Continue" }).click();
+    else if (step === "shadow") throw new Error("a shadowing line, not a card");
+    else if (step === "sound") {
+      await answerCard(page, step);
+      await page.getByRole("button", { name: "Continue" }).click();
+    } else return step;
   }
+}
+
+/**
+ * From the first card of a session: answers cards, and presses through the screens between them
+ * and the shadowing lines, until "You can now say" shows.
+ */
+export async function walkToCanNowSay(page: Page): Promise<void> {
+  for (let screens = 0; screens < 150; screens++) {
+    const step = await currentStep(page);
+    if (step === "said") return;
+    if (step === "lesson") await practiseLesson(page);
+    else if (step === "shadow") await page.getByRole("button", { name: "Done" }).click();
+    else {
+      await answerCard(page, step);
+      await page.getByRole("button", { name: "Continue" }).click();
+    }
+  }
+  throw new Error('"You can now say" did not show after 150 screens');
 }
 
 /** The content ids of lesson 1's phrases, as `answerCard` reports them. */

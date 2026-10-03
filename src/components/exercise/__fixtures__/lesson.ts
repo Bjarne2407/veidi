@@ -1,4 +1,4 @@
-import type { Dialogue, Lesson, SoundPair } from "@/contracts/content";
+import type { Dialogue, Item, Lesson, SoundPair } from "@/contracts/content";
 
 export const LESSON_FIXTURE: Lesson = {
   id: "kas-questions",
@@ -93,6 +93,18 @@ export const WIDE_TABLE_LESSON_FIXTURE: Lesson = {
     "<tr><td><i>turg</i></td><td><i>turu</i></td><td><i>turu<b>l</b></i></td><td><i>turu<b>le</b></i></td><td><i>turu<b>lt</b></i></td><td>market</td></tr></table>",
 };
 
+/** The cards fixture with `count` phrases, "Fraas 1" to "Fraas n" (for the grouping of a long lesson). */
+export function lessonWithItems(count: number): Lesson {
+  const items: Item[] = Array.from({ length: count }, (_, n) => ({
+    id: `fraas-${String(n + 1)}`,
+    et: `Fraas ${String(n + 1)}`,
+    en: `Phrase ${String(n + 1)}`,
+    tags: ["t:basics"],
+    words: ["fraas"],
+  }));
+  return { ...CARDS_LESSON_FIXTURE, items };
+}
+
 /** Audio paths keyed by Estonian text, the shape of `audio` in src/generated/content.ts. */
 export const AUDIO_FIXTURE: Readonly<Record<string, string>> = {
   "Kas sa räägid inglise keelt?": "/audio/fixture-kas.m4a",
@@ -101,6 +113,13 @@ export const AUDIO_FIXTURE: Readonly<Record<string, string>> = {
   "Palun korda.": "/audio/fixture-korda.m4a",
   kore: "/audio/fixture-kore.m4a",
   kõre: "/audio/fixture-kore-o.m4a",
+  // The phrases of `lessonWithItems`.
+  ...Object.fromEntries(
+    Array.from({ length: 16 }, (_, n) => [
+      `Fraas ${String(n + 1)}`,
+      `/audio/fixture-fraas-${String(n + 1)}.m4a`,
+    ]),
+  ),
 };
 
 /** Word tiles card for "I don't understand." (round 5, exercise 4). */

@@ -1,6 +1,7 @@
-import type { Lesson, SoundPair } from "@/contracts/content";
+import { phraseGroups } from "@/components/exercise/phrase-groups";
+import type { Item, Lesson, SoundPair } from "@/contracts/content";
 
-/** One screen of a new lesson: a card of a note, or the list of phrases. */
+/** One screen of a new lesson: a card of a note, or the first group of phrases. */
 export type LessonScreen =
   | {
       kind: "note";
@@ -10,7 +11,7 @@ export type LessonScreen =
       /** Only on the last sound card, and only when the lesson has pairs. */
       pairs?: readonly SoundPair[];
     }
-  | { kind: "phrases" };
+  | { kind: "phrases"; items: readonly Item[] };
 
 const BLOCK = /<p>[\s\S]*?<\/p>|<table>[\s\S]*?<\/table>/g;
 
@@ -31,7 +32,8 @@ function splitNote(note: string): string[] {
   return cards;
 }
 
-/** A lesson's screens in order: grammar cards, sound cards, then the phrases. */
+/** A lesson's screens in order: grammar cards, sound cards, then the first group of phrases
+ * (none when the lesson has no live items). */
 export function lessonCards(lesson: Lesson): LessonScreen[] {
   const screens: LessonScreen[] = splitNote(lesson.grammar).map((html) => ({
     kind: "note",
@@ -51,6 +53,7 @@ export function lessonCards(lesson: Lesson): LessonScreen[] {
       );
     });
   }
-  screens.push({ kind: "phrases" });
+  const first = phraseGroups(lesson)[0];
+  if (first) screens.push({ kind: "phrases", items: first });
   return screens;
 }

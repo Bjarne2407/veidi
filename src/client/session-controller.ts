@@ -14,7 +14,8 @@
 // learner moves on, so slices never overlap. Each slice is capped by the kind
 // of activity it closes (a card 60 s, anything longer 180 s), so their sum is
 // the practised time, not the elapsed time: an idle tab must not count as
-// practice (decision P5, 2026-10-02). The mark still moves to the move itself,
+// practice (decision P5, 2026-10-02). A card slice that held a phrase group's
+// screen first (`markShown`) gets the longer cap. The mark still moves to the move itself,
 // so the capped-off idle time is dropped, not carried into the next slice. The
 // session budget keeps the wall clock. Zero-length slices are skipped (the
 // contract needs ms > 0). `end()` flushes the open slice when the learner
@@ -84,6 +85,11 @@ export interface SessionController {
   completeLesson: () => void;
   completeSound: () => void;
   completeDialogue: (score: number) => void;
+  /**
+   * The card appeared after its phrase group's screen: answer time counts from now, and the open
+   * slice gets the long cap.
+   */
+  markShown: () => void;
   /** Moves on from the card just answered (or skips it). */
   next: () => void;
   /** Ends the session now, e.g. the learner quit: logs the open time slice. */
@@ -119,6 +125,8 @@ class Controller implements SessionController {
   // Start of the open time slice, and of the prompt on screen.
   private sliceStartMs: number;
   private shownAtMs: number;
+  // The open slice held a group's screen before its card; cleared when the slice is flushed.
+  private heldGroup = false;
 
   constructor(private readonly o: SessionControllerOptions) {
     this.items = itemIndex(o.content);
@@ -138,6 +146,10 @@ class Controller implements SessionController {
   next = (): void => {
     this.advance();
   };
+  markShown = (): void => {
+    this.shownAtMs = this.o.now();
+    this.heldGroup = true;
+  };
 
   private log(input: EventInput): void {
     const event = this.o.record(input);
@@ -149,7 +161,12 @@ class Controller implements SessionController {
     const at = this.o.now();
     // this.act is still the activity being closed. Null should not happen
     // before the end; fall back to the card cap, the stricter one.
-    const cap = this.act ? SLICE_CAP_MS[this.act.kind] : CARD_SLICE_CAP_MS;
+    const cap = this.heldGroup
+      ? LONG_SLICE_CAP_MS
+      : this.act
+        ? SLICE_CAP_MS[this.act.kind]
+        : CARD_SLICE_CAP_MS;
+    this.heldGroup = false;
     const ms = Math.min(Math.round(at - this.sliceStartMs), cap);
     this.sliceStartMs = at;
     if (ms > 0) this.log({ kind: "time", ref: "session", data: { ms } });

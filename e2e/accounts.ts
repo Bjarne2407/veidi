@@ -6,7 +6,8 @@ import { mailCodes } from "./server-log";
 import { answerCard, currentStep, lessonOneIds, practiseLesson } from "./session";
 
 /**
- * From the session's first screen: lesson 1's intro, its sound drill, then cards until every
+ * From the session's first screen: lesson 1's intro, then cards (and the screen before each later
+ * group of phrases) until every
  * phrase of lesson 1 has been answered once (counted from the content), and the guest ends the
  * session early. A timed session has one new lesson (P4), so no later lesson shows up.
  */
@@ -14,7 +15,7 @@ export async function playLessonOne(page: Page): Promise<void> {
   // Each kind of screen and its answer sheet is checked with axe the first time it shows.
   const checked = new Set<string>();
   const todo = lessonOneIds();
-  let introduced = false;
+  let intros = 0;
   for (let screens = 0; todo.size > 0; screens++) {
     if (screens > 80)
       throw new Error(`lesson 1 phrases left after 80 screens: ${[...todo].join()}`);
@@ -24,12 +25,16 @@ export async function playLessonOne(page: Page): Promise<void> {
       await expectNoSeriousViolations(page);
     }
     if (step === "lesson") {
-      if (introduced)
-        throw new Error(`a second lesson came with lesson 1 phrases left: ${[...todo].join()}`);
-      introduced = true;
+      // The intro, then the screens before the second and third group of phrases.
+      if (++intros > 3)
+        throw new Error(
+          `a fourth lesson screen came with lesson 1 phrases left: ${[...todo].join()}`,
+        );
       await practiseLesson(page);
       continue;
     }
+    if (step === "said" || step === "shadow")
+      throw new Error(`${step} came with lesson 1 phrases left: ${[...todo].join()}`);
     const id = await answerCard(page, step);
     if (id) todo.delete(id);
     if (!checked.has(`${step} sheet`)) {

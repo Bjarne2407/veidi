@@ -2,7 +2,12 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { AUDIO_FIXTURE, CARDS_LESSON_FIXTURE, LESSON_FIXTURE } from "./__fixtures__/lesson";
+import {
+  AUDIO_FIXTURE,
+  CARDS_LESSON_FIXTURE,
+  LESSON_FIXTURE,
+  lessonWithItems,
+} from "./__fixtures__/lesson";
 import { LessonIntro } from "./lesson-intro";
 
 const elementScrollTo = vi.fn();
@@ -79,6 +84,15 @@ describe("lesson intro", () => {
     expect(screen.getByRole("button", { name: "Practice these" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Continue" })).toBeNull();
     expect(screen.getByRole("button", { name: "Back" })).toBeTruthy();
+  });
+
+  it("lists the first group only on the last screen of an 11-phrase lesson", () => {
+    setup(lessonWithItems(11));
+    advance(5);
+    const rows = within(screen.getByRole("list", { name: "Phrases" })).getAllByRole("listitem");
+    expect(rows).toHaveLength(4);
+    expect(screen.getByText("Fraas 4")).toBeTruthy();
+    expect(screen.queryByText("Fraas 5")).toBeNull();
   });
 
   it("does not practise on Continue and practises once on Practice these", () => {

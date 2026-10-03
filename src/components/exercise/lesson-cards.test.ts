@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CARDS_LESSON_FIXTURE, LESSON_FIXTURE } from "./__fixtures__/lesson";
+import { CARDS_LESSON_FIXTURE, LESSON_FIXTURE, lessonWithItems } from "./__fixtures__/lesson";
 import { lessonCards, type LessonScreen } from "./lesson-cards";
 
 type Note = Extract<LessonScreen, { kind: "note" }>;
@@ -14,7 +14,7 @@ describe("lessonCards", () => {
     expect(notes(screens, "grammar")).toHaveLength(3);
     expect(notes(screens, "sound")).toHaveLength(2);
     expect(screens).toHaveLength(6);
-    expect(screens.at(-1)).toEqual({ kind: "phrases" });
+    expect(screens.at(-1)).toEqual({ kind: "phrases", items: CARDS_LESSON_FIXTURE.items });
   });
 
   it("puts the table on the second card with its paragraph and nowhere else", () => {
@@ -69,5 +69,26 @@ describe("lessonCards", () => {
       "<p>A</p><table><tr><td>x</td></tr></table><table><tr><td>y</td></tr></table>",
       "<p>B</p>",
     ]);
+  });
+
+  it("ends with the first group of an 11-phrase lesson, 4 phrases", () => {
+    const lesson = lessonWithItems(11);
+    const last = lessonCards(lesson).at(-1);
+    expect(last).toEqual({ kind: "phrases", items: lesson.items.slice(0, 4) });
+  });
+
+  it("leaves a removed phrase out of the phrases screen", () => {
+    const [first, ...rest] = CARDS_LESSON_FIXTURE.items;
+    const lesson = {
+      ...CARDS_LESSON_FIXTURE,
+      items: [{ ...first!, removed: true as const }, ...rest],
+    };
+    expect(lessonCards(lesson).at(-1)).toEqual({ kind: "phrases", items: rest });
+  });
+
+  it("has no phrases screen when the lesson has no live items", () => {
+    const screens = lessonCards({ ...CARDS_LESSON_FIXTURE, items: [] });
+    expect(screens).toHaveLength(5);
+    expect(screens.some((s) => s.kind === "phrases")).toBe(false);
   });
 });

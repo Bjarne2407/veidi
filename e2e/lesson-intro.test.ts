@@ -4,16 +4,26 @@ import { content } from "@/generated/content";
 
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
-import { currentStep, lessonIntro } from "./session";
+import {
+  answerCard,
+  canNowSay,
+  currentStep,
+  lessonIntro,
+  nextCard,
+  walkToCanNowSay,
+} from "./session";
 
 test.use({ viewport: { width: 375, height: 812 } });
 
-const SCREENS = 9;
+const SCREENS = 4;
 const TITLE = content.units[0].lessons[0].title;
 
 // The window does not scroll in a session: the first ancestor with overflow-y auto or scroll does.
-async function scroller(page: Page): Promise<Locator> {
-  const marked = await lessonIntro(page).evaluate((node) => {
+async function scroller(region: Locator, page: Page): Promise<Locator> {
+  const marked = await region.evaluate((node) => {
+    document.querySelectorAll("[data-test-scroller]").forEach((old) => {
+      old.removeAttribute("data-test-scroller");
+    });
     for (let el = node.parentElement; el; el = el.parentElement) {
       const { overflowY } = getComputedStyle(el);
       if (overflowY === "auto" || overflowY === "scroll") {
@@ -23,7 +33,7 @@ async function scroller(page: Page): Promise<Locator> {
     }
     return false;
   });
-  expect(marked, "the lesson intro has a scrolling ancestor").toBe(true);
+  expect(marked, "the screen has a scrolling ancestor").toBe(true);
   return page.locator("[data-test-scroller]");
 }
 
@@ -52,7 +62,7 @@ test("every screen of a fresh guest's first lesson fits a 375 by 812 phone", asy
   await page.getByRole("button", { name: "Start" }).click();
   const intro = lessonIntro(page);
   await expect(intro).toBeVisible();
-  const box = await scroller(page);
+  const box = await scroller(intro, page);
   const next = page.getByRole("button", { name: "Continue", exact: true });
   const back = page.getByRole("button", { name: "Back", exact: true });
 
@@ -90,15 +100,37 @@ test("every screen of a fresh guest's first lesson fits a 375 by 812 phone", asy
   await expect(phrases.getByRole("button", { name: "Report a mistake" })).toBeVisible();
   await expectFits(page, box, "Practice these");
 
-  await box.evaluate((el) => {
-    el.scrollTo({ top: el.scrollHeight });
-  });
-  await expect.poll(async () => (await measure(box)).scrollTop).toBeGreaterThan(0);
+  // Four rows fit the phone, so nothing scrolls; the scroll-to-top on Back has nothing to reset.
+  const { scrollHeight, clientHeight } = await measure(box);
+  expect(scrollHeight, "the phrases screen scrolls").toBeLessThanOrEqual(clientHeight);
   await back.click();
   await expect(intro.getByText(`${SCREENS - 1} of ${SCREENS}`, { exact: true })).toBeVisible();
-  await expect.poll(async () => (await measure(box)).scrollTop).toBe(0);
 
   await next.click();
   await page.getByRole("button", { name: "Practice these", exact: true }).click();
   expect(await currentStep(page)).not.toBe("lesson");
+
+  // Four answers fill the first group: the second group's screen comes before its first card.
+  for (let n = 0; n < 4; n++) {
+    await answerCard(page, await nextCard(page));
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+  }
+  await expect(intro.getByText("2 of 3", { exact: true })).toBeVisible();
+  await expect(intro.getByRole("heading", { level: 1 })).toHaveText(TITLE);
+  await expect(intro.getByRole("list", { name: "Phrases" }).getByRole("listitem")).toHaveCount(4);
+  await expectFits(page, await scroller(intro, page), "Practice these");
+  await expect(page.getByRole("button", { name: "Continue", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Practice these", exact: true }).click();
+  expect(await currentStep(page)).not.toBe("lesson");
+
+  // The session's end names what the learner can now say.
+  await walkToCanNowSay(page);
+  const said = canNowSay(page);
+  await expect(said.getByText("You can now say", { exact: true }).first()).toBeVisible();
+  await expect(said.getByRole("heading", { level: 1 })).toHaveText(TITLE);
+  await expect(said.getByRole("list", { name: "Phrases" })).toBeVisible();
+  await expectFits(page, await scroller(said, page), "Continue");
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  // One screen for each new lesson of the session: the next one names another lesson.
+  await expect(said.getByRole("heading", { level: 1 })).not.toHaveText(TITLE);
 });
