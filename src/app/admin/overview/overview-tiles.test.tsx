@@ -13,7 +13,10 @@ afterEach(cleanup);
 function daily(today: Partial<DailyOverview>, weekAgo: Partial<DailyOverview>): DailyOverview[] {
   const rows = Array.from({ length: 30 }, (_, i): DailyOverview => {
     const day = new Date(Date.UTC(2026, 9, 1 + i)).toISOString().slice(0, 10);
-    return { day, people: 1, right: 1, wrong: 0, minutes: 1 };
+    // Rows 0 to 15 differ from rows 16 to 29, so a sparkline of the wrong rows shows.
+    return i < 16
+      ? { day, people: 50, right: 1, wrong: 0, minutes: 1 }
+      : { day, people: i - 15, right: 1, wrong: 0, minutes: 1 };
   });
   Object.assign(rows[29] ?? {}, today);
   Object.assign(rows[22] ?? {}, weekAgo);
@@ -23,12 +26,11 @@ function daily(today: Partial<DailyOverview>, weekAgo: Partial<DailyOverview>): 
 const PEOPLE: PeopleOverview = {
   total: 31,
   joinedThisWeek: 4,
-  running: Array.from({ length: 14 }, (_, i) => 18 + i),
+  running: Array.from({ length: 14 }, (_, i) => (i % 2 === 0 ? 10 : 30 - i)),
 };
 
 function tile(label: string): HTMLElement {
-  const dt = screen.getByText(label);
-  const el = dt.parentElement;
+  const el = screen.getByText(label).closest("dl")?.parentElement;
   if (!el) throw new Error("no tile");
   return el;
 }
@@ -73,5 +75,34 @@ describe("OverviewTiles", () => {
     expect(lines).toHaveLength(4);
     expect(lines[0]?.getAttribute("points")?.split(" ")).toHaveLength(14);
     expect(lines[0]?.closest("svg")?.getAttribute("class")).toContain("hidden lg:block");
+  });
+
+  it("draws the Active today sparkline from the last 14 days and the People one from the running totals", () => {
+    const { container } = render(<OverviewTiles daily={daily({}, {})} people={PEOPLE} />);
+    const lines = container.querySelectorAll("polyline");
+    const plot = (series: number[]) => {
+      const max = Math.max(...series);
+      return series.map((v, i) => `${(i / 13) * 76 + 2},${26 - (v / max) * 22}`).join(" ");
+    };
+    // Rows 16 to 29 hold people 1 to 14; rows 0 to 15 hold 50, which would show as a flat top.
+    expect(lines[0]?.getAttribute("points")).toBe(
+      plot(Array.from({ length: 14 }, (_, i) => i + 1)),
+    );
+    expect(lines[3]?.getAttribute("points")).toBe(plot(PEOPLE.running));
+  });
+
+  it("keeps svg and comparison line outside a definition list that holds only div groups", () => {
+    const { container } = render(<OverviewTiles daily={daily({}, {})} people={PEOPLE} />);
+    const lists = container.querySelectorAll("dl");
+    expect(lists).toHaveLength(4);
+    for (const dl of lists) {
+      for (const child of dl.children) {
+        expect(child.tagName).toBe("DIV");
+        expect(Array.from(child.children).map((c) => c.tagName)).toEqual(["DT", "DD"]);
+      }
+      expect(dl.querySelector("svg, small")).toBeNull();
+      expect(dl.parentElement?.querySelector(":scope > svg")).toBeTruthy();
+      expect(dl.parentElement?.querySelector(":scope > small")).toBeTruthy();
+    }
   });
 });

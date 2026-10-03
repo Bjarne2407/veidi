@@ -71,15 +71,19 @@ export function OverviewTiles({
   return (
     <div className="col-span-full grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
       {tiles.map((t) => (
-        <dl
+        <div
           key={t.label}
           className="bg-paper-2 grid min-w-0 grid-cols-[1fr_auto] items-end gap-x-2 gap-y-1 rounded-tile p-3 lg:p-4"
         >
-          <dt className="text-ink-2 col-span-full text-sm">{t.label}</dt>
-          <dd className="text-xl leading-tight font-bold tabular-nums">{t.value}</dd>
+          <dl className="contents">
+            <div className="contents">
+              <dt className="text-ink-2 col-span-full text-sm">{t.label}</dt>
+              <dd className="text-xl leading-tight font-bold tabular-nums">{t.value}</dd>
+            </div>
+          </dl>
           <Sparkline series={t.series} />
           <small className="text-ink-3 col-span-full text-xs">{t.line}</small>
-        </dl>
+        </div>
       ))}
     </div>
   );
