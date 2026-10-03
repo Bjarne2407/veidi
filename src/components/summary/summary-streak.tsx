@@ -33,6 +33,21 @@ function noteFor(petal: PetalState, before: boolean, left: number): string {
     : "Täis nädal! A whole week, a whole flower.";
 }
 
+function DayCount({ days, flight }: { days: number; flight: { pop: boolean } | undefined }) {
+  return (
+    <b className="block text-lg">
+      {flight ? (
+        <span data-days="" className={flight.pop ? "animate-badge-pop inline-block" : undefined}>
+          {days}
+        </span>
+      ) : (
+        days
+      )}
+      -day streak
+    </b>
+  );
+}
+
 /** Streak row: the flower with today's petal blooming, and what it means. */
 export function SummaryStreak({
   streakDays,
@@ -46,6 +61,8 @@ export function SummaryStreak({
   const before = now && flight !== undefined && !flight.landed;
   const petals = before ? petalsThisWeek - 1 : petalsThisWeek;
   const days = before ? streakDays - 1 : streakDays;
+  // A first-ever petal counts up from 0 during the flight, so the line stays then.
+  const showCount = days > 0 || (now && flight !== undefined);
   const note = noteFor(petal, before, 7 - petalsThisWeek);
   return (
     <div className="flex items-center justify-center gap-3">
@@ -59,19 +76,7 @@ export function SummaryStreak({
         </span>
       </span>
       <p className="m-0 text-left">
-        <b className="block text-lg">
-          {flight && now ? (
-            <span
-              data-days=""
-              className={flight.pop ? "animate-badge-pop inline-block" : undefined}
-            >
-              {days}
-            </span>
-          ) : (
-            days
-          )}
-          -day streak
-        </b>
+        {showCount && <DayCount days={days} flight={flight && now ? flight : undefined} />}
         <span className="text-ink-2 text-sm">{note}</span>
       </p>
     </div>

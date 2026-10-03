@@ -157,9 +157,23 @@ describe("SessionSummary", () => {
         petal={{ kind: "none", minutesLeft: 1 }}
       />,
     );
-    expect(screen.getByText("0-day streak")).toBeTruthy();
+    expect(screen.queryByText(/-day streak/)).toBeNull();
     expect(screen.getByLabelText("0 of 7 petals")).toBeTruthy();
     expect(screen.getByText("1 more minute for today's petal.")).toBeTruthy();
+  });
+
+  it("leaves out the streak count at 0 and keeps the petal note", () => {
+    mockMotion(true);
+    render(
+      <SessionSummary
+        {...props}
+        streakDays={0}
+        petalsThisWeek={0}
+        petal={{ kind: "none", minutesLeft: 2 }}
+      />,
+    );
+    expect(screen.queryByText(/-day streak/)).toBeNull();
+    expect(screen.getByText("2 more minutes for today's petal.")).toBeTruthy();
   });
 
   it("calls the handlers for Done and Keep going", () => {
