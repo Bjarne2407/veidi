@@ -27,7 +27,7 @@ export function AccessSwitch({ mode }: { mode: SignupMode }) {
       <span className="text-ink font-semibold">{mode === "public" ? "Public" : "Invite only"}</span>
       <Switch
         label="Anyone can sign up"
-        className="bg-paper-2"
+        className="bg-rule"
         checked={mode === "public"}
         onChange={(next) => {
           if (next) setAsking(true);
