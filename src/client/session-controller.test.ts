@@ -9,6 +9,7 @@ import type { CardActivity } from "@/contracts/activity";
 import { contentSchema } from "@/contracts/content";
 import { eventSchema, type ProgressEvent } from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
+import type { SessionKind } from "@/domain/planner";
 import { emptyState, replay } from "@/domain/reducer";
 import { content as generated } from "@/generated/content";
 
@@ -65,13 +66,13 @@ function afterLessonOne(): ProgressState {
   return replay([stamped(lesson, START - 3_600_000)], CONTENT);
 }
 
-function rig(minutes: 5 | 10 | 15 | null, progress = emptyState()): Rig {
+function rig(kind: SessionKind | undefined, progress = emptyState()): Rig {
   const clock = { ms: START };
   const events: ProgressEvent[] = [];
   const controller = createSessionController({
     content: CONTENT,
     progress,
-    minutes,
+    ...(kind ? { kind } : {}),
     now: () => clock.ms,
     offsetMin: () => OFFSET_MIN,
     record: (input) => {
@@ -133,14 +134,19 @@ function play(r: Rig, maxSteps = 300): void {
 const timeSlices = (events: readonly ProgressEvent[]): number[] =>
   events.flatMap((e) => (e.kind === "time" ? [e.data.ms] : []));
 
-describe("session controller, first session from empty progress (10 minutes)", () => {
-  it("starts with lesson 1", () => {
-    const first = rig(10).controller.current();
+const LESSON: SessionKind = { kind: "lesson" };
+const REVIEW: SessionKind = { kind: "review" };
+
+describe("session controller, first session from empty progress", () => {
+  it("starts with lesson 1 as a lesson session when no kind is given", () => {
+    const r = rig(undefined);
+    const first = r.controller.current();
     expect(first?.kind === "lesson" && first.lesson.id).toBe(FIRST_LESSON?.id);
+    expect(r.controller.session().kind).toEqual(LESSON);
   });
 
   it("records the lesson, answers and time, and ends on the summary", () => {
-    const r = rig(10);
+    const r = rig(LESSON);
     play(r);
     expect(r.controller.isDone()).toBe(true);
     expect(r.controller.current()).toBeNull();
@@ -154,14 +160,14 @@ describe("session controller, first session from empty progress (10 minutes)", (
   });
 
   it("lists exactly the events it recorded, in order", () => {
-    const r = rig(10, afterLessonOne());
+    const r = rig(REVIEW, afterLessonOne());
     play(r);
     expect(r.controller.events()).toEqual(r.events);
     expect(r.events.length).toBeGreaterThan(0);
   });
 
   it("plans from the state that includes the last event", () => {
-    const r = rig(10);
+    const r = rig(LESSON);
     r.clock.ms += LESSON_MS;
     r.controller.completeLesson();
     expect(Object.keys(r.controller.progress().cards)).toHaveLength(
@@ -177,9 +183,9 @@ describe("session controller, first session from empty progress (10 minutes)", (
   });
 });
 
-describe("session controller, a 5 minute session after lesson 1", () => {
-  it("answers cards until the budget ends and reaches the summary", () => {
-    const r = rig(5, afterLessonOne());
+describe("session controller, a review after lesson 1", () => {
+  it("answers cards until none is left and reaches the summary", () => {
+    const r = rig(REVIEW, afterLessonOne());
     expect(r.controller.current()?.kind).toBe("card");
     play(r);
     expect(r.controller.isDone()).toBe(true);
@@ -188,14 +194,13 @@ describe("session controller, a 5 minute session after lesson 1", () => {
   });
 
   it("logs time slices that add up to the elapsed time, never zero", () => {
-    const r = rig(5, afterLessonOne());
+    const r = rig(REVIEW, afterLessonOne());
     play(r);
     const times = timeSlices(r.events);
     const total = times.reduce((a, b) => a + b, 0);
     expect(times.every((ms) => ms > 0)).toBe(true);
     expect(total).toBe(r.clock.ms - START);
-    expect(total).toBeGreaterThanOrEqual(5 * 60_000);
-    expect(total).toBeLessThan(5 * 60_000 + 30_000);
+    expect(total).toBeGreaterThan(0);
     const practiced = Object.values(r.controller.progress().days).reduce(
       (a, d) => a + d.practiceMs,
       0,
@@ -203,27 +208,44 @@ describe("session controller, a 5 minute session after lesson 1", () => {
     expect(practiced).toBe(total);
   });
 
-  it("records the cards shown and their topic into the session", () => {
-    const r = rig(5, afterLessonOne());
+  it("records the cards shown, the answers and their topic into the session", () => {
+    const r = rig(REVIEW, afterLessonOne());
     play(r);
-    const answered = new Set(r.events.flatMap((e) => (e.kind === "answer" ? [e.ref] : [])));
+    const refs = r.events.flatMap((e) => (e.kind === "answer" ? [e.ref] : []));
     const session = r.controller.session();
-    expect(session.seen).toEqual(answered);
+    expect(session.seen).toEqual(new Set(refs));
+    expect(session.answers).toBe(refs.length);
+    expect(refs.length).toBeGreaterThan(session.seen.size);
     expect(session.lastTopic?.startsWith("t:")).toBe(true);
     expect(session.lessons).toEqual([]);
   });
 });
 
 describe("session controller, other behaviour", () => {
+  it("starts a review when no kind is given and no lesson may start", () => {
+    const all = CONTENT.units.flatMap((u) => u.lessons.map((l) => l.id));
+    const done = replay(
+      all.map((ref) => stamped({ kind: "lesson", ref, data: {} }, START - 3_600_000)),
+      CONTENT,
+    );
+    expect(rig(undefined, done).controller.session().kind).toEqual(REVIEW);
+  });
+
+  it("starts a review when no kind is given and cards are due, before the next lesson", () => {
+    const r = rig(undefined, afterLessonOne());
+    expect(r.controller.session().kind).toEqual(REVIEW);
+    expect(r.controller.current()?.kind).toBe("card");
+  });
+
   it("records the lesson in the session", () => {
-    const r = rig(10);
+    const r = rig(LESSON);
     r.clock.ms += LESSON_MS;
     r.controller.completeLesson();
     expect(r.controller.session().lessons).toEqual([FIRST_LESSON?.id]);
   });
 
   it("logs the open slice when the learner quits early, and ignores calls after the end", () => {
-    const r = rig(10);
+    const r = rig(LESSON);
     r.clock.ms += 20_000;
     r.controller.end();
     expect(r.controller.isDone()).toBe(true);
@@ -235,12 +257,12 @@ describe("session controller, other behaviour", () => {
   });
 
   it("calls the feedback hook for each answer", () => {
-    const r = rig(5, afterLessonOne());
+    const r = rig(REVIEW, afterLessonOne());
     const seen: boolean[] = [];
     const c = createSessionController({
       content: CONTENT,
       progress: afterLessonOne(),
-      minutes: 5,
+      kind: REVIEW,
       now: () => r.clock.ms,
       offsetMin: () => OFFSET_MIN,
       record: (input) => stamped(input, r.clock.ms),
@@ -253,12 +275,12 @@ describe("session controller, other behaviour", () => {
   });
 
   it("plays notes 1, 2, 3 for three right answers, then the low D for a wrong one", () => {
-    const r = rig(5, afterLessonOne());
+    const r = rig(REVIEW, afterLessonOne());
     const kannel = createKannel({ isEnabled: () => true, createContext: silentAudio });
     const c = createSessionController({
       content: CONTENT,
       progress: afterLessonOne(),
-      minutes: 5,
+      kind: REVIEW,
       now: () => r.clock.ms,
       offsetMin: () => OFFSET_MIN,
       record: (input) => stamped(input, r.clock.ms),
@@ -276,7 +298,7 @@ describe("session controller, other behaviour", () => {
   });
 
   it("counts an answer's ms from markShown, not from the group's screen", () => {
-    const r = rig(10, afterLessonOne());
+    const r = rig(REVIEW, afterLessonOne());
     const card = r.controller.current();
     if (card?.kind !== "card") throw new Error("expected a card");
     r.clock.ms += 30_000;
@@ -288,6 +310,6 @@ describe("session controller, other behaviour", () => {
   });
 
   it("throws when an action does not match the activity on screen", () => {
-    expect(() => rig(10).controller.answerCard("x")).toThrow("no card on screen");
+    expect(() => rig(LESSON).controller.answerCard("x")).toThrow("no card on screen");
   });
 });

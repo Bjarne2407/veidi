@@ -5,6 +5,7 @@ import { createSessionController, type SessionController } from "@/client/sessio
 import type { CardActivity } from "@/contracts/activity";
 import { contentSchema } from "@/contracts/content";
 import { eventSchema, type ProgressEvent } from "@/contracts/events";
+import type { SessionKind } from "@/domain/planner";
 import { emptyState, replay } from "@/domain/reducer";
 import { content as generated } from "@/generated/content";
 
@@ -32,13 +33,13 @@ function introduced(lessons: number) {
   );
 }
 
-function rig(progress = emptyState()): Rig {
-  const clock = { ms: START };
+function rig(progress = emptyState(), kind?: SessionKind, startMs = START): Rig {
+  const clock = { ms: startMs };
   const events: ProgressEvent[] = [];
   const controller = createSessionController({
     content: CONTENT,
     progress,
-    minutes: null,
+    ...(kind ? { kind } : {}),
     now: () => clock.ms,
     offsetMin: () => 120,
     record: (input) => {
@@ -54,7 +55,7 @@ const slices = (r: Rig): number[] =>
   r.events.flatMap((e) => (e.kind === "time" ? [e.data.ms] : []));
 
 function onCard(): Rig {
-  const r = rig(introduced(1));
+  const r = rig(introduced(1), { kind: "review" });
   if (r.controller.current()?.kind !== "card") throw new Error("expected a card");
   return r;
 }
@@ -84,14 +85,21 @@ function answerDueCards(r: Rig): void {
   }
 }
 
-// A rig standing on a sound drill (right after lesson 2's intro, lesson 1 done
-// before; lesson 1 has no sound) or on the first unit's dialogue (all its
-// lessons introduced), with no events yet.
+// A rig standing on a sound drill (a lesson session right after lesson 2's
+// intro, lesson 1 done before; lesson 1 has no sound) or on the first unit's
+// dialogue (a review with all its lessons introduced), with no events yet.
 function onKind(kind: "sound" | "dialogue"): Rig {
-  const r = rig(introduced(kind === "sound" ? 1 : (CONTENT.units[0]?.lessons.length ?? 0)));
-  // Lesson 2 and the dialogue come once the due cards are answered.
-  answerDueCards(r);
+  let r =
+    kind === "sound"
+      ? rig(introduced(1), { kind: "lesson" })
+      : rig(introduced(CONTENT.units[0]?.lessons.length ?? 0), { kind: "review" });
   if (kind === "sound") r.controller.completeLesson();
+  // The dialogue comes once the due cards are answered, a review batch at a time.
+  for (let n = 0; n < 10 && kind === "dialogue"; n++) {
+    answerDueCards(r);
+    if (r.controller.current()) break;
+    r = rig(r.controller.progress(), { kind: "review" }, r.clock.ms);
+  }
   if (r.controller.current()?.kind !== kind) throw new Error(`expected a ${kind}`);
   r.events.length = 0;
   return r;

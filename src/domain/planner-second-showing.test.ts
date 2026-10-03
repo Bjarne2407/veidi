@@ -54,7 +54,7 @@ const dueBy = (ids: readonly string[], reps: number, fromMs: number): Record<str
 describe("planNext: the order of learning cards", () => {
   it("keeps first showings in the lesson's order", () => {
     const state = finished(dueBy(["u02-kohv", "u02-tee", "u02-vesi"], 0, NOW - 3 * MIN));
-    const session = { ...newSession(NOW, 10), lastTopic: "t:people" };
+    const session = { ...newSession(NOW, { kind: "review" }), lastTopic: "t:people" };
     expect(picks(state, session)).toEqual(["u02-kohv", "u02-tee", "u02-vesi"]);
   });
 
@@ -63,7 +63,7 @@ describe("planNext: the order of learning cards", () => {
       ...dueBy(PEOPLE, 1, NOW - 10 * MIN),
       "u02-kohv": learning(NOW - MIN, 1),
     });
-    const session = { ...newSession(NOW, 10), lastTopic: "t:people" };
+    const session = { ...newSession(NOW, { kind: "review" }), lastTopic: "t:people" };
     const order = picks(state, session);
     expect(order[0]).toBe("u02-kohv");
     expect(order.slice(1)).not.toEqual(PEOPLE);
@@ -73,13 +73,13 @@ describe("planNext: the order of learning cards", () => {
 
   it("mixes answered cards due soon the same way", () => {
     const state = finished(dueBy(PEOPLE, 1, NOW + MIN));
-    const order = picks(state, { ...newSession(NOW, 10), lastTopic: "t:people" });
+    const order = picks(state, { ...newSession(NOW, { kind: "review" }), lastTopic: "t:people" });
     expect(order).not.toEqual(PEOPLE);
     expect(order.toSorted()).toEqual(PEOPLE);
   });
 
   it("returns the never-answered cards of a pick first, due now or due soon", () => {
-    const session = newSession(NOW, 10);
+    const session = newSession(NOW, { kind: "review" });
     const now = { ...dueBy(PEOPLE.slice(0, 2), 2, NOW - 5 * MIN), ...dueBy(["u02-tee"], 0, NOW) };
     expect(picks(finished(now), session)[0]).toBe("u02-tee");
     const soon = {
@@ -91,6 +91,6 @@ describe("planNext: the order of learning cards", () => {
 
   it("puts a card due now before one only due soon, answered or not", () => {
     const state = finished({ "u02-tee": learning(NOW + MIN, 0), "u01-w1": learning(NOW, 3) });
-    expect(picks(state, newSession(NOW, 10))).toEqual(["u01-w1", "u02-tee"]);
+    expect(picks(state, newSession(NOW, { kind: "review" }))).toEqual(["u01-w1", "u02-tee"]);
   });
 });

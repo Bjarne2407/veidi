@@ -49,7 +49,7 @@ function finishedWith(dayMs: number, sessionMs: number): SessionController {
   };
   return {
     current: () => null,
-    session: () => ({ ...newSession(now, 10), lessons: LESSON ? [LESSON.id] : [] }),
+    session: () => ({ ...newSession(now, { kind: "lesson" }), lessons: LESSON ? [LESSON.id] : [] }),
     progress: () => state,
     events: () => [time, answer, answer],
   } as unknown as SessionController;
@@ -220,7 +220,7 @@ describe("what you can now say, before the summary", () => {
   it("goes straight to the summary in a session without a new lesson", () => {
     vi.mocked(createSessionController).mockImplementation(() => {
       const base = finishedAnswering(["ok", "ok"]);
-      return { ...base, session: () => newSession(Date.now(), 10) };
+      return { ...base, session: () => newSession(Date.now(), { kind: "lesson" }) };
     });
     setup(false);
     for (const button of screen.queryAllByRole("button", { name: "Done" })) fireEvent.click(button);

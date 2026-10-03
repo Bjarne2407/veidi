@@ -16,9 +16,8 @@
 // the practised time, not the elapsed time: an idle tab must not count as
 // practice (decision P5, 2026-10-02). A card slice that held a phrase group's
 // screen first (`markShown`) gets the longer cap. The mark still moves to the move itself,
-// so the capped-off idle time is dropped, not carried into the next slice. The
-// session budget keeps the wall clock. Zero-length slices are skipped (the
-// contract needs ms > 0). `end()` flushes the open slice when the learner
+// so the capped-off idle time is dropped, not carried into the next slice.
+// Zero-length slices are skipped (the contract needs ms > 0). `end()` flushes the open slice when the learner
 // quits early.
 import type { Kannel } from "@/client/sound";
 import type {
@@ -28,16 +27,17 @@ import type {
   LessonActivity,
   SoundActivity,
 } from "@/contracts/activity";
+import type { SESSION_MINUTES } from "@/contracts/api";
 import type { Content, Item } from "@/contracts/content";
 import type { AnswerMode, AnswerResult, ProgressEvent, Rating } from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
 import { grade, msPerChar, ratingFor } from "@/domain/grading";
-import { newSession, planNext, type Session } from "@/domain/planner";
+import { newSession, planNext, type Session, type SessionKind } from "@/domain/planner";
 import { apply } from "@/domain/reducer";
+import { lessonStatus } from "@/domain/stats";
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 type EventInput = DistributiveOmit<ProgressEvent, "id" | "at" | "offsetMin">;
-type SessionMinutes = Parameters<typeof newSession>[1];
 
 /** What the learner sees feedback for; step 5 hangs sound and the penguin on it. */
 export interface AnswerFeedback {
@@ -49,8 +49,10 @@ export interface SessionControllerOptions {
   content: Content;
   /** The loaded progress; the controller keeps its own copy from here on. */
   progress: ProgressState;
-  /** Session length, or null for an open session. */
-  minutes: SessionMinutes;
+  /** The session's kind; without one, a review when cards are due, else the next lesson if one may start. */
+  kind?: SessionKind;
+  /** Unread: sessions have no minutes since plan 51 (P5). Its callers drop it with step 2. */
+  minutes?: (typeof SESSION_MINUTES)[number] | null;
   /** useProgress().record: stamps and stores the event, returns it. */
   record: (input: EventInput) => ProgressEvent;
   now: () => number;
@@ -131,11 +133,22 @@ class Controller implements SessionController {
   constructor(private readonly o: SessionControllerOptions) {
     this.items = itemIndex(o.content);
     this.state = o.progress;
-    this.sess = newSession(o.now(), o.minutes);
+    this.sess = newSession(o.now(), o.kind ?? this.defaultKind());
     this.sliceStartMs = this.sess.startMs;
     this.shownAtMs = this.sess.startMs;
     o.kannel?.resetRun();
     this.plan();
+  }
+
+  // Until the caller passes a kind (plan 51 step 2): due cards first, as the
+  // planner did before kinds, then the next lesson if one may start.
+  private defaultKind(): SessionKind {
+    const { content, progress } = this.o;
+    const [at, offsetMin] = [this.o.now(), this.o.offsetMin()];
+    const review = newSession(at, { kind: "review" });
+    const first = planNext(content, progress, review, at, offsetMin).activity;
+    if (first?.kind === "card" && !first.isExtra) return review.kind;
+    return { kind: lessonStatus(content, progress, at, offsetMin).ok ? "lesson" : "review" };
   }
 
   current = (): Activity | null => this.act;
@@ -228,7 +241,11 @@ class Controller implements SessionController {
       speedMsPerChar: this.state.speedMsPerChar,
     });
     this.log({ kind: "answer", ref: card.id, data: { mode, result, rating, ms, answer } });
-    this.patch({ seen: new Set(this.sess.seen).add(card.id), lastTopic: topicOf(item) });
+    this.patch({
+      seen: new Set(this.sess.seen).add(card.id),
+      answers: this.sess.answers + 1,
+      lastTopic: topicOf(item),
+    });
     this.o.kannel?.playAnswer(result === "ok" ? "right" : result);
     this.o.onFeedback?.({ kind: "card", isCorrect: result !== "wrong" });
     return { result, rating, ms, item };

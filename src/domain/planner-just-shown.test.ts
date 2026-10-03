@@ -32,10 +32,13 @@ function afterLapse(cards: Record<string, CardState> = {}): ProgressState {
   return apply(before, answerEvent("u02-kohv", "produce", "wrong", 1, NOW), PLANNER_CONTENT);
 }
 
-// The 15-minute session that showed u02-kohv, and a fresh one from the same progress.
+// The review that showed u02-kohv, and a fresh one from the same progress.
 const sessions: [string, Session][] = [
-  ["the same session", { ...newSession(NOW - MIN, 15), seen: new Set(["u02-kohv"]) }],
-  ['a "keep going" round', newSession(LATER, 10)],
+  [
+    "the same session",
+    { ...newSession(NOW - MIN, { kind: "review" }), seen: new Set(["u02-kohv"]) },
+  ],
+  ['a "keep going" round', newSession(LATER, { kind: "review" })],
 ];
 
 const plan = (state: ProgressState, session: Session, nowMs = LATER) =>
@@ -51,8 +54,8 @@ describe("planNext: the card just shown", () => {
   });
 
   describe.each(sessions)("in %s", (_, session) => {
-    it("goes to the extras rather than learn ahead to it", () => {
-      expect(plan(afterLapse(), session)).not.toMatchObject({ kind: "card" });
+    it("ends rather than learn ahead to it", () => {
+      expect(plan(afterLapse(), session)).toBeNull();
     });
 
     it("lets another card due soon come first", () => {

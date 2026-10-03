@@ -53,7 +53,7 @@ function oneStep(dayMs = 180_000, sessionMs = 180_000): SessionController {
     completeLesson: () => {
       done = true;
     },
-    session: () => ({ ...newSession(Date.now(), 10), lessons: [] }),
+    session: () => ({ ...newSession(Date.now(), { kind: "lesson" }), lessons: [] }),
     progress: () => state,
     events: () => [time],
   } as unknown as SessionController;
