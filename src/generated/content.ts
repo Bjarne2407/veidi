@@ -6627,6 +6627,48 @@ export const content = {
               ]
             },
             {
+              "id": "c07-1-12",
+              "et": "Kas sa tahad täna peole tulla?",
+              "en": "Do you want to come to the party tonight? (to a friend)",
+              "note": "tulema, tulla. A chunk: peole = to the party; unit 9 explains this ending. Forms: pidu, peo, pidu.",
+              "strict": true,
+              "cloze": "tulla",
+              "hint": "to come",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "tahtma",
+                "täna",
+                "pidu",
+                "tulema"
+              ]
+            },
+            {
+              "id": "c07-1-13",
+              "et": "Ma tahan saunas käia.",
+              "en": "I want to go to the sauna.",
+              "note": "käima, käia = to go somewhere and come back. A chunk: saunas = in the sauna; unit 8 explains this ending. Forms: saun, sauna, sauna.",
+              "strict": true,
+              "cloze": "käia",
+              "hint": "to go",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "tahtma",
+                "saun",
+                "käima"
+              ]
+            },
+            {
               "id": "c07-1-07",
               "et": "Ma ei taha täna süüa teha.",
               "en": "I don't want to cook today.",
@@ -6706,6 +6748,27 @@ export const content = {
               ]
             },
             {
+              "id": "c07-1-14",
+              "et": "Kas sa oskad uisutada?",
+              "en": "Can you ice-skate? (to a friend)",
+              "note": "uisutama, uisutada.",
+              "strict": true,
+              "cloze": "uisutada",
+              "hint": "to ice-skate",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "g:questions",
+                "t:free-time"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "oskama",
+                "uisutama"
+              ]
+            },
+            {
               "id": "c07-1-11",
               "et": "Ta oskab natuke eesti keelt.",
               "en": "He / She knows a little Estonian.",
@@ -6734,7 +6797,7 @@ export const content = {
         {
           "id": "u07-2",
           "title": "I have to, I can, I may",
-          "situation": "Your phone rings while you are busy. You say you can't talk now, that you have to work, and when you can come.",
+          "situation": "It's exam week and a friend calls while you are studying. You say you can't talk now, that you have homework and an essay to write, and that you can't come today.",
           "grammar": "<p><b>pidama</b> means <i>must</i> or <i>have to</i>. It takes the <b>ma-form</b>, the dictionary form: <i>Ma pean töötama.</i> I have to work. The stem changes: <i>ma pean, sa pead, ta peab, me peame, te peate, nad peavad</i>; <i>ei pea</i>.</p><p>Careful: <i>ei pea</i> means <i>don't have to</i>, not <i>mustn't</i>. <i>Sa ei pea ootama.</i> You don't have to wait.</p><p>Now the other <i>can</i>. <b>saama</b> with the da-form means something is possible for you, or allowed: <i>Kas ma saan kaardiga maksta?</i> Can I pay by card? <i>Ma ei saa täna tulla.</i> I can't come today. You have used <i>saama</i> since unit 1, in <i>Ma ei saa aru</i>. Its forms: <i>ma saan, sa saad, ta saab</i>; <i>ei saa</i>.</p><p><b>võima</b> with the da-form means <i>may</i>. Use it to ask if something is all right: <i>Kas ma võin siin istuda?</i> May I sit here? <i>ma võin, sa võid, ta võib</i>.</p>",
           "sound": {
             "note": "<p><i>võid</i> (you may) and <i>võit</i> (a win) differ only in the last sound. As in unit 6, a final <b>d</b> is short and soft, with no buzz of the voice. A final <b>t</b> is firmer and held a moment longer. That is the first pair. Both start with <b>õ</b>: say <i>o</i>, then spread your lips.</p><p>The second pair is <b>r</b> against <b>l</b>. Tap the tongue tip once for <i>saar</i> (island). For <i>saal</i> (hall) the tongue stays up and the air goes around its sides.</p>",
@@ -6803,6 +6866,48 @@ export const content = {
                 "pidama",
                 "täna",
                 "töötama"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c07-2-10",
+              "et": "Ma pean täna kodutööd tegema.",
+              "en": "I have to do homework today.",
+              "note": "What you do takes the partitive: kodutöö, kodutööd. Forms: kodutöö, kodutöö, kodutööd.",
+              "strict": true,
+              "cloze": "tegema",
+              "hint": "to do",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "pidama",
+                "täna",
+                "kodutöö",
+                "tegema"
+              ]
+            },
+            {
+              "id": "c07-2-11",
+              "et": "Ma pean essee kirjutama.",
+              "en": "I have to write an essay.",
+              "note": "kirjutama = to write. Forms: essee, essee, esseed.",
+              "strict": true,
+              "cloze": "kirjutama",
+              "hint": "to write",
+              "tags": [
+                "g:infinitives",
+                "g:modal-verbs",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "pidama",
+                "essee",
+                "kirjutama"
               ]
             },
             {
@@ -6994,14 +7099,14 @@ export const content = {
             }
           ],
           "shadow": [
-            "Ma ei saa praegu rääkida. Ma pean töötama.",
+            "Ma ei saa praegu rääkida. Ma pean kodutööd tegema.",
             "Kas sa saad hiljem helistada?"
           ]
         },
         {
           "id": "u07-4",
           "title": "We're going swimming: free-time plans",
-          "situation": "You make free-time plans with friends. You say what you all want to do and where you are going, and you ask if something is possible.",
+          "situation": "Friends are making party and sauna plans. You say what you all want to do and where you are going, ask if something is possible, and say no when you have an exam the next day.",
           "grammar": "<p><b>tahtma</b> (to want) and <b>oskama</b> (to know how to) take the da-form. <i>tahtma</i> changes its stem: <i>ma tahan, sa tahad, ta tahab, me tahame, te tahate, nad tahavad</i>; <i>ei taha</i>. <i>oskama</i> is regular: <i>ma oskan</i>, <i>ei oska</i>.</p><table><tr><td><i>mängima</i></td><td><i>mängida</i></td><td>to play</td></tr><tr><td><i>laulma</i></td><td><i>laulda</i></td><td>to sing</td></tr><tr><td><i>kuulama</i></td><td><i>kuulata</i></td><td>to listen</td></tr></table><p>The da-form usually comes last, after anything it is about: <i>Me tahame jalgpalli mängida.</i> The thing you want, eat or watch takes the partitive, as in unit 6: <i>Kas sa tahad filmi vaadata?</i></p><p><b>minema</b> (to go) and <b>tulema</b> (to come) take the ma-form, like <i>pidama</i>, when you go or come to do something. English says <i>go swimming</i>; Estonian says go to swim: <i>Me läheme ujuma.</i> <i>Ma lähen magama</i>, I'm going to bed. <i>Tule sööma!</i> Come and eat!</p><p>A quick rule: <i>pidama</i>, <i>minema</i> and <i>tulema</i> take the ma-form. <i>tahtma</i>, <i>oskama</i>, <i>saama</i> and <i>võima</i> take the da-form.</p>",
           "sound": {
             "note": "<p>A da-form is often one sound longer than a word you already know. <i>mina</i> (I) has a short <b>n</b>. In <i>minna</i> (to go) you hold the <b>n</b>, as if it belonged to both syllables: <i>min-na</i>. If you cut it short you say <i>I</i> instead of <i>to go</i>. That is the first pair.</p><p><i>süüa</i> (to eat) has <b>üü</b>: say <i>ee</i> and round your lips. The command <i>söö!</i> (eat!) has <b>ö</b>, the rounded <i>e</i> from unit 6. Pull the tongue back and it becomes <i>soo</i>, a bog. That is the second pair.</p>",
@@ -7130,6 +7235,40 @@ export const content = {
               ]
             },
             {
+              "id": "c07-4-01",
+              "et": "Lähme välja!",
+              "en": "Let's go out!",
+              "note": "A chunk: lähme = let's go, a short form of me läheme.",
+              "strict": true,
+              "cloze": "Lähme",
+              "hint": "let's go",
+              "tags": [
+                "g:imperative",
+                "t:free-time"
+              ],
+              "words": [
+                "minema",
+                "välja"
+              ]
+            },
+            {
+              "id": "c07-4-02",
+              "et": "Lähme sauna!",
+              "en": "Let's go to the sauna!",
+              "note": "A chunk: sauna = into the sauna; unit 8 explains this short form.",
+              "strict": true,
+              "cloze": "sauna",
+              "hint": "to the sauna",
+              "tags": [
+                "g:imperative",
+                "t:free-time"
+              ],
+              "words": [
+                "minema",
+                "saun"
+              ]
+            },
+            {
               "id": "c07-2-05",
               "et": "Tule sööma!",
               "en": "Come and eat! (to a friend)",
@@ -7144,6 +7283,23 @@ export const content = {
               "words": [
                 "tulema",
                 "sööma"
+              ]
+            },
+            {
+              "id": "c07-4-03",
+              "et": "Tule tantsima!",
+              "en": "Come dance! (to a friend)",
+              "strict": true,
+              "cloze": "tantsima",
+              "hint": "to dance",
+              "tags": [
+                "g:infinitives",
+                "g:imperative",
+                "t:free-time"
+              ],
+              "words": [
+                "tulema",
+                "tantsima"
               ]
             },
             {
@@ -7178,10 +7334,35 @@ export const content = {
                 "kahjuks",
                 "mitte"
               ]
+            },
+            {
+              "id": "c07-4-04",
+              "et": "Ma ei saa, mul on homme eksam.",
+              "en": "I can't, I have an exam tomorrow.",
+              "note": "A chunk. mul on = I have; having is explained in unit 9.",
+              "alt": [
+                "Ma ei saa, minul on homme eksam."
+              ],
+              "strict": true,
+              "cloze": "saa",
+              "hint": "can",
+              "tags": [
+                "g:modal-verbs",
+                "g:negation",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "ei",
+                "saama",
+                "olema",
+                "homme",
+                "eksam"
+              ]
             }
           ],
           "shadow": [
-            "Me läheme ujuma. Tule ka!",
+            "Lähme välja! Tule tantsima!",
             "Me tahame jalgpalli mängida.",
             "Nad tahavad muusikat kuulata."
           ]
@@ -7453,7 +7634,7 @@ export const content = {
             "en": "Café Kuu, hello!"
           },
           {
-            "who": "Aisha",
+            "who": "Giulia",
             "et": "Tere! Kas teil on täna vaba laud?",
             "en": "Hello! Is there a free table today?"
           },
@@ -7463,7 +7644,7 @@ export const content = {
             "en": "Yes, there is. How many people?"
           },
           {
-            "who": "Aisha",
+            "who": "Giulia",
             "et": "Kaks. Ma tulen koos sõbraga.",
             "en": "Two. I'm coming with a friend."
           },
@@ -7473,9 +7654,9 @@ export const content = {
             "en": "Fine. What's your name?"
           },
           {
-            "who": "Aisha",
-            "et": "Aisha. Minu sõber ei söö liha. Mida te soovitate?",
-            "en": "Aisha. My friend doesn't eat meat. What do you recommend?"
+            "who": "Giulia",
+            "et": "Giulia. Minu sõber ei söö liha. Mida te soovitate?",
+            "en": "Giulia. My friend doesn't eat meat. What do you recommend?"
           },
           {
             "who": "Mart",
@@ -7483,7 +7664,7 @@ export const content = {
             "en": "Today there's mushroom soup. It's without meat."
           },
           {
-            "who": "Aisha",
+            "who": "Giulia",
             "et": "Väga hea! Kas ma saan kaardiga maksta?",
             "en": "Very good! Can I pay by card?"
           },
@@ -7493,7 +7674,7 @@ export const content = {
             "en": "Yes, of course. When are you coming?"
           },
           {
-            "who": "Aisha",
+            "who": "Giulia",
             "et": "Ma pean veel natuke töötama. Me tuleme varsti.",
             "en": "I have to work a little longer. We'll come soon."
           },
@@ -7503,14 +7684,14 @@ export const content = {
             "en": "No problem. The table will be waiting!"
           },
           {
-            "who": "Aisha",
+            "who": "Giulia",
             "et": "Suur aitäh! Nägemist!",
             "en": "Thanks a lot! Bye!"
           }
         ],
         "questions": [
           {
-            "q": "Why does Aisha call the cafe?",
+            "q": "Why does Giulia call the cafe?",
             "options": [
               "To ask if a table is free",
               "To order food to go",
@@ -7537,7 +7718,7 @@ export const content = {
             "answer": 1
           },
           {
-            "q": "How does Aisha want to pay?",
+            "q": "How does Giulia want to pay?",
             "options": [
               "In cash",
               "By card",
@@ -7550,7 +7731,7 @@ export const content = {
             "options": [
               "The cafe is still closed",
               "Her friend is late",
-              "Aisha has to work a little longer"
+              "Giulia has to work a little longer"
             ],
             "answer": 2
           }
@@ -14130,9 +14311,11 @@ export const audio = {
   "Kas sa oled eestlane?": "/audio/b9b72aaa97b2.m4a",
   "Kas sa oled eestlane? Ei, ma olen hispaanlane.": "/audio/6f859d7e5e1b.m4a",
   "Kas sa oskad süüa teha?": "/audio/4bae52cf814a.m4a",
+  "Kas sa oskad uisutada?": "/audio/4568c220b058.m4a",
   "Kas sa saad hiljem helistada?": "/audio/32e6d11286c8.m4a",
   "Kas sa saad mind aidata?": "/audio/8201f2dd29cd.m4a",
   "Kas sa tahad filmi vaadata?": "/audio/b80212aaa004.m4a",
+  "Kas sa tahad täna peole tulla?": "/audio/c355afa48f16.m4a",
   "Kas sa tuled ka?": "/audio/7afac4f17384.m4a",
   "Kas sa tuled peole?": "/audio/03ed43564e5a.m4a",
   "Kas sa tunned minu kolleegi?": "/audio/9829e2a47dd6.m4a",
@@ -14225,6 +14408,9 @@ export const audio = {
   "Laupäeval lähen ma turule.": "/audio/bd113e58ccf6.m4a",
   "Laupäeval läksime me randa.": "/audio/b9d5ee8f1f66.m4a",
   "Loeng on homme.": "/audio/82be5341b1a8.m4a",
+  "Lähme sauna!": "/audio/204af7fda314.m4a",
+  "Lähme välja!": "/audio/943c8ad06f04.m4a",
+  "Lähme välja! Tule tantsima!": "/audio/b0cdb949929c.m4a",
   "Ma armastan sind.": "/audio/4f24c0c6212c.m4a",
   "Ma armastan šokolaadi!": "/audio/696244740715.m4a",
   "Ma ei joo kohvi. Ma joon teed.": "/audio/900d6858999c.m4a",
@@ -14235,8 +14421,9 @@ export const audio = {
   "Ma ei saa aru.": "/audio/8d6608aeb861.m4a",
   "Ma ei saa aru. Mida see tähendab?": "/audio/e64587a28450.m4a",
   "Ma ei saa praegu rääkida.": "/audio/978b0862642a.m4a",
-  "Ma ei saa praegu rääkida. Ma pean töötama.": "/audio/98038b4b6009.m4a",
+  "Ma ei saa praegu rääkida. Ma pean kodutööd tegema.": "/audio/8a509a82fa47.m4a",
   "Ma ei saa täna tulla.": "/audio/95456763165c.m4a",
+  "Ma ei saa, mul on homme eksam.": "/audio/903d1ae4de58.m4a",
   "Ma ei söö liha.": "/audio/f8406eadc045.m4a",
   "Ma ei taha täna süüa teha.": "/audio/6f6aaa64a2fa.m4a",
   "Ma ei tea.": "/audio/b07e95de333e.m4a",
@@ -14281,7 +14468,8 @@ export const audio = {
   "Ma oskan ujuda, aga ma ei oska tantsida.": "/audio/dc324ddc7370.m4a",
   "Ma oskan ujuda.": "/audio/275fc94f5560.m4a",
   "Ma otsin juustu.": "/audio/0dfe149272c1.m4a",
-  "Ma pean täna töötama.": "/audio/c73ba277377b.m4a",
+  "Ma pean essee kirjutama.": "/audio/fb469a273935.m4a",
+  "Ma pean täna kodutööd tegema.": "/audio/3c24c2f49fa2.m4a",
   "Ma pean õppima.": "/audio/6a039ae21b36.m4a",
   "Ma pean üheksandal mail arsti juures olema.": "/audio/c9c3641125f7.m4a",
   "Ma räägin inglise keelt.": "/audio/85bddaeee32f.m4a",
@@ -14297,6 +14485,7 @@ export const audio = {
   "Ma tahan kell veerand kaheksa kinos olla.": "/audio/45ad94194f19.m4a",
   "Ma tahan kohvi.": "/audio/ea9cae0ba5df.m4a",
   "Ma tahan lugeda.": "/audio/19347699b3a2.m4a",
+  "Ma tahan saunas käia.": "/audio/4cde8bf520ce.m4a",
   "Ma tahan täna välja minna.": "/audio/42aabe4c9914.m4a",
   "Ma tulen kohe.": "/audio/4d5ce9958bbc.m4a",
   "Ma tulen poest.": "/audio/e897fe1a93b3.m4a",
@@ -14314,7 +14503,6 @@ export const audio = {
   "Me läheme kohvikusse.": "/audio/a249d094c522.m4a",
   "Me läheme turule.": "/audio/b4e9e5b47fa6.m4a",
   "Me läheme ujuma.": "/audio/f130a76ad732.m4a",
-  "Me läheme ujuma. Tule ka!": "/audio/214d269c0faa.m4a",
   "Me läheme välja.": "/audio/557b8963a0f0.m4a",
   "Me maksame eraldi.": "/audio/76c980eddb64.m4a",
   "Me nägime metsas põtra.": "/audio/94a8961ddc62.m4a",
@@ -14581,6 +14769,7 @@ export const audio = {
   "Tule siia! Ma tulen kohe.": "/audio/e4d2adaef880.m4a",
   "Tule siia, mul on kõik valmis.": "/audio/dbbc642dc568.m4a",
   "Tule sööma!": "/audio/76e5bda98d11.m4a",
+  "Tule tantsima!": "/audio/9ec40b8fcbe9.m4a",
   "Tule tuppa!": "/audio/eb1e68b53c62.m4a",
   "Tule tuppa! Pane piim külmkappi.": "/audio/f7f984c1a7c7.m4a",
   "Tulge sisse!": "/audio/3faa771f7337.m4a",
@@ -14883,7 +15072,7 @@ export const dialogueAudio = {
     "/audio/d3a76e47f3c2.m4a",
     "/audio/1abec7f2e656.m4a",
     "/audio/d952a69e46ee.m4a",
-    "/audio/7999fbdbe33f.m4a",
+    "/audio/eb8c6059e012.m4a",
     "/audio/559687ff67bf.m4a",
     "/audio/4b6349ba02a6.m4a",
     "/audio/4b958ccc5503.m4a",
