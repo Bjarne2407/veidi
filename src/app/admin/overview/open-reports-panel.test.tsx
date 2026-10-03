@@ -39,7 +39,13 @@ const report = (over: Partial<AdminReport> = {}): AdminReport => {
 };
 
 const renderPanel = (reports: AdminReport[], items = ITEMS) =>
-  render(<OpenReportsPanel groups={groupReports(reports)} items={items} now={NOW} />);
+  render(
+    <OpenReportsPanel
+      groups={groupReports(reports).filter((g) => !g.resolved)}
+      items={items}
+      now={NOW}
+    />,
+  );
 
 describe("OpenReportsPanel", () => {
   it("shows one report without a count and with unit and lesson", () => {
@@ -72,22 +78,15 @@ describe("OpenReportsPanel", () => {
     expect(screen.getByText("Audio sounds wrong")).toBeTruthy();
   });
 
-  it("leaves out resolved groups and shows only three", () => {
+  it("draws every group it is given", () => {
     const items = new Map(
-      ["a", "b", "c", "d"].map((k) => [`i-${k}`, { ...ITEM, et: `et-${k}` }] as const),
+      ["a", "b", "c"].map((k) => [`i-${k}`, { ...ITEM, et: `et-${k}` }] as const),
     );
     renderPanel(
-      [
-        report({ itemId: "i-a", createdAt: "2026-10-03T11:04:00Z" }),
-        report({ itemId: "i-b", createdAt: "2026-10-03T11:03:00Z" }),
-        report({ itemId: "i-c", createdAt: "2026-10-03T11:02:00Z" }),
-        report({ itemId: "i-d", createdAt: "2026-10-03T11:01:00Z" }),
-        report({ itemId: "i-x", resolvedAt: "2026-10-03T11:30:00Z" }),
-      ],
+      ["a", "b", "c"].map((k) => report({ itemId: `i-${k}` })),
       items,
     );
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
-    expect(screen.queryByText("et-d")).toBeNull();
   });
 
   it("says so when there are no open reports", () => {

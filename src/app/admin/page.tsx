@@ -18,10 +18,25 @@ import { OverviewTiles } from "./overview/overview-tiles";
 import { PracticeHours } from "./overview/practice-hours";
 import { ReachPanel } from "./overview/reach-panel";
 import { reachUnits } from "./overview/reach-units";
-import { groupReports } from "./parts/group-reports";
+import { groupReports, type ReportGroup } from "./parts/group-reports";
 import { requireAdminPage } from "./require-admin-page";
 
 export const dynamic = "force-dynamic";
+
+// The three newest open groups, with only the fields the panel draws.
+function firstOpen(groups: ReportGroup[]) {
+  return groups
+    .filter((g) => !g.resolved)
+    .slice(0, 3)
+    .map(({ key, itemId, count, createdAt, category, note }) => ({
+      key,
+      itemId,
+      count,
+      createdAt,
+      category,
+      note,
+    }));
+}
 
 // Desktop: a 12-column grid. Below lg one column, in the order the plan gives; `order-*`
 // reorders it there and `lg:order-none` hands the desktop order back to the DOM.
@@ -42,12 +57,13 @@ export default async function AdminOverviewPage() {
       newestInvites(),
     ]);
 
-  const groups = groupReports(reports);
+  const openReports = firstOpen(groupReports(reports));
+  const hardestThree = phrases.slice(0, 3);
   const items = itemsFor([
-    ...groups.flatMap((g) => (g.itemId === null ? [] : [g.itemId])),
-    ...phrases.map((p) => p.itemId),
+    ...openReports.flatMap((g) => (g.itemId === null ? [] : [g.itemId])),
+    ...hardestThree.map((p) => p.itemId),
   ]);
-  const hardest = phrases.map((p) => ({
+  const hardest = hardestThree.map((p) => ({
     itemId: p.itemId,
     et: items.get(p.itemId)?.et ?? null,
     en: items.get(p.itemId)?.en ?? null,
@@ -78,7 +94,7 @@ export default async function AdminOverviewPage() {
         <LatestSessionsPanel sessions={sessions} />
       </div>
       <div className="order-2 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
-        <OpenReportsPanel groups={groups} items={items} />
+        <OpenReportsPanel groups={openReports} items={items} />
       </div>
       <div className="order-10 min-w-0 lg:order-none [&>*]:h-full lg:col-span-4">
         <InvitesPanel invites={invites} />

@@ -6,7 +6,6 @@ import type { ReportCategory } from "@/contracts/api";
 import type { ItemInfo } from "@/server/admin/content-items";
 
 import { AdminPanel } from "../parts/admin-panel";
-import type { ReportGroup } from "../parts/group-reports";
 import { timeAgo } from "../parts/time-ago";
 
 // Same wording as src/app/admin/reports/report-row.tsx, which does not export it.
@@ -18,28 +17,36 @@ const CATEGORY_LABELS: Record<ReportCategory, string> = {
   other: "Other",
 };
 
-const SHOWN = 3;
+// What the panel draws of one open report group; the page sends only these, so no report
+// text beyond the three shown reaches the browser.
+export interface OpenReportGroup {
+  key: string;
+  itemId: string | null;
+  count: number;
+  createdAt: string;
+  category: ReportCategory;
+  note: string | null;
+}
 
-// `groups` as groupReports returns them (newest first); only open ones are shown. `now` is
-// for tests; in the browser it is the clock.
+// `groups` are the open ones to show, newest first. `now` is for tests; in the browser it is
+// the clock.
 export function OpenReportsPanel({
   groups,
   items,
   now,
 }: {
-  groups: ReportGroup[];
+  groups: OpenReportGroup[];
   items: ReadonlyMap<string, ItemInfo>;
   now?: number;
 }) {
   const [at] = useState(() => now ?? Date.now());
-  const open = groups.filter((g) => !g.resolved).slice(0, SHOWN);
   return (
     <AdminPanel title="Open reports" link={{ href: "/admin/reports", label: "All reports" }}>
-      {open.length === 0 ? (
+      {groups.length === 0 ? (
         <p className="text-ink-2 text-sm">No open reports.</p>
       ) : (
         <ul>
-          {open.map((g) => {
+          {groups.map((g) => {
             const item = g.itemId === null ? undefined : items.get(g.itemId);
             const title = g.itemId === null ? g.note : (item?.et ?? g.itemId);
             const where = item ? ` · Unit ${item.unit} · ${item.lessonTitle}` : "";
