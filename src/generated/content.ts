@@ -8921,7 +8921,7 @@ export const content = {
         {
           "id": "u09-1",
           "title": "On, onto, off: -l, -le, -lt",
-          "situation": "A busy day. You are at work, a friend is at the market, and everyone wants to know who is coming to the party. At home you put things on the table and take them off again.",
+          "situation": "A busy day between lectures, work and a party. You are at work, a friend is at the market, and everyone wants to know who is coming to the party. At home you put things on the table and take them off again.",
           "grammar": "<p>In unit 8 you learned the <b>inner</b> place endings: <i>-s</i> (in), <i>-sse</i> (into), <i>-st</i> (out of). Estonian has a second set of three, the <b>outer</b> endings. They go on the same stem form and answer the same three questions.</p><table><tr><td></td><td><b>kus?</b> where?</td><td><b>kuhu?</b> where to?</td><td><b>kust?</b> where from?</td></tr><tr><td>inner</td><td><i>-s</i> in</td><td><i>-sse</i> into</td><td><i>-st</i> out of</td></tr><tr><td>outer</td><td><i>-l</i> on, at</td><td><i>-le</i> onto, to</td><td><i>-lt</i> off, from</td></tr></table><p>The first use is the English <i>on</i>: on a surface. In unit 8 you said <i>laua peal</i>, on top of the table. With the ending it is one word, <i>laual</i>, and that is the usual way to say it.</p><table><tr><td><i>laud</i></td><td><i>laua</i></td><td><i>laua<b>l</b></i></td><td><i>laua<b>le</b></i></td><td><i>laua<b>lt</b></i></td><td>table</td></tr><tr><td><i>töö</i></td><td><i>töö</i></td><td><i>töö<b>l</b></i></td><td><i>töö<b>le</b></i></td><td><i>töö<b>lt</b></i></td><td>work</td></tr><tr><td><i>turg</i></td><td><i>turu</i></td><td><i>turu<b>l</b></i></td><td><i>turu<b>le</b></i></td><td><i>turu<b>lt</b></i></td><td>market</td></tr><tr><td><i>pidu</i></td><td><i>peo</i></td><td><i>peo<b>l</b></i></td><td><i>peo<b>le</b></i></td><td><i>peo<b>lt</b></i></td><td>party</td></tr></table><p>The second use is the English <i>at</i>. Open places and events take the outer set: <i>tööl</i> (at work), <i>turul</i> (at the market), <i>peol</i> (at a party). Buildings, rooms and towns take the inner set, as in unit 8. There are exceptions, so learn the set with the word. You met one outer form in unit 2 already: <i>Ta on pärit Iirimaalt</i>, from Ireland.</p><p>The verb decides the question, exactly as in unit 8. <i>olema</i> stays put, so <i>tööl</i>. <i>minema</i> and <i>panema</i> move toward, so <i>tööle</i>, <i>lauale</i>. <i>tulema</i> and <i>võtma</i> (to take) move away, so <i>töölt</i>, <i>laualt</i>.</p>",
           "sound": {
             "note": "<p><i>töö</i> (work) has <b>ö</b>. Say <i>e</i> with the tongue forward, then round your lips. <i>too</i> (bring it!) has a plain long <b>o</b>: pull the tongue back and keep the lips round. That is the first pair.</p><p><i>sada</i> (a hundred) has a short <b>a</b> in the first syllable. <i>saada</i> (to get) holds that <b>a</b> for twice as long. Everything else stays the same. That is the second pair.</p>",
@@ -9209,8 +9209,8 @@ export const content = {
         {
           "id": "u09-2",
           "title": "I have: mul on",
-          "situation": "A new colleague asks about your family and pets, and you ask about theirs. Then someone needs a pencil and nobody can find the key.",
-          "grammar": "<p>Estonian has no verb for <i>have</i>. It says <i>on me is</i> instead: the owner takes the <b>-l</b> ending from lesson 1, then comes <i>on</i>, then the thing. <i>Mul on koer.</i> I have a dog, literally on me is a dog.</p><p>For the pronouns, the short forms are the everyday ones. The long forms are for stress, as with <i>ma</i> and <i>mina</i>.</p><table><tr><td><i>mul</i> (<i>minul</i>)</td><td>I have</td></tr><tr><td><i>sul</i> (<i>sinul</i>)</td><td>you have (a friend)</td></tr><tr><td><i>tal</i> (<i>temal</i>)</td><td>he / she has</td></tr><tr><td><i>meil</i></td><td>we have</td></tr><tr><td><i>teil</i></td><td>you have (several, or polite)</td></tr><tr><td><i>neil</i></td><td>they have</td></tr></table><p>For a noun, add <b>-l</b> to the stem form: <i>Anna</i>, <i>Annal on suur pere</i>. <i>õde, õe</i>, <i>Minu õel on uus auto</i>, my sister has a new car. To ask who has something, use <b>kellel</b>, from <i>kes</i>: <i>Kellel on võti?</i></p><p>The verb is always <i>on</i>, even for several things. After a number the thing goes into the partitive, as in unit 6: <i>Mul on kaks last</i>, I have two children (<i>laps, last</i>).</p><p>To answer a yes or no question, repeat the verb: <i>Kas sul on pliiats?</i> <i>Jah, on.</i> or <i>Ei ole.</i></p>",
+          "situation": "A classmate asks about your family, your roommates and your pets, and you ask about theirs. Then someone needs a charger and nobody can find the key.",
+          "grammar": "<p>Estonian has no verb for <i>have</i>. It says <i>on me is</i> instead: the owner takes the <b>-l</b> ending from lesson 1, then comes <i>on</i>, then the thing. <i>Mul on koer.</i> I have a dog, literally on me is a dog.</p><p>For the pronouns, the short forms are the everyday ones. The long forms are for stress, as with <i>ma</i> and <i>mina</i>.</p><table><tr><td><i>mul</i> (<i>minul</i>)</td><td>I have</td></tr><tr><td><i>sul</i> (<i>sinul</i>)</td><td>you have (a friend)</td></tr><tr><td><i>tal</i> (<i>temal</i>)</td><td>he / she has</td></tr><tr><td><i>meil</i></td><td>we have</td></tr><tr><td><i>teil</i></td><td>you have (several, or polite)</td></tr><tr><td><i>neil</i></td><td>they have</td></tr></table><p>For a noun, add <b>-l</b> to the stem form: <i>Anna</i>, <i>Annal on suur pere</i>. <i>õde, õe</i>, <i>Minu õel on uus auto</i>, my sister has a new car. To ask who has something, use <b>kellel</b>, from <i>kes</i>: <i>Kellel on võti?</i></p><p>The verb is always <i>on</i>, even for several things. After a number the thing goes into the partitive, as in unit 6: <i>Mul on kaks venda</i>, I have two brothers (<i>vend, venda</i>).</p><p>To answer a yes or no question, repeat the verb: <i>Kas sul on laadija?</i> <i>Jah, on.</i> or <i>Ei ole.</i></p>",
           "sound": {
             "note": "<p><i>mul</i> (I have) has a short <b>u</b>, with round lips and the tongue back. <i>muul</i> (a mule) holds the same <b>u</b> for twice as long. That is the first pair.</p><p><i>kõrv</i> (an ear) has <b>õ</b>. Say <i>o</i>, then spread your lips as for a smile and keep the tongue where it is. <i>korv</i> (a basket) has a plain <b>o</b> with round lips. That is the second pair.</p>",
             "pairs": [
@@ -9355,6 +9355,27 @@ export const content = {
                 "olema",
                 "kaks",
                 "laps"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c09-2-17",
+              "et": "Mul on kaks venda.",
+              "en": "I have two brothers.",
+              "note": "After a number: partitive. vend, venda. The verb stays on.",
+              "strict": true,
+              "cloze": "venda",
+              "hint": "brothers (after a number)",
+              "tags": [
+                "g:having-adessive",
+                "g:partitive-uses",
+                "t:family-people"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "kaks",
+                "vend"
               ]
             },
             {
@@ -9432,6 +9453,25 @@ export const content = {
                 "sina",
                 "olema",
                 "pliiats"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c09-2-18",
+              "et": "Kas sul on laadija?",
+              "en": "Do you have a charger? (to a friend)",
+              "cloze": "laadija",
+              "hint": "charger",
+              "tags": [
+                "g:having-adessive",
+                "g:questions",
+                "t:phone-messages"
+              ],
+              "words": [
+                "kas",
+                "sina",
+                "olema",
+                "laadija"
               ]
             },
             {
@@ -9472,6 +9512,28 @@ export const content = {
                 "aed",
                 "ilus",
                 "lill"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c09-2-19",
+              "et": "Mul on homme eksam.",
+              "en": "I have an exam tomorrow.",
+              "note": "Literally: on me is tomorrow an exam.",
+              "alt": [
+                "Mul on eksam homme."
+              ],
+              "cloze": "eksam",
+              "hint": "exam",
+              "tags": [
+                "g:having-adessive",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "homme",
+                "eksam"
               ]
             },
             {
@@ -9799,8 +9861,8 @@ export const content = {
         {
           "id": "u09-4",
           "title": "More -l and -le: kontserdil, mul pole, emale",
-          "situation": "The busy day goes on. A picture is on the wall, some people are at a concert and someone is in a meeting. You have no car and no time, but you do have a question. Then you tell a friend to write to you, to call their mom and to give something to Omar.",
-          "grammar": "<p>No new ending in this lesson. The ones from lessons 1 to 3 meet new words.</p><p>The first use is the English <i>on</i>: on a surface.</p><table><tr><td><i>sein</i></td><td><i>seina</i></td><td><i>seina<b>l</b></i></td><td><i>seina<b>le</b></i></td><td><i>seina<b>lt</b></i></td><td>wall</td></tr></table><p>The second use is the English <i>at</i>. Open places and events take the outer set: <i>kontserdil</i> (at a concert), <i>koosolekul</i> (in a meeting). There are exceptions, so learn the set with the word. Islands take the outer set too: <i>Saaremaal</i>, on Saaremaa.</p><p>Estonian has no verb for <i>have</i>. The owner takes the <b>-l</b> ending from lesson 1, then comes <i>on</i>, then the thing. <i>Mul on koer.</i> I have a dog, literally on me is a dog.</p><p>To say you do <b>not</b> have something, use <i>ei ole</i> or <i>pole</i> and put the thing into the partitive, the same way you said <i>Piima pole</i> in unit 6. <i>Mul ei ole autot.</i> I don't have a car. <i>Mul pole aega.</i> I don't have time.</p><p>For <b>to me</b>, <b>to you</b>, Estonian uses the <b>-le</b> ending from lesson 1. You need it with verbs of giving and telling: <i>andma</i> (to give), <i>kirjutama</i> (to write). <i>helistama</i> (to call) also takes <i>-le</i>, where English has no <i>to</i>: <i>Helista mulle!</i> Call me! Nouns work the same way with the stem form: <i>Helista emale</i>, <i>Anna see Omarile</i>.</p>",
+          "situation": "The busy day goes on. A picture is on the wall, some classmates are at a concert and a friend is taking an exam. You have no car and no time, but you do have a question. Then you tell a friend to write to you, to call their mom and to give something to Omar.",
+          "grammar": "<p>No new ending in this lesson. The ones from lessons 1 to 3 meet new words.</p><p>The first use is the English <i>on</i>: on a surface.</p><table><tr><td><i>sein</i></td><td><i>seina</i></td><td><i>seina<b>l</b></i></td><td><i>seina<b>le</b></i></td><td><i>seina<b>lt</b></i></td><td>wall</td></tr></table><p>The second use is the English <i>at</i>. Open places and events take the outer set: <i>kontserdil</i> (at a concert), <i>eksamil</i> (taking an exam). There are exceptions, so learn the set with the word. Islands take the outer set too: <i>Saaremaal</i>, on Saaremaa.</p><p>Estonian has no verb for <i>have</i>. The owner takes the <b>-l</b> ending from lesson 1, then comes <i>on</i>, then the thing. <i>Mul on koer.</i> I have a dog, literally on me is a dog.</p><p>To say you do <b>not</b> have something, use <i>ei ole</i> or <i>pole</i> and put the thing into the partitive, the same way you said <i>Piima pole</i> in unit 6. <i>Mul ei ole autot.</i> I don't have a car. <i>Mul pole aega.</i> I don't have time.</p><p>For <b>to me</b>, <b>to you</b>, Estonian uses the <b>-le</b> ending from lesson 1. You need it with verbs of giving and telling: <i>andma</i> (to give), <i>kirjutama</i> (to write). <i>helistama</i> (to call) also takes <i>-le</i>, where English has no <i>to</i>: <i>Helista mulle!</i> Call me! Nouns work the same way with the stem form: <i>Helista emale</i>, <i>Anna see Omarile</i>.</p>",
           "sound": {
             "note": "<p><i>mul</i> (I have) has a short <b>u</b>, with round lips and the tongue back. <i>muul</i> (a mule) holds the same <b>u</b> for twice as long. That is the first pair.</p><p><i>kõrv</i> (an ear) has <b>õ</b>. Say <i>o</i>, then spread your lips as for a smile and keep the tongue where it is. <i>korv</i> (a basket) has a plain <b>o</b> with round lips. That is the second pair.</p>",
             "pairs": [
@@ -9885,6 +9947,25 @@ export const content = {
                 "tema",
                 "olema",
                 "koosolek"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c09-4-04",
+              "et": "Ta on eksamil.",
+              "en": "He / She is taking an exam.",
+              "note": "eksam, eksami, eksamil. An exam takes the outer set: at an exam.",
+              "strict": true,
+              "cloze": "eksamil",
+              "hint": "at an exam",
+              "tags": [
+                "g:outer-place-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "tema",
+                "olema",
+                "eksam"
               ]
             },
             {
@@ -10092,7 +10173,7 @@ export const content = {
       ],
       "dialogue": {
         "id": "u09-dialogue",
-        "title": "Coffee with a colleague",
+        "title": "Coffee after the lecture",
         "lines": [
           {
             "who": "Kadri",
@@ -10101,8 +10182,8 @@ export const content = {
           },
           {
             "who": "Daniel",
-            "et": "Hästi, aitäh. Aga mul on täna kaks koosolekut.",
-            "en": "Fine, thanks. But I have two meetings today."
+            "et": "Hästi, aitäh. Aga mul on täna kaks loengut.",
+            "en": "Fine, thanks. But I have two lectures today."
           },
           {
             "who": "Kadri",
@@ -10126,18 +10207,18 @@ export const content = {
           },
           {
             "who": "Kadri",
-            "et": "Meil on kaks kassi. Aga minu poeg tahab ka koera.",
-            "en": "We have two cats. But my son wants a dog too."
+            "et": "Meil on kaks kassi. Aga minu toakaaslane tahab ka koera.",
+            "en": "We have two cats. But my roommate wants a dog too."
           },
           {
             "who": "Daniel",
-            "et": "Kui vana sinu poeg on?",
-            "en": "How old is your son?"
+            "et": "Kas sinu toakaaslane on ka tudeng?",
+            "en": "Is your roommate a student too?"
           },
           {
             "who": "Kadri",
-            "et": "Ta on kaheksa aastat vana. Aga sinu pere? Kas nad elavad Nigeerias?",
-            "en": "He's eight. And your family? Do they live in Nigeria?"
+            "et": "Jah, ta on vahetusüliõpilane. Ta on pärit Itaaliast. Aga sinu pere? Kas nad elavad Nigeerias?",
+            "en": "Yes, she's an exchange student. She's from Italy. And your family? Do they live in Nigeria?"
           },
           {
             "who": "Daniel",
@@ -10166,8 +10247,8 @@ export const content = {
           },
           {
             "who": "Kadri",
-            "et": "Väga armas koer! Nüüd pean ma koosolekule minema. Tšau!",
-            "en": "What a sweet dog! Now I have to go to a meeting. Bye!"
+            "et": "Väga armas koer! Nüüd pean ma loengusse minema. Tšau!",
+            "en": "What a sweet dog! Now I have to go to a lecture. Bye!"
           },
           {
             "who": "Daniel",
@@ -10179,7 +10260,7 @@ export const content = {
           {
             "q": "Why isn't Daniel coming to the party?",
             "options": [
-              "He has a meeting in the evening",
+              "He has a lecture in the evening",
               "His dog is waiting for him at home",
               "He is visiting his sister"
             ],
@@ -10195,11 +10276,11 @@ export const content = {
             "answer": 0
           },
           {
-            "q": "How old is Kadri's son?",
+            "q": "Where is Kadri's roommate from?",
             "options": [
-              "Six",
-              "Eight",
-              "Ten"
+              "Spain",
+              "Italy",
+              "Poland"
             ],
             "answer": 1
           },
@@ -14450,9 +14531,9 @@ export const audio = {
   "Kas siin lähedal on apteek?": "/audio/c1816de5b85b.m4a",
   "Kas siin on vaba?": "/audio/c59db91294e4.m4a",
   "Kas siin on vaba? Jah, on.": "/audio/5e221cbb64c7.m4a",
+  "Kas sul on laadija?": "/audio/45b40fdfc845.m4a",
   "Kas sul on lemmikloom?": "/audio/c808077f804a.m4a",
   "Kas sul on palav?": "/audio/22f47791ee16.m4a",
-  "Kas sul on pliiats?": "/audio/5ac75a299c5e.m4a",
   "Kas sulle meeldib tee?": "/audio/98f9a3762ced.m4a",
   "Kas te elate siin?": "/audio/ce9a4273c20e.m4a",
   "Kas te olete tudeng?": "/audio/2b3256318e80.m4a",
@@ -14640,7 +14721,6 @@ export const audio = {
   "Meie kassile meeldib talvel laua all magada.": "/audio/2e62aad5aa5e.m4a",
   "Meie kooli sünnipäev on viiendal oktoobril.": "/audio/6685d178dab7.m4a",
   "Meie õpetaja on eestlane.": "/audio/a6093e8edaec.m4a",
-  "Meil on aias ilusad lilled.": "/audio/97616515d1ae.m4a",
   "Meil on väike korter.": "/audio/43b38db8d6f8.m4a",
   "Meile meeldib koos süüa teha.": "/audio/e80aff9989df.m4a",
   "Mida arst ütleb?": "/audio/518cea7f2f93.m4a",
@@ -14712,8 +14792,9 @@ export const audio = {
   "Mul ei ole kella.": "/audio/b38c8117a310.m4a",
   "Mul on arstile veel üks küsimus.": "/audio/f09ab057ac4e.m4a",
   "Mul on hea meel!": "/audio/301f8c2ef45a.m4a",
+  "Mul on homme eksam.": "/audio/d6b6bc1b97e1.m4a",
   "Mul on igav.": "/audio/889dbf1964fa.m4a",
-  "Mul on kaks last.": "/audio/12122a7b2dfb.m4a",
+  "Mul on kaks venda.": "/audio/01523f8ac0ff.m4a",
   "Mul on koer.": "/audio/8e203ff440f7.m4a",
   "Mul on koer. Kas sul on lemmikloom?": "/audio/5131eb2ca689.m4a",
   "Mul on koosolekul igav.": "/audio/b132ef38eb5a.m4a",
@@ -14848,7 +14929,7 @@ export const audio = {
   "Ta helistas mulle eile.": "/audio/23aea23a123a.m4a",
   "Ta istub minu kõrval.": "/audio/302bc7f1a9e4.m4a",
   "Ta on ameeriklane.": "/audio/c2c88a37c167.m4a",
-  "Ta on koosolekul.": "/audio/c4be1d959e6f.m4a",
+  "Ta on eksamil.": "/audio/c8120f779412.m4a",
   "Ta on kuus aastat vana.": "/audio/d9544a899422.m4a",
   "Ta on minu sõber.": "/audio/e3c1f05b9de4.m4a",
   "Ta on noor.": "/audio/382a1a613c28.m4a",
@@ -15219,20 +15300,20 @@ export const dialogueAudio = {
   ],
   "u09-dialogue": [
     "/audio/4c1ecaf61f87.m4a",
-    "/audio/c30e38a27a74.m4a",
+    "/audio/233642993600.m4a",
     "/audio/2a92660ed276.m4a",
     "/audio/334395dfc724.m4a",
     "/audio/49502ded0e5f.m4a",
     "/audio/affbb1705960.m4a",
-    "/audio/4e868a6d871e.m4a",
-    "/audio/54c29afb3024.m4a",
-    "/audio/6133f30c9af2.m4a",
+    "/audio/3620b14e519e.m4a",
+    "/audio/1bddb0c19123.m4a",
+    "/audio/3cea32b012ff.m4a",
     "/audio/b90ccb36ee56.m4a",
     "/audio/4bd1eb7b47c2.m4a",
     "/audio/22af8d222f2a.m4a",
     "/audio/a058288d5420.m4a",
     "/audio/46ba2f8fdfe1.m4a",
-    "/audio/07508ea06ae5.m4a",
+    "/audio/8d27f65e23fc.m4a",
     "/audio/315373a38f67.m4a"
   ],
   "u10-dialogue": [
