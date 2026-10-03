@@ -34,7 +34,10 @@ Decided by Bjarne on 2026-10-02 in the session that drew the mockups
 - Tables have a hairline (`--rule`) between rows. An exception to
   "panels, not borders", for the admin only.
 - Everything is the last 30 days ending today; there is no global range
-  switch.
+  switch. Two exceptions are all time (decided by Bjarne on
+  2026-10-03): the funnel "From invite to habit" and "How far people
+  got", here and on the Content page. Their queries keep having no date
+  filter.
 - Every admin page works on a phone in one column.
 - Copy is the mockup's words plus the list under "Copy" below. Anything
   else is missing copy: `/escalate`.
@@ -107,8 +110,8 @@ its first slice's start to its last slice's `at`, it ended at that last
    and the title becomes "People a day, 30 days" or "Minutes a day, 30
    days". Hovering a day shows its date and numbers. Recharts, in the
    browser only, with the screen-reader table the current chart has.
-4. "From invite to habit": the funnel of `analyticsFunnel`, each stage
-   with its count, a bar as a share of Invited, and from the second
+4. "From invite to habit": the funnel of `analyticsFunnel`, all time,
+   each stage with its count, a bar as a share of Invited, and from the second
    stage on "{p}% of the step before". Where the number it divides by is
    0, the share is "0%" and the bar is empty.
 5. "When people practise": 7 rows (Mon to Sun) by 24 hours. A cell is
@@ -122,7 +125,8 @@ its first slice's start to its last slice's `at`, it ended at that last
    shows weekday, hour and count.
 6. "How far people got": one bar per lesson in content order, grouped by
    unit with the unit number under each group; the bar is the number of
-   distinct users with a `lesson` event for it. Every lesson is drawn,
+   distinct users with a `lesson` event for it, all time (`lessonStarts`
+   as it is). Every lesson is drawn,
    also the ones nobody started. Line under it: "People who started
    each lesson, units 1 to {N}." Link "Content".
 7. "Hardest phrases": the three worst of `phraseErrorRates` over the

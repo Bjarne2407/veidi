@@ -44,7 +44,9 @@ reopening a resolved report from the page.
   ("1 Oct"; with the year when it is not this year), Last 30 days,
   Streak, Days, Answers, Unit, Last active, and a "···" button.
 - Last 30 days: 30 day cells ending today, the level by that day's
-  practice minutes (the parts' level function). Days before the person
+  practice minutes (the parts' level function). A day's minutes are its
+  `time` events' `ms` summed and rounded up, so any practice is at
+  least 1 minute and a day with 1 ms is level 1. Days before the person
   joined are blank, not empty cells. A person's first day is the day
   the account was created (decided by Bjarne on 2026-10-02): the app
   day of `user.created_at`, read like an event at `todayCte`'s offset

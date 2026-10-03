@@ -47,7 +47,8 @@ Reports pages (46), a contract change, editing content from the admin
 - "Reports by kind, 30 days": one row per category in the report
   sheet's wording, most first, with the count and a bar as a share of
   the largest. All five kinds are listed, also at 0.
-- "How far people got", full width: the parts' lesson reach chart with
+- "How far people got", full width, all time like the overview's (UX9,
+  2026-10-03): the parts' lesson reach chart with
   "Unit {n}" under each group, and on the right of the title "People
   who started each lesson. Biggest drop: after unit {u}, lesson {l}."
   The drop is the largest fall in people from one lesson to the next in
@@ -128,8 +129,10 @@ as it is), the rest of `src/app/admin/**`, `src/app/api/admin/**`,
    overview's call compiles and behaves unchanged; `"all"` is all time.
    It also returns the number of open reports per item. New: wrong
    share and answer count per mode, 30 days; report count per category,
-   30 days by `created_at` → verify: integration tests with an answer on
-   each side of the 30-day edge, an `almost` not counted as wrong, an
+   30 days by `created_at`, read at `todayCte`'s offset with the 4 am
+   rollover as plan 45 reads `user.created_at` → verify: integration
+   tests with an answer on each side of the 30-day edge, a report
+   created on each side of it, an `almost` not counted as wrong, an
    item with an open and a resolved report (1 open), a mode without
    answers, a category without reports.
 2. Hardest phrases table with the range link → verify: component tests
