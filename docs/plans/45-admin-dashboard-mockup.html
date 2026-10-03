@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veidi · round 8 · admin control room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Round 8, second pass (2026-10-02): the admin as a control room. Direction C
+   was picked over A (briefing) and B (people grid), which are kept in
+   45-admin-dashboard-mockup-round-1.html. Decision UX9; built by plans 45,
+   46 and 47, whose text wins where it is more exact than this file. All five pages in one shell; the
+   side navigation works. Tokens are the app's (src/app/globals.css); nothing
+   here adds a colour. All numbers are made up by the script at the bottom,
+   four weeks into an imagined beta. */
+:root, [data-theme="light"] {
+  --paper: #f5f6f2; --paper-2: #eceee9; --paper-3: #e2e5e1;
+  --ink: #1c2b4a; --ink-2: #4a5670; --ink-3: #616c83; --rule: #d6dae0;
+  --brand: #4568cf; --brand-ink: #ffffff; --brand-soft: #e1e8fa;
+  --almost: #8f610e; --almost-soft: #f5ecd9; --wrong: #a93847; --wrong-soft: #f6e1e3;
+}
+[data-theme="dark"] {
+  --paper: #121a2b; --paper-2: #1a2439; --paper-3: #222e47;
+  --ink: #e6e9ef; --ink-2: #a9b2c4; --ink-3: #818ba0; --rule: #2a3550;
+  --brand: #8da6f2; --brand-ink: #0f1626; --brand-soft: #223262;
+  --almost: #e4b660; --almost-soft: #3a2f1a; --wrong: #f0909b; --wrong-soft: #40212a;
+}
+:root {
+  --t-xs: 0.75rem; --t-sm: 0.875rem; --t-md: 1rem; --t-lg: 1.25rem; --t-xl: 1.5rem; --t-2xl: 2rem;
+  --r-sm: 12px; --r-tile: 14px; --r-btn: 18px; --r-md: 20px; --r-pill: 999px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px; background: #cfd3da; font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: #1c2b4a; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+/* The mockup's own controls, not part of the design. */
+.meta { max-width: 1280px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
+.meta h1 { font-size: 1.5rem; }
+.meta p { max-width: 62ch; margin-top: 4px; }
+.pick { display: flex; gap: 4px; background: #bcc2cc; border-radius: 12px; padding: 4px; }
+#pickSize { margin-left: auto; }
+.pick button { border: 0; background: none; border-radius: 9px; padding: 8px 14px; font-weight: 600; }
+.pick button[aria-pressed="true"] { background: #fff; }
+
+/* The page. */
+.frame { width: 1280px; margin: 0 auto; border-radius: 12px; background: var(--paper); color: var(--ink); font-size: var(--t-md); line-height: 1.5; overflow: hidden; }
+.frame.phone { width: 390px; border-radius: 28px; }
+[hidden] { display: none !important; }
+.muted { color: var(--ink-2); }
+.faint { color: var(--ink-3); }
+.sm { font-size: var(--t-sm); }
+.xs { font-size: var(--t-xs); }
+.num { font-weight: 700; }
+.num, .right, .kpi dd, time { font-variant-numeric: tabular-nums; }
+.right { text-align: right; }
+.nowrap { white-space: nowrap; }
+.et { font-weight: 600; }
+
+/* Shell: side navigation and a 12-column grid. */
+.shell { display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 860px; }
+.side { background: var(--paper-2); padding: 20px 12px; display: flex; flex-direction: column; gap: 2px; }
+.wordmark { font-weight: 800; font-size: var(--t-lg); letter-spacing: -0.01em; padding: 0 12px 16px; }
+.wordmark span { font-weight: 500; color: var(--ink-3); }
+.tab { border: 0; background: none; border-radius: var(--r-sm); padding: 8px 12px; font-weight: 600; color: var(--ink-2); display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; text-align: left; }
+.tab[aria-current] { background: var(--paper); color: var(--ink); }
+.count { background: var(--brand); color: var(--brand-ink); border-radius: var(--r-pill); font-size: var(--t-xs); font-weight: 700; min-width: 20px; padding: 0 6px; text-align: center; line-height: 20px; }
+.side .foot { margin-top: auto; padding: 12px; background: var(--paper-3); border-radius: var(--r-tile); font-size: var(--t-sm); display: grid; gap: 6px; }
+.side .back { margin-top: 8px; font-size: var(--t-sm); color: var(--ink-3); padding: 4px 12px; }
+.page { padding: 20px 24px 32px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-content: start; }
+.page > .head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 40px; }
+.page > .head h1 { font-size: var(--t-xl); font-weight: 700; letter-spacing: -0.01em; }
+.s12 { grid-column: 1 / -1; } .s8 { grid-column: span 8; } .s7 { grid-column: span 7; } .s5 { grid-column: span 5; } .s4 { grid-column: span 4; } .s3 { grid-column: span 3; }
+
+/* Panels. */
+.panel { background: var(--paper-2); border-radius: var(--r-tile); padding: 16px; min-width: 0; }
+.panel > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.panel h2 { font-size: var(--t-md); font-weight: 700; }
+.link { border: 0; background: none; padding: 0; color: var(--brand); font-weight: 600; font-size: var(--t-sm); white-space: nowrap; }
+.seg { display: inline-flex; background: var(--paper-3); border-radius: var(--r-sm); padding: 3px; gap: 2px; }
+.page > .head .seg, .tools .seg { background: var(--paper-2); }
+.seg button { border: 0; background: none; border-radius: 9px; padding: 4px 10px; font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.page > .head .seg button[aria-pressed="true"], .tools .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.btn { border: 0; border-radius: var(--r-sm); padding: 8px 14px; font-weight: 600; font-size: var(--t-sm); background: var(--paper-3); color: var(--ink); white-space: nowrap; }
+.btn.main { background: var(--brand); color: var(--brand-ink); }
+.field { min-height: 38px; border: 2px solid var(--rule); border-radius: var(--r-sm); background: transparent; padding: 6px 12px; outline: none; min-width: 0; }
+.field:focus { border-color: var(--brand); }
+.field::placeholder { color: var(--ink-3); }
+.tools { display: flex; gap: 12px; align-items: center; }
+
+.rows > li { padding: 10px 0; border-top: 1px solid var(--rule); }
+.rows > li:first-child { border-top: 0; padding-top: 0; }
+.rows > li:last-child { padding-bottom: 0; }
+.split { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.split > :first-child { min-width: 0; }
+.tag { display: inline-block; border-radius: var(--r-pill); padding: 0 8px; font-size: var(--t-xs); font-weight: 600; line-height: 20px; background: var(--paper-3); color: var(--ink-2); white-space: nowrap; }
+.tag.warn { background: var(--almost-soft); color: var(--almost); }
+.tag.on { background: var(--brand-soft); color: var(--brand); }
+.who { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Day and hour cells: one hue, more is darker. Level 0 is an empty day. */
+.cell { display: block; border-radius: 3px; background: var(--paper-3); }
+.cell.l1 { background: color-mix(in srgb, var(--brand) 28%, var(--paper-3)); }
+.cell.l2 { background: color-mix(in srgb, var(--brand) 52%, var(--paper-3)); }
+.cell.l3 { background: color-mix(in srgb, var(--brand) 76%, var(--paper-3)); }
+.cell.l4 { background: var(--brand); }
+.cell.pre { background: none; }                       /* before the person joined */
+.strip { display: grid; grid-auto-flow: column; justify-content: start; gap: 2px; }
+.strip .cell { width: 8px; height: 18px; }
+.legend { display: inline-flex; align-items: center; gap: 5px; font-size: var(--t-xs); color: var(--ink-3); }
+.legend .cell { width: 11px; height: 11px; }
+.key { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-xs); font-weight: 400; color: var(--ink-2); margin-left: 12px; }
+.key i { width: 10px; height: 10px; border-radius: 3px; background: var(--brand); }
+.key i.w { background: var(--wrong); }
+.hours { display: grid; grid-template-columns: 30px repeat(24, minmax(0, 1fr)); gap: 2px; align-items: center; font-size: 11px; color: var(--ink-3); }
+.hours .cell { height: 20px; }
+.hours span { min-width: 0; white-space: nowrap; }
+
+.track { height: 6px; border-radius: 99px; background: var(--paper-3); margin-top: 6px; overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: inherit; background: var(--brand); }
+.track i.w { background: var(--wrong); }
+td .track { margin-top: 0; }
+
+.kpi { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 8px; }
+.kpi dt { grid-column: 1 / -1; font-size: var(--t-sm); color: var(--ink-2); }
+.kpi dd { font-size: var(--t-xl); font-weight: 700; line-height: 1.1; }
+.kpi small { grid-column: 1 / -1; font-size: var(--t-xs); color: var(--ink-3); }
+
+/* Tables. */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); padding: 0 12px 8px 0; white-space: nowrap; }
+th.sorted { color: var(--ink); }
+td { padding: 8px 12px 8px 0; border-top: 1px solid var(--rule); vertical-align: middle; }
+th:last-child, td:last-child { padding-right: 0; }
+td.person { max-width: 210px; }
+.more { border: 0; background: none; border-radius: 8px; width: 32px; height: 32px; color: var(--ink-3); font-weight: 700; letter-spacing: 1px; }
+.more:hover, .more.open { background: var(--paper-3); color: var(--ink); }
+.menuwrap { position: relative; display: inline-block; }
+.menu { position: absolute; right: 0; top: 36px; z-index: 2; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-sm); padding: 4px; min-width: 150px; display: grid; }
+.menu button { border: 0; background: none; border-radius: 8px; padding: 6px 10px; text-align: left; font-size: var(--t-sm); font-weight: 600; }
+.menu button:hover { background: var(--paper-2); }
+
+/* Reports: list on the left, the picked one on the right. */
+.pickrow { display: block; width: 100%; border: 0; background: none; text-align: left; padding: 10px 12px; border-radius: var(--r-sm); }
+.pickrow[aria-current] { background: var(--paper); }
+.picklist li + li { margin-top: 2px; }
+.detail h3 { font-size: var(--t-xl); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: var(--t-sm); }
+.facts dt { color: var(--ink-3); }
+.note { background: var(--paper); border-radius: var(--r-sm); padding: 12px; margin-top: 12px; }
+.code { font-family: ui-monospace, Menlo, monospace; font-size: var(--t-xs); background: var(--paper-3); border-radius: 6px; padding: 1px 6px; }
+
+.switch { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; }
+.knob { flex: none; width: 36px; height: 20px; border-radius: 99px; background: var(--rule); position: relative; }
+.knob::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); }
+
+svg text { font-family: inherit; font-size: 11px; fill: var(--ink-3); }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .ok { fill: var(--brand); }
+svg .bad { fill: var(--wrong); }
+svg .hit { fill: transparent; }
+svg .hit:hover { fill: color-mix(in srgb, var(--ink) 7%, transparent); }
+#tip { position: fixed; z-index: 9; pointer-events: none; background: #1c2b4a; color: #f5f6f2; font-size: 12px; line-height: 1.35; padding: 6px 9px; border-radius: 8px; white-space: pre; display: none; }
+
+/* Phone: the navigation becomes a scrolling row, panels stack. */
+.phone .ptop { padding: 14px 16px 0; }
+.phone .ptop .wordmark { padding: 0 0 10px; }
+.phone .ptabs { display: flex; gap: 2px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 10px; scrollbar-width: none; }
+.phone .ptabs .tab { width: auto; flex: none; border-radius: var(--r-pill); padding: 8px 14px; min-height: 44px; }
+.phone .ptabs .tab[aria-current] { background: var(--paper-2); }
+.phone .page { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px 16px 24px; gap: 12px; }
+.phone .page .panel { grid-column: 1 / -1; }
+.phone .page .panel.kpi { grid-column: span 1; padding: 12px; }
+.phone .kpi svg { display: none; }
+</style>
+</head>
+<body>
+
+<div class="meta">
+  <div>
+    <h1>Admin control room, round 8</h1>
+    <p>All five pages in one shell. Click the side navigation, the panel links and the report list; hover the charts and day cells. The numbers are invented.</p>
+  </div>
+  <div class="pick" id="pickSize">
+    <button aria-pressed="true" data-v="desktop">Desktop</button>
+    <button aria-pressed="false" data-v="phone">Phone</button>
+  </div>
+  <div class="pick" id="pickTheme">
+    <button aria-pressed="true" data-v="light">Light</button>
+    <button aria-pressed="false" data-v="dark">Dark</button>
+  </div>
+</div>
+
+<div class="frame" id="desktop" data-theme="light">
+  <div class="shell">
+    <nav class="side" aria-label="Admin">
+      <div class="wordmark">Veidi <span>admin</span></div>
+      <button class="tab" data-go="overview" aria-current="page">Overview</button>
+      <button class="tab" data-go="reports">Reports <span class="count">3</span></button>
+      <button class="tab" data-go="people">People</button>
+      <button class="tab" data-go="content">Content</button>
+      <button class="tab" data-go="invites">Invites</button>
+      <div class="foot">
+        <div class="switch">Invite only <span class="knob"></span></div>
+        <div><p class="xs muted">Mail today 14 of 270</p><div class="track" style="margin-top:4px; background:var(--paper-2)"><i style="width:5%"></i></div></div>
+      </div>
+      <span class="back">Back to the app</span>
+    </nav>
+
+    <!-- Overview -->
+    <div class="page" data-page="overview">
+      <div class="head"><h1>Overview</h1><span class="sm faint">Friday 30 October, 14:32</span></div>
+      <div data-slot="kpis" style="display:contents"></div>
+      <section class="panel s8">
+        <header>
+          <h2>Answers a day, 30 days <span class="key"><i></i>Right</span><span class="key"><i class="w"></i>Wrong</span></h2>
+          <div class="seg"><button aria-pressed="true">Answers</button><button aria-pressed="false">People</button><button aria-pressed="false">Minutes</button></div>
+        </header>
+        <div data-slot="chart" data-h="212"></div>
+      </section>
+      <section class="panel s4">
+        <header><h2>From invite to habit</h2></header>
+        <ol data-slot="funnel"></ol>
+      </section>
+      <section class="panel s4">
+        <header><h2>When people practise</h2><span class="xs faint nowrap">local time</span></header>
+        <div class="hours" data-slot="hours"></div>
+        <p class="xs faint" style="margin-top:10px">Busiest: Friday around 21:00.</p>
+      </section>
+      <section class="panel s4">
+        <header><h2>How far people got</h2><button class="link" data-go="content">Content</button></header>
+        <div data-slot="reach" data-h="176"></div>
+        <p class="xs faint" style="margin-top:8px">People who started each lesson, units 1 to 12.</p>
+      </section>
+      <section class="panel s4">
+        <header><h2>Hardest phrases</h2><button class="link" data-go="content">Content</button></header>
+        <ul class="rows" data-slot="phrases"></ul>
+      </section>
+      <section class="panel s4">
+        <header><h2>Latest sessions</h2><button class="link" data-go="people">People</button></header>
+        <ul class="rows" data-slot="feed"></ul>
+      </section>
+      <section class="panel s4">
+        <header><h2>Open reports</h2><button class="link" data-go="reports">All reports</button></header>
+        <ul class="rows" data-slot="reports"></ul>
+      </section>
+      <section class="panel s4">
+        <header><h2>Invites</h2><button class="link" data-go="invites">New invite</button></header>
+        <ul class="rows" data-slot="invites"></ul>
+      </section>
+    </div>
+
+    <!-- Reports -->
+    <div class="page" data-page="reports" hidden>
+      <div class="head">
+        <h1>Reports</h1>
+        <div class="seg"><button aria-pressed="true">Open 3</button><button aria-pressed="false">Resolved 14</button><button aria-pressed="false">All</button></div>
+      </div>
+      <section class="panel s5" style="padding:8px">
+        <ul class="picklist" data-slot="reportList"></ul>
+      </section>
+      <section class="panel s7 detail" data-slot="reportDetail"></section>
+    </div>
+
+    <!-- People -->
+    <div class="page" data-page="people" hidden>
+      <div class="head">
+        <h1>People</h1>
+        <div class="tools">
+          <input class="field" placeholder="Search email or invite" style="width:240px">
+          <div class="seg"><button aria-pressed="true">All 26</button><button aria-pressed="false">Saved 18</button><button aria-pressed="false">Guests 8</button><button aria-pressed="false">Banned 0</button></div>
+        </div>
+      </div>
+      <section class="panel s12">
+        <header style="margin-bottom:10px">
+          <span class="sm muted">Click a column to sort. Sorted by last active.</span>
+          <span class="legend">0 min <i class="cell"></i><i class="cell l1"></i><i class="cell l2"></i><i class="cell l3"></i><i class="cell l4"></i> 15+ min a day</span>
+        </header>
+        <table data-slot="peopleTable"></table>
+      </section>
+    </div>
+
+    <!-- Content -->
+    <div class="page" data-page="content" hidden>
+      <div class="head"><h1>Content</h1><span class="sm faint">Phrases with 5 or more attempts</span></div>
+      <section class="panel s8">
+        <header><h2>Hardest phrases</h2><div class="seg"><button aria-pressed="true">30 days</button><button aria-pressed="false">All time</button></div></header>
+        <table data-slot="phraseTable"></table>
+      </section>
+      <div class="s4" style="display:grid; gap:16px; align-content:start">
+        <section class="panel">
+          <header><h2>Wrong answers by exercise, 30 days</h2></header>
+          <ul data-slot="modes"></ul>
+        </section>
+        <section class="panel">
+          <header><h2>Reports by kind, 30 days</h2></header>
+          <ul data-slot="kinds"></ul>
+        </section>
+      </div>
+      <section class="panel s12">
+        <header><h2>How far people got</h2><span class="xs faint">People who started each lesson. Biggest drop: after unit 1, lesson 1.</span></header>
+        <div data-slot="reach" data-h="190"></div>
+      </section>
+    </div>
+
+    <!-- Invites -->
+    <div class="page" data-page="invites" hidden>
+      <div class="head"><h1>Invites</h1></div>
+      <section class="panel s8">
+        <header><h2>New invite</h2></header>
+        <form class="tools" onsubmit="return false">
+          <input class="field" placeholder="Label, for example Uni course" style="flex:1">
+          <input class="field" value="1" style="width:72px" aria-label="Max uses">
+          <span class="sm muted">uses</span>
+          <button class="btn main">Create invite</button>
+        </form>
+      </section>
+      <section class="panel s4">
+        <div class="switch">Anyone can sign up <span class="knob"></span></div>
+        <p class="sm muted" style="margin-top:6px">Off: only people with an invite link can start. Turning it on asks you to confirm.</p>
+      </section>
+      <section class="panel s12">
+        <table data-slot="inviteTable"></table>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Phone: the overview only. The other pages stack the same way. -->
+<div class="frame phone" id="phone" data-theme="light" hidden>
+  <div class="ptop">
+    <div class="wordmark">Veidi <span>admin</span></div>
+    <nav class="ptabs">
+      <button class="tab" aria-current="page">Overview</button><button class="tab">Reports <span class="count">3</span></button>
+      <button class="tab">People</button><button class="tab">Content</button><button class="tab">Invites</button>
+    </nav>
+  </div>
+  <div class="page">
+    <div data-slot="kpis" style="display:contents"></div>
+    <section class="panel">
+      <header><h2>Open reports</h2><button class="link">All reports</button></header>
+      <ul class="rows" data-slot="reports"></ul>
+    </section>
+    <section class="panel">
+      <header><h2>Answers a day, 30 days</h2></header>
+      <div data-slot="chart" data-h="150"></div>
+    </section>
+    <section class="panel">
+      <header><h2>Latest sessions</h2><button class="link">People</button></header>
+      <ul class="rows" data-slot="feed"></ul>
+    </section>
+    <section class="panel">
+      <header><h2>From invite to habit</h2></header>
+      <ol data-slot="funnel"></ol>
+    </section>
+    <p class="xs faint" style="grid-column:1/-1">Then: when people practise, how far people got, hardest phrases, invites.</p>
+  </div>
+</div>
+
+<div id="tip"></div>
+
+<script>
+// ---------- made-up data ----------
+function prng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rnd = prng(11);
+const N = 30;
+const TODAY = new Date(Date.UTC(2026, 9, 30));
+const dayDate = (i) => new Date(TODAY.getTime() - (N - 1 - i) * 864e5);
+const fmt = (d) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const isWeekend = (i) => [0, 6].includes(dayDate(i).getUTCDay());
+
+const NAMES = [
+  ["liis.tamm@example.org", "Flatmates"], ["jonas.weber@example.org", "Uni course"], [null, "Uni course"],
+  ["mari.k@example.org", "Family"], ["tom.becker@example.org", "Work"], ["anna.lind@example.org", "Uni course"],
+  [null, "Flatmates"], ["piret@example.org", "Family"], ["felix.h@example.org", "Uni course"],
+  ["sofia.romano@example.org", "Uni course"], [null, "Work"], ["kaarel.m@example.org", "Flatmates"],
+  ["nina.schulz@example.org", "Uni course"], ["oskar@example.org", "Work"], [null, "Uni course"],
+  ["lea.hoffmann@example.org", "Uni course"], ["ben.carter@example.org", "Erasmus group"], ["yuki.t@example.org", "Erasmus group"],
+  [null, "Erasmus group"], ["clara.d@example.org", "Erasmus group"], ["marek.n@example.org", "Work"],
+  ["ines.p@example.org", "Erasmus group"], [null, "Erasmus group"], ["paul.r@example.org", "Family"],
+  ["hanna.v@example.org", "Erasmus group"], [null, "Uni course"],
+];
+const users = NAMES.map(([email, label], k) => {
+  const joined = k < 8 ? Math.floor(rnd() * 3) : k < 16 ? 4 + Math.floor(rnd() * 10) : 16 + Math.floor(rnd() * 13);
+  const keen = 0.25 + rnd() * 0.7;
+  const quit = rnd() < 0.3 ? joined + 2 + Math.floor(rnd() * 9) : N;       // some people stop
+  const mins = Array.from({ length: N }, (_, i) => {
+    if (i < joined) return null;
+    if (i >= quit) return 0;
+    const p = keen * (isWeekend(i) ? 0.6 : 1);
+    return i === joined || rnd() < p ? 2 + Math.floor(rnd() * rnd() * 20) : 0;
+  });
+  let streak = 0;
+  for (let i = N - 1; i >= 0 && mins[i] !== null; i--) { if (mins[i] > 0) streak++; else if (i < N - 1) break; }
+  const last = mins.reduce((a, m, i) => (m > 0 ? i : a), -1);
+  const active = mins.filter((m) => m > 0).length;
+  return { email, label, joined, mins, streak, last, active, unit: Math.min(12, 1 + Math.floor(active / 3.2)), answers: mins.reduce((a, m) => a + (m || 0) * 7, 0) };
+});
+const name = (u) => u.email ?? "Guest";
+const byLast = [...users].sort((a, b) => b.last - a.last || b.streak - a.streak);
+const perDay = Array.from({ length: N }, (_, i) => {
+  const people = users.filter((u) => u.mins[i] > 0).length;
+  const minutes = users.reduce((a, u) => a + (u.mins[i] || 0), 0);
+  const answers = Math.round(minutes * (6.4 + rnd() * 1.4));
+  const wrong = Math.round(answers * (0.13 + rnd() * 0.08));
+  return { people, minutes, answers, wrong };
+});
+const today = perDay[N - 1], weekAgo = perDay[N - 8];
+const ago = (i) => (i === N - 1 ? "Today" : i === N - 2 ? "Yesterday" : i < 0 ? "Never" : `${N - 1 - i} days ago`);
+const level = (m) => (m === null ? "pre" : m === 0 ? "" : m < 4 ? "l1" : m < 8 ? "l2" : m < 15 ? "l3" : "l4");
+const cell = (u, i) => `<i class="cell ${level(u.mins[i])}" ${u.mins[i] === null ? "" : `data-tip="${name(u)}\n${fmt(dayDate(i))}: ${u.mins[i] ? u.mins[i] + " min, " + u.mins[i] * 7 + " answers" : "nothing"}"`}></i>`;
+
+const REPORTS = [
+  { et: "Kas sa räägid eesti keelt?", en: "Do you speak Estonian?", id: "u03-1-04", cat: "Audio sounds wrong", where: "Unit 3 · Yes or no: kas", age: "2 hours ago", rate: "31% wrong in 48 attempts",
+    notes: [{ who: "sofia.romano@example.org", when: "Today, 12:41", text: "The audio says “räägib” at the end, not “räägid”.", mode: "Dictation", typed: "Kas sa räägib eesti keelt", v: "0.9.2" },
+            { who: "Guest · Uni course", when: "Yesterday, 21:07", text: "", mode: "Dictation", typed: "Kas sa räägid eesti keelt?", v: "0.9.2" }] },
+  { et: "Palun üks kohv piimaga.", en: "One coffee with milk, please.", id: "u06-3-02", cat: "Translation is wrong", where: "Unit 6 · With milk, without sugar", age: "Yesterday", rate: "22% wrong in 27 attempts",
+    notes: [{ who: "mari.k@example.org", when: "Yesterday, 08:15", text: "I typed “A coffee with milk please” and it was marked wrong.", mode: "Typing", typed: "A coffee with milk please", v: "0.9.2" }] },
+  { et: null, en: "The check button stays grey after I type", id: null, cat: "App bug", where: null, age: "3 days ago", rate: null,
+    notes: [{ who: "tom.becker@example.org", when: "27 Oct, 19:30", text: "The check button stays grey after I type. Reloading fixes it.", mode: "Typing", typed: "", v: "0.9.1", path: "/practice" }] },
+];
+const PHRASES = [
+  { et: "Kust te pärit olete?", en: "Where are you from?", lesson: "2.3", rate: 58, n: 41, rep: 0 },
+  { et: "Ma ei saa aru.", en: "I don't understand.", lesson: "1.3", rate: 47, n: 66, rep: 0 },
+  { et: "Kui palju see maksab?", en: "How much does this cost?", lesson: "6.1", rate: 44, n: 25, rep: 0 },
+  { et: "Mul on külm.", en: "I'm cold.", lesson: "10.2", rate: 39, n: 18, rep: 0 },
+  { et: "Mis kell on?", en: "What time is it?", lesson: "6.4", rate: 35, n: 31, rep: 0 },
+  { et: "Kas sa räägid eesti keelt?", en: "Do you speak Estonian?", lesson: "3.1", rate: 31, n: 48, rep: 2 },
+  { et: "Ma tahan lugeda.", en: "I want to read.", lesson: "7.1", rate: 28, n: 14, rep: 0 },
+  { et: "Palun üks kohv piimaga.", en: "One coffee with milk, please.", lesson: "6.3", rate: 22, n: 27, rep: 1 },
+];
+const INVITES = [
+  { label: "Erasmus group", used: 9, max: 10, made: "14 Oct" }, { label: "Uni course", used: 8, max: 15, made: "2 Oct" },
+  { label: "Work", used: 4, max: 8, made: "5 Oct" }, { label: "Flatmates", used: 3, max: 3, made: "1 Oct" },
+  { label: "Family", used: 3, max: 5, made: "1 Oct" }, { label: "Old link from the group chat", used: 1, max: 20, made: "1 Oct", revoked: true },
+];
+const FUNNEL = [["Invited", 31], ["Started", 26], ["Lesson 1 done", 22], ["Saved", 17], ["Back next day", 15], ["Active after 7 days", 11]];
+
+// ---------- pieces ----------
+const fill = (n, html) => document.querySelectorAll(`[data-slot="${n}"]`).forEach((el) => { el.innerHTML = typeof html === "function" ? html(el) : html; });
+const delta = (now, then) => (now === then ? "same as last Friday" : `${now > then ? "up" : "down"} from ${then} last Friday`);
+const pctRight = Math.round(100 - (today.wrong / today.answers) * 100);
+
+fill("kpis", [
+  ["Active today", today.people, delta(today.people, weekAgo.people), perDay.map((d) => d.people)],
+  ["Answers today", today.answers, `${pctRight}% right`, perDay.map((d) => d.answers)],
+  ["Minutes today", today.minutes, delta(today.minutes, weekAgo.minutes), perDay.map((d) => d.minutes)],
+  ["People", users.length, `${users.filter((u) => u.joined >= N - 7).length} joined this week`, perDay.map((_, i) => users.filter((u) => u.joined <= i).length)],
+].map(([t, v, s, series]) => {
+  const m = Math.max(...series), pts = series.slice(-14).map((p, i) => `${(i / 13) * 76 + 2},${26 - (p / m) * 22}`).join(" ");
+  return `<dl class="panel kpi s3"><dt>${t}</dt><dd>${v}</dd><svg width="80" height="28" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><small>${s}</small></dl>`;
+}).join(""));
+
+function chart(el) {
+  const W = el.clientWidth || 800, H = +el.dataset.h, L = 30, B = 20, T = 6;
+  const max = Math.ceil(Math.max(...perDay.map((d) => d.answers)) / 100) * 100;
+  const y = (v) => T + (H - T - B) * (1 - v / max), step = (W - L) / N, bw = Math.min(18, step - 3);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Answers a day, 30 days">`;
+  for (let g = 0; g <= max; g += max / 4) s += `<line class="grid" x1="${L}" x2="${W}" y1="${y(g)}" y2="${y(g)}"/><text x="${L - 6}" y="${y(g) + 4}" text-anchor="end">${g}</text>`;
+  perDay.forEach((d, i) => {
+    const x = L + i * step + (step - bw) / 2, ok = d.answers - d.wrong, r = Math.min(4, bw / 2);
+    if (ok > 0) s += `<path class="ok" d="M${x},${y(0)} V${y(ok) + 1} H${x + bw} V${y(0)} Z"/>`;
+    if (d.wrong > 0) s += `<path class="bad" d="M${x},${y(ok) - 1} V${y(d.answers) + r} q0,-${r} ${r},-${r} H${x + bw - r} q${r},0 ${r},${r} V${y(ok) - 1} Z"/>`;
+    if (dayDate(i).getUTCDay() === 1) s += `<text x="${x + bw / 2}" y="${H - 5}" text-anchor="middle">${fmt(dayDate(i))}</text>`;
+    s += `<rect class="hit" x="${L + i * step}" y="${T}" width="${step}" height="${H - T - B}" data-tip="${fmt(dayDate(i))}\n${ok} right, ${d.wrong} wrong\n${d.people} people, ${d.minutes} min"/>`;
+  });
+  return s + "</svg>";
+}
+
+fill("funnel", FUNNEL.map(([l, v], i) => `<li style="margin-top:${i ? 10 : 0}px"><div class="split sm"><span class="muted">${l}</span>
+  <span><b class="num">${v}</b> <span class="faint xs">${i ? Math.round((v / FUNNEL[i - 1][1]) * 100) + "% of the step before" : ""}</span></span></div>
+  <div class="track"><i style="width:${(v / FUNNEL[0][1]) * 100}%"></i></div></li>`).join(""));
+
+fill("hours", ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d, r) => `<span>${d}</span>` + Array.from({ length: 24 }, (_, h) => {
+  const peak = Math.exp(-((h - 8) ** 2) / 5) * 0.7 + Math.exp(-((h - 21) ** 2) / 7) * (r > 4 ? 0.6 : 1) + (r > 4 ? Math.exp(-((h - 11) ** 2) / 8) * 0.5 : 0);
+  const v = Math.round(peak * 9 * (0.6 + rnd() * 0.8));
+  return `<i class="cell ${v === 0 ? "" : v < 3 ? "l1" : v < 5 ? "l2" : v < 8 ? "l3" : "l4"}" data-tip="${d} ${String(h).padStart(2, "0")}:00\n${v} sessions"></i>`;
+}).join("")).join("") + `<span></span>` + Array.from({ length: 24 }, (_, h) => `<span>${h % 6 === 0 ? String(h).padStart(2, "0") : ""}</span>`).join(""));
+
+const LESSONS = [3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4];
+const REACH = (() => { let n = 26, k = 0; return LESSONS.map((c) => Array.from({ length: c }, () => (n = Math.max(0, Math.round(n * (k++ < 2 ? 0.88 : 0.95) - (rnd() < 0.25 ? 1 : 0)))))); })();
+function reach(el) {
+  const W = el.clientWidth || 340, H = +el.dataset.h || 120, B = 18, total = LESSONS.reduce((a, b) => a + b), gap = W > 600 ? 16 : 6;
+  const bw = (W - gap * (LESSONS.length - 1)) / total, pad = W > 600 ? 3 : 1;
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="People who started each lesson">`, x = 0;
+  REACH.forEach((unit, u) => {
+    unit.forEach((n, j) => {
+      const h = Math.max(n ? 2 : 0, (n / 26) * (H - B - 4));
+      s += `<rect class="ok" x="${x + pad}" y="${H - B - h}" width="${bw - pad * 2}" height="${h}" rx="2"/><rect class="hit" x="${x}" y="0" width="${bw}" height="${H - B}" data-tip="Unit ${u + 1}, lesson ${j + 1}\n${n} people started"/>`;
+      x += bw;
+    });
+    s += `<text x="${x - (unit.length * bw) / 2}" y="${H - 4}" text-anchor="middle">${W > 600 ? "Unit " : ""}${u + 1}</text>`;
+    x += gap;
+  });
+  return s + `<line class="grid" x1="0" x2="${W}" y1="${H - B}" y2="${H - B}"/></svg>`;
+}
+
+fill("phrases", PHRASES.slice(0, 3).map((p) => `<li><div class="split"><span class="et">${p.et}</span><span class="num sm">${p.rate}%</span></div><div class="split"><span class="sm muted">${p.en}</span><span class="xs faint nowrap">${p.n} attempts</span></div><div class="track"><i class="w" style="width:${p.rate}%"></i></div></li>`).join(""));
+
+fill("feed", byLast.slice(0, 5).map((u, i) => `<li><div class="split"><span class="who">${name(u)}</span><time class="xs faint nowrap">${["12 min ago", "40 min ago", "1 hour ago", "3 hours ago", "5 hours ago"][i]}</time></div><p class="xs faint">${u.mins[N - 1] || 6} min, ${(u.mins[N - 1] || 6) * 7} answers · unit ${u.unit}${i === 1 ? " · started a new lesson" : ""}</p></li>`).join(""));
+
+fill("reports", REPORTS.map((r) => `<li><div class="split"><span class="et">${r.et ?? r.en}</span><span class="xs faint nowrap">${r.age}</span></div>
+  ${r.et ? `<p class="sm muted">${r.en}</p>` : ""}<p class="xs faint" style="margin-top:2px">${r.cat}${r.notes.length > 1 ? `, ${r.notes.length} reports` : ""}${r.where ? ` · ${r.where}` : ""}</p></li>`).join(""));
+
+fill("invites", INVITES.slice(0, 4).map((v) => `<li><div class="split"><span><b>${v.label}</b></span><span class="sm ${v.used === v.max ? "faint" : ""}">${v.used} of ${v.max}${v.used === v.max ? ", full" : ""}</span></div><div class="track"><i style="width:${(v.used / v.max) * 100}%"></i></div></li>`).join(""));
+
+// Reports page
+function reportDetail(k) {
+  const r = REPORTS[k];
+  return `<div class="split" style="align-items:start"><div><h3>${r.et ?? r.en}</h3>${r.et ? `<p class="muted">${r.en}</p>` : ""}</div>
+      <div class="tools">${r.et ? `<button class="btn">Play audio</button>` : ""}<button class="btn main">Mark resolved</button></div></div>
+    <dl class="facts" style="margin-top:16px">
+      <dt>Kind</dt><dd>${r.cat}</dd>${r.where ? `<dt>Where</dt><dd>${r.where}</dd>` : ""}
+      ${r.id ? `<dt>Item</dt><dd><span class="code">${r.id}</span> <button class="link" style="margin-left:6px">Copy id</button></dd>` : ""}
+      ${r.rate ? `<dt>Answers</dt><dd>${r.rate}</dd>` : ""}
+    </dl>
+    ${r.notes.map((n) => `<div class="note"><div class="split sm"><b>${n.who}</b><span class="xs faint nowrap">${n.when}</span></div>
+      ${n.text ? `<p style="margin-top:4px">${n.text}</p>` : `<p class="faint" style="margin-top:4px">No note.</p>`}
+      <dl class="facts" style="margin-top:8px"><dt>Exercise</dt><dd>${n.mode}</dd>${n.typed ? `<dt>Typed</dt><dd>${n.typed}</dd>` : ""}${n.path ? `<dt>Page</dt><dd>${n.path}</dd>` : ""}<dt>Version</dt><dd>${n.v}</dd></dl></div>`).join("")}`;
+}
+function pickReport(k) {
+  fill("reportList", REPORTS.map((r, i) => `<li><button class="pickrow" data-report="${i}" ${i === k ? 'aria-current="true"' : ""}><span class="split"><span class="et">${r.et ?? r.en}</span><span class="xs faint nowrap">${r.age}</span></span>
+    <span class="split sm muted"><span>${r.cat}</span>${r.notes.length > 1 ? `<span class="tag">${r.notes.length} reports</span>` : ""}</span></button></li>`).join(""));
+  fill("reportDetail", reportDetail(k));
+}
+pickReport(0);
+
+// People page
+fill("peopleTable", `<thead><tr><th>Person</th><th>Invite</th><th>Joined</th><th>Last 30 days</th><th class="right">Streak</th><th class="right">Days</th><th class="right">Answers</th><th class="right">Unit</th><th class="right sorted">Last active ↓</th><th></th></tr></thead><tbody>` +
+  byLast.map((u, k) => `<tr>
+    <td class="person"><span class="who">${name(u)}</span></td><td class="sm muted nowrap">${u.label}</td><td class="sm muted nowrap">${fmt(dayDate(u.joined))}</td>
+    <td><span class="strip">${u.mins.map((_, i) => cell(u, i)).join("")}</span></td>
+    <td class="right num">${u.streak || "–"}</td><td class="right">${u.active}</td><td class="right">${u.answers}</td><td class="right">${u.unit}</td><td class="right sm muted nowrap">${ago(u.last)}</td>
+    <td class="right"><span class="menuwrap"><button class="more ${k === 3 ? "open" : ""}" aria-label="Actions">···</button>${k === 3 ? `<span class="menu"><button>Ban</button><button style="color:var(--wrong)">Delete…</button></span>` : ""}</span></td></tr>`).join("") + "</tbody>");
+
+// Content page
+fill("phraseTable", `<thead><tr><th>Phrase</th><th>Lesson</th><th class="right">Attempts</th><th class="right">Wrong</th><th style="width:22%"></th><th class="right">Reports</th></tr></thead><tbody>` +
+  PHRASES.map((p) => `<tr><td><span class="et">${p.et}</span><br><span class="sm muted">${p.en}</span></td><td class="sm muted">${p.lesson}</td><td class="right">${p.n}</td><td class="right num">${p.rate}%</td>
+    <td><div class="track"><i class="w" style="width:${p.rate}%"></i></div></td><td class="right">${p.rep ? `<button class="link" data-go="reports">${p.rep} open</button>` : `<span class="faint">–</span>`}</td></tr>`).join("") + "</tbody>");
+const bars = (rows, cls = "") => rows.map(([l, v, note], i) => `<li style="margin-top:${i ? 10 : 0}px"><div class="split sm"><span class="muted">${l}</span><span><b class="num">${v}${cls ? "%" : ""}</b> <span class="faint xs">${note}</span></span></div><div class="track"><i class="${cls}" style="width:${cls ? v : (v / rows[0][1]) * 100}%"></i></div></li>`).join("");
+fill("modes", bars([["Dictation", 34, "1,204 answers"], ["Typing", 27, "2,310 answers"], ["Gap", 16, "1,870 answers"], ["Word tiles", 9, "3,480 answers"]], "w"));
+fill("kinds", bars([["Estonian is wrong", 6, ""], ["Audio sounds wrong", 5, ""], ["Translation is wrong", 3, ""], ["App bug", 2, ""], ["Other", 1, ""]]));
+
+// Invites page
+fill("inviteTable", `<thead><tr><th>Label</th><th>Used</th><th style="width:18%"></th><th>Created</th><th>Status</th><th></th></tr></thead><tbody>` +
+  INVITES.map((v, k) => {
+    const status = v.revoked ? `<span class="tag">Revoked</span>` : v.used === v.max ? `<span class="tag">Full</span>` : v.used / v.max >= 0.9 ? `<span class="tag warn">Almost full</span>` : `<span class="tag on">Active</span>`;
+    const members = users.filter((u) => u.label === v.label);
+    return `<tr><td><b>${v.label}</b></td><td class="nowrap">${v.used} of ${v.max}</td><td><div class="track"><i style="width:${(v.used / v.max) * 100}%"></i></div></td><td class="sm muted">${v.made}</td><td>${status}</td>
+      <td class="right nowrap">${v.revoked ? "" : `<button class="link">Copy link</button><button class="link" style="margin-left:16px; color:var(--ink-2)">Revoke</button>`}<button class="link" style="margin-left:16px; color:var(--ink-2)">${k === 0 ? "Hide people" : "Show people"}</button></td></tr>` +
+      (k === 0 ? `<tr><td colspan="6" style="border-top:0; padding-top:0"><div class="note" style="margin-top:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:6px 24px">${members.map((u) => `<span class="split sm"><span class="who">${name(u)}</span><span class="faint xs nowrap">joined ${fmt(dayDate(u.joined))}</span></span>`).join("")}</div></td></tr>` : "");
+  }).join("") + "</tbody>");
+
+// ---------- mockup controls ----------
+const frames = { desktop: document.getElementById("desktop"), phone: document.getElementById("phone") };
+function press(group, btn) { group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn))); }
+// The charts measure their slot, so they are drawn once it is visible.
+function draw() {
+  document.querySelectorAll('[data-slot="chart"]').forEach((el) => { if (el.clientWidth) el.innerHTML = chart(el); });
+  document.querySelectorAll('[data-slot="reach"]').forEach((el) => { if (el.clientWidth) el.innerHTML = reach(el); });
+}
+function go(page) {
+  frames.desktop.querySelectorAll("[data-page]").forEach((p) => { p.hidden = p.dataset.page !== page; });
+  frames.desktop.querySelectorAll(".side .tab").forEach((t) => { t.dataset.go === page ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current"); });
+  history.replaceState(null, "", `#${page}`);
+  draw();
+}
+function size(v) { frames.desktop.hidden = v !== "desktop"; frames.phone.hidden = v !== "phone"; press(document.getElementById("pickSize"), document.querySelector(`#pickSize [data-v="${v}"]`)); draw(); }
+function theme(v) { Object.values(frames).forEach((f) => { f.dataset.theme = v; }); press(document.getElementById("pickTheme"), document.querySelector(`#pickTheme [data-v="${v}"]`)); }
+document.getElementById("pickSize").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) size(b.dataset.v); });
+document.getElementById("pickTheme").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) theme(b.dataset.v); });
+document.addEventListener("click", (e) => {
+  const g = e.target.closest("[data-go]"); if (g) return go(g.dataset.go);
+  const r = e.target.closest("[data-report]"); if (r) return pickReport(+r.dataset.report);
+  const s = e.target.closest(".seg button"); if (s) press(s.parentElement, s);
+});
+const q = new URLSearchParams(location.search);
+if (q.get("theme") === "dark") theme("dark");
+const first = location.hash.slice(1);
+go(["overview", "reports", "people", "content", "invites"].includes(first) ? first : "overview");
+if (q.get("size") === "phone") size("phone");
+
+const tip = document.getElementById("tip");
+document.addEventListener("mousemove", (e) => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tip.style.display = "none"; return; }
+  tip.textContent = t.dataset.tip; tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = e.clientY + 14 + "px";
+});
+</script>
+</body>
+</html>

@@ -63,6 +63,8 @@ machine and is written for one German learner.
   5. Content quality: phrases with the highest error rate (5+ attempts),
      lesson drop-off.
   Not on Friday: cohort charts, user-state model, CSV export, impersonation.
+  Reworked after the beta start into a control room with an overview page
+  (UX9, plans 45 to 47); the five parts stay.
 - Credit and disclaimer in one wording (P16): "Phrases are written with AI
   help and checked automatically, not by a native speaker. Please report
   mistakes." and "Audio: Neurokõne by TartuNLP, University of Tartu". First
