@@ -159,6 +159,31 @@ describe("summary without a new petal", () => {
     expect(document.querySelector("[data-bloom]")).not.toBeNull();
   });
 
+  it("counts only today's time events as this session's, across the 4 am rollover", () => {
+    const base = runWith(6 * MINUTE_MS, 0);
+    const now = Date.now();
+    const offsetMin = deviceOffsetMin(now);
+    const timeAt = (id: string, at: number): ProgressEvent => ({
+      id,
+      at,
+      offsetMin,
+      kind: "time",
+      ref: "session",
+      data: { ms: 2 * MINUTE_MS },
+    });
+    // Yesterday's event is a day earlier, so only today's 2 minutes belong to this session.
+    const yesterday = timeAt("y", now - 86_400_000);
+    expect(dayKey(yesterday.at, offsetMin)).not.toBe(dayKey(now, offsetMin));
+    const events = [yesterday, timeAt("t", now)];
+    const crossing: Run = {
+      ...base,
+      controller: { ...base.controller, events: () => events },
+    };
+    setup(crossing);
+    expect(kannel.playChord).not.toHaveBeenCalled();
+    expect(document.querySelector("[data-bloom]")).toBeNull();
+  });
+
   it("says how many minutes are left, rounded up, and plays no chord when the day is short", () => {
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue(IPHONE_SAFARI);
     setup(runWith(MINUTE_MS + 1, MINUTE_MS + 1));
