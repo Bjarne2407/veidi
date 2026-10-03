@@ -2,11 +2,12 @@ import { FactList } from "./fact-list";
 import { formatDay } from "./format-when";
 import { GroupTitle } from "./group-title";
 import { ItemFact } from "./item-fact";
+import { MarkResolvedButton } from "./mark-resolved-button";
+import { PlayAudioButton } from "./play-audio-button";
 import { ReportCard } from "./report-card";
 import type { ReportGroupProps } from "./report-group-props";
 
-// One group in full: title, English, facts and a card per report. The head's right side is
-// where step 6 puts "Play audio" and "Mark resolved".
+// One group in full: title, English, facts and a card per report.
 export function ReportDetail({
   group,
   now,
@@ -27,7 +28,10 @@ export function ReportDetail({
           {group.en === null ? null : <p className="text-ink-2 break-words">{group.en}</p>}
         </div>
         <div className="flex items-center gap-2">
-          {group.resolvedAt === null ? null : (
+          {group.audio === null ? null : <PlayAudioButton src={group.audio} />}
+          {group.resolvedAt === null ? (
+            <MarkResolvedButton ids={group.reports.map((r) => r.id)} />
+          ) : (
             <span className="text-ink-2 text-sm">
               Resolved {formatDay(group.resolvedAt, timeZone)}
             </span>

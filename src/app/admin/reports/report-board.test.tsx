@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ReportBoard } from "./report-board";
 import { groupsOf, NOW, report } from "./test-reports";
 
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
+
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
