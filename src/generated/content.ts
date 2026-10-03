@@ -4181,7 +4181,7 @@ export const content = {
         {
           "id": "u05-1",
           "title": "One bag, two bags: the plural",
-          "situation": "You are packing up after a weekend at a friend's place. Books, bags and keys are everywhere, and you sort out what is where.",
+          "situation": "You are moving into your dorm room. Bags, books and keys are everywhere, and you sort out what is where.",
           "grammar": "<p>English nouns hardly change: <i>book</i>, <i>books</i>, <i>book's</i>. Estonian nouns change their ending much more, depending on their job in the sentence. The form you have used so far, <i>kott</i> (bag) or <i>raamat</i> (book), is the <b>base form</b>. It is the one in the dictionary and the one that does the action or gets described: <i>See on minu raamat.</i></p><p>Every noun has a second key form, the <b>stem form</b>. It often looks a little different from the base form, and there is no safe rule to guess it, so dictionaries list it next to the base form. From now on, learn each noun as a pair:</p><table><tr><td><i>raamat</i></td><td><i>raamatu</i></td><td>book</td></tr><tr><td><i>kott</i></td><td><i>koti</i></td><td>bag</td></tr><tr><td><i>pood</i></td><td><i>poe</i></td><td>store</td></tr><tr><td><i>laps</i></td><td><i>lapse</i></td><td>child</td></tr><tr><td><i>võti</i></td><td><i>võtme</i></td><td>key</td></tr><tr><td><i>auto</i></td><td><i>auto</i></td><td>car</td></tr></table><p>The stem form will carry many endings later in the course. The first one is the <b>plural</b>: add <b>-d</b> to the stem form. <i>raamatu</i> gives <i>raamatu<b>d</b></i>, <i>koti</i> gives <i>koti<b>d</b></i>, <i>poe</i> gives <i>poe<b>d</b></i>, <i>võtme</i> gives <i>võtme<b>d</b></i>. That is why <i>kott</i> becomes <i>kotid</i> with one <i>t</i>, and <i>võti</i> becomes <i>võtmed</i>: the stem was already different.</p><p><i>see</i> (this, that) has its own plural, <b>need</b> (these, those). The verb stays <i>on</i>, just as <i>ta on</i> and <i>nad on</i> share one form: <i>See on kott. Need on kotid.</i></p>",
           "sound": {
             "note": "<p>The plural <b>-d</b> is short and soft. Estonian <b>d</b>, <b>b</b> and <b>g</b> have no buzz of the voice and no puff of air, so they sit between English <i>d</i> and <i>t</i>. At the end of a word, stop cleanly and don't add a vowel after it: <i>kotid</i>, not <i>kotidə</i>.</p><p>Estonian <b>t</b> is held a little longer and firmer than <b>d</b>. Each pair below differs only in <b>d</b> against <b>t</b> at the end.</p>",
@@ -4312,6 +4312,27 @@ export const content = {
               ]
             },
             {
+              "id": "c05-1-11",
+              "et": "Padjad ja tekid on seal.",
+              "en": "The pillows and blankets are over there.",
+              "note": "padi, padja, padjad · tekk, teki, tekid. Forms: padi, padja, patja; tekk, teki, tekki.",
+              "strict": true,
+              "cloze": "Padjad",
+              "hint": "pillows",
+              "tags": [
+                "g:plural-nominative",
+                "g:noun-forms-basic",
+                "t:home"
+              ],
+              "words": [
+                "padi",
+                "ja",
+                "tekk",
+                "olema",
+                "seal"
+              ]
+            },
+            {
               "id": "c05-1-05",
               "et": "Kus on võtmed?",
               "en": "Where are the keys?",
@@ -4349,6 +4370,25 @@ export const content = {
               ]
             },
             {
+              "id": "c05-1-10",
+              "et": "Kus on minu laadija?",
+              "en": "Where's my charger?",
+              "note": "laadija comes from laadima, to charge. Forms: laadija, laadija, laadijat.",
+              "cloze": "laadija",
+              "hint": "charger",
+              "tags": [
+                "g:questions",
+                "g:noun-forms-basic",
+                "t:home"
+              ],
+              "words": [
+                "kus",
+                "olema",
+                "mina",
+                "laadija"
+              ]
+            },
+            {
               "id": "c05-1-07",
               "et": "Lapsed on kodus.",
               "en": "The children are at home.",
@@ -4362,6 +4402,25 @@ export const content = {
               ],
               "words": [
                 "laps",
+                "olema",
+                "kodu"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c05-1-09",
+              "et": "Toakaaslased on kodus.",
+              "en": "The roommates are at home.",
+              "note": "toa- from tuba (room) + kaaslane (companion). toakaaslane, toakaaslase, toakaaslased. Forms: toakaaslane, toakaaslase, toakaaslast.",
+              "strict": true,
+              "cloze": "Toakaaslased",
+              "hint": "roommates",
+              "tags": [
+                "g:plural-nominative",
+                "t:home"
+              ],
+              "words": [
+                "toakaaslane",
                 "olema",
                 "kodu"
               ]
@@ -4413,7 +4472,7 @@ export const content = {
         {
           "id": "u05-2",
           "title": "Big, small, new, old: describing things",
-          "situation": "You walk past the stalls at a weekend flea market and say what you see: this bag is big, that phone is old, those books are new.",
+          "situation": "You look for cheap winter clothes in a second-hand shop and say what you see: this jacket is warm, that bag is big, those books are new.",
           "grammar": "<p>A describing word, an <b>adjective</b>, can stand in two places, just as in English.</p><p><b>After on:</b> <i>Kott on suur.</i> The bag is big. <i>See on odav.</i> It's cheap.</p><p><b>Before the noun:</b> <i>suur kott</i>, a big bag. <i>See kott on väga suur.</i> This bag is very big. Here <i>see</i> works like English <i>this</i> or <i>that</i> before a noun.</p><p>There is no gender to match, since Estonian has none. What does change is <b>number</b>. When the thing is plural, the adjective gets <b>-d</b> as well, and it is built the same way as a noun plural, on the stem form:</p><table><tr><td><i>suur</i></td><td><i>suure</i></td><td><i>suure<b>d</b></i></td><td>big</td></tr><tr><td><i>väike</i></td><td><i>väikese</i></td><td><i>väikese<b>d</b></i></td><td>small</td></tr><tr><td><i>uus</i></td><td><i>uue</i></td><td><i>uue<b>d</b></i></td><td>new</td></tr><tr><td><i>vana</i></td><td><i>vana</i></td><td><i>vana<b>d</b></i></td><td>old</td></tr><tr><td><i>ilus</i></td><td><i>ilusa</i></td><td><i>ilusa<b>d</b></i></td><td>beautiful, nice</td></tr><tr><td><i>kallis</i></td><td><i>kalli</i></td><td><i>kalli<b>d</b></i></td><td>expensive</td></tr></table><p>So: <i>Raamat on uus.</i> <i>Raamatud on uue<b>d</b>.</i> And before the noun: <i>uued raamatud</i>, new books. With the other endings you will meet later, the adjective follows the noun too; that comes step by step.</p><p>Two small words make adjectives stronger: <b>väga</b> (very) and <b>liiga</b> (too). <i>väga ilus</i>, very nice. <i>liiga kallis</i>, too expensive.</p>",
           "sound": {
             "note": "<p>Many adjectives have a long vowel: <i>suur</i>, <i>uus</i>, <i>uued</i>, <i>suured</i>. Hold the double vowel clearly longer than a single one. In <i>väike</i> the <i>äi</i> glides in one syllable: <i>VÄI-ke</i>.</p><p>Consonants count too. A single consonant between vowels is short, a double one is held. Each pair below differs only in that.</p>",
@@ -4571,6 +4630,27 @@ export const content = {
                 "see",
                 "olema",
                 "värske"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c05-2-08",
+              "et": "Need kindad on soojad.",
+              "en": "These gloves are warm.",
+              "note": "kinnas, kinda, kindad · soe, sooja, soojad. Forms: kinnas, kinda, kinnast.",
+              "strict": true,
+              "cloze": "soojad",
+              "hint": "warm (plural)",
+              "tags": [
+                "g:adjectives-basic",
+                "g:plural-nominative",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "see",
+                "kinnas",
+                "olema",
+                "soe"
               ]
             },
             {
@@ -4691,8 +4771,8 @@ export const content = {
         {
           "id": "u05-3",
           "title": "Red, black, green: colors and clothes",
-          "situation": "At a clothes stall at the market you look through hats, scarves and shoes, ask about colors and say what fits and what doesn't.",
-          "grammar": "<p>Colors are adjectives, so everything from lesson 2 applies: <i>Müts on punane.</i> The hat is red. <i>punane müts</i>, a red hat.</p><p>Many colors end in <b>-ne</b>. Their stem form ends in <b>-se</b>, and the plural in <b>-sed</b>:</p><table><tr><td><i>punane</i></td><td><i>punase</i></td><td><i>punased</i></td><td>red</td></tr><tr><td><i>sinine</i></td><td><i>sinise</i></td><td><i>sinised</i></td><td>blue</td></tr><tr><td><i>roheline</i></td><td><i>rohelise</i></td><td><i>rohelised</i></td><td>green</td></tr><tr><td><i>kollane</i></td><td><i>kollase</i></td><td><i>kollased</i></td><td>yellow</td></tr></table><p>The others you learn as pairs, like any word: <i>must, musta</i> (black), <i>valge, valge</i> (white), <i>hall, halli</i> (gray), <i>pruun, pruuni</i> (brown). Plural: <i>mustad</i>, <i>valged</i>, <i>hallid</i>, <i>pruunid</i>.</p><p>Clothes work the same way: <i>särk, särgi</i> (shirt), <i>kleit, kleidi</i> (dress), <i>müts, mütsi</i> (hat), <i>king, kinga</i> (shoe), <i>sokk, soki</i> (sock), <i>jope, jope</i> (jacket). So a pair of black shoes is <i>mustad kingad</i>.</p><p>To ask about a color, say <b>Mis värvi see on?</b>, what color is it. <i>värv</i> is color; take <i>mis värvi</i> as a chunk for now. To offer a choice, put <b>või</b> (or) in between: <i>Hall või pruun?</i></p>",
+          "situation": "It's Halloween, and the dorm has a costume party. You find a costume and a hat at a second-hand shop, then talk about colors and costumes at the party.",
+          "grammar": "<p>Colors are adjectives, so everything from lesson 2 applies: <i>Müts on punane.</i> The hat is red. <i>punane müts</i>, a red hat.</p><p>Many colors end in <b>-ne</b>. Their stem form ends in <b>-se</b>, and the plural in <b>-sed</b>:</p><table><tr><td><i>punane</i></td><td><i>punase</i></td><td><i>punased</i></td><td>red</td></tr><tr><td><i>sinine</i></td><td><i>sinise</i></td><td><i>sinised</i></td><td>blue</td></tr><tr><td><i>roheline</i></td><td><i>rohelise</i></td><td><i>rohelised</i></td><td>green</td></tr><tr><td><i>kollane</i></td><td><i>kollase</i></td><td><i>kollased</i></td><td>yellow</td></tr></table><p>The others you learn as pairs, like any word: <i>must, musta</i> (black), <i>valge, valge</i> (white), <i>hall, halli</i> (gray), <i>pruun, pruuni</i> (brown), <i>oranž, oranži</i> (orange). Plural: <i>mustad</i>, <i>valged</i>, <i>hallid</i>, <i>pruunid</i>, <i>oranžid</i>.</p><p>Clothes work the same way: <i>särk, särgi</i> (shirt), <i>kleit, kleidi</i> (dress), <i>müts, mütsi</i> (hat), <i>king, kinga</i> (shoe), <i>sokk, soki</i> (sock), <i>jope, jope</i> (jacket). So a pair of black shoes is <i>mustad kingad</i>.</p><p>To ask about a color, say <b>Mis värvi see on?</b>, what color is it. <i>värv</i> is color; take <i>mis värvi</i> as a chunk for now. To offer a choice, put <b>või</b> (or) in between: <i>Hall või pruun?</i></p>",
           "sound": {
             "note": "<p>Keep the Estonian <b>r</b> a quick tap or roll of the tongue tip, as in <i>roheline</i>, <i>pruun</i> and <i>särk</i>. The English r, with the tongue pulled back, can sound unclear to Estonian ears. The first pair differs only in <b>r</b> against <b>l</b>.</p><p><i>hall</i> (gray) has a back <b>a</b>, as in <i>father</i>. Open the mouth wide and push the tongue forward, and you get <b>ä</b>, as in <i>cat</i>, and a different word. That is the second pair.</p>",
             "pairs": [
@@ -4885,83 +4965,159 @@ export const content = {
                 "või",
                 "pruun"
               ]
+            },
+            {
+              "id": "c05-3-10",
+              "et": "Sinu kostüüm on väga lahe!",
+              "en": "Your costume is really cool!",
+              "note": "lahe is the everyday word for cool, great. Forms: kostüüm, kostüümi, kostüümi; lahe, laheda, lahedat.",
+              "cloze": "lahe",
+              "hint": "cool",
+              "tags": [
+                "g:adjectives-basic",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "sina",
+                "kostüüm",
+                "olema",
+                "väga",
+                "lahe"
+              ]
+            },
+            {
+              "id": "c05-3-11",
+              "et": "Ma olen must kass.",
+              "en": "I'm a black cat.",
+              "note": "No word for a, as in Ma olen tudeng. Forms: kass, kassi, kassi.",
+              "cloze": "must",
+              "hint": "black",
+              "tags": [
+                "g:adjectives-basic",
+                "g:olema-present",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "must",
+                "kass"
+              ]
+            },
+            {
+              "id": "c05-3-12",
+              "et": "Kõrvitsad on oranžid.",
+              "en": "The pumpkins are orange.",
+              "note": "kõrvits, kõrvitsa, kõrvitsad · oranž, oranži, oranžid. Forms: kõrvits, kõrvitsa, kõrvitsat; oranž, oranži, oranži.",
+              "strict": true,
+              "cloze": "oranžid",
+              "hint": "orange (plural)",
+              "tags": [
+                "g:adjectives-basic",
+                "g:plural-nominative",
+                "t:clothes-colours"
+              ],
+              "words": [
+                "kõrvits",
+                "olema",
+                "oranž"
+              ]
+            },
+            {
+              "id": "c05-3-13",
+              "et": "Nõiad, vampiirid ja kummitused!",
+              "en": "Witches, vampires and ghosts!",
+              "note": "nõid, nõia, nõiad · vampiir, vampiiri, vampiirid · kummitus, kummituse, kummitused. Forms: nõid, nõia, nõida; vampiir, vampiiri, vampiiri; kummitus, kummituse, kummitust.",
+              "strict": true,
+              "cloze": "Nõiad",
+              "hint": "witches",
+              "tags": [
+                "g:plural-nominative",
+                "t:holidays"
+              ],
+              "words": [
+                "nõid",
+                "vampiir",
+                "ja",
+                "kummitus"
+              ]
             }
           ],
           "shadow": [
             "Mis värvi see on? See on sinine.",
             "Minu kingad on mustad.",
-            "Hall või pruun? Ma lihtsalt vaatan."
+            "Sinu kostüüm on väga lahe! Ma olen must kass."
           ]
         }
       ],
       "dialogue": {
         "id": "u05-dialogue",
-        "title": "At the market stall",
+        "title": "At the second-hand shop",
         "lines": [
           {
-            "who": "Siim",
+            "who": "Kertu",
             "et": "Tere päevast!",
             "en": "Good afternoon!"
           },
           {
-            "who": "Nora",
+            "who": "Marie",
             "et": "Tere! Ma lihtsalt vaatan.",
             "en": "Hello! I'm just looking."
           },
           {
-            "who": "Siim",
-            "et": "Palun! Mütsid on siin, sallid on seal.",
-            "en": "Go ahead! The hats are here, the scarves are over there."
+            "who": "Kertu",
+            "et": "Palun! Mütsid on siin, kostüümid on seal.",
+            "en": "Go ahead! The hats are here, the costumes are over there."
           },
           {
-            "who": "Nora",
-            "et": "Mis värvi see sall on?",
-            "en": "What color is this scarf?"
+            "who": "Marie",
+            "et": "Mis värvi see müts on?",
+            "en": "What color is this hat?"
           },
           {
-            "who": "Siim",
-            "et": "See on roheline. Aga need on sinised ja hallid.",
-            "en": "It's green. But these ones are blue and gray."
+            "who": "Kertu",
+            "et": "See on hall. Aga need on mustad ja punased.",
+            "en": "It's gray. But these ones are black and red."
           },
           {
-            "who": "Nora",
+            "who": "Marie",
             "et": "Kas see müts on uus?",
             "en": "Is this hat new?"
           },
           {
-            "who": "Siim",
+            "who": "Kertu",
             "et": "Ei, see on vana, aga väga soe.",
             "en": "No, it's old, but very warm."
           },
           {
-            "who": "Nora",
-            "et": "Ja need kingad?",
-            "en": "And these shoes?"
+            "who": "Marie",
+            "et": "Ja see kostüüm?",
+            "en": "And this costume?"
           },
           {
-            "who": "Siim",
-            "et": "Need on uued. Punased ja väga ilusad!",
-            "en": "They're new. Red and very nice!"
+            "who": "Kertu",
+            "et": "See on nõid! Must ja oranž, väga lahe.",
+            "en": "It's a witch! Black and orange, really cool."
           },
           {
-            "who": "Nora",
-            "et": "Jah, ilusad, aga liiga väikesed.",
-            "en": "Yes, nice, but too small."
+            "who": "Marie",
+            "et": "Jah, lahe, aga liiga väike.",
+            "en": "Yes, cool, but too small."
           },
           {
-            "who": "Siim",
-            "et": "Kahju. Aga see kott? See on odav.",
-            "en": "Too bad. But what about this bag? It's cheap."
+            "who": "Kertu",
+            "et": "Kahju. Aga see must kass? See on suur ja odav.",
+            "en": "Too bad. But what about this black cat? It's big and cheap."
           },
           {
-            "who": "Nora",
-            "et": "Oi, suur ja must. Väga hea!",
-            "en": "Oh, big and black. Very good!"
+            "who": "Marie",
+            "et": "Oi, must kass! Väga hea!",
+            "en": "Oh, a black cat! Very good!"
           }
         ],
         "questions": [
           {
-            "q": "What does Nora say when she arrives?",
+            "q": "What does Marie say when she arrives?",
             "options": [
               "She is just looking",
               "She needs a hat",
@@ -4970,13 +5126,13 @@ export const content = {
             "answer": 0
           },
           {
-            "q": "What color is the first scarf Nora asks about?",
+            "q": "What color is the first hat Marie asks about?",
             "options": [
-              "Blue",
+              "Black",
               "Gray",
-              "Green"
+              "Red"
             ],
-            "answer": 2
+            "answer": 1
           },
           {
             "q": "What is true about the hat?",
@@ -4988,19 +5144,19 @@ export const content = {
             "answer": 1
           },
           {
-            "q": "Why are the red shoes no good for Nora?",
+            "q": "Why is the witch costume no good for Marie?",
             "options": [
-              "They are too expensive",
-              "They are old",
-              "They are too small"
+              "It is too expensive",
+              "It is old",
+              "It is too small"
             ],
             "answer": 2
           },
           {
-            "q": "What is the bag like?",
+            "q": "What is the black cat costume like?",
             "options": [
               "Small and white",
-              "Big, black and cheap",
+              "Big and cheap",
               "Old and heavy"
             ],
             "answer": 1
@@ -13802,7 +13958,6 @@ export const audio = {
   "Ema on köögis.": "/audio/71ff10f5362c.m4a",
   "Ema on turul.": "/audio/6ae946c2825d.m4a",
   "Hall või pruun?": "/audio/3cc31bdbed10.m4a",
-  "Hall või pruun? Ma lihtsalt vaatan.": "/audio/523c6d8c1d6b.m4a",
   "Head aega!": "/audio/3d7e9bbd0d06.m4a",
   "Head isu!": "/audio/4eb20b5cdeec.m4a",
   "Head uut aastat!": "/audio/6d3efbc1142c.m4a",
@@ -13874,7 +14029,6 @@ export const audio = {
   "Kas see on sinu telefon?": "/audio/2d7972955d3d.m4a",
   "Kas see on teie kott?": "/audio/f6495afc56e2.m4a",
   "Kas see on teie kott? Jah, see on minu kott.": "/audio/9d1cf337fc77.m4a",
-  "Kas see on värske?": "/audio/67cdb958a9b6.m4a",
   "Kas see on võimalik?": "/audio/0bdfa673f42a.m4a",
   "Kas see on õige?": "/audio/5ddbc9b15467.m4a",
   "Kas see raamat on uus?": "/audio/96627d10ff2e.m4a",
@@ -13935,6 +14089,7 @@ export const audio = {
   "Kuidas, palun?": "/audio/e0afbaf6dae4.m4a",
   "Kus on bussipeatus?": "/audio/a16693fc2e35.m4a",
   "Kus on köök?": "/audio/94d9e0ca9d6e.m4a",
+  "Kus on minu laadija?": "/audio/9993ccb47da4.m4a",
   "Kus on tualett?": "/audio/52f7447850fd.m4a",
   "Kus on tualett? Tualett on seal.": "/audio/706afdc46ea5.m4a",
   "Kus on võtmed?": "/audio/b8f4ae8bafbf.m4a",
@@ -13949,10 +14104,10 @@ export const audio = {
   "Kust sa tuled? Ma tulen ülikoolist.": "/audio/54f670683d95.m4a",
   "Kuula mind!": "/audio/9312d5d372f1.m4a",
   "Kuulake, palun.": "/audio/05e1c6a4e440.m4a",
+  "Kõrvitsad on oranžid.": "/audio/b6e1a38a011e.m4a",
   "Lapsed lähevad kooli.": "/audio/3065717034a6.m4a",
   "Lapsed mängisid õues.": "/audio/29d076b6bb45.m4a",
   "Lapsed on elutoas.": "/audio/d0e1e4f086e9.m4a",
-  "Lapsed on kodus.": "/audio/f1ed7e6fb37e.m4a",
   "Laupäev ja pühapäev on vabad päevad.": "/audio/1b00f69ebb5d.m4a",
   "Laupäeval lähen ma turule.": "/audio/bd113e58ccf6.m4a",
   "Laupäeval läksime me randa.": "/audio/b9d5ee8f1f66.m4a",
@@ -13994,6 +14149,7 @@ export const audio = {
   "Ma maksan kaardiga.": "/audio/4ce67bad285a.m4a",
   "Ma olen kakskümmend kaks aastat vana.": "/audio/d7ec9e15e74e.m4a",
   "Ma olen kodus.": "/audio/5d5d7b7b7f66.m4a",
+  "Ma olen must kass.": "/audio/0411d904d5bd.m4a",
   "Ma olen poes.": "/audio/236018f6a39b.m4a",
   "Ma olen praegu tööl.": "/audio/ddd0b8db6f1d.m4a",
   "Ma olen praegu tööl. Ema on turul.": "/audio/410c6b62d213.m4a",
@@ -14177,6 +14333,7 @@ export const audio = {
   "Nad tahavad muusikat kuulata.": "/audio/f47ca87f94c3.m4a",
   "Nad tulevad homme.": "/audio/5307e0f5bbd7.m4a",
   "Nad tulevad homme. Kas sa tuled ka?": "/audio/18a20132e2a3.m4a",
+  "Need kindad on soojad.": "/audio/fd3c112eeff7.m4a",
   "Need on raamatud.": "/audio/7d9b727b4255.m4a",
   "Need raamatud on uued.": "/audio/1cd681e41851.m4a",
   "Need raamatud on uued. See on liiga kallis.": "/audio/21746816ecd0.m4a",
@@ -14187,10 +14344,12 @@ export const audio = {
   "Nädalavahetusel lähen ma matkama. Kas sa tuled ka?": "/audio/2a09a34b7089.m4a",
   "Näeme järgmisel nädalal!": "/audio/0c43add6896f.m4a",
   "Nägemist!": "/audio/53421cdbf694.m4a",
+  "Nõiad, vampiirid ja kummitused!": "/audio/13fd80f85228.m4a",
   "Oled sa valmis?": "/audio/729a595c58ea.m4a",
   "Omari õele meeldib jaanipäeval tantsida.": "/audio/394eff926e7c.m4a",
   "Oota natuke!": "/audio/5c1873c915fd.m4a",
   "Oota natuke! Vaata, buss tuleb!": "/audio/7ff3c0250970.m4a",
+  "Padjad ja tekid on seal.": "/audio/1f730d9ba05f.m4a",
   "Palju õnne!": "/audio/7f7acaadc67f.m4a",
   "Palun aeglasemalt.": "/audio/cb445a2370ea.m4a",
   "Palun istuge.": "/audio/fef9ee892f8b.m4a",
@@ -14252,6 +14411,8 @@ export const audio = {
   "Siin on soe ja päike paistab.": "/audio/c57e3dd58f34.m4a",
   "Siin või kaasa?": "/audio/9ec84657052d.m4a",
   "Siin või kaasa? Kaasa, palun.": "/audio/0f7ed0db840f.m4a",
+  "Sinu kostüüm on väga lahe!": "/audio/d932305b0db1.m4a",
+  "Sinu kostüüm on väga lahe! Ma olen must kass.": "/audio/eccafaecda46.m4a",
   "Sokid on tooli all.": "/audio/b7afc9957185.m4a",
   "Suur aitäh!": "/audio/f96b68f50f86.m4a",
   "Suur aitäh! Palun väga!": "/audio/58a037b2092c.m4a",
@@ -14302,6 +14463,7 @@ export const audio = {
   "Tere, kas ma saaksin Mariga rääkida?": "/audio/84aa7337724d.m4a",
   "Tere, kas ma saaksin Mariga rääkida? Hetk, palun.": "/audio/8488d7040dcf.m4a",
   "Tervitused Pärnust!": "/audio/3b25149f7305.m4a",
+  "Toakaaslased on kodus.": "/audio/00d744fa284e.m4a",
   "Tualett on seal.": "/audio/ec041d8751d6.m4a",
   "Tule minuga!": "/audio/4b8396e2428a.m4a",
   "Tule siia!": "/audio/797f7b83a920.m4a",
@@ -14581,16 +14743,16 @@ export const dialogueAudio = {
   "u05-dialogue": [
     "/audio/f5eb80b7ef20.m4a",
     "/audio/34aa82e89213.m4a",
-    "/audio/ce5b470939fb.m4a",
-    "/audio/8571f771ce03.m4a",
-    "/audio/2eb2d19c9022.m4a",
+    "/audio/21dd51e782e9.m4a",
+    "/audio/1fc064837626.m4a",
+    "/audio/c8def7569c0d.m4a",
     "/audio/67b484688c89.m4a",
     "/audio/834155120bbb.m4a",
-    "/audio/62c870ac24e5.m4a",
-    "/audio/42849a011e72.m4a",
-    "/audio/ae55ec34ef72.m4a",
-    "/audio/0e757dd0dbe1.m4a",
-    "/audio/6bbe39893b8b.m4a"
+    "/audio/cc198e2cd776.m4a",
+    "/audio/7bb5d93efb4a.m4a",
+    "/audio/c5f888dfa8b9.m4a",
+    "/audio/420fa70c0d99.m4a",
+    "/audio/d1f6d5187641.m4a"
   ],
   "u06-dialogue": [
     "/audio/536e607ddb18.m4a",
