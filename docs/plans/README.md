@@ -9,7 +9,7 @@ dependency order; a worker reads exactly one of them.
 |---|---|
 | `docs/plans/kickoff.md` | How to start an orchestrator run |
 | `docs/standards.md` | Every decided standard; 00 turns it into rules and lint |
-| `00`–`54`, `C-content.md` | One plan per PR |
+| `00`–`55`, `C-content.md` | One plan per PR |
 | `docs/plans/blocked.md` | Questions a run couldn't decide, and Bjarne's answers |
 | `docs/plans/runs/` | Run logs, handovers, retros and start prompts |
 
@@ -149,6 +149,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 52 | [quiet-e2e](52-quiet-e2e.md) | 45 | test |
 | 53 | [sound-reliability](53-sound-reliability.md) | nothing | client |
 | 54 | [check-under-the-field](54-check-under-the-field.md) | nothing (merges after 53 if both are open) | ui |
+| 55 | [erasmus-content](55-erasmus-content.md) | nothing; 55a first, then one PR per unit in unit order | content |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan
