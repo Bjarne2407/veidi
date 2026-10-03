@@ -46,6 +46,7 @@ const state: ProgressState = {
   recentAnswerMs: [4200, 6100],
   lessons: { "u01-1": "2026-09-30" },
   dialogues: { "u01-dialogue": { day: "2026-09-30", score: 3, of: 3 } },
+  tests: { "1": { lastDay: "2026-09-30", passed: true } },
 };
 
 const roundTrip = (value: unknown) => progressStateSchema.parse(JSON.parse(JSON.stringify(value)));
@@ -53,6 +54,13 @@ const roundTrip = (value: unknown) => progressStateSchema.parse(JSON.parse(JSON.
 describe("progress state schema", () => {
   it("round-trips a state with a new and a fallen-back card through JSON", () => {
     expect(roundTrip(state)).toEqual(state);
+  });
+
+  it("rejects a test entry keyed by anything but a unit number", () => {
+    const entry = { lastDay: "2026-09-30", passed: false };
+    for (const key of ["0", "u01", "01", "1.5"]) {
+      expect(() => roundTrip({ ...state, tests: { [key]: entry } })).toThrow();
+    }
   });
 
   it("rejects a card without the tiles fields", () => {

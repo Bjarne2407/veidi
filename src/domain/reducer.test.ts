@@ -13,7 +13,7 @@ import {
 import { apply, emptyState } from "@/domain/reducer";
 
 describe("emptyState", () => {
-  it("has no cards, tags, days, lessons, dialogues or speed samples", () => {
+  it("has no cards, tags, days, lessons, dialogues, tests or speed samples", () => {
     expect(emptyState()).toEqual({
       cards: {},
       tags: {},
@@ -22,6 +22,7 @@ describe("emptyState", () => {
       recentAnswerMs: [],
       lessons: {},
       dialogues: {},
+      tests: {},
     });
   });
 
@@ -227,6 +228,20 @@ describe("apply for time events", () => {
     state = apply(state, time(4_000, AT, -300), CONTENT);
     expect(state.days["2026-09-29"]?.practiceMs).toBe(5_000);
     expect(state.days["2026-09-30"]?.practiceMs).toBe(2_000);
+  });
+});
+
+describe("apply for test events", () => {
+  it("leaves the state as it was until plan 57 reads them", () => {
+    const lesson = apply(emptyState(), lessonEvent("u01-1"), CONTENT);
+    const test = event("test", "unit", {
+      unit: 1,
+      mode: "gate",
+      asked: ["u01-1-01"],
+      almost: [],
+      missed: [],
+    });
+    expect(apply(lesson, test, CONTENT)).toEqual(lesson);
   });
 });
 

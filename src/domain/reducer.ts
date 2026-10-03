@@ -77,6 +77,7 @@ export function emptyState(): ProgressState {
     recentAnswerMs: [],
     lessons: {},
     dialogues: {},
+    tests: {},
   };
 }
 
@@ -272,6 +273,10 @@ function step(state: ProgressState, event: ProgressEvent, index: Index, own: Own
     case "time": {
       const key = dayKey(event.at, event.offsetMin);
       return { ...state, days: bumpDay(state.days, key, "practiceMs", event.data.ms, own) };
+    }
+    case "test": {
+      // Read from plan 57 on; until then a test changes nothing.
+      return state;
     }
   }
 }
