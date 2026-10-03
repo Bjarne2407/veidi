@@ -28,6 +28,12 @@ const props: SessionSummaryProps = {
   onKeepGoing: vi.fn(),
 };
 
+// Indices of the blooming petals within the streak flower (the one labelled "n of 7 petals").
+const blooming = () =>
+  [...screen.getByLabelText(/of 7 petals/).querySelectorAll("[data-petal]")].flatMap((el, i) =>
+    el.hasAttribute("data-bloom") ? [i] : [],
+  );
+
 const ticking = (container: HTMLElement) =>
   [...container.querySelectorAll("b[aria-hidden='true']")].map((b) => b.textContent);
 
@@ -76,9 +82,8 @@ describe("SessionSummary", () => {
 
   it("blooms today's petal and counts the day when the petal is new", () => {
     mockMotion(false);
-    const { container } = render(<SessionSummary {...props} petal={{ kind: "now" }} />);
-    const bloom = container.querySelectorAll("[data-bloom]");
-    expect(bloom).toHaveLength(1);
+    render(<SessionSummary {...props} petal={{ kind: "now" }} />);
+    expect(blooming()).toEqual([3]);
     expect(screen.getByText("4-day streak")).toBeTruthy();
     expect(screen.getByText("Today's petal. 3 more for a full week.")).toBeTruthy();
   });
@@ -158,6 +163,7 @@ describe("SessionSummary", () => {
     const { container } = render(<SessionSummary {...props} />);
     expect(ticking(container)).toEqual(["0", "0", "0"]);
     expect(container.querySelector(".animate-bloom")).not.toBeNull();
+    expect(blooming()).toEqual([3]);
     act(() => {
       vi.advanceTimersByTime(300);
     });
