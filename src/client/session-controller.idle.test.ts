@@ -33,13 +33,17 @@ function introduced(lessons: number) {
   );
 }
 
-function rig(progress = emptyState(), kind?: SessionKind, startMs = START): Rig {
+function rig(
+  progress = emptyState(),
+  kind: SessionKind = { kind: "lesson" },
+  startMs = START,
+): Rig {
   const clock = { ms: startMs };
   const events: ProgressEvent[] = [];
   const controller = createSessionController({
     content: CONTENT,
     progress,
-    ...(kind ? { kind } : {}),
+    kind,
     now: () => clock.ms,
     offsetMin: () => 120,
     record: (input) => {

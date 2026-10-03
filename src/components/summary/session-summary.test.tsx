@@ -55,6 +55,14 @@ describe("SessionSummary", () => {
     expect(screen.getByRole("button", { name: "Veidi veel? Keep going" })).toBeTruthy();
   });
 
+  it("has no Keep going when there is nothing to keep going with", () => {
+    mockMotion(true);
+    const { onKeepGoing: _, ...rest } = props;
+    render(<SessionSummary {...rest} />);
+    expect(screen.getByRole("button", { name: "Done" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Keep going/ })).toBeNull();
+  });
+
   it("says 1-day streak in the singular", () => {
     mockMotion(true);
     render(<SessionSummary {...props} streakDays={1} petalsThisWeek={1} />);

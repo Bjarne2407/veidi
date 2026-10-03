@@ -95,7 +95,7 @@ afterEach(() => {
 });
 
 const setup = (isGuest: boolean) =>
-  render(<SessionLoop progress={progress} minutes={10} isGuest={isGuest} />);
+  render(<SessionLoop progress={progress} kind={{ kind: "lesson" }} isGuest={isGuest} />);
 
 // Shadowing comes first when the lesson has lines: click through it.
 function toSummary() {
@@ -138,7 +138,7 @@ describe("session summary", () => {
     expect(push).toHaveBeenLastCalledWith("/save");
   });
 
-  it("starts a new session from where the last one ended on Keep going", () => {
+  it("starts a new lesson from where the last one ended on Keep going", () => {
     setup(false);
     toSummary();
     expect(createSessionController).toHaveBeenCalledTimes(1);
@@ -147,7 +147,8 @@ describe("session summary", () => {
     expect(createSessionController).toHaveBeenCalledTimes(2);
     const second = vi.mocked(createSessionController).mock.calls[1]?.[0];
     expect(second?.progress).toBe(ended.progress());
-    expect(second?.minutes).toBe(10);
+    // The ended progress has no lesson introduced, so the next one is there to start.
+    expect(second?.kind).toEqual({ kind: "lesson" });
   });
 });
 

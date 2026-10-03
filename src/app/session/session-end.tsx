@@ -24,7 +24,8 @@ export function SessionEnd({
   /** Where the meter's bud was, read once when the summary opens. */
   flightFrom?: () => FlightRect | undefined;
   onFinish: () => void;
-  onKeepGoing: () => void;
+  /** Without it the summary has no "Keep going". */
+  onKeepGoing?: () => void;
 }) {
   const { settings } = useDeviceSettings();
   const [lines] = useState(() => shadowLines(CONTENT, run.controller.session(), AUDIO));
@@ -53,7 +54,7 @@ export function SessionEnd({
         run={run}
         {...(flightFrom ? { flightFrom } : {})}
         onDone={onFinish}
-        onKeepGoing={onKeepGoing}
+        {...(onKeepGoing ? { onKeepGoing } : {})}
       />
     );
   return (

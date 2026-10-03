@@ -1,14 +1,16 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 
 import { authClient } from "@/client/auth-client";
 import type { UseProgress } from "@/client/use-progress";
 import { LoadingSkeleton } from "@/components/settings/loading-skeleton";
 
+import { CONTENT } from "../_learner/content";
 import { Learner } from "../_learner/learner";
-import { useMinutes } from "../_learner/use-minutes";
+import { deviceOffsetMin } from "../_learner/save-gate";
+import { sessionKindFrom } from "./session-kind";
 import { SessionLoop } from "./session-loop";
 
 // Right after Start, the session hook can still say "nobody" while it refetches
@@ -34,19 +36,17 @@ function BackHome() {
   return null;
 }
 
-// Waits for the saved session length, so the session starts with it and not the default.
-function Ready({
-  progress,
-  isGuest,
-  since,
-}: {
-  progress: UseProgress;
-  isGuest: boolean;
-  since: number;
-}) {
-  const { minutes, isLoaded } = useMinutes();
-  if (!isLoaded) return <LoadingSkeleton since={since} />;
-  return <SessionLoop progress={progress} minutes={minutes} isGuest={isGuest} />;
+// The session's kind from the URL (`?kind=…&lesson=…`), read once on arrival.
+function Ready({ progress, isGuest }: { progress: UseProgress; isGuest: boolean }) {
+  const params = useSearchParams();
+  const [kind] = useState(() => {
+    const now = Date.now();
+    return sessionKindFrom(
+      { kind: params.get("kind"), lesson: params.get("lesson") },
+      { content: CONTENT, progress: progress.state, nowMs: now, offsetMin: deviceOffsetMin(now) },
+    );
+  });
+  return <SessionLoop progress={progress} kind={kind} isGuest={isGuest} />;
 }
 
 /** The session route: nobody signed in goes home; a due gate shows instead (Learner). */
@@ -54,7 +54,10 @@ export function SessionEntry() {
   return (
     <Learner signedOut={<BackHome />}>
       {({ progress, isGuest, since }) => (
-        <Ready progress={progress} isGuest={isGuest} since={since} />
+        // The query is read on the client; the boundary keeps the rest of the route prerendered.
+        <Suspense fallback={<LoadingSkeleton since={since} />}>
+          <Ready progress={progress} isGuest={isGuest} />
+        </Suspense>
       )}
     </Learner>
   );

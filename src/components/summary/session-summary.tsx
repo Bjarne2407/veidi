@@ -22,7 +22,8 @@ export interface SessionSummaryProps {
   reviews: number;
   newPhrases: number;
   onDone: () => void;
-  onKeepGoing: () => void;
+  /** Starts the next session; without it there is nothing to keep going with and no button. */
+  onKeepGoing?: () => void;
   /** Wrapper around the streak flower, for the bud flight later. */
   streakFlowerRef?: Ref<HTMLSpanElement>;
   /** The meter bud's rect, captured before navigating. Without it, or unless the petal is new, there is no flight. */
@@ -80,9 +81,11 @@ export function SessionSummary(props: SessionSummaryProps) {
             <Button variant="primary" full onClick={props.onDone}>
               Done
             </Button>
-            <Button variant="quiet" full onClick={props.onKeepGoing}>
-              Veidi veel? Keep going
-            </Button>
+            {props.onKeepGoing ? (
+              <Button variant="quiet" full onClick={props.onKeepGoing}>
+                Veidi veel? Keep going
+              </Button>
+            ) : null}
           </div>
         </div>
       </main>

@@ -19,6 +19,8 @@ interface SessionStepProps {
   /** The item of a card activity. */
   item: Item | undefined;
   run: Run;
+  /** The session's kind for the top bar: "New lesson" or "Review". */
+  label: string;
   /** Whole minutes into the session, for the leave sheet. */
   minutes: number;
   /** The flower meter's value, 0 to 1. */
@@ -46,6 +48,7 @@ export function SessionStep({
   activity,
   item,
   run,
+  label,
   minutes,
   progress,
   onEnd,
@@ -57,6 +60,7 @@ export function SessionStep({
     <>
       <main className="flex min-h-full flex-col">
         <ExerciseScreen
+          label={label}
           progress={progress}
           minutes={minutes}
           offline={!online}

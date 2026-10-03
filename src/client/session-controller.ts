@@ -27,14 +27,12 @@ import type {
   LessonActivity,
   SoundActivity,
 } from "@/contracts/activity";
-import type { SESSION_MINUTES } from "@/contracts/api";
 import type { Content, Item } from "@/contracts/content";
 import type { AnswerMode, AnswerResult, ProgressEvent, Rating } from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
 import { grade, msPerChar, ratingFor } from "@/domain/grading";
 import { newSession, planNext, type Session, type SessionKind } from "@/domain/planner";
 import { apply } from "@/domain/reducer";
-import { lessonStatus } from "@/domain/stats";
 
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 type EventInput = DistributiveOmit<ProgressEvent, "id" | "at" | "offsetMin">;
@@ -49,10 +47,8 @@ export interface SessionControllerOptions {
   content: Content;
   /** The loaded progress; the controller keeps its own copy from here on. */
   progress: ProgressState;
-  /** The session's kind; without one, a review when cards are due, else the next lesson if one may start. */
-  kind?: SessionKind;
-  /** Unread: sessions have no minutes since plan 51 (P5). Its callers drop it with step 2. */
-  minutes?: (typeof SESSION_MINUTES)[number] | null;
+  /** The session's kind (plan 51): the route or "keep going" decides it. */
+  kind: SessionKind;
   /** useProgress().record: stamps and stores the event, returns it. */
   record: (input: EventInput) => ProgressEvent;
   now: () => number;
@@ -133,22 +129,11 @@ class Controller implements SessionController {
   constructor(private readonly o: SessionControllerOptions) {
     this.items = itemIndex(o.content);
     this.state = o.progress;
-    this.sess = newSession(o.now(), o.kind ?? this.defaultKind());
+    this.sess = newSession(o.now(), o.kind);
     this.sliceStartMs = this.sess.startMs;
     this.shownAtMs = this.sess.startMs;
     o.kannel?.resetRun();
     this.plan();
-  }
-
-  // Until the caller passes a kind (plan 51 step 2): due cards first, as the
-  // planner did before kinds, then the next lesson if one may start.
-  private defaultKind(): SessionKind {
-    const { content, progress } = this.o;
-    const [at, offsetMin] = [this.o.now(), this.o.offsetMin()];
-    const review = newSession(at, { kind: "review" });
-    const first = planNext(content, progress, review, at, offsetMin).activity;
-    if (first?.kind === "card" && !first.isExtra) return review.kind;
-    return { kind: lessonStatus(content, progress, at, offsetMin).ok ? "lesson" : "review" };
   }
 
   current = (): Activity | null => this.act;

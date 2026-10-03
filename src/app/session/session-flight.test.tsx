@@ -110,7 +110,7 @@ afterEach(() => {
 });
 
 function toSummary() {
-  render(<SessionLoop progress={progress} minutes={10} isGuest={false} />);
+  render(<SessionLoop progress={progress} kind={{ kind: "lesson" }} isGuest={false} />);
   practiseLesson();
 }
 

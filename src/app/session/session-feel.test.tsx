@@ -67,26 +67,26 @@ function answerWrongly() {
 
 describe("session feel", () => {
   it("covers the penguin's eyes after a wrong answer", () => {
-    render(<SessionLoop progress={progress} minutes={10} isGuest={false} />);
+    render(<SessionLoop progress={progress} kind={{ kind: "lesson" }} isGuest={false} />);
     answerWrongly();
     expect(seen.props.at(-1)?.pose).toBe("cover");
   });
 
   it("plays the low note for a wrong answer and starts the run over", () => {
     const play = vi.spyOn(kannel, "playAnswer");
-    render(<SessionLoop progress={progress} minutes={10} isGuest={false} />);
+    render(<SessionLoop progress={progress} kind={{ kind: "lesson" }} isGuest={false} />);
     answerWrongly();
     expect(play).toHaveBeenCalledWith("wrong");
   });
 
-  it("fills the flower meter as session time passes", () => {
-    render(<SessionLoop progress={progress} minutes={10} isGuest={false} />);
+  it("keeps a lesson's meter empty while its cards are answered wrong, whatever the time", () => {
+    render(<SessionLoop progress={progress} kind={{ kind: "lesson" }} isGuest={false} />);
     const meter = () => screen.getByRole("progressbar").getAttribute("aria-valuenow");
     expect(meter()).toBe("0");
     answerWrongly();
     vi.setSystemTime(Date.now() + 2 * 60_000);
     const sheet = screen.getByRole("status", { name: "Feedback" });
     fireEvent.click(within(sheet).getByRole("button", { name: "Continue" }));
-    expect(Number(meter())).toBeGreaterThan(0);
+    expect(meter()).toBe("0");
   });
 });

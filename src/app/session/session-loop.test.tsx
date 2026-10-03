@@ -4,6 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { UseProgress } from "@/client/use-progress";
 import type { ProgressEvent } from "@/contracts/events";
+import type { ProgressState } from "@/contracts/progress";
+import { card } from "@/domain/__fixtures__/planner-content";
+import type * as Grading from "@/domain/grading";
+import type { SessionKind } from "@/domain/planner";
 import { emptyState } from "@/domain/reducer";
 
 import { CONTENT } from "../_learner/content";
@@ -14,23 +18,36 @@ const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => "/session" }));
 vi.mock("@/client/env", () => ({ clientEnv: { NEXT_PUBLIC_COMMIT: "test-commit" } }));
 vi.mock("@/components/report/post-report", () => ({ postReport: vi.fn() }));
+// Some tests answer every card right whatever is entered, so they need not read the prompt.
+const grading = vi.hoisted(() => ({ allRight: false }));
+vi.mock("@/domain/grading", async (importOriginal) => {
+  const actual = await importOriginal<typeof Grading>();
+  return {
+    ...actual,
+    grade: (...args: Parameters<typeof actual.grade>) =>
+      grading.allRight ? "ok" : actual.grade(...args),
+  };
+});
 
 const LESSON = CONTENT.units[0]?.lessons[0];
 const events: ProgressEvent[] = [];
 
 // A progress stand-in: the controller keeps its own copy, so record only has to stamp and return.
-const progress = {
-  state: emptyState(),
-  isLoaded: true,
-  record: (input: object) => {
-    const event = { ...input, id: `e${String(events.length)}`, at: Date.now(), offsetMin: 0 };
-    events.push(event as ProgressEvent);
-    return event;
-  },
-} as unknown as UseProgress;
+const progressOf = (state: ProgressState) =>
+  ({
+    state,
+    isLoaded: true,
+    record: (input: object) => {
+      const event = { ...input, id: `e${String(events.length)}`, at: Date.now(), offsetMin: 0 };
+      events.push(event as ProgressEvent);
+      return event;
+    },
+  }) as unknown as UseProgress;
+const progress = progressOf(emptyState());
 
 beforeEach(() => {
   events.length = 0;
+  grading.allRight = false;
   push.mockReset();
   vi.stubGlobal("matchMedia", () => ({
     matches: false,
@@ -48,7 +65,7 @@ afterEach(() => {
 });
 
 const setup = (isGuest = false) =>
-  render(<SessionLoop progress={progress} minutes={10} isGuest={isGuest} />);
+  render(<SessionLoop progress={progress} kind={{ kind: "lesson" }} isGuest={isGuest} />);
 
 // Practising starts with the lesson's sound drill: pick the first word each trial, then go on.
 function practise() {
@@ -152,5 +169,81 @@ describe("session loop", () => {
         }),
       );
     });
+  });
+});
+
+const LIVE = LESSON?.items.filter((i) => !i.removed).map((i) => i.id) ?? [];
+const summary = () => screen.queryByRole("heading", { name: "Homseni!" });
+
+// One move of a learner who gets everything right; false once the summary shows.
+function move(): boolean {
+  if (summary()) return false;
+  const sheet = screen.queryByRole("status", { name: "Feedback" });
+  const tile = document.querySelector<HTMLElement>('[data-tile^="bank-"]');
+  const box = screen.queryByRole("textbox");
+  if (sheet) fireEvent.click(within(sheet).getByRole("button", { name: "Continue" }));
+  else if (screen.queryByRole("button", { name: "Practice these" }))
+    fireEvent.click(screen.getByRole("button", { name: "Practice these" }));
+  else if (tile ?? box) {
+    if (tile) fireEvent.click(tile);
+    else if (box) fireEvent.change(box, { target: { value: "x" } });
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+  } else fireEvent.click(screen.getByRole("button", { name: /^(Done|Continue)$/ }));
+  return true;
+}
+
+describe("a lesson round", () => {
+  it("names itself New lesson and ends with the summary after the lesson's cards", () => {
+    grading.allRight = true;
+    setup();
+    expect(screen.getByText("New lesson", { selector: "span" })).toBeTruthy();
+    practise();
+    for (let n = 0; n < 300 && move(); n++);
+    expect(summary()).toBeTruthy();
+    const answered = events.flatMap((e) => (e.kind === "answer" ? [e.ref] : []));
+    expect(new Set(answered)).toEqual(new Set(LIVE));
+    expect(answered).toHaveLength(2 * LIVE.length);
+  });
+});
+
+describe("keep going after a round", () => {
+  const ALL_LESSONS = CONTENT.units.flatMap((u) => u.lessons.map((l) => l.id));
+  const DIALOGUES = CONTENT.units.flatMap((u) => (u.dialogue ? [u.dialogue.id] : []));
+  // Every lesson introduced and every dialogue played: no lesson to start, no dialogue waiting.
+  const allDone = (cards: ProgressState["cards"] = {}): ProgressState => ({
+    ...emptyState(),
+    lessons: Object.fromEntries(ALL_LESSONS.map((id) => [id, "2026-09-01"])),
+    dialogues: Object.fromEntries(
+      DIALOGUES.map((id) => [id, { day: "2026-09-01", score: 1, of: 1 }]),
+    ),
+    cards,
+  });
+  // A round with nothing to do goes to the summary at once.
+  const ended = (state: ProgressState, kind: SessionKind) =>
+    render(<SessionLoop progress={progressOf(state)} kind={kind} isGuest={false} />);
+  const keepGoing = () => screen.queryByRole("button", { name: /Keep going/ });
+
+  it("starts a new lesson when one is available", () => {
+    ended(emptyState(), { kind: "review" });
+    expect(summary()).toBeTruthy();
+    fireEvent.click(keepGoing()!);
+    expect(screen.getByText("New lesson", { selector: "span" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: LESSON?.title ?? "" })).toBeTruthy();
+  });
+
+  it("starts a review when no lesson is available and cards are due", () => {
+    const due = card({ dueAtMs: Date.now() - 60_000, lastReviewAtMs: Date.now() - 86_400_000 });
+    ended(allDone({ [LIVE[0]!]: due }), { kind: "lesson" });
+    expect(summary()).toBeTruthy();
+    fireEvent.click(keepGoing()!);
+    expect(screen.getByText("Review", { selector: "span" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Check" })).toBeTruthy();
+  });
+
+  it("has no Keep going with no lesson, nothing due and no leftovers", () => {
+    ended(allDone(), { kind: "review" });
+    expect(summary()).toBeTruthy();
+    expect(keepGoing()).toBeNull();
+    expect(screen.getByRole("button", { name: "Done" })).toBeTruthy();
   });
 });

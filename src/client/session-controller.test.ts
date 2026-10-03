@@ -66,13 +66,13 @@ function afterLessonOne(): ProgressState {
   return replay([stamped(lesson, START - 3_600_000)], CONTENT);
 }
 
-function rig(kind: SessionKind | undefined, progress = emptyState()): Rig {
+function rig(kind: SessionKind, progress = emptyState()): Rig {
   const clock = { ms: START };
   const events: ProgressEvent[] = [];
   const controller = createSessionController({
     content: CONTENT,
     progress,
-    ...(kind ? { kind } : {}),
+    kind,
     now: () => clock.ms,
     offsetMin: () => OFFSET_MIN,
     record: (input) => {
@@ -138,8 +138,8 @@ const LESSON: SessionKind = { kind: "lesson" };
 const REVIEW: SessionKind = { kind: "review" };
 
 describe("session controller, first session from empty progress", () => {
-  it("starts with lesson 1 as a lesson session when no kind is given", () => {
-    const r = rig(undefined);
+  it("starts with lesson 1 in a lesson session", () => {
+    const r = rig(LESSON);
     const first = r.controller.current();
     expect(first?.kind === "lesson" && first.lesson.id).toBe(FIRST_LESSON?.id);
     expect(r.controller.session().kind).toEqual(LESSON);
@@ -222,17 +222,8 @@ describe("session controller, a review after lesson 1", () => {
 });
 
 describe("session controller, other behaviour", () => {
-  it("starts a review when no kind is given and no lesson may start", () => {
-    const all = CONTENT.units.flatMap((u) => u.lessons.map((l) => l.id));
-    const done = replay(
-      all.map((ref) => stamped({ kind: "lesson", ref, data: {} }, START - 3_600_000)),
-      CONTENT,
-    );
-    expect(rig(undefined, done).controller.session().kind).toEqual(REVIEW);
-  });
-
-  it("starts a review when no kind is given and cards are due, before the next lesson", () => {
-    const r = rig(undefined, afterLessonOne());
+  it("runs the kind it is given: a review with cards due, though a lesson may start", () => {
+    const r = rig(REVIEW, afterLessonOne());
     expect(r.controller.session().kind).toEqual(REVIEW);
     expect(r.controller.current()?.kind).toBe("card");
   });
