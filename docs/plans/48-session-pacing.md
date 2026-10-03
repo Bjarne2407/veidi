@@ -101,21 +101,28 @@ and 50), the home screen, any copy.
    keeps the lesson's order; cards answered before come in an order
    hashed from the card id and its `reps` (`hashish`, no clock, no
    randomness), and one whose topic differs from `session.lastTopic`
-   goes first when there is one. A card due now still always comes
-   before one that is only due soon → verify: on the fixture the second
+   goes first when there is one. Within one pick, never-answered cards
+   come first, then the answered ones (plan 50's groups rely on that). A
+   card due now still always comes before one that is only due soon →
+   verify: on the fixture the second
    showing of the first lesson goes through the learn-ahead pick (the
    test asserts that no card of it was due yet), is not the lesson's
    order, holds the same 11 ids, and is the same order on every run; a
    test with several cards answered before and due now, also mixed; a
-   test that first showings stay in lesson order.
+   test that first showings stay in lesson order; a pick holding both
+   kinds returns the never-answered cards first.
 
-3. Never twice in a row through learn-ahead. `Session` gets `lastId`,
-   set by the planner on the session it returns with a card. The
-   learn-ahead pick (`soon`) skips `lastId`; a card that is due now may
-   still follow itself, because a minute has really passed → verify: a
-   test with one relearning card due in 10 minutes and nothing else:
-   after its answer the planner goes to the extras, not to the same
-   card; with a second card due soon, that one comes first.
+3. Never twice in a row through learn-ahead. "Just shown" comes from the
+   progress, not from the session, so it holds across "keep going" (each
+   round starts a fresh `Session`): it is the card with the latest
+   `lastReviewAtMs` in `progress.cards`. The learn-ahead pick (`soon`)
+   skips that card; a card that is due now may still follow itself,
+   because its step has really passed → verify: a test with one
+   relearning card due in 10 minutes and nothing else: after its answer
+   the planner goes to the extras, not to the same card; with a second
+   card due soon, that one comes first; the same two cases on a fresh
+   `newSession` from that progress (a "keep going"); a card just
+   answered that is due now is returned again.
 
 4. One sound drill per session, no filler. A session that has drilled
    one tag (`soundDone.size >= 1`) gets no further drill, from the note
@@ -139,9 +146,10 @@ and 50), the home screen, any copy.
    even when the unit before it is not solid, so units 2 and 3 don't
    show a lock while their lessons run; a locked unit in the early
    range reads "Opens after unit N" (the copy that exists) → verify:
-   stats tests for the first lesson of a day in unit 2 with unit 1 not
-   solid (`ok`), a second one the same day (`gate`), and unit 4 (`gate`
-   as before); `progress-view.test.ts`: unit 2 with a started lesson
+   stats tests for the first lesson of a day in unit 2 and in unit 3
+   with the unit before not solid (`ok`), a second one the same day
+   (`gate`), unit 4 (`gate` as before), and an overdue lesson in unit 2
+   that answers `overdue` (the overdue rule still first); `progress-view.test.ts`: unit 2 with a started lesson
    and unit 1 not solid is `active`, a locked unit 3 reads "Opens after
    unit 2", unit 4 is locked with the 70% hint as before; `pnpm tsx scripts/simulate-learner.ts --summary` before
    and after, both in the PR body: every profile that practises daily

@@ -85,7 +85,8 @@ cap in the e2e seed, if any.
 2. Everything that counts days uses it. `petalsThisWeek`, `weekPetals`
    and `longestStreak` call `hasPetal`. The admin's streak query sums a
    day's `time` events and counts the day from 180,000 ms → verify:
-   their tests with a 1-minute day and a 3-minute day;
+   their tests with a 1-minute day, a day of 179,999 ms and one of
+   exactly 180,000 ms, the same edge as `hasPetal`;
    `grep -rn "practiceMs" src --include=*.ts --include=*.tsx | grep -v
    test` lists no other place that decides a petal or a streak (the
    capacity and the lesson floor stay, name them in the PR body).
@@ -98,7 +99,8 @@ cap in the e2e seed, if any.
    elapsed time → verify: controller tests with a fake clock: a card
    answered after 24 minutes logs 60,000; a lesson intro left open for
    11 minutes logs 180,000; a 20-second card logs 20,000; `end()` after
-   an idle hour logs the cap.
+   an idle hour logs the cap; a dialogue and a sound drill left open
+   past 3 minutes log 180,000 and one of 2 minutes logs 120,000.
 
 4. The summary knows whether the petal is new. `SessionSummaryScreen`
    works out three states from the progress at the end and this
@@ -116,7 +118,10 @@ cap in the e2e seed, if any.
    `session-summary-flow.test.tsx`: a second round after "keep going"
    on a day that already has its petal shows no flight and no
    `data-bloom`; a first session that ends after 1 minute shows "2 more
-   minutes for today's petal."
+   minutes for today's petal.", after 30 s "3 more minutes", after 2 min
+   30 s "1 more minute for today's petal."; two sessions of 2 minutes on
+   one day: the first shows "1 more minute for today's petal.", the
+   second blooms the petal.
 
 ## Done when
 

@@ -61,23 +61,28 @@ words, so their clips exist), any other unit's content.
 - `content/unit-01.json`, `content/ids.lock.json` and
   `content/sound-notes.json` only if `pnpm content:check` asks for it,
   `src/generated/**` (by `pnpm content:build` only).
-- `src/components/exercise/lesson-cards.ts`, `lesson-intro.tsx`,
-  `lesson-progress.tsx`, `lesson-footer.tsx`, `phrase-list.tsx` and
-  their tests; a new `src/components/exercise/phrase-groups.ts` with
-  its test; `src/components/exercise/__fixtures__/lesson.ts`;
+- `src/components/exercise/lesson-cards.ts`,
+  `src/components/exercise/lesson-intro.tsx`,
+  `src/components/exercise/lesson-progress.tsx`,
+  `src/components/exercise/lesson-footer.tsx`,
+  `src/components/exercise/phrase-list.tsx` and their tests; a new
+  `src/components/exercise/phrase-groups.ts` with its test;
+  `src/components/exercise/__fixtures__/lesson.ts`;
   `src/components/exercise/lesson-intro-demo.tsx`.
-- `src/app/session/lesson-step.tsx`, `session-step.tsx`,
-  `session-end.tsx`, `lesson-cards.content.test.ts`, a new
-  `first-session.content.test.ts` (step 1),
-  `lesson-intro.fixtures.ts`; new files in `src/app/session/` for the
-  group screen and the "You can now say" screen, with their tests; the
-  session tests in that folder only where they pass or look for these
-  screens.
+- `src/app/session/lesson-step.tsx`, `src/app/session/session-step.tsx`,
+  `src/app/session/session-end.tsx`,
+  `src/app/session/lesson-cards.content.test.ts`, a new
+  `src/app/session/first-session.content.test.ts` (step 1),
+  `src/app/session/lesson-intro.fixtures.ts`; new files in
+  `src/app/session/` for the group screen and the "You can now say"
+  screen, with their tests; the session tests in that folder only where
+  they pass or look for these screens.
 - `src/client/session-controller.ts` and its tests (only step 3:
   `markShown()` and the cap of a slice with a group screen).
-- `src/app/dev/screens/page.tsx` and `page.test.tsx` (new states).
-- In `e2e/`: `session.ts`, `lesson-intro.test.ts`, and other files only
-  on the lines that walk through a lesson.
+- `src/app/dev/screens/page.tsx` and `src/app/dev/screens/page.test.tsx`
+  (new states).
+- `e2e/session.ts`, `e2e/lesson-intro.test.ts`, and other files in
+  `e2e/` only on the lines that walk through a lesson.
 
 ## Read first
 
@@ -112,7 +117,9 @@ words, so their clips exist), any other unit's content.
    as its phrases screen; `LessonIntro` renders that group, and takes an
    optional group to show alone (the header with the lesson's title, the
    list, the footer with "Practice these", no "Back") → verify: tests
-   for 8, 11, 13 and 16 items (sizes above), for a removed item (left
+   for 1, 4, 5, 8, 9, 11, 13 and 16 items (1; 4; 3, 2; 4, 4; 3, 3, 3;
+   then the sizes above), for a lesson with no live items (no groups),
+   for a removed item (left
    out before grouping), that the groups joined are the live items in
    order; `lesson-intro.test.tsx`: the last intro screen lists the first
    group only, and the group mode shows one group and calls `onPractise`.
