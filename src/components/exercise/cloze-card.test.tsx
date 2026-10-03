@@ -128,4 +128,18 @@ describe("cloze card", () => {
     fireEvent.keyDown(gap(), { key: "Enter" });
     expect(onContinue).toHaveBeenCalledOnce();
   });
+
+  it("puts Check right after the field with no spacer between", () => {
+    setup();
+    expect(gap().compareDocumentPosition(check()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelector(".grow.md\\:hidden")).toBeNull();
+  });
+
+  it("keeps focus in the field when a disabled Check is pressed", () => {
+    setup();
+    gap().focus();
+    const notPrevented = fireEvent.mouseDown(check());
+    expect(notPrevented).toBe(false);
+    expect(document.activeElement).toBe(gap());
+  });
 });

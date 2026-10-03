@@ -10,19 +10,25 @@ interface CheckBarProps {
   onCheck: () => void;
 }
 
-/** Letter keys above Check, sitting over the phone keyboard. Neither steals focus from the field. */
+/** Sits directly under the answer: letter keys beside Check, only where the pointer is fine (UX10); touch keyboards long-press the letters. Pressing in the bar, Check disabled or not, never steals focus from the field. */
 export function CheckBar({ inputRef, disabled, onCheck }: CheckBarProps) {
   return (
     <>
-      <div className="grid gap-2 px-3 py-2 md:flex md:items-center md:justify-between md:px-0">
-        <LetterBar inputRef={inputRef} />
+      <div
+        role="presentation"
+        className="grid gap-2 px-3 py-2 md:flex md:items-center md:justify-between md:px-0"
+        // A disabled button has pointer-events none, so the press lands here. Either way the field keeps focus.
+        onMouseDown={(e) => {
+          e.preventDefault();
+        }}
+      >
+        <div className="pointer-coarse:hidden">
+          <LetterBar inputRef={inputRef} />
+        </div>
         <Button
           variant="accent"
           full
           disabled={disabled}
-          onMouseDown={(e) => {
-            e.preventDefault();
-          }}
           onClick={onCheck}
           className="md:w-auto md:min-w-40"
         >

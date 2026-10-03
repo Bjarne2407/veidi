@@ -80,7 +80,6 @@ export function TypingCard({
           {...(onFocusChange ? { onFocusChange } : {})}
         />
       </div>
-      <div className="grow md:hidden" />
       <CheckBar inputRef={inputRef} disabled={empty || locked} onCheck={act} />
       {result ? <AnswerResultSheet result={result} typed={value} onContinue={onContinue} /> : null}
     </div>

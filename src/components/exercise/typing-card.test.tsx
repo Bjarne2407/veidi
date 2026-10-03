@@ -183,4 +183,18 @@ describe("typing card", () => {
     expect(label.className).not.toContain("flex-1");
     expect(label.parentElement?.className).toContain("text-center");
   });
+
+  it("puts Check right after the field with no spacer between", () => {
+    setup();
+    expect(box().compareDocumentPosition(check()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelector(".grow.md\\:hidden")).toBeNull();
+  });
+
+  it("keeps focus in the field when a disabled Check is pressed", () => {
+    setup();
+    box().focus();
+    const notPrevented = fireEvent.mouseDown(check());
+    expect(notPrevented).toBe(false);
+    expect(document.activeElement).toBe(box());
+  });
 });

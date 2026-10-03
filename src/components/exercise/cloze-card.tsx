@@ -85,7 +85,6 @@ export function ClozeCard({
           </div>
         ) : null}
       </div>
-      <div className="grow md:hidden" />
       <CheckBar inputRef={inputRef} disabled={empty || locked} onCheck={act} />
       {result ? <AnswerResultSheet result={result} typed={value} onContinue={onContinue} /> : null}
     </div>
