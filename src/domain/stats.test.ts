@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { eventSchema } from "@/contracts/events";
 import { type CardState, progressStateSchema } from "@/contracts/progress";
 import {
   card,
@@ -11,7 +12,8 @@ import {
   progress,
   UNIT1_ITEMS,
 } from "@/domain/__fixtures__/planner-content";
-import { deepFreeze } from "@/domain/__fixtures__/reducer-content";
+import { deepFreeze, nextId } from "@/domain/__fixtures__/reducer-content";
+import { replay } from "@/domain/reducer";
 import {
   coverage,
   dailyCapacity,
@@ -173,6 +175,25 @@ describe("streak", () => {
   it("counts a day whose two 2-minute sessions add up to 4 minutes", () => {
     const days = { "2026-09-30": day({ practiceMs: 2 * 2 * MIN }) };
     expect(streak(progress({ days }), NOW, OFFSET)).toBe(1);
+  });
+
+  it("earns the petal from two 2-minute time events replayed on one day, not from one", () => {
+    const time = (at: number) =>
+      eventSchema.parse({
+        id: nextId(),
+        at,
+        offsetMin: OFFSET,
+        kind: "time",
+        ref: "session",
+        data: { ms: 2 * MIN },
+      });
+    const one = replay([time(NOW - 1000)], PLANNER_CONTENT);
+    expect(hasPetal(one.days["2026-09-30"])).toBe(false);
+    expect(streak(one, NOW, OFFSET)).toBe(0);
+    const two = replay([time(NOW - 2000), time(NOW - 1000)], PLANNER_CONTENT);
+    expect(two.days["2026-09-30"]?.practiceMs).toBe(4 * MIN);
+    expect(hasPetal(two.days["2026-09-30"])).toBe(true);
+    expect(streak(two, NOW, OFFSET)).toBe(1);
   });
 
   it("has no petal on a missing day", () => {
