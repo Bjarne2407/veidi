@@ -21,7 +21,14 @@ const DIALOGUE_DONE = { "u01-dialogue": { day: TODAY, score: 1, of: 1 } };
 
 // A card just introduced: learning, due now.
 const fresh = (): CardState =>
-  card({ state: "learning", step: 0, stabilityDays: null, difficulty: null, dueAtMs: NOW });
+  card({
+    state: "learning",
+    step: 0,
+    stabilityDays: null,
+    difficulty: null,
+    dueAtMs: NOW,
+    reps: 0,
+  });
 
 const freshCards = (ids: readonly string[]): Record<string, CardState> =>
   Object.fromEntries(ids.map((id) => [id, fresh()]));

@@ -27,6 +27,7 @@ const learning = (dueAtMs: number | null): CardState =>
     stabilityDays: null,
     difficulty: null,
     lastReviewAtMs: null,
+    reps: 0,
     dueAtMs,
   });
 

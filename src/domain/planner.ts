@@ -115,16 +115,20 @@ export function estimateLessonMs(lesson: Lesson, progress: ProgressState): numbe
   return LESSON_BASE_MS + items * (LESSON_ITEM_MS + 2 * secPerReview(progress) * 1000);
 }
 
-// Learning and relearning cards due by limitMs, earliest first. A card with
-// no due date is never due.
-function learningDueBy(all: readonly Entry[], limitMs: number): Entry[] {
+// Learning and relearning cards due by limitMs; a card with no due date is
+// never due. Cards never answered come first, earliest due first (the lesson's
+// order). Then the answered ones, so a second showing never replays the
+// lesson: those off the last topic first, each group in an order hashed from
+// id and reps (plan 48).
+function learningDueBy(all: readonly Entry[], limitMs: number, session: Session): Entry[] {
   return all
-    .flatMap((e) =>
-      e.card.state !== "review" && e.card.dueAtMs !== null && e.card.dueAtMs <= limitMs
-        ? [{ e, dueAtMs: e.card.dueAtMs }]
-        : [],
-    )
-    .sort((a, b) => a.dueAtMs - b.dueAtMs)
+    .flatMap((e) => {
+      const { dueAtMs, reps } = e.card;
+      if (e.card.state === "review" || dueAtMs === null || dueAtMs > limitMs) return [];
+      const group = reps === 0 ? 0 : topicOf(e.item) === session.lastTopic ? 2 : 1;
+      return [{ e, group, rank: reps === 0 ? dueAtMs : hashish(`${e.id}:${reps}`) }];
+    })
+    .sort((a, b) => a.group - b.group || a.rank - b.rank)
     .map(({ e }) => e);
 }
 
@@ -192,7 +196,7 @@ export function planNext(
   const lessonPlan = (lesson: Lesson): Plan => ({ activity: { kind: "lesson", lesson }, session });
   if (next?.overdue) return lessonPlan(next.lesson);
 
-  const learningDue = learningDueBy(all, nowMs)[0];
+  const learningDue = learningDueBy(all, nowMs, session)[0];
   if (learningDue) return cardPlan(learningDue);
 
   const today = dayKey(nowMs, offsetMin);
@@ -209,7 +213,7 @@ export function planNext(
   const review = pickReview(reviewsDue, session, nowMs, offsetMin);
   if (review) return cardPlan(review);
 
-  const soon = learningDueBy(all, nowMs + LEARN_AHEAD_MS)[0];
+  const soon = learningDueBy(all, nowMs + LEARN_AHEAD_MS, session)[0];
   if (soon) return cardPlan(soon);
 
   return planLast(content, progress, session, nowMs, offsetMin, all);

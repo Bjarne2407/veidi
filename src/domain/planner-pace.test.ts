@@ -129,11 +129,26 @@ describe("one new lesson per timed session", () => {
   it("re-runs the 2026-10-01 guest's pace: one lesson, its cards twice, then extras", () => {
     const { lines } = runSession(paceEventMaker(), fresh(10));
     const tiles = U01_1.map((id) => `card ${id} tiles`);
-    const typed = U01_1.map((id) => `card ${id} produce`);
+    // The second showing, mixed (plan 48): hashed from id and reps.
+    const typed = [
+      "c01-1-02",
+      "c01-1-06",
+      "c01-1-08",
+      "d01-01",
+      "d01-08",
+      "c01-1-07",
+      "c01-1-03",
+      "c01-1-04",
+      "u01-2-09",
+      "c01-1-09",
+      "u01-2-08",
+      "c01-1-01",
+      "c01-1-05",
+    ].map((id) => `card ${id} produce`);
     // The sound note is followed by a drill on one of its sounds. Where the
     // dump took u01-2 after the cards, they come round again (learn-ahead),
-    // typed after one correct tile answer, then the extras: the lesson's
-    // other sound.
+    // typed after one correct tile answer and in a mixed order, then the
+    // extras: the lesson's other sound.
     expect(lines.slice(0, 29).map((l) => l.replace(/^\+\d+s /, ""))).toEqual([
       "lesson u01-1",
       "sound s:o-tilde",
@@ -142,7 +157,7 @@ describe("one new lesson per timed session", () => {
       "sound s:umlaut",
     ]);
     expect(lines[1]).toBe("+47s sound s:o-tilde");
-    expect(lines[15]).toBe("+116s card c01-1-01 produce");
+    expect(lines[15]).toBe("+116s card c01-1-02 produce");
     // The next lesson comes only once nothing else is left.
     expect(lines[29]).toBe("+186s lesson u01-2");
   });

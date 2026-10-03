@@ -30,8 +30,10 @@ describe("the first day, baseline that plan 48 steps 2 to 4 change", () => {
     expect(firstShowing.every((m) => m.mode === "tiles")).toBe(true);
   });
 
-  it("shows lesson 1 a second time as its 11 cards in lesson order, typed, before they are due", () => {
-    expect(secondShowing.map((m) => m.ref)).toEqual(lesson1);
+  it("shows lesson 1 a second time as its 11 cards in a mixed order, typed, before they are due", () => {
+    const order = secondShowing.map((m) => m.ref);
+    expect(order).not.toEqual(lesson1);
+    expect(order.toSorted()).toEqual(lesson1);
     expect(secondShowing.every((m) => m.mode === "cloze" || m.mode === "produce")).toBe(true);
     expect(secondShowing.every((m) => m.wasDue === false)).toBe(true);
   });
