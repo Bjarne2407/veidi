@@ -20,7 +20,7 @@ const list = {
 };
 
 describe("lessonRows", () => {
-  it("stops at the furthest started lesson and shows gaps as 0", () => {
+  it("lists every lesson, with 0 for gaps and for lessons nobody started", () => {
     const rows = lessonRows(list, [
       { lessonId: "u02-1", users: 1 },
       { lessonId: "u01-1", users: 4 },
@@ -29,16 +29,19 @@ describe("lessonRows", () => {
       ["u01-1", 4, 100],
       ["u01-2", 0, 0],
       ["u02-1", 1, 25],
+      ["u02-2", 0, 0],
     ]);
   });
 
   it("ignores lesson ids that are not in the content", () => {
-    expect(lessonRows(list, [{ lessonId: "zz-9", users: 3 }])).toEqual([]);
+    const rows = lessonRows(list, [{ lessonId: "zz-9", users: 3 }]);
+    expect(rows.map((r) => r.lessonId)).toEqual(["u01-1", "u01-2", "u02-1", "u02-2"]);
+    expect(rows.every((r) => r.users === 0)).toBe(true);
   });
 
   it("gives 0 percent without dividing by zero when nobody started lesson 1", () => {
     const rows = lessonRows(list, [{ lessonId: "u01-2", users: 2 }]);
-    expect(rows.map((r) => r.pct)).toEqual([0, 0]);
+    expect(rows.map((r) => r.pct)).toEqual([0, 0, 0, 0]);
   });
 });
 

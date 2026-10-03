@@ -13,15 +13,43 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+const NAME = "Anyone can sign up";
+
 describe("AccessSwitch", () => {
-  it("shows invite only as off and switches to public through the route", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(Response.json({ signupMode: "public" }));
+  it("asks first when turned on and sends nothing", async () => {
+    const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     render(<AccessSwitch mode="invite" />);
-    const toggle = screen.getByRole("switch", { name: "Public" });
+    const toggle = screen.getByRole("switch", { name: NAME });
     expect(toggle.getAttribute("aria-checked")).toBe("false");
     expect(screen.getByText("Invite only")).toBeTruthy();
     fireEvent.click(toggle);
+    expect(await screen.findByText("Let anyone sign up?")).toBeTruthy();
+    expect(
+      screen.getByText("Everyone with the address can start, without an invite link."),
+    ).toBeTruthy();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("sends nothing and closes the question on Cancel", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    render(<AccessSwitch mode="invite" />);
+    fireEvent.click(screen.getByRole("switch", { name: NAME }));
+    fireEvent.click(await screen.findByRole("button", { name: "Cancel" }));
+    await waitFor(() => {
+      expect(screen.queryByText("Let anyone sign up?")).toBeNull();
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(router.refresh).not.toHaveBeenCalled();
+  });
+
+  it("sends public on Turn on", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({ signupMode: "public" }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<AccessSwitch mode="invite" />);
+    fireEvent.click(screen.getByRole("switch", { name: NAME }));
+    fireEvent.click(await screen.findByRole("button", { name: "Turn on" }));
     await waitFor(() => {
       expect(router.refresh).toHaveBeenCalled();
     });
@@ -32,16 +60,18 @@ describe("AccessSwitch", () => {
     });
   });
 
-  it("switches public back to invite only", async () => {
+  it("turns off at once without asking", async () => {
     const fetchMock = vi.fn().mockResolvedValue(Response.json({ signupMode: "invite" }));
     vi.stubGlobal("fetch", fetchMock);
     render(<AccessSwitch mode="public" />);
-    fireEvent.click(screen.getByRole("switch", { name: "Public" }));
+    expect(screen.getByText("Public")).toBeTruthy();
+    fireEvent.click(screen.getByRole("switch", { name: NAME }));
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalled();
     });
     expect(vi.mocked(fetchMock).mock.calls[0]?.[1]).toMatchObject({
       body: '{"signupMode":"invite"}',
     });
+    expect(screen.queryByText("Let anyone sign up?")).toBeNull();
   });
 });

@@ -93,12 +93,21 @@ test("a new visitor gets in once the admin switches signup to public", async ({
     await panel.goto("/admin");
     await expect(panel.getByText("Invite only", { exact: true })).toBeVisible();
     await expectNoSeriousViolations(panel);
-    await panel.getByRole("switch", { name: "Public" }).click();
-    await expect(panel.getByText("Public", { exact: true }).first()).toBeVisible();
-    await expect(panel.getByRole("switch", { name: "Public" })).toBeChecked();
+    const toggle = panel.getByRole("switch", { name: "Anyone can sign up" });
+    await toggle.click();
+    // Check the open dialog once its opening transition is over, not mid-fade.
+    const confirm = panel.getByRole("dialog", { name: "Let anyone sign up?" });
+    await expect(confirm).toBeVisible();
+    await confirm.evaluate((el) =>
+      Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
+    );
+    await expectNoSeriousViolations(panel);
+    await panel.getByRole("button", { name: "Turn on" }).click();
+    await expect(panel.getByText("Public", { exact: true })).toBeVisible();
+    await expect(toggle).toBeChecked();
     // The page is read again from the server: the mode is stored, not only shown.
     await panel.reload();
-    await expect(panel.getByRole("switch", { name: "Public" })).toBeChecked();
+    await expect(toggle).toBeChecked();
   } finally {
     await adminSide.close();
   }
