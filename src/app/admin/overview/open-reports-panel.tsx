@@ -24,6 +24,12 @@ export interface OpenReportGroup {
   note: string | null;
 }
 
+// An itemless report is titled by the first line of its note, else by its category.
+function noteTitle(g: OpenReportGroup): string {
+  const first = (g.note ?? "").split("\n")[0]?.trim() ?? "";
+  return first === "" ? CATEGORY_LABELS[g.category] : first;
+}
+
 // `groups` are the open ones to show, newest first. `now` is for tests; the time text is a
 // client leaf that reads the clock otherwise.
 export function OpenReportsPanel({
@@ -43,7 +49,7 @@ export function OpenReportsPanel({
         <ul>
           {groups.map((g) => {
             const item = g.itemId === null ? undefined : items.get(g.itemId);
-            const title = g.itemId === null ? g.note : (item?.et ?? g.itemId);
+            const title = g.itemId === null ? noteTitle(g) : (item?.et ?? g.itemId);
             const where = item ? ` · Unit ${item.unit} · ${item.lessonTitle}` : "";
             return (
               <li

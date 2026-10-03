@@ -68,6 +68,12 @@ describe("OpenReportsPanel", () => {
     expect(screen.getByText("App bug")).toBeTruthy();
   });
 
+  it("titles a report with an empty note by its category", () => {
+    renderPanel([report({ itemId: null, category: "bug", note: "  \nlater" })]);
+    expect(screen.getAllByText("App bug")).toHaveLength(2);
+    expect(screen.queryByText("later")).toBeNull();
+  });
+
   it("shows the item id and no English or lesson for an item that left the content", () => {
     renderPanel([report({ itemId: "item-gone", category: "audio" })]);
     expect(screen.getByText("item-gone")).toBeTruthy();
