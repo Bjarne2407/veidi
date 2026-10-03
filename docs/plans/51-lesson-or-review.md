@@ -54,8 +54,8 @@ in this list is reopened:
   changes to match, so a lesson left minutes ago shows as a review, not
   "All done for today."); "Review 1 phrase"
   for one. The footer stays as today, with the credit and the
-  disclaimer (P16). When reviews are not due but leftovers exist, home is in the
-  "neither" state with "Practice anyway".
+  disclaimer (P16). When no lesson is available, reviews are not due and leftovers
+  exist, home is in the "neither" state with "Practice anyway".
 - The first visit's "Start" (`start-screen.tsx`) starts a `lesson`.
 - "Keep going" on the summary starts what home would offer first: a
   `lesson` if one is available, else a `review`; with neither and no
@@ -235,8 +235,9 @@ is ported (L6).
    that
    "Practice anyway" is hidden when there are no leftovers; a
    `home-stats` test that maps progress fixtures to each of the four
-   states, including "nothing due but leftovers" (neither, with
-   "Practice anyway") and "nothing at all" (neither, without it), and
+   states, including "no lesson, nothing due, but leftovers" (neither, with
+   "Practice anyway"), "lesson available, nothing due, leftovers" (only
+   a lesson, no "Practice anyway") and "nothing at all" (neither, without it), and
    one with a known number of due cards whose review count equals
    `dueCount`, and one after a lesson left early, with the clock one minute after
    leaving (home shows "Review {n} phrases" counting those learning
