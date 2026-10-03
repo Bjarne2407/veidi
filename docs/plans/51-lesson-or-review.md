@@ -74,7 +74,8 @@ in this list is reopened:
   lesson under a back bar with "Unit {n}" (its icon's accessible name
   is "Progress", where it goes, so it differs from the footer's "Back");
   the first screen's kicker is
-  "Lesson" where a new lesson says "New lesson"; the last screen lists
+  "Lesson" where a new lesson says "New lesson", and so is the
+  screen region's name; the last screen lists
   all phrases in one list (no groups); "Practice these" starts a
   `practice` of that lesson. A lesson that is not introduced, or an
   unknown id, shows the not-found page.
@@ -182,7 +183,12 @@ is ported (L6).
    same order when planned twice from one state, and none of another
    lesson; a `practice` of an unknown or not introduced lesson returns
    no activity at once; a `lesson` with no lesson available returns no
-   activity at once.
+   activity at once. The golden session in `planner-golden.test.ts`
+   runs as `{ kind: "review" }`; the only expected change in its inline
+   snapshot is that the lesson line and its new cards drop out, the rest
+   of the order as it was, and the PR body shows that diff (no blind
+   `-u`). The lesson flow gets a second inline snapshot in the same
+   file.
 
 2. The session knows its kind. `session-kind.ts` parses `kind` and
    `lesson` from the URL (`/session?kind=lesson|review|practice`,
@@ -237,13 +243,15 @@ is ported (L6).
 
 5. The lesson page. A `/lesson/[id]` route under the learner gate (as
    `/progress`), rendering `LessonIntro` in a `revise` mode: the back
-   bar with "Unit {n}", "Lesson" as the first screen's kicker, all
+   bar with "Unit {n}", "Lesson" as the first screen's kicker and as
+   the region's name (the component names it "New lesson" today), all
    phrases on the last screen, "Practice these" going to
    `/session?kind=practice&lesson={id}`. Not introduced or unknown:
    `notFound()`. Nothing under `docs/design/` changes (ui rules); the
    mockup is the reference through P17 and `.claude/rules/ui.md`. The
    app bar stays as `home-app-bar.tsx` draws it at every width →
-   verify: tests for the revise mode (the bar's "Unit {n}" for the
+   verify: tests for the revise mode (`getByRole("region", { name:
+   "Lesson" })` present and no "New lesson" region, the bar's "Unit {n}" for the
    lesson's unit and its "Progress" name, kicker, one list of all live
    phrases, no groups, the link), for a not introduced and an
    unknown id; `/dev/screens` has `home-both`, `home-review`,
