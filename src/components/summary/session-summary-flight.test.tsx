@@ -102,6 +102,23 @@ describe("SessionSummary flight", () => {
     expect(onLand).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    ["earned earlier", { kind: "earlier" }],
+    ["not earned", { kind: "none", minutesLeft: 2 }],
+  ] as const)("does not fly, bloom or call onLand when the petal is %s", (_name, petal) => {
+    mockMotion(false);
+    const onLand = vi.fn();
+    const { container } = render(
+      <SessionSummary {...base} petal={petal} flightFrom={flightFrom} onLand={onLand} />,
+    );
+    expect(container.querySelector("[data-flyer]")).toBeNull();
+    expect(container.querySelector("[data-bloom]")).toBeNull();
+    expect(days(container)).toBeNull();
+    expect(screen.queryByText("Here comes today's petal.")).toBeNull();
+    expect(animate).not.toHaveBeenCalled();
+    expect(onLand).not.toHaveBeenCalled();
+  });
+
   it("does not restart the flight or fire onLand twice when the parent passes an equal rect", async () => {
     mockMotion(false);
     const onLand = vi.fn();

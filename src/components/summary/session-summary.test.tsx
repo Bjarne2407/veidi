@@ -68,16 +68,69 @@ describe("SessionSummary", () => {
     expect(screen.getByText("Täis nädal! A whole week, a whole flower.")).toBeTruthy();
   });
 
-  it("counts six petals to go from a first petal of zero", () => {
-    mockMotion(true);
-    render(<SessionSummary {...props} petalsThisWeek={0} />);
-    expect(screen.getByText("Today's petal. 6 more for a full week.")).toBeTruthy();
-  });
-
   it("clamps petals above seven to a full week", () => {
     mockMotion(true);
     render(<SessionSummary {...props} petalsThisWeek={9} />);
     expect(screen.getByText("Täis nädal! A whole week, a whole flower.")).toBeTruthy();
+  });
+
+  it("blooms today's petal and counts the day when the petal is new", () => {
+    mockMotion(false);
+    const { container } = render(<SessionSummary {...props} petal={{ kind: "now" }} />);
+    const bloom = container.querySelectorAll("[data-bloom]");
+    expect(bloom).toHaveLength(1);
+    expect(screen.getByText("4-day streak")).toBeTruthy();
+    expect(screen.getByText("Today's petal. 3 more for a full week.")).toBeTruthy();
+  });
+
+  it("shows today's petal and the count without a bloom when the petal was there already", () => {
+    mockMotion(false);
+    const { container } = render(<SessionSummary {...props} petal={{ kind: "earlier" }} />);
+    expect(container.querySelector("[data-bloom]")).toBeNull();
+    expect(container.querySelector("[data-flyer]")).toBeNull();
+    expect(screen.getByLabelText("4 of 7 petals")).toBeTruthy();
+    expect(screen.getByText("4-day streak")).toBeTruthy();
+    expect(screen.getByText("Today's petal. 3 more for a full week.")).toBeTruthy();
+  });
+
+  it("celebrates the full week without a bloom when the seventh petal was there already", () => {
+    mockMotion(false);
+    const { container } = render(
+      <SessionSummary {...props} petalsThisWeek={7} petal={{ kind: "earlier" }} />,
+    );
+    expect(container.querySelector("[data-bloom]")).toBeNull();
+    expect(screen.getByText("Täis nädal! A whole week, a whole flower.")).toBeTruthy();
+  });
+
+  it("shows the flower without today and the minutes left when the petal is not earned", () => {
+    mockMotion(false);
+    const { container } = render(
+      <SessionSummary
+        {...props}
+        streakDays={3}
+        petalsThisWeek={3}
+        petal={{ kind: "none", minutesLeft: 2 }}
+      />,
+    );
+    expect(container.querySelector("[data-bloom]")).toBeNull();
+    expect(screen.getByLabelText("3 of 7 petals")).toBeTruthy();
+    expect(screen.getByText("3-day streak")).toBeTruthy();
+    expect(screen.getByText("2 more minutes for today's petal.")).toBeTruthy();
+  });
+
+  it("says 1 more minute in the singular and allows a flower with no petals", () => {
+    mockMotion(false);
+    render(
+      <SessionSummary
+        {...props}
+        streakDays={0}
+        petalsThisWeek={0}
+        petal={{ kind: "none", minutesLeft: 1 }}
+      />,
+    );
+    expect(screen.getByText("0-day streak")).toBeTruthy();
+    expect(screen.getByLabelText("0 of 7 petals")).toBeTruthy();
+    expect(screen.getByText("1 more minute for today's petal.")).toBeTruthy();
   });
 
   it("calls the handlers for Done and Keep going", () => {

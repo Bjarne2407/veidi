@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createSessionController, type SessionController } from "@/client/session-controller";
 import { kannel } from "@/client/sound";
 import type { UseProgress } from "@/client/use-progress";
+import type { ProgressEvent } from "@/contracts/events";
 import { dayKey } from "@/domain/days";
 import { newSession } from "@/domain/planner";
 import { emptyState } from "@/domain/reducer";
@@ -30,13 +31,22 @@ const BUD = { left: 12, top: 20, width: 34, height: 34 };
 const LESSON = CONTENT.units[0]?.lessons[0];
 
 // One lesson to practise, then the end. No shadowing lines, so the summary follows directly.
-function oneStep(): SessionController {
+function oneStep(dayMs = 180_000, sessionMs = 180_000): SessionController {
   let done = false;
   const now = Date.now();
-  // Practised today, so the streak after the session is one day.
+  // 3 minutes practised today, all of it in this session: the petal is new, the streak one day.
+  const offsetMin = deviceOffsetMin(now);
   const state = {
     ...emptyState(),
-    days: { [dayKey(now, deviceOffsetMin(now))]: { practiceMs: 60_000, fresh: 0 } },
+    days: { [dayKey(now, offsetMin)]: { practiceMs: dayMs, fresh: 0 } },
+  };
+  const time: ProgressEvent = {
+    id: "t",
+    at: now,
+    offsetMin,
+    kind: "time",
+    ref: "session",
+    data: { ms: sessionMs },
   };
   return {
     current: () => (done || !LESSON ? null : { kind: "lesson", lesson: LESSON }),
@@ -45,7 +55,7 @@ function oneStep(): SessionController {
     },
     session: () => ({ ...newSession(Date.now(), 10), lessons: [] }),
     progress: () => state,
-    events: () => [],
+    events: () => [time],
   } as unknown as SessionController;
 }
 
@@ -65,7 +75,7 @@ function mockMotion(reduce: boolean) {
 
 beforeEach(() => {
   localStorage.clear();
-  vi.mocked(createSessionController).mockImplementation(oneStep);
+  vi.mocked(createSessionController).mockImplementation(() => oneStep());
   vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
   vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => undefined);
   vi.spyOn(navigator, "userAgent", "get").mockReturnValue(IPHONE_SAFARI);
@@ -158,6 +168,25 @@ describe("session end flight", () => {
     expect(screen.getByText("Today's petal. 6 more for a full week.")).toBeTruthy();
     expect(kannel.playChord).toHaveBeenCalledTimes(1);
     expect(await screen.findByRole("dialog", SHEET)).toBeTruthy();
+  });
+
+  it("gives a second round on a day that already has its petal no flight, no bloom and no chord", async () => {
+    mockMotion(false);
+    toSummary();
+    await act(async () => {
+      finish();
+      await Promise.resolve();
+    });
+    expect(kannel.playChord).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Not now" }));
+    vi.mocked(createSessionController).mockImplementation(() => oneStep(300_000, 120_000));
+    fireEvent.click(screen.getByRole("button", { name: /Keep going/ }));
+    practiseLesson();
+    expect(screen.getByRole("heading", { name: "Homseni!" })).toBeTruthy();
+    expect(document.querySelector("[data-flyer]")).toBeNull();
+    expect(document.querySelector("[data-bloom]")).toBeNull();
+    expect(animate).toHaveBeenCalledTimes(1);
+    expect(kannel.playChord).toHaveBeenCalledTimes(1);
   });
 
   it("gives Keep going its own flight from the next round's meter", async () => {
