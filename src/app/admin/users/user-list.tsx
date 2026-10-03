@@ -8,6 +8,6 @@ import type { UserRowProps } from "./user-row";
 // than a Workers Free request may use (plan 16 step 5).
 const UserRows = dynamic(() => import("./user-rows").then((m) => m.UserRows), { ssr: false });
 
-export function UserList({ users }: { users: UserRowProps[] }) {
-  return <UserRows users={users} />;
+export function UserList({ users, now }: { users: UserRowProps[]; now: string }) {
+  return <UserRows users={users} now={now} />;
 }

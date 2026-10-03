@@ -1,11 +1,28 @@
 import type { AdminUser } from "@/server/admin/users";
 
+import { formatLastActive } from "./people-format";
+import { personName } from "./people-sort";
 import { UserActions } from "./user-actions";
 
 const DATE = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
 const NONE = "–";
 
-export type UserRowProps = AdminUser;
+/** What the People page draws; the page sends the browser nothing else. */
+export type UserRowProps = Pick<
+  AdminUser,
+  | "id"
+  | "label"
+  | "email"
+  | "isGuest"
+  | "joinedAt"
+  | "streak"
+  | "daysActive"
+  | "answers"
+  | "currentUnit"
+  | "isBanned"
+  | "days"
+  | "daysSinceActive"
+>;
 
 export function UserRow({
   id,
@@ -13,7 +30,7 @@ export function UserRow({
   email,
   isGuest,
   joinedAt,
-  lastActiveAt,
+  daysSinceActive,
   streak,
   daysActive,
   answers,
@@ -23,7 +40,7 @@ export function UserRow({
   const name = email ?? label ?? "guest";
   const stats: [string, string][] = [
     ["Joined", DATE.format(new Date(joinedAt))],
-    ["Last active", lastActiveAt ? DATE.format(new Date(lastActiveAt)) : NONE],
+    ["Last active", formatLastActive(daysSinceActive)],
     ["Streak", String(streak)],
     ["Days active", String(daysActive)],
     ["Answers", String(answers)],
@@ -48,7 +65,7 @@ export function UserRow({
         ))}
       </dl>
       <div className="mt-2">
-        <UserActions id={id} name={name} isBanned={isBanned} />
+        <UserActions id={id} name={personName({ email })} isBanned={isBanned} />
       </div>
     </li>
   );

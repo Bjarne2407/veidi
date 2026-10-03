@@ -14,7 +14,6 @@ const saved: UserRowProps = {
   email: "anna@example.com",
   isGuest: false,
   joinedAt: "2026-01-04T10:00:00.000Z",
-  lastActiveAt: "2026-02-10T09:00:00.000Z",
   streak: 5,
   daysActive: 12,
   answers: 340,
@@ -25,7 +24,6 @@ const saved: UserRowProps = {
     minutes: 0,
     answers: 0,
   })).map((d, i) => (i < 20 ? null : d)),
-  lastActiveDay: "2026-02-10",
   daysSinceActive: 0,
 };
 
@@ -49,13 +47,12 @@ describe("UserRow", () => {
     expect(screen.getByText("Anna from work")).toBeTruthy();
     expect(screen.getByText("Saved")).toBeTruthy();
     expect(stat("Joined")).toBe("4 Jan 2026");
-    expect(stat("Last active")).toBe("10 Feb 2026");
+    expect(stat("Last active")).toBe("Today");
     expect(stat("Streak")).toBe("5");
     expect(stat("Days active")).toBe("12");
     expect(stat("Answers")).toBe("340");
     expect(stat("Current unit")).toBe("3");
-    expect(screen.getByRole("button", { name: "Ban" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Delete" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Actions for anna@example.com" })).toBeTruthy();
     expect(screen.queryByText(/banned/)).toBeNull();
   });
 
@@ -64,7 +61,7 @@ describe("UserRow", () => {
       ...saved,
       email: null,
       isGuest: true,
-      lastActiveAt: null,
+      daysSinceActive: null,
       currentUnit: null,
       streak: 0,
       daysActive: 0,
@@ -72,7 +69,7 @@ describe("UserRow", () => {
     });
     expect(screen.getByText("Anna from work")).toBeTruthy();
     expect(screen.getByText("Guest")).toBeTruthy();
-    expect(stat("Last active")).toBe("–");
+    expect(stat("Last active")).toBe("Never");
     expect(stat("Current unit")).toBe("–");
   });
 
@@ -82,10 +79,8 @@ describe("UserRow", () => {
     expect(screen.getByText("guest")).toBeTruthy();
   });
 
-  it("marks a banned user and offers Unban", () => {
+  it("marks a banned user", () => {
     renderRow({ ...saved, isBanned: true });
     expect(screen.getByText(/banned/)).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Unban" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Ban" })).toBeNull();
   });
 });

@@ -1,13 +1,18 @@
 "use client";
 
+import { PeopleTable } from "./people-table";
 import { UserRow, type UserRowProps } from "./user-row";
 
-export function UserRows({ users }: { users: UserRowProps[] }) {
+// The table from `lg` up, the rows below it (plan 46 step 3 turns these into the phone rows).
+export function UserRows({ users, now }: { users: UserRowProps[]; now: string }) {
   return (
-    <ul className="flex flex-col gap-3">
-      {users.map((u) => (
-        <UserRow key={u.id} {...u} />
-      ))}
-    </ul>
+    <>
+      <PeopleTable users={users} now={now} />
+      <ul className="flex flex-col gap-3 lg:hidden">
+        {users.map((u) => (
+          <UserRow key={u.id} {...u} />
+        ))}
+      </ul>
+    </>
   );
 }

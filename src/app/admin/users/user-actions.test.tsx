@@ -13,12 +13,17 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+async function choose(item: string) {
+  fireEvent.click(screen.getByRole("button", { name: /^Actions for / }));
+  fireEvent.click(await screen.findByRole("menuitem", { name: item }));
+}
+
 describe("UserActions", () => {
   it("bans through the route and refreshes the page", async () => {
     const fetchMock = vi.fn().mockResolvedValue(Response.json({}));
     vi.stubGlobal("fetch", fetchMock);
     render(<UserActions id="u-1" name="Anna" isBanned={false} />);
-    fireEvent.click(screen.getByRole("button", { name: "Ban" }));
+    await choose("Ban");
     await waitFor(() => {
       expect(router.refresh).toHaveBeenCalled();
     });
@@ -33,7 +38,7 @@ describe("UserActions", () => {
     const fetchMock = vi.fn().mockResolvedValue(Response.json({}));
     vi.stubGlobal("fetch", fetchMock);
     render(<UserActions id="u-1" name="Anna" isBanned />);
-    fireEvent.click(screen.getByRole("button", { name: "Unban" }));
+    await choose("Unban");
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalled();
     });
@@ -46,7 +51,7 @@ describe("UserActions", () => {
     const fetchMock = vi.fn().mockResolvedValue(Response.json({}));
     vi.stubGlobal("fetch", fetchMock);
     render(<UserActions id="u-1" name="Anna" isBanned={false} />);
-    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    await choose("Delete…");
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).getByText("Delete Anna?")).toBeTruthy();
     fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
@@ -58,7 +63,7 @@ describe("UserActions", () => {
 
   it("lets a long email in the confirm title wrap", async () => {
     render(<UserActions id="u-1" name="maria.tamm.long.address@example.com" isBanned={false} />);
-    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    await choose("Delete…");
     const dialog = await screen.findByRole("dialog");
     const title = within(dialog).getByText("Delete maria.tamm.long.address@example.com?");
     expect(title.className).toContain("break-words");
@@ -68,7 +73,7 @@ describe("UserActions", () => {
     const fetchMock = vi.fn().mockResolvedValue(Response.json({}));
     vi.stubGlobal("fetch", fetchMock);
     render(<UserActions id="u-1" name="Anna" isBanned={false} />);
-    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    await choose("Delete…");
     const dialog = await screen.findByRole("dialog");
     fireEvent.click(within(dialog).getByRole("button", { name: "Delete" }));
     await waitFor(() => {
@@ -90,7 +95,7 @@ describe("UserActions", () => {
         ),
     );
     render(<UserActions id="u-1" name="Anna" isBanned={false} />);
-    fireEvent.click(screen.getByRole("button", { name: "Ban" }));
+    await choose("Ban");
     await waitFor(() => {
       expect(router.push).toHaveBeenCalledWith("/save?mode=login");
     });
