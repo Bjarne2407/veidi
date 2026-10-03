@@ -49,7 +49,10 @@ in this list is reopened:
   - neither: the sub line "All done for today." and a quiet "Practice
     anyway", which starts a `review`; it is hidden when a fresh review
     session would have no activity at all.
-  "Review {n} phrases" counts what `dueCount` counts; "Review 1 phrase"
+  "Review {n} phrases" counts what a review would show soon: reviews due
+  today and learning cards due within `LEARN_AHEAD_MS` (`dueCount`
+  changes to match, so a lesson left minutes ago shows as a review, not
+  "All done for today."); "Review 1 phrase"
   for one. The footer stays as today, with the credit and the
   disclaimer (P16). When reviews are not due but leftovers exist, home is in the
   "neither" state with "Practice anyway".
@@ -235,8 +238,9 @@ is ported (L6).
    states, including "nothing due but leftovers" (neither, with
    "Practice anyway") and "nothing at all" (neither, without it), and
    one with a known number of due cards whose review count equals
-   `dueCount`, and one after a lesson left early (home shows "Review
-   {n} phrases" and does not offer that lesson again); the e2e
+   `dueCount`, and one after a lesson left early, with the clock one minute after
+   leaving (home shows "Review {n} phrases" counting those learning
+   cards, and does not offer that lesson again); the e2e
    lines that press home's start button use the new names.
 
 4. Progress. `progressView` gives each unit its lessons with `learned`
