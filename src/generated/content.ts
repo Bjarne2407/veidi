@@ -10579,6 +10579,47 @@ export const content = {
                 "meeldima",
                 "maa",
                 "elama"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c10-1-18",
+              "et": "Mulle meeldib saunas käia.",
+              "en": "I like going to the sauna.",
+              "note": "käia = to go (regularly), from käima. saunas = in the sauna. Forms: saun, sauna, sauna.",
+              "strict": true,
+              "cloze": "käia",
+              "hint": "to go (regularly)",
+              "tags": [
+                "g:liking",
+                "g:infinitives",
+                "g:inner-place-cases",
+                "t:free-time"
+              ],
+              "words": [
+                "mina",
+                "meeldima",
+                "saun",
+                "käima"
+              ]
+            },
+            {
+              "id": "c10-1-19",
+              "et": "Mulle meeldib Tartu väga.",
+              "en": "I really like Tartu.",
+              "note": "One place, so meeldib. väga = very, really.",
+              "strict": true,
+              "cloze": "meeldib",
+              "hint": "like(s) (one thing)",
+              "tags": [
+                "g:liking",
+                "t:social"
+              ],
+              "words": [
+                "mina",
+                "meeldima",
+                "Tartu",
+                "väga"
               ]
             },
             {
@@ -10599,7 +10640,8 @@ export const content = {
                 "see",
                 "punane",
                 "pliiats"
-              ]
+              ],
+              "removed": true
             }
           ],
           "shadow": [
@@ -10612,7 +10654,7 @@ export const content = {
           "id": "u10-2",
           "title": "How I feel: mul on külm",
           "situation": "You are cold, hungry and a little bored.",
-          "grammar": "<p>English uses <i>be</i> for most feelings: <i>I am cold</i>, <i>I am bored</i>. Estonian uses the having pattern from unit 9 for many of them. <i>Mul on külm</i> is literally on me is cold.</p><table><tr><td><i>Mul on külm.</i></td><td>I'm cold.</td></tr><tr><td><i>Mul on palav.</i></td><td>I'm hot.</td></tr><tr><td><i>Mul on igav.</i></td><td>I'm bored.</td></tr><tr><td><i>Mul on nälg.</i></td><td>I'm hungry.</td></tr><tr><td><i>Mul on hea meel.</i></td><td>I'm glad.</td></tr></table><p>The person changes exactly as for having: <i>Kas sul on külm?</i> Are you cold? <i>Tal on igav.</i> He or she is bored.</p><p>Two more things about <i>meeldib</i> from lesson 1. The short answers repeat the verb: <i>Jah, meeldib.</i> or <i>Ei meeldi.</i></p><p>Word order is free, as long as the verb stays second. <i>See film meeldib mulle väga</i> puts the movie first and means I really like this movie. For something you really love, <i>armastama</i> from unit 9 works too, with the partitive: <i>Ma armastan šokolaadi.</i></p><p>The four seasons are <i>kevad</i> (spring), <i>suvi</i> (summer), <i>sügis</i> (fall) and <i>talv</i> (winter). Here you use them as things: <i>Talv on pikk</i>, <i>Mulle meeldib suvi</i>. How to say <i>in</i> summer comes in unit 11.</p>",
+          "grammar": "<p>English uses <i>be</i> for most feelings: <i>I am cold</i>, <i>I am bored</i>. Estonian uses the having pattern from unit 9 for many of them. <i>Mul on külm</i> is literally on me is cold.</p><table><tr><td><i>Mul on külm.</i></td><td>I'm cold.</td></tr><tr><td><i>Mul on palav.</i></td><td>I'm hot.</td></tr><tr><td><i>Mul on igav.</i></td><td>I'm bored.</td></tr><tr><td><i>Mul on nälg.</i></td><td>I'm hungry.</td></tr><tr><td><i>Mul on hea meel.</i></td><td>I'm glad.</td></tr></table><p>The person changes exactly as for having: <i>Kas sul on külm?</i> Are you cold? <i>Tal on igav.</i> He or she is bored.</p><p>Two more things about <i>meeldib</i> from lesson 1. The short answers repeat the verb: <i>Jah, meeldib.</i> or <i>Ei meeldi.</i></p><p>Word order is free, as long as the verb stays second. <i>See film meeldib mulle väga</i> puts the movie first and means I really like this movie. For something you really love, <i>armastama</i> from unit 9 works too, with the partitive: <i>Ma armastan šokolaadi.</i></p><p>The four seasons are <i>kevad</i> (spring), <i>suvi</i> (summer), <i>sügis</i> (fall) and <i>talv</i> (winter). Here you use them as things: <i>Talv on pikk</i>, <i>Sügis on ilus</i>. How to say <i>in</i> summer comes in unit 11.</p>",
           "sound": {
             "note": "<p><i>õnn</i> (happiness, luck) has <b>õ</b>. Keep your lips flat and spread, pull the tongue back and say something between the vowels of <i>but</i> and <i>bird</i>. <i>onn</i> (a hut) has a plain <b>o</b> with round lips. Both hold the <b>nn</b> long. That is the first pair.</p><p><i>kurk</i> (a throat) ends in a firm <b>k</b>, a little longer than the English one. <i>kurg</i> (a crane, the bird) ends in <b>g</b>, which in Estonian is a short, soft <i>k</i> with no buzz of the voice. That is the second pair.</p>",
             "pairs": [
@@ -10884,6 +10926,26 @@ export const content = {
                 "mina",
                 "olema",
                 "koosolek",
+                "igav"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c10-2-18",
+              "et": "Mul on loengus igav.",
+              "en": "I'm bored in the lecture.",
+              "note": "loengus = in the lecture, with the -s ending. Forms: loeng, loengu, loengut.",
+              "cloze": "loengus",
+              "hint": "in the lecture",
+              "tags": [
+                "g:feelings-states",
+                "g:inner-place-cases",
+                "t:work-study"
+              ],
+              "words": [
+                "mina",
+                "olema",
+                "loeng",
                 "igav"
               ]
             }
@@ -11176,7 +11238,7 @@ export const content = {
           "id": "u10-3",
           "title": "What's the weather like?",
           "situation": "Winter in Tartu. A friend from abroad asks about the weather, you look out the window, and you both talk about the seasons you like.",
-          "grammar": "<p>English weather sentences need an empty <i>it</i>: <i>it's cold</i>, <i>it's raining</i>. Estonian has no such word. You just leave it out. Usually a word for when or where comes first, and the verb stays second, as in unit 3: <i>Täna on külm</i>, it's cold today. <i>Väljas on soe</i>, it's warm outside.</p><p>Rain and snow <b>fall</b>. The verb is <b>sadama</b>, and the rain or snow comes after it in the partitive, like some of it: <i>Sajab vihma</i>, it's raining (<i>vihm, vihma</i>). <i>Sajab lund</i>, it's snowing (<i>lumi, lund</i>). The sun shines: <i>Päike paistab</i>. For wind, the easy word is <i>tuuline</i>, windy: <i>Täna on tuuline</i>.</p><table><tr><td><i>Mis ilm täna on?</i></td><td>What's the weather like today?</td></tr><tr><td><i>ilus ilm</i></td><td>beautiful weather</td></tr><tr><td><i>külm, soe, palav</i></td><td>cold, warm, hot</td></tr><tr><td><i>vihmane, tuuline</i></td><td>rainy, windy</td></tr></table><p>For the temperature, Estonians rarely say plus or minus. They count <b>degrees of warmth</b> or <b>degrees of cold</b>. After the number, both words go into the partitive, as in unit 6: <i>viis kraadi külma</i>, minus five. <i>kakskümmend kraadi sooja</i>, twenty degrees.</p><p>The four seasons are <i>kevad</i> (spring), <i>suvi</i> (summer), <i>sügis</i> (fall) and <i>talv</i> (winter). Here you use them as things: <i>Talv on pikk</i>, <i>Mulle meeldib suvi</i>. How to say <i>in</i> summer comes in unit 11.</p>",
+          "grammar": "<p>English weather sentences need an empty <i>it</i>: <i>it's cold</i>, <i>it's raining</i>. Estonian has no such word. You just leave it out. Usually a word for when or where comes first, and the verb stays second, as in unit 3: <i>Täna on külm</i>, it's cold today. <i>Väljas on soe</i>, it's warm outside.</p><p>Rain and snow <b>fall</b>. The verb is <b>sadama</b>, and the rain or snow comes after it in the partitive, like some of it: <i>Sajab vihma</i>, it's raining (<i>vihm, vihma</i>). <i>Sajab lund</i>, it's snowing (<i>lumi, lund</i>). The sun shines: <i>Päike paistab</i>. For wind, the easy word is <i>tuuline</i>, windy: <i>Täna on tuuline</i>.</p><table><tr><td><i>Mis ilm täna on?</i></td><td>What's the weather like today?</td></tr><tr><td><i>ilus ilm</i></td><td>beautiful weather</td></tr><tr><td><i>külm, soe, palav</i></td><td>cold, warm, hot</td></tr><tr><td><i>vihmane, tuuline</i></td><td>rainy, windy</td></tr></table><p>For the temperature, Estonians rarely say plus or minus. They count <b>degrees of warmth</b> or <b>degrees of cold</b>. After the number, both words go into the partitive, as in unit 6: <i>viis kraadi külma</i>, minus five. <i>kakskümmend kraadi sooja</i>, twenty degrees.</p><p>The four seasons are <i>kevad</i> (spring), <i>suvi</i> (summer), <i>sügis</i> (fall) and <i>talv</i> (winter). Here you use them as things: <i>Talv on pikk</i>, <i>Sügis on ilus</i>. How to say <i>in</i> summer comes in unit 11.</p>",
           "sound": {
             "note": "<p><i>tule</i> (come!) has a short <b>u</b>, like the vowel in <i>put</i>. <i>tuule</i> (the wind's) holds the <b>u</b> long, like <i>pool</i>. That is the first pair.</p><p><i>lume</i> (the snow's) has a single, quick <b>m</b>. <i>lumme</i> (into the snow) holds the <b>m</b> so that it belongs to both syllables: <i>lum-me</i>. That is the second pair.</p>",
             "pairs": [
@@ -11387,6 +11449,27 @@ export const content = {
                 "kakskümmend",
                 "kraad",
                 "soe"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c10-3-17",
+              "et": "Kell neli on juba pime.",
+              "en": "It's already dark at four.",
+              "note": "Kell on neli = it's four o'clock. Without on, kell neli says when: at four. juba = already.",
+              "cloze": "pime",
+              "hint": "dark",
+              "tags": [
+                "g:word-order-v2",
+                "g:clock-days-months",
+                "t:weather"
+              ],
+              "words": [
+                "kell",
+                "neli",
+                "olema",
+                "juba",
+                "pime"
               ]
             },
             {
@@ -11404,6 +11487,23 @@ export const content = {
                 "mina",
                 "meeldima",
                 "suvi"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c10-3-18",
+              "et": "Esimene lumi!",
+              "en": "The first snow!",
+              "note": "esimene = first. Learn it as a word for now; first, second and so on come later.",
+              "cloze": "Esimene",
+              "hint": "first",
+              "tags": [
+                "g:adjectives-basic",
+                "t:weather"
+              ],
+              "words": [
+                "esimene",
+                "lumi"
               ]
             },
             {
@@ -11449,21 +11549,21 @@ export const content = {
           "shadow": [
             "Mis ilm täna on? Sajab lund.",
             "Väljas on viis kraadi külma. Pane müts pähe!",
-            "Mulle meeldib suvi, aga talv on siin pikk ja pime."
+            "Esimene lumi! Aga talv on siin pikk ja pime."
           ]
         }
       ],
       "dialogue": {
         "id": "u10-dialogue",
-        "title": "Mateo is sick",
+        "title": "Matteo is sick",
         "lines": [
           {
             "who": "Kertu",
-            "et": "Tere, Mateo! Kuidas läheb?",
-            "en": "Hi, Mateo! How's it going?"
+            "et": "Tere, Matteo! Kuidas läheb?",
+            "en": "Hi, Matteo! How's it going?"
           },
           {
-            "who": "Mateo",
+            "who": "Matteo",
             "et": "Tere, Kertu. Mitte eriti hästi. Mul on paha olla.",
             "en": "Hi, Kertu. Not very well. I feel unwell."
           },
@@ -11473,7 +11573,7 @@ export const content = {
             "en": "Oh, I'm sorry! What's wrong?"
           },
           {
-            "who": "Mateo",
+            "who": "Matteo",
             "et": "Mul valutab pea ja mul on palavik.",
             "en": "I've got a headache and a fever."
           },
@@ -11483,7 +11583,7 @@ export const content = {
             "en": "You need to rest. And drink lots of tea!"
           },
           {
-            "who": "Mateo",
+            "who": "Matteo",
             "et": "Jah, ma joon. Aga mul on nii igav. Ja väljas on nii ilus ilm!",
             "en": "Yes, I am. But I'm so bored. And the weather outside is so beautiful!"
           },
@@ -11493,9 +11593,9 @@ export const content = {
             "en": "Yes, the sun is shining. But it's cold outside, minus three."
           },
           {
-            "who": "Mateo",
-            "et": "Kolm kraadi külma? Mehhikos on praegu palav.",
-            "en": "Minus three? It's hot in Mexico right now."
+            "who": "Matteo",
+            "et": "Kolm kraadi külma? Itaalias on praegu soe.",
+            "en": "Minus three? It's warm in Italy right now."
           },
           {
             "who": "Kertu",
@@ -11503,7 +11603,7 @@ export const content = {
             "en": "Do you like the Estonian winter?"
           },
           {
-            "who": "Mateo",
+            "who": "Matteo",
             "et": "Lumi meeldib mulle väga. Aga talv on siin pikk ja pime.",
             "en": "I really like the snow. But winter here is long and dark."
           },
@@ -11513,7 +11613,7 @@ export const content = {
             "en": "Do you like skiing?"
           },
           {
-            "who": "Mateo",
+            "who": "Matteo",
             "et": "Ma ei oska suusatada. Aga mulle meeldib jalutada.",
             "en": "I can't ski. But I like going for walks."
           },
@@ -11523,7 +11623,7 @@ export const content = {
             "en": "Then we can go for a walk together. But rest for now!"
           },
           {
-            "who": "Mateo",
+            "who": "Matteo",
             "et": "Hea mõte. Aitäh, Kertu!",
             "en": "Good idea. Thanks, Kertu!"
           },
@@ -11535,7 +11635,7 @@ export const content = {
         ],
         "questions": [
           {
-            "q": "How is Mateo?",
+            "q": "How is Matteo?",
             "options": [
               "He has a headache and a fever",
               "He is fine but tired",
@@ -11546,7 +11646,7 @@ export const content = {
           {
             "q": "What does Kertu tell him to do?",
             "options": [
-              "Go to work",
+              "Go to class",
               "Rest and drink lots of tea",
               "Go skiing"
             ],
@@ -11562,7 +11662,7 @@ export const content = {
             "answer": 2
           },
           {
-            "q": "What doesn't Mateo like about the winter here?",
+            "q": "What doesn't Matteo like about the winter here?",
             "options": [
               "The snow",
               "It is long and dark",
@@ -11571,7 +11671,7 @@ export const content = {
             "answer": 1
           },
           {
-            "q": "What does Mateo like doing?",
+            "q": "What does Matteo like doing?",
             "options": [
               "Skiing",
               "Swimming",
@@ -14447,6 +14547,8 @@ export const audio = {
   "Eile töötasin ma kodus.": "/audio/b0d3e7a92414.m4a",
   "Eile õhtul vaatasime filmi.": "/audio/e72989991501.m4a",
   "Ema on turul.": "/audio/6ae946c2825d.m4a",
+  "Esimene lumi!": "/audio/2be2ea097021.m4a",
+  "Esimene lumi! Aga talv on siin pikk ja pime.": "/audio/e8c4ed7b716f.m4a",
   "Hall või pruun?": "/audio/3cc31bdbed10.m4a",
   "Head aega!": "/audio/3d7e9bbd0d06.m4a",
   "Head isu!": "/audio/4eb20b5cdeec.m4a",
@@ -14544,6 +14646,7 @@ export const audio = {
   "Kas teil on täna vaba laud?": "/audio/01687736aaf7.m4a",
   "Kas teile meeldib Eesti?": "/audio/a7f86d10cdc2.m4a",
   "Kass on laua all.": "/audio/475fad21234b.m4a",
+  "Kell neli on juba pime.": "/audio/2d913ddfc8d4.m4a",
   "Kell on juba pool üksteist!": "/audio/ba2d7f9bc34d.m4a",
   "Kell on kolm.": "/audio/6f8dcdda4c3c.m4a",
   "Kell on kolmveerand kümme.": "/audio/f46d6a4f10ae.m4a",
@@ -14749,7 +14852,6 @@ export const audio = {
   "Minu korter on teisel korrusel.": "/audio/942d16fd68e7.m4a",
   "Minu nimi on Anna.": "/audio/69a37f5fcb22.m4a",
   "Minu number on viis neli null üheksa kaks seitse kolm.": "/audio/9c6ef17a02b0.m4a",
-  "Minu perele meeldib maal elada.": "/audio/185b65277745.m4a",
   "Minu sõber elab Saaremaal.": "/audio/887b18d31279.m4a",
   "Minu sõber tuleb ülehomme Nigeeriast külla.": "/audio/4d7aa894affd.m4a",
   "Minu sünnipäev on kolmandal märtsil.": "/audio/639d1ea07372.m4a",
@@ -14797,10 +14899,10 @@ export const audio = {
   "Mul on kaks venda.": "/audio/01523f8ac0ff.m4a",
   "Mul on koer.": "/audio/8e203ff440f7.m4a",
   "Mul on koer. Kas sul on lemmikloom?": "/audio/5131eb2ca689.m4a",
-  "Mul on koosolekul igav.": "/audio/b132ef38eb5a.m4a",
   "Mul on külm ja mul on nälg.": "/audio/a3401eccb2da.m4a",
   "Mul on külm.": "/audio/ab7dcc49be64.m4a",
   "Mul on küsimus.": "/audio/c651600520e5.m4a",
+  "Mul on loengus igav.": "/audio/2127bd6c1f5d.m4a",
   "Mul on nälg.": "/audio/73e5e9e124a4.m4a",
   "Mul on paha olla.": "/audio/0b211c2ba2dc.m4a",
   "Mul on palavik ja kõht valutab.": "/audio/17d347042b5e.m4a",
@@ -14816,12 +14918,11 @@ export const audio = {
   "Mul valutab pea.": "/audio/71ca9ec2fb75.m4a",
   "Mul valutavad jalad.": "/audio/cafa2d5540a6.m4a",
   "Mulle ei meeldi kala.": "/audio/7af4bffef853.m4a",
+  "Mulle meeldib Tartu väga.": "/audio/2bfa37f7275e.m4a",
   "Mulle meeldib kohv.": "/audio/7b229c1eb46f.m4a",
   "Mulle meeldib kohv. Kas sulle meeldib tee?": "/audio/dbb9caa3c374.m4a",
   "Mulle meeldib lugeda ja muusikat kuulata.": "/audio/1dabe9aaae63.m4a",
-  "Mulle meeldib see punane pliiats.": "/audio/e55f53f579b5.m4a",
-  "Mulle meeldib suvi, aga talv on siin pikk ja pime.": "/audio/ff4f5b4aada8.m4a",
-  "Mulle meeldib suvi.": "/audio/1c6aea57bf76.m4a",
+  "Mulle meeldib saunas käia.": "/audio/153a59dafa63.m4a",
   "Mulle meeldib ujuda.": "/audio/c799517fc259.m4a",
   "Mulle meeldib õhtul šokolaadi süüa.": "/audio/2790e43ef630.m4a",
   "Mulle meeldis metsas jalutada.": "/audio/595059f0466c.m4a",
@@ -14983,7 +15084,6 @@ export const audio = {
   "Täna on Eesti Vabariigi aastapäev.": "/audio/2859ab290e2b.m4a",
   "Täna on esmaspäev.": "/audio/c247fb5fc6a3.m4a",
   "Täna on ilus ilm.": "/audio/4cfd3b3765f5.m4a",
-  "Täna on kakskümmend kraadi sooja.": "/audio/ed8043f82423.m4a",
   "Täna on kolmas oktoober.": "/audio/e675f82df005.m4a",
   "Täna on neljapäev, homme on reede.": "/audio/51462b01bf02.m4a",
   "Täna on soe.": "/audio/b0840d17ac81.m4a",
@@ -15317,14 +15417,14 @@ export const dialogueAudio = {
     "/audio/315373a38f67.m4a"
   ],
   "u10-dialogue": [
-    "/audio/3203a5d4b41c.m4a",
+    "/audio/cd1768f30ce4.m4a",
     "/audio/2a43a7495cbd.m4a",
     "/audio/091a9bc3c3b8.m4a",
     "/audio/4acf21c1d01c.m4a",
     "/audio/b9cc1e273a87.m4a",
     "/audio/712e33f13ac6.m4a",
     "/audio/4ce6347822b6.m4a",
-    "/audio/2138ab44cf8d.m4a",
+    "/audio/998f821efd73.m4a",
     "/audio/e5890b54c7cd.m4a",
     "/audio/3048edd6e193.m4a",
     "/audio/c86ebd0539f3.m4a",

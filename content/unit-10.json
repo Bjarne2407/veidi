@@ -157,6 +157,7 @@
         },
         {
           "id": "c10-1-16",
+          "removed": true,
           "et": "Minu perele meeldib maal elada.",
           "en": "My family likes living in the countryside.",
           "note": "pere, perele: to the family. maal = in the countryside, from unit 9.",
@@ -167,7 +168,30 @@
           "words": ["mina", "pere", "meeldima", "maa", "elama"]
         },
         {
+          "id": "c10-1-18",
+          "et": "Mulle meeldib saunas käia.",
+          "en": "I like going to the sauna.",
+          "note": "käia = to go (regularly), from käima. saunas = in the sauna. Forms: saun, sauna, sauna.",
+          "cloze": "käia",
+          "hint": "to go (regularly)",
+          "strict": true,
+          "tags": ["g:liking", "g:infinitives", "g:inner-place-cases", "t:free-time"],
+          "words": ["mina", "meeldima", "saun", "käima"]
+        },
+        {
+          "id": "c10-1-19",
+          "et": "Mulle meeldib Tartu väga.",
+          "en": "I really like Tartu.",
+          "note": "One place, so meeldib. väga = very, really.",
+          "cloze": "meeldib",
+          "hint": "like(s) (one thing)",
+          "strict": true,
+          "tags": ["g:liking", "t:social"],
+          "words": ["mina", "meeldima", "Tartu", "väga"]
+        },
+        {
           "id": "c10-1-17",
+          "removed": true,
           "et": "Mulle meeldib see punane pliiats.",
           "en": "I like this red pencil.",
           "note": "One thing, so meeldib. The pencil and its color stay in the base form.",
@@ -187,7 +211,7 @@
       "id": "u10-2",
       "title": "How I feel: mul on külm",
       "situation": "You are cold, hungry and a little bored.",
-      "grammar": "<p>English uses <i>be</i> for most feelings: <i>I am cold</i>, <i>I am bored</i>. Estonian uses the having pattern from unit 9 for many of them. <i>Mul on külm</i> is literally on me is cold.</p><table><tr><td><i>Mul on külm.</i></td><td>I'm cold.</td></tr><tr><td><i>Mul on palav.</i></td><td>I'm hot.</td></tr><tr><td><i>Mul on igav.</i></td><td>I'm bored.</td></tr><tr><td><i>Mul on nälg.</i></td><td>I'm hungry.</td></tr><tr><td><i>Mul on hea meel.</i></td><td>I'm glad.</td></tr></table><p>The person changes exactly as for having: <i>Kas sul on külm?</i> Are you cold? <i>Tal on igav.</i> He or she is bored.</p><p>Two more things about <i>meeldib</i> from lesson 1. The short answers repeat the verb: <i>Jah, meeldib.</i> or <i>Ei meeldi.</i></p><p>Word order is free, as long as the verb stays second. <i>See film meeldib mulle väga</i> puts the movie first and means I really like this movie. For something you really love, <i>armastama</i> from unit 9 works too, with the partitive: <i>Ma armastan šokolaadi.</i></p><p>The four seasons are <i>kevad</i> (spring), <i>suvi</i> (summer), <i>sügis</i> (fall) and <i>talv</i> (winter). Here you use them as things: <i>Talv on pikk</i>, <i>Mulle meeldib suvi</i>. How to say <i>in</i> summer comes in unit 11.</p>",
+      "grammar": "<p>English uses <i>be</i> for most feelings: <i>I am cold</i>, <i>I am bored</i>. Estonian uses the having pattern from unit 9 for many of them. <i>Mul on külm</i> is literally on me is cold.</p><table><tr><td><i>Mul on külm.</i></td><td>I'm cold.</td></tr><tr><td><i>Mul on palav.</i></td><td>I'm hot.</td></tr><tr><td><i>Mul on igav.</i></td><td>I'm bored.</td></tr><tr><td><i>Mul on nälg.</i></td><td>I'm hungry.</td></tr><tr><td><i>Mul on hea meel.</i></td><td>I'm glad.</td></tr></table><p>The person changes exactly as for having: <i>Kas sul on külm?</i> Are you cold? <i>Tal on igav.</i> He or she is bored.</p><p>Two more things about <i>meeldib</i> from lesson 1. The short answers repeat the verb: <i>Jah, meeldib.</i> or <i>Ei meeldi.</i></p><p>Word order is free, as long as the verb stays second. <i>See film meeldib mulle väga</i> puts the movie first and means I really like this movie. For something you really love, <i>armastama</i> from unit 9 works too, with the partitive: <i>Ma armastan šokolaadi.</i></p><p>The four seasons are <i>kevad</i> (spring), <i>suvi</i> (summer), <i>sügis</i> (fall) and <i>talv</i> (winter). Here you use them as things: <i>Talv on pikk</i>, <i>Sügis on ilus</i>. How to say <i>in</i> summer comes in unit 11.</p>",
       "sound": {
         "note": "<p><i>õnn</i> (happiness, luck) has <b>õ</b>. Keep your lips flat and spread, pull the tongue back and say something between the vowels of <i>but</i> and <i>bird</i>. <i>onn</i> (a hut) has a plain <b>o</b> with round lips. Both hold the <b>nn</b> long. That is the first pair.</p><p><i>kurk</i> (a throat) ends in a firm <b>k</b>, a little longer than the English one. <i>kurg</i> (a crane, the bird) ends in <b>g</b>, which in Estonian is a short, soft <i>k</i> with no buzz of the voice. That is the second pair.</p>",
         "pairs": [
@@ -343,6 +367,7 @@
         },
         {
           "id": "c10-2-17",
+          "removed": true,
           "et": "Mul on koosolekul igav.",
           "en": "I'm bored in the meeting.",
           "note": "koosolekul = in the meeting, with the -l ending from unit 9.",
@@ -350,6 +375,16 @@
           "hint": "in the meeting",
           "tags": ["g:feelings-states", "g:outer-place-cases", "t:work-study"],
           "words": ["mina", "olema", "koosolek", "igav"]
+        },
+        {
+          "id": "c10-2-18",
+          "et": "Mul on loengus igav.",
+          "en": "I'm bored in the lecture.",
+          "note": "loengus = in the lecture, with the -s ending. Forms: loeng, loengu, loengut.",
+          "cloze": "loengus",
+          "hint": "in the lecture",
+          "tags": ["g:feelings-states", "g:inner-place-cases", "t:work-study"],
+          "words": ["mina", "olema", "loeng", "igav"]
         }
       ],
       "shadow": [
@@ -536,7 +571,7 @@
       "id": "u10-3",
       "title": "What's the weather like?",
       "situation": "Winter in Tartu. A friend from abroad asks about the weather, you look out the window, and you both talk about the seasons you like.",
-      "grammar": "<p>English weather sentences need an empty <i>it</i>: <i>it's cold</i>, <i>it's raining</i>. Estonian has no such word. You just leave it out. Usually a word for when or where comes first, and the verb stays second, as in unit 3: <i>Täna on külm</i>, it's cold today. <i>Väljas on soe</i>, it's warm outside.</p><p>Rain and snow <b>fall</b>. The verb is <b>sadama</b>, and the rain or snow comes after it in the partitive, like some of it: <i>Sajab vihma</i>, it's raining (<i>vihm, vihma</i>). <i>Sajab lund</i>, it's snowing (<i>lumi, lund</i>). The sun shines: <i>Päike paistab</i>. For wind, the easy word is <i>tuuline</i>, windy: <i>Täna on tuuline</i>.</p><table><tr><td><i>Mis ilm täna on?</i></td><td>What's the weather like today?</td></tr><tr><td><i>ilus ilm</i></td><td>beautiful weather</td></tr><tr><td><i>külm, soe, palav</i></td><td>cold, warm, hot</td></tr><tr><td><i>vihmane, tuuline</i></td><td>rainy, windy</td></tr></table><p>For the temperature, Estonians rarely say plus or minus. They count <b>degrees of warmth</b> or <b>degrees of cold</b>. After the number, both words go into the partitive, as in unit 6: <i>viis kraadi külma</i>, minus five. <i>kakskümmend kraadi sooja</i>, twenty degrees.</p><p>The four seasons are <i>kevad</i> (spring), <i>suvi</i> (summer), <i>sügis</i> (fall) and <i>talv</i> (winter). Here you use them as things: <i>Talv on pikk</i>, <i>Mulle meeldib suvi</i>. How to say <i>in</i> summer comes in unit 11.</p>",
+      "grammar": "<p>English weather sentences need an empty <i>it</i>: <i>it's cold</i>, <i>it's raining</i>. Estonian has no such word. You just leave it out. Usually a word for when or where comes first, and the verb stays second, as in unit 3: <i>Täna on külm</i>, it's cold today. <i>Väljas on soe</i>, it's warm outside.</p><p>Rain and snow <b>fall</b>. The verb is <b>sadama</b>, and the rain or snow comes after it in the partitive, like some of it: <i>Sajab vihma</i>, it's raining (<i>vihm, vihma</i>). <i>Sajab lund</i>, it's snowing (<i>lumi, lund</i>). The sun shines: <i>Päike paistab</i>. For wind, the easy word is <i>tuuline</i>, windy: <i>Täna on tuuline</i>.</p><table><tr><td><i>Mis ilm täna on?</i></td><td>What's the weather like today?</td></tr><tr><td><i>ilus ilm</i></td><td>beautiful weather</td></tr><tr><td><i>külm, soe, palav</i></td><td>cold, warm, hot</td></tr><tr><td><i>vihmane, tuuline</i></td><td>rainy, windy</td></tr></table><p>For the temperature, Estonians rarely say plus or minus. They count <b>degrees of warmth</b> or <b>degrees of cold</b>. After the number, both words go into the partitive, as in unit 6: <i>viis kraadi külma</i>, minus five. <i>kakskümmend kraadi sooja</i>, twenty degrees.</p><p>The four seasons are <i>kevad</i> (spring), <i>suvi</i> (summer), <i>sügis</i> (fall) and <i>talv</i> (winter). Here you use them as things: <i>Talv on pikk</i>, <i>Sügis on ilus</i>. How to say <i>in</i> summer comes in unit 11.</p>",
       "sound": {
         "note": "<p><i>tule</i> (come!) has a short <b>u</b>, like the vowel in <i>put</i>. <i>tuule</i> (the wind's) holds the <b>u</b> long, like <i>pool</i>. That is the first pair.</p><p><i>lume</i> (the snow's) has a single, quick <b>m</b>. <i>lumme</i> (into the snow) holds the <b>m</b> so that it belongs to both syllables: <i>lum-me</i>. That is the second pair.</p>",
         "pairs": [
@@ -662,6 +697,7 @@
         },
         {
           "id": "c10-3-10",
+          "removed": true,
           "et": "Täna on kakskümmend kraadi sooja.",
           "en": "It's twenty degrees today.",
           "note": "Literally: twenty degrees of warmth. soe, sooja.",
@@ -672,7 +708,18 @@
           "words": ["täna", "olema", "kakskümmend", "kraad", "soe"]
         },
         {
+          "id": "c10-3-17",
+          "et": "Kell neli on juba pime.",
+          "en": "It's already dark at four.",
+          "note": "Kell on neli = it's four o'clock. Without on, kell neli says when: at four. juba = already.",
+          "cloze": "pime",
+          "hint": "dark",
+          "tags": ["g:word-order-v2", "g:clock-days-months", "t:weather"],
+          "words": ["kell", "neli", "olema", "juba", "pime"]
+        },
+        {
           "id": "c10-3-11",
+          "removed": true,
           "et": "Mulle meeldib suvi.",
           "en": "I like summer.",
           "note": "Forms: suvi, suve, suve.",
@@ -680,6 +727,16 @@
           "hint": "summer",
           "tags": ["g:liking", "t:weather"],
           "words": ["mina", "meeldima", "suvi"]
+        },
+        {
+          "id": "c10-3-18",
+          "et": "Esimene lumi!",
+          "en": "The first snow!",
+          "note": "esimene = first. Learn it as a word for now; first, second and so on come later.",
+          "cloze": "Esimene",
+          "hint": "first",
+          "tags": ["g:adjectives-basic", "t:weather"],
+          "words": ["esimene", "lumi"]
         },
         {
           "id": "c10-3-12",
@@ -704,21 +761,21 @@
       "shadow": [
         "Mis ilm täna on? Sajab lund.",
         "Väljas on viis kraadi külma. Pane müts pähe!",
-        "Mulle meeldib suvi, aga talv on siin pikk ja pime."
+        "Esimene lumi! Aga talv on siin pikk ja pime."
       ]
     }
   ],
   "dialogue": {
     "id": "u10-dialogue",
-    "title": "Mateo is sick",
+    "title": "Matteo is sick",
     "lines": [
       {
         "who": "Kertu",
-        "et": "Tere, Mateo! Kuidas läheb?",
-        "en": "Hi, Mateo! How's it going?"
+        "et": "Tere, Matteo! Kuidas läheb?",
+        "en": "Hi, Matteo! How's it going?"
       },
       {
-        "who": "Mateo",
+        "who": "Matteo",
         "et": "Tere, Kertu. Mitte eriti hästi. Mul on paha olla.",
         "en": "Hi, Kertu. Not very well. I feel unwell."
       },
@@ -728,7 +785,7 @@
         "en": "Oh, I'm sorry! What's wrong?"
       },
       {
-        "who": "Mateo",
+        "who": "Matteo",
         "et": "Mul valutab pea ja mul on palavik.",
         "en": "I've got a headache and a fever."
       },
@@ -738,7 +795,7 @@
         "en": "You need to rest. And drink lots of tea!"
       },
       {
-        "who": "Mateo",
+        "who": "Matteo",
         "et": "Jah, ma joon. Aga mul on nii igav. Ja väljas on nii ilus ilm!",
         "en": "Yes, I am. But I'm so bored. And the weather outside is so beautiful!"
       },
@@ -748,9 +805,9 @@
         "en": "Yes, the sun is shining. But it's cold outside, minus three."
       },
       {
-        "who": "Mateo",
-        "et": "Kolm kraadi külma? Mehhikos on praegu palav.",
-        "en": "Minus three? It's hot in Mexico right now."
+        "who": "Matteo",
+        "et": "Kolm kraadi külma? Itaalias on praegu soe.",
+        "en": "Minus three? It's warm in Italy right now."
       },
       {
         "who": "Kertu",
@@ -758,7 +815,7 @@
         "en": "Do you like the Estonian winter?"
       },
       {
-        "who": "Mateo",
+        "who": "Matteo",
         "et": "Lumi meeldib mulle väga. Aga talv on siin pikk ja pime.",
         "en": "I really like the snow. But winter here is long and dark."
       },
@@ -768,7 +825,7 @@
         "en": "Do you like skiing?"
       },
       {
-        "who": "Mateo",
+        "who": "Matteo",
         "et": "Ma ei oska suusatada. Aga mulle meeldib jalutada.",
         "en": "I can't ski. But I like going for walks."
       },
@@ -778,7 +835,7 @@
         "en": "Then we can go for a walk together. But rest for now!"
       },
       {
-        "who": "Mateo",
+        "who": "Matteo",
         "et": "Hea mõte. Aitäh, Kertu!",
         "en": "Good idea. Thanks, Kertu!"
       },
@@ -790,7 +847,7 @@
     ],
     "questions": [
       {
-        "q": "How is Mateo?",
+        "q": "How is Matteo?",
         "options": [
           "He has a headache and a fever",
           "He is fine but tired",
@@ -800,7 +857,7 @@
       },
       {
         "q": "What does Kertu tell him to do?",
-        "options": ["Go to work", "Rest and drink lots of tea", "Go skiing"],
+        "options": ["Go to class", "Rest and drink lots of tea", "Go skiing"],
         "answer": 1
       },
       {
@@ -809,12 +866,12 @@
         "answer": 2
       },
       {
-        "q": "What doesn't Mateo like about the winter here?",
+        "q": "What doesn't Matteo like about the winter here?",
         "options": ["The snow", "It is long and dark", "The wind"],
         "answer": 1
       },
       {
-        "q": "What does Mateo like doing?",
+        "q": "What does Matteo like doing?",
         "options": ["Skiing", "Swimming", "Going for walks"],
         "answer": 2
       }
