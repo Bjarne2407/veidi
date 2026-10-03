@@ -1,7 +1,9 @@
-import { phrasesFor } from "@/server/admin/report-phrases";
+import { itemsFor } from "@/server/admin/content-items";
+import { itemAnswerStats } from "@/server/admin/item-answers";
 import { listReports } from "@/server/admin/reports";
 
 import { requireAdminPage } from "../require-admin-page";
+import { buildReportGroups } from "./build-report-groups";
 import { ReportList } from "./report-list";
 
 export const dynamic = "force-dynamic";
@@ -9,17 +11,8 @@ export const dynamic = "force-dynamic";
 export default async function AdminReportsPage() {
   await requireAdminPage();
   const reports = await listReports();
-  const phrases = phrasesFor(reports.flatMap((r) => (r.itemId ? [r.itemId] : [])));
-
-  return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-xl font-semibold text-ink">Reports</h2>
-      <ReportList
-        reports={reports.map((r) => ({
-          ...r,
-          phrase: r.itemId ? (phrases.get(r.itemId) ?? null) : null,
-        }))}
-      />
-    </div>
-  );
+  const itemIds = [...new Set(reports.flatMap((r) => (r.itemId ? [r.itemId] : [])))];
+  const stats = await itemAnswerStats(itemIds);
+  // Only what the page draws goes to the browser.
+  return <ReportList groups={buildReportGroups(reports, itemsFor(itemIds), stats)} />;
 }
