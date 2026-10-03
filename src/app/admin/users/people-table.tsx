@@ -10,7 +10,7 @@ import { nextSort, personName, SORT_COLUMNS, sortUsers, START_SORT } from "./peo
 import { PeopleStrip } from "./people-strip";
 import { SortHeader } from "./sort-header";
 import { UserActions } from "./user-actions";
-import type { UserRowProps } from "./user-row";
+import type { UserRowProps } from "./user-row-props";
 
 const NONE = "–";
 const LEGEND_LEVELS: DayLevel[] = [0, 1, 2, 3, 4];
@@ -19,7 +19,7 @@ const TD = "border-rule border-t py-2 pr-3 align-middle last:pr-0";
 const NUMBER = `${TD} text-right tabular-nums`;
 const MUTED = `${TD} text-ink-2 text-sm whitespace-nowrap`;
 
-// The table from `lg` up; below it the rows of user-rows.tsx show instead.
+// The table from `lg` up; below it the phone rows of people-cards.tsx show instead.
 export function PeopleTable({ users, now }: { users: UserRowProps[]; now: string }) {
   const [sort, setSort] = useState(START_SORT);
   const rows = sortUsers(users, sort);
@@ -60,9 +60,15 @@ export function PeopleTable({ users, now }: { users: UserRowProps[]; now: string
             </tr>
           </thead>
           <tbody>
-            {rows.map((u) => (
-              <PersonTableRow key={u.id} user={u} now={nowDate} />
-            ))}
+            {rows.length === 0 ? (
+              <tr>
+                <td colSpan={10} className={`${TD} text-ink-2`}>
+                  No one matches.
+                </td>
+              </tr>
+            ) : (
+              rows.map((u) => <PersonTableRow key={u.id} user={u} now={nowDate} />)
+            )}
           </tbody>
         </table>
       </div>

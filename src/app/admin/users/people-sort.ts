@@ -1,4 +1,4 @@
-import type { UserRowProps } from "./user-row";
+import type { UserRowProps } from "./user-row-props";
 
 export type SortKey =
   "person" | "invite" | "joined" | "streak" | "days" | "answers" | "unit" | "lastActive";

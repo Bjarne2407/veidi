@@ -1,18 +1,17 @@
 "use client";
 
+import { PeopleCards } from "./people-cards";
 import { PeopleTable } from "./people-table";
-import { UserRow, type UserRowProps } from "./user-row";
+import type { UserRowProps } from "./user-row-props";
 
-// The table from `lg` up, the rows below it (plan 46 step 3 turns these into the phone rows).
+// The table from `lg` up and the phone rows below it, for the people the head's search and
+// filter let through. Both lists are in the DOM and CSS shows one: the table keeps its own
+// sort state, and a media query hook would add a client-only branch for little gain.
 export function UserRows({ users, now }: { users: UserRowProps[]; now: string }) {
   return (
     <>
       <PeopleTable users={users} now={now} />
-      <ul className="flex flex-col gap-3 lg:hidden">
-        {users.map((u) => (
-          <UserRow key={u.id} {...u} />
-        ))}
-      </ul>
+      <PeopleCards users={users} />
     </>
   );
 }

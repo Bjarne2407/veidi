@@ -2,7 +2,7 @@ import { listUsers } from "@/server/admin/users";
 
 import { requireAdminPage } from "../require-admin-page";
 import { UserList } from "./user-list";
-import type { UserRowProps } from "./user-row";
+import type { UserRowProps } from "./user-row-props";
 
 export const dynamic = "force-dynamic";
 
@@ -26,10 +26,5 @@ export default async function AdminUsersPage() {
     daysSinceActive: u.daysSinceActive,
   }));
 
-  return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-bold tracking-tight">People</h1>
-      <UserList users={rows} now={now.toISOString()} />
-    </div>
-  );
+  return <UserList users={rows} now={now.toISOString()} />;
 }

@@ -1,6 +1,6 @@
 import type { AdminDay } from "@/server/admin/users";
 
-import type { UserRowProps } from "./user-row";
+import type { UserRowProps } from "./user-row-props";
 
 /** 30 app days ending 2026-10-03; the first `blank` are null (before the first day). */
 function makeDays(blank: number, minutesOf: (i: number) => number = () => 0): (AdminDay | null)[] {

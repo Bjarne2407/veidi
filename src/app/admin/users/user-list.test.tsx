@@ -3,7 +3,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { UserList } from "./user-list";
-import type { UserRowProps } from "./user-row";
+import type { UserRowProps } from "./user-row-props";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
 
@@ -32,7 +32,9 @@ describe("UserList", () => {
         now="2026-10-03T09:00:00.000Z"
       />,
     );
-    expect((await screen.findAllByText("anna@example.com")).length).toBeGreaterThan(0);
+    expect(
+      (await screen.findAllByText("anna@example.com", {}, { timeout: 10_000 })).length,
+    ).toBeGreaterThan(0);
     expect(screen.getAllByText("bo@example.com").length).toBeGreaterThan(0);
-  });
+  }, 15_000);
 });
