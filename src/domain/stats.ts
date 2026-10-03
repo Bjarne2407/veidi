@@ -316,12 +316,19 @@ export function coverage(
   };
 }
 
-// Days in a row with practice, up to today; today not practised yet doesn't break it.
+// Decision P5: a day earns its petal from 3 minutes of practice.
+export const PETAL_MS = 3 * MINUTE_MS;
+
+export function hasPetal(day: ProgressState["days"][string] | undefined): boolean {
+  return (day?.practiceMs ?? 0) >= PETAL_MS;
+}
+
+// Days in a row with a petal, up to today; today without one yet doesn't break it.
 export function streak(progress: ProgressState, nowMs: number, offsetMin: number): number {
   const today = dayKey(nowMs, offsetMin);
-  let key = progress.days[today]?.practiceMs ? today : addDaysKey(today, -1);
+  let key = hasPetal(progress.days[today]) ? today : addDaysKey(today, -1);
   let n = 0;
-  while (progress.days[key]?.practiceMs) {
+  while (hasPetal(progress.days[key])) {
     n++;
     key = addDaysKey(key, -1);
   }

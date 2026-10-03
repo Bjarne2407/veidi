@@ -24,12 +24,14 @@ const MINUTE_MS = 60_000;
 const NOON = new Date(2026, 8, 15, 12).getTime();
 const BASE = { id: "e", at: 0, offsetMin: 0 };
 
-// A finished session: one lesson introduced, 2 answers, 3 minutes of time, practised today.
-function finished(): SessionController {
+// A finished session: one lesson introduced, 2 answers, `sessionMs` of time in this session,
+// `dayMs` practised today in all (the earlier sessions' time included).
+function finishedWith(dayMs: number, sessionMs: number): SessionController {
   const now = Date.now();
+  const offsetMin = deviceOffsetMin(now);
   const state = {
     ...emptyState(),
-    days: { [dayKey(now, deviceOffsetMin(now))]: { practiceMs: 3 * MINUTE_MS, fresh: 0 } },
+    days: { [dayKey(now, offsetMin)]: { practiceMs: dayMs, fresh: 0 } },
   };
   const answer: ProgressEvent = {
     ...BASE,
@@ -39,9 +41,11 @@ function finished(): SessionController {
   };
   const time: ProgressEvent = {
     ...BASE,
+    at: now,
+    offsetMin,
     kind: "time",
     ref: "session",
-    data: { ms: 3 * MINUTE_MS },
+    data: { ms: sessionMs },
   };
   return {
     current: () => null,
@@ -51,9 +55,12 @@ function finished(): SessionController {
   } as unknown as SessionController;
 }
 
+const finished = () => finishedWith(3 * MINUTE_MS, 3 * MINUTE_MS);
+
 const progress = { state: emptyState(), isLoaded: true, record: vi.fn() } as unknown as UseProgress;
 
 beforeEach(() => {
+  vi.mocked(createSessionController).mockReset();
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(NOON);
   vi.mocked(createSessionController).mockImplementation(finished);
@@ -128,5 +135,47 @@ describe("session summary", () => {
     const second = vi.mocked(createSessionController).mock.calls[1]?.[0];
     expect(second?.progress).toBe(ended.progress());
     expect(second?.minutes).toBe(10);
+  });
+});
+
+describe("the petal on the summary", () => {
+  it("shows no flight and no bloom in a second round on a day that already has its petal", () => {
+    vi.mocked(createSessionController)
+      .mockImplementationOnce(() => finishedWith(3 * MINUTE_MS, 3 * MINUTE_MS))
+      .mockImplementationOnce(() => finishedWith(5 * MINUTE_MS, 2 * MINUTE_MS));
+    setup(false);
+    toSummary();
+    expect(document.querySelector("[data-bloom]")).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Keep going/ }));
+    toSummary();
+    expect(screen.getByRole("heading", { name: "Homseni!" })).toBeTruthy();
+    expect(document.querySelector("[data-flyer]")).toBeNull();
+    expect(document.querySelector("[data-bloom]")).toBeNull();
+  });
+
+  it.each([
+    [MINUTE_MS, "2 more minutes for today's petal."],
+    [30_000, "3 more minutes for today's petal."],
+    [150_000, "1 more minute for today's petal."],
+  ])("after a first session of %i ms says: %s", (ms, note) => {
+    vi.mocked(createSessionController).mockImplementation(() => finishedWith(ms, ms));
+    setup(false);
+    toSummary();
+    expect(screen.getByText(note)).toBeTruthy();
+    expect(screen.getByText("0-day streak")).toBeTruthy();
+  });
+
+  it("blooms the petal in the second of two 2-minute sessions on one day", () => {
+    vi.mocked(createSessionController)
+      .mockImplementationOnce(() => finishedWith(2 * MINUTE_MS, 2 * MINUTE_MS))
+      .mockImplementationOnce(() => finishedWith(4 * MINUTE_MS, 2 * MINUTE_MS));
+    setup(false);
+    toSummary();
+    expect(screen.getByText("1 more minute for today's petal.")).toBeTruthy();
+    expect(document.querySelector("[data-bloom]")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Keep going/ }));
+    toSummary();
+    expect(document.querySelector("[data-bloom]")).not.toBeNull();
+    expect(screen.getByText("1-day streak")).toBeTruthy();
   });
 });

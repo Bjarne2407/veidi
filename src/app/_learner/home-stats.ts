@@ -1,6 +1,7 @@
 import type { Content } from "@/contracts/content";
 import type { ProgressState } from "@/contracts/progress";
 import { addDaysKey, dayKey, dayNumber } from "@/domain/days";
+import { hasPetal } from "@/domain/stats";
 
 const DAYS_A_WEEK = 7;
 // 1970-01-01 was a Thursday: (day number + 3) % 7 counts from Monday = 0.
@@ -27,13 +28,13 @@ export function dueCount(
   }).length;
 }
 
-/** Days practised so far this calendar week (Monday first, 4 am rollover), 0 to 7. */
+/** Days with a petal (3 minutes of practice) so far this calendar week (Monday first, 4 am rollover), 0 to 7. */
 export function petalsThisWeek(progress: ProgressState, nowMs: number, offsetMin: number): number {
   const today = dayKey(nowMs, offsetMin);
   const sinceMonday = (dayNumber(today) + EPOCH_WEEKDAY_SHIFT) % DAYS_A_WEEK;
   let petals = 0;
   for (let i = 0; i <= sinceMonday; i++) {
-    if (progress.days[addDaysKey(today, -i)]?.practiceMs) petals++;
+    if (hasPetal(progress.days[addDaysKey(today, -i)])) petals++;
   }
   return petals;
 }

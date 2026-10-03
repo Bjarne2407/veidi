@@ -116,6 +116,18 @@ describe("simulate", () => {
       run.days.reduce((sum, d) => sum + d.minutes, 0),
       0,
     );
-    expect(run.days[1]?.minutes).toBeGreaterThanOrEqual(10);
+    // Slices are capped against an idle tab (P5), so a day's minutes stay within its
+    // session's wall clock: the first slice plus first to last slice end.
+    const firstAt = run.events[0]?.at ?? 0;
+    const day2 = run.events.filter(
+      (e) => e.kind === "time" && Math.round((e.at - firstAt) / 86_400_000) === 1,
+    );
+    const day2Ms = day2.reduce((sum, e) => sum + (e.kind === "time" ? e.data.ms : 0), 0);
+    const first = day2[0];
+    const last = day2.at(-1);
+    const wallMs = first?.kind === "time" && last ? last.at - first.at + first.data.ms : 0;
+    expect(run.days[1]?.minutes).toBe(Math.round(day2Ms / 6000) / 10);
+    expect(day2Ms).toBeGreaterThan(0);
+    expect(day2Ms).toBeLessThanOrEqual(wallMs);
   });
 });

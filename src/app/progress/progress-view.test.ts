@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { eventSchema, type ProgressEvent } from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
 import { emptyState, replay } from "@/domain/reducer";
+import { PETAL_MS } from "@/domain/stats";
 
 import { CONTENT } from "../_learner/content";
 import { progressView } from "./progress-view";
@@ -33,6 +34,12 @@ const withLesson = (events: ProgressEvent[]): ProgressState =>
   replay(
     [event({ kind: "lesson", ref: FIRST?.id, data: {} }, NOW - 2 * DAY_MS, 99), ...events],
     CONTENT,
+  );
+
+// One time event of `ms` on each of the given days ago, ids from `firstId` up so none collide.
+const practiceMs = (daysAgo: number[], ms: number, firstId: number): ProgressEvent[] =>
+  daysAgo.map((d, i) =>
+    event({ kind: "time", ref: "session", data: { ms } }, NOW - d * DAY_MS, firstId + i),
   );
 
 describe("progressView", () => {
@@ -82,6 +89,24 @@ describe("progressView", () => {
     expect(view.streak.longest).toBe(3);
     expect(view.streak.petalsThisWeek).toBe(3);
     expect(view.minutesThisWeek).toBe(12);
+  });
+
+  it("counts a day toward the week and the longest run only from exactly 3 minutes", () => {
+    // Today 1 minute, yesterday 179,999 ms, two days ago exactly 3 minutes.
+    const state = withLesson([
+      ...practiceMs([0], MINUTE_MS, 50),
+      ...practiceMs([1], PETAL_MS - 1, 51),
+      ...practiceMs([2], PETAL_MS, 52),
+    ]);
+    // All three days reached the state, so the threshold is what drops two of them.
+    expect(
+      Object.values(state.days)
+        .map((d) => d.practiceMs)
+        .sort((a, b) => a - b),
+    ).toEqual([MINUTE_MS, PETAL_MS - 1, PETAL_MS]);
+    const { streak } = progressView(CONTENT, state, NOW, 0);
+    expect(streak.longest).toBe(1);
+    expect(streak.weeks.at(-1)?.petals).toBe(1);
   });
 
   it("labels the last four weeks by their Monday, the current one 'This week'", () => {

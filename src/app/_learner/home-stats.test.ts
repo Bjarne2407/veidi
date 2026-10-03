@@ -9,6 +9,7 @@ import {
   PLANNER_CONTENT,
   progress,
 } from "@/domain/__fixtures__/planner-content";
+import { PETAL_MS } from "@/domain/stats";
 
 import { dueCount, petalsThisWeek } from "./home-stats";
 
@@ -40,16 +41,27 @@ describe("dueCount", () => {
 
 describe("petalsThisWeek", () => {
   // NOW is Wednesday 2026-09-30, so the week runs from Monday the 28th.
-  it("counts practised days from Monday to today, not last week's", () => {
+  it("counts days with a petal from Monday to today, not last week's", () => {
     const state = progress({
       days: {
-        "2026-09-27": day({ practiceMs: 1 }),
-        "2026-09-28": day({ practiceMs: 1 }),
+        "2026-09-27": day({ practiceMs: PETAL_MS }),
+        "2026-09-28": day({ practiceMs: PETAL_MS }),
         "2026-09-29": day({ practiceMs: 0 }),
-        "2026-09-30": day({ practiceMs: 1 }),
+        "2026-09-30": day({ practiceMs: PETAL_MS }),
       },
     });
     expect(petalsThisWeek(state, NOW, OFFSET)).toBe(2);
+  });
+
+  it("gives a petal from exactly 3 minutes, not from 1 minute or 179,999 ms", () => {
+    const state = progress({
+      days: {
+        "2026-09-28": day({ practiceMs: 60_000 }),
+        "2026-09-29": day({ practiceMs: PETAL_MS - 1 }),
+        "2026-09-30": day({ practiceMs: PETAL_MS }),
+      },
+    });
+    expect(petalsThisWeek(state, NOW, OFFSET)).toBe(1);
   });
 
   it("is zero for a new week with nothing yet", () => {
@@ -61,7 +73,7 @@ describe("petalsThisWeek", () => {
     const days = Object.fromEntries(
       ["09-28", "09-29", "09-30", "10-01", "10-02", "10-03", "10-04"].map((d) => [
         `2026-${d}`,
-        day({ practiceMs: 1 }),
+        day({ practiceMs: PETAL_MS }),
       ]),
     );
     expect(petalsThisWeek(progress({ days }), sunday, OFFSET)).toBe(7);

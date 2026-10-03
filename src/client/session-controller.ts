@@ -11,10 +11,14 @@
 //
 // Time: practice time is logged as `time` events in slices. A slice runs from
 // the previous mark (session start, or the last advance) to the moment the
-// learner moves on, so slices tile the session with no gap and no overlap and
-// their sum is the elapsed time up to the last advance. Zero-length slices are
-// skipped (the contract needs ms > 0). `end()` flushes the open slice when the
-// learner quits early.
+// learner moves on, so slices never overlap. Each slice is capped by the kind
+// of activity it closes (a card 60 s, anything longer 180 s), so their sum is
+// the practised time, not the elapsed time: an idle tab must not count as
+// practice (decision P5, 2026-10-02). The mark still moves to the move itself,
+// so the capped-off idle time is dropped, not carried into the next slice. The
+// session budget keeps the wall clock. Zero-length slices are skipped (the
+// contract needs ms > 0). `end()` flushes the open slice when the learner
+// quits early.
 import type { Kannel } from "@/client/sound";
 import type {
   Activity,
@@ -94,6 +98,15 @@ function itemIndex(content: Content): Map<string, Item> {
   return items;
 }
 
+const CARD_SLICE_CAP_MS = 60_000;
+const LONG_SLICE_CAP_MS = 180_000;
+const SLICE_CAP_MS: Record<Activity["kind"], number> = {
+  card: CARD_SLICE_CAP_MS,
+  lesson: LONG_SLICE_CAP_MS,
+  sound: LONG_SLICE_CAP_MS,
+  dialogue: LONG_SLICE_CAP_MS,
+};
+
 const topicOf = (item: Item): string | null => item.tags.find((t) => t.startsWith("t:")) ?? null;
 
 class Controller implements SessionController {
@@ -134,7 +147,10 @@ class Controller implements SessionController {
 
   private flushTime(): void {
     const at = this.o.now();
-    const ms = Math.round(at - this.sliceStartMs);
+    // this.act is still the activity being closed. Null should not happen
+    // before the end; fall back to the card cap, the stricter one.
+    const cap = this.act ? SLICE_CAP_MS[this.act.kind] : CARD_SLICE_CAP_MS;
+    const ms = Math.min(Math.round(at - this.sliceStartMs), cap);
     this.sliceStartMs = at;
     if (ms > 0) this.log({ kind: "time", ref: "session", data: { ms } });
   }
