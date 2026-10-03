@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import { type ReactNode, useRef, useState } from "react";
 
-import { AnswerBox } from "@/components/exercise/answer-box";
+import { AnswerBox, useFocusOnMount } from "@/components/exercise/answer-box";
 import { type AnswerResult, AnswerResultSheet } from "@/components/exercise/answer-result-sheet";
 import { CheckBar } from "@/components/exercise/check-bar";
 import { PromptPanel } from "@/components/exercise/prompt-panel";
@@ -30,6 +30,8 @@ interface TypingCardProps {
   compact?: boolean;
   /** Focus entered or left the answer box. */
   onFocusChange?: (focused: boolean) => void;
+  /** Focus the answer box on mount. */
+  autoFocus?: boolean;
 }
 
 /** Keyed by the caller with the item id, so state starts fresh for each item. */
@@ -43,6 +45,7 @@ export function TypingCard({
   onFeedback,
   compact = false,
   onFocusChange,
+  autoFocus,
 }: TypingCardProps) {
   const [value, setValue] = useState(initialValue);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -52,6 +55,8 @@ export function TypingCard({
   // Locked from the first check, so a second Enter or tap before `result` arrives is ignored.
   const locked = checked || submitted;
   const empty = value.trim() === "";
+
+  useFocusOnMount(inputRef, autoFocus);
 
   const act = () => {
     if (checked) onContinue();

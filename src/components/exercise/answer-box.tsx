@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import type { RefObject } from "react";
+import { type RefObject, useEffect } from "react";
 
 import { useReducedMotion } from "@/components/kit/use-reduced-motion";
 
@@ -20,6 +20,13 @@ interface AnswerBoxProps {
   compact?: boolean;
   /** Focus entered or left the field. */
   onFocusChange?: (focused: boolean) => void;
+}
+
+/** The field opens ready to type. Pass `false` to leave focus alone. */
+export function useFocusOnMount(ref: RefObject<HTMLElement | null>, enabled: boolean | undefined) {
+  useEffect(() => {
+    if (enabled !== false) ref.current?.focus({ preventScroll: true });
+  }, [ref, enabled]);
 }
 
 const BORDER = {
@@ -59,6 +66,8 @@ export function AnswerBox({
         aria-label={label}
         autoComplete="off"
         autoCapitalize="off"
+        autoCorrect="off"
+        enterKeyHint="done"
         spellCheck={false}
         onFocus={() => {
           onFocusChange?.(true);
@@ -70,7 +79,9 @@ export function AnswerBox({
           onChange(e.target.value);
         }}
         onKeyDown={(e) => {
-          if (e.key !== "Enter") return;
+          // An Enter that commits an IME composition is not a check. Safari reports it with keyCode 229 after compositionend.
+          // eslint-disable-next-line @typescript-eslint/no-deprecated -- keyCode 229 is the only signal Safari gives
+          if (e.key !== "Enter" || e.nativeEvent.isComposing || e.keyCode === 229) return;
           e.preventDefault();
           onEnter();
         }}

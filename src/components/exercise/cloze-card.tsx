@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 
+import { useFocusOnMount } from "@/components/exercise/answer-box";
 import { type AnswerResult, AnswerResultSheet } from "@/components/exercise/answer-result-sheet";
 import { CheckBar } from "@/components/exercise/check-bar";
 import { GapInput } from "@/components/exercise/gap-input";
@@ -48,6 +49,7 @@ export function ClozeCard({
   // Locked from the first check, so a second Enter or tap before `result` arrives is ignored.
   const locked = checked || submitted;
   const empty = value.trim() === "";
+  useFocusOnMount(inputRef, true);
 
   const act = () => {
     if (checked) onContinue();

@@ -197,4 +197,26 @@ describe("typing card", () => {
     expect(notPrevented).toBe(false);
     expect(document.activeElement).toBe(box());
   });
+
+  it("focuses the field on mount", () => {
+    setup();
+    expect(document.activeElement).toBe(box());
+  });
+
+  it("sets the keyboard hints on the field", () => {
+    setup();
+    expect(box().getAttribute("enterkeyhint")).toBe("done");
+    expect(box().getAttribute("autocorrect")).toBe("off");
+    expect(box().getAttribute("autocapitalize")).toBe("off");
+  });
+
+  it("ignores Enter while composing and checks on Enter after it", () => {
+    const { onAnswer } = setup();
+    type("tere");
+    fireEvent.keyDown(box(), { key: "Enter", isComposing: true });
+    fireEvent.keyDown(box(), { key: "Enter", keyCode: 229 });
+    expect(onAnswer).not.toHaveBeenCalled();
+    fireEvent.keyDown(box(), { key: "Enter" });
+    expect(onAnswer).toHaveBeenCalledWith("tere");
+  });
 });
