@@ -67,13 +67,14 @@ words, so their clips exist), any other unit's content.
   its test; `src/components/exercise/__fixtures__/lesson.ts`;
   `src/components/exercise/lesson-intro-demo.tsx`.
 - `src/app/session/lesson-step.tsx`, `session-step.tsx`,
-  `session-end.tsx`, `lesson-cards.content.test.ts`,
+  `session-end.tsx`, `lesson-cards.content.test.ts`, a new
+  `first-session.content.test.ts` (step 1),
   `lesson-intro.fixtures.ts`; new files in `src/app/session/` for the
   group screen and the "You can now say" screen, with their tests; the
   session tests in that folder only where they pass or look for these
   screens.
-- `src/client/session-controller.ts` and its tests (only step 3's one
-  method).
+- `src/client/session-controller.ts` and its tests (only step 3:
+  `markShown()` and the cap of a slice with a group screen).
 - `src/app/dev/screens/page.tsx` and `page.test.tsx` (new states).
 - In `e2e/`: `session.ts`, `lesson-intro.test.ts`, and other files only
   on the lines that walk through a lesson.
@@ -100,8 +101,11 @@ words, so their clips exist), any other unit's content.
    no `sound`, and that `u01-3`'s pairs are the five that were
    `u01-1`'s; `lesson-cards.content.test.ts` passes with its 3-to-8
    rule unchanged; `e2e/lesson-intro.test.ts` expects "1 of 4" and four
-   screens; a planner test that a first session on the real content
-   plans no sound drill after `u01-1`.
+   screens; `src/app/session/first-session.content.test.ts` (app code
+   may import the real content and the domain, domain tests may not)
+   runs `newSession` and `planNext` on `CONTENT` with an empty progress,
+   applies the lesson event for `u01-1` and shows that the next activity
+   is a card, not a sound drill.
 
 2. Groups. `phrase-groups.ts` exports one pure function from a lesson
    to its groups of live items. `lessonCards` ends with the first group
@@ -119,12 +123,16 @@ words, so their clips exist), any other unit's content.
    shows the card. The first group counts as shown when the intro ran in
    this round. The controller gets `markShown()`, which resets
    `shownAtMs`, and the card calls it when it appears, so the answer's
-   `ms` does not include the group's screen; the time slice is not
-   touched → verify: session tests on the real lesson 1: intro, 4 cards,
+   `ms` does not include the group's screen. The time slice of a card
+   that showed a group's screen is capped like a lesson's (plan 49's
+   `LONG_SLICE_CAP_MS`), because reading and hearing four phrases and
+   then answering can pass a minute → verify: session tests on the real lesson 1: intro, 4 cards,
    group 2, 4 cards, group 3, 3 cards; a round that starts with
    never-answered cards of a lesson from an earlier session shows their
-   group first; a card answered before never triggers a group; a
-   controller test that `ms` counts from `markShown()`.
+   group first; a card answered before never triggers a group;
+   controller tests that `ms` counts from `markShown()` and that a card
+   slice with a group screen is capped at the long cap, one without at
+   the card cap.
 
 4. "You can now say". After the shadowing lines and before the summary,
    one screen per lesson introduced in this session with at least one

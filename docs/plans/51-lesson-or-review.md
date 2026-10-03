@@ -39,7 +39,9 @@ To confirm in the mockup session:
   and ends there, whatever the minutes picker says. The picker sets the
   length of a review.
 - A review session never starts a lesson. With nothing due it is the
-  leftovers (plan 48: weak-spot cards, one sound drill) and then ends.
+  leftovers (plan 48: weak-spot cards, with at most one sound drill
+  between them) and then ends; with no leftovers either it has nothing
+  to show, so home must not offer it.
 - With no lesson available (the unit gate, the load check) home shows
   only the review, and the other way round.
 - What home says when neither is there.

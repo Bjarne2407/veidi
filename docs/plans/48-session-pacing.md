@@ -74,10 +74,17 @@ and 50), the home screen, any copy.
 
 ## Steps
 
-1. The first-day fixture. A new fixture in `src/domain/__fixtures__/`
-   builds the day the goal describes with the real controller: a guest
-   on a 10-minute session takes `u01-1`, answers every card right in 3
-   to 5 seconds, keeps going twice. No planner change yet → verify: a
+1. The first-day fixture. Domain code may import only `domain` and
+   `contracts` (`eslint.config.mjs`), so neither the controller nor the
+   real content: a new fixture in `src/domain/__fixtures__/` builds
+   content shaped like unit 1 in the style of `planner-content.ts`
+   (three lessons of 11 to 13 items, sound notes with pairs on the first
+   two) and a loop that does what `SessionController` does on each move:
+   `planNext`, then `apply` of the answer, sound, lesson and time events
+   it would record, with an injected clock. The day the goal describes:
+   a 10-minute session takes the first lesson, every card is answered
+   right in 3 to 5 seconds, then "keep going" twice (a fresh
+   `newSession` from the state reached). No planner change yet → verify: a
    new `planner-first-day.test.ts` pins today's behaviour as the
    baseline (the second showing of lesson 1 is its 11 cards in lesson
    order; with the contract PR on main its first showing is `tiles` and
@@ -85,15 +92,22 @@ and 50), the home screen, any copy.
    drill) and the test's name says it is the baseline that steps 2 to 4
    change.
 
-2. The second showing is mixed. Among learning and relearning cards that
-   are due now, a card never answered (`reps` 0) keeps the lesson's
-   order; cards answered before come in an order hashed from the card id
-   and its `reps` (`hashish`, no clock, no randomness), and one whose
-   topic differs from `session.lastTopic` goes first when there is one.
-   A card that is due now is never held back behind one that is not →
-   verify: on the fixture the second showing of lesson 1 is not the
-   lesson's order, holds the same 11 ids, and is the same order on every
-   run; a test that first showings stay in lesson order.
+2. The second showing is mixed. On the fixture the second showing does
+   not come through "due now": the cards are 10 minutes out, and the
+   learn-ahead pick (`soon`, due within `LEARN_AHEAD_MS`) takes them in
+   due order, which is the lesson's order. So the rule covers both picks.
+   Among learning and relearning cards that are due now, and again among
+   those due within `LEARN_AHEAD_MS`: a card never answered (`reps` 0)
+   keeps the lesson's order; cards answered before come in an order
+   hashed from the card id and its `reps` (`hashish`, no clock, no
+   randomness), and one whose topic differs from `session.lastTopic`
+   goes first when there is one. A card due now still always comes
+   before one that is only due soon → verify: on the fixture the second
+   showing of the first lesson goes through the learn-ahead pick (the
+   test asserts that no card of it was due yet), is not the lesson's
+   order, holds the same 11 ids, and is the same order on every run; a
+   test with several cards answered before and due now, also mixed; a
+   test that first showings stay in lesson order.
 
 3. Never twice in a row through learn-ahead. `Session` gets `lastId`,
    set by the planner on the session it returns with a card. The
@@ -107,12 +121,15 @@ and 50), the home screen, any copy.
    one tag (`soundDone.size >= 1`) gets no further drill, from the note
    rule or from the extras. `planExtra` no longer falls back to a drill
    when there is no weak-spot card: it returns no activity and the
-   session ends. The drill on every sixth extra round stays, while none
-   was drilled → verify: on the fixture no session has more than one
-   drill; a session with nothing due, no lesson and no weak-spot card
-   gets one drill and then `activity: null`; `planner-extra.test.ts` and
-   `planner-sound-note.test.ts` updated, each changed expectation named
-   in the PR body.
+   session ends (P4: none as a filler). The drill on every sixth extra
+   round stays, while none was drilled; it only comes between weak-spot
+   cards, never in place of a missing one → verify: on the fixture no
+   session has more than one drill; a session with nothing due, no
+   lesson and no weak-spot card gets `activity: null` at once and no
+   drill; `planner-extra.test.ts` and `planner-sound-note.test.ts`
+   updated, and the diff of the inline snapshot in
+   `planner-golden.test.ts`, each changed expectation named and
+   explained in the PR body (no `-u` refresh without that).
 
 5. A lesson a day in units 1 to 3. In `lessonStatus`, when the next
    lesson's unit is 3 or lower (`EARLY_UNITS`) and no lesson was started
@@ -124,7 +141,9 @@ and 50), the home screen, any copy.
    range reads "Opens after unit N" (the copy that exists) → verify:
    stats tests for the first lesson of a day in unit 2 with unit 1 not
    solid (`ok`), a second one the same day (`gate`), and unit 4 (`gate`
-   as before); `pnpm tsx scripts/simulate-learner.ts --summary` before
+   as before); `progress-view.test.ts`: unit 2 with a started lesson
+   and unit 1 not solid is `active`, a locked unit 3 reads "Opens after
+   unit 2", unit 4 is locked with the 70% hint as before; `pnpm tsx scripts/simulate-learner.ts --summary` before
    and after, both in the PR body: every profile that practises daily
    starts a lesson on each practised day until unit 3 is introduced, and
    the largest due backlog per profile is printed. If the 70% accuracy,
