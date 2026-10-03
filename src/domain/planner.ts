@@ -48,7 +48,7 @@ export interface Session {
   // Topic tag of the last item shown, so the next one can vary it.
   readonly lastTopic: string | null;
   // Leftover-time rounds planned so far (past the dialogue check); every 6th
-  // is a sound drill.
+  // is a sound drill while the session drilled none.
   readonly extraCount: number;
   // Sound tags drilled in this session.
   readonly soundDone: ReadonlySet<string>;
@@ -310,7 +310,8 @@ function weakSpotCard(
   return null;
 }
 
-// Time left over: a dialogue from a finished unit, then alternate weak-spot cards and a sound drill.
+// Time left over: a dialogue from a finished unit, then weak-spot cards, every
+// sixth round a sound drill if none was drilled; with no card, nothing (P4).
 function planExtra(
   content: Content,
   progress: ProgressState,
@@ -323,21 +324,18 @@ function planExtra(
   if (dialogue) return { activity: dialogue, session };
   const stats = tagStats(content, progress, nowMs, offsetMin);
   const next: Session = { ...session, extraCount: session.extraCount + 1 };
-  if (next.extraCount % SOUND_DRILL_EVERY === 0) {
-    const sound = soundDrillFor(content, progress, stats, session);
-    if (sound) return { activity: sound, session: next };
-  }
-  const activity =
-    weakSpotCard(all, stats, session, nowMs, offsetMin) ??
-    soundDrillFor(content, progress, stats, session);
-  return { activity, session: next };
+  const card = weakSpotCard(all, stats, session, nowMs, offsetMin);
+  const sound =
+    card && !session.soundDone.size && next.extraCount % SOUND_DRILL_EVERY === 0
+      ? soundDrillFor(content, progress, stats)
+      : null;
+  return { activity: sound ?? card, session: next };
 }
 
 // Blocked.md "09 sound drill placement": the lesson just introduced has a
-// sound note, so the next activity drills one of its sounds. Not once one of
-// them is drilled (a tag is drilled once per session, whichever lesson or
-// leftover round did it) or the lesson's cards have started, so a re-plan
-// never puts it mid-lesson. Its other sounds are left to the leftover drills.
+// sound note, so the next activity drills one of its sounds. Not once the
+// session drilled any sound (one drill per session, plan 48) or the lesson's
+// cards have started, so a re-plan never puts it mid-lesson.
 function soundAfterNote(
   content: Content,
   progress: ProgressState,
@@ -348,17 +346,9 @@ function soundAfterNote(
   const id = session.lessons.at(-1);
   const lesson = content.units.flatMap((unit) => unit.lessons).find((l) => l.id === id);
   const tags = new Set(lesson?.sound?.pairs?.map((p) => p.tag));
-  const started =
-    [...tags].some((t) => session.soundDone.has(t)) ||
-    (lesson?.items.some((item) => session.seen.has(item.id)) ?? false);
-  if (!tags.size || started) return null;
-  return soundDrillFor(
-    content,
-    progress,
-    tagStats(content, progress, nowMs, offsetMin),
-    session,
-    tags,
-  );
+  const started = lesson?.items.some((item) => session.seen.has(item.id)) ?? false;
+  if (!tags.size || session.soundDone.size > 0 || started) return null;
+  return soundDrillFor(content, progress, tagStats(content, progress, nowMs, offsetMin), tags);
 }
 
 // Sound pairs of the lessons introduced so far, optionally of one tag.
@@ -370,18 +360,17 @@ export function soundPairs(content: Content, progress: ProgressState, tag?: stri
     .filter((pair) => !tag || pair.tag === tag);
 }
 
-// A drill for the least accurate sound not drilled this session, optionally
-// among `only`, its pairs without repeated word pairs.
+// A drill for the least accurate sound, optionally among `only`, its pairs
+// without repeated word pairs. Callers ask only while the session drilled none.
 function soundDrillFor(
   content: Content,
   progress: ProgressState,
   stats: readonly TagStat[],
-  session: Session,
   only?: ReadonlySet<string>,
 ): SoundActivity | null {
   const accuracy = (t: string): number => stats.find((s) => s.tag === t)?.accuracy ?? 0;
   const tag = [...new Set(soundPairs(content, progress).map((p) => p.tag))]
-    .filter((t) => !session.soundDone.has(t) && (!only || only.has(t)))
+    .filter((t) => !only || only.has(t))
     .sort((a, b) => accuracy(a) - accuracy(b))[0];
   if (tag === undefined) return null;
   const key = (p: SoundPair): string => p.words.map((w) => w.et).join("|");

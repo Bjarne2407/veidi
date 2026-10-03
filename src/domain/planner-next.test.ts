@@ -193,7 +193,7 @@ describe("planNext", () => {
 
     it("ignores cards of removed items", () => {
       const state = finished({ "u01-gone": card({ dueAtMs: NOW }) });
-      expect(plan(state).activity).toMatchObject({ kind: "sound" });
+      expect(plan(state).activity).toBeNull();
     });
   });
 
@@ -201,9 +201,7 @@ describe("planNext", () => {
     expect(plan(finished({ "u02-kohv": learning(NOW + 20 * MIN) })).activity).toMatchObject(
       cardPick("u02-kohv"),
     );
-    expect(plan(finished({ "u02-kohv": learning(NOW + 21 * MIN) })).activity).toMatchObject({
-      kind: "sound",
-    });
+    expect(plan(finished({ "u02-kohv": learning(NOW + 21 * MIN) })).activity).toBeNull();
   });
 
   it("never mutates its inputs", () => {

@@ -126,7 +126,7 @@ describe("one new lesson per timed session", () => {
     expect(dump.at(-1)!.at + PACE_INTRO_MS - PACE_START).toBe(3.6 * MIN);
   });
 
-  it("re-runs the 2026-10-01 guest's pace: one lesson, its cards twice, then extras", () => {
+  it("re-runs the 2026-10-01 guest's pace: one lesson, its cards twice, then the next", () => {
     const { lines } = runSession(paceEventMaker(), fresh(10));
     const tiles = U01_1.map((id) => `card ${id} tiles`);
     // The second showing, mixed (plan 48): hashed from id and reps.
@@ -147,19 +147,21 @@ describe("one new lesson per timed session", () => {
     ].map((id) => `card ${id} produce`);
     // The sound note is followed by a drill on one of its sounds. Where the
     // dump took u01-2 after the cards, they come round again (learn-ahead),
-    // typed after one correct tile answer and in a mixed order, then the
-    // extras: the lesson's other sound.
+    // typed after one correct tile answer and in a mixed order. No extras are
+    // left (no drill as a filler, plan 48), so the next lesson follows.
     expect(lines.slice(0, 29).map((l) => l.replace(/^\+\d+s /, ""))).toEqual([
       "lesson u01-1",
       "sound s:o-tilde",
       ...tiles,
       ...typed,
-      "sound s:umlaut",
+      "lesson u01-2",
     ]);
     expect(lines[1]).toBe("+47s sound s:o-tilde");
     expect(lines[15]).toBe("+116s card c01-1-02 produce");
     // The next lesson comes only once nothing else is left.
-    expect(lines[29]).toBe("+186s lesson u01-2");
+    expect(lines[28]).toBe("+156s lesson u01-2");
+    // Its sound note gets no drill: the session had its one.
+    expect(lines[29]).toBe("+203s card c01-2-01 tiles");
   });
 
   it("gives an open session the next lesson as soon as nothing is due", () => {
@@ -172,13 +174,13 @@ describe("one new lesson per timed session", () => {
     ]);
   });
 
-  it("lets a fresh keep-going round start the next lesson while extras are left", () => {
-    // Stopped after u01-1, its sound drill and its cards twice, with a sound drill still to come.
+  it("starts the next lesson once nothing is left, in the session or a keep-going round", () => {
+    // Stopped after u01-1, its sound drill and its cards twice: no drill is left as a filler.
     const { end } = runSession(paceEventMaker(), fresh(10), 28);
     expect(end.session.lessons).toEqual(["u01-1"]);
     expect(plan(end.state, end.session, end.nowMs).activity).toMatchObject({
-      kind: "sound",
-      tag: "s:umlaut",
+      kind: "lesson",
+      lesson: { id: "u01-2" },
     });
     const keepGoing = newSession(end.nowMs, 10);
     expect(plan(end.state, keepGoing, end.nowMs).activity).toMatchObject({

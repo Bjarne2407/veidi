@@ -1,15 +1,24 @@
-// Plan 48 step 1: the first day of the goal as a planner fixture. A 10-minute
+// Plan 48: the first day of the goal as a planner fixture. A 10-minute
 // session from no progress, every card right in 3 to 5 s, then "keep going"
-// twice. This pins today's behaviour; steps 2 to 4 change it.
+// twice. Second showings are typed and mixed, learn-ahead never repeats the
+// card just shown, a session drills one sound at most and ends when nothing
+// is left.
 import { describe, expect, it } from "vitest";
 
 import { FIRST_DAY_ITEMS } from "@/domain/__fixtures__/first-day-content";
-import { createLearner, firstDay, type Move } from "@/domain/__fixtures__/first-day-learner";
+import {
+  createLearner,
+  FIRST_DAY_START,
+  firstDay,
+  type Move,
+} from "@/domain/__fixtures__/first-day-learner";
 
 const cards = (moves: readonly Move[]): Move[] => moves.filter((m) => m.kind === "card");
 const drills = (moves: readonly Move[]): Move[] => moves.filter((m) => m.kind === "sound");
 
-describe("the first day, baseline that plan 48 steps 2 to 4 change", () => {
+const MIN = 60_000;
+
+describe("the first day: typed second showings in a mixed order, no card twice through learn-ahead, one drill per session, ends when nothing is left", () => {
   const learner = createLearner();
   const runs = firstDay(learner);
   const [first] = runs;
@@ -38,9 +47,26 @@ describe("the first day, baseline that plan 48 steps 2 to 4 change", () => {
     expect(secondShowing.every((m) => m.wasDue === false)).toBe(true);
   });
 
-  it("drills more than one sound in a session, and the last round is only drills", () => {
-    expect(runs.map((r) => drills(r.moves).length)).toEqual([4, 4, 4]);
-    expect(runs[2]?.moves.every((m) => m.kind === "sound")).toBe(true);
+  it("never shows a card twice in a row through learn-ahead", () => {
+    for (const { moves } of runs) {
+      const repeats = moves.filter(
+        (m, n) => m.kind === "card" && m.wasDue === false && moves[n - 1]?.ref === m.ref,
+      );
+      expect(repeats).toEqual([]);
+    }
+  });
+
+  it("drills one sound at most per session, so lesson 2's note gets no drill", () => {
+    expect(runs.map((r) => drills(r.moves).length)).toEqual([1, 0, 0]);
+    const lesson2 = first?.moves.findIndex((m) => m.ref === "u01-2") ?? -1;
+    expect(first?.moves[lesson2 + 1]).toMatchObject({ kind: "card", ref: "u01-2-01" });
+  });
+
+  it("ends each session when nothing is left, before its 10 minutes", () => {
+    expect(runs.map((r) => (r.endMs - r.startMs) / 1000)).toEqual([295, 212, 0]);
+    expect(runs.every((r) => r.endMs - r.startMs < 10 * MIN)).toBe(true);
+    // The third round has nothing to offer: no filler drill, it ends at once.
+    expect(runs[2]).toMatchObject({ startMs: FIRST_DAY_START + 527_000, moves: [] });
   });
 
   it("introduces all of unit 1 on the first day", () => {
