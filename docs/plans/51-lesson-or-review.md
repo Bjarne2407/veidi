@@ -127,14 +127,18 @@ summary's look, the admin.
   `src/app/session/shadow-lines.test.ts`,
   `src/app/session/session-steps.test.tsx`, and any other caller
   `grep -rn "newSession(" src scripts` lists.
+- `src/app/session/session-end.tsx`,
+  `src/app/session/session-summary-screen.tsx` and
+  `src/components/summary/session-summary.tsx` with their tests, only
+  for an optional `onKeepGoing` that hides "Keep going" when absent.
 - `src/app/dev/screens/page.tsx`, `src/app/dev/screens/home.tsx`,
   `src/app/dev/screens/page.test.tsx` (new states).
 - `e2e/session.ts`, a new `e2e/lesson-or-review.test.ts`, and other
   files in `e2e/` only on the lines that press home's start button.
 
 Off limits: everything else. By name: `src/contracts/**`,
-`content/**`, `src/app/globals.css` (no new token), the summary
-components, `src/components/home/first-visit.tsx` (its Start stays).
+`content/**`, `src/app/globals.css` (no new token), the summary's
+look, `src/components/home/first-visit.tsx` (its Start stays).
 The app keeps its self-hosted font; nothing from the mockup's `<head>`
 is ported (L6).
 
@@ -217,8 +221,8 @@ is ported (L6).
    that moves the card's schedule, that their time slices count for the
    day's `practiceMs` (which the petal reads, plan 49), and that a
    `practice` run holds exactly the lesson's cards once each and is not
-   sorted by mode; for "keep going" in the three
-   cases, for the meter of each kind, and that the top bar shows "New
+   sorted by mode; for "keep going" in the three cases, the third with
+   no `onKeepGoing` passed and no "Keep going" button on the summary; for the meter of each kind, and that the top bar shows "New
    lesson" and "Review"; `session-loop.test.tsx`: a `lesson` round ends
    with the summary after the lesson's cards.
 
