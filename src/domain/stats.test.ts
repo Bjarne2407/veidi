@@ -16,8 +16,10 @@ import {
   coverage,
   dailyCapacity,
   dueForecast,
+  hasPetal,
   leeches,
   lessonStatus,
+  PETAL_MS,
   runway,
   secPerReview,
   streak,
@@ -136,7 +138,7 @@ describe("dailyCapacity", () => {
 });
 
 describe("streak", () => {
-  const practised = day({ practiceMs: MIN });
+  const practised = day({ practiceMs: PETAL_MS });
 
   it("counts practised days in a row up to today", () => {
     const days = { "2026-09-30": practised, "2026-09-29": practised, "2026-09-27": practised };
@@ -151,6 +153,30 @@ describe("streak", () => {
   it("ignores days with no practice time", () => {
     const days = { "2026-09-30": day({ fresh: 3 }), "2026-09-29": practised };
     expect(streak(progress({ days }), NOW, OFFSET)).toBe(1);
+  });
+
+  it("keeps the streak while today is at 2 min 59 s, and breaks it once that day is yesterday", () => {
+    const short = day({ practiceMs: PETAL_MS - 1000 });
+    const days = { "2026-09-30": short, "2026-09-29": practised };
+    expect(hasPetal(short)).toBe(false);
+    expect(streak(progress({ days }), NOW, OFFSET)).toBe(1);
+    const missed = { "2026-09-29": short, "2026-09-28": practised };
+    expect(streak(progress({ days: missed }), NOW, OFFSET)).toBe(0);
+  });
+
+  it("counts a day at exactly 3 minutes", () => {
+    const days = { "2026-09-30": day({ practiceMs: 180_000 }) };
+    expect(hasPetal(days["2026-09-30"])).toBe(true);
+    expect(streak(progress({ days }), NOW, OFFSET)).toBe(1);
+  });
+
+  it("counts a day whose two 2-minute sessions add up to 4 minutes", () => {
+    const days = { "2026-09-30": day({ practiceMs: 2 * 2 * MIN }) };
+    expect(streak(progress({ days }), NOW, OFFSET)).toBe(1);
+  });
+
+  it("has no petal on a missing day", () => {
+    expect(hasPetal(undefined)).toBe(false);
   });
 
   it("is zero with no practice", () => {
