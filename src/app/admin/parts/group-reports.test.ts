@@ -14,6 +14,7 @@ function report(over: Partial<AdminReport> & { createdAt: string }): AdminReport
     note: "",
     context: { path: "/", appVersion: "1" },
     resolvedAt: null,
+    reporter: { email: null, inviteLabel: null },
     ...over,
   };
 }

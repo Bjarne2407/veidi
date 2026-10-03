@@ -8,7 +8,14 @@ import {
   type ReportContext,
 } from "@/contracts/api";
 import { db } from "@/server/db/client";
-import { report } from "@/server/db/schema";
+import { invite, report, user } from "@/server/db/schema";
+
+export interface ReportReporter {
+  /** Null for a guest. */
+  email: string | null;
+  /** Label of the invite the reporter joined through; null without one. */
+  inviteLabel: string | null;
+}
 
 export interface AdminReport {
   id: string;
@@ -18,9 +25,12 @@ export interface AdminReport {
   context: ReportContext;
   createdAt: string;
   resolvedAt: string | null;
+  reporter: ReportReporter;
 }
 
-// Open reports first, newest first within open and within resolved.
+// Open reports first, newest first within open and within resolved. The reporter comes
+// from left joins in the same statement, so a report always lists (the user FK cascades,
+// the joins are only defensive).
 export async function listReports(): Promise<AdminReport[]> {
   const rows = await db
     .select({
@@ -31,11 +41,18 @@ export async function listReports(): Promise<AdminReport[]> {
       context: report.context,
       createdAt: report.createdAt,
       resolvedAt: report.resolvedAt,
+      email: sql<
+        string | null
+      >`case when coalesce(${user.isAnonymous}, false) then null else ${user.email} end`,
+      inviteLabel: invite.label,
     })
     .from(report)
+    .leftJoin(user, eq(user.id, report.userId))
+    .leftJoin(invite, eq(invite.code, user.inviteCode))
     .orderBy(sql`${report.resolvedAt} is not null`, desc(report.createdAt), report.id);
-  return rows.map((row) => ({
+  return rows.map(({ email, inviteLabel, ...row }) => ({
     ...row,
+    reporter: { email, inviteLabel },
     category: reportCategorySchema.parse(row.category),
     createdAt: row.createdAt.toISOString(),
     resolvedAt: row.resolvedAt?.toISOString() ?? null,
