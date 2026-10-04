@@ -2,7 +2,8 @@
 // mutates, so a session is a value: planNext returns the next one and the
 // controller records what was shown. "Today" and card dates are read at the
 // device's current offset (decision A15). Items marked removed count as absent.
-// A session is one of three kinds (P17, plan 51), none of them timed (P5).
+// A session is one of four kinds (P17, plan 51; the test, P19 and plan 57),
+// none of them timed (P5).
 import type { Activity, CardActivity, DialogueActivity, SoundActivity } from "@/contracts/activity";
 import type { Content, Item, Lesson, SoundPair } from "@/contracts/content";
 import type { AnswerMode } from "@/contracts/events";
@@ -17,6 +18,7 @@ import {
   unitStatus,
   weakest,
 } from "@/domain/stats";
+import { planTest, type TestKind, type TestQuestion } from "@/domain/unit-test";
 
 const MINUTE_MS = 60_000;
 // A learning card due within this long may be shown now.
@@ -27,17 +29,17 @@ const LESSON_BASE_MS = 60_000;
 const LESSON_ITEM_MS = 15_000;
 const REVIEWS_TO_VARY = 5;
 // Typed modes of a review card (P15); produce gets the rest, and the gap share without a gap.
-const CLOZE_SHARE = 0.4;
-const DICTATE_SHARE = 0.25;
+export const CLOZE_SHARE = 0.4;
+export const DICTATE_SHARE = 0.25;
 const SOUND_DRILL_EVERY = 6;
 const WEAK_TAGS = 3;
 // Cards this likely to be recalled are not worth an extra round.
 const EXTRA_MAX_RECALL = 0.97;
 
 // The next lesson and its cards; due learning and reviews; or one introduced
-// lesson's cards again.
+// lesson's cards again; or a unit test.
 export type SessionKind =
-  { kind: "lesson" } | { kind: "review" } | { kind: "practice"; lessonId: string };
+  { kind: "lesson" } | { kind: "review" } | { kind: "practice"; lessonId: string } | TestKind;
 
 export interface Session {
   readonly startMs: number;
@@ -61,6 +63,9 @@ export interface Session {
   readonly dialoguesDone: ReadonlySet<string>;
   // Lesson ids introduced in this session, in order.
   readonly lessons: readonly string[];
+  // A test only: its questions, set by its first plan (none when the test
+  // wasn't offered then).
+  readonly questions: readonly TestQuestion[] | null;
 }
 
 export interface Plan {
@@ -81,6 +86,7 @@ export function newSession(startMs: number, kind: SessionKind): Session {
     soundDone: new Set(),
     dialoguesDone: new Set(),
     lessons: [],
+    questions: null,
   };
 }
 
@@ -96,12 +102,8 @@ const liveItemsByContent = new WeakMap<Content, Map<string, Item>>();
 function liveItems(content: Content): Map<string, Item> {
   let items = liveItemsByContent.get(content);
   if (!items) {
-    items = new Map();
-    for (const unit of content.units) {
-      for (const lesson of unit.lessons) {
-        for (const item of lesson.items) if (!item.removed) items.set(item.id, item);
-      }
-    }
+    const all = content.units.flatMap((u) => u.lessons.flatMap((l) => l.items));
+    items = new Map(all.filter((item) => !item.removed).map((item) => [item.id, item] as const));
     liveItemsByContent.set(content, items);
   }
   return items;
@@ -177,7 +179,7 @@ export function planNext(
 ): Plan {
   const { kind } = session;
   if (kind.kind === "practice") return planPractice(content, progress, session, kind.lessonId);
-  const plan = kind.kind === "lesson" ? planLesson : planReview;
+  const plan = { lesson: planLesson, review: planReview, test: planTest }[kind.kind];
   return plan(content, progress, session, nowMs, offsetMin);
 }
 
@@ -277,7 +279,7 @@ function cardActivity(e: Entry, isExtra = false): CardActivity {
 
 // Deterministic per card and review count, so re-planning keeps the mode. FNV-1a,
 // then one mixing step so ids a digit apart (u01-w1:3, u01-w2:3) still spread.
-function hashish(s: string): number {
+export function hashish(s: string): number {
   let h = 2166136261;
   for (const ch of s) h = Math.imul(h ^ (ch.codePointAt(0) ?? 0), 16777619);
   return (Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0) / 4294967296;

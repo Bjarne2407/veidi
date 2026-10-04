@@ -72,6 +72,42 @@ describe("the session's kind from the URL", () => {
   });
 });
 
+describe("a test's kind from the URL", () => {
+  const test = (unit: string | null, mode: string | null): KindParams => ({
+    kind: "test",
+    lesson: null,
+    unit,
+    mode,
+  });
+
+  it("reads a gate test and a test-out of a unit", () => {
+    expect(sessionKindFrom(test("1", "gate"), at(UNIT_ONE))).toEqual({
+      kind: "test",
+      unit: 1,
+      mode: "gate",
+    });
+    expect(sessionKindFrom(test("12", "out"), at(FRESH))).toEqual({
+      kind: "test",
+      unit: 12,
+      mode: "out",
+    });
+  });
+
+  it("reads a test with a bad unit as no kind", () => {
+    for (const unit of [null, "", "0", "-1", "1.5", "01", "x", "100", "1e1"]) {
+      expect(sessionKindFrom(test(unit, "gate"), at(FRESH))).toEqual({ kind: "lesson" });
+      expect(sessionKindFrom(test(unit, "gate"), at(ALL_DONE))).toEqual({ kind: "review" });
+    }
+  });
+
+  it("reads a test with a bad or missing mode as no kind", () => {
+    for (const mode of [null, "", "quiz", "GATE"]) {
+      expect(sessionKindFrom(test("1", mode), at(FRESH))).toEqual({ kind: "lesson" });
+    }
+    expect(sessionKindFrom(params("test"), at(ALL_DONE))).toEqual({ kind: "review" });
+  });
+});
+
 describe("what keep going starts", () => {
   it("starts a lesson when one is available, even with cards due", () => {
     const due = { ...FRESH, cards: { "u01-w0": card({ dueAtMs: NOW }) } };

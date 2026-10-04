@@ -5,84 +5,25 @@ import { eventSchema } from "@/contracts/events";
 import { replay } from "@/domain/reducer";
 import { content as generated } from "@/generated/content";
 
-import {
-  earlyMissed,
-  type GapDay,
-  isStarved,
-  longestLessonGap,
-  profiles,
-  simulate,
-} from "./simulate-learner";
+import { profiles, simulate } from "./simulate-learner";
+import { longestFailRun } from "./simulate-learner-report";
 
-// A day with a new lesson, and n days without one, each with `left` lessons not started yet.
-const lessonDay = (left = 5): GapDay => ({ lessonsStarted: 1, lessonsRemaining: left });
-const quietDays = (n: number, left = 5): GapDay[] =>
-  Array.from({ length: n }, () => ({ lessonsStarted: 0, lessonsRemaining: left }));
-
-describe("longestLessonGap and isStarved", () => {
-  it("does not call seven days in a row without a new lesson starved", () => {
-    const days = [lessonDay(), ...quietDays(7), lessonDay(4)];
-    expect(longestLessonGap(days)).toBe(7);
-    expect(isStarved(days)).toBe(false);
-  });
-
-  it("calls eight days in a row without a new lesson starved", () => {
-    const days = [lessonDay(), ...quietDays(8), lessonDay(4)];
-    expect(longestLessonGap(days)).toBe(8);
-    expect(isStarved(days)).toBe(true);
-  });
-
-  it("counts a day with no due cards and a day off like any other day", () => {
-    const nothingDue = { due: 0, practised: true, lessonsStarted: 0, lessonsRemaining: 5 };
-    const dayOff = { due: 12, practised: false, lessonsStarted: 0, lessonsRemaining: 5 };
-    const days = [lessonDay(), ...quietDays(3), nothingDue, dayOff, ...quietDays(3), lessonDay(4)];
-    expect(longestLessonGap(days)).toBe(8);
-    expect(isStarved(days)).toBe(true);
-  });
-
-  it("does not count the days after the course's final lesson was started", () => {
-    const days = [lessonDay(1), ...quietDays(2, 1), lessonDay(0), ...quietDays(20, 0)];
-    expect(longestLessonGap(days)).toBe(2);
-    expect(isStarved(days)).toBe(false);
-  });
-
-  it("counts a run that reaches the last simulated day while lessons remain", () => {
-    const days = [lessonDay(), ...quietDays(2), lessonDay(4), ...quietDays(8, 4)];
-    expect(longestLessonGap(days)).toBe(8);
-    expect(isStarved(days)).toBe(true);
-  });
-
-  it("takes the longest of several runs", () => {
-    const days = [...quietDays(3), lessonDay(), ...quietDays(5), lessonDay(4), ...quietDays(1, 4)];
-    expect(longestLessonGap(days)).toBe(5);
-  });
-});
-
-describe("earlyMissed", () => {
-  it("counts practised days without a new lesson while early lessons remain", () => {
-    // 3 lessons in units 4 and on; the early ones are gone once 3 or fewer remain.
-    const day = (lessonsStarted: number, lessonsRemaining: number, practised = true) => ({
-      lessonsStarted,
-      lessonsRemaining,
-      practised,
-    });
-    const days = [day(1, 5), day(0, 5), day(0, 5, false), day(1, 4), day(1, 3), day(0, 3)];
-    expect(earlyMissed(days, 3)).toBe(1);
-  });
-});
+const content = contentSchema.parse(generated);
+const profileNamed = (name: string) => profiles().find((p) => p.name === name)!;
 
 describe("profiles", () => {
-  it("names 18 learners: three accuracies, three speeds, two schedules", () => {
+  it("names 18 steady learners, the eager one and the one who tests out", () => {
     const names = profiles().map((p) => p.name);
-    expect(new Set(names).size).toBe(18);
+    expect(new Set(names).size).toBe(20);
     expect(names).toContain("acc85-typical-daily");
     expect(names).toContain("acc70-slow-gaps");
+    expect(profileNamed("eager")).toMatchObject({ accuracy: 0.97, secPerAnswer: 5 });
+    expect(profileNamed("test-out")).toMatchObject({ accuracy: 0.97, secPerAnswer: 5 });
   });
 });
 
 describe("simulate", () => {
-  const content = contentSchema.parse(generated);
-  const profile = profiles().find((p) => p.name === "acc85-typical-daily")!;
+  const profile = profileNamed("acc85-typical-daily");
   const run = simulate(profile, content, 4);
 
   it("gives the same days and events when run again", () => {
@@ -129,5 +70,37 @@ describe("simulate", () => {
     expect(run.days[1]?.minutes).toBe(Math.round(day2Ms / 6000) / 10);
     expect(day2Ms).toBeGreaterThan(0);
     expect(day2Ms).toBeLessThanOrEqual(wallMs);
+  });
+});
+
+// Whole runs: about 2 s alone, slower when the suite runs files in parallel.
+describe("simulate with unit tests", { timeout: 30_000 }, () => {
+  it("lets the eager learner introduce every lesson within 7 days", () => {
+    const run = simulate(profileNamed("eager"), content, 7);
+    const lessons = content.units.flatMap((u) => u.lessons);
+    expect(Object.keys(run.state.lessons)).toHaveLength(lessons.length);
+    expect(run.days.find((d) => d.lessonsRemaining === 0)?.day).toBeLessThanOrEqual(7);
+    expect(run.attempts.every((a) => a.passed)).toBe(true);
+    expect(replay(run.events, content)).toEqual(run.state);
+  });
+
+  it("never lets an 85% daily learner fail one unit's test 3 times in a row", () => {
+    const names = profiles().filter((p) => p.accuracy === 0.85 && p.schedule === "daily");
+    expect(names).toHaveLength(3);
+    for (const profile of names) {
+      const run = simulate(profile, content);
+      expect(run.attempts.length).toBeGreaterThan(0);
+      expect(longestFailRun(run.attempts), profile.name).toBeLessThan(3);
+    }
+  });
+
+  it("tests out of every unit on day 1, logging test events and no answers", () => {
+    const run = simulate(profileNamed("test-out"), content, 2);
+    const day1 = run.events.filter((e) => e.at < run.events[0]!.at + 86_400_000 / 2);
+    expect(day1.filter((e) => e.kind === "test")).toHaveLength(content.units.length);
+    expect(day1.some((e) => e.kind === "answer" || e.kind === "lesson")).toBe(false);
+    expect(run.days[0]?.lessonsStarted).toBe(0);
+    for (const event of run.events) expect(eventSchema.parse(event)).toEqual(event);
+    expect(replay(run.events, content)).toEqual(run.state);
   });
 });

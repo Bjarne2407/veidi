@@ -24,6 +24,7 @@ import { lessonStatus } from "@/domain/stats";
 const FIRST_DAY_OFFSET = 180;
 const DIALOGUE_DONE = { "u01-dialogue": { day: "2026-09-25", score: 1, of: 1 } };
 const UNIT1_DONE = { "u01-1": "2026-09-20", "u01-2": "2026-09-21" };
+const UNIT1_PASSED = { "1": { lastDay: "2026-09-22", passed: true } };
 
 const cardRefs = (moves: readonly KindMove[]): string[] =>
   moves.filter((m) => m.kind === "card").map((m) => m.ref);
@@ -32,12 +33,13 @@ const cardRefs = (moves: readonly KindMove[]): string[] =>
 const aged = (days: number): CardState =>
   card({ lastReviewAtMs: NOW - days * DAY_MS, dueAtMs: NOW + 7 * DAY_MS });
 
-// Unit 1 introduced, its dialogue played, u02-1 open; `due` of its cards due now, the rest leftovers.
+// Unit 1 introduced, its dialogue played and its test passed, u02-1 open; `due`
+// of its cards due now, the rest leftovers.
 function unit1(due: readonly string[]): ProgressState {
   const cards = Object.fromEntries(
     UNIT1_ITEMS.map((id) => [id, due.includes(id) ? card({ dueAtMs: NOW }) : aged(9)]),
   );
-  return progress({ lessons: UNIT1_DONE, dialogues: DIALOGUE_DONE, cards });
+  return progress({ lessons: UNIT1_DONE, dialogues: DIALOGUE_DONE, cards, tests: UNIT1_PASSED });
 }
 
 const review = (state: ProgressState, startMs = NOW, content = PLANNER_CONTENT): KindRun =>

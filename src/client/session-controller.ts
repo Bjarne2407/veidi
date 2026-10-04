@@ -19,6 +19,11 @@
 // so the capped-off idle time is dropped, not carried into the next slice.
 // Zero-length slices are skipped (the contract needs ms > 0). `end()` flushes the open slice when the learner
 // quits early.
+//
+// A unit test (plan 57) grades each answer as any card. A gate test records it
+// as an answer event; a test-out records none, its cards don't exist yet. The
+// last answer records the `test` event with what was asked, almost and missed;
+// a test left before it records no `test` event, so it is no attempt (P19).
 import type { Kannel } from "@/client/sound";
 import type {
   Activity,
@@ -28,7 +33,13 @@ import type {
   SoundActivity,
 } from "@/contracts/activity";
 import type { Content, Item } from "@/contracts/content";
-import type { AnswerMode, AnswerResult, ProgressEvent, Rating } from "@/contracts/events";
+import type {
+  AnswerMode,
+  AnswerResult,
+  ProgressEvent,
+  Rating,
+  UnitTestEvent,
+} from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
 import { grade, msPerChar, ratingFor } from "@/domain/grading";
 import { newSession, planNext, type Session, type SessionKind } from "@/domain/planner";
@@ -113,6 +124,10 @@ const SLICE_CAP_MS: Record<Activity["kind"], number> = {
 
 const topicOf = (item: Item): string | null => item.tags.find((t) => t.startsWith("t:")) ?? null;
 
+// What ratingFor reads off a card, for a test-out's answer to an item with no
+// card yet: rated as a new card would be. Nothing records the rating.
+const NO_CARD = { state: "learning", reps: 0, hasFallenBack: false } as const;
+
 class Controller implements SessionController {
   private readonly items: Map<string, Item>;
   private state: ProgressState;
@@ -125,6 +140,8 @@ class Controller implements SessionController {
   private shownAtMs: number;
   // The open slice held a group's screen before its card; cleared when the slice is flushed.
   private heldGroup = false;
+  // A test's results so far, by item id, in the order asked.
+  private readonly results = new Map<string, AnswerResult>();
 
   constructor(private readonly o: SessionControllerOptions) {
     this.items = itemIndex(o.content);
@@ -214,18 +231,24 @@ class Controller implements SessionController {
     const card = this.card();
     const item = this.items.get(card.id);
     const cardState = this.state.cards[card.id];
-    if (!item || !cardState) throw new Error(`answer to a card that is not introduced: ${card.id}`);
+    const { kind } = this.sess;
+    const isTestOut = kind.kind === "test" && kind.mode === "out";
+    if (!item || (!cardState && !isTestOut)) {
+      throw new Error(`answer to a card that is not introduced: ${card.id}`);
+    }
     const mode: AnswerMode = card.mode;
     const ms = Math.max(0, Math.round(this.o.now() - this.shownAtMs));
     const result = grade(answer, item, mode);
     const rating = ratingFor({
       result,
       mode,
-      card: cardState,
+      card: cardState ?? NO_CARD,
       msPerChar: msPerChar(ms, answer),
       speedMsPerChar: this.state.speedMsPerChar,
     });
-    this.log({ kind: "answer", ref: card.id, data: { mode, result, rating, ms, answer } });
+    if (!isTestOut) {
+      this.log({ kind: "answer", ref: card.id, data: { mode, result, rating, ms, answer } });
+    }
     this.patch({
       seen: new Set(this.sess.seen).add(card.id),
       answers: this.sess.answers + 1,
@@ -233,7 +256,29 @@ class Controller implements SessionController {
     });
     this.o.kannel?.playAnswer(result === "ok" ? "right" : result);
     this.o.onFeedback?.({ kind: "card", isCorrect: result !== "wrong" });
+    this.testAnswered(card.id, result);
     return { result, rating, ms, item };
+  }
+
+  // In a test, keeps the result; the last question's answer records the test.
+  private testAnswered(id: string, result: AnswerResult): void {
+    const { kind, questions } = this.sess;
+    // The first answer to a question counts; the test is recorded once.
+    if (kind.kind !== "test" || this.results.has(id) || !questions?.some((q) => q.id === id)) {
+      return;
+    }
+    this.results.set(id, result);
+    if (this.results.size < questions.length) return;
+    const asked = [...this.results.keys()];
+    const having = (r: AnswerResult) => asked.filter((q) => this.results.get(q) === r);
+    const data: UnitTestEvent["data"] = {
+      unit: kind.unit,
+      mode: kind.mode,
+      asked,
+      almost: having("almost"),
+      missed: having("wrong"),
+    };
+    this.log({ kind: "test", ref: "unit", data });
   }
 
   pickSound(isCorrect: boolean): void {
