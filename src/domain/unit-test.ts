@@ -2,11 +2,14 @@
 // of one unit, spread evenly over its lessons, earlier lessons first, each
 // typed in one of P15's review modes, never tiles. The sample is fixed for a
 // unit and a day (4 am rollover), so a retake the next day asks a fresh one.
+// The test session's plan lives here too, so the planner only hands it on.
 import type { CardActivity } from "@/contracts/activity";
 import type { Content, Item } from "@/contracts/content";
+import type { UnitTestEvent } from "@/contracts/events";
 import { type ProgressState, UNIT_TEST_SIZE } from "@/contracts/progress";
 import { dayKey } from "@/domain/days";
-import { CLOZE_SHARE, DICTATE_SHARE, hashish } from "@/domain/planner";
+import { CLOZE_SHARE, DICTATE_SHARE, hashish, type Plan, type Session } from "@/domain/planner";
+import { testStatus } from "@/domain/stats";
 
 export type TestQuestion = Pick<CardActivity, "id" | "mode">;
 
@@ -62,4 +65,50 @@ function question({ item, key }: { item: Item; key: string }): TestQuestion {
   if (u < DICTATE_SHARE) return { id: item.id, mode: "dictate" };
   if (u < DICTATE_SHARE + CLOZE_SHARE && item.cloze) return { id: item.id, mode: "cloze" };
   return { id: item.id, mode: "produce" };
+}
+
+// A test session's kind: a gate test after the unit's last lesson, or a
+// test-out of a unit not started (P19).
+export interface TestKind {
+  kind: "test";
+  unit: number;
+  mode: UnitTestEvent["data"]["mode"];
+}
+
+// Whether the test may be taken: a gate test once a day while it is the gate,
+// a test-out while testStatus opens one (P19).
+function isOffered(
+  content: Content,
+  progress: ProgressState,
+  { unit, mode }: TestKind,
+  nowMs: number,
+  offsetMin: number,
+): boolean {
+  const status = testStatus(content, progress, nowMs, offsetMin);
+  if (mode === "out") return status.outFor(unit);
+  return status.gate?.unit === unit && !status.gate.today;
+}
+
+// A test session (plan 57): its first plan decides, at the session's start,
+// whether the test is offered and takes the sample; none when it isn't. Later
+// plans read only the kept sample and what was shown, so the session's own
+// answers never stop it midway, and no clock moves it. The questions in order,
+// each once, then nothing: no note drill, no learn-ahead, no extras.
+export function planTest(
+  content: Content,
+  progress: ProgressState,
+  start: Session,
+  _nowMs: number,
+  offsetMin: number,
+): Plan {
+  const { kind } = start;
+  if (kind.kind !== "test") throw new Error(`not a test session: ${kind.kind}`);
+  const questions =
+    start.questions ??
+    (isOffered(content, progress, kind, start.startMs, offsetMin)
+      ? unitTest(content, progress, kind.unit, start.startMs, offsetMin)
+      : []);
+  const session = start.questions === null ? { ...start, questions } : start;
+  const next = questions.find((q) => !session.seen.has(q.id));
+  return { activity: next ? { kind: "card", ...next, isExtra: false } : null, session };
 }

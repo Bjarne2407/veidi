@@ -1,7 +1,8 @@
 // Which kind of session the route runs (plan 51, P17): `/session?kind=lesson|review|practice`,
-// with `&lesson={id}` for a practice. What "keep going" starts after the summary. And the
+// with `&lesson={id}` for a practice, or `kind=test&unit={n}&mode=gate|out` (plan 57). What "keep going" starts after the summary. And the
 // top bar's name for each kind.
 import type { Content } from "@/contracts/content";
+import { MAX_UNIT, UNIT_TEST_MODES } from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
 import { newSession, planNext, type SessionKind } from "@/domain/planner";
 import { lessonStatus } from "@/domain/stats";
@@ -10,6 +11,9 @@ import { lessonStatus } from "@/domain/stats";
 export interface KindParams {
   kind: string | null;
   lesson: string | null;
+  /** A test's unit and mode; absent reads as null. */
+  unit?: string | null;
+  mode?: string | null;
 }
 
 /** The learner's progress at a moment, at the device's offset. */
@@ -30,12 +34,23 @@ const isIntroduced = (content: Content, progress: ProgressState, id: string): bo
   progress.lessons[id] !== undefined &&
   content.units.some((unit) => unit.lessons.some((lesson) => lesson.id === id));
 
+// A test's unit and mode, or null when either is not one the test event allows.
+// Whether the test is offered is the planner's call: a test not offered plans nothing.
+function testKindFrom({ unit, mode }: KindParams): SessionKind | null {
+  const n = unit != null && /^[1-9]\d*$/.test(unit) ? Number(unit) : 0;
+  const m = UNIT_TEST_MODES.find((known) => known === mode);
+  return n >= 1 && n <= MAX_UNIT && m ? { kind: "test", unit: n, mode: m } : null;
+}
+
 /**
  * The kind the URL asks for. A `lesson` (or no kind, or one we don't know) is a lesson when one
- * may start now, else a review. A `practice` needs an introduced lesson, else it is a review.
+ * may start now, else a review. A `practice` needs an introduced lesson, else it is a review. A
+ * `test` needs a unit and a mode it knows, else it is read as no kind.
  */
 export function sessionKindFrom(params: KindParams, at: KindContext): SessionKind {
   if (params.kind === "review") return REVIEW;
+  const test = params.kind === "test" ? testKindFrom(params) : null;
+  if (test) return test;
   if (params.kind === "practice") {
     const id = params.lesson;
     return id && isIntroduced(at.content, at.progress, id)
