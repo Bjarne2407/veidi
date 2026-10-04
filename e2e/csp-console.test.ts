@@ -1,6 +1,5 @@
-import { expect, test } from "@playwright/test";
-
 import { freshDatabase } from "./database";
+import { expect, test } from "./fixtures";
 import { lessonIntro } from "./session";
 
 test("the first visit, the session and settings raise no Content Security Policy violation", async ({

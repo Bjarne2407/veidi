@@ -1,4 +1,4 @@
-import { type BrowserContextOptions, expect, type Page, test } from "@playwright/test";
+import type { BrowserContextOptions, Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
 import { clientEnv } from "@/client/env";
@@ -8,6 +8,7 @@ import { report, user } from "@/server/db/schema";
 import { adminContext, createAdmin } from "./admin";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
+import { expect, test } from "./fixtures";
 import { answerCard, cardItemId, nextCard, phraseOf, practiseLesson } from "./session";
 
 const NOTE = "the Estonian here is wrong";

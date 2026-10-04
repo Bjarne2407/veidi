@@ -59,7 +59,7 @@ export default defineConfig({
     },
     {
       name: "chromium-pixel-7",
-      // The app plays audio on every card; keep it off the machine's speakers.
+      // e2e/fixtures.ts silences every project; the flag is a second net for Chromium.
       use: { ...devices["Pixel 7"], launchOptions: { args: ["--mute-audio"] } },
       dependencies: ["database"],
       testIgnore: "migrate.test.ts",

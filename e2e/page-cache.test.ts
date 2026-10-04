@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // Prerendered pages must come from OpenNext's cache interception, not the Worker's render path.
 // If open-next.config.ts drops the static-assets cache, these answer without the HIT header.

@@ -1,6 +1,7 @@
-import { expect, type Page, type Request, test } from "@playwright/test";
+import type { Page, Request } from "@playwright/test";
 
 import { freshDatabase } from "./database";
+import { expect, test } from "./fixtures";
 import { answerCard, currentStep, nextCard, practiseLesson } from "./session";
 
 // A page stuck on its Loading skeleton fails here, well before the test's own timeout.
