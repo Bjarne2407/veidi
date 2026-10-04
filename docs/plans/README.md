@@ -158,6 +158,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 60 | [summary-not-earned](60-summary-not-earned.md) | 51 (Bjarne, 2026-10-04: by the morning) | ui |
 | 61 | [unit-test-follow-ups](61-unit-test-follow-ups.md) | 57, 58 | domain + ui |
 | 62 | [content-follow-ups](62-content-follow-ups.md) | 55 | content |
+| 63 | [ci-lint-memory](63-ci-lint-memory.md) | nothing (Bjarne, 2026-10-04: the release check failed in eslint) | harness |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan
