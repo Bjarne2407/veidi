@@ -13413,7 +13413,7 @@ export const content = {
           },
           {
             "who": "Siim",
-            "et": "Aga laupäeval? Laupäeval on jõuluturul kell pool kaheksa kontsert.",
+            "et": "Aga laupäeval? Laupäeval kell pool kaheksa on jõuluturul kontsert.",
             "en": "What about Saturday? On Saturday there's a concert at the Christmas market at half past seven."
           },
           {
@@ -13443,8 +13443,8 @@ export const content = {
           },
           {
             "who": "Siim",
-            "et": "Siis on kuum šokolaad minu kingitus!",
-            "en": "Then the hot chocolate's on me!"
+            "et": "Siis on kohv minu kingitus!",
+            "en": "Then the coffee's on me!"
           },
           {
             "who": "Giulia",
@@ -13458,8 +13458,8 @@ export const content = {
           },
           {
             "who": "Giulia",
-            "et": "Hästi. Näeme laupäeval!",
-            "en": "Good. See you on Saturday!"
+            "et": "Olgu. Näeme laupäeval!",
+            "en": "Okay. See you on Saturday!"
           },
           {
             "who": "Siim",
@@ -14740,6 +14740,26 @@ export const content = {
                 "ja",
                 "päike",
                 "paistma"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c12-3-28",
+              "et": "Siin on külm, aga ilus.",
+              "en": "It's cold here, but beautiful.",
+              "cloze": "külm",
+              "hint": "cold",
+              "tags": [
+                "g:olema-present",
+                "t:weather",
+                "t:writing"
+              ],
+              "words": [
+                "siin",
+                "olema",
+                "külm",
+                "aga",
+                "ilus"
               ]
             },
             {
@@ -14879,6 +14899,27 @@ export const content = {
                 "sõitma",
                 "rong",
                 "Tallinn"
+              ],
+              "removed": true
+            },
+            {
+              "id": "c12-3-27",
+              "et": "Homme sõidame rongiga Tartusse.",
+              "en": "Tomorrow we're going to Tartu by train.",
+              "note": "No me needed: the ending -me already says we.",
+              "strict": true,
+              "cloze": "rongiga",
+              "hint": "by train",
+              "tags": [
+                "g:future-with-present",
+                "g:comitative-abessive",
+                "t:holidays"
+              ],
+              "words": [
+                "homme",
+                "sõitma",
+                "rong",
+                "Tartu"
               ]
             },
             {
@@ -15000,7 +15041,7 @@ export const content = {
           ],
           "shadow": [
             "Kallis Liis! Tervitused Tallinnast!",
-            "Siin on soe ja päike paistab.",
+            "Siin on külm, aga ilus.",
             "Homme sõidame edasi Viljandisse. Kohtumiseni!"
           ]
         }
@@ -15297,7 +15338,7 @@ export const audio = {
   "Homme on teisipäev.": "/audio/6b178e87f99e.m4a",
   "Homme sõidame edasi Viljandisse.": "/audio/708d15fe4f38.m4a",
   "Homme sõidame edasi Viljandisse. Kohtumiseni!": "/audio/5e0642ff2bd8.m4a",
-  "Homme sõidame rongiga Tallinnasse.": "/audio/369475c14c0a.m4a",
+  "Homme sõidame rongiga Tartusse.": "/audio/9916988c5527.m4a",
   "Homme sõidan ma Tartusse.": "/audio/93054ac60567.m4a",
   "Homme sõidan ma rongiga Tartusse.": "/audio/bd839abb8c52.m4a",
   "Häid jõule!": "/audio/4e1d6d4563bb.m4a",
@@ -15749,7 +15790,7 @@ export const audio = {
   "See on sinine.": "/audio/e917a9aa4687.m4a",
   "See on väike, aga hea.": "/audio/d0a2e297d43c.m4a",
   "Selge, tulge sisse!": "/audio/a1b70e00b44a.m4a",
-  "Siin on soe ja päike paistab.": "/audio/c57e3dd58f34.m4a",
+  "Siin on külm, aga ilus.": "/audio/f8f929cf5981.m4a",
   "Siin või kaasa?": "/audio/9ec84657052d.m4a",
   "Siin või kaasa? Kaasa, palun.": "/audio/0f7ed0db840f.m4a",
   "Sinu kostüüm on väga lahe!": "/audio/d932305b0db1.m4a",
@@ -16173,16 +16214,16 @@ export const dialogueAudio = {
     "/audio/82d0fc7da6c7.m4a",
     "/audio/51254adeb39a.m4a",
     "/audio/cc1ec5fbbce8.m4a",
-    "/audio/088140a85a09.m4a",
+    "/audio/3f1655b9d62c.m4a",
     "/audio/075750593ade.m4a",
     "/audio/49931678e99f.m4a",
     "/audio/4de93e7a8ed5.m4a",
     "/audio/e5eb67b5a75f.m4a",
     "/audio/9527d2f18f9f.m4a",
-    "/audio/36d231dc4036.m4a",
+    "/audio/5d0c2a688bb3.m4a",
     "/audio/93f0f3809f2f.m4a",
     "/audio/db464dd0c0b8.m4a",
-    "/audio/39c66d8d72c4.m4a",
+    "/audio/91e3acb07468.m4a",
     "/audio/7000479a42f0.m4a"
   ],
   "u12-dialogue": [

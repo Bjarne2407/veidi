@@ -1052,7 +1052,7 @@
       },
       {
         "who": "Siim",
-        "et": "Aga laupäeval? Laupäeval on jõuluturul kell pool kaheksa kontsert.",
+        "et": "Aga laupäeval? Laupäeval kell pool kaheksa on jõuluturul kontsert.",
         "en": "What about Saturday? On Saturday there's a concert at the Christmas market at half past seven."
       },
       {
@@ -1082,8 +1082,8 @@
       },
       {
         "who": "Siim",
-        "et": "Siis on kuum šokolaad minu kingitus!",
-        "en": "Then the hot chocolate's on me!"
+        "et": "Siis on kohv minu kingitus!",
+        "en": "Then the coffee's on me!"
       },
       {
         "who": "Giulia",
@@ -1097,8 +1097,8 @@
       },
       {
         "who": "Giulia",
-        "et": "Hästi. Näeme laupäeval!",
-        "en": "Good. See you on Saturday!"
+        "et": "Olgu. Näeme laupäeval!",
+        "en": "Okay. See you on Saturday!"
       },
       {
         "who": "Siim",
