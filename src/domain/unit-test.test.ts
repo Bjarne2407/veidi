@@ -1,0 +1,120 @@
+import { describe, expect, it } from "vitest";
+
+import { UNIT_TEST_SIZE } from "@/contracts/progress";
+import { DAY_MS, NOW, OFFSET, progress } from "@/domain/__fixtures__/planner-content";
+import { itemsOf, TEST_CONTENT } from "@/domain/__fixtures__/unit-test-content";
+import { type TestQuestion, unitTest } from "@/domain/unit-test";
+
+const PROGRESS = progress();
+const sample = (unit: number, nowMs = NOW, offsetMin = OFFSET): TestQuestion[] =>
+  unitTest(TEST_CONTENT, PROGRESS, unit, nowMs, offsetMin);
+
+// Questions per lesson, read off the lesson id in the item id.
+const perLesson = (questions: readonly TestQuestion[]): Record<string, number> => {
+  const counts: Record<string, number> = {};
+  for (const q of questions) {
+    const lesson = q.id.slice(0, q.id.lastIndexOf("-"));
+    counts[lesson] = (counts[lesson] ?? 0) + 1;
+  }
+  return counts;
+};
+
+// 30 days from NOW, for checks that should hold on any day.
+const DAYS = Array.from({ length: 30 }, (_, d) => NOW + d * DAY_MS);
+
+describe("unit test sample", () => {
+  it("asks 7, 7 and 6 questions in a 3-lesson unit, earlier lessons first", () => {
+    const questions = sample(1);
+    expect(questions).toHaveLength(UNIT_TEST_SIZE);
+    expect(perLesson(questions)).toEqual({ "u01-1": 7, "u01-2": 7, "u01-3": 6 });
+  });
+
+  it("asks 5 questions from each lesson of a 4-lesson unit", () => {
+    const questions = sample(2);
+    expect(questions).toHaveLength(UNIT_TEST_SIZE);
+    expect(perLesson(questions)).toEqual({ "u02-1": 5, "u02-2": 5, "u02-3": 5, "u02-4": 5 });
+  });
+
+  it("puts the questions in lesson order", () => {
+    const lessons = sample(2).map((q) => q.id.slice(0, 5));
+    expect(lessons).toEqual([...lessons].sort());
+  });
+
+  it("never asks a removed item or the same item twice", () => {
+    for (const nowMs of DAYS) {
+      for (const unit of [1, 2, 3, 4]) {
+        const ids = sample(unit, nowMs).map((q) => q.id);
+        expect(ids.some((id) => id.endsWith("-gone"))).toBe(false);
+        expect(new Set(ids).size).toBe(ids.length);
+      }
+    }
+  });
+
+  it("types every question, never tiles, and fills a gap only on items that have one", () => {
+    const items = new Map([1, 2].flatMap(itemsOf).map((i) => [i.id, i]));
+    const modes = new Set<string>();
+    for (const nowMs of DAYS) {
+      for (const q of [...sample(1, nowMs), ...sample(2, nowMs)]) {
+        modes.add(q.mode);
+        expect(q.mode).not.toBe("tiles");
+        if (q.mode === "cloze") expect(items.get(q.id)?.cloze).toBeDefined();
+      }
+    }
+    expect(modes).toEqual(new Set(["cloze", "produce", "dictate"]));
+  });
+
+  it("keeps P15's mode shares over many samples", () => {
+    const counts: Record<string, number> = { cloze: 0, produce: 0, dictate: 0 };
+    let gaps = 0;
+    const items = new Map(itemsOf(1).map((i) => [i.id, i]));
+    for (let d = 0; d < 200; d++) {
+      for (const q of sample(1, NOW + d * DAY_MS)) {
+        counts[q.mode] = (counts[q.mode] ?? 0) + 1;
+        if (items.get(q.id)?.cloze) gaps += 1;
+      }
+    }
+    const n = 200 * UNIT_TEST_SIZE;
+    expect(Math.abs((counts.dictate ?? 0) / n - 0.25)).toBeLessThanOrEqual(0.05);
+    // About 40% of the questions on items with a gap fill the gap.
+    expect(Math.abs((counts.cloze ?? 0) / gaps - 0.4)).toBeLessThanOrEqual(0.05);
+  });
+
+  it("asks the same sample all day, across the 4 am rollover's day and a new offset", () => {
+    const morning = Date.UTC(2026, 8, 30, 1, 30); // 04:30 in Tallinn
+    const night = Date.UTC(2026, 8, 30, 22, 0); // 01:00 the next night in Tallinn
+    const first = sample(1, morning);
+    expect(sample(1, NOW)).toEqual(first);
+    expect(sample(1, night)).toEqual(first);
+    // 23:00 in Lisbon (+60) on the same calendar day.
+    expect(sample(1, Date.UTC(2026, 8, 30, 22, 0), 60)).toEqual(first);
+  });
+
+  it("asks a different sample the next day, at least 5 of 20 changed on a 52-item unit", () => {
+    for (const nowMs of DAYS) {
+      const today = new Set(sample(1, nowMs).map((q) => q.id));
+      const tomorrow = sample(1, nowMs + DAY_MS).map((q) => q.id);
+      expect(tomorrow.filter((id) => !today.has(id)).length).toBeGreaterThanOrEqual(5);
+    }
+  });
+
+  it("asks a different sample for another unit on the same day", () => {
+    expect(sample(1).map((q) => q.id)).not.toEqual(sample(2).map((q) => q.id));
+  });
+
+  it("asks every live item of a unit with fewer than 20", () => {
+    const live = itemsOf(3).filter((i) => !i.removed);
+    const ids = sample(3).map((q) => q.id);
+    expect(ids).toHaveLength(12);
+    expect(new Set(ids)).toEqual(new Set(live.map((i) => i.id)));
+  });
+
+  it("gives a short lesson's shortfall to the other lessons", () => {
+    const questions = sample(4);
+    expect(questions).toHaveLength(UNIT_TEST_SIZE);
+    expect(perLesson(questions)).toEqual({ "u04-1": 2, "u04-2": 9, "u04-3": 9 });
+  });
+
+  it("has no questions for a unit that doesn't exist", () => {
+    expect(sample(9)).toEqual([]);
+  });
+});

@@ -27,8 +27,8 @@ const LESSON_BASE_MS = 60_000;
 const LESSON_ITEM_MS = 15_000;
 const REVIEWS_TO_VARY = 5;
 // Typed modes of a review card (P15); produce gets the rest, and the gap share without a gap.
-const CLOZE_SHARE = 0.4;
-const DICTATE_SHARE = 0.25;
+export const CLOZE_SHARE = 0.4;
+export const DICTATE_SHARE = 0.25;
 const SOUND_DRILL_EVERY = 6;
 const WEAK_TAGS = 3;
 // Cards this likely to be recalled are not worth an extra round.
@@ -277,7 +277,7 @@ function cardActivity(e: Entry, isExtra = false): CardActivity {
 
 // Deterministic per card and review count, so re-planning keeps the mode. FNV-1a,
 // then one mixing step so ids a digit apart (u01-w1:3, u01-w2:3) still spread.
-function hashish(s: string): number {
+export function hashish(s: string): number {
   let h = 2166136261;
   for (const ch of s) h = Math.imul(h ^ (ch.codePointAt(0) ?? 0), 16777619);
   return (Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0) / 4294967296;
