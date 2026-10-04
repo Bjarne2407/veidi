@@ -122,12 +122,16 @@ function testRow(
     : { state: "offered", href: testIntroHref(unit, "gate", "progress") };
 }
 
-const isOpened = (progress: ProgressState, unit: number): boolean =>
-  unit === 1 || progress.tests[String(unit - 1)]?.passed === true;
+// The lowest unit before `unit` in the curriculum whose test isn't passed, as
+// lessonStatus finds it; none for the first unit (P19).
+function heldBy(content: Content, progress: ProgressState, unit: number): number | undefined {
+  const at = content.units.findIndex((u) => u.unit === unit);
+  return content.units.slice(0, at).find((u) => !progress.tests[String(u.unit)]?.passed)?.unit;
+}
 
-// A solid unit is done. Any other unit is active when it is unit 1, the unit
-// before it has a passed test, or one of its lessons is started (P19); the rest
-// are locked behind the unit before's test.
+// A solid unit is done. Any other unit is active when every unit before it has
+// a passed test, or one of its lessons is started (P19); the rest are locked
+// behind the lowest earlier unit whose test isn't passed, as on home.
 function unitViews(
   content: Content,
   progress: ProgressState,
@@ -155,7 +159,8 @@ function unitViews(
     const base = { number: u.unit, name: u.title, lessons, ...extra };
     if (status.solid) return { ...base, state: "done" };
     const started = lessons.some((l) => l.learned);
-    if (started || isOpened(progress, u.unit)) {
+    const held = heldBy(content, progress, u.unit);
+    if (started || held === undefined) {
       const pct = status.items ? (status.ready / status.items) * PERCENT : 0;
       const petals = Math.min(PETALS, Math.max(1, Math.round((pct / PERCENT) * PETALS)));
       return { ...base, state: "active", steadyPct: pct, petals };
@@ -163,7 +168,7 @@ function unitViews(
     return {
       ...base,
       state: "locked",
-      unlockHint: `Opens after the unit ${String(u.unit - 1)} test`,
+      unlockHint: `Opens after the unit ${String(held)} test`,
     };
   });
 }

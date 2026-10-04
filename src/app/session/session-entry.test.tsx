@@ -7,9 +7,11 @@ import type * as SessionControllerModule from "@/client/session-controller";
 import { createSessionController } from "@/client/session-controller";
 import { useProgress } from "@/client/use-progress";
 import type { ProgressState } from "@/contracts/progress";
+import { dayKey } from "@/domain/days";
 import { emptyState } from "@/domain/reducer";
 
 import { CONTENT } from "../_learner/content";
+import { deviceOffsetMin } from "../_learner/save-gate";
 import { SessionEntry } from "./session-entry";
 
 const push = vi.fn();
@@ -147,8 +149,20 @@ describe("session route", () => {
   });
 });
 
+// Every lesson of unit 1 introduced: its gate test is due.
+const unit1Done = (): ProgressState => ({
+  ...emptyState(),
+  lessons: Object.fromEntries(CONTENT.units[0]!.lessons.map((l) => [l.id, "2026-09-01"])),
+});
+
+const today = () => dayKey(Date.now(), deviceOffsetMin(Date.now()));
+
 describe("session route, a unit test's intro", () => {
   const unit1 = CONTENT.units[0]!;
+
+  beforeEach(() => {
+    loaded(unit1Done());
+  });
 
   it("shows the gate intro instead of starting the test, with the unit's title", async () => {
     signedIn(false);
@@ -199,5 +213,69 @@ describe("session route, a unit test's intro", () => {
     render(<SessionEntry />);
     fireEvent.click(await screen.findByRole("button", { name: "Home" }));
     expect(push).toHaveBeenCalledWith("/");
+  });
+});
+
+describe("session route, a unit test that is not offered", () => {
+  it("sends a passed unit's test link home without starting the test", async () => {
+    signedIn(false);
+    loaded({ ...unit1Done(), tests: { "1": { lastDay: "2026-09-02", passed: true } } });
+    query.search = "kind=test&unit=1&mode=gate&intro=1";
+    render(<SessionEntry />);
+    await waitFor(() => {
+      expect(replace).toHaveBeenCalledWith("/");
+    });
+    expect(screen.queryByText("Unit 1 test")).toBeNull();
+    expect(createSessionController).not.toHaveBeenCalled();
+  });
+
+  it("sends a test-out already tried today home", async () => {
+    signedIn(false);
+    loaded({ ...emptyState(), tests: { "2": { lastDay: today(), passed: false } } });
+    query.search = "kind=test&unit=2&mode=out";
+    render(<SessionEntry />);
+    await waitFor(() => {
+      expect(replace).toHaveBeenCalledWith("/");
+    });
+    expect(createSessionController).not.toHaveBeenCalled();
+  });
+
+  it("sends a gate link home while the unit's lessons are not all in", async () => {
+    signedIn(false);
+    loaded(emptyState());
+    query.search = "kind=test&unit=2&mode=gate";
+    render(<SessionEntry />);
+    await waitFor(() => {
+      expect(replace).toHaveBeenCalledWith("/");
+    });
+    expect(createSessionController).not.toHaveBeenCalled();
+  });
+
+  it("waits for progress to load before judging the link", () => {
+    signedIn(false);
+    vi.mocked(useProgress).mockReturnValue({
+      state: emptyState(),
+      isLoaded: false,
+      record: vi.fn(),
+    } as unknown as ReturnType<typeof useProgress>);
+    query.search = "kind=test&unit=1&mode=gate&intro=1";
+    render(<SessionEntry />);
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it("keeps a test on screen once it is finished, though it is no longer offered", async () => {
+    signedIn(false);
+    loaded(unit1Done());
+    query.search = "kind=test&unit=1&mode=gate";
+    const { rerender } = render(<SessionEntry />);
+    await waitFor(() => {
+      expect(createSessionController).toHaveBeenCalledTimes(1);
+    });
+    loaded({ ...unit1Done(), tests: { "1": { lastDay: today(), passed: true } } });
+    rerender(<SessionEntry />);
+    await Promise.resolve();
+    expect(replace).not.toHaveBeenCalled();
+    expect(createSessionController).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByLabelText("0 of 20").length).toBeGreaterThan(0);
   });
 });

@@ -24,11 +24,11 @@ import {
   TILE_CORRECT_TO_TYPING,
   TILE_CORRECT_TO_TYPING_AFTER_FALLBACK,
   TYPED_WRONG_TO_TILES,
-  UNIT_TEST_PASS,
 } from "@/contracts/progress";
 import { dayKey, dayNumber } from "@/domain/days";
 import { msPerChar, SCORE } from "@/domain/grading";
 import { newCard, review } from "@/domain/srs";
+import { testScore } from "@/domain/unit-test";
 
 // Weight of the newest answer in a tag's running accuracy.
 const TAG_ALPHA = 0.15;
@@ -302,20 +302,22 @@ function testedOutCard(item: Item, event: UnitTestEvent, missed: boolean): CardS
   return { ...card, ...review(newCard(), RATING.easy, at, offsetMin, `${id}:${item.id}`), reps: 1 };
 }
 
-// A finished unit test, scored from its stored lists (never graded again).
+// A finished unit test, scored from its stored lists on the unit's own live
+// items (testScore; never graded again).
 // It records the attempt; passed stays true once true. Only a passed test-out
-// saves more: the unit's lessons as introduced and a card for each live item
-// that has none. Those cards are not the day's fresh: nothing was taught.
+// saves more: the unit's lessons not introduced yet as introduced, and a card
+// for each live item that has none; a card already there, missed or not, stays
+// as it is (P19). Those cards are not the day's fresh: nothing was taught.
 function applyTest(
   state: ProgressState,
   event: UnitTestEvent,
   index: Index,
   own: Own,
 ): ProgressState {
-  const { unit: number, mode, asked, almost, missed } = event.data;
+  const { unit: number, mode, missed } = event.data;
   const unit = index.units.get(number);
   if (!unit) return state;
-  const passed = asked.length - missed.length - almost.length / 2 >= UNIT_TEST_PASS;
+  const { passed } = testScore(unit, event.data);
   const key = dayKey(event.at, event.offsetMin);
   const was = state.tests[String(number)]?.passed === true;
   const tests = { ...state.tests, [String(number)]: { lastDay: key, passed: passed || was } };

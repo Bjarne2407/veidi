@@ -171,6 +171,48 @@ describe("UnitRow", () => {
     expect(screen.getByText("Test out")).toBeTruthy();
   });
 
+  it("offers Test out on the active unit too", () => {
+    const href = "/session?kind=test&unit=1&mode=out&intro=1&from=progress";
+    renderRow({ ...ACTIVE, testOutHref: href }, true);
+    expect(screen.getByRole("link", { name: "Test out of unit 1" }).getAttribute("href")).toBe(
+      href,
+    );
+    expect(screen.getByRole("link", { name: "Hello and goodbye" })).toBeTruthy();
+  });
+
+  it("puts the active unit's Test out on its own line under the subtitle, not beside the figure", () => {
+    const href = "/session?kind=test&unit=1&mode=out&intro=1&from=progress";
+    renderRow({ ...ACTIVE, testOutHref: href }, false);
+    const button = screen.getByRole("button", { name: /Hello and how Estonian sounds/ });
+    const link = screen.getByRole("link", { name: "Test out of unit 1" });
+    // A line of its own after the button, indented to the name's column (12 + 40 + 12 px).
+    expect(button.contains(link)).toBe(false);
+    expect(link.parentElement?.previousElementSibling).toBe(button);
+    expect(link.parentElement?.className.split(" ")).toContain("pl-16");
+    expect(link.parentElement?.className).not.toContain("absolute");
+    // The button keeps its full width for the name, the % and the chevron.
+    expect(button.className.split(" ")).not.toContain("pr-36");
+    expect(link.className).toContain("min-h-11");
+  });
+
+  it("keeps a locked unit's Test out beside the name, out of the button", () => {
+    const href = "/session?kind=test&unit=3&mode=out&intro=1&from=progress";
+    renderRow({ ...LOCKED, testOutHref: href }, false);
+    const button = screen.getByRole("button", { name: /Asking and answering/ });
+    const link = screen.getByRole("link", { name: "Test out of unit 3" });
+    expect(button.contains(link)).toBe(false);
+    expect(link.parentElement?.className.split(" ")).toContain("absolute");
+    expect(button.className.split(" ")).toContain("pr-36");
+  });
+
+  it("leaves the row as it is when Test out is pressed", () => {
+    const href = "/session?kind=test&unit=1&mode=out&intro=1&from=progress";
+    renderRow({ ...ACTIVE, testOutHref: href }, false);
+    const button = screen.getByRole("button", { name: /Hello and how Estonian sounds/ });
+    fireEvent.click(screen.getByRole("link", { name: "Test out of unit 1" }));
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("shows no Test out without a test-out href", () => {
     renderRow(LOCKED, false);
     expect(screen.queryByText("Test out")).toBeNull();

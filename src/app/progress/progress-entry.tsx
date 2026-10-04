@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import type { UseProgress } from "@/client/use-progress";
 import { ProgressPage } from "@/components/progress/progress-page";
+import { passedScores } from "@/domain/unit-test";
 
 import { CONTENT } from "../_learner/content";
 import { Learner } from "../_learner/learner";
@@ -22,9 +23,10 @@ function BackHome() {
 function Loaded({ progress }: { progress: UseProgress }) {
   // Read once per mount, like home: the page is judged on arrival.
   const [now] = useState(() => Date.now());
+  const scores = passedScores(CONTENT, progress.testEvents ?? []);
   return (
     <ProgressPage
-      {...progressView(CONTENT, progress.state, now, deviceOffsetMin(now))}
+      {...progressView(CONTENT, progress.state, now, deviceOffsetMin(now), scores)}
       backHref="/"
       todayHref="/"
       progressHref="/progress"

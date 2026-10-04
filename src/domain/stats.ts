@@ -144,7 +144,7 @@ export type LessonStatus =
   // session, before due learning cards and reviews.
   | { ok: true; lesson: Lesson; overdue?: true }
   | { ok: false; reason: "finished" }
-  // The test of `unit`, the unit before the lesson's, is not passed (P19).
+  // The test of `unit`, the lowest unit before the lesson's, is not passed (P19).
   | { ok: false; reason: "test"; unit: number }
   | { ok: false; reason: "load"; lesson: Lesson; projected: number; cap: number };
 
@@ -163,8 +163,8 @@ function isLessonOverdue(progress: ProgressState, today: DayKey): boolean {
 
 const isPassed = (p: ProgressState, unit: number) => p.tests[String(unit)]?.passed === true;
 
-// Whether the next lesson may start now (P4 as amended 2026-10-03, P19): from
-// the second unit on, the test of the unit before must be passed, and the
+// Whether the next lesson may start now (P4 and P19 as amended 2026-10-04):
+// from the second unit on, the test of every earlier unit must be passed, and the
 // lesson's items must not push a coming day's reviews over the daily capacity.
 // A lesson that is overdue passes the load check, never a test.
 export function lessonStatus(
@@ -176,10 +176,10 @@ export function lessonStatus(
   const next = indexOf(content).lessons.find((l) => progress.lessons[l.lesson.id] === undefined);
   if (!next) return { ok: false, reason: "finished" };
   const lesson = next.lesson;
-  // The unit before in the curriculum; none for the first one.
-  const prev = content.units[content.units.findIndex((u) => u.unit === next.unit) - 1]?.unit;
-  if (prev !== undefined && !isPassed(progress, prev))
-    return { ok: false, reason: "test", unit: prev };
+  // The lowest earlier unit in the curriculum whose test isn't passed; none for the first one.
+  const at = content.units.findIndex((u) => u.unit === next.unit);
+  const held = content.units.slice(0, at).find((u) => !isPassed(progress, u.unit))?.unit;
+  if (held !== undefined) return { ok: false, reason: "test", unit: held };
   const today = dayKey(nowMs, offsetMin);
   if (isLessonOverdue(progress, today)) return { ok: true, lesson, overdue: true };
   const forecast = dueForecast(content, progress, nowMs, offsetMin);
@@ -202,8 +202,8 @@ export interface TestStatus {
   // The lowest unit whose lessons are all introduced and whose test is not
   // passed, and whether it was tried today (one attempt a day); null for none.
   gate: { unit: number; today: boolean } | null;
-  // Whether `unit` may be tested out of: none of its lessons introduced, its
-  // test not passed and not tried today.
+  // Whether `unit` may be tested out of: started or not, its test not passed
+  // and not tried today (P19 as amended 2026-10-04).
   outFor: (unit: number) => boolean;
 }
 
@@ -221,12 +221,11 @@ export function testStatus(
   const gate = content.units.find(
     (u) => !isPassed(progress, u.unit) && lessons.every((l) => l.unit !== u.unit || isIn(l)),
   )?.unit;
-  // A unit not in the content has no lesson, and no test-out.
-  const untouched = (unit: number): boolean =>
-    lessons.some((l) => l.unit === unit) && !lessons.some((l) => l.unit === unit && isIn(l));
   return {
     gate: gate === undefined ? null : { unit: gate, today: tried(gate) },
-    outFor: (unit) => untouched(unit) && !isPassed(progress, unit) && !tried(unit),
+    // A unit not in the content has no lesson, and no test-out.
+    outFor: (unit) =>
+      lessons.some((l) => l.unit === unit) && !isPassed(progress, unit) && !tried(unit),
   };
 }
 

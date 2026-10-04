@@ -50,12 +50,12 @@ describe("ProgressPage for a returning learner", () => {
     expect(screen.getByText("52").nextSibling?.textContent).toBe("minutes this week");
   });
 
-  it("lists three weak skills with meters and the spare-minutes line", () => {
+  it("lists three weak skills with meters and the reviews line", () => {
     render(<ProgressPage {...returningLearner} />);
     const meters = screen.getAllByRole("meter");
     expect(meters.map((m) => m.getAttribute("aria-valuenow"))).toEqual(["35", "48", "55"]);
     expect(screen.getByRole("meter", { name: "Hearing õ strength" })).toBeTruthy();
-    expect(screen.getByText("Spare minutes in a session go to these.")).toBeTruthy();
+    expect(screen.getByText("Reviews bring these back.")).toBeTruthy();
   });
 
   it("lists five units with Done, 60% and a locked hint", () => {
@@ -134,10 +134,10 @@ describe("ProgressPage on day one", () => {
     expect(screen.queryByRole("img", { name: /-day streak/ })).toBeNull();
   });
 
-  it("explains the empty weak spots and drops the spare-minutes line", () => {
+  it("explains the empty weak spots and drops the reviews line", () => {
     render(<ProgressPage {...dayOne} />);
     expect(screen.getByText(/Your weak spots show up here after a few sessions/)).toBeTruthy();
-    expect(screen.queryByText(/Spare minutes/)).toBeNull();
+    expect(screen.queryByText("Reviews bring these back.")).toBeNull();
     expect(screen.queryAllByRole("meter")).toHaveLength(0);
   });
 

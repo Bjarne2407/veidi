@@ -102,6 +102,24 @@ describe("lessonStatus: the unit test opens the next unit", () => {
     });
   });
 
+  it("holds unit 3 behind unit 1's test after a test-out of unit 2 while unit 1 was half done", () => {
+    // P4 and P19 as amended 2026-10-04: every earlier unit must be passed.
+    const unit2Out = Object.fromEntries(TEST_CONTENT.units[1]!.lessons.map((l) => [l.id, TODAY]));
+    const halfDone = progress({
+      lessons: { "u01-1": "2026-09-19", ...unit2Out },
+      tests: passed(2, TODAY),
+    });
+    const at = (state: ProgressState) => lessonStatus(TEST_CONTENT, state, NOW, OFFSET);
+    expect(at(halfDone)).toEqual({ ok: true, lesson: TEST_CONTENT.units[0]!.lessons[1] });
+    const unit1In = {
+      ...halfDone,
+      lessons: { ...halfDone.lessons, "u01-2": YESTERDAY, "u01-3": YESTERDAY },
+    };
+    expect(at(unit1In)).toEqual({ ok: false, reason: "test", unit: 1 });
+    const unit1Passed = { ...unit1In, tests: { ...unit1In.tests, ...passed(1, TODAY) } };
+    expect(at(unit1Passed)).toEqual({ ok: true, lesson: TEST_CONTENT.units[2]!.lessons[0] });
+  });
+
   describe("load check", () => {
     // Unit 1 passed, unit 2 tested out of today: its 40 items got cards today.
     const testedOut = (cardFields: Partial<CardState>): ProgressState => {
@@ -183,8 +201,14 @@ describe("testStatus: test-out", () => {
     expect(outFor(progress(), 2)).toBe(true);
   });
 
-  it("is closed once one lesson of the unit is introduced", () => {
-    expect(outFor(progress({ lessons: { "u01-1": "2026-09-19" } }), 1)).toBe(false);
+  it("is open on a started unit and on one with every lesson introduced", () => {
+    expect(outFor(progress({ lessons: { "u01-1": "2026-09-19" } }), 1)).toBe(true);
+    expect(outFor(progress({ lessons: UNIT1_DONE }), 1)).toBe(true);
+  });
+
+  it("is closed on a started unit tried today", () => {
+    const started = { lessons: { "u01-1": "2026-09-19" }, tests: failed(1, TODAY) };
+    expect(outFor(progress(started), 1)).toBe(false);
   });
 
   it("is closed the day a test-out failed, and open again the next day", () => {
