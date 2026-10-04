@@ -11,7 +11,6 @@ import {
   UNIT1_ITEMS,
 } from "@/domain/__fixtures__/planner-content";
 import { deepFreeze } from "@/domain/__fixtures__/reducer-content";
-import { LATE_CONTENT } from "@/domain/__fixtures__/renumbered-content";
 import { estimateLessonMs, newSession, planNext, type Session } from "@/domain/planner";
 
 const MIN = 60_000;
@@ -32,11 +31,13 @@ const learning = (dueAtMs: number | null): CardState =>
     dueAtMs,
   });
 
-// Unit 1 introduced and settled (nothing due for a week), so u02-1 is next and fits the load.
+// Unit 1 introduced, settled (nothing due for a week) and its test passed, so
+// u02-1 is next and fits the load.
 function unit1Done(cards: Record<string, CardState> = {}): ProgressState {
   const settled = Object.fromEntries(UNIT1_ITEMS.map((id) => [id, card()]));
   return progress({
     lessons: { "u01-1": "2026-09-20", "u01-2": "2026-09-21" },
+    tests: { "1": { lastDay: "2026-09-22", passed: true } },
     cards: { ...settled, ...cards },
   });
 }
@@ -93,13 +94,12 @@ describe("planNext", () => {
     expect(plan(unit1Done(), session).activity).toBeNull();
   });
 
-  it("does not start a lesson held back by the unit gate", () => {
+  it("does not start a lesson held back by the unit test", () => {
     const state = progress({
       lessons: { "u01-1": "2026-09-20", "u01-2": "2026-09-21" },
       dialogues: DIALOGUE_DONE,
     });
-    // As units 4 and 5: in units 1 to 3 the day's first lesson skips the gate.
-    expect(planNext(LATE_CONTENT, state, LESSON, NOW, OFFSET).activity).toBeNull();
+    expect(plan(state, LESSON).activity).toBeNull();
   });
 
   describe("due reviews", () => {

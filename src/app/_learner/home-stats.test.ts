@@ -33,7 +33,8 @@ const NEXT_LESSON = "Lesson u02-1";
 const aged = (days: number): CardState =>
   card({ lastReviewAtMs: NOW - days * DAY_MS, dueAtMs: NOW + 7 * DAY_MS });
 
-// Unit 1 introduced and its dialogue played; `due` of its cards due now, the rest `aged(rest)`.
+// Unit 1 introduced, its dialogue played and its test passed (P19); `due` of its cards due
+// now, the rest `aged(rest)`.
 function unit1(
   due: readonly string[],
   { rest = 9, lessons = UNIT1_DONE }: { rest?: number; lessons?: Record<string, string> } = {},
@@ -41,7 +42,8 @@ function unit1(
   const cards = Object.fromEntries(
     UNIT1_ITEMS.map((id) => [id, due.includes(id) ? card({ dueAtMs: NOW }) : aged(rest)]),
   );
-  return progress({ lessons, dialogues: DIALOGUE_DONE, cards });
+  const tests = { "1": { lastDay: "2026-09-22", passed: true } };
+  return progress({ lessons, dialogues: DIALOGUE_DONE, cards, tests });
 }
 
 const starts = (state: ProgressState, nowMs = NOW): HomeStarts =>

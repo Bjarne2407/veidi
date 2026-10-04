@@ -219,11 +219,11 @@ function run(l: Learner, c: SessionController, tally: Tally): readonly string[] 
   return c.session().lessons;
 }
 
-// ok, "ok overdue" (the lesson floor), finished, "gate ready/need" or "load projected/cap".
+// ok, "ok overdue" (the lesson floor), finished, "test unit" or "load projected/cap".
 function statusText(l: Learner): string {
   const status = lessonStatus(l.content, l.state, l.clock.ms, OFFSET_MIN);
   if (status.ok) return status.overdue ? "ok overdue" : "ok";
-  if (status.reason === "gate") return `gate ${status.ready}/${status.need}`;
+  if (status.reason === "test") return `test ${status.unit}`;
   return status.reason === "load" ? `load ${status.projected}/${status.cap}` : "finished";
 }
 
@@ -336,7 +336,7 @@ function summaryRow(sim: Simulation, later: number): Row {
     longestGap: longestLessonGap(sim.days),
     earlyMissed: earlyMissed(sim.days, later),
     starved: isStarved(sim.days) ? "yes" : "no",
-    gateDays: blocked("gate"),
+    gateDays: blocked("test"),
     loadDays: blocked("load"),
     okDays: blocked("ok"),
     maxDue: Math.max(...sim.days.map((d) => d.due)),
@@ -356,7 +356,7 @@ function main(): void {
       "",
       "== Days ==",
       "At 19:00, before the session: due (cards due today or earlier, any state), statusAtStart",
-      "(lessonStatus: ok, ok overdue, gate ready/need, load projected/cap, finished), secPerReview, dailyCapacity.",
+      "(lessonStatus: ok, ok overdue, test unit, load projected/cap, finished), secPerReview, dailyCapacity.",
       "After it: statusAtEnd, reviews (answers on cards in review state), answers (all), lessonsStarted,",
       "lessonIds, lessonsRemaining, minutes practised that day.",
       ...sims.flatMap((sim) => ["", `== ${sim.profile.name} ==`, ...table(sim.days)]),

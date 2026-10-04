@@ -10,7 +10,6 @@ import {
   progress,
   UNIT1_ITEMS,
 } from "@/domain/__fixtures__/planner-content";
-import { LATE_CONTENT } from "@/domain/__fixtures__/renumbered-content";
 import { retrievability } from "@/domain/srs";
 import {
   leeches,
@@ -25,6 +24,11 @@ import {
 const UNIT1_DONE = { "u01-1": "2026-09-20", "u01-2": "2026-09-21" };
 const LESSON_U02 = PLANNER_CONTENT.units[1]!.lessons[0]!;
 const LESSON_U01_2 = PLANNER_CONTENT.units[0]!.lessons[1]!;
+const UNIT1_PASSED = { "1": { lastDay: "2026-09-22", passed: true } };
+
+// A card introduced at `atMs` and still learning, due within the hour.
+const newToday = (atMs: number): CardState =>
+  card({ state: "learning", step: 0, stabilityDays: null, introducedAtMs: atMs, dueAtMs: NOW });
 
 // Unit 1 with `ready` settled cards and the rest still young (S < 3).
 function unit1Cards(ready: number): Record<string, CardState> {
@@ -70,11 +74,9 @@ describe("unitStatus", () => {
 
 describe("lessonStatus", () => {
   it("offers the first lesson not yet introduced", () => {
-    // The first lesson of the day in unit 1: early, so no time check either.
     expect(lessonStatus(PLANNER_CONTENT, progress(), NOW, OFFSET)).toEqual({
       ok: true,
       lesson: PLANNER_CONTENT.units[0]!.lessons[0],
-      early: true,
     });
   });
 
@@ -83,29 +85,24 @@ describe("lessonStatus", () => {
     expect(lessonStatus(PLANNER_CONTENT, state, NOW, OFFSET)).toEqual({
       ok: true,
       lesson: LESSON_U01_2,
-      early: true,
     });
   });
 
-  // The gate and the load check as units 4 and 5 (LATE_CONTENT): in units 1 to
-  // 3 the first lesson of a day skips both (stats-early-units.test.ts).
-  it("opens the gate at exactly 70% ready", () => {
-    const state = progress({ cards: unit1Cards(7), lessons: UNIT1_DONE });
-    expect(lessonStatus(LATE_CONTENT, state, NOW, OFFSET)).toEqual({
+  // The old 70% stability gate is gone (P19): only unit 1's test opens unit 2.
+  it("opens the next unit with its test passed and no card ready", () => {
+    const state = progress({ cards: unit1Cards(0), lessons: UNIT1_DONE, tests: UNIT1_PASSED });
+    expect(lessonStatus(PLANNER_CONTENT, state, NOW, OFFSET)).toEqual({
       ok: true,
       lesson: LESSON_U02,
     });
   });
 
-  it("closes the gate below 70% ready", () => {
-    const state = progress({ cards: unit1Cards(6), lessons: UNIT1_DONE });
-    expect(lessonStatus(LATE_CONTENT, state, NOW, OFFSET)).toEqual({
+  it("keeps the next unit closed with every card ready and the test not taken", () => {
+    const state = progress({ cards: unit1Cards(10), lessons: UNIT1_DONE });
+    expect(lessonStatus(PLANNER_CONTENT, state, NOW, OFFSET)).toEqual({
       ok: false,
-      reason: "gate",
-      lesson: LESSON_U02,
-      unit: 4,
-      ready: 6,
-      need: 7,
+      reason: "test",
+      unit: 1,
     });
   });
 
@@ -118,14 +115,16 @@ describe("lessonStatus", () => {
   });
 
   describe("load check", () => {
-    // 60 s per review leaves room for 4 reviews a day.
-    const slow = { recentAnswerMs: [60_000], lessons: UNIT1_DONE };
+    // 60 s per review leaves room for 4 reviews a day; unit 1's test is passed.
+    const slow = { recentAnswerMs: [60_000], lessons: UNIT1_DONE, tests: UNIT1_PASSED };
+    const status = (cards: Record<string, CardState>) =>
+      lessonStatus(PLANNER_CONTENT, progress({ ...slow, cards }), NOW, OFFSET);
 
     it("holds the lesson back when projected reviews exceed the daily capacity", () => {
-      // Today's 10 new cards plus the lesson's 3.
+      // Today's 10 new cards, still learning, plus the lesson's 3.
       const cards = unit1Cards(10);
-      for (const id of UNIT1_ITEMS) cards[id] = { ...cards[id]!, introducedAtMs: NOW };
-      expect(lessonStatus(LATE_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
+      for (const id of UNIT1_ITEMS) cards[id] = newToday(NOW);
+      expect(status(cards)).toEqual({
         ok: false,
         reason: "load",
         lesson: LESSON_U02,
@@ -135,11 +134,10 @@ describe("lessonStatus", () => {
     });
 
     it("allows the lesson when projected reviews just fit", () => {
-      const cards = { ...unit1Cards(10), "u01-w0": card({ introducedAtMs: NOW - DAY_MS / 4 }) };
-      expect(lessonStatus(LATE_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
-        ok: true,
-        lesson: LESSON_U02,
-      });
+      const cards = { ...unit1Cards(10), "u01-w0": newToday(NOW - DAY_MS / 4) };
+      expect(status(cards)).toEqual({ ok: true, lesson: LESSON_U02 });
+      // One more new card today tips it over.
+      expect(status({ ...cards, "u01-w1": newToday(NOW) })).toMatchObject({ reason: "load" });
     });
 
     it("counts the busiest coming day but not today", () => {
@@ -147,7 +145,7 @@ describe("lessonStatus", () => {
       cards["u01-w0"] = card({ dueAtMs: NOW });
       cards["u01-w1"] = card({ dueAtMs: NOW + 3 * DAY_MS });
       cards["u01-w2"] = card({ dueAtMs: NOW + 3 * DAY_MS });
-      expect(lessonStatus(LATE_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
+      expect(status(cards)).toEqual({
         ok: false,
         reason: "load",
         lesson: LESSON_U02,
@@ -160,25 +158,19 @@ describe("lessonStatus", () => {
     it("does not count a removed item's card due tomorrow", () => {
       const cards = {
         ...unit1Cards(10),
-        "u01-w0": card({ introducedAtMs: NOW }),
+        "u01-w0": newToday(NOW),
         "u01-gone": card({ dueAtMs: NOW + DAY_MS }),
       };
-      expect(lessonStatus(LATE_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
-        ok: true,
-        lesson: LESSON_U02,
-      });
+      expect(status(cards)).toEqual({ ok: true, lesson: LESSON_U02 });
     });
 
     it("does not count a removed item's card introduced today", () => {
       const cards = {
         ...unit1Cards(10),
         "u01-w0": card({ dueAtMs: NOW + DAY_MS }),
-        "u01-gone": card({ introducedAtMs: NOW }),
+        "u01-gone": newToday(NOW),
       };
-      expect(lessonStatus(LATE_CONTENT, progress({ ...slow, cards }), NOW, OFFSET)).toEqual({
-        ok: true,
-        lesson: LESSON_U02,
-      });
+      expect(status(cards)).toEqual({ ok: true, lesson: LESSON_U02 });
     });
   });
 });

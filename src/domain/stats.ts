@@ -1,5 +1,5 @@
 // Progress statistics, ported from the old model.mjs. The planner reads
-// lessonStatus, unitStatus, tagStats, weakest and secPerReview; the rest feed
+// lessonStatus, testStatus, unitStatus, tagStats, weakest and secPerReview; the rest feed
 // the progress screen. Every "today" is read at the device's current offset
 // (offsetMin), and so are card dates, which don't store their own (decision
 // A15). Items marked removed count as absent everywhere.
@@ -25,7 +25,8 @@ const READY_STABILITY_DAYS = 3;
 // with days off the calendar gap is longer.
 const LESSON_FLOOR_PRACTISED_DAYS = 5;
 // Decision P4 (2026-10-02): in units 1 to 3 the first new lesson of a day
-// starts whatever the unit gate and the load check say.
+// started whatever the unit gate and the load check said. Gone since P19
+// (2026-10-03); only the progress screen still reads it, until plan 58.
 export const EARLY_UNITS = 3;
 const FORECAST_DAYS = 7;
 const WEAKEST_MIN_COUNT = 5;
@@ -120,7 +121,7 @@ export interface UnitStatus {
   ready: number;
   // Every lesson introduced.
   done: boolean;
-  // Done and at least 70% ready: the next unit may start.
+  // Done and at least 70% ready (the old unit gate; the progress screen reads it until plan 58).
   solid: boolean;
 }
 
@@ -143,33 +144,33 @@ export function unitStatus(content: Content, progress: ProgressState, unit: numb
 }
 
 export type LessonStatus =
-  // Overdue: it may start whatever the gate and the load check say, and it
-  // opens the session, before due learning cards and reviews. Early: the first
-  // lesson of a day in units 1 to 3, which may start whatever the time left too.
-  | { ok: true; lesson: Lesson; overdue?: true; early?: true }
+  // Overdue: it may start whatever the load check says, and it opens the
+  // session, before due learning cards and reviews.
+  | { ok: true; lesson: Lesson; overdue?: true }
   | { ok: false; reason: "finished" }
-  | { ok: false; reason: "gate"; lesson: Lesson; unit: number; ready: number; need: number }
+  // The test of `unit`, the unit before the lesson's, is not passed (P19).
+  | { ok: false; reason: "test"; unit: number }
   | { ok: false; reason: "load"; lesson: Lesson; projected: number; cap: number };
 
 // Whether the learner practised on 5 or more days after the day the last
 // lesson was started and before `today`. Days off don't count, so a long break
 // makes nothing overdue, and neither does today, so the answer holds all day.
 function isLessonOverdue(progress: ProgressState, today: DayKey): boolean {
-  const lastLessonDay = Object.values(progress.lessons).reduce<DayKey | null>(
-    (latest, started) => (latest === null || started > latest ? started : latest),
-    null,
-  );
-  if (lastLessonDay === null) return false;
+  // Day keys sort as dates.
+  const lastLessonDay = Object.values(progress.lessons).toSorted().at(-1);
+  if (lastLessonDay === undefined) return false;
   const practised = Object.entries(progress.days).filter(
     ([key, day]) => key > lastLessonDay && key < today && day.practiceMs > 0,
   );
   return practised.length >= LESSON_FLOOR_PRACTISED_DAYS;
 }
 
-// Whether the next lesson may start now: the previous unit must be solid, and
-// its items must not push a coming day's reviews over the daily capacity.
-// Neither holds back a lesson that is overdue, nor the first lesson of a day
-// in units 1 to 3, which skips the planner's time check as well (decision P4).
+const isPassed = (p: ProgressState, unit: number) => p.tests[String(unit)]?.passed === true;
+
+// Whether the next lesson may start now (P4 as amended 2026-10-03, P19): from
+// the second unit on, the test of the unit before must be passed, and the
+// lesson's items must not push a coming day's reviews over the daily capacity.
+// A lesson that is overdue passes the load check, never a test.
 export function lessonStatus(
   content: Content,
   progress: ProgressState,
@@ -179,22 +180,18 @@ export function lessonStatus(
   const next = indexOf(content).lessons.find((l) => progress.lessons[l.lesson.id] === undefined);
   if (!next) return { ok: false, reason: "finished" };
   const lesson = next.lesson;
+  // The unit before in the curriculum; none for the first one.
+  const prev = content.units[content.units.findIndex((u) => u.unit === next.unit) - 1]?.unit;
+  if (prev !== undefined && !isPassed(progress, prev))
+    return { ok: false, reason: "test", unit: prev };
   const today = dayKey(nowMs, offsetMin);
-  const early = next.unit <= EARLY_UNITS && !Object.values(progress.lessons).includes(today);
-  const flag = early ? { early: true as const } : {};
-  if (isLessonOverdue(progress, today)) return { ok: true, lesson, overdue: true, ...flag };
-  if (early) return { ok: true, lesson, early: true };
-  if (next.unit > 1) {
-    const prev = unitStatus(content, progress, next.unit - 1);
-    if (!prev.solid) {
-      const need = Math.ceil(UNIT_GATE * prev.items);
-      return { ok: false, reason: "gate", lesson, unit: next.unit - 1, ready: prev.ready, need };
-    }
-  }
+  if (isLessonOverdue(progress, today)) return { ok: true, lesson, overdue: true };
   const forecast = dueForecast(content, progress, nowMs, offsetMin);
   const items = indexOf(content).items;
+  // Cards in review are in the forecast already; a passed test-out starts its cards there.
   const newToday = Object.entries(progress.cards).filter(
-    ([id, card]) => items.has(id) && dayKey(card.introducedAtMs, offsetMin) === today,
+    ([id, card]) =>
+      items.has(id) && card.state !== "review" && dayKey(card.introducedAtMs, offsetMin) === today,
   ).length;
   // New items graduate with a ~2-day interval, so today's new items all land on roughly the same day.
   const projected = Math.max(...forecast.slice(1)) + newToday + next.items.length;
@@ -203,6 +200,38 @@ export function lessonStatus(
     return { ok: false, reason: "load", lesson, projected: Math.round(projected), cap };
   }
   return { ok: true, lesson };
+}
+
+export interface TestStatus {
+  // The lowest unit whose lessons are all introduced and whose test is not
+  // passed, and whether it was tried today (one attempt a day); null for none.
+  gate: { unit: number; today: boolean } | null;
+  // Whether `unit` may be tested out of: none of its lessons introduced, its
+  // test not passed and not tried today.
+  outFor: (unit: number) => boolean;
+}
+
+// Which unit tests may be taken now (P19).
+export function testStatus(
+  content: Content,
+  progress: ProgressState,
+  nowMs: number,
+  offsetMin: number,
+): TestStatus {
+  const today = dayKey(nowMs, offsetMin);
+  const tried = (unit: number): boolean => progress.tests[String(unit)]?.lastDay === today;
+  const lessons = indexOf(content).lessons;
+  const isIn = (l: IndexedLesson): boolean => progress.lessons[l.lesson.id] !== undefined;
+  const gate = content.units.find(
+    (u) => !isPassed(progress, u.unit) && lessons.every((l) => l.unit !== u.unit || isIn(l)),
+  )?.unit;
+  // A unit not in the content has no lesson, and no test-out.
+  const untouched = (unit: number): boolean =>
+    lessons.some((l) => l.unit === unit) && !lessons.some((l) => l.unit === unit && isIn(l));
+  return {
+    gate: gate === undefined ? null : { unit: gate, today: tried(gate) },
+    outFor: (unit) => untouched(unit) && !isPassed(progress, unit) && !tried(unit),
+  };
 }
 
 const MODE_LABELS: Readonly<Record<string, string>> = {
