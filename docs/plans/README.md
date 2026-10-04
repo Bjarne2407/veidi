@@ -9,7 +9,7 @@ dependency order; a worker reads exactly one of them.
 |---|---|
 | `docs/plans/kickoff.md` | How to start an orchestrator run |
 | `docs/standards.md` | Every decided standard; 00 turns it into rules and lint |
-| `00`–`60`, `C-content.md` | One plan per PR |
+| `00`–`62`, `C-content.md` | One plan per PR |
 | `docs/plans/blocked.md` | Questions a run couldn't decide, and Bjarne's answers |
 | `docs/plans/runs/` | Run logs, handovers, retros and start prompts |
 
@@ -156,6 +156,8 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 58 | [unit-test-screens](58-unit-test-screens.md), includes 59 | 57 (stacked on its steps 1 to 4, see its Order) | domain + ui |
 | 59 | [listening-off-and-dont-know](59-listening-off-and-dont-know.md) | built inside 58 | domain + ui |
 | 60 | [summary-not-earned](60-summary-not-earned.md) | 51 (Bjarne, 2026-10-04: by the morning) | ui |
+| 61 | [unit-test-follow-ups](61-unit-test-follow-ups.md) | 57, 58 | domain + ui |
+| 62 | [content-follow-ups](62-content-follow-ups.md) | 55 | content |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan
