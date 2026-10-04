@@ -6,7 +6,7 @@
     {
       "id": "u04-1",
       "title": "I live, you work: verb endings",
-      "situation": "Your first breakfast with your new roommate in the dorm kitchen. They ask where you live, what you do and who is coming over.",
+      "situation": "Your first breakfast with your new roommate in the dorm kitchen. They ask where you are from, what you do and who is coming over.",
       "grammar": "<p>An Estonian dictionary lists a verb in its <b>ma-form</b>: <i>elama</i> (to live), <i>töötama</i> (to work), <i>tulema</i> (to come). Take off <i>-ma</i> and you have the stem: <i>ela-</i>, <i>tööta-</i>, <i>tule-</i>.</p><p>English changes the verb only for he, she and it: <i>I live</i>, but <i>she lives</i>. Estonian adds an ending for every person. You already know the pattern from <i>olema</i>: <i>ma ole<b>n</b></i>, <i>sa ole<b>d</b></i>. Most verbs take the same endings:</p><table><tr><td><i>ma ela<b>n</b></i></td><td>I live</td></tr><tr><td><i>sa ela<b>d</b></i></td><td>you live (one friend)</td></tr><tr><td><i>ta ela<b>b</b></i></td><td>he / she lives</td></tr><tr><td><i>me ela<b>me</b></i></td><td>we live</td></tr><tr><td><i>te ela<b>te</b></i></td><td>you live (several, or polite)</td></tr><tr><td><i>nad ela<b>vad</b></i></td><td>they live</td></tr></table><p>The same endings go on <i>tööta-</i>: <i>ma töötan</i>, <i>ta töötab</i>, <i>nad töötavad</i>. Since the ending already shows who it is, people often leave out <i>ma</i> or <i>sa</i> in speech: <i>Elan siin.</i> Keeping the pronoun is always correct.</p><p>Estonian has one present form where English has two. <i>Ma töötan</i> is both <i>I work</i> and <i>I am working</i>. It also covers plans: <i>Nad tulevad homme</i>, they are coming tomorrow.</p><p>Questions work as in unit 3, with no extra <i>do</i>. The verb itself goes into the question: <i>Kas te elate siin?</i>, do you live here? <i>Kus sa elad?</i>, where do you live?</p>",
       "sound": {
         "note": "<p>Stress stays on the first syllable, however many endings follow: <i>E-la-vad</i>, <i>TÖÖ-ta-me</i>. Let the endings run on lightly after it.</p><p>The pronouns <i>ma</i>, <i>sa</i> and <i>ta</i> have a short vowel. Hold it longer and you get a different word. Each pair below differs only in length.</p>",
@@ -570,8 +570,8 @@
       { "who": "Emily", "et": "Aitäh! Ja sina?", "en": "Thanks! And you?" },
       {
         "who": "Katrin",
-        "et": "Ma õpin ka kodus. Homme on eksam.",
-        "en": "I'm studying at home too. There's an exam tomorrow."
+        "et": "Ma õpin ka eesti keelt. Homme on eksam.",
+        "en": "I'm studying Estonian too. There's an exam tomorrow."
       },
       {
         "who": "Emily",

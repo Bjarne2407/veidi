@@ -748,8 +748,8 @@
       },
       {
         "who": "Giulia",
-        "et": "Ma pean veel natuke töötama. Me tuleme varsti.",
-        "en": "I have to work a little longer. We'll come soon."
+        "et": "Ma pean veel natuke õppima. Me tuleme varsti.",
+        "en": "I have to study a little longer. We'll come soon."
       },
       {
         "who": "Mart",
@@ -792,7 +792,7 @@
         "options": [
           "The cafe is still closed",
           "Her friend is late",
-          "Giulia has to work a little longer"
+          "Giulia has to study a little longer"
         ],
         "answer": 2
       }

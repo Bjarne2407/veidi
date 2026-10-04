@@ -116,7 +116,7 @@
           "en": "The gingerbread cookie is cheap, only one euro.",
           "note": "After üks, euro does not change. ainult = only. Forms: piparkook, piparkoogi, piparkooki.",
           "cloze": "euro",
-          "hint": "euro",
+          "hint": "currency",
           "strict": true,
           "tags": ["g:numbers-cardinal", "t:numbers-prices"],
           "words": ["piparkook", "olema", "odav", "ainult", "üks", "euro"]
@@ -745,8 +745,8 @@
       { "who": "Kasia", "et": "Ma maksan kaardiga.", "en": "I'll pay by card." },
       {
         "who": "Liis",
-        "et": "Aitäh! Kõik on valmis.",
-        "en": "Thank you! It's all ready."
+        "et": "Aitäh! Head isu!",
+        "en": "Thank you! Enjoy!"
       },
       { "who": "Kasia", "et": "Suur aitäh!", "en": "Thanks a lot!" }
     ],
