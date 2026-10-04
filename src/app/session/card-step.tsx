@@ -153,18 +153,20 @@ export function CardStep({
   ) : null;
   return (
     <AnswerReportContext value={flag}>
-      <CardBody
-        activity={activity}
-        item={item}
-        answered={answered}
-        onAnswer={answer}
-        onDontKnow={dontKnow}
-        onCantListen={() => {
-          run.controller.cantListen();
-          setListeningOff(true);
-        }}
-        onContinue={moveOn}
-      />
+      <div inert={listeningOff} className="contents">
+        <CardBody
+          activity={activity}
+          item={item}
+          answered={answered}
+          onAnswer={answer}
+          onDontKnow={dontKnow}
+          onCantListen={() => {
+            run.controller.cantListen();
+            setListeningOff(true);
+          }}
+          onContinue={moveOn}
+        />
+      </div>
       <ListeningOffSheet open={listeningOff} onContinue={moveOn} />
     </AnswerReportContext>
   );

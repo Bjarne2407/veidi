@@ -27,22 +27,24 @@ export function DialogueStep({ activity, run }: { activity: DialogueActivity; ru
   const [listeningOff, setListeningOff] = useState(false);
   return (
     <>
-      <ListeningQuiz
-        dialogue={activity.dialogue}
-        learner=""
-        autoplay={settings.autoPlay && settings.listening}
-        audio={audioByLine(activity)}
-        onCantListen={() => {
-          run.controller.cantListen();
-          setListeningOff(true);
-        }}
-        onDone={({ score, of }) => {
-          // The event needs at least one question; a dialogue without any just moves on.
-          if (of > 0) run.controller.completeDialogue(score);
-          else run.controller.next();
-          run.refresh();
-        }}
-      />
+      <div inert={listeningOff} className="contents">
+        <ListeningQuiz
+          dialogue={activity.dialogue}
+          learner=""
+          autoplay={settings.autoPlay && settings.listening}
+          audio={audioByLine(activity)}
+          onCantListen={() => {
+            run.controller.cantListen();
+            setListeningOff(true);
+          }}
+          onDone={({ score, of }) => {
+            // The event needs at least one question; a dialogue without any just moves on.
+            if (of > 0) run.controller.completeDialogue(score);
+            else run.controller.next();
+            run.refresh();
+          }}
+        />
+      </div>
       <ListeningOffSheet
         open={listeningOff}
         onContinue={() => {

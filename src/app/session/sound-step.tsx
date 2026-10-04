@@ -23,31 +23,33 @@ export function SoundStep({ activity, run }: { activity: SoundActivity; run: Run
   const word = trial.pair.words[trial.target];
   return (
     <>
-      <SoundDrillCard
-        key={at}
-        pair={trial.pair}
-        target={trial.target}
-        audioSrc={AUDIO[word.et] ?? ""}
-        picked={picked}
-        notes={SOUND_NOTES[activity.tag] ?? NO_NOTES}
-        onPick={(index) => {
-          setPicked(index);
-          run.controller.pickSound(index === trial.target);
-        }}
-        onCantListen={() => {
-          run.controller.cantListen();
-          setListeningOff(true);
-        }}
-        onContinue={() => {
-          if (at + 1 < trials.length) {
-            setAt(at + 1);
-            setPicked(undefined);
-            return;
-          }
-          run.controller.completeSound();
-          run.refresh();
-        }}
-      />
+      <div inert={listeningOff} className="contents">
+        <SoundDrillCard
+          key={at}
+          pair={trial.pair}
+          target={trial.target}
+          audioSrc={AUDIO[word.et] ?? ""}
+          picked={picked}
+          notes={SOUND_NOTES[activity.tag] ?? NO_NOTES}
+          onPick={(index) => {
+            setPicked(index);
+            run.controller.pickSound(index === trial.target);
+          }}
+          onCantListen={() => {
+            run.controller.cantListen();
+            setListeningOff(true);
+          }}
+          onContinue={() => {
+            if (at + 1 < trials.length) {
+              setAt(at + 1);
+              setPicked(undefined);
+              return;
+            }
+            run.controller.completeSound();
+            run.refresh();
+          }}
+        />
+      </div>
       <ListeningOffSheet
         open={listeningOff}
         onContinue={() => {

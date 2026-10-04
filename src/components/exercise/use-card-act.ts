@@ -13,7 +13,7 @@ interface CardActOptions {
 
 /**
  * What Enter and Check do. Locked from the first check or "I don't know", so a second Enter or tap
- * before `result` arrives is ignored. `dontKnow` and `cantListen` are the handlers for the card's links: undefined
+ * before `result` arrives is ignored. `dontKnow` and `cantListen` (which also lock) are the handlers for the card's links: undefined
  * without the callback or once locked.
  */
 export function useCardAct({
@@ -40,5 +40,13 @@ export function useCardAct({
           onDontKnow();
         }
       : undefined;
-  return { locked, act, dontKnow, cantListen: locked ? undefined : onCantListen };
+  // Locked like the others: nothing can be answered under the listening-off sheet.
+  const cantListen =
+    onCantListen && !locked
+      ? () => {
+          setSubmitted(true);
+          onCantListen();
+        }
+      : undefined;
+  return { locked, act, dontKnow, cantListen };
 }
