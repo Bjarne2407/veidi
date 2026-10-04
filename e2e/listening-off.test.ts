@@ -18,6 +18,7 @@ import {
   canNowSay,
   cantListen,
   cardItemId,
+  currentStep,
   dontKnow,
   lessonIntro,
   nextCard,
@@ -144,11 +145,12 @@ test("Can't listen now turns listening off for the session and in Settings, and 
   for (let cards = 0; cards < 8; cards++) {
     await expect(
       page
-        .getByText(/^(Build it|Write|Fill the|Which word)/)
+        .getByText(/^(Build it|Write|Fill the)/)
         .first()
         .or(lessonIntro(page))
         .or(canNowSay(page)),
     ).toBeVisible();
+    expect(await currentStep(page)).not.toBe("sound");
     const step = await nextCard(page);
     expect(step).not.toBe("dictation");
     await expect(page.getByText("Which word did you hear?", { exact: true })).toHaveCount(0);
