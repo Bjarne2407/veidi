@@ -108,10 +108,12 @@ describe("a phrase group's screen in the session", () => {
       o.startsWith("group") ? o : String(LIVE.findIndex((i) => i.id === o)),
     );
     expect(labels).toEqual(
-      "0 1 2 3 group-1 4 5 6 7 group-2 8 9 10 11".split(" ").map((l) => l.replace("-", " ")),
+      "0 1 2 3 group-1 4 5 6 group-2 7 8 9 group-3 10 11 12"
+        .split(" ")
+        .map((l) => l.replace("-", " ")),
     );
-    expect(order.filter((o) => o.startsWith("group"))).toEqual(["group 1", "group 2"]);
-    for (const g of [1, 2]) {
+    expect(order.filter((o) => o.startsWith("group"))).toEqual(["group 1", "group 2", "group 3"]);
+    for (const g of [1, 2, 3]) {
       const at = order.indexOf(`group ${String(g)}`);
       const ids = new Set(GROUPS[g]?.map((i) => i.id));
       expect(order.findIndex((o) => ids.has(o))).toBe(at + 1);
@@ -149,7 +151,7 @@ describe("a phrase group's screen for cards from an earlier session", () => {
       session: () => ({ kind: REVIEW_KIND }),
     } as unknown as SessionController;
     expect(groupToShow(controller, first.id)).toBeNull();
-    expect(groupToShow(controller, LIVE[1]!.id)).toMatchObject({ index: 0, count: 3 });
+    expect(groupToShow(controller, LIVE[1]!.id)).toMatchObject({ index: 0, count: 4 });
   });
 
   it("never shows a group in a unit test, though its phrases were never answered", () => {

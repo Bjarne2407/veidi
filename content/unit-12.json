@@ -756,7 +756,17 @@
           "cloze": "soe",
           "hint": "warm",
           "tags": ["g:olema-present", "t:weather", "t:writing"],
-          "words": ["siin", "olema", "soe", "ja", "päike", "paistma"]
+          "words": ["siin", "olema", "soe", "ja", "päike", "paistma"],
+          "removed": true
+        },
+        {
+          "id": "c12-3-28",
+          "et": "Siin on külm, aga ilus.",
+          "en": "It's cold here, but beautiful.",
+          "cloze": "külm",
+          "hint": "cold",
+          "tags": ["g:olema-present", "t:weather", "t:writing"],
+          "words": ["siin", "olema", "külm", "aga", "ilus"]
         },
         {
           "id": "c12-2-11",
@@ -833,7 +843,19 @@
           "hint": "by train",
           "strict": true,
           "tags": ["g:future-with-present", "g:comitative-abessive", "t:holidays"],
-          "words": ["homme", "sõitma", "rong", "Tallinn"]
+          "words": ["homme", "sõitma", "rong", "Tallinn"],
+          "removed": true
+        },
+        {
+          "id": "c12-3-27",
+          "et": "Homme sõidame rongiga Tartusse.",
+          "en": "Tomorrow we're going to Tartu by train.",
+          "note": "No me needed: the ending -me already says we.",
+          "cloze": "rongiga",
+          "hint": "by train",
+          "strict": true,
+          "tags": ["g:future-with-present", "g:comitative-abessive", "t:holidays"],
+          "words": ["homme", "sõitma", "rong", "Tartu"]
         },
         {
           "id": "c12-3-17",
@@ -907,7 +929,7 @@
       ],
       "shadow": [
         "Kallis Liis! Tervitused Tallinnast!",
-        "Siin on soe ja päike paistab.",
+        "Siin on külm, aga ilus.",
         "Homme sõidame edasi Viljandisse. Kohtumiseni!"
       ]
     }

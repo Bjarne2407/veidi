@@ -25,10 +25,10 @@ export async function playLessonOne(page: Page): Promise<void> {
       await expectNoSeriousViolations(page);
     }
     if (step === "lesson") {
-      // The intro, then the screens before the second and third group of phrases.
-      if (++intros > 3)
+      // The intro, then the screens before the second, third and fourth group of phrases.
+      if (++intros > 4)
         throw new Error(
-          `a fourth lesson screen came with lesson 1 phrases left: ${[...todo].join()}`,
+          `a fifth lesson screen came with lesson 1 phrases left: ${[...todo].join()}`,
         );
       await practiseLesson(page);
       continue;
