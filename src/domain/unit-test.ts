@@ -87,7 +87,7 @@ export interface TestKind {
 
 // Whether the test may be taken: a gate test once a day while it is the gate,
 // a test-out while testStatus opens one (P19).
-function isOffered(
+export function isOffered(
   content: Content,
   progress: ProgressState,
   { unit, mode }: TestKind,

@@ -6,6 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import { authClient } from "@/client/auth-client";
 import type { UseProgress } from "@/client/use-progress";
 import { LoadingSkeleton } from "@/components/settings/loading-skeleton";
+import { isOffered } from "@/domain/unit-test";
 
 import { CONTENT } from "../_learner/content";
 import { Learner } from "../_learner/learner";
@@ -37,24 +38,41 @@ function BackHome() {
   return null;
 }
 
+// A unit test's link opened when that test is not offered (passed, tried today, not due): home,
+// with no screen of its own (blocked.md "58 unit-test-screens stale test link").
+function TestNotOffered() {
+  const router = useRouter();
+  useEffect(() => {
+    router.replace("/");
+  }, [router]);
+  return null;
+}
+
 // The session's kind from the URL (`?kind=…&lesson=…`, a test's `&unit=…&mode=…`), read once on
 // arrival. A test with `intro=1` shows its intro first (plan 58); "Start the test" replaces the
 // URL without it, and the route's key is the query, so the session starts from a fresh state.
+// Whether a test is offered is judged on arrival too: a test the learner just finished is no
+// longer offered, and its result still shows.
 function Ready({ progress, isGuest }: { progress: UseProgress; isGuest: boolean }) {
   const params = useSearchParams();
   const router = useRouter();
-  const [kind] = useState(() => {
+  const [{ kind, offered }] = useState(() => {
     const now = Date.now();
-    return sessionKindFrom(
+    const offsetMin = deviceOffsetMin(now);
+    const arrived = sessionKindFrom(
       {
         kind: params.get("kind"),
         lesson: params.get("lesson"),
         unit: params.get("unit"),
         mode: params.get("mode"),
       },
-      { content: CONTENT, progress: progress.state, nowMs: now, offsetMin: deviceOffsetMin(now) },
+      { content: CONTENT, progress: progress.state, nowMs: now, offsetMin },
     );
+    const offered =
+      arrived.kind !== "test" || isOffered(CONTENT, progress.state, arrived, now, offsetMin);
+    return { kind: arrived, offered };
   });
+  if (!offered) return <TestNotOffered />;
   if (kind.kind === "test" && params.get("intro") === "1") {
     const from: TestIntroFrom | undefined =
       params.get("from") === "progress" ? "progress" : undefined;

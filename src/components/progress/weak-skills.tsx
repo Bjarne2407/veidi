@@ -37,9 +37,7 @@ export function WeakSkills({ skills }: { skills: readonly WeakSkill[] }) {
               </li>
             ))}
           </ul>
-          <p className="text-ink-3 m-0 text-left text-xs">
-            Spare minutes in a session go to these.
-          </p>
+          <p className="text-ink-3 m-0 text-left text-xs">Reviews bring these back.</p>
         </>
       )}
     </>
