@@ -179,6 +179,8 @@ describe("passed scores", () => {
   it("keeps each unit's last passed score, gate or test-out, in any order", () => {
     const events = [test(1, 1, NOW + 2 * DAY_MS), test(1, 2, NOW), test(2, 0, NOW, 2, "out")];
     expect(passedScores(TEST_CONTENT, events)).toEqual({ 1: 19, 2: 20 });
+    const reversed = [test(1, 2, NOW), test(1, 1, NOW + 2 * DAY_MS)];
+    expect(passedScores(TEST_CONTENT, reversed)).toEqual({ 1: 19 });
   });
 
   it("skips a failed test after a pass and leaves out a unit never passed", () => {
@@ -189,5 +191,7 @@ describe("passed scores", () => {
   it("breaks a tie on the same time by the larger id", () => {
     const events = [test(1, 0, NOW, 3), test(1, 4, NOW, 2)];
     expect(passedScores(TEST_CONTENT, events)).toEqual({ 1: 20 });
+    const reversed = [test(1, 4, NOW, 2), test(1, 0, NOW, 3)];
+    expect(passedScores(TEST_CONTENT, reversed)).toEqual({ 1: 20 });
   });
 });

@@ -160,8 +160,8 @@ const isLater = (a: UnitTestEvent, b: UnitTestEvent): boolean =>
 
 /**
  * Each unit's score from its last passed test, gate or test-out, as testScore
- * gave it, so Progress shows what the result screen showed. Units never passed
- * are left out. The events may come in any order.
+ * gave it, so the score on Progress matches the one on the result screen. Units
+ * never passed are left out. The events may come in any order.
  */
 export function passedScores(
   content: Content,

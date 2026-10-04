@@ -240,6 +240,17 @@ describe("session route, a unit test that is not offered", () => {
     expect(createSessionController).not.toHaveBeenCalled();
   });
 
+  it("sends a gate link home while the unit's lessons are not all in", async () => {
+    signedIn(false);
+    loaded(emptyState());
+    query.search = "kind=test&unit=2&mode=gate";
+    render(<SessionEntry />);
+    await waitFor(() => {
+      expect(replace).toHaveBeenCalledWith("/");
+    });
+    expect(createSessionController).not.toHaveBeenCalled();
+  });
+
   it("waits for progress to load before judging the link", () => {
     signedIn(false);
     vi.mocked(useProgress).mockReturnValue({
