@@ -8,22 +8,23 @@ import { FirstVisit } from "@/components/home/first-visit";
 import { PENGUIN_WORDS } from "@/components/kit/penguin-words";
 import { ERROR_COPY } from "@/components/save-progress/copy";
 
+import { testIntroHref } from "../session/test-intro";
 import { playPenguinDrop, playPenguinTap } from "./penguin-talk";
 
-/** First visit: Start makes a guest and opens lesson 1 as a lesson session. */
+/** First visit: Start makes a guest and opens lesson 1; the test-out link opens the unit 1 test intro. */
 export function StartScreen() {
   const router = useRouter();
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  const start = async () => {
+  const start = async (href: string) => {
     if (busy) return;
     setBusy(true);
     setFailed(false);
     try {
       const { error } = await authClient.signIn.anonymous();
       if (!error) {
-        router.push("/session?kind=lesson");
+        router.push(href);
         return;
       }
       if (error.code === "signup_closed") {
@@ -44,7 +45,10 @@ export function StartScreen() {
       onPenguinTap={playPenguinTap}
       onFlowerDrop={playPenguinDrop}
       onStart={() => {
-        void start();
+        void start("/session?kind=lesson");
+      }}
+      onTestOut={() => {
+        void start(testIntroHref(1, "out"));
       }}
       onHaveProgress={() => {
         router.push("/save?mode=login");

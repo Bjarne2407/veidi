@@ -80,4 +80,19 @@ describe("FirstVisit", () => {
     setup();
     expect(screen.queryByRole("alert")).toBeNull();
   });
+
+  it("calls onTestOut from the link-styled button under the two actions", () => {
+    const onStart = vi.fn();
+    const onTestOut = vi.fn();
+    render(<FirstVisit onStart={onStart} onHaveProgress={vi.fn()} onTestOut={onTestOut} />);
+    expect(screen.getByText(/Already know some Estonian\?/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Test out of unit 1" }));
+    expect(onTestOut).toHaveBeenCalledTimes(1);
+    expect(onStart).not.toHaveBeenCalled();
+  });
+
+  it("hides the test-out line without onTestOut", () => {
+    setup();
+    expect(screen.queryByRole("button", { name: "Test out of unit 1" })).toBeNull();
+  });
 });

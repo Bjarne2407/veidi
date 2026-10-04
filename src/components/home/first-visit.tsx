@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 export interface FirstVisitProps {
   onStart: () => void;
   onHaveProgress: () => void;
+  /** Makes a guest and opens the unit 1 test-out; without it the line is not shown. */
+  onTestOut?: () => void;
   /** Shown just above Start, so it stays on screen on a phone. */
   error?: string | undefined;
   /** What the penguin says when tapped; without words it is not a button. */
@@ -17,10 +19,26 @@ export interface FirstVisitProps {
   onFlowerDrop?: () => void;
 }
 
+function TestOutLine({ onTestOut }: { onTestOut: () => void }) {
+  return (
+    <p className="text-ink-2 m-0 mt-1 text-sm">
+      Already know some Estonian?{" "}
+      <button
+        type="button"
+        onClick={onTestOut}
+        className="text-ink min-h-11 cursor-pointer font-semibold underline"
+      >
+        Test out of unit 1
+      </button>
+    </p>
+  );
+}
+
 /** Round 5 screen 1: welcome, one main action, a quiet way back in, the disclaimer. */
 export function FirstVisit({
   onStart,
   onHaveProgress,
+  onTestOut,
   error,
   words,
   onPenguinTap,
@@ -64,6 +82,7 @@ export function FirstVisit({
             <Button variant="quiet" full onClick={onHaveProgress}>
               I already have progress
             </Button>
+            {onTestOut && <TestOutLine onTestOut={onTestOut} />}
           </div>
           <p className="text-ink-3 m-0 mt-3 text-center text-xs">{DISCLAIMER}</p>
           <div className="mt-1">
