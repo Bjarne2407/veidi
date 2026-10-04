@@ -122,6 +122,14 @@
           "note": "For friends. Sounds like English chow.",
           "tags": ["t:greetings", "g:sounds-alphabet"],
           "words": ["tšau"]
+        },
+        {
+          "id": "c01-1-11",
+          "et": "Terviseks!",
+          "en": "Cheers! / Bless you!",
+          "note": "Literally: to health. Said when you raise a glass and when someone sneezes. Forms: tervis, tervise, tervist.",
+          "tags": ["t:greetings", "g:sounds-alphabet"],
+          "words": ["tervis"]
         }
       ],
       "shadow": ["Tere õhtust! Minu nimi on Anna.", "Head ööd! Nägemist!"]

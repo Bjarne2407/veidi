@@ -215,6 +215,19 @@ export const content = {
               "words": [
                 "tšau"
               ]
+            },
+            {
+              "id": "c01-1-11",
+              "et": "Terviseks!",
+              "en": "Cheers! / Bless you!",
+              "note": "Literally: to health. Said when you raise a glass and when someone sneezes. Forms: tervis, tervise, tervist.",
+              "tags": [
+                "t:greetings",
+                "g:sounds-alphabet"
+              ],
+              "words": [
+                "tervis"
+              ]
             }
           ],
           "shadow": [
@@ -15841,6 +15854,7 @@ export const audio = {
   "Tere!": "/audio/161546eb2ce5.m4a",
   "Tere, kas ma saaksin Mariga rääkida?": "/audio/84aa7337724d.m4a",
   "Tere, kas ma saaksin Mariga rääkida? Hetk, palun.": "/audio/8488d7040dcf.m4a",
+  "Terviseks!": "/audio/56c3832814d4.m4a",
   "Tervitused Tallinnast!": "/audio/942ab1bd0698.m4a",
   "Toakaaslased on kodus.": "/audio/00d744fa284e.m4a",
   "Tualett on seal.": "/audio/ec041d8751d6.m4a",
