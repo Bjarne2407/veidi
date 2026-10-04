@@ -86,10 +86,14 @@ test("a report sent from an answer sheet is stored with the phrase and shows in 
     const inbox = await adminSide.newPage();
     await inbox.goto("/admin/reports");
     await expect(inbox.getByRole("heading", { name: "Reports" })).toBeVisible();
-    const row = inbox.getByRole("listitem").filter({ hasText: NOTE });
-    await expect(row).toHaveCount(1);
-    await expect(row).toContainText(phrase);
-    await expect(row).toContainText("Translation is wrong");
+    // The group is drawn twice (phone and desktop layout); only one is visible.
+    const group = inbox.locator("section:visible", { hasText: NOTE });
+    await expect(group).toContainText(NOTE);
+    await expect(group).toContainText(phrase);
+    await expect(group).toContainText("Translation is wrong");
+    await expectNoSeriousViolations(inbox);
+    await group.getByRole("button", { name: "Mark resolved" }).click();
+    await expect(inbox.getByText("No open reports.")).toBeVisible();
     await expectNoSeriousViolations(inbox);
   } finally {
     await adminSide.close();

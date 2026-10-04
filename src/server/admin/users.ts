@@ -102,6 +102,27 @@ const userStats = (now: Date) => sql`
     )
   `;
 
+// The 30-day strip per user, a CTE after userStats (needs today and per_day). See listUsers.
+const stripCte = sql`strip as (
+      select u.id as user_id,
+        jsonb_agg(
+          case when s.day < ${USER_CREATED_DAY} then null
+          else jsonb_build_object(
+            'day', to_char(s.day, 'YYYY-MM-DD'),
+            'minutes', ceil(coalesce(pd.ms, 0) / 60000)::int,
+            'answers', coalesce(pd.answers, 0)
+          ) end
+          order by s.day
+        ) as days
+      from "user" u
+      cross join today t
+      cross join generate_series(0, 29) as n
+      cross join lateral (select t.day - 29 + n as day) s
+      left join per_day pd on pd.user_id = u.id and pd.day = s.day
+      group by u.id
+    )
+  `;
+
 // Newest joined first, with the numbers of the progress log, in one statement.
 //
 // Streak: consecutive app days that earned the streak (180,000 ms of `time` events summed over
@@ -119,9 +140,12 @@ const userStats = (now: Date) => sql`
 // app day the account was created, USER_CREATED_DAY), otherwise the day with its practice
 // minutes (the day's ms rounded up, so 1 ms is 1 minute) and answers, zeros on empty days.
 // `day` is formatted in SQL so it never passes through a JS Date.
+// The strip is built in one linear pass: users crossed with an integer series of 30 offsets (an
+// estimate the planner gets right, unlike a per-user timestamp series, which pushed the cost over
+// the JIT threshold), hash joined to per_day on (user_id, day), then aggregated per user.
 export async function listUsers(now: Date): Promise<AdminUser[]> {
   const result = await db.execute<UserRow>(sql`
-    ${userStats(now)}
+    ${userStats(now)}, ${stripCte}
     select u.id, i.label, u.email,
       coalesce(u.is_anonymous, false) as is_guest,
       -- timestamp without time zone, stored as UTC wall clock (what drizzle reads it as)
@@ -146,19 +170,7 @@ export async function listUsers(now: Date): Promise<AdminUser[]> {
     left join per_user p on p.user_id = u.id
     left join day_counts d on d.user_id = u.id
     left join latest_run r on r.user_id = u.id
-    cross join lateral (
-      select jsonb_agg(
-        case when s.day::date < ${USER_CREATED_DAY} then null
-        else jsonb_build_object(
-          'day', to_char(s.day, 'YYYY-MM-DD'),
-          'minutes', ceil(coalesce(pd.ms, 0) / 60000)::int,
-          'answers', coalesce(pd.answers, 0)
-        ) end
-        order by s.day
-      ) as days
-      from generate_series(t.day - 29, t.day, interval '1 day') as s(day)
-      left join per_day pd on pd.user_id = u.id and pd.day = s.day::date
-    ) strip
+    left join strip on strip.user_id = u.id
     order by u.created_at desc, u.id
   `);
   return result.rows.map((row) => ({
