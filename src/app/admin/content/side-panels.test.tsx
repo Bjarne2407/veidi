@@ -68,3 +68,14 @@ describe("ReportKinds", () => {
     expect(widths(container)[1]).toBe("25%");
   });
 });
+
+describe("ModeErrors counts", () => {
+  it("groups thousands in the answer count", () => {
+    render(
+      <ModeErrors
+        rows={modeRows([{ mode: "dictate", answers: 8647, wrong: 100, wrongShare: 0.1 }])}
+      />,
+    );
+    expect(screen.getByText("8,647 answers")).toBeTruthy();
+  });
+});

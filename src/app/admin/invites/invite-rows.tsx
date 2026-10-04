@@ -9,7 +9,13 @@ import { Tag } from "../parts/tag";
 import { InviteActions } from "./invite-actions";
 import { inviteStatus } from "./invite-status";
 
-const DAY = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "30 Sep": a fixed three-letter month, because ICU's en-GB spells September "Sept".
+function formatDay(iso: string): string {
+  const d = new Date(iso);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+}
 
 const TH = "pr-3 pb-2 text-left text-xs font-semibold text-ink-3";
 // Below lg a row is a block: label and status on one line, then the rest full width.
@@ -27,7 +33,7 @@ function People({ invite, id }: { invite: InviteWithMembers; id: string }) {
               <li key={member.id} className="flex min-w-0 justify-between gap-3">
                 <span className="min-w-0 break-words">{member.email ?? "Guest"}</span>
                 <span className="text-ink-3 text-xs whitespace-nowrap">
-                  joined {DAY.format(new Date(member.joinedAt))}
+                  joined {formatDay(member.joinedAt)}
                 </span>
               </li>
             ))}
@@ -49,7 +55,7 @@ function InviteRow({ invite }: { invite: InviteWithMembers }) {
         <td className={cn(TD, "col-span-1 min-w-0 font-semibold break-words")}>{invite.label}</td>
         <td className={cn(TD, "lg:whitespace-nowrap")}>
           <div className="flex items-center gap-3">
-            <span className="text-sm whitespace-nowrap">
+            <span className="whitespace-nowrap tabular-nums lg:w-24">
               {invite.uses} of {invite.maxUses}
             </span>
             <div className="bg-paper-3 h-1.5 min-w-0 flex-1 overflow-hidden rounded-pill lg:w-24 lg:flex-none">
@@ -57,7 +63,7 @@ function InviteRow({ invite }: { invite: InviteWithMembers }) {
             </div>
           </div>
         </td>
-        <td className={cn(TD, "text-ink-2 text-sm")}>{DAY.format(new Date(invite.createdAt))}</td>
+        <td className={cn(TD, "text-ink-2 text-sm")}>{formatDay(invite.createdAt)}</td>
         <td className={cn(TD, "col-span-1 col-start-2 row-start-1 justify-self-end")}>
           <Tag tone={status.tone}>{status.label}</Tag>
         </td>

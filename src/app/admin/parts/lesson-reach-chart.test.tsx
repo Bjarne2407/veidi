@@ -62,3 +62,17 @@ describe("LessonReachChart unitWord", () => {
     );
   });
 });
+
+describe("LessonReachChart spaced", () => {
+  it("thins the bars and widens the unit gaps only when asked", () => {
+    const plain = render(<LessonReachChart units={units} />);
+    const row = (c: HTMLElement) => c.querySelector("[aria-hidden]")!;
+    const slot = (c: HTMLElement) => c.querySelector("[data-lesson]")!;
+    expect(row(plain.container).className).not.toContain("lg:gap-4");
+    expect(slot(plain.container).className).not.toContain("lg:px-[3px]");
+    cleanup();
+    const spaced = render(<LessonReachChart units={units} spaced />);
+    expect(row(spaced.container).className).toContain("lg:gap-4");
+    expect(slot(spaced.container).className).toContain("lg:px-[3px]");
+  });
+});

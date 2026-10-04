@@ -1,3 +1,5 @@
+import { cn } from "cn";
+
 export interface ReachUnit {
   unit: number;
   lessons: readonly { lessonId: string; title: string | null; users: number }[];
@@ -5,20 +7,23 @@ export interface ReachUnit {
 
 // One bar per lesson in content order, grouped by unit with its number underneath.
 // Bar height is the share of the biggest bar; a lesson nobody started has an empty slot.
-// `unitWord` puts "Unit " before each group's number from the sm breakpoint up.
+// `spaced` thins the bars and widens the unit gaps. `unitWord` puts "Unit " before each group's number from the sm breakpoint up.
 export function LessonReachChart({
   units,
   height = 176,
   unitWord = false,
+  spaced = false,
 }: {
   units: ReachUnit[];
   height?: number;
   unitWord?: boolean;
+  /** Wider gaps between units and between bars, as on the content page. */
+  spaced?: boolean;
 }) {
   const max = Math.max(1, ...units.flatMap((u) => u.lessons.map((l) => l.users)));
   return (
     <div>
-      <div aria-hidden="true" className="flex gap-1.5">
+      <div aria-hidden="true" className={cn("flex", spaced ? "gap-1.5 lg:gap-4" : "gap-1.5")}>
         {units.map((u) => (
           <div
             key={u.unit}
@@ -31,7 +36,10 @@ export function LessonReachChart({
                   key={l.lessonId}
                   data-lesson={l.lessonId}
                   title={`Unit ${u.unit}, lesson ${i + 1}\n${l.users} people started`}
-                  className="flex h-full flex-1 items-end px-px"
+                  className={cn(
+                    "flex h-full flex-1 items-end",
+                    spaced ? "px-px lg:px-[3px]" : "px-px",
+                  )}
                 >
                   {l.users > 0 ? (
                     <div

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { formatCount } from "./format-count";
 import type { PhraseRowData } from "./shape";
 
 const LINK =
@@ -50,8 +51,8 @@ function PhraseTableRow({ r }: { r: PhraseRowData }) {
         )}
       </td>
       <td className={`${TD} text-ink-2 text-sm`}>{r.lesson ?? "–"}</td>
-      <td className={`${TD} text-sm lg:text-right`}>
-        {r.attempts}
+      <td className={`${TD} lg:text-right`}>
+        {formatCount(r.attempts)}
         <span className="lg:sr-only"> attempts</span>
       </td>
       <td className={`${TD} contents lg:table-cell`}>

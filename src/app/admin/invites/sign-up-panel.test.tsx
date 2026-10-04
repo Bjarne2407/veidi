@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SignUpPanel } from "./sign-up-panel";
@@ -23,6 +23,14 @@ describe("SignUpPanel", () => {
         "Off: only people with an invite link can start. Turning it on asks you to confirm.",
       ),
     ).toBeTruthy();
+  });
+
+  it("puts the switch on the title line and the sentence below it", () => {
+    render(<SignUpPanel mode="invite" className="lg:col-span-4" />);
+    const header = screen.getByRole("heading", { level: 2 }).closest("header")!;
+    expect(within(header).getByRole("switch", { name: "Anyone can sign up" })).toBeTruthy();
+    expect(within(header).queryByText(/Off: only people/)).toBeNull();
+    expect(screen.getByText(/Off: only people/)).toBeTruthy();
   });
 
   it("asks to confirm before turning sign-up on", async () => {

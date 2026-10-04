@@ -38,6 +38,19 @@ function rowOf(label: string) {
 }
 
 describe("InviteList", () => {
+  it("writes September as Sep in the created and joined dates", async () => {
+    const sept: InviteWithMembers = {
+      ...erasmus,
+      createdAt: "2026-09-30T10:00:00.000Z",
+      members: [{ id: "u-9", email: "eva@example.com", joinedAt: "2026-09-02T10:00:00.000Z" }],
+    };
+    render(<InviteList invites={[sept]} />);
+    const row = within(await screen.findByText("Erasmus group").then((e) => e.closest("tr")!));
+    expect(row.getByText("30 Sep")).toBeTruthy();
+    fireEvent.click(row.getByRole("button", { name: "Show people" }));
+    expect(screen.getByText("joined 2 Sep")).toBeTruthy();
+  });
+
   it("shows label, used line, created day and status in one row", async () => {
     render(<InviteList invites={[erasmus]} />);
     const row = within(await screen.findByText("Erasmus group").then((e) => e.closest("tr")!));

@@ -7,6 +7,7 @@ export function TrackRow({
   note,
   share,
   tone = "brand",
+  emphasis = "label",
 }: {
   label: string;
   value: string;
@@ -14,13 +15,20 @@ export function TrackRow({
   note?: string;
   share: number;
   tone?: "brand" | "wrong";
+  /** Which text is bold: the label (default) or the value, with the label muted. */
+  emphasis?: "label" | "value";
 }) {
+  const valueBold = emphasis === "value";
   const pct = Math.min(100, Math.max(0, share * 100));
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3 text-sm">
-        <span className="min-w-0 font-semibold break-words">{label}</span>
-        <span className="text-ink-2 whitespace-nowrap">
+        <span className={cn("min-w-0 break-words", valueBold ? "text-ink-2" : "font-semibold")}>
+          {label}
+        </span>
+        <span
+          className={cn("whitespace-nowrap", valueBold ? "font-bold tabular-nums" : "text-ink-2")}
+        >
           {value}
           {note === undefined ? null : <span className="text-ink-3 text-xs"> {note}</span>}
         </span>

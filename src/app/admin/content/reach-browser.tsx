@@ -17,5 +17,5 @@ const LessonReachChart = dynamic(
 );
 
 export function ReachBrowser({ units }: { units: ReachUnit[] }) {
-  return <LessonReachChart units={units} height={HEIGHT} unitWord />;
+  return <LessonReachChart units={units} height={HEIGHT} unitWord spaced />;
 }
