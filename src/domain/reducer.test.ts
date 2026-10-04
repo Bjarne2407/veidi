@@ -232,7 +232,7 @@ describe("apply for time events", () => {
 });
 
 describe("apply for test events", () => {
-  it("leaves the state as it was until plan 57 reads them", () => {
+  it("records only the attempt for a gate test", () => {
     const lesson = apply(emptyState(), lessonEvent("u01-1"), CONTENT);
     const test = event("test", "unit", {
       unit: 1,
@@ -241,7 +241,10 @@ describe("apply for test events", () => {
       almost: [],
       missed: [],
     });
-    expect(apply(lesson, test, CONTENT)).toEqual(lesson);
+    expect(apply(lesson, test, CONTENT)).toEqual({
+      ...lesson,
+      tests: { "1": { lastDay: "2026-09-30", passed: false } },
+    });
   });
 });
 

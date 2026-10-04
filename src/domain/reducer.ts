@@ -4,7 +4,7 @@
 // replay builds its own state from scratch, so it lets the same code edit that
 // state's records in place instead of copying hundreds of cards per event.
 // Day keys come from each event's own at and offsetMin (decision A15).
-import type { Content, Dialogue, Item, Lesson } from "@/contracts/content";
+import type { Content, Dialogue, Item, Lesson, Unit } from "@/contracts/content";
 import type {
   AnswerEvent,
   AnswerMode,
@@ -13,6 +13,7 @@ import type {
   LessonEvent,
   ProgressEvent,
   SoundEvent,
+  UnitTestEvent,
 } from "@/contracts/events";
 import { RATING } from "@/contracts/events";
 import type { CardState, DayKey, DayState, ProgressState } from "@/contracts/progress";
@@ -23,8 +24,9 @@ import {
   TILE_CORRECT_TO_TYPING,
   TILE_CORRECT_TO_TYPING_AFTER_FALLBACK,
   TYPED_WRONG_TO_TILES,
+  UNIT_TEST_PASS,
 } from "@/contracts/progress";
-import { dayKey } from "@/domain/days";
+import { dayKey, dayNumber } from "@/domain/days";
 import { msPerChar, SCORE } from "@/domain/grading";
 import { newCard, review } from "@/domain/srs";
 
@@ -35,6 +37,7 @@ interface Index {
   items: Map<string, Item>;
   lessons: Map<string, Lesson>;
   dialogues: Map<string, Dialogue>;
+  units: Map<number, Unit>;
   tags: Set<string>;
 }
 
@@ -48,9 +51,11 @@ function indexOf(content: Content): Index {
       items: new Map(),
       lessons: new Map(),
       dialogues: new Map(),
+      units: new Map(),
       tags: new Set(Object.keys(content.tags)),
     };
     for (const unit of content.units) {
+      index.units.set(unit.unit, unit);
       for (const lesson of unit.lessons) {
         index.lessons.set(lesson.id, lesson);
         for (const item of lesson.items) index.items.set(item.id, item);
@@ -275,10 +280,57 @@ function step(state: ProgressState, event: ProgressEvent, index: Index, own: Own
       return { ...state, days: bumpDay(state.days, key, "practiceMs", event.data.ms, own) };
     }
     case "test": {
-      // Read from plan 57 on; until then a test changes nothing.
-      return state;
+      return applyTest(state, event, index, own);
     }
   }
+}
+
+const DAY_MS = 86_400_000;
+const MINUTE_MS = 60_000;
+const ROLLOVER_MS = 4 * 3_600_000;
+
+// The card a passed test-out saves for an item: missed, a typed learning card
+// due when the next day starts (4 am at the event's offset); else as if typed
+// and rated Easy the first time, seeded per event and item.
+function testedOutCard(item: Item, event: UnitTestEvent, missed: boolean): CardState {
+  const { at, offsetMin, id } = event;
+  const card = { ...introducedCard(at), inputMode: "typing" as const };
+  if (missed) {
+    const nextDay = dayNumber(dayKey(at, offsetMin)) + 1;
+    return { ...card, dueAtMs: nextDay * DAY_MS + ROLLOVER_MS - offsetMin * MINUTE_MS };
+  }
+  return { ...card, ...review(newCard(), RATING.easy, at, offsetMin, `${id}:${item.id}`), reps: 1 };
+}
+
+// A finished unit test, scored from its stored lists (never graded again).
+// It records the attempt; passed stays true once true. Only a passed test-out
+// saves more: the unit's lessons as introduced and a card for each live item
+// that has none. Those cards are not the day's fresh: nothing was taught.
+function applyTest(
+  state: ProgressState,
+  event: UnitTestEvent,
+  index: Index,
+  own: Own,
+): ProgressState {
+  const { unit: number, mode, asked, almost, missed } = event.data;
+  const unit = index.units.get(number);
+  if (!unit) return state;
+  const passed = asked.length - missed.length - almost.length / 2 >= UNIT_TEST_PASS;
+  const key = dayKey(event.at, event.offsetMin);
+  const was = state.tests[String(number)]?.passed === true;
+  const tests = { ...state.tests, [String(number)]: { lastDay: key, passed: passed || was } };
+  if (!passed || mode !== "out") return { ...state, tests };
+  const wrong = new Set(missed);
+  const cards = own(state.cards);
+  const lessons = own(state.lessons);
+  for (const lesson of unit.lessons) {
+    lessons[lesson.id] ??= key;
+    for (const item of lesson.items) {
+      if (item.removed || cards[item.id]) continue;
+      cards[item.id] = testedOutCard(item, event, wrong.has(item.id));
+    }
+  }
+  return { ...state, tests, cards, lessons };
 }
 
 // The state after one event; state itself is left as it was.
