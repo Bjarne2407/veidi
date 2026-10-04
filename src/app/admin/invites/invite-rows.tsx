@@ -31,7 +31,9 @@ function People({ invite, id }: { invite: InviteWithMembers; id: string }) {
           <ul className="bg-paper grid gap-x-6 gap-y-1.5 rounded-md p-3 text-sm lg:grid-cols-3">
             {invite.members.map((member) => (
               <li key={member.id} className="flex min-w-0 justify-between gap-3">
-                <span className="min-w-0 break-words">{member.email ?? "Guest"}</span>
+                <span className="text-ink min-w-0 font-semibold break-words">
+                  {member.email ?? "Guest"}
+                </span>
                 <span className="text-ink-3 text-xs whitespace-nowrap">
                   joined {formatDay(member.joinedAt)}
                 </span>
@@ -88,7 +90,7 @@ export function InviteRows({ invites }: { invites: InviteWithMembers[] }) {
   if (invites.length === 0) return <p className="text-ink-2 text-sm">No invites yet.</p>;
   return (
     <table className="block w-full lg:table lg:border-collapse">
-      <thead className="hidden lg:table-header-group">
+      <thead className="sr-only lg:not-sr-only lg:table-header-group">
         <tr>
           <th className={TH}>Label</th>
           <th className={TH}>Used</th>

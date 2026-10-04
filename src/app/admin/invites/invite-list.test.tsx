@@ -84,6 +84,22 @@ describe("InviteList", () => {
     expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["Show people"]);
   });
 
+  it("keeps the column headers for screen readers below lg", () => {
+    render(<InviteList invites={[erasmus]} />);
+    const thead = document.querySelector("thead")!;
+    expect(thead.className).toContain("sr-only");
+    expect(thead.className).toContain("lg:not-sr-only");
+    expect(thead.className).not.toContain("hidden");
+  });
+
+  it("sets the person's email in semibold ink and the join date lighter", async () => {
+    render(<InviteList invites={[erasmus]} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Show people" }));
+    expect(screen.getByText("anna@example.com").className).toContain("font-semibold");
+    expect(screen.getByText("Guest").className).toContain("text-ink");
+    expect(screen.getByText("joined 3 May").className).toContain("text-ink-3");
+  });
+
   it("opens people oldest first under the invite and closes them again", async () => {
     render(<InviteList invites={[erasmus]} />);
     const button = await screen.findByRole("button", { name: "Show people" });
