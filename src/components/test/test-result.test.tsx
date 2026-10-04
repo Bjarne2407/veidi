@@ -174,7 +174,7 @@ describe("a failed test-out", () => {
       unit: 4,
       passed: false,
       score: 11,
-      missed: [],
+      missed: [phrase(1), phrase(2)],
       opens: null,
       next: undefined,
     });

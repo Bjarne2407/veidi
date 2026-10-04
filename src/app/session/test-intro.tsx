@@ -63,9 +63,7 @@ export function TestIntro({ unit, title, mode, hasNext, from, onBack, onStart }:
           <p className="text-ink-3 m-0 text-sm">
             {mode === "out" ? "Test out" : `Unit ${String(unit)} test`}
           </p>
-          <h1 className="m-0 text-[2rem] leading-[1.05] font-extrabold tracking-[-0.02em]">
-            {title}
-          </h1>
+          <h1 className="m-0 text-2xl leading-[1.05] font-extrabold tracking-[-0.02em]">{title}</h1>
           <p className="text-ink-2 m-0 text-lg leading-[1.45] [&_b]:text-ink">
             <Text unit={unit} mode={mode} hasNext={hasNext} />
           </p>

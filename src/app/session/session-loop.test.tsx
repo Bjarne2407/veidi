@@ -15,7 +15,11 @@ import { practiseLesson, toPhrases } from "./lesson-intro.fixtures";
 import { SessionLoop } from "./session-loop";
 
 const push = vi.fn();
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => "/session" }));
+const replace = vi.fn();
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push, replace }),
+  usePathname: () => "/session",
+}));
 vi.mock("@/client/env", () => ({ clientEnv: { NEXT_PUBLIC_COMMIT: "test-commit" } }));
 vi.mock("@/components/report/post-report", () => ({ postReport: vi.fn() }));
 // Some tests answer every card right whatever is entered, so they need not read the prompt.
@@ -49,6 +53,7 @@ beforeEach(() => {
   events.length = 0;
   grading.allRight = false;
   push.mockReset();
+  replace.mockReset();
   vi.stubGlobal("matchMedia", () => ({
     matches: false,
     addEventListener: vi.fn(),
@@ -292,6 +297,15 @@ describe("a unit test round", { timeout: 30_000 }, () => {
     expect(events.filter((e) => e.kind === "test")).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: "Home" }));
     expect(push).toHaveBeenCalledWith("/");
+  });
+
+  it("opens a lesson through the URL from Start unit 2, leaving the test's address", () => {
+    grading.allRight = true;
+    start();
+    for (let n = 0; n < 100 && !passed(); n++) answer();
+    fireEvent.click(screen.getByRole("button", { name: "Start unit 2" }));
+    expect(replace).toHaveBeenCalledExactlyOnceWith("/session?kind=lesson");
+    expect(push).not.toHaveBeenCalled();
   });
 
   it("goes home with no result and no test event when the learner closes it mid-test", () => {

@@ -65,21 +65,36 @@ function say(p: TestResultProps): string | null {
   return `Nothing is saved. Unit ${String(p.unit)} starts with its first lesson, and you can test out again tomorrow.`;
 }
 
+// A failed test-out saves nothing, so it lists nothing (the mockup's OUT_FAIL).
+function MissedList(props: TestResultProps) {
+  if (props.mode === "out" && !props.passed) return null;
+  const k = props.missed.length;
+  const more = k > SHOWN ? ` (${String(k - SHOWN)} more below)` : "";
+  return (
+    <>
+      <h2 className="text-ink-3 mt-3 mb-0 text-sm font-semibold">
+        {missedTitle(props, k)}
+        {more}
+      </h2>
+      <PhraseList items={props.missed} audio={props.audio} />
+    </>
+  );
+}
+
 /** Round 9: what a unit test came to. It takes the summary's place after a test. */
 export function TestResult(props: TestResultProps) {
-  const { mode, unit, passed, score, of, missed, next, audio, onHome } = props;
+  const { mode, unit, passed, score, of, missed, next, onHome } = props;
   const k = missed.length;
   const sayLine = say(props);
   const heading =
     passed && mode === "out" ? `Unit ${String(unit)} done` : passed ? "Passed" : "Not yet";
-  const more = k > SHOWN ? ` (${String(k - SHOWN)} more below)` : "";
   return (
     <main className="bg-paper text-ink mx-auto flex min-h-dvh w-full max-w-(--w-exercise) flex-col">
       <div className="flex flex-1 flex-col gap-3 px-5 pt-6">
         <div className="grid justify-items-center">
           <Penguin pose={passed ? "happy" : "encourage"} size={120} className="size-30" />
         </div>
-        <h1 className="mt-2 mb-0 text-center text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.02em]">
+        <h1 className="mt-2 mb-0 text-center text-3xl leading-[1.05] font-extrabold tracking-[-0.02em]">
           {heading}
         </h1>
         <p className="text-ink-2 m-0 text-center text-lg">
@@ -89,15 +104,7 @@ export function TestResult(props: TestResultProps) {
           {passed ? "" : `, and ${String(UNIT_TEST_PASS)} pass`}
         </p>
         {sayLine ? <p className="text-ink-2 m-0 text-center">{sayLine}</p> : null}
-        {k > 0 ? (
-          <>
-            <h2 className="text-ink-3 mt-3 mb-0 text-sm font-semibold">
-              {missedTitle(props, k)}
-              {more}
-            </h2>
-            <PhraseList items={missed} audio={audio} />
-          </>
-        ) : null}
+        {k > 0 ? <MissedList {...props} /> : null}
       </div>
       <div className="border-rule bg-paper sticky bottom-0 mt-4 flex gap-2 border-t px-4 pt-4 pb-8">
         <Button

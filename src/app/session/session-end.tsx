@@ -46,6 +46,7 @@ function TestEndScreen({
   const { unit, mode, asked, almost, missed } = event.data;
   const [view] = useState(() => {
     const live = CONTENT.units.find((u) => u.unit === unit)?.lessons.flatMap((l) => l.items);
+    const byId = new Map((live ?? []).map((item) => [item.id, item]));
     const now = Date.now();
     const hasNext = CONTENT.units.some((u) => u.unit === unit + 1);
     return {
@@ -54,7 +55,7 @@ function TestEndScreen({
       outOpen:
         hasNext &&
         testStatus(CONTENT, run.controller.progress(), now, deviceOffsetMin(now)).outFor(unit + 1),
-      missed: (live ?? []).filter((item) => missed.includes(item.id)),
+      missed: missed.flatMap((id) => byId.get(id) ?? []),
     };
   });
   const score = asked.length - missed.length - almost.length / 2;
@@ -104,15 +105,17 @@ function ShadowStep({
   const [listeningOff, setListeningOff] = useState(false);
   return (
     <main>
-      <ShadowingCard
-        line={line}
-        autoplay={settings.autoPlay && settings.listening}
-        onDone={onDone}
-        onCantListen={() => {
-          run.controller.cantListen();
-          setListeningOff(true);
-        }}
-      />
+      <div inert={listeningOff} className="contents">
+        <ShadowingCard
+          line={line}
+          autoplay={settings.autoPlay && settings.listening}
+          onDone={onDone}
+          onCantListen={() => {
+            run.controller.cantListen();
+            setListeningOff(true);
+          }}
+        />
+      </div>
       <ListeningOffSheet open={listeningOff} onContinue={onSkipAll} />
     </main>
   );

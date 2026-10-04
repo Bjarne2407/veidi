@@ -67,18 +67,16 @@ function controllerFor(
 const labelOf = (kind: SessionKind): string =>
   kind.kind === "test" ? `Unit ${String(kind.unit)} test` : kindLabel(kind);
 
-// What a test round's result needs: "Start unit {n}" starts a lesson from where the test ended,
+// What a test round's result needs: "Start unit {n}" opens a lesson through the URL,
 // "Test out of unit {n}" opens that test-out's intro. Nothing for other kinds.
-function testEnd(
-  controller: SessionController,
-  router: ReturnType<typeof useRouter>,
-  onKeepGoing: (ended: ProgressState, kind: SessionKind) => void,
-) {
+function testEnd(controller: SessionController, router: ReturnType<typeof useRouter>) {
   if (controller.session().kind.kind !== "test") return {};
   return {
     test: {
       onStartLesson: () => {
-        onKeepGoing(controller.progress(), { kind: "lesson" });
+        // The query is the route's key: the replace remounts the entry into one fresh lesson round
+        // and a reload stays on the lesson, not the test.
+        router.replace("/session?kind=lesson");
       },
       onTestOut: (unit: number) => {
         router.push(testIntroHref(unit, "out"));
@@ -140,7 +138,7 @@ function SessionRound({ progress, start, kind, isGuest, onKeepGoing }: RoundProp
           onFinish={() => {
             router.push(afterSessionHref(isGuest));
           }}
-          {...testEnd(controller, router, onKeepGoing)}
+          {...testEnd(controller, router)}
           {...(next
             ? {
                 onKeepGoing: () => {
