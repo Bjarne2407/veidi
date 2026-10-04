@@ -272,5 +272,24 @@ export default defineConfig([
     },
   },
 
+  // e2e tests take `test` from the quiet fixture (plan 52).
+  {
+    files: ["e2e/**/*.test.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@playwright/test",
+              importNames: ["test"],
+              message: "Import test from ./fixtures: it keeps the e2e run silent (plan 52).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   prettier,
 ]);
