@@ -122,9 +122,12 @@ function testRow(
     : { state: "offered", href: testIntroHref(unit, "gate", "progress") };
 }
 
-// Done units first; the first unit that is not solid is active, and so is a
-// later one with a lesson started. The rest are locked behind the unit before's
-// test (P19).
+const isOpened = (progress: ProgressState, unit: number): boolean =>
+  unit === 1 || progress.tests[String(unit - 1)]?.passed === true;
+
+// A solid unit is done. Any other unit is active when it is unit 1, the unit
+// before it has a passed test, or one of its lessons is started (P19); the rest
+// are locked behind the unit before's test.
 function unitViews(
   content: Content,
   progress: ProgressState,
@@ -133,7 +136,6 @@ function unitViews(
   scores: Scores,
 ): UnitView[] {
   const tests = testStatus(content, progress, nowMs, offsetMin);
-  let active: number | null = null;
   return content.units.map((u) => {
     const status = unitStatus(content, progress, u.unit);
     const lessons = u.lessons.map((l) => ({
@@ -153,8 +155,7 @@ function unitViews(
     const base = { number: u.unit, name: u.title, lessons, ...extra };
     if (status.solid) return { ...base, state: "done" };
     const started = lessons.some((l) => l.learned);
-    if (active === null || started) {
-      active = u.unit;
+    if (started || isOpened(progress, u.unit)) {
       const pct = status.items ? (status.ready / status.items) * PERCENT : 0;
       const petals = Math.min(PETALS, Math.max(1, Math.round((pct / PERCENT) * PETALS)));
       return { ...base, state: "active", steadyPct: pct, petals };

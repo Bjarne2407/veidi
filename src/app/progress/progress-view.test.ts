@@ -208,6 +208,16 @@ describe("progressView lessons", () => {
       expect(without?.test).toEqual({ state: "passed" });
     });
 
+    it("does not lock unit 2 once unit 1's test is passed, even if unit 1 is not solid", () => {
+      const asked = lastItems(1);
+      const state = replay([...lessonsOf(1), testEvent(1, asked, [], NOW - DAY_MS, 303)], CONTENT);
+      const units = progressView(CONTENT, state, NOW, 0).units;
+      expect(units[0]?.state).toBe("active");
+      expect(units[1]?.state).toBe("active");
+      expect(units[1]?.unlockHint).toBeUndefined();
+      expect(units[2]?.state).toBe("locked");
+    });
+
     it("gives Test out only to units with no lesson introduced and an open test-out", () => {
       const units = progressView(CONTENT, withLesson([]), NOW, 0).units;
       expect(units[0]?.testOutHref).toBeUndefined();

@@ -30,7 +30,7 @@ export function UnitRow({ unit, openAtFirst }: { unit: UnitView; openAtFirst: bo
           setOpen((o) => !o);
         }}
         className={cn(
-          "text-ink grid min-h-11 w-full grid-cols-[40px_1fr_auto_20px] items-center gap-x-3 gap-y-0.5 rounded-md p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "text-ink grid min-h-11 w-full grid-cols-[40px_minmax(0,1fr)_auto_20px] items-center gap-x-3 gap-y-0.5 rounded-md p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           unit.testOutHref && "pr-36",
         )}
       >
