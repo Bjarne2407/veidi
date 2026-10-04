@@ -51,7 +51,7 @@ function PhraseTableRow({ r }: { r: PhraseRowData }) {
         )}
       </td>
       <td className={`${TD} text-ink-2 text-sm`}>{r.lesson ?? "–"}</td>
-      <td className={`${TD} lg:text-right`}>
+      <td className={`${TD} whitespace-nowrap lg:text-right`}>
         {formatCount(r.attempts)}
         <span className="lg:sr-only"> attempts</span>
       </td>

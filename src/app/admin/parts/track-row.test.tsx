@@ -43,4 +43,13 @@ describe("TrackRow note", () => {
     const { container } = render(<TrackRow label="Typing" value="27%" share={0.27} />);
     expect(container.textContent).toBe("Typing27%");
   });
+
+  it("keeps the note regular with proportional figures under a bold value", () => {
+    render(
+      <TrackRow label="Typing" value="27%" note="2,310 answers" share={0.27} emphasis="value" />,
+    );
+    const note = screen.getByText("2,310 answers");
+    expect(note.className).toContain("font-normal");
+    expect(note.className).toContain("normal-nums");
+  });
 });

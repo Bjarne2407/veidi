@@ -30,7 +30,9 @@ export function TrackRow({
           className={cn("whitespace-nowrap", valueBold ? "font-bold tabular-nums" : "text-ink-2")}
         >
           {value}
-          {note === undefined ? null : <span className="text-ink-3 text-xs"> {note}</span>}
+          {note === undefined ? null : (
+            <span className="text-ink-3 text-xs font-normal normal-nums"> {note}</span>
+          )}
         </span>
       </div>
       <div className="bg-paper-3 mt-1.5 h-1.5 overflow-hidden rounded-pill">
