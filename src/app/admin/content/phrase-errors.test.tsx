@@ -30,6 +30,13 @@ describe("PhraseErrors", () => {
     expect(cells[3]?.textContent).toContain("25%");
   });
 
+  it("gives the phone grid a free middle column so the attempts text keeps clear of the rate", () => {
+    render(<PhraseErrors rows={[row({ attempts: 1337 })]} />);
+    const tr = screen.getAllByRole("row")[1]!;
+    expect(tr.className).toContain("grid-cols-[auto_1fr_auto]");
+    expect(tr.className).not.toContain("grid-cols-3");
+  });
+
   it("names the columns", () => {
     render(<PhraseErrors rows={[row({})]} />);
     expect(screen.getAllByRole("columnheader").map((h) => h.textContent)).toEqual([

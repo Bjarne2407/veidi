@@ -41,7 +41,7 @@ const TD = "min-w-0 lg:border-rule lg:border-t lg:py-2 lg:pr-3 lg:align-middle l
 
 function PhraseTableRow({ r }: { r: PhraseRowData }) {
   return (
-    <tr className="border-rule grid grid-cols-3 gap-x-3 gap-y-2 border-t py-3 first:border-t-0 first:pt-0 lg:table-row">
+    <tr className="border-rule grid grid-cols-[auto_1fr_auto] gap-x-3 gap-y-2 border-t py-3 first:border-t-0 first:pt-0 lg:table-row">
       <td className={`${TD} col-span-3`}>
         <span lang={r.et === null ? undefined : "et"} className="block font-semibold break-words">
           {r.et ?? r.itemId}
