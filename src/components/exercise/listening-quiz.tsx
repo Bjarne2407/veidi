@@ -20,6 +20,8 @@ interface ListeningQuizProps {
    * `of` is 0 when the dialogue has no questions; then there is nothing to record
    * (the `dialogue` event needs `of >= 1`).
    */
+  /** Shows "Can't listen now" on the listen and question screens. */
+  onCantListen?: () => void;
   onDone: (result: { score: number; of: number }) => void;
 }
 
@@ -29,6 +31,7 @@ export function ListeningQuiz({
   learner,
   audio,
   autoplay = true,
+  onCantListen,
   onDone,
 }: ListeningQuizProps) {
   // -1 is the listen screen, questions.length is the transcript.
@@ -43,6 +46,7 @@ export function ListeningQuiz({
         dialogue={dialogue}
         audio={audio}
         autoplay={autoplay}
+        onCantListen={onCantListen}
         onContinue={() => {
           setStep(total === 0 ? total : 0);
         }}
@@ -60,6 +64,7 @@ export function ListeningQuiz({
         onPick={(option) => {
           setPicks((all) => (all.length > step ? all : [...all, option]));
         }}
+        onCantListen={onCantListen}
         onNext={() => {
           setStep(step + 1);
         }}

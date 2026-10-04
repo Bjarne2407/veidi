@@ -50,6 +50,9 @@ const SCREENS = [
   "top-bar",
   "top-bar-offline",
   "leave-session",
+  "card-dont-know",
+  "card-dont-know-answer",
+  "listening-off-sheet",
 ];
 
 describe("dev screens page", () => {

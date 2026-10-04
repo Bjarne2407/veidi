@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 
+import { CardLinks } from "@/components/exercise/card-links";
 import { usePlayAll } from "@/components/exercise/use-play-all";
 import { Button } from "@/components/ui/button";
 import type { Dialogue } from "@/contracts/content";
@@ -13,10 +14,17 @@ interface ListenScreenProps {
   /** Play the whole conversation as the screen opens. Leaving the screen stops it. */
   autoplay?: boolean;
   onContinue: () => void;
+  onCantListen?: (() => void) | undefined;
 }
 
 /** The first screen of the listening quiz: hear the conversation before any text shows. */
-export function ListenScreen({ dialogue, audio, autoplay = true, onContinue }: ListenScreenProps) {
+export function ListenScreen({
+  dialogue,
+  audio,
+  autoplay = true,
+  onContinue,
+  onCantListen,
+}: ListenScreenProps) {
   const player = usePlayAll(dialogue.lines.map((line) => audio[line.et]));
   const { start } = player;
 
@@ -49,6 +57,7 @@ export function ListenScreen({ dialogue, audio, autoplay = true, onContinue }: L
           To the questions
         </Button>
       </div>
+      <CardLinks onCantListen={onCantListen} />
     </div>
   );
 }

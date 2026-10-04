@@ -48,7 +48,7 @@ function Marked({ segments }: { segments: AnswerSegment[] }) {
 /** The feedback sheet for typed answers, with the mockup's copy for each result. */
 export function AnswerResultSheet({ result, typed, onContinue }: AnswerResultSheetProps) {
   let answer: ReactNode;
-  let sub: string;
+  let sub: string | undefined;
   if (result.state === "correct") {
     answer = undefined;
     sub = result.translation ? `${result.answer} ${result.translation}` : result.answer;
@@ -57,7 +57,8 @@ export function AnswerResultSheet({ result, typed, onContinue }: AnswerResultShe
     sub = "Check the marked letters. It still counts as right.";
   } else {
     answer = result.answer;
-    sub = `You wrote: ${typed}`;
+    // "I don't know" has nothing typed.
+    sub = typed === "" ? undefined : `You wrote: ${typed}`;
   }
   return <FeedbackSheet state={result.state} answer={answer} sub={sub} onContinue={onContinue} />;
 }

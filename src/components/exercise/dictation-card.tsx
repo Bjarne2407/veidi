@@ -14,6 +14,8 @@ interface DictationCardProps {
   onContinue: () => void;
   initialValue?: string;
   onFeedback?: (state: FeedbackState) => void;
+  onDontKnow?: () => void;
+  onCantListen?: () => void;
 }
 
 // Phone is up to 767 px; `md:` starts at 768 px.

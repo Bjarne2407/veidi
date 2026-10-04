@@ -6,6 +6,7 @@ import { type AnswerResult, AnswerResultSheet } from "@/components/exercise/answ
 import { CheckBar } from "@/components/exercise/check-bar";
 import { GapInput } from "@/components/exercise/gap-input";
 import { PromptPanel } from "@/components/exercise/prompt-panel";
+import { useCardAct } from "@/components/exercise/use-card-act";
 import { useFocusOnMount } from "@/components/exercise/use-focus-on-mount";
 import { useResultFeedback } from "@/components/exercise/use-result-feedback";
 import type { FeedbackState } from "@/components/kit/feedback-badge";
@@ -27,6 +28,18 @@ interface ClozeCardProps {
   initialValue?: string;
   /** Called once when a result arrives, so the app can play the kannel note. */
   onFeedback?: (state: FeedbackState) => void;
+  /** Shows "I don't know" under Check. The caller answers with a wrong `result` that carries the sentence. */
+  onDontKnow?: () => void;
+}
+
+function Hint({ text }: { text: string }) {
+  return (
+    <div>
+      <span className="bg-paper-2 text-ink-2 inline-block rounded-pill px-3 py-1 text-sm">
+        {text}
+      </span>
+    </div>
+  );
 }
 
 /** Keyed by the caller with the item id, so state starts fresh for each item. */
@@ -40,24 +53,22 @@ export function ClozeCard({
   onContinue,
   initialValue = "",
   onFeedback,
+  onDontKnow,
 }: ClozeCardProps) {
   const [value, setValue] = useState(initialValue);
   const inputRef = useRef<HTMLInputElement>(null);
   useResultFeedback(result?.state, onFeedback);
-  const [submitted, setSubmitted] = useState(false);
-  const checked = result !== undefined;
-  // Locked from the first check, so a second Enter or tap before `result` arrives is ignored.
-  const locked = checked || submitted;
   const empty = value.trim() === "";
-  useFocusOnMount(inputRef, true);
-
-  const act = () => {
-    if (checked) onContinue();
-    else if (!empty && !submitted) {
-      setSubmitted(true);
+  const { locked, act, dontKnow } = useCardAct({
+    checked: result !== undefined,
+    ready: !empty,
+    onSubmit: () => {
       onAnswer(value);
-    }
-  };
+    },
+    onContinue,
+    onDontKnow,
+  });
+  useFocusOnMount(inputRef, true);
 
   return (
     <div className="flex w-full flex-1 flex-col">
@@ -79,15 +90,14 @@ export function ClozeCard({
           />{" "}
           {after}
         </p>
-        {hint ? (
-          <div>
-            <span className="bg-paper-2 text-ink-2 inline-block rounded-pill px-3 py-1 text-sm">
-              {hint}
-            </span>
-          </div>
-        ) : null}
+        {hint ? <Hint text={hint} /> : null}
       </div>
-      <CheckBar inputRef={inputRef} disabled={empty || locked} onCheck={act} />
+      <CheckBar
+        inputRef={inputRef}
+        disabled={empty || locked}
+        onCheck={act}
+        onDontKnow={dontKnow}
+      />
       {result ? <AnswerResultSheet result={result} typed={value} onContinue={onContinue} /> : null}
     </div>
   );

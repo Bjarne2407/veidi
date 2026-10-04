@@ -20,7 +20,13 @@ const STATES = {
 export type DictationDemoState = keyof typeof STATES;
 
 /** Client wrapper so the server page can show the card with callbacks. */
-export function DictationCardDemo({ state }: { state: DictationDemoState }) {
+export function DictationCardDemo({
+  state,
+  links = false,
+}: {
+  state: DictationDemoState;
+  links?: boolean;
+}) {
   const shown: { typed: string; result?: AnswerResult } = STATES[state];
   return (
     <DictationCard
@@ -29,6 +35,7 @@ export function DictationCardDemo({ state }: { state: DictationDemoState }) {
       initialValue={shown.typed}
       onAnswer={noop}
       onContinue={noop}
+      {...(links ? { onDontKnow: noop, onCantListen: noop } : {})}
     />
   );
 }

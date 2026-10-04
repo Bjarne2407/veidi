@@ -10,6 +10,7 @@ import { DictationCardDemo } from "@/components/exercise/dictation-card-demo";
 import { ExerciseScreenDemo } from "@/components/exercise/exercise-screen-demo";
 import { LeaveSessionSheetDemo } from "@/components/exercise/leave-session-sheet-demo";
 import { LessonIntroDemo } from "@/components/exercise/lesson-intro-demo";
+import { ListeningOffSheetDemo } from "@/components/exercise/listening-off-sheet-demo";
 import { SoundDrillCardDemo } from "@/components/exercise/sound-drill-card-demo";
 import { TypingCardDemo } from "@/components/exercise/typing-card-demo";
 import { WordTilesCardDemo } from "@/components/exercise/word-tiles-card-demo";
@@ -254,6 +255,26 @@ function TopBarStates() {
   );
 }
 
+function ListeningOffStates() {
+  return (
+    <>
+      <ScreenState id="card-dont-know" title="Dictation with its links under Check">
+        <ExerciseScreenDemo progress={0.58}>
+          <DictationCardDemo state="empty" links />
+        </ExerciseScreenDemo>
+      </ScreenState>
+      <ScreenState id="card-dont-know-answer" title="After I don't know">
+        <ExerciseScreenDemo progress={0.42}>
+          <TypingCardDemo state="dont-know" />
+        </ExerciseScreenDemo>
+      </ScreenState>
+      <ScreenState id="listening-off-sheet" title="Listening is off (open it with the button)">
+        <ListeningOffSheetDemo />
+      </ScreenState>
+    </>
+  );
+}
+
 function LeaveSessionStates() {
   return (
     <ScreenState id="leave-session" title="Leave-session sheet (open it with the button)">
@@ -278,6 +299,7 @@ export default async function ScreensPage() {
       <DialogueStates />
       <TopBarStates />
       <LeaveSessionStates />
+      <ListeningOffStates />
     </main>
   );
 }
