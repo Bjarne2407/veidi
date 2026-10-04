@@ -16,6 +16,8 @@ export interface SettingsPageProps {
   onAutoPlayChange: (on: boolean) => void;
   vibration: boolean;
   onVibrationChange: (on: boolean) => void;
+  listening: boolean;
+  onListeningChange: (on: boolean) => void;
   theme: Theme;
   onThemeChange: (theme: Theme) => void;
   account: SettingsAccount;
@@ -80,6 +82,8 @@ export function SettingsPage(props: SettingsPageProps) {
           onAutoPlayChange={props.onAutoPlayChange}
           vibration={props.vibration}
           onVibrationChange={props.onVibrationChange}
+          listening={props.listening}
+          onListeningChange={props.onListeningChange}
         />
         <SettingsGroup title="Look">
           <div className="flex flex-col items-stretch gap-3 px-4 py-3">

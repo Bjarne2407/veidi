@@ -1,4 +1,4 @@
-// Device settings (sounds, auto-play, vibration, theme): kept in localStorage,
+// Device settings (sounds, auto-play, vibration, listening, theme): kept in localStorage,
 // not in the account, because they belong to this phone. Storage can be blocked
 // (private mode) or hold junk; either way we fall back to the defaults and never throw.
 import { z } from "zod";
@@ -7,6 +7,8 @@ const deviceSettingsSchema = z.object({
   sounds: z.boolean(),
   autoPlay: z.boolean(),
   vibration: z.boolean(),
+  // Missing in settings saved before this existed: reads as on.
+  listening: z.boolean().default(true),
   theme: z.enum(["system", "light", "dark"]),
 });
 
@@ -17,6 +19,7 @@ export const DEFAULT_DEVICE_SETTINGS: DeviceSettings = {
   sounds: true,
   autoPlay: true,
   vibration: true,
+  listening: true,
   theme: "system",
 };
 

@@ -8,9 +8,11 @@ export interface SessionsGroupProps {
   onAutoPlayChange: (on: boolean) => void;
   vibration: boolean;
   onVibrationChange: (on: boolean) => void;
+  listening: boolean;
+  onListeningChange: (on: boolean) => void;
 }
 
-/** The "Sessions" group: the three switches. */
+/** The "Sessions" group: the four switches. */
 export function SessionsGroup(props: SessionsGroupProps) {
   return (
     <SettingsGroup title="Sessions">
@@ -31,6 +33,12 @@ export function SessionsGroup(props: SessionsGroupProps) {
         hint="On Android phones"
         checked={props.vibration}
         onChange={props.onVibrationChange}
+      />
+      <SettingsSwitchRow
+        label="Listening exercises"
+        hint="Off when you can't play sound"
+        checked={props.listening}
+        onChange={props.onListeningChange}
       />
     </SettingsGroup>
   );

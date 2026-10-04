@@ -38,6 +38,7 @@ function SettingsDemo() {
   const [sounds, setSounds] = useState(true);
   const [autoPlay, setAutoPlay] = useState(true);
   const [vibration, setVibration] = useState(true);
+  const [listening, setListening] = useState(true);
   const [theme, setTheme] = useState<Theme>("system");
   return (
     <SettingsPage
@@ -47,6 +48,8 @@ function SettingsDemo() {
       onAutoPlayChange={setAutoPlay}
       vibration={vibration}
       onVibrationChange={setVibration}
+      listening={listening}
+      onListeningChange={setListening}
       theme={theme}
       onThemeChange={setTheme}
       account={{ kind: "saved", email: "alex@example.com" }}

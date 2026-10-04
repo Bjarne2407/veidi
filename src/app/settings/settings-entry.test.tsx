@@ -116,6 +116,18 @@ describe("settings route", () => {
     expect(setEnabled).toHaveBeenLastCalledWith(false);
   });
 
+  it("saves the Listening exercises switch on this device", () => {
+    signedIn({ isAnonymous: false, email: "alex@example.com" });
+    render(<SettingsEntry />);
+    const row = screen.getByRole("switch", { name: /Listening exercises/ });
+    expect(row.getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(row);
+    const saved = JSON.parse(localStorage.getItem(DEVICE_SETTINGS_KEY) ?? "{}") as {
+      listening: boolean;
+    };
+    expect(saved.listening).toBe(false);
+  });
+
   it("puts the chosen theme on the page", () => {
     signedIn({ isAnonymous: false, email: "alex@example.com" });
     render(<SettingsEntry />);
