@@ -49,3 +49,30 @@ describe("LessonReachChart", () => {
     expect(rows.map((r) => r.textContent)).toEqual(["UnitLessonPeople", "118", "124", "210"]);
   });
 });
+
+describe("LessonReachChart unitWord", () => {
+  it("writes Unit before each number only when asked", () => {
+    const plain = render(<LessonReachChart units={units} />);
+    expect(plain.container.textContent).not.toContain("Unit 1Unit");
+    expect(plain.container.querySelector("[aria-hidden] span.text-center")?.textContent).toBe("1");
+    cleanup();
+    const worded = render(<LessonReachChart units={units} unitWord />);
+    expect(worded.container.querySelector("[aria-hidden] span.text-center")?.textContent).toBe(
+      "Unit 1",
+    );
+  });
+});
+
+describe("LessonReachChart spaced", () => {
+  it("thins the bars and widens the unit gaps only when asked", () => {
+    const plain = render(<LessonReachChart units={units} />);
+    const row = (c: HTMLElement) => c.querySelector("[aria-hidden]")!;
+    const slot = (c: HTMLElement) => c.querySelector("[data-lesson]")!;
+    expect(row(plain.container).className).not.toContain("lg:gap-4");
+    expect(slot(plain.container).className).not.toContain("lg:px-[3px]");
+    cleanup();
+    const spaced = render(<LessonReachChart units={units} spaced />);
+    expect(row(spaced.container).className).toContain("lg:gap-4");
+    expect(slot(spaced.container).className).toContain("lg:px-[3px]");
+  });
+});

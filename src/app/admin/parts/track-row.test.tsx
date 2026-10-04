@@ -23,3 +23,33 @@ describe("TrackRow", () => {
     expect(bar(container).style.width).toBe("100%");
   });
 });
+
+describe("TrackRow emphasis", () => {
+  it("bolds the label by default and the value when asked", () => {
+    const { rerender } = render(<TrackRow label="Typing" value="27%" share={0.27} />);
+    expect(screen.getByText("Typing").className).toContain("font-semibold");
+    expect(screen.getByText("27%").className).not.toContain("font-bold");
+    rerender(<TrackRow label="Typing" value="27%" share={0.27} emphasis="value" />);
+    expect(screen.getByText("Typing").className).not.toContain("font-semibold");
+    expect(screen.getByText("27%").className).toContain("font-bold");
+  });
+});
+
+describe("TrackRow note", () => {
+  it("shows the note after the value and leaves it out otherwise", () => {
+    render(<TrackRow label="Typing" value="27%" note="2310 answers" share={0.27} />);
+    expect(screen.getByText("2310 answers")).toBeTruthy();
+    cleanup();
+    const { container } = render(<TrackRow label="Typing" value="27%" share={0.27} />);
+    expect(container.textContent).toBe("Typing27%");
+  });
+
+  it("keeps the note regular with proportional figures under a bold value", () => {
+    render(
+      <TrackRow label="Typing" value="27%" note="2,310 answers" share={0.27} emphasis="value" />,
+    );
+    const note = screen.getByText("2,310 answers");
+    expect(note.className).toContain("font-normal");
+    expect(note.className).toContain("normal-nums");
+  });
+});
