@@ -12,7 +12,7 @@ import {
 import { v7 as uuidv7 } from "uuid";
 
 import type { Content } from "@/contracts/content";
-import { eventSchema, type ProgressEvent } from "@/contracts/events";
+import { eventSchema, type ProgressEvent, type UnitTestEvent } from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
 import { apply, emptyState, replay } from "@/domain/reducer";
 
@@ -49,10 +49,20 @@ export interface UseProgress {
   /** False until the server copy has been fetched; the state may miss server-only events. */
   isServerLoaded: boolean;
   status: SyncStatus;
+  /**
+   * Every unit test event known, loaded or recorded, in no set order: the score
+   * Progress shows is not in the state (no contract change). Optional so a
+   * hand-made value without it still types; the hook always fills it.
+   */
+  testEvents?: readonly UnitTestEvent[];
   record: (input: ProgressEventInput) => ProgressEvent;
 }
 
 const IDLE: SyncStatus = { state: "idle", pending: 0 };
+const NO_TESTS: readonly UnitTestEvent[] = [];
+
+const testsOf = (events: readonly ProgressEvent[]): UnitTestEvent[] =>
+  events.filter((e): e is UnitTestEvent => e.kind === "test");
 
 function byAtThenId(a: ProgressEvent, b: ProgressEvent): number {
   if (a.at !== b.at) return a.at - b.at;
@@ -87,6 +97,7 @@ function useResetOnUser(
   setIsLoaded: (v: boolean) => void,
   setIsServerLoaded: (v: boolean) => void,
   setStatus: (s: SyncStatus) => void,
+  setTestEvents: (t: readonly UnitTestEvent[]) => void,
 ): void {
   const [seenUser, setSeenUser] = useState(userId);
   if (seenUser === userId) return;
@@ -95,6 +106,7 @@ function useResetOnUser(
   setIsLoaded(false);
   setIsServerLoaded(false);
   setStatus(IDLE);
+  setTestEvents(NO_TESTS);
 }
 
 interface LoaderDeps {
@@ -104,7 +116,7 @@ interface LoaderDeps {
   /** The session's events by id; loaded events are merged into it. */
   events: Map<string, ProgressEvent>;
   fetch: typeof fetch | undefined;
-  onLoaded: (state: ProgressState, serverLoaded: boolean) => void;
+  onLoaded: (state: ProgressState, serverLoaded: boolean, events: ProgressEvent[]) => void;
 }
 
 // Loads the server copy plus the outbox. Retried on the online event and by the
@@ -132,7 +144,7 @@ function makeLoader(d: LoaderDeps) {
     const all = [...d.events.values()].sort(byAtThenId);
     serverLoaded = loaded.isServerLoaded;
     if (serverLoaded) d.target?.removeEventListener("online", onOnline);
-    d.onLoaded(replay(all, d.content), serverLoaded);
+    d.onLoaded(replay(all, d.content), serverLoaded, all);
   }
   return {
     load,
@@ -146,6 +158,12 @@ function makeLoader(d: LoaderDeps) {
   };
 }
 
+// The sync engine's injected fetch and event target, only those given.
+const ioOf = ({ fetch, target }: UseProgressOptions) => ({
+  ...(fetch && { fetch }),
+  ...(target && { target }),
+});
+
 export function useProgress(options: UseProgressOptions): UseProgress {
   const { content, userId } = options;
   const [initial] = useState(options);
@@ -153,20 +171,17 @@ export function useProgress(options: UseProgressOptions): UseProgress {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isServerLoaded, setIsServerLoaded] = useState(false);
   const [status, setStatus] = useState<SyncStatus>(IDLE);
+  const [testEvents, setTestEvents] = useState<readonly UnitTestEvent[]>(NO_TESTS);
   // Every event known in this session, by id: loaded ones plus recorded ones.
   const events = useRef(new Map<string, ProgressEvent>());
-  useResetOnUser(userId, setState, setIsLoaded, setIsServerLoaded, setStatus);
+  useResetOnUser(userId, setState, setIsLoaded, setIsServerLoaded, setStatus, setTestEvents);
   const engine = useRef<{ queue: EventQueue; sync: Sync } | undefined>(undefined);
 
   useEffect(() => {
     events.current = new Map();
     const queue = initial.queue ?? queueFor(userId);
     const target = initial.target ?? (typeof window === "undefined" ? undefined : window);
-    const io = {
-      ...(initial.fetch && { fetch: initial.fetch }),
-      ...(initial.target && { target: initial.target }),
-    };
-    const sync = createSync({ ...initial.syncOptions, queue, userId, ...io });
+    const sync = createSync({ ...initial.syncOptions, queue, userId, ...ioOf(initial) });
     engine.current = { queue, sync };
     const loader = makeLoader({
       content,
@@ -174,8 +189,9 @@ export function useProgress(options: UseProgressOptions): UseProgress {
       target,
       events: events.current,
       fetch: initial.fetch,
-      onLoaded: (next, serverLoaded) => {
+      onLoaded: (next, serverLoaded, all) => {
         setState(next);
+        setTestEvents(testsOf(all));
         setIsLoaded(true);
         if (serverLoaded) setIsServerLoaded(true);
       },
@@ -204,6 +220,7 @@ export function useProgress(options: UseProgressOptions): UseProgress {
       const event = stamp(input, (now ?? Date.now)());
       events.current.set(event.id, event);
       setState((s) => apply(s, event, content));
+      if (event.kind === "test") setTestEvents((t) => [...t, event]);
       // record runs in the browser only, so opening the user's queue here is safe.
       enqueueAndNotify(queue ?? queueFor(userId), engine.current?.sync, event);
       return event;
@@ -211,5 +228,5 @@ export function useProgress(options: UseProgressOptions): UseProgress {
     [content, now, queue, userId],
   );
 
-  return { state, isLoaded, isServerLoaded, status, record };
+  return { state, isLoaded, isServerLoaded, status, testEvents, record };
 }

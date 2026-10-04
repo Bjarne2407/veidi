@@ -153,3 +153,29 @@ export function testScore(
   for (const id of counted) score += wrong.has(id) ? 0 : typo.has(id) ? 0.5 : 1;
   return { score, of: counted.size, passed: score >= UNIT_TEST_PASS };
 }
+
+// Whether event a replays after event b: later at, then the larger id.
+const isLater = (a: UnitTestEvent, b: UnitTestEvent): boolean =>
+  a.at !== b.at ? a.at > b.at : a.id > b.id;
+
+/**
+ * Each unit's score from its last passed test, gate or test-out, as testScore
+ * gave it, so Progress shows what the result screen showed. Units never passed
+ * are left out. The events may come in any order.
+ */
+export function passedScores(
+  content: Content,
+  events: readonly UnitTestEvent[],
+): Record<number, number> {
+  const last = new Map<number, { event: UnitTestEvent; score: number }>();
+  for (const event of events) {
+    const { unit } = event.data;
+    const { score, passed } = testScore(
+      content.units.find((u) => u.unit === unit),
+      event.data,
+    );
+    const kept = last.get(unit);
+    if (passed && (!kept || isLater(event, kept.event))) last.set(unit, { event, score });
+  }
+  return Object.fromEntries([...last].map(([unit, { score }]) => [unit, score]));
+}

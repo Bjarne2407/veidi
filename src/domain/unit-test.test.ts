@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
+import type { UnitTestEvent } from "@/contracts/events";
 import { UNIT_TEST_SIZE } from "@/contracts/progress";
 import { DAY_MS, NOW, OFFSET, progress } from "@/domain/__fixtures__/planner-content";
 import { itemsOf, TEST_CONTENT } from "@/domain/__fixtures__/unit-test-content";
-import { type TestQuestion, testScore, unitTest } from "@/domain/unit-test";
+import { passedScores, type TestQuestion, testScore, unitTest } from "@/domain/unit-test";
 
 const PROGRESS = progress();
 const sample = (unit: number, nowMs = NOW, offsetMin = OFFSET): TestQuestion[] =>
@@ -154,5 +155,39 @@ describe("unit test score", () => {
       of: 0,
       passed: false,
     });
+  });
+});
+
+describe("passed scores", () => {
+  const live = (unit: number) =>
+    itemsOf(unit)
+      .filter((item) => !item.removed)
+      .map((item) => item.id);
+  // A unit test event that missed `wrong` of 20 asked, at `at`, id ending in `n`.
+  const test = (unit: number, wrong: number, at: number, n = 1, mode: "gate" | "out" = "gate") => {
+    const asked = live(unit).slice(0, 20);
+    return {
+      id: `019a0000-0000-7000-8000-${String(n).padStart(12, "0")}`,
+      at,
+      offsetMin: 0,
+      kind: "test",
+      ref: "unit",
+      data: { unit, mode, asked, almost: [], missed: asked.slice(0, wrong) },
+    } satisfies UnitTestEvent;
+  };
+
+  it("keeps each unit's last passed score, gate or test-out, in any order", () => {
+    const events = [test(1, 1, NOW + 2 * DAY_MS), test(1, 2, NOW), test(2, 0, NOW, 2, "out")];
+    expect(passedScores(TEST_CONTENT, events)).toEqual({ 1: 19, 2: 20 });
+  });
+
+  it("skips a failed test after a pass and leaves out a unit never passed", () => {
+    const events = [test(1, 2, NOW), test(1, 9, NOW + DAY_MS), test(2, 5, NOW)];
+    expect(passedScores(TEST_CONTENT, events)).toEqual({ 1: 18 });
+  });
+
+  it("breaks a tie on the same time by the larger id", () => {
+    const events = [test(1, 0, NOW, 3), test(1, 4, NOW, 2)];
+    expect(passedScores(TEST_CONTENT, events)).toEqual({ 1: 20 });
   });
 });
