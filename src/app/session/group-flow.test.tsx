@@ -144,8 +144,19 @@ describe("a phrase group's screen for cards from an earlier session", () => {
     );
     const state = apply(introduced(), answer, CONTENT);
     expect(state.cards[first.id]?.reps).toBeGreaterThan(0);
-    const controller = { progress: () => state } as unknown as SessionController;
+    const controller = {
+      progress: () => state,
+      session: () => ({ kind: REVIEW_KIND }),
+    } as unknown as SessionController;
     expect(groupToShow(controller, first.id)).toBeNull();
     expect(groupToShow(controller, LIVE[1]!.id)).toMatchObject({ index: 0, count: 3 });
+  });
+
+  it("never shows a group in a unit test, though its phrases were never answered", () => {
+    const controller = {
+      progress: () => emptyState(),
+      session: () => ({ kind: { kind: "test", unit: 1, mode: "out" } }),
+    } as unknown as SessionController;
+    expect(groupToShow(controller, LIVE[0]!.id)).toBeNull();
   });
 });

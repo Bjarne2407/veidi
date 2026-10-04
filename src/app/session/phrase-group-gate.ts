@@ -61,7 +61,8 @@ function groupBefore(
   return { lesson, items, index, count: groups.length };
 }
 
-/** `groupBefore` for the round of this controller. */
+/** `groupBefore` for the round of this controller; a unit test asks, it never shows a group. */
 export function groupToShow(controller: SessionController, itemId: string): ShownGroup | null {
+  if (controller.session().kind.kind === "test") return null;
   return groupBefore(controller.progress(), itemId, shownIn(controller));
 }
