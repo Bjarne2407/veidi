@@ -26,7 +26,7 @@ function TestOutLine({ onTestOut }: { onTestOut: () => void }) {
       <button
         type="button"
         onClick={onTestOut}
-        className="text-ink min-h-11 cursor-pointer font-semibold underline"
+        className="text-ink focus-visible:outline-ring min-h-11 cursor-pointer font-semibold underline focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         Test out of unit 1
       </button>

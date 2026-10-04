@@ -61,9 +61,9 @@ function subLine({ test, dueCount, lessonTitle }: HomeProps): string {
 
 function TestStart({ unit, onClick }: { unit: number; onClick: () => void }) {
   return (
-    <Button variant="accent" full onClick={onClick}>
+    <Button variant="accent" full onClick={onClick} className="flex-col gap-0.5">
       Unit {unit} test
-      <small className="block text-sm font-normal">20 phrases · 16 to pass</small>
+      <small className="text-sm font-medium opacity-85">20 phrases · 16 to pass</small>
     </Button>
   );
 }

@@ -112,6 +112,12 @@ describe("Home: the unit test", () => {
     expect(screen.getByText("or")).toBeTruthy();
   });
 
+  it("puts the pass line under the test title, not beside it", () => {
+    render(<Home {...offered} />);
+    const button = screen.getByText("20 phrases · 16 to pass").closest("button");
+    expect(button?.className).toContain("flex-col");
+  });
+
   it("says which unit the test opens in the sub line", () => {
     render(<Home {...offered} />);
     expect(
