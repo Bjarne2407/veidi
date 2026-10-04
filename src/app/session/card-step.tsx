@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AnswerReportContext } from "@/components/exercise/answer-report-context";
 import { ClozeCard } from "@/components/exercise/cloze-card";
 import { DictationCard } from "@/components/exercise/dictation-card";
+import { ListeningOffSheet } from "@/components/exercise/listening-off-sheet";
 import { TypingCard } from "@/components/exercise/typing-card";
 import { WordTilesCard } from "@/components/exercise/word-tiles-card";
 import { ReportButton } from "@/components/report/report-button";
@@ -25,31 +26,68 @@ interface CardBodyProps {
   item: Item;
   answered: Answered | null;
   onAnswer: (typed: string) => void;
+  onDontKnow: () => void;
+  onCantListen: () => void;
   onContinue: () => void;
 }
 
-function CardBody({ activity, item, answered, onAnswer, onContinue }: CardBodyProps) {
+function TilesBody({
+  item,
+  result,
+  onAnswer,
+  onDontKnow,
+  onContinue,
+}: Pick<CardBodyProps, "item" | "onAnswer" | "onDontKnow" | "onContinue"> & {
+  result: Answered["result"] | undefined;
+}) {
+  return (
+    <WordTilesCard
+      prompt={item.en}
+      words={tileWords(item)}
+      result={
+        result && {
+          state: result.state === "wrong" ? "wrong" : "correct",
+          answer: item.et,
+          translation: item.en,
+        }
+      }
+      onAnswer={onAnswer}
+      onDontKnow={onDontKnow}
+      onContinue={onContinue}
+    />
+  );
+}
+
+function CardBody({
+  activity,
+  item,
+  answered,
+  onAnswer,
+  onDontKnow,
+  onCantListen,
+  onContinue,
+}: CardBodyProps) {
   const result = answered?.result;
   switch (activity.mode) {
     case "tiles":
       return (
-        <WordTilesCard
-          prompt={item.en}
-          words={tileWords(item)}
-          result={
-            result && {
-              state: result.state === "wrong" ? "wrong" : "correct",
-              answer: item.et,
-              translation: item.en,
-            }
-          }
+        <TilesBody
+          item={item}
+          result={result}
           onAnswer={onAnswer}
+          onDontKnow={onDontKnow}
           onContinue={onContinue}
         />
       );
     case "produce":
       return (
-        <TypingCard prompt={item.en} result={result} onAnswer={onAnswer} onContinue={onContinue} />
+        <TypingCard
+          prompt={item.en}
+          result={result}
+          onAnswer={onAnswer}
+          onDontKnow={onDontKnow}
+          onContinue={onContinue}
+        />
       );
     case "cloze": {
       const { before, after } = splitCloze(item);
@@ -61,6 +99,7 @@ function CardBody({ activity, item, answered, onAnswer, onContinue }: CardBodyPr
           hint={item.hint}
           result={result}
           onAnswer={onAnswer}
+          onDontKnow={onDontKnow}
           onContinue={onContinue}
         />
       );
@@ -71,6 +110,8 @@ function CardBody({ activity, item, answered, onAnswer, onContinue }: CardBodyPr
           audioSrc={AUDIO[item.et] ?? ""}
           result={result}
           onAnswer={onAnswer}
+          onDontKnow={onDontKnow}
+          onCantListen={onCantListen}
           onContinue={onContinue}
         />
       );
@@ -88,15 +129,25 @@ export function CardStep({
   run: Run;
 }) {
   const [answered, setAnswered] = useState<Answered | null>(null);
+  const [listeningOff, setListeningOff] = useState(false);
   const answer = (typed: string) => {
     const outcome = run.controller.answerCard(typed);
     setAnswered({ typed, result: sheetResult(outcome.result, item, activity.mode, typed) });
+  };
+  // "I don't know": a wrong answer with nothing typed, so the usual wrong-answer sheet shows.
+  const dontKnow = () => {
+    const outcome = run.controller.dontKnow();
+    setAnswered({ typed: "", result: sheetResult(outcome.result, item, activity.mode, "") });
+  };
+  const moveOn = () => {
+    run.controller.next();
+    run.refresh();
   };
   const flag = answered ? (
     <ReportButton
       itemId={item.id}
       mode={activity.mode}
-      answer={answered.typed}
+      answer={answered.typed || undefined}
       phrase={{ et: item.et, en: item.en }}
     />
   ) : null;
@@ -107,11 +158,14 @@ export function CardStep({
         item={item}
         answered={answered}
         onAnswer={answer}
-        onContinue={() => {
-          run.controller.next();
-          run.refresh();
+        onDontKnow={dontKnow}
+        onCantListen={() => {
+          run.controller.cantListen();
+          setListeningOff(true);
         }}
+        onContinue={moveOn}
       />
+      <ListeningOffSheet open={listeningOff} onContinue={moveOn} />
     </AnswerReportContext>
   );
 }

@@ -3,7 +3,8 @@
 import { useState } from "react";
 
 import { useDeviceSettings } from "@/client/use-device-settings";
-import { ShadowingCard } from "@/components/exercise/shadowing-card";
+import { ListeningOffSheet } from "@/components/exercise/listening-off-sheet";
+import { ShadowingCard, type ShadowingLine } from "@/components/exercise/shadowing-card";
 import type { FlightRect } from "@/components/summary/bud-flight";
 import { TestResult } from "@/components/test/test-result";
 import type { UnitTestEvent } from "@/contracts/events";
@@ -17,6 +18,12 @@ import { CanNowSayScreen } from "./can-now-say-screen";
 import type { Run } from "./run";
 import { SessionSummaryScreen } from "./session-summary-screen";
 import { shadowLines } from "./shadow-lines";
+
+// Shadowing is listening: none in a round that ran without it.
+const shadowingFor = (run: Run) => {
+  const session = run.controller.session();
+  return session.listening ? shadowLines(CONTENT, session, AUDIO) : [];
+};
 
 const lastTest = (run: Run): UnitTestEvent | undefined =>
   run.controller.events().findLast((e): e is UnitTestEvent => e.kind === "test");
@@ -81,6 +88,36 @@ function TestEndScreen({
   );
 }
 
+// One shadowing line. "Can't listen now" turns listening off; Continue skips the rest.
+function ShadowStep({
+  line,
+  run,
+  onDone,
+  onSkipAll,
+}: {
+  line: ShadowingLine;
+  run: Run;
+  onDone: () => void;
+  onSkipAll: () => void;
+}) {
+  const { settings } = useDeviceSettings();
+  const [listeningOff, setListeningOff] = useState(false);
+  return (
+    <main>
+      <ShadowingCard
+        line={line}
+        autoplay={settings.autoPlay && settings.listening}
+        onDone={onDone}
+        onCantListen={() => {
+          run.controller.cantListen();
+          setListeningOff(true);
+        }}
+      />
+      <ListeningOffSheet open={listeningOff} onContinue={onSkipAll} />
+    </main>
+  );
+}
+
 /** After the last activity: shadowing one line at a time, then the summary. */
 export function SessionEnd({
   run,
@@ -98,8 +135,7 @@ export function SessionEnd({
   /** A test round ends on its result, not the summary (plan 58); the buttons it needs. */
   test?: TestEnd;
 }) {
-  const { settings } = useDeviceSettings();
-  const [lines] = useState(() => shadowLines(CONTENT, run.controller.session(), AUDIO));
+  const [lines] = useState(() => shadowingFor(run));
   const [at, setAt] = useState(0);
   // Read once: the session is over, and the answers it holds do not change.
   const [lessons] = useState(() =>
@@ -132,15 +168,16 @@ export function SessionEnd({
       />
     );
   return (
-    <main>
-      <ShadowingCard
-        key={line.et}
-        line={line}
-        autoplay={settings.autoPlay}
-        onDone={() => {
-          setAt(at + 1);
-        }}
-      />
-    </main>
+    <ShadowStep
+      key={line.et}
+      line={line}
+      onDone={() => {
+        setAt(at + 1);
+      }}
+      onSkipAll={() => {
+        setAt(lines.length);
+      }}
+      run={run}
+    />
   );
 }

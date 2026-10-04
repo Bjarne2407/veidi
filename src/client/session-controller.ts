@@ -33,13 +33,8 @@ import type {
   SoundActivity,
 } from "@/contracts/activity";
 import type { Content, Item } from "@/contracts/content";
-import type {
-  AnswerMode,
-  AnswerResult,
-  ProgressEvent,
-  Rating,
-  UnitTestEvent,
-} from "@/contracts/events";
+import type { AnswerResult, ProgressEvent, Rating, UnitTestEvent } from "@/contracts/events";
+import { RATING } from "@/contracts/events";
 import type { ProgressState } from "@/contracts/progress";
 import { grade, msPerChar, ratingFor } from "@/domain/grading";
 import { newSession, planNext, type Session, type SessionKind } from "@/domain/planner";
@@ -68,6 +63,10 @@ export interface SessionControllerOptions {
   onFeedback?: (feedback: AnswerFeedback) => void;
   /** The kannel: each answer plays the next note up, a wrong one the low D and a reset. */
   kannel?: Pick<Kannel, "playAnswer" | "resetRun">;
+  /** Whether the session may use listening exercises: the device setting, read when it starts. Default on. */
+  listening?: boolean;
+  /** "Can't listen now" turned listening off: the caller saves the device setting. */
+  onListeningOff?: () => void;
 }
 
 export interface CardOutcome {
@@ -88,6 +87,14 @@ export interface SessionController {
   events: () => readonly ProgressEvent[];
   /** Grades a typed or built answer to the current card, records it. Call next() to move on. */
   answerCard: (answer: string) => CardOutcome;
+  /** "I don't know" on the current card: an ordinary wrong answer, with no `answer`. */
+  dontKnow: () => CardOutcome;
+  /**
+   * "Can't listen now": turns listening off for the rest of the session and tells `onListeningOff`.
+   * Logs nothing and does not move on; call next() once the learner has seen the sheet. The
+   * skipped card stays due, and in a test it is asked again, as a typed question.
+   */
+  cantListen: () => void;
   /** Records one pick of the current sound drill. */
   pickSound: (isCorrect: boolean) => void;
   /** Records the lesson event, so its items become cards, then moves on. */
@@ -146,7 +153,7 @@ class Controller implements SessionController {
   constructor(private readonly o: SessionControllerOptions) {
     this.items = itemIndex(o.content);
     this.state = o.progress;
-    this.sess = newSession(o.now(), o.kind);
+    this.sess = newSession(o.now(), o.kind, { listening: o.listening ?? true });
     this.sliceStartMs = this.sess.startMs;
     this.shownAtMs = this.sess.startMs;
     o.kannel?.resetRun();
@@ -228,26 +235,55 @@ class Controller implements SessionController {
   }
 
   answerCard(answer: string): CardOutcome {
-    const card = this.card();
-    const item = this.items.get(card.id);
-    const cardState = this.state.cards[card.id];
-    const { kind } = this.sess;
-    const isTestOut = kind.kind === "test" && kind.mode === "out";
-    if (!item || (!cardState && !isTestOut)) {
-      throw new Error(`answer to a card that is not introduced: ${card.id}`);
-    }
-    const mode: AnswerMode = card.mode;
-    const ms = Math.max(0, Math.round(this.o.now() - this.shownAtMs));
-    const result = grade(answer, item, mode);
+    const { card, item, cardState, ms } = this.answering();
+    const result = grade(answer, item, card.mode);
     const rating = ratingFor({
       result,
-      mode,
+      mode: card.mode,
       card: cardState ?? NO_CARD,
       msPerChar: msPerChar(ms, answer),
       speedMsPerChar: this.state.speedMsPerChar,
     });
-    if (!isTestOut) {
-      this.log({ kind: "answer", ref: card.id, data: { mode, result, rating, ms, answer } });
+    return this.settle(card, item, { result, rating, ms, answer });
+  }
+
+  dontKnow(): CardOutcome {
+    const { card, item, ms } = this.answering();
+    return this.settle(card, item, { result: "wrong", rating: RATING.again, ms });
+  }
+
+  cantListen(): void {
+    this.patch({ listening: false });
+    this.o.onListeningOff?.();
+  }
+
+  // The card on screen, its item and what it took to answer.
+  private answering() {
+    const card = this.card();
+    const item = this.items.get(card.id);
+    const cardState = this.state.cards[card.id];
+    const { kind } = this.sess;
+    if (!item || (!cardState && !(kind.kind === "test" && kind.mode === "out"))) {
+      throw new Error(`answer to a card that is not introduced: ${card.id}`);
+    }
+    const ms = Math.max(0, Math.round(this.o.now() - this.shownAtMs));
+    return { card, item, cardState, ms };
+  }
+
+  // Records the answer (a test-out has no card yet, so none), counts it, plays the note.
+  private settle(
+    card: CardActivity,
+    item: Item,
+    { result, rating, ms, answer }: Omit<CardOutcome, "item"> & { answer?: string },
+  ): CardOutcome {
+    const { kind } = this.sess;
+    if (!(kind.kind === "test" && kind.mode === "out")) {
+      const data = { mode: card.mode, result, rating, ms };
+      this.log({
+        kind: "answer",
+        ref: card.id,
+        data: answer === undefined ? data : { ...data, answer },
+      });
     }
     this.patch({
       seen: new Set(this.sess.seen).add(card.id),

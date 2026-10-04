@@ -24,10 +24,6 @@ const READY_STABILITY_DAYS = 3;
 // never goes more than 5 days without a new lesson. Days off don't count, so
 // with days off the calendar gap is longer.
 const LESSON_FLOOR_PRACTISED_DAYS = 5;
-// Decision P4 (2026-10-02): in units 1 to 3 the first new lesson of a day
-// started whatever the unit gate and the load check said. Gone since P19
-// (2026-10-03); only the progress screen still reads it, until plan 58.
-export const EARLY_UNITS = 3;
 const FORECAST_DAYS = 7;
 const WEAKEST_MIN_COUNT = 5;
 const LEECH_LAPSES = 5;

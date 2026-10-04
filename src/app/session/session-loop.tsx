@@ -5,7 +5,7 @@ import { useCallback, useMemo, useState } from "react";
 
 import { createSessionController, type SessionController } from "@/client/session-controller";
 import { kannel } from "@/client/sound";
-import { deviceSettings } from "@/client/use-device-settings";
+import { deviceSettings, useDeviceSettings } from "@/client/use-device-settings";
 import type { UseProgress } from "@/client/use-progress";
 import { vibrate } from "@/components/kit/vibrate";
 import type { ProgressState } from "@/contracts/progress";
@@ -41,7 +41,12 @@ interface RoundProps extends SessionLoopProps {
 }
 
 // A round's controller: the real clock, the device's offset, sound and vibration.
-function controllerFor(record: UseProgress["record"], start: ProgressState, kind: SessionKind) {
+function controllerFor(
+  record: UseProgress["record"],
+  start: ProgressState,
+  kind: SessionKind,
+  turnListeningOff: () => void,
+) {
   return createSessionController({
     content: CONTENT,
     progress: start,
@@ -50,6 +55,8 @@ function controllerFor(record: UseProgress["record"], start: ProgressState, kind
     now: Date.now,
     offsetMin: () => deviceOffsetMin(Date.now()),
     kannel,
+    listening: deviceSettings().listening,
+    onListeningOff: turnListeningOff,
     onFeedback: ({ isCorrect }) => {
       if (deviceSettings().vibration) vibrate(isCorrect ? "correct" : "wrong");
     },
@@ -90,7 +97,12 @@ const keepGoingAfter = (ended: ProgressState, nowMs: number): SessionKind | null
  */
 function SessionRound({ progress, start, kind, isGuest, onKeepGoing }: RoundProps) {
   const router = useRouter();
-  const [controller] = useState(() => controllerFor(progress.record, start, kind));
+  const { update } = useDeviceSettings();
+  const [controller] = useState(() =>
+    controllerFor(progress.record, start, kind, () => {
+      update({ listening: false });
+    }),
+  );
   const [tick, setTick] = useState(() => ({ n: 0, at: Date.now() }));
   const { budRef, measure, lastRect } = useBudRect();
   const refresh = useCallback(() => {
