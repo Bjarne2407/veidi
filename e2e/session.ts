@@ -169,6 +169,16 @@ export async function answerCard(
   return undefined;
 }
 
+/** Taps "I don't know" under Check, so the answer sheet shows. */
+export async function dontKnow(page: Page): Promise<void> {
+  await page.getByRole("button", { name: "I don't know" }).click();
+}
+
+/** Taps "Can't listen now" on a listening exercise, so the "Listening is off" sheet shows. */
+export async function cantListen(page: Page): Promise<void> {
+  await page.getByRole("button", { name: "Can't listen now" }).click();
+}
+
 // The phrase a dictation card plays: the clip the Play button requests, found in the audio map.
 async function dictatedPhrase(page: Page): Promise<string> {
   const [request] = await Promise.all([

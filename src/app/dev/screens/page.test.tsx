@@ -53,6 +53,7 @@ const SCREENS = [
   "card-dont-know",
   "card-dont-know-answer",
   "listening-off-sheet",
+  "settings-listening-off",
   "home-test",
   "home-test-tomorrow",
   "test-intro",

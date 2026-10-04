@@ -20,6 +20,7 @@ import { env } from "@/server/env";
 
 import { CanNowSayDemo } from "../../session/can-now-say-demo";
 import { HomeScreens } from "./home";
+import { SettingsListeningOff } from "./settings-listening-off";
 import { TEST_STATES, TestScreen } from "./test-states";
 
 export const metadata: Metadata = {
@@ -271,6 +272,9 @@ function ListeningOffStates() {
       </ScreenState>
       <ScreenState id="listening-off-sheet" title="Listening is off (open it with the button)">
         <ListeningOffSheetDemo />
+      </ScreenState>
+      <ScreenState id="settings-listening-off" title="Settings, Listening exercises off">
+        <SettingsListeningOff />
       </ScreenState>
     </>
   );
