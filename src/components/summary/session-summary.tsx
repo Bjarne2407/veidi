@@ -60,7 +60,7 @@ export function SessionSummary(props: SessionSummaryProps) {
             Homseni!
           </h1>
           <p className="text-ink-2 m-0 md:text-lg md:leading-[1.45]">
-            Until tomorrow. That&apos;s today done.
+            {petal.kind === "none" ? "Until tomorrow." : "Until tomorrow. That's today done."}
           </p>
         </section>
         <div className="flex flex-1 flex-col gap-4 text-center lg:justify-center">

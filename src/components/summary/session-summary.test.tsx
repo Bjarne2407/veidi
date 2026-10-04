@@ -106,6 +106,22 @@ describe("SessionSummary", () => {
     expect(screen.getByText("Today's petal. 3 more for a full week.")).toBeTruthy();
   });
 
+  it("says only Until tomorrow when today's petal is not earned", () => {
+    mockMotion(true);
+    render(<SessionSummary {...props} petal={{ kind: "none", minutesLeft: 2 }} />);
+    expect(screen.getByText("Until tomorrow.")).toBeTruthy();
+    expect(screen.queryByText(/That's today done/)).toBeNull();
+  });
+
+  it("keeps the full second line when the petal is new or was there already", () => {
+    mockMotion(true);
+    render(<SessionSummary {...props} petal={{ kind: "now" }} />);
+    expect(screen.getByText("Until tomorrow. That's today done.")).toBeTruthy();
+    cleanup();
+    render(<SessionSummary {...props} petal={{ kind: "earlier" }} />);
+    expect(screen.getByText("Until tomorrow. That's today done.")).toBeTruthy();
+  });
+
   it("celebrates the full week without a bloom when the seventh petal was there already", () => {
     mockMotion(false);
     const { container } = render(
@@ -141,9 +157,23 @@ describe("SessionSummary", () => {
         petal={{ kind: "none", minutesLeft: 1 }}
       />,
     );
-    expect(screen.getByText("0-day streak")).toBeTruthy();
+    expect(screen.queryByText(/-day streak/)).toBeNull();
     expect(screen.getByLabelText("0 of 7 petals")).toBeTruthy();
     expect(screen.getByText("1 more minute for today's petal.")).toBeTruthy();
+  });
+
+  it("leaves out the streak count at 0 and keeps the petal note", () => {
+    mockMotion(true);
+    render(
+      <SessionSummary
+        {...props}
+        streakDays={0}
+        petalsThisWeek={0}
+        petal={{ kind: "none", minutesLeft: 2 }}
+      />,
+    );
+    expect(screen.queryByText(/-day streak/)).toBeNull();
+    expect(screen.getByText("2 more minutes for today's petal.")).toBeTruthy();
   });
 
   it("calls the handlers for Done and Keep going", () => {

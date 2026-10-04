@@ -254,7 +254,7 @@ describe("the petal on the summary", () => {
     setup(false);
     toSummary();
     expect(screen.getByText(note)).toBeTruthy();
-    expect(screen.getByText("0-day streak")).toBeTruthy();
+    expect(screen.queryByText(/-day streak/)).toBeNull();
   });
 
   it("blooms the petal in the second of two 2-minute sessions on one day", () => {
