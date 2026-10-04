@@ -40,7 +40,8 @@ day); nothing in this list is reopened:
   phrase of the unit gets a card as if typed and rated Easy the first
   time (FSRS gives about 8 days), except the phrases answered wrong,
   which get a typed learning card due at the start of the next day.
-  Failed: nothing is saved but the attempt.
+  Failed: no cards are saved, only the attempt; its practice time counts
+  like any session (P19, 2026-10-04).
 - One attempt per unit per day: a failed test (gate or test-out) is
   offered again from the next day (4 am rollover), with a fresh sample.
   A test left before its last answer is no attempt.
