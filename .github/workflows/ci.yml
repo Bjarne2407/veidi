@@ -82,8 +82,12 @@ jobs:
 
       - name: prettier
         run: pnpm format:check
+      # Typed lint peaked at about 3.5 GB heap (plan 63, measured 2026-10-04) and
+      # ran out of memory under the runner's default heap of about 2 GB.
       - name: eslint
         if: steps.class.outputs.class != 'docs'
+        env:
+          NODE_OPTIONS: --max-old-space-size=5120
         run: pnpm lint
       - name: typecheck
         if: steps.class.outputs.class != 'docs'
