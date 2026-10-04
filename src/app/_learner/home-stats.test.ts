@@ -15,6 +15,7 @@ import {
   progress,
   UNIT1_ITEMS,
 } from "@/domain/__fixtures__/planner-content";
+import { dayKey } from "@/domain/days";
 import { LEARN_AHEAD_MS, newSession, planNext } from "@/domain/planner";
 import { emptyState } from "@/domain/reducer";
 import { PETAL_MS } from "@/domain/stats";
@@ -26,6 +27,7 @@ const FIRST_DAY_OFFSET = 180;
 const DIALOGUE_DONE = { "u01-dialogue": { day: "2026-09-25", score: 1, of: 1 } };
 const UNIT1_DONE = { "u01-1": "2026-09-20", "u01-2": "2026-09-21" };
 const ALL_DONE = { ...UNIT1_DONE, "u02-1": "2026-09-22" };
+const UNIT2_PASSED = { "2": { lastDay: "2026-09-23", passed: true } };
 const NEXT_LESSON = "Lesson u02-1";
 
 // Reviewed `days` ago with S = 10, due in a week: a leftover once recall drops (9 days), not
@@ -37,12 +39,16 @@ const aged = (days: number): CardState =>
 // now, the rest `aged(rest)`.
 function unit1(
   due: readonly string[],
-  { rest = 9, lessons = UNIT1_DONE }: { rest?: number; lessons?: Record<string, string> } = {},
+  {
+    rest = 9,
+    lessons = UNIT1_DONE,
+    moreTests = {},
+  }: { rest?: number; lessons?: Record<string, string>; moreTests?: ProgressState["tests"] } = {},
 ): ProgressState {
   const cards = Object.fromEntries(
     UNIT1_ITEMS.map((id) => [id, due.includes(id) ? card({ dueAtMs: NOW }) : aged(rest)]),
   );
-  const tests = { "1": { lastDay: "2026-09-22", passed: true } };
+  const tests = { "1": { lastDay: "2026-09-22", passed: true }, ...moreTests };
   return progress({ lessons, dialogues: DIALOGUE_DONE, cards, tests });
 }
 
@@ -69,14 +75,18 @@ describe("homeStarts: the four states", () => {
       lessonTitle: NEXT_LESSON,
       dueCount: 2,
       hasLeftovers: true,
+      test: null,
     });
   });
 
   it("offers only the review when every lesson is done", () => {
-    expect(starts(unit1(["u01-w0", "u01-w5"], { lessons: ALL_DONE }))).toEqual({
+    expect(
+      starts(unit1(["u01-w0", "u01-w5"], { lessons: ALL_DONE, moreTests: UNIT2_PASSED })),
+    ).toEqual({
       lessonTitle: null,
       dueCount: 2,
       hasLeftovers: true,
+      test: null,
     });
   });
 
@@ -86,23 +96,67 @@ describe("homeStarts: the four states", () => {
       lessonTitle: NEXT_LESSON,
       dueCount: 0,
       hasLeftovers: true,
+      test: null,
     });
   });
 
   it("offers neither but leftovers with no lesson and nothing due", () => {
-    expect(starts(unit1([], { lessons: ALL_DONE }))).toEqual({
+    expect(starts(unit1([], { lessons: ALL_DONE, moreTests: UNIT2_PASSED }))).toEqual({
       lessonTitle: null,
       dueCount: 0,
       hasLeftovers: true,
+      test: null,
     });
   });
 
   it("offers nothing at all with no lesson, nothing due and no leftovers", () => {
-    expect(starts(unit1([], { rest: 0, lessons: ALL_DONE }))).toEqual({
+    expect(starts(unit1([], { rest: 0, lessons: ALL_DONE, moreTests: UNIT2_PASSED }))).toEqual({
       lessonTitle: null,
       dueCount: 0,
       hasLeftovers: false,
+      test: null,
     });
+  });
+});
+
+describe("homeStarts: the unit test (P19)", () => {
+  const due = ["u01-w0", "u01-w5"];
+  const gate = (moreTests: ProgressState["tests"] = {}) =>
+    starts(unit1(due, { lessons: ALL_DONE, moreTests })).test;
+
+  it("has no test while the unit still has a lesson to learn", () => {
+    expect(starts(unit1(due)).test).toBeNull();
+  });
+
+  it("offers the test of a learned unit that has none yet", () => {
+    expect(gate()).toEqual({ unit: 2, tried: false, hasNext: false });
+  });
+
+  it("marks the test tried after a failed try today", () => {
+    // OFFSET 0 reads NOW's day; a try on that day is today's.
+    const today = dayKey(NOW, OFFSET);
+    expect(gate({ "2": { lastDay: today, passed: false } })).toEqual({
+      unit: 2,
+      tried: true,
+      hasNext: false,
+    });
+  });
+
+  it("offers a test not tried after a failed try on an earlier day", () => {
+    expect(gate({ "2": { lastDay: "2026-09-20", passed: false } })).toEqual({
+      unit: 2,
+      tried: false,
+      hasNext: false,
+    });
+  });
+
+  it("knows a unit follows the gate unit", () => {
+    const state = progress({ lessons: UNIT1_DONE, dialogues: DIALOGUE_DONE });
+    expect(starts(state).test).toEqual({ unit: 1, tried: false, hasNext: true });
+  });
+
+  it("has no test once every unit is passed", () => {
+    expect(gate(UNIT2_PASSED)).toBeNull();
   });
 });
 
@@ -154,6 +208,7 @@ describe("homeStarts: the review count", () => {
     const justAnswered = progress({
       lessons: ALL_DONE,
       dialogues: DIALOGUE_DONE,
+      tests: { "1": { lastDay: "2026-09-22", passed: true }, ...UNIT2_PASSED },
       cards: {
         ...Object.fromEntries(UNIT1_ITEMS.map((id) => [id, aged(1)])),
         "u02-kohv": card({
@@ -166,7 +221,12 @@ describe("homeStarts: the review count", () => {
     });
 
     it("offers no review, since a review would not repeat it yet", () => {
-      expect(starts(justAnswered)).toEqual({ lessonTitle: null, dueCount: 0, hasLeftovers: false });
+      expect(starts(justAnswered)).toEqual({
+        lessonTitle: null,
+        dueCount: 0,
+        hasLeftovers: false,
+        test: null,
+      });
       expect(freshReview(PLANNER_CONTENT, justAnswered, NOW, OFFSET).activity).toBeNull();
     });
 
@@ -199,7 +259,11 @@ describe("homeStarts: whenever home offers the review", () => {
   });
 
   it("a fresh review's first plan is a card on the hand-made states too", () => {
-    const states = [unit1(["u01-w0"]), unit1([]), unit1([], { rest: 0, lessons: ALL_DONE })];
+    const states = [
+      unit1(["u01-w0"]),
+      unit1([]),
+      unit1([], { rest: 0, lessons: ALL_DONE, moreTests: UNIT2_PASSED }),
+    ];
     for (const state of states) {
       for (const at of [NOW, NOW + LEARN_AHEAD_MS]) {
         if (starts(state, at).dueCount === 0) continue;

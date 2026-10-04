@@ -2,7 +2,7 @@ import type { Content } from "@/contracts/content";
 import type { ProgressState } from "@/contracts/progress";
 import { addDaysKey, dayKey, dayNumber } from "@/domain/days";
 import { newSession, planNext } from "@/domain/planner";
-import { hasPetal, lessonStatus } from "@/domain/stats";
+import { hasPetal, lessonStatus, testStatus } from "@/domain/stats";
 
 const DAYS_A_WEEK = 7;
 // 1970-01-01 was a Thursday: (day number + 3) % 7 counts from Monday = 0.
@@ -19,6 +19,8 @@ export interface HomeStarts {
   dueCount: number;
   /** A fresh review has an activity: with nothing due, that is a waiting dialogue or a weak spot. */
   hasLeftovers: boolean;
+  /** The gate unit's test (P19): offered when not tried today, `tried` once it was; null for none. */
+  test: { unit: number; tried: boolean; hasNext: boolean } | null;
 }
 
 /** Works the starts out with `lessonStatus` and the first plan of a fresh review. */
@@ -31,7 +33,15 @@ export function homeStarts(
   const status = lessonStatus(content, progress, nowMs, offsetMin);
   const review = newSession(nowMs, { kind: "review" });
   const first = planNext(content, progress, review, nowMs, offsetMin);
+  const { gate } = testStatus(content, progress, nowMs, offsetMin);
   return {
+    test: gate
+      ? {
+          unit: gate.unit,
+          tried: gate.today,
+          hasNext: content.units.some((u) => u.unit === gate.unit + 1),
+        }
+      : null,
     lessonTitle: status.ok ? status.lesson.title : null,
     dueCount: first.session.dueAtStart ?? 0,
     hasLeftovers: first.activity !== null,
