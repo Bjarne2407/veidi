@@ -11,33 +11,9 @@ import { TestResult, type TestResultProps } from "@/components/test/test-result"
 import type { Item } from "@/contracts/content";
 
 import { TestIntro } from "../../session/test-intro";
+import type { TestStateId } from "./test-state-ids";
 
 const noop = () => undefined;
-
-export type TestStateId =
-  | "home-test"
-  | "home-test-tomorrow"
-  | "test-intro"
-  | "test-question"
-  | "result-pass"
-  | "result-fail"
-  | "result-out-pass"
-  | "result-out-fail"
-  | "progress-tests"
-  | "first-visit-test-out";
-
-export const TEST_STATES: readonly (readonly [TestStateId, string])[] = [
-  ["home-test", "Home, a unit test is offered"],
-  ["home-test-tomorrow", "Home, the unit test again tomorrow"],
-  ["test-intro", "Unit test intro"],
-  ["test-question", "Unit test, a question"],
-  ["result-pass", "Unit test result, passed"],
-  ["result-fail", "Unit test result, not yet"],
-  ["result-out-pass", "Test-out result, passed"],
-  ["result-out-fail", "Test-out result, not yet"],
-  ["progress-tests", "Progress, tests and test-out"],
-  ["first-visit-test-out", "First visit with the test-out line"],
-];
 
 const phrase = (n: number, et: string, en: string): Item => ({
   id: `dev-${String(n)}`,
@@ -133,7 +109,7 @@ export function TestScreen({ state }: { state: TestStateId }) {
         </ExerciseScreen>
       );
     case "result-pass":
-      return result({});
+      return result({ next: { label: "Start unit 2", onClick: noop } });
     case "result-fail":
       return result({ passed: false, score: 12, opens: null });
     case "result-out-pass":

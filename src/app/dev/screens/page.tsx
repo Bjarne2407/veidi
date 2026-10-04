@@ -21,7 +21,8 @@ import { env } from "@/server/env";
 import { CanNowSayDemo } from "../../session/can-now-say-demo";
 import { HomeScreens } from "./home";
 import { SettingsListeningOff } from "./settings-listening-off";
-import { TEST_STATES, TestScreen } from "./test-states";
+import { TEST_STATES } from "./test-state-ids";
+import { TestScreen } from "./test-states";
 
 export const metadata: Metadata = {
   title: "Screens",
