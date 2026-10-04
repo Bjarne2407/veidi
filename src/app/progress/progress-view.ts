@@ -1,11 +1,17 @@
 import type { ProgressPageProps } from "@/components/progress/progress-page";
-import type { StreakView, UnitView, WeakSkill } from "@/components/progress/progress-types";
+import type {
+  StreakView,
+  UnitTestView,
+  UnitView,
+  WeakSkill,
+} from "@/components/progress/progress-types";
 import type { Content } from "@/contracts/content";
 import type { ProgressState } from "@/contracts/progress";
 import { addDaysKey, dayKey, dayNumber } from "@/domain/days";
-import { EARLY_UNITS, hasPetal, streak, tagStats, unitStatus, weakest } from "@/domain/stats";
+import { hasPetal, streak, tagStats, testStatus, unitStatus, weakest } from "@/domain/stats";
 
 import { petalsThisWeek } from "../_learner/home-stats";
+import { testIntroHref } from "../session/test-intro";
 
 const MINUTE_MS = 60_000;
 const DAYS_A_WEEK = 7;
@@ -22,6 +28,8 @@ type ProgressData = Omit<
   ProgressPageProps,
   "backHref" | "todayHref" | "progressHref" | "privacyHref" | "deleteHref"
 >;
+
+type Scores = Readonly<Record<number, number>>;
 
 const mondayOf = (today: string): string =>
   addDaysKey(today, -((dayNumber(today) + EPOCH_WEEKDAY_SHIFT) % DAYS_A_WEEK));
@@ -96,11 +104,35 @@ function weakSkills(
   }));
 }
 
+// The "Unit test" row of a unit whose lessons are all introduced: offered (the
+// gate, not tried today), passed, or tried today and failed.
+function testRow(
+  unit: number,
+  progress: ProgressState,
+  tests: ReturnType<typeof testStatus>,
+  scores: Scores,
+): UnitTestView | undefined {
+  if (progress.tests[String(unit)]?.passed) {
+    const score = scores[unit];
+    return score === undefined ? { state: "passed" } : { state: "passed", score };
+  }
+  if (tests.gate?.unit !== unit) return undefined;
+  return tests.gate.today
+    ? { state: "tomorrow" }
+    : { state: "offered", href: testIntroHref(unit, "gate", "progress") };
+}
+
 // Done units first; the first unit that is not solid is active, and so is a
-// later one with a lesson started (units 1 to 3 open without the gate, plan
-// 48). The rest are locked: in units 1 to 3 behind the unit before, further on
-// behind the 70% gate of the last active unit.
-function unitViews(content: Content, progress: ProgressState): UnitView[] {
+// later one with a lesson started. The rest are locked behind the unit before's
+// test (P19).
+function unitViews(
+  content: Content,
+  progress: ProgressState,
+  nowMs: number,
+  offsetMin: number,
+  scores: Scores,
+): UnitView[] {
+  const tests = testStatus(content, progress, nowMs, offsetMin);
   let active: number | null = null;
   return content.units.map((u) => {
     const status = unitStatus(content, progress, u.unit);
@@ -109,30 +141,41 @@ function unitViews(content: Content, progress: ProgressState): UnitView[] {
       title: l.title,
       learned: progress.lessons[l.id] !== undefined,
     }));
-    if (status.solid) return { number: u.unit, name: u.title, state: "done", lessons };
+    const test =
+      lessons.length > 0 && lessons.every((l) => l.learned)
+        ? testRow(u.unit, progress, tests, scores)
+        : undefined;
+    const extra = {
+      ...(progress.tests[String(u.unit)]?.passed ? { passed: true } : {}),
+      ...(test ? { test } : {}),
+      ...(tests.outFor(u.unit) ? { testOutHref: testIntroHref(u.unit, "out", "progress") } : {}),
+    };
+    const base = { number: u.unit, name: u.title, lessons, ...extra };
+    if (status.solid) return { ...base, state: "done" };
     const started = lessons.some((l) => l.learned);
     if (active === null || started) {
       active = u.unit;
       const pct = status.items ? (status.ready / status.items) * PERCENT : 0;
       const petals = Math.min(PETALS, Math.max(1, Math.round((pct / PERCENT) * PETALS)));
-      return { number: u.unit, name: u.title, state: "active", steadyPct: pct, petals, lessons };
+      return { ...base, state: "active", steadyPct: pct, petals };
     }
-    const hint =
-      u.unit === active + 1 && u.unit > EARLY_UNITS
-        ? `Opens when unit ${String(active)} is 70% steady`
-        : `Opens after unit ${String(u.unit - 1)}`;
-    return { number: u.unit, name: u.title, state: "locked", unlockHint: hint, lessons };
+    return {
+      ...base,
+      state: "locked",
+      unlockHint: `Opens after the unit ${String(u.unit - 1)} test`,
+    };
   });
 }
 
-/** Everything the progress page shows, from the replayed state. */
+/** Everything the progress page shows, from the replayed state. `scores` maps a passed unit to its passing score, halves allowed. */
 export function progressView(
   content: Content,
   progress: ProgressState,
   nowMs: number,
   offsetMin: number,
+  scores: Scores = {},
 ): ProgressData {
-  const units = unitViews(content, progress);
+  const units = unitViews(content, progress, nowMs, offsetMin, scores);
   const monday = mondayOf(dayKey(nowMs, offsetMin));
   let weekMs = 0;
   for (let i = 0; i < DAYS_A_WEEK; i++) weekMs += practised(progress, addDaysKey(monday, i));

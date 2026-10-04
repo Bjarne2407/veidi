@@ -51,9 +51,18 @@ describe("progressView", () => {
     expect(view.weakSkills).toEqual([]);
     expect(view.units[0]).toMatchObject({ number: 1, state: "active", steadyPct: 0, petals: 1 });
     // Units 2 and 3 open without the 70% gate (plan 48), unit 4 behind unit 3's.
-    expect(view.units[1]).toMatchObject({ state: "locked", unlockHint: "Opens after unit 1" });
-    expect(view.units[2]).toMatchObject({ state: "locked", unlockHint: "Opens after unit 2" });
-    expect(view.units[3]).toMatchObject({ state: "locked", unlockHint: "Opens after unit 3" });
+    expect(view.units[1]).toMatchObject({
+      state: "locked",
+      unlockHint: "Opens after the unit 1 test",
+    });
+    expect(view.units[2]).toMatchObject({
+      state: "locked",
+      unlockHint: "Opens after the unit 2 test",
+    });
+    expect(view.units[3]).toMatchObject({
+      state: "locked",
+      unlockHint: "Opens after the unit 3 test",
+    });
   });
 
   it("shows a unit with a started lesson active while the unit before is not solid", () => {
@@ -62,11 +71,11 @@ describe("progressView", () => {
     const state = withLesson([event({ kind: "lesson", ref: u2, data: {} }, NOW - DAY_MS, 98)]);
     const units = progressView(CONTENT, state, NOW, 0).units;
     expect(units.slice(0, 2).map((u) => u.state)).toEqual(["active", "active"]);
-    expect(units[2]).toMatchObject({ state: "locked", unlockHint: "Opens after unit 2" });
-    expect(units[3]).toMatchObject({ state: "locked", unlockHint: "Opens after unit 3" });
+    expect(units[2]).toMatchObject({ state: "locked", unlockHint: "Opens after the unit 2 test" });
+    expect(units[3]).toMatchObject({ state: "locked", unlockHint: "Opens after the unit 3 test" });
   });
 
-  it("locks unit 4 behind unit 3's 70% gate as before", () => {
+  it("locks unit 4 behind unit 3's test", () => {
     // A lesson started in each of units 1, 2 and 3, nothing steady yet.
     const started = [1, 2].map((u, n) =>
       event(
@@ -77,8 +86,8 @@ describe("progressView", () => {
     );
     const units = progressView(CONTENT, withLesson(started), NOW, 0).units;
     expect(units.map((u) => u.state).slice(0, 4)).toEqual(["active", "active", "active", "locked"]);
-    expect(units[3]).toMatchObject({ unlockHint: "Opens when unit 3 is 70% steady" });
-    expect(units[4]).toMatchObject({ state: "locked", unlockHint: "Opens after unit 4" });
+    expect(units[3]).toMatchObject({ unlockHint: "Opens after the unit 3 test" });
+    expect(units[4]).toMatchObject({ state: "locked", unlockHint: "Opens after the unit 4 test" });
   });
 
   it("reports the real streak, the longest run, this week's petals and minutes", () => {
@@ -150,5 +159,76 @@ describe("progressView lessons", () => {
       expect(u.lessons.length).toBeGreaterThan(0);
       expect(u.lessons.every((l) => !l.learned)).toBe(true);
     }
+  });
+
+  describe("unit tests", () => {
+    const lessonsOf = (unit: number): ProgressEvent[] =>
+      (CONTENT.units[unit - 1]?.lessons ?? []).map((l, i) =>
+        event({ kind: "lesson", ref: l.id, data: {} }, NOW - 2 * DAY_MS, 200 + unit * 10 + i),
+      );
+    const lastItems = (unit: number): string[] =>
+      (CONTENT.units[unit - 1]?.lessons.flatMap((l) => l.items.filter((i) => !i.removed)) ?? [])
+        .slice(0, 20)
+        .map((i) => i.id);
+    const testEvent = (unit: number, asked: string[], missed: string[], at: number, n: number) =>
+      event(
+        { kind: "test", ref: "unit", data: { unit, mode: "gate", asked, almost: [], missed } },
+        at,
+        n,
+      );
+    const gate1 = "/session?kind=test&unit=1&mode=gate&intro=1&from=progress";
+
+    it("offers the unit test when all lessons are introduced and the gate is open", () => {
+      const unit = progressView(CONTENT, replay(lessonsOf(1), CONTENT), NOW, 0).units[0];
+      expect(unit?.test).toEqual({ state: "offered", href: gate1 });
+      expect(unit?.passed).toBeUndefined();
+    });
+
+    it("has no unit test row while a lesson of the unit is not introduced", () => {
+      const state = withLesson([]);
+      expect(progressView(CONTENT, state, NOW, 0).units[0]?.test).toBeUndefined();
+    });
+
+    it("says Again tomorrow after a failed try today", () => {
+      const asked = lastItems(1);
+      const state = replay(
+        [...lessonsOf(1), testEvent(1, asked, asked.slice(0, 10), NOW - MINUTE_MS, 300)],
+        CONTENT,
+      );
+      expect(progressView(CONTENT, state, NOW, 0).units[0]?.test).toEqual({ state: "tomorrow" });
+    });
+
+    it("shows a passed unit with its score when given, and Passed alone when not", () => {
+      const asked = lastItems(1);
+      const state = replay([...lessonsOf(1), testEvent(1, asked, [], NOW - DAY_MS, 301)], CONTENT);
+      const withScore = progressView(CONTENT, state, NOW, 0, { 1: 17.5 }).units[0];
+      expect(withScore).toMatchObject({ passed: true, test: { state: "passed", score: 17.5 } });
+      const without = progressView(CONTENT, state, NOW, 0).units[0];
+      expect(without?.passed).toBe(true);
+      expect(without?.test).toEqual({ state: "passed" });
+    });
+
+    it("gives Test out only to units with no lesson introduced and an open test-out", () => {
+      const units = progressView(CONTENT, withLesson([]), NOW, 0).units;
+      expect(units[0]?.testOutHref).toBeUndefined();
+      expect(units[1]?.testOutHref).toBe(
+        "/session?kind=test&unit=2&mode=out&intro=1&from=progress",
+      );
+    });
+
+    it("takes Test out away after a failed test-out today", () => {
+      const asked = lastItems(2);
+      const out = event(
+        {
+          kind: "test",
+          ref: "unit",
+          data: { unit: 2, mode: "out", asked, almost: [], missed: asked },
+        },
+        NOW - MINUTE_MS,
+        302,
+      );
+      const units = progressView(CONTENT, withLesson([out]), NOW, 0).units;
+      expect(units[1]?.testOutHref).toBeUndefined();
+    });
   });
 });
