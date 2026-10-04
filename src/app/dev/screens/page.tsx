@@ -20,6 +20,7 @@ import { env } from "@/server/env";
 
 import { CanNowSayDemo } from "../../session/can-now-say-demo";
 import { HomeScreens } from "./home";
+import { TEST_STATES, TestScreen } from "./test-states";
 
 export const metadata: Metadata = {
   title: "Screens",
@@ -283,6 +284,14 @@ function LeaveSessionStates() {
   );
 }
 
+function UnitTestStates() {
+  return TEST_STATES.map(([state, title]) => (
+    <ScreenState key={state} id={state} title={title}>
+      <TestScreen state={state} />
+    </ScreenState>
+  ));
+}
+
 export default async function ScreensPage() {
   await connection();
   if (env.DEPLOY_ENV === "production") notFound();
@@ -300,6 +309,7 @@ export default async function ScreensPage() {
       <TopBarStates />
       <LeaveSessionStates />
       <ListeningOffStates />
+      <UnitTestStates />
     </main>
   );
 }

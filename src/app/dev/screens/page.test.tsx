@@ -53,6 +53,16 @@ const SCREENS = [
   "card-dont-know",
   "card-dont-know-answer",
   "listening-off-sheet",
+  "home-test",
+  "home-test-tomorrow",
+  "test-intro",
+  "test-question",
+  "result-pass",
+  "result-fail",
+  "result-out-pass",
+  "result-out-fail",
+  "progress-tests",
+  "first-visit-test-out",
 ];
 
 describe("dev screens page", () => {
