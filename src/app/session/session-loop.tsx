@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 
-import { createSessionController } from "@/client/session-controller";
+import { createSessionController, type SessionController } from "@/client/session-controller";
 import { kannel } from "@/client/sound";
 import { deviceSettings } from "@/client/use-device-settings";
 import type { UseProgress } from "@/client/use-progress";
@@ -18,9 +18,10 @@ import { itemsById } from "./card-model";
 import type { Run } from "./run";
 import { SessionEnd } from "./session-end";
 import { keepGoingKind, kindLabel } from "./session-kind";
-import { sessionProgress } from "./session-progress";
+import { sessionProgress, testCount } from "./session-progress";
 import { SessionShell } from "./session-shell";
 import { SessionStep } from "./session-step";
+import { testIntroHref } from "./test-intro";
 import { useBudRect } from "./use-bud-rect";
 
 const ITEMS = itemsById(CONTENT);
@@ -55,6 +56,30 @@ function controllerFor(record: UseProgress["record"], start: ProgressState, kind
   });
 }
 
+// The top bar's name of the round: a test names its unit.
+const labelOf = (kind: SessionKind): string =>
+  kind.kind === "test" ? `Unit ${String(kind.unit)} test` : kindLabel(kind);
+
+// What a test round's result needs: "Start unit {n}" starts a lesson from where the test ended,
+// "Test out of unit {n}" opens that test-out's intro. Nothing for other kinds.
+function testEnd(
+  controller: SessionController,
+  router: ReturnType<typeof useRouter>,
+  onKeepGoing: (ended: ProgressState, kind: SessionKind) => void,
+) {
+  if (controller.session().kind.kind !== "test") return {};
+  return {
+    test: {
+      onStartLesson: () => {
+        onKeepGoing(controller.progress(), { kind: "lesson" });
+      },
+      onTestOut: (unit: number) => {
+        router.push(testIntroHref(unit, "out"));
+      },
+    },
+  };
+}
+
 // Once a round is over: what "keep going" would start from where it ended, if anything.
 const keepGoingAfter = (ended: ProgressState, nowMs: number): SessionKind | null =>
   keepGoingKind({ content: CONTENT, progress: ended, nowMs, offsetMin: deviceOffsetMin(nowMs) });
@@ -86,10 +111,11 @@ function SessionRound({ progress, start, kind, isGuest, onKeepGoing }: RoundProp
           activity={activity}
           item={activity.kind === "card" ? ITEMS.get(activity.id) : undefined}
           run={run}
-          label={kindLabel(session.kind)}
+          label={labelOf(session.kind)}
           minutes={spent}
           budRef={budRef}
           progress={sessionProgress(session, CONTENT, controller.progress(), tick.at)}
+          count={testCount(session) ?? undefined}
           onEnd={() => {
             controller.end();
             router.push(afterSessionHref(isGuest));
@@ -102,6 +128,7 @@ function SessionRound({ progress, start, kind, isGuest, onKeepGoing }: RoundProp
           onFinish={() => {
             router.push(afterSessionHref(isGuest));
           }}
+          {...testEnd(controller, router, onKeepGoing)}
           {...(next
             ? {
                 onKeepGoing: () => {

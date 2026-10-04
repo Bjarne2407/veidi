@@ -17,7 +17,14 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function setup(props: { progress?: number; offline?: boolean; label?: string } = {}) {
+function setup(
+  props: {
+    progress?: number;
+    offline?: boolean;
+    label?: string;
+    count?: { done: number; of: number };
+  } = {},
+) {
   const onEnd = vi.fn();
   const onReport = vi.fn();
   render(
@@ -49,6 +56,25 @@ describe("exercise top bar", () => {
     expect(name.compareDocumentPosition(screen.getByRole("button", { name: "End session" }))).toBe(
       Node.DOCUMENT_POSITION_PRECEDING,
     );
+  });
+
+  it("shows a test's count right of its meter, in place of the bud", () => {
+    setup({ label: "Unit 1 test", count: { done: 7, of: 20 } });
+    const count = screen.getByText("7 of 20");
+    const meter = screen.getByRole("progressbar");
+    expect(meter.compareDocumentPosition(count) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText("Unit 1 test").compareDocumentPosition(meter)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(document.querySelector("svg[viewBox='0 0 40 40']")).toBeNull();
+  });
+
+  it("fills a test's meter by answers over the questions", () => {
+    setup({ count: { done: 7, of: 20 } });
+    const meter = screen.getByRole("progressbar");
+    expect(meter.getAttribute("aria-valuenow")).toBe("7");
+    expect(meter.getAttribute("aria-valuemax")).toBe("20");
+    expect(meter.querySelector<HTMLElement>("[data-stem]")?.style.width).toBe("35%");
   });
 
   it("names no kind without a label", () => {

@@ -5,13 +5,81 @@ import { useState } from "react";
 import { useDeviceSettings } from "@/client/use-device-settings";
 import { ShadowingCard } from "@/components/exercise/shadowing-card";
 import type { FlightRect } from "@/components/summary/bud-flight";
+import { TestResult } from "@/components/test/test-result";
+import type { UnitTestEvent } from "@/contracts/events";
+import { UNIT_TEST_PASS } from "@/contracts/progress";
+import { testStatus } from "@/domain/stats";
 
 import { AUDIO, CONTENT } from "../_learner/content";
+import { deviceOffsetMin } from "../_learner/save-gate";
 import { canNowSay } from "./can-now-say";
 import { CanNowSayScreen } from "./can-now-say-screen";
 import type { Run } from "./run";
 import { SessionSummaryScreen } from "./session-summary-screen";
 import { shadowLines } from "./shadow-lines";
+
+const lastTest = (run: Run): UnitTestEvent | undefined =>
+  run.controller.events().findLast((e): e is UnitTestEvent => e.kind === "test");
+
+interface TestEnd {
+  /** Where "Start unit {n}" goes: a lesson session. */
+  onStartLesson: () => void;
+  /** Where "Test out of unit {n}" goes: that test-out's intro. */
+  onTestOut: (unit: number) => void;
+}
+
+// The result of the test this round recorded, with the buttons it offers (plan 58).
+function TestEndScreen({
+  event,
+  run,
+  onFinish,
+  onStartLesson,
+  onTestOut,
+}: TestEnd & { event: UnitTestEvent; run: Run; onFinish: () => void }) {
+  const { unit, mode, asked, almost, missed } = event.data;
+  const [view] = useState(() => {
+    const live = CONTENT.units.find((u) => u.unit === unit)?.lessons.flatMap((l) => l.items);
+    const now = Date.now();
+    const hasNext = CONTENT.units.some((u) => u.unit === unit + 1);
+    return {
+      saved: live?.filter((item) => !item.removed).length ?? 0,
+      hasNext,
+      outOpen:
+        hasNext &&
+        testStatus(CONTENT, run.controller.progress(), now, deviceOffsetMin(now)).outFor(unit + 1),
+      missed: (live ?? []).filter((item) => missed.includes(item.id)),
+    };
+  });
+  const score = asked.length - missed.length - almost.length / 2;
+  const passed = score >= UNIT_TEST_PASS;
+  const n = unit + 1;
+  const next =
+    passed && mode === "gate" && view.hasNext
+      ? { label: `Start unit ${String(n)}`, onClick: onStartLesson }
+      : passed && mode === "out" && view.outOpen
+        ? {
+            label: `Test out of unit ${String(n)}`,
+            onClick: () => {
+              onTestOut(n);
+            },
+          }
+        : undefined;
+  return (
+    <TestResult
+      mode={mode}
+      unit={unit}
+      passed={passed}
+      score={score}
+      of={asked.length}
+      missed={view.missed}
+      saved={view.saved}
+      opens={view.hasNext ? n : null}
+      next={next}
+      audio={AUDIO}
+      onHome={onFinish}
+    />
+  );
+}
 
 /** After the last activity: shadowing one line at a time, then the summary. */
 export function SessionEnd({
@@ -19,6 +87,7 @@ export function SessionEnd({
   flightFrom,
   onFinish,
   onKeepGoing,
+  test,
 }: {
   run: Run;
   /** Where the meter's bud was, read once when the summary opens. */
@@ -26,6 +95,8 @@ export function SessionEnd({
   onFinish: () => void;
   /** Without it the summary has no "Keep going". */
   onKeepGoing?: () => void;
+  /** A test round ends on its result, not the summary (plan 58); the buttons it needs. */
+  test?: TestEnd;
 }) {
   const { settings } = useDeviceSettings();
   const [lines] = useState(() => shadowLines(CONTENT, run.controller.session(), AUDIO));
@@ -34,8 +105,11 @@ export function SessionEnd({
   const [lessons] = useState(() =>
     canNowSay(CONTENT, run.controller.session(), run.controller.events()),
   );
+  const tested = test ? lastTest(run) : undefined;
   const line = lines[at];
   const saying = lessons[at - lines.length];
+  if (test && tested)
+    return <TestEndScreen event={tested} run={run} onFinish={onFinish} {...test} />;
   if (!line && saying)
     return (
       <main>

@@ -7,7 +7,7 @@ import type { PenguinWord } from "@/components/kit/use-penguin-taps";
 import { FeedbackLink } from "@/components/report/feedback-link";
 import { Button } from "@/components/ui/button";
 
-export interface HomeTest {
+interface HomeTest {
   unit: number;
   tried: boolean;
   /** Whether a unit follows, so the sub line can name what the test opens. */
