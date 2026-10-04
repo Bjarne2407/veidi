@@ -206,6 +206,7 @@ describe("progressView lessons", () => {
       const without = progressView(CONTENT, state, NOW, 0).units[0];
       expect(without?.passed).toBe(true);
       expect(without?.test).toEqual({ state: "passed" });
+      expect(without?.testOutHref).toBeUndefined();
     });
 
     it("does not lock unit 2 once unit 1's test is passed, even if unit 1 is not solid", () => {
@@ -218,9 +219,12 @@ describe("progressView lessons", () => {
       expect(units[2]?.state).toBe("locked");
     });
 
-    it("gives Test out only to units with no lesson introduced and an open test-out", () => {
+    it("gives Test out to every unit with an open test-out, the started one too", () => {
       const units = progressView(CONTENT, withLesson([]), NOW, 0).units;
-      expect(units[0]?.testOutHref).toBeUndefined();
+      expect(units[0]?.state).toBe("active");
+      expect(units[0]?.testOutHref).toBe(
+        "/session?kind=test&unit=1&mode=out&intro=1&from=progress",
+      );
       expect(units[1]?.testOutHref).toBe(
         "/session?kind=test&unit=2&mode=out&intro=1&from=progress",
       );

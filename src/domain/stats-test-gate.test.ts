@@ -201,8 +201,14 @@ describe("testStatus: test-out", () => {
     expect(outFor(progress(), 2)).toBe(true);
   });
 
-  it("is closed once one lesson of the unit is introduced", () => {
-    expect(outFor(progress({ lessons: { "u01-1": "2026-09-19" } }), 1)).toBe(false);
+  it("is open on a started unit and on one with every lesson introduced", () => {
+    expect(outFor(progress({ lessons: { "u01-1": "2026-09-19" } }), 1)).toBe(true);
+    expect(outFor(progress({ lessons: UNIT1_DONE }), 1)).toBe(true);
+  });
+
+  it("is closed on a started unit tried today", () => {
+    const started = { lessons: { "u01-1": "2026-09-19" }, tests: failed(1, TODAY) };
+    expect(outFor(progress(started), 1)).toBe(false);
   });
 
   it("is closed the day a test-out failed, and open again the next day", () => {

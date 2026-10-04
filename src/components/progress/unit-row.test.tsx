@@ -171,6 +171,15 @@ describe("UnitRow", () => {
     expect(screen.getByText("Test out")).toBeTruthy();
   });
 
+  it("offers Test out on the active unit too", () => {
+    const href = "/session?kind=test&unit=1&mode=out&intro=1&from=progress";
+    renderRow({ ...ACTIVE, testOutHref: href }, true);
+    expect(screen.getByRole("link", { name: "Test out of unit 1" }).getAttribute("href")).toBe(
+      href,
+    );
+    expect(screen.getByRole("link", { name: "Hello and goodbye" })).toBeTruthy();
+  });
+
   it("shows no Test out without a test-out href", () => {
     renderRow(LOCKED, false);
     expect(screen.queryByText("Test out")).toBeNull();

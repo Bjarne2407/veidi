@@ -304,8 +304,9 @@ function testedOutCard(item: Item, event: UnitTestEvent, missed: boolean): CardS
 
 // A finished unit test, scored from its stored lists (never graded again).
 // It records the attempt; passed stays true once true. Only a passed test-out
-// saves more: the unit's lessons as introduced and a card for each live item
-// that has none. Those cards are not the day's fresh: nothing was taught.
+// saves more: the unit's lessons not introduced yet as introduced, and a card
+// for each live item that has none; a card already there, missed or not, stays
+// as it is (P19). Those cards are not the day's fresh: nothing was taught.
 function applyTest(
   state: ProgressState,
   event: UnitTestEvent,

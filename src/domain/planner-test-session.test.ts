@@ -73,8 +73,16 @@ describe("a test session", () => {
     expect(run(gate(1), tried)).toHaveLength(UNIT_TEST_SIZE + 1);
   });
 
-  it("plans nothing for a test-out of a unit started, passed or tried today", () => {
-    expect(run(out(1))).toEqual([null]);
+  it("asks a test-out of a unit started, half done or with every lesson in, from all its items", () => {
+    const half = unitsDone([1]);
+    const lessons = Object.fromEntries(Object.entries(half.lessons).slice(0, 1));
+    const shown = run(out(1), { ...half, lessons });
+    expect(shown.slice(0, UNIT_TEST_SIZE)).toEqual(asCards(1));
+    expect(shown.at(-1)).toBeNull();
+    expect(run(out(1))).toHaveLength(UNIT_TEST_SIZE + 1);
+  });
+
+  it("plans nothing for a test-out of a unit passed or tried today", () => {
     expect(
       run(out(2), unitsDone([1], { tests: { "2": { lastDay: TODAY, passed: false } } })),
     ).toEqual([null]);

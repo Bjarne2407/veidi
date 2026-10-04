@@ -202,8 +202,8 @@ export interface TestStatus {
   // The lowest unit whose lessons are all introduced and whose test is not
   // passed, and whether it was tried today (one attempt a day); null for none.
   gate: { unit: number; today: boolean } | null;
-  // Whether `unit` may be tested out of: none of its lessons introduced, its
-  // test not passed and not tried today.
+  // Whether `unit` may be tested out of: started or not, its test not passed
+  // and not tried today (P19 as amended 2026-10-04).
   outFor: (unit: number) => boolean;
 }
 
@@ -221,12 +221,11 @@ export function testStatus(
   const gate = content.units.find(
     (u) => !isPassed(progress, u.unit) && lessons.every((l) => l.unit !== u.unit || isIn(l)),
   )?.unit;
-  // A unit not in the content has no lesson, and no test-out.
-  const untouched = (unit: number): boolean =>
-    lessons.some((l) => l.unit === unit) && !lessons.some((l) => l.unit === unit && isIn(l));
   return {
     gate: gate === undefined ? null : { unit: gate, today: tried(gate) },
-    outFor: (unit) => untouched(unit) && !isPassed(progress, unit) && !tried(unit),
+    // A unit not in the content has no lesson, and no test-out.
+    outFor: (unit) =>
+      lessons.some((l) => l.unit === unit) && !isPassed(progress, unit) && !tried(unit),
   };
 }
 

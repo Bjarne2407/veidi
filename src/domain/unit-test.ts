@@ -78,7 +78,7 @@ function silent(content: Content, q: TestQuestion): TestQuestion {
 }
 
 // A test session's kind: a gate test after the unit's last lesson, or a
-// test-out of a unit not started (P19).
+// test-out of any unit not passed, started or not (P19).
 export interface TestKind {
   kind: "test";
   unit: number;

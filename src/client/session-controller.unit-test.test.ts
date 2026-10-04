@@ -158,7 +158,9 @@ describe("a test-out", () => {
   });
 
   it("asks nothing and records nothing when the test-out isn't open", () => {
-    const r = rig({ kind: "test", unit: 1, mode: "out" }, unitsDone([1]));
+    // Tried today: P19 (2026-10-04) offers a test-out on a started unit too.
+    const tried = { tests: { "1": { lastDay: "2026-09-30", passed: false } } };
+    const r = rig({ kind: "test", unit: 1, mode: "out" }, unitsDone([1], tried));
     expect(r.controller.isDone()).toBe(true);
     expect(r.controller.current()).toBeNull();
     r.controller.end();

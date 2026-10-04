@@ -146,6 +146,49 @@ describe("apply for a test-out of a unit with cards already", () => {
   });
 });
 
+// P19 as amended 2026-10-04: a test-out of a half-done unit. Lesson u01-1 was
+// introduced a day before and one of its items answered.
+describe("apply for a passed test-out of a half-done unit", () => {
+  const started = live(1)
+    .filter((i) => i.id.startsWith("u01-1-"))
+    .map((i) => i.id);
+  const fresh = ids(1).filter((id) => !started.includes(id));
+  const answer = { mode: "produce", result: "ok", rating: RATING.good, ms: 1500 };
+  const before = fold([
+    event("lesson", "u01-1", {}, AT - DAY_MS),
+    event("answer", started[0]!, answer, AT - DAY_MS + 1000),
+  ]);
+  // One missed item with a card from the lesson, one without.
+  const missed = [started[1]!, fresh[0]!];
+  const state = apply(deepFreeze(before), testEvent(1, "out", { missed }), CONTENT);
+
+  it("leaves every card the lesson made as it was, the missed one too", () => {
+    expect(started.length).toBeGreaterThan(1);
+    for (const id of started) expect(state.cards[id]).toEqual(before.cards[id]);
+  });
+
+  it("saves the items without a card as Easy review cards", () => {
+    for (const id of fresh.slice(1)) {
+      expect(state.cards[id]).toMatchObject({ state: "review", inputMode: "typing", reps: 1 });
+      expect(state.cards[id]!.stabilityDays).toBeCloseTo(8.3, 1);
+    }
+  });
+
+  it("saves a missed item without a card as a learning card due at the next 4 am", () => {
+    expect(state.cards[fresh[0]!]).toMatchObject({ state: "learning", dueAtMs: NEXT_4AM });
+  });
+
+  it("introduces only the remaining lessons, on the test's day", () => {
+    expect(state.lessons).toEqual({ "u01-1": "2026-09-29", "u01-2": DAY, "u01-3": DAY });
+  });
+
+  it("gives every live item of the unit a card and records the pass", () => {
+    expect(Object.keys(state.cards).toSorted()).toEqual(ids(1).toSorted());
+    expect(state.tests).toEqual({ "1": { lastDay: DAY, passed: true } });
+    expect(state.days).toEqual(before.days);
+  });
+});
+
 describe("apply for a failed test-out or a gate test", () => {
   const before = fold([event("lesson", "u02-1", {}, AT - DAY_MS)]);
 
