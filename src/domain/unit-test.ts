@@ -4,9 +4,9 @@
 // unit and a day (4 am rollover), so a retake the next day asks a fresh one.
 // The test session's plan lives here too, so the planner only hands it on.
 import type { CardActivity } from "@/contracts/activity";
-import type { Content, Item } from "@/contracts/content";
+import type { Content, Item, Unit } from "@/contracts/content";
 import type { UnitTestEvent } from "@/contracts/events";
-import { type ProgressState, UNIT_TEST_SIZE } from "@/contracts/progress";
+import { type ProgressState, UNIT_TEST_PASS, UNIT_TEST_SIZE } from "@/contracts/progress";
 import { dayKey } from "@/domain/days";
 import { CLOZE_SHARE, DICTATE_SHARE, hashish, type Plan, type Session } from "@/domain/planner";
 import { testStatus } from "@/domain/stats";
@@ -124,4 +124,32 @@ export function planTest(
   // another way, so the sample itself never changes (UX11).
   const asked = next && session.listening ? next : next && silent(content, next);
   return { activity: asked ? { kind: "card", ...asked, isExtra: false } : null, session };
+}
+
+// What a finished test came to, from its stored lists (P19 as amended
+// 2026-10-04): only the unit's own live phrases count. Each counts 1, half
+// when it is in almost, nothing when it is in missed. The event schema keeps
+// asked free of repeats and almost and missed inside it. The reducer and the
+// result screen both read this, so they agree.
+export interface TestScore {
+  /** Right answers, an almost counting half: 17.5. */
+  score: number;
+  /** How many of the unit's live phrases were asked. */
+  of: number;
+  passed: boolean;
+}
+
+export function testScore(
+  unit: Unit | undefined,
+  { asked, almost, missed }: Pick<UnitTestEvent["data"], "asked" | "almost" | "missed">,
+): TestScore {
+  const live = new Set(
+    unit?.lessons.flatMap((l) => l.items.filter((i) => !i.removed).map((i) => i.id)) ?? [],
+  );
+  const counted = new Set(asked.filter((id) => live.has(id)));
+  const wrong = new Set(missed);
+  const typo = new Set(almost);
+  let score = 0;
+  for (const id of counted) score += wrong.has(id) ? 0 : typo.has(id) ? 0.5 : 1;
+  return { score, of: counted.size, passed: score >= UNIT_TEST_PASS };
 }

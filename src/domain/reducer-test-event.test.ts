@@ -254,6 +254,40 @@ describe("apply for a failed test-out or a gate test", () => {
   });
 });
 
+describe("apply scores a test on the unit's own live items", () => {
+  const scored = (data: object) =>
+    apply(
+      emptyState(),
+      eventSchema.parse({ id: nextId(), at: AT, offsetMin: 180, kind: "test", ref: "unit", data }),
+      CONTENT,
+    );
+
+  it("fails a test whose 16 right answers are another unit's phrases", () => {
+    const asked = [...ids(1).slice(0, 4), ...ids(2).slice(0, 16)];
+    const state = scored({ unit: 1, mode: "out", asked, almost: [], missed: [] });
+    expect(state.tests["1"]).toEqual({ lastDay: DAY, passed: false });
+    expect(state.cards).toEqual({});
+  });
+
+  it("fails a test whose right answers are the unit's removed phrases", () => {
+    const gone = itemsOf(1)
+      .filter((item) => item.removed)
+      .map((item) => item.id);
+    const asked = [...ids(1).slice(0, 15), ...gone];
+    expect(gone).toHaveLength(3);
+    const state = scored({ unit: 1, mode: "gate", asked, almost: [], missed: [] });
+    expect(state.tests["1"]!.passed).toBe(false);
+  });
+
+  it("scores a mixed test only on the unit's phrases, its misses among them", () => {
+    // 16 of unit 1, one missed, and 4 of unit 2, two missed: 15 of 16, not 17 of 20.
+    const asked = [...ids(1).slice(0, 16), ...ids(2).slice(0, 4)];
+    const missed = [ids(1)[0]!, ids(2)[0]!, ids(2)[1]!];
+    const state = scored({ unit: 1, mode: "gate", asked, almost: [], missed });
+    expect(state.tests["1"]!.passed).toBe(false);
+  });
+});
+
 describe("replay with test events", () => {
   const answer = (ref: string, at: number) =>
     event("answer", ref, { mode: "produce", result: "ok", rating: RATING.good, ms: 1500 }, at);

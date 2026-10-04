@@ -8,8 +8,8 @@ import { ShadowingCard, type ShadowingLine } from "@/components/exercise/shadowi
 import type { FlightRect } from "@/components/summary/bud-flight";
 import { TestResult } from "@/components/test/test-result";
 import type { UnitTestEvent } from "@/contracts/events";
-import { UNIT_TEST_PASS } from "@/contracts/progress";
 import { testStatus } from "@/domain/stats";
+import { testScore } from "@/domain/unit-test";
 
 import { AUDIO, CONTENT } from "../_learner/content";
 import { deviceOffsetMin } from "../_learner/save-gate";
@@ -43,9 +43,10 @@ function TestEndScreen({
   onStartLesson,
   onTestOut,
 }: TestEnd & { event: UnitTestEvent; run: Run; onFinish: () => void }) {
-  const { unit, mode, asked, almost, missed } = event.data;
+  const { unit, mode, missed } = event.data;
   const [view] = useState(() => {
-    const live = CONTENT.units.find((u) => u.unit === unit)?.lessons.flatMap((l) => l.items);
+    const content = CONTENT.units.find((u) => u.unit === unit);
+    const live = content?.lessons.flatMap((l) => l.items);
     const byId = new Map((live ?? []).map((item) => [item.id, item]));
     const now = Date.now();
     const hasNext = CONTENT.units.some((u) => u.unit === unit + 1);
@@ -56,10 +57,10 @@ function TestEndScreen({
         hasNext &&
         testStatus(CONTENT, run.controller.progress(), now, deviceOffsetMin(now)).outFor(unit + 1),
       missed: missed.flatMap((id) => byId.get(id) ?? []),
+      ...testScore(content, event.data),
     };
   });
-  const score = asked.length - missed.length - almost.length / 2;
-  const passed = score >= UNIT_TEST_PASS;
+  const { score, of, passed } = view;
   const n = unit + 1;
   const next =
     passed && mode === "gate" && view.hasNext
@@ -78,7 +79,7 @@ function TestEndScreen({
       unit={unit}
       passed={passed}
       score={score}
-      of={asked.length}
+      of={of}
       missed={view.missed}
       saved={view.saved}
       opens={view.hasNext ? n : null}

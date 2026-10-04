@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { UNIT_TEST_SIZE } from "@/contracts/progress";
 import { DAY_MS, NOW, OFFSET, progress } from "@/domain/__fixtures__/planner-content";
 import { itemsOf, TEST_CONTENT } from "@/domain/__fixtures__/unit-test-content";
-import { type TestQuestion, unitTest } from "@/domain/unit-test";
+import { type TestQuestion, testScore, unitTest } from "@/domain/unit-test";
 
 const PROGRESS = progress();
 const sample = (unit: number, nowMs = NOW, offsetMin = OFFSET): TestQuestion[] =>
@@ -116,5 +116,43 @@ describe("unit test sample", () => {
 
   it("has no questions for a unit that doesn't exist", () => {
     expect(sample(9)).toEqual([]);
+  });
+});
+
+describe("unit test score", () => {
+  const unit1 = TEST_CONTENT.units[0];
+  const live = (unit: number) =>
+    itemsOf(unit)
+      .filter((item) => !item.removed)
+      .map((item) => item.id);
+  const score = (asked: string[], almost: string[] = [], missed: string[] = []) =>
+    testScore(unit1, { asked, almost, missed });
+
+  it("counts a right answer 1, a typo half and a miss nothing, passing at 16", () => {
+    const asked = live(1).slice(0, 20);
+    expect(score(asked, asked.slice(0, 1), asked.slice(1, 4))).toEqual({
+      score: 16.5,
+      of: 20,
+      passed: true,
+    });
+    expect(score(asked, asked.slice(0, 1), asked.slice(1, 5))).toEqual({
+      score: 15.5,
+      of: 20,
+      passed: false,
+    });
+  });
+
+  it("leaves out asked ids of another unit, of a removed item or unknown", () => {
+    const gone = itemsOf(1).find((item) => item.removed)!.id;
+    const asked = [...live(1).slice(0, 4), ...live(2).slice(0, 16), gone, "u09-1-01"];
+    expect(score(asked)).toEqual({ score: 4, of: 4, passed: false });
+  });
+
+  it("scores nothing for a unit that doesn't exist", () => {
+    expect(testScore(undefined, { asked: live(1), almost: [], missed: [] })).toEqual({
+      score: 0,
+      of: 0,
+      passed: false,
+    });
   });
 });
