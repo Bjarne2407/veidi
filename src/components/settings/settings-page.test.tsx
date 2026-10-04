@@ -16,6 +16,8 @@ function setup(over: Partial<SettingsPageProps> = {}) {
     onAutoPlayChange: vi.fn(),
     vibration: true,
     onVibrationChange: vi.fn(),
+    listening: true,
+    onListeningChange: vi.fn(),
     theme: "system",
     onThemeChange: vi.fn(),
     account: { kind: "saved", email: "alex@example.com" },
@@ -46,13 +48,14 @@ describe("SettingsPage", () => {
       expect(screen.getByText(t)).toBeTruthy();
     }
     expect(screen.queryByText("Usual length")).toBeNull();
-    for (const n of ["Sounds", "Play phrases automatically", "Vibration"]) {
+    for (const n of ["Sounds", "Play phrases automatically", "Vibration", "Listening exercises"]) {
       expect(screen.getByRole("switch", { name: new RegExp(`^${n}`) })).toBeTruthy();
     }
     expect(screen.getByRole("radiogroup", { name: "Theme" })).toBeTruthy();
     expect(screen.getByText("A soft chime for right answers")).toBeTruthy();
     expect(screen.getByText("When a new phrase appears")).toBeTruthy();
     expect(screen.getByText("On Android phones")).toBeTruthy();
+    expect(screen.getByText("Off when you can't play sound")).toBeTruthy();
     expect(screen.getByText("Everything you answered, as a file")).toBeTruthy();
     expect(screen.getByText("Removes all progress right away")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Report a mistake" })).toBeTruthy();
@@ -77,11 +80,17 @@ describe("SettingsPage", () => {
     ["Sounds", "onSoundsChange"],
     ["Play phrases automatically", "onAutoPlayChange"],
     ["Vibration", "onVibrationChange"],
+    ["Listening exercises", "onListeningChange"],
   ] as const)("switching %s off calls only %s, with false", (label, handler) => {
     const p = setup();
     fireEvent.click(screen.getByRole("switch", { name: new RegExp(`^${label}`) }));
     expect(p[handler]).toHaveBeenCalledExactlyOnceWith(false);
-    for (const other of ["onSoundsChange", "onAutoPlayChange", "onVibrationChange"] as const) {
+    for (const other of [
+      "onSoundsChange",
+      "onAutoPlayChange",
+      "onVibrationChange",
+      "onListeningChange",
+    ] as const) {
       if (other !== handler) expect(p[other]).not.toHaveBeenCalled();
     }
   });

@@ -1,7 +1,7 @@
 // Drives the learner's session screens by what a person sees.
 import { expect, type Locator, type Page } from "@playwright/test";
 
-import { content } from "@/generated/content";
+import { audio, content } from "@/generated/content";
 
 interface Answer {
   id: string;
@@ -167,6 +167,46 @@ export async function answerCard(
   await page.getByRole("textbox", { name: "Your answer" }).fill("x");
   await check(page, /Not quite/);
   return undefined;
+}
+
+/** Taps "I don't know" under Check, so the answer sheet shows. */
+export async function dontKnow(page: Page): Promise<void> {
+  await page.getByRole("button", { name: "I don't know" }).click();
+}
+
+/** Taps "Can't listen now" on a listening exercise, so the "Listening is off" sheet shows. */
+export async function cantListen(page: Page): Promise<void> {
+  await page.getByRole("button", { name: "Can't listen now" }).click();
+}
+
+// The phrase a dictation card plays: the clip the Play button requests, found in the audio map.
+async function dictatedPhrase(page: Page): Promise<string> {
+  const [request] = await Promise.all([
+    page.waitForRequest(/\/audio\/[^/]+$/),
+    page.getByRole("button", { name: "Play", exact: true }).click(),
+  ]);
+  const clip = new URL(request.url()).pathname;
+  const found = Object.entries(audio).find(([, path]) => path === clip);
+  if (!found) throw new Error(`no phrase has the clip ${clip}`);
+  return found[0];
+}
+
+/**
+ * A test question on screen (typed: a phrase, a gap or a dictation): answers it right, checks it
+ * and presses Continue.
+ */
+export async function answerTestQuestion(page: Page): Promise<void> {
+  const step = await currentStep(page);
+  if (step === "dictation") {
+    const et = await dictatedPhrase(page);
+    await page.getByRole("textbox", { name: "Your answer" }).fill(et);
+    await check(page, /Correct/);
+  } else if (step === "typing" || step === "cloze") {
+    await answerCard(page, step);
+  } else {
+    throw new Error(`a test asks typed questions, not "${step}"`);
+  }
+  await page.getByRole("button", { name: "Continue" }).click();
 }
 
 /**

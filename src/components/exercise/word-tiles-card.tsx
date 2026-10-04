@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 
+import { CardLinks } from "@/components/exercise/card-links";
 import { FeedbackSheet } from "@/components/exercise/feedback-sheet";
 import { PromptPanel } from "@/components/exercise/prompt-panel";
+import { useCardAct } from "@/components/exercise/use-card-act";
 import { useGlance } from "@/components/exercise/use-glance";
 import { useResultFeedback } from "@/components/exercise/use-result-feedback";
 import type { FeedbackState } from "@/components/kit/feedback-badge";
@@ -33,6 +35,8 @@ interface WordTilesCardProps {
   initialValue?: number[];
   /** Called once when a result arrives, so the app can play the kannel note. */
   onFeedback?: (state: FeedbackState) => void;
+  /** Shows "I don't know" under Check. The caller answers with a wrong `result` that carries the sentence. */
+  onDontKnow?: () => void;
 }
 
 function TilesSheet({
@@ -51,14 +55,24 @@ function TilesSheet({
       sub={
         result.state === "correct"
           ? `${result.answer} ${result.translation}`
-          : `You built: ${built}`
+          : built === ""
+            ? undefined
+            : `You built: ${built}`
       }
       onContinue={onContinue}
     />
   );
 }
 
-function TilesFooter({ disabled, onCheck }: { disabled: boolean; onCheck: () => void }) {
+function TilesFooter({
+  disabled,
+  onCheck,
+  onDontKnow,
+}: {
+  disabled: boolean;
+  onCheck: () => void;
+  onDontKnow?: (() => void) | undefined;
+}) {
   return (
     <>
       <div className="px-4 pt-3 pb-5 md:px-0 md:py-4">
@@ -66,6 +80,7 @@ function TilesFooter({ disabled, onCheck }: { disabled: boolean; onCheck: () => 
           Check
         </Button>
       </div>
+      <CardLinks onDontKnow={onDontKnow} />
       <p className="text-ink-3 hidden px-4 text-xs lg:block lg:px-0">
         <KeyBadge>Enter</KeyBadge> checks and continues
       </p>
@@ -82,23 +97,21 @@ export function WordTilesCard({
   onContinue,
   initialValue = [],
   onFeedback,
+  onDontKnow,
 }: WordTilesCardProps) {
   const [value, setValue] = useState(initialValue);
   const sentence = value.map((i) => words[i]).join(" ");
   useResultFeedback(result?.state, onFeedback);
   const { rootRef, glance, look } = useGlance('[aria-label="Your sentence"]');
-  const [submitted, setSubmitted] = useState(false);
-  const checked = result !== undefined;
-  // Locked from the first check, so a second Enter or tap before `result` arrives is ignored.
-  const locked = checked || submitted;
-
-  const act = () => {
-    if (checked) onContinue();
-    else if (value.length > 0 && !submitted) {
-      setSubmitted(true);
+  const { locked, act, dontKnow } = useCardAct({
+    checked: result !== undefined,
+    ready: value.length > 0,
+    onSubmit: () => {
       onAnswer(sentence);
-    }
-  };
+    },
+    onContinue,
+    onDontKnow,
+  });
 
   return (
     // Enter checks and continues, as in the mockup. It bubbles up from the focused tile or button.
@@ -136,7 +149,7 @@ export function WordTilesCard({
         />
       </div>
       <div className="grow md:hidden" />
-      <TilesFooter disabled={value.length === 0 || locked} onCheck={act} />
+      <TilesFooter disabled={value.length === 0 || locked} onCheck={act} onDontKnow={dontKnow} />
       {result ? <TilesSheet result={result} built={sentence} onContinue={onContinue} /> : null}
     </div>
   );

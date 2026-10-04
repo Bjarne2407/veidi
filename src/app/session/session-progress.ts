@@ -12,6 +12,13 @@ const liveItemIds = (content: Content, lessonId: string | undefined): string[] =
 const share = (done: number, of: number): number =>
   of > 0 ? Math.min(1, Math.max(0, done / of)) : 0;
 
+/** A test's answers so far over its questions (the sample's length, 20 normally); null otherwise. */
+export function testCount(session: Session): { done: number; of: number } | null {
+  if (session.kind.kind !== "test" || !session.questions) return null;
+  const of = session.questions.length;
+  return { done: Math.min(session.answers, of), of };
+}
+
 /**
  * The flower meter's value, 0 to 1, by the session's kind (plan 51). A lesson: its live items
  * whose card is done (left learning, or due later than LEARN_AHEAD_MS) over all of them. A
@@ -25,6 +32,8 @@ export function sessionProgress(
   nowMs: number,
 ): number {
   const { kind } = session;
+  const count = testCount(session);
+  if (count) return share(count.done, count.of);
   if (kind.kind === "lesson") {
     const items = liveItemIds(content, session.lessons[0]);
     const done = items.filter((id) => {

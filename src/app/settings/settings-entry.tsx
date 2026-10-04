@@ -186,6 +186,10 @@ function SettingsScreen({ userId, account }: SettingsScreenProps) {
         onVibrationChange={(vibration) => {
           update({ vibration });
         }}
+        listening={settings.listening}
+        onListeningChange={(listening) => {
+          update({ listening });
+        }}
         theme={settings.theme}
         onThemeChange={(theme) => {
           update({ theme });

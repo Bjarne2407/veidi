@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { CREDIT_TEXT, CREDIT_URL, DISCLAIMER } from "@/components/footer/credit";
 
-import { Home, type HomeProps } from "./home";
+import { Home, type HomeProps, testIntroHref } from "./home";
 
 beforeEach(() => {
   vi.stubGlobal("matchMedia", () => ({
@@ -100,6 +100,42 @@ describe("Home: the four states", () => {
     expect(screen.getByRole("button", { name: LESSON }).parentElement?.className).toContain(
       "text-center",
     );
+  });
+});
+
+describe("Home: the unit test", () => {
+  const offered = { ...props, test: { unit: 1, tried: false, hasNext: true } };
+
+  it("offers the test as the accent where the new lesson was, review in primary ink", () => {
+    render(<Home {...offered} />);
+    expect(starts()).toEqual(["Unit 1 test20 phrases · 16 to pass (accent)", "Review 12 phrases"]);
+    expect(screen.getByText("or")).toBeTruthy();
+  });
+
+  it("puts the pass line under the test title, not beside it", () => {
+    render(<Home {...offered} />);
+    const button = screen.getByText("20 phrases · 16 to pass").closest("button");
+    expect(button?.className).toContain("flex-col");
+  });
+
+  it("says which unit the test opens in the sub line", () => {
+    render(<Home {...offered} />);
+    expect(
+      screen.getByText("Welcome back. Unit 1 is learned: pass its test to open unit 2."),
+    ).toBeTruthy();
+  });
+
+  it("goes to the gate intro", () => {
+    const onStart = vi.fn();
+    render(<Home {...offered} onStart={onStart} />);
+    fireEvent.click(screen.getByRole("button", { name: /^Unit 1 test/ }));
+    expect(onStart).toHaveBeenCalledExactlyOnceWith(testIntroHref(1));
+  });
+
+  it("says Unit 1 test again tomorrow with only the review once tried today", () => {
+    render(<Home {...props} test={{ unit: 1, tried: true, hasNext: true }} lessonTitle={null} />);
+    expect(starts()).toEqual(["Review 12 phrases (accent)"]);
+    expect(screen.getByText("Unit 1 test again tomorrow. 12 reviews are ready.")).toBeTruthy();
   });
 });
 

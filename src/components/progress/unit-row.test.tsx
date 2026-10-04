@@ -128,4 +128,51 @@ describe("UnitRow", () => {
     expect(button.getAttribute("type")).toBe("button");
     expect(button.className).toContain("min-h-11");
   });
+
+  it("shows the unit test row with Start to the gate intro when offered", () => {
+    const href = "/session?kind=test&unit=1&mode=gate&intro=1&from=progress";
+    renderRow({ ...ACTIVE, test: { state: "offered", href } }, true);
+    expect(screen.getByText("Unit test")).toBeTruthy();
+    expect(screen.getByText("To pass: 16 of 20")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Start the unit 1 test" }).getAttribute("href")).toBe(
+      href,
+    );
+  });
+
+  it("shows the passed score and no Start once the test is passed", () => {
+    renderRow({ ...ACTIVE, passed: true, test: { state: "passed", score: 17.5 } }, true);
+    expect(screen.getByText("Passed, 17.5 of 20")).toBeTruthy();
+    expect(screen.queryByRole("link", { name: /Start the unit/ })).toBeNull();
+    expect(screen.getByText("Unit 1, passed")).toBeTruthy();
+  });
+
+  it("says Again tomorrow after a failed try today, with no Start", () => {
+    renderRow({ ...ACTIVE, test: { state: "tomorrow" } }, true);
+    expect(screen.getByText("Again tomorrow")).toBeTruthy();
+    expect(screen.queryByRole("link", { name: /Start the unit/ })).toBeNull();
+  });
+
+  it("has no unit test row when the unit has no test", () => {
+    renderRow(ACTIVE, true);
+    expect(screen.queryByText("Unit test")).toBeNull();
+  });
+
+  it("hides the unit test row with the lessons when closed", () => {
+    renderRow({ ...ACTIVE, test: { state: "tomorrow" } }, false);
+    expect(screen.getByText("Unit test").closest("[hidden]")).not.toBeNull();
+  });
+
+  it("offers Test out to the test-out intro only when the unit has an href for it", () => {
+    const href = "/session?kind=test&unit=3&mode=out&intro=1&from=progress";
+    renderRow({ ...LOCKED, testOutHref: href }, false);
+    expect(screen.getByRole("link", { name: "Test out of unit 3" }).getAttribute("href")).toBe(
+      href,
+    );
+    expect(screen.getByText("Test out")).toBeTruthy();
+  });
+
+  it("shows no Test out without a test-out href", () => {
+    renderRow(LOCKED, false);
+    expect(screen.queryByText("Test out")).toBeNull();
+  });
 });

@@ -1,5 +1,6 @@
 "use client";
 
+import { CardLinks } from "@/components/exercise/card-links";
 import { FeedbackSheet } from "@/components/exercise/feedback-sheet";
 import { PromptPanel } from "@/components/exercise/prompt-panel";
 import { SoundOption } from "@/components/exercise/sound-option";
@@ -26,6 +27,8 @@ interface SoundDrillCardProps {
   onContinue: () => void;
   /** Called once when a result arrives, so the app can play the kannel note. */
   onFeedback?: (state: FeedbackState) => void;
+  /** Shows "Can't listen now" until the learner picks. */
+  onCantListen?: () => void;
 }
 
 const INDEXES: Index[] = [0, 1];
@@ -97,6 +100,7 @@ export function SoundDrillCard({
   onPick,
   onContinue,
   onFeedback,
+  onCantListen,
 }: SoundDrillCardProps) {
   const answered = picked !== undefined;
   const right = picked === target;
@@ -130,6 +134,7 @@ export function SoundDrillCard({
         <DrillOptions pair={pair} target={target} picked={picked} onPick={pick} />
       </div>
       <div className="grow" />
+      <CardLinks onCantListen={answered ? undefined : onCantListen} />
       <p className="text-ink-3 hidden px-4 pb-4 text-xs lg:block lg:px-0">
         <KeyBadge>1</KeyBadge> or <KeyBadge>2</KeyBadge> to answer, <KeyBadge>Enter</KeyBadge> to
         continue

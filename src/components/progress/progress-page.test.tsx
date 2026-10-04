@@ -69,7 +69,7 @@ describe("ProgressPage for a returning learner", () => {
     expect(screen.getAllByText("Done")).toHaveLength(3);
     expect(screen.getByText("60%")).toBeTruthy();
     expect(screen.getByText("Unit 4, 60% steady")).toBeTruthy();
-    expect(screen.getByText("Opens when unit 4 is 70% steady")).toBeTruthy();
+    expect(screen.getByText("Opens after the unit 4 test")).toBeTruthy();
   });
 
   it("has back, nav, streak badge, footer links and the credit", () => {
@@ -145,8 +145,8 @@ describe("ProgressPage on day one", () => {
     render(<ProgressPage {...dayOne} />);
     expect(screen.getByText("Unit 1, just started")).toBeTruthy();
     expect(screen.getByText("5%")).toBeTruthy();
-    expect(screen.getByText("Opens when unit 1 is 70% steady")).toBeTruthy();
-    expect(screen.getByText("Opens after unit 2")).toBeTruthy();
+    expect(screen.getByText("Opens after the unit 1 test")).toBeTruthy();
+    expect(screen.getByText("Opens after the unit 2 test")).toBeTruthy();
   });
 });
 

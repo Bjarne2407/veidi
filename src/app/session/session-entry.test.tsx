@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { authClient } from "@/client/auth-client";
@@ -144,5 +144,60 @@ describe("session route", () => {
     });
     await Promise.resolve();
     expect(replace).not.toHaveBeenCalled();
+  });
+});
+
+describe("session route, a unit test's intro", () => {
+  const unit1 = CONTENT.units[0]!;
+
+  it("shows the gate intro instead of starting the test, with the unit's title", async () => {
+    signedIn(false);
+    query.search = "kind=test&unit=1&mode=gate&intro=1";
+    render(<SessionEntry />);
+    expect(await screen.findByText("Unit 1 test")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: unit1.title })).toBeTruthy();
+    expect(createSessionController).not.toHaveBeenCalled();
+  });
+
+  it("starts the test from Start the test, by replacing the address without the intro", async () => {
+    signedIn(false);
+    query.search = "kind=test&unit=1&mode=gate&intro=1";
+    render(<SessionEntry />);
+    fireEvent.click(await screen.findByRole("button", { name: "Start the test" }));
+    expect(replace).toHaveBeenCalledWith("/session?kind=test&unit=1&mode=gate");
+  });
+
+  it("starts the session once the address has no intro", async () => {
+    signedIn(false);
+    query.search = "kind=test&unit=1&mode=gate&intro=1";
+    const { rerender } = render(<SessionEntry />);
+    await screen.findByRole("button", { name: "Start the test" });
+    query.search = "kind=test&unit=1&mode=gate";
+    rerender(<SessionEntry />);
+    await waitFor(() => {
+      expect(createSessionController).toHaveBeenCalledTimes(1);
+    });
+    expect(vi.mocked(createSessionController).mock.calls[0]?.[0].kind).toEqual({
+      kind: "test",
+      unit: 1,
+      mode: "gate",
+    });
+  });
+
+  it("shows the test-out intro and sends its back icon to Progress when it came from there", async () => {
+    signedIn(false);
+    query.search = "kind=test&unit=2&mode=out&intro=1&from=progress";
+    render(<SessionEntry />);
+    expect(await screen.findByText("Test out")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Progress" }));
+    expect(push).toHaveBeenCalledWith("/progress");
+  });
+
+  it("sends the back icon home without a from", async () => {
+    signedIn(false);
+    query.search = "kind=test&unit=1&mode=gate&intro=1";
+    render(<SessionEntry />);
+    fireEvent.click(await screen.findByRole("button", { name: "Home" }));
+    expect(push).toHaveBeenCalledWith("/");
   });
 });

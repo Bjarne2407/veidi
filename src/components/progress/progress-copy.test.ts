@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { unitFigure, unitSubtitle } from "./progress-copy";
+import { testLine, unitFigure, unitSubtitle } from "./progress-copy";
 import type { UnitView } from "./progress-types";
 
 type Unit = Omit<UnitView, "lessons">;
@@ -23,6 +23,14 @@ describe("unitSubtitle", () => {
   });
   it("names only the unit when done", () => {
     expect(unitSubtitle({ number: 1, name: "Meeting people", state: "done" })).toBe("Unit 1");
+  });
+  it("says a passed unit is passed, whatever its state", () => {
+    expect(unitSubtitle({ number: 2, name: "x", state: "done", passed: true })).toBe(
+      "Unit 2, passed",
+    );
+    expect(
+      unitSubtitle({ number: 2, name: "x", state: "active", steadyPct: 5, passed: true }),
+    ).toBe("Unit 2, passed");
   });
   it("shows the unlock hint when locked", () => {
     const u: Unit = { number: 5, name: "x", state: "locked", unlockHint: "Opens after unit 4" };
@@ -50,5 +58,21 @@ describe("unitFigure", () => {
     expect(unitFigure({ number: 1, name: "x", state: "done" })).toBe("Done");
     expect(unitFigure(active(60))).toBe("60%");
     expect(unitFigure({ number: 5, name: "x", state: "locked" })).toBe("");
+  });
+});
+
+describe("testLine", () => {
+  it("says what passes while the test is offered", () => {
+    expect(testLine({ state: "offered" })).toBe("To pass: 16 of 20");
+  });
+  it("says again tomorrow after a failed try today", () => {
+    expect(testLine({ state: "tomorrow" })).toBe("Again tomorrow");
+  });
+  it("gives the passing score, with halves for a typo", () => {
+    expect(testLine({ state: "passed", score: 18 })).toBe("Passed, 18 of 20");
+    expect(testLine({ state: "passed", score: 17.5 })).toBe("Passed, 17.5 of 20");
+  });
+  it("says only Passed when the score is not known", () => {
+    expect(testLine({ state: "passed" })).toBe("Passed");
   });
 });

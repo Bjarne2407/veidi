@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
+import { CardLinks } from "@/components/exercise/card-links";
 import { QuizOption } from "@/components/exercise/quiz-option";
 import { QuizQuestionHeader } from "@/components/exercise/quiz-question-header";
 import { usePlayAll } from "@/components/exercise/use-play-all";
@@ -17,6 +18,7 @@ interface QuizQuestionScreenProps {
   picked?: number | undefined;
   onPick: (option: number) => void;
   onNext: () => void;
+  onCantListen?: (() => void) | undefined;
 }
 
 function statusText(question: Dialogue["questions"][number], picked: number): string {
@@ -32,6 +34,7 @@ export function QuizQuestionScreen({
   picked,
   onPick,
   onNext,
+  onCantListen,
 }: QuizQuestionScreenProps) {
   const question = dialogue.questions[index];
   const player = usePlayAll(dialogue.lines.map((line) => audio[line.et]));
@@ -81,6 +84,7 @@ export function QuizQuestionScreen({
           Next
         </Button>
       </div>
+      <CardLinks onCantListen={onCantListen} />
     </div>
   );
 }

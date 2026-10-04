@@ -18,20 +18,41 @@ afterEach(() => {
 });
 
 describe("device settings", () => {
-  it("has sounds, auto-play and vibration on and follows the system theme by default", () => {
+  it("has sounds, auto-play, vibration and listening on and follows the system theme by default", () => {
     expect(readDeviceSettings()).toEqual({
       sounds: true,
       autoPlay: true,
       vibration: true,
+      listening: true,
       theme: "system",
     });
   });
 
   it("reads back what was written", () => {
-    const saved = { sounds: false, autoPlay: false, vibration: false, theme: "dark" } as const;
+    const saved = {
+      sounds: false,
+      autoPlay: false,
+      vibration: false,
+      listening: false,
+      theme: "dark",
+    } as const;
     writeDeviceSettings(saved);
     expect(readDeviceSettings()).toEqual(saved);
     expect(localStorage.getItem(DEVICE_SETTINGS_KEY)).not.toBeNull();
+  });
+
+  it("reads settings saved without the listening field as listening on", () => {
+    localStorage.setItem(
+      DEVICE_SETTINGS_KEY,
+      JSON.stringify({ sounds: false, autoPlay: true, vibration: true, theme: "dark" }),
+    );
+    expect(readDeviceSettings()).toEqual({
+      sounds: false,
+      autoPlay: true,
+      vibration: true,
+      listening: true,
+      theme: "dark",
+    });
   });
 
   it("falls back to the defaults on invalid JSON", () => {

@@ -28,6 +28,15 @@ export interface LessonView {
   learned: boolean;
 }
 
+/** The "Unit test" row under a unit whose lessons are all introduced. */
+export interface UnitTestView {
+  state: "offered" | "passed" | "tomorrow";
+  /** Passed: the score out of 20, halves allowed. Absent when not known. */
+  score?: number;
+  /** Offered: the gate intro, coming from Progress. */
+  href?: string;
+}
+
 export interface UnitView {
   number: number;
   name: string;
@@ -38,6 +47,12 @@ export interface UnitView {
   petals?: number;
   /** Locked units: what opens them. */
   unlockHint?: string;
+  /** The unit's test passed: the subtitle says so. */
+  passed?: boolean;
+  /** Present when all lessons are introduced and the test is offered, passed or tried today. */
+  test?: UnitTestView;
+  /** The test-out intro, when the unit has no lesson introduced and its test-out is open. */
+  testOutHref?: string;
   /** The unit's lessons in content order. */
   lessons: readonly LessonView[];
 }

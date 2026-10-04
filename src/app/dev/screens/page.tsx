@@ -10,6 +10,7 @@ import { DictationCardDemo } from "@/components/exercise/dictation-card-demo";
 import { ExerciseScreenDemo } from "@/components/exercise/exercise-screen-demo";
 import { LeaveSessionSheetDemo } from "@/components/exercise/leave-session-sheet-demo";
 import { LessonIntroDemo } from "@/components/exercise/lesson-intro-demo";
+import { ListeningOffSheetDemo } from "@/components/exercise/listening-off-sheet-demo";
 import { SoundDrillCardDemo } from "@/components/exercise/sound-drill-card-demo";
 import { TypingCardDemo } from "@/components/exercise/typing-card-demo";
 import { WordTilesCardDemo } from "@/components/exercise/word-tiles-card-demo";
@@ -19,6 +20,9 @@ import { env } from "@/server/env";
 
 import { CanNowSayDemo } from "../../session/can-now-say-demo";
 import { HomeScreens } from "./home";
+import { SettingsListeningOff } from "./settings-listening-off";
+import { TEST_STATES } from "./test-state-ids";
+import { TestScreen } from "./test-states";
 
 export const metadata: Metadata = {
   title: "Screens",
@@ -254,12 +258,43 @@ function TopBarStates() {
   );
 }
 
+function ListeningOffStates() {
+  return (
+    <>
+      <ScreenState id="card-dont-know" title="Dictation with its links under Check">
+        <ExerciseScreenDemo progress={0.58}>
+          <DictationCardDemo state="empty" links />
+        </ExerciseScreenDemo>
+      </ScreenState>
+      <ScreenState id="card-dont-know-answer" title="After I don't know">
+        <ExerciseScreenDemo progress={0.42}>
+          <TypingCardDemo state="dont-know" />
+        </ExerciseScreenDemo>
+      </ScreenState>
+      <ScreenState id="listening-off-sheet" title="Listening is off (open it with the button)">
+        <ListeningOffSheetDemo />
+      </ScreenState>
+      <ScreenState id="settings-listening-off" title="Settings, Listening exercises off">
+        <SettingsListeningOff />
+      </ScreenState>
+    </>
+  );
+}
+
 function LeaveSessionStates() {
   return (
     <ScreenState id="leave-session" title="Leave-session sheet (open it with the button)">
       {(theme) => <LeaveSessionSheetDemo theme={theme} />}
     </ScreenState>
   );
+}
+
+function UnitTestStates() {
+  return TEST_STATES.map(([state, title]) => (
+    <ScreenState key={state} id={state} title={title}>
+      <TestScreen state={state} />
+    </ScreenState>
+  ));
 }
 
 export default async function ScreensPage() {
@@ -278,6 +313,8 @@ export default async function ScreensPage() {
       <DialogueStates />
       <TopBarStates />
       <LeaveSessionStates />
+      <ListeningOffStates />
+      <UnitTestStates />
     </main>
   );
 }

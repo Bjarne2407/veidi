@@ -14,6 +14,8 @@ const STATES = {
     result: { state: "almost", answer: F.answer, marked: [...F.almostMarked] },
   },
   wrong: { typed: F.wrongTyped, result: { state: "wrong", answer: F.answer } },
+  // "I don't know": nothing typed, the answer shown.
+  "dont-know": { typed: "", result: { state: "wrong", answer: F.answer } },
 } as const satisfies Record<string, { typed: string; result?: TypingResult }>;
 
 /** Client wrapper so the server page can show the card with callbacks. */

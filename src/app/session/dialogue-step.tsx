@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
+
 import { useDeviceSettings } from "@/client/use-device-settings";
+import { ListeningOffSheet } from "@/components/exercise/listening-off-sheet";
 import { ListeningQuiz } from "@/components/exercise/listening-quiz";
 import type { DialogueActivity } from "@/contracts/activity";
 
@@ -21,18 +24,34 @@ function audioByLine(activity: DialogueActivity): Record<string, string> {
 /** The listening quiz. Dialogues are between named characters, so no line is "You". */
 export function DialogueStep({ activity, run }: { activity: DialogueActivity; run: Run }) {
   const { settings } = useDeviceSettings();
+  const [listeningOff, setListeningOff] = useState(false);
   return (
-    <ListeningQuiz
-      dialogue={activity.dialogue}
-      learner=""
-      autoplay={settings.autoPlay}
-      audio={audioByLine(activity)}
-      onDone={({ score, of }) => {
-        // The event needs at least one question; a dialogue without any just moves on.
-        if (of > 0) run.controller.completeDialogue(score);
-        else run.controller.next();
-        run.refresh();
-      }}
-    />
+    <>
+      <div inert={listeningOff} className="contents">
+        <ListeningQuiz
+          dialogue={activity.dialogue}
+          learner=""
+          autoplay={settings.autoPlay && settings.listening}
+          audio={audioByLine(activity)}
+          onCantListen={() => {
+            run.controller.cantListen();
+            setListeningOff(true);
+          }}
+          onDone={({ score, of }) => {
+            // The event needs at least one question; a dialogue without any just moves on.
+            if (of > 0) run.controller.completeDialogue(score);
+            else run.controller.next();
+            run.refresh();
+          }}
+        />
+      </div>
+      <ListeningOffSheet
+        open={listeningOff}
+        onContinue={() => {
+          run.controller.next();
+          run.refresh();
+        }}
+      />
+    </>
   );
 }

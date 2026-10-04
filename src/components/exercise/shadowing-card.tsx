@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
+import { CardLinks } from "@/components/exercise/card-links";
 import { AudioButton } from "@/components/kit/audio-button";
 import { Button } from "@/components/ui/button";
 
@@ -18,10 +19,12 @@ interface ShadowingCardProps {
   /** Play the line slowly as the card opens. */
   autoplay?: boolean;
   onDone: () => void;
+  /** Shows "Can't listen now" under Done. */
+  onCantListen?: () => void;
 }
 
 /** Shadowing: speak along with the audio. Nothing is recorded or checked. */
-export function ShadowingCard({ line, autoplay = true, onDone }: ShadowingCardProps) {
+export function ShadowingCard({ line, autoplay = true, onDone, onCantListen }: ShadowingCardProps) {
   const audioRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -58,6 +61,7 @@ export function ShadowingCard({ line, autoplay = true, onDone }: ShadowingCardPr
           Done
         </Button>
       </div>
+      <CardLinks onCantListen={onCantListen} />
     </div>
   );
 }

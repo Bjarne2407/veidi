@@ -10,7 +10,7 @@ import {
 } from "@/domain/__fixtures__/planner-content";
 import { LEARN_AHEAD_MS, newSession, REVIEW_BATCH, type Session } from "@/domain/planner";
 
-import { sessionProgress } from "./session-progress";
+import { sessionProgress, testCount } from "./session-progress";
 
 const MINUTE_MS = 60_000;
 // u01-2's live items; its removed u01-gone has a card but never counts.
@@ -102,5 +102,35 @@ describe("the meter of a review", () => {
     const session = review(8, 2);
     const later = sessionProgress(session, PLANNER_CONTENT, progress(), NOW + 99 * MINUTE_MS);
     expect(later).toBe(sessionProgress(session, PLANNER_CONTENT, progress(), NOW));
+  });
+});
+
+describe("the count and meter of a test", () => {
+  const questions = Array.from({ length: 20 }, (_, i) => ({
+    id: `q${String(i)}`,
+    mode: "produce" as const,
+  }));
+  const session = (answers: number, asked = questions): Session => ({
+    ...newSession(NOW, { kind: "test", unit: 1, mode: "gate" }),
+    answers,
+    questions: asked,
+  });
+
+  it("counts the answers over the 20 questions", () => {
+    expect(testCount(session(7))).toEqual({ done: 7, of: 20 });
+  });
+
+  it("fills the meter by answers over the questions", () => {
+    expect(sessionProgress(session(7), PLANNER_CONTENT, progress(), NOW)).toBeCloseTo(0.35);
+    expect(sessionProgress(session(20), PLANNER_CONTENT, progress(), NOW)).toBe(1);
+  });
+
+  it("counts over the sample's own length when a unit has fewer than 20 phrases", () => {
+    expect(testCount(session(3, questions.slice(0, 12)))).toEqual({ done: 3, of: 12 });
+  });
+
+  it("has no count before the questions are set, or for other kinds", () => {
+    expect(testCount({ ...session(0), questions: null })).toBeNull();
+    expect(testCount(lessonSession())).toBeNull();
   });
 });

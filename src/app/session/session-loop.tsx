@@ -3,9 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 
-import { createSessionController } from "@/client/session-controller";
+import { createSessionController, type SessionController } from "@/client/session-controller";
 import { kannel } from "@/client/sound";
-import { deviceSettings } from "@/client/use-device-settings";
+import { deviceSettings, useDeviceSettings } from "@/client/use-device-settings";
 import type { UseProgress } from "@/client/use-progress";
 import { vibrate } from "@/components/kit/vibrate";
 import type { ProgressState } from "@/contracts/progress";
@@ -18,9 +18,10 @@ import { itemsById } from "./card-model";
 import type { Run } from "./run";
 import { SessionEnd } from "./session-end";
 import { keepGoingKind, kindLabel } from "./session-kind";
-import { sessionProgress } from "./session-progress";
+import { sessionProgress, testCount } from "./session-progress";
 import { SessionShell } from "./session-shell";
 import { SessionStep } from "./session-step";
+import { testIntroHref } from "./test-intro";
 import { useBudRect } from "./use-bud-rect";
 
 const ITEMS = itemsById(CONTENT);
@@ -40,7 +41,12 @@ interface RoundProps extends SessionLoopProps {
 }
 
 // A round's controller: the real clock, the device's offset, sound and vibration.
-function controllerFor(record: UseProgress["record"], start: ProgressState, kind: SessionKind) {
+function controllerFor(
+  record: UseProgress["record"],
+  start: ProgressState,
+  kind: SessionKind,
+  turnListeningOff: () => void,
+) {
   return createSessionController({
     content: CONTENT,
     progress: start,
@@ -49,10 +55,34 @@ function controllerFor(record: UseProgress["record"], start: ProgressState, kind
     now: Date.now,
     offsetMin: () => deviceOffsetMin(Date.now()),
     kannel,
+    listening: deviceSettings().listening,
+    onListeningOff: turnListeningOff,
     onFeedback: ({ isCorrect }) => {
       if (deviceSettings().vibration) vibrate(isCorrect ? "correct" : "wrong");
     },
   });
+}
+
+// The top bar's name of the round: a test names its unit.
+const labelOf = (kind: SessionKind): string =>
+  kind.kind === "test" ? `Unit ${String(kind.unit)} test` : kindLabel(kind);
+
+// What a test round's result needs: "Start unit {n}" opens a lesson through the URL,
+// "Test out of unit {n}" opens that test-out's intro. Nothing for other kinds.
+function testEnd(controller: SessionController, router: ReturnType<typeof useRouter>) {
+  if (controller.session().kind.kind !== "test") return {};
+  return {
+    test: {
+      onStartLesson: () => {
+        // The query is the route's key: the replace remounts the entry into one fresh lesson round
+        // and a reload stays on the lesson, not the test.
+        router.replace("/session?kind=lesson");
+      },
+      onTestOut: (unit: number) => {
+        router.push(testIntroHref(unit, "out"));
+      },
+    },
+  };
 }
 
 // Once a round is over: what "keep going" would start from where it ended, if anything.
@@ -65,7 +95,12 @@ const keepGoingAfter = (ended: ProgressState, nowMs: number): SessionKind | null
  */
 function SessionRound({ progress, start, kind, isGuest, onKeepGoing }: RoundProps) {
   const router = useRouter();
-  const [controller] = useState(() => controllerFor(progress.record, start, kind));
+  const { update } = useDeviceSettings();
+  const [controller] = useState(() =>
+    controllerFor(progress.record, start, kind, () => {
+      update({ listening: false });
+    }),
+  );
   const [tick, setTick] = useState(() => ({ n: 0, at: Date.now() }));
   const { budRef, measure, lastRect } = useBudRect();
   const refresh = useCallback(() => {
@@ -86,10 +121,11 @@ function SessionRound({ progress, start, kind, isGuest, onKeepGoing }: RoundProp
           activity={activity}
           item={activity.kind === "card" ? ITEMS.get(activity.id) : undefined}
           run={run}
-          label={kindLabel(session.kind)}
+          label={labelOf(session.kind)}
           minutes={spent}
           budRef={budRef}
           progress={sessionProgress(session, CONTENT, controller.progress(), tick.at)}
+          count={testCount(session) ?? undefined}
           onEnd={() => {
             controller.end();
             router.push(afterSessionHref(isGuest));
@@ -102,6 +138,7 @@ function SessionRound({ progress, start, kind, isGuest, onKeepGoing }: RoundProp
           onFinish={() => {
             router.push(afterSessionHref(isGuest));
           }}
+          {...testEnd(controller, router)}
           {...(next
             ? {
                 onKeepGoing: () => {

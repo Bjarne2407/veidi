@@ -26,6 +26,8 @@ interface SessionStepProps {
   /** The flower meter's value, 0 to 1. */
   progress: number;
   onEnd: () => void;
+  /** A test's answers so far and its questions: the top bar counts them in place of the bud. */
+  count?: { done: number; of: number } | undefined;
   /** The flower meter's bud, for the summary flight. */
   budRef?: Ref<SVGSVGElement>;
 }
@@ -52,6 +54,7 @@ export function SessionStep({
   minutes,
   progress,
   onEnd,
+  count,
   budRef,
 }: SessionStepProps) {
   const [reporting, setReporting] = useState(false);
@@ -66,6 +69,7 @@ export function SessionStep({
           offline={!online}
           onEnd={onEnd}
           {...(budRef ? { budRef } : {})}
+          {...(count ? { count } : {})}
           onReport={() => {
             setReporting(true);
           }}

@@ -67,6 +67,16 @@ function question({ item, key }: { item: Item; key: string }): TestQuestion {
   return { id: item.id, mode: "produce" };
 }
 
+// A question without listening: dictation becomes the gap if the item has
+// one, else the whole phrase, as modeFor does for a review card.
+function silent(content: Content, q: TestQuestion): TestQuestion {
+  if (q.mode !== "dictate") return q;
+  const item = content.units
+    .flatMap((u) => u.lessons.flatMap((l) => l.items))
+    .find((i) => i.id === q.id);
+  return { id: q.id, mode: item?.cloze ? "cloze" : "produce" };
+}
+
 // A test session's kind: a gate test after the unit's last lesson, or a
 // test-out of a unit not started (P19).
 export interface TestKind {
@@ -110,5 +120,8 @@ export function planTest(
       : []);
   const session = start.questions === null ? { ...start, questions } : start;
   const next = questions.find((q) => !session.seen.has(q.id));
-  return { activity: next ? { kind: "card", ...next, isExtra: false } : null, session };
+  // The kept sample may hold dictation; once listening is off it is asked
+  // another way, so the sample itself never changes (UX11).
+  const asked = next && session.listening ? next : next && silent(content, next);
+  return { activity: asked ? { kind: "card", ...asked, isExtra: false } : null, session };
 }

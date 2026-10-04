@@ -15,7 +15,11 @@ import { practiseLesson, toPhrases } from "./lesson-intro.fixtures";
 import { SessionLoop } from "./session-loop";
 
 const push = vi.fn();
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), usePathname: () => "/session" }));
+const replace = vi.fn();
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push, replace }),
+  usePathname: () => "/session",
+}));
 vi.mock("@/client/env", () => ({ clientEnv: { NEXT_PUBLIC_COMMIT: "test-commit" } }));
 vi.mock("@/components/report/post-report", () => ({ postReport: vi.fn() }));
 // Some tests answer every card right whatever is entered, so they need not read the prompt.
@@ -49,6 +53,7 @@ beforeEach(() => {
   events.length = 0;
   grading.allRight = false;
   push.mockReset();
+  replace.mockReset();
   vi.stubGlobal("matchMedia", () => ({
     matches: false,
     addEventListener: vi.fn(),
@@ -246,5 +251,73 @@ describe("keep going after a round", () => {
     expect(summary()).toBeTruthy();
     expect(keepGoing()).toBeNull();
     expect(screen.getByRole("button", { name: "Done" })).toBeTruthy();
+  });
+});
+
+describe("a unit test round", { timeout: 30_000 }, () => {
+  const unit1 = CONTENT.units[0]!;
+  // Unit 1's lessons all introduced, each live phrase a card: its gate test is offered.
+  const learned: ProgressState = {
+    ...emptyState(),
+    lessons: Object.fromEntries(unit1.lessons.map((l) => [l.id, "2026-09-01"])),
+    cards: Object.fromEntries(
+      unit1.lessons.flatMap((l) => l.items.filter((i) => !i.removed).map((i) => [i.id, card()])),
+    ),
+  };
+  const gate = (): SessionKind => ({ kind: "test", unit: 1, mode: "gate" });
+  const start = () =>
+    render(<SessionLoop progress={progressOf(learned)} kind={gate()} isGuest={false} />);
+  const passed = () => screen.queryByRole("heading", { name: "Passed" });
+
+  // One move of a learner who gets everything right.
+  function answer() {
+    const sheet = screen.queryByRole("status", { name: "Feedback" });
+    if (sheet) return fireEvent.click(within(sheet).getByRole("button", { name: "Continue" }));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "x" } });
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+  }
+
+  it("counts its answers in the top bar under its own name", () => {
+    grading.allRight = true;
+    start();
+    expect(screen.getByText("Unit 1 test", { selector: "span" })).toBeTruthy();
+    expect(screen.getByText("0 of 20")).toBeTruthy();
+    answer();
+    answer();
+    expect(screen.getByText("1 of 20")).toBeTruthy();
+  });
+
+  it("ends on the result, not the summary, once the last answer is in", () => {
+    grading.allRight = true;
+    start();
+    for (let n = 0; n < 100 && !passed(); n++) answer();
+    expect(passed()).toBeTruthy();
+    expect(screen.getByText("20 of 20")).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Homseni!" })).toBeNull();
+    expect(events.filter((e) => e.kind === "test")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Home" }));
+    expect(push).toHaveBeenCalledWith("/");
+  });
+
+  it("opens a lesson through the URL from Start unit 2, leaving the test's address", () => {
+    grading.allRight = true;
+    start();
+    for (let n = 0; n < 100 && !passed(); n++) answer();
+    fireEvent.click(screen.getByRole("button", { name: "Start unit 2" }));
+    expect(replace).toHaveBeenCalledExactlyOnceWith("/session?kind=lesson");
+    expect(push).not.toHaveBeenCalled();
+  });
+
+  it("goes home with no result and no test event when the learner closes it mid-test", () => {
+    grading.allRight = true;
+    start();
+    answer();
+    answer();
+    fireEvent.click(screen.getByRole("button", { name: "End session" }));
+    fireEvent.click(screen.getByRole("button", { name: "End session" }));
+    expect(push).toHaveBeenCalledWith("/");
+    expect(passed()).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Not yet" })).toBeNull();
+    expect(events.some((e) => e.kind === "test")).toBe(false);
   });
 });
