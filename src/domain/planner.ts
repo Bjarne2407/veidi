@@ -9,6 +9,7 @@ import type { Content, Item, Lesson, SoundPair } from "@/contracts/content";
 import type { AnswerMode } from "@/contracts/events";
 import type { CardState, ProgressState } from "@/contracts/progress";
 import { dayKey } from "@/domain/days";
+import { soundDrillFor } from "@/domain/planner-sound";
 import { retrievability } from "@/domain/srs";
 import {
   lessonStatus,
@@ -66,6 +67,9 @@ export interface Session {
   // A test only: its questions, set by its first plan (none when the test
   // wasn't offered then).
   readonly questions: readonly TestQuestion[] | null;
+  // False once the learner can't listen (UX11): no dictation, sound drill or
+  // dialogue is planned. The controller flips it mid-session; every plan reads it.
+  readonly listening: boolean;
 }
 
 export interface Plan {
@@ -74,7 +78,7 @@ export interface Plan {
   session: Session;
 }
 
-export function newSession(startMs: number, kind: SessionKind): Session {
+export function newSession(startMs: number, kind: SessionKind, { listening = true } = {}): Session {
   return {
     startMs,
     kind,
@@ -87,6 +91,7 @@ export function newSession(startMs: number, kind: SessionKind): Session {
     dialoguesDone: new Set(),
     lessons: [],
     questions: null,
+    listening,
   };
 }
 
@@ -206,7 +211,7 @@ function planLesson(
   const soon = learningDueBy(cards, nowMs + LEARN_AHEAD_MS, session);
   const pick = dueNow ?? soon.find((e) => e.id !== last) ?? soon[0];
   const noteDrill = soundAfterNote(content, progress, session, nowMs, offsetMin);
-  return { activity: noteDrill ?? (pick ? cardActivity(pick) : null), session };
+  return { activity: noteDrill ?? (pick ? cardActivity(pick, session) : null), session };
 }
 
 // Today's planner without a lesson (P4 as amended 2026-10-02): learning due,
@@ -231,7 +236,7 @@ function planReview(
   const dueAtStart = start.dueAtStart ?? reviewsDue.length + soon.length;
   const session = start.dueAtStart === null ? { ...start, dueAtStart } : start;
   const pick = dueNow[0] ?? pickReview(reviewsDue, start, nowMs, offsetMin) ?? soon[0];
-  if (pick) return { activity: cardActivity(pick), session };
+  if (pick) return { activity: cardActivity(pick, session), session };
   if (!session.dueAtStart) return planExtra(content, progress, session, nowMs, offsetMin, all);
   return { activity: dialogueFor(content, progress, session), session };
 }
@@ -252,7 +257,7 @@ function planPractice(
     .filter((e) => own.has(e.id) && !session.seen.has(e.id))
     .map((e) => ({ e, rank: hashish(`order:${e.id}:${e.card.reps}`) }))
     .sort((a, b) => a.rank - b.rank || (a.e.id < b.e.id ? -1 : 1))[0];
-  return { activity: next ? cardActivity(next.e) : null, session };
+  return { activity: next ? cardActivity(next.e, session) : null, session };
 }
 
 const lessonById = (content: Content, id: string | undefined): Lesson | undefined =>
@@ -263,18 +268,20 @@ const topicOf = (item: Item): string | null => item.tags.find((t) => t.startsWit
 // Tiles while the reducer has the card on tiles (docs/standards.md, also for
 // gap and dictation cards). A learning card fills the gap if the item has one,
 // else produces. A review card rotates gap fill, whole phrase and dictation
-// (decision P15), picked from the card and its review count.
-export function modeFor(e: Pick<Entry, "id" | "item" | "card">): AnswerMode {
+// (decision P15), picked from the card and its review count. Without listening
+// (UX11) a card that would be dictation takes the gap if the item has one, else
+// the whole phrase.
+export function modeFor(e: Pick<Entry, "id" | "item" | "card">, listening = true): AnswerMode {
   if (e.card.inputMode === "tiles") return "tiles";
   if (e.card.state !== "review") return e.item.cloze ? "cloze" : "produce";
   const u = hashish(`${e.id}:${e.card.reps}`);
-  if (u < DICTATE_SHARE) return "dictate";
+  if (u < DICTATE_SHARE) return listening ? "dictate" : e.item.cloze ? "cloze" : "produce";
   if (u < DICTATE_SHARE + CLOZE_SHARE && e.item.cloze) return "cloze";
   return "produce";
 }
 
-function cardActivity(e: Entry, isExtra = false): CardActivity {
-  return { kind: "card", id: e.id, mode: modeFor(e), isExtra };
+function cardActivity(e: Entry, { listening }: Session, isExtra = false): CardActivity {
+  return { kind: "card", id: e.id, mode: modeFor(e, listening), isExtra };
 }
 
 // Deterministic per card and review count, so re-planning keeps the mode. FNV-1a,
@@ -291,6 +298,7 @@ function dialogueFor(
   progress: ProgressState,
   session: Session,
 ): DialogueActivity | null {
+  if (!session.listening) return null;
   for (const unit of content.units) {
     const d = unit.dialogue;
     if (
@@ -317,11 +325,13 @@ function weakSpotCard(
   const pool = all.filter((e) => e.card.state === "review" && !session.seen.has(e.id));
   for (const s of [...weak.slice(0, WEAK_TAGS), null]) {
     const best = pool
-      .filter((e) => !s || e.item.tags.includes(s.tag) || `m:${modeFor(e)}` === s.tag)
+      .filter(
+        (e) => !s || e.item.tags.includes(s.tag) || `m:${cardActivity(e, session).mode}` === s.tag,
+      )
       .map((e) => ({ e, recall: retrievability(e.card, nowMs, offsetMin) }))
       .filter(({ recall }) => recall < EXTRA_MAX_RECALL)
       .sort((a, b) => a.recall - b.recall)[0];
-    if (best) return { ...cardActivity(best.e, true), ...(s ? { focus: s.tag } : {}) };
+    if (best) return { ...cardActivity(best.e, session, true), ...(s ? { focus: s.tag } : {}) };
   }
   return null;
 }
@@ -343,11 +353,14 @@ function planExtra(
   const next: Session = { ...session, extraCount: session.extraCount + 1 };
   const card = weakSpotCard(all, stats, session, nowMs, offsetMin);
   const sound =
-    card && !session.soundDone.size && next.extraCount % SOUND_DRILL_EVERY === 0
+    card && !noDrill(session) && next.extraCount % SOUND_DRILL_EVERY === 0
       ? soundDrillFor(content, progress, stats)
       : null;
   return { activity: sound ?? card, session: next };
 }
+
+// No drill without listening, or once the session drilled a sound (one a session).
+const noDrill = (session: Session): boolean => !session.listening || session.soundDone.size > 0;
 
 // Blocked.md "09 sound drill placement": the lesson just introduced has a
 // sound note, so the next activity drills one of its sounds. Not once the
@@ -363,7 +376,7 @@ function soundAfterNote(
   const lesson = lessonById(content, session.lessons.at(-1));
   const tags = new Set(lesson?.sound?.pairs?.map((p) => p.tag));
   const started = lesson?.items.some((item) => session.seen.has(item.id)) ?? false;
-  if (!tags.size || session.soundDone.size > 0 || started) return null;
+  if (!tags.size || noDrill(session) || started) return null;
   return soundDrillFor(content, progress, tagStats(content, progress, nowMs, offsetMin), tags);
 }
 
@@ -374,23 +387,4 @@ export function soundPairs(content: Content, progress: ProgressState, tag?: stri
     .filter((lesson) => progress.lessons[lesson.id] !== undefined)
     .flatMap((lesson) => lesson.sound?.pairs ?? [])
     .filter((pair) => !tag || pair.tag === tag);
-}
-
-// A drill for the least accurate sound, optionally among `only`, its pairs
-// without repeated word pairs. Callers ask only while the session drilled none.
-function soundDrillFor(
-  content: Content,
-  progress: ProgressState,
-  stats: readonly TagStat[],
-  only?: ReadonlySet<string>,
-): SoundActivity | null {
-  const accuracy = (t: string): number => stats.find((s) => s.tag === t)?.accuracy ?? 0;
-  const tag = [...new Set(soundPairs(content, progress).map((p) => p.tag))]
-    .filter((t) => !only || only.has(t))
-    .sort((a, b) => accuracy(a) - accuracy(b))[0];
-  if (tag === undefined) return null;
-  const key = (p: SoundPair): string => p.words.map((w) => w.et).join("|");
-  const found = soundPairs(content, progress, tag);
-  const pairs = found.filter((p, n) => found.findIndex((q) => key(q) === key(p)) === n);
-  return { kind: "sound", tag, pairs };
 }
