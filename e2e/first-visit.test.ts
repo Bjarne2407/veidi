@@ -1,4 +1,3 @@
-import { expect, test } from "@playwright/test";
 import { count, eq } from "drizzle-orm";
 
 import { db } from "@/server/db/client";
@@ -7,6 +6,7 @@ import { event, user } from "@/server/db/schema";
 import { playLessonOne, saveWithCode } from "./accounts";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
+import { expect, test } from "./fixtures";
 
 const EMAIL = "anna@example.com";
 

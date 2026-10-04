@@ -1,4 +1,4 @@
-import { type BrowserContextOptions, expect, type Page, test } from "@playwright/test";
+import type { BrowserContextOptions, Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
 import { addressKeys } from "@/server/auth/rate-limit";
@@ -8,6 +8,7 @@ import { rateLimit } from "@/server/db/schema";
 import { playLessonOne, saveWithCode, signInWithCode } from "./accounts";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
+import { expect, test } from "./fixtures";
 import { currentStep } from "./session";
 
 const EMAIL = "anna@example.com";

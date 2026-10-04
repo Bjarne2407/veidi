@@ -1,4 +1,4 @@
-import { type BrowserContext, expect, type Page, test } from "@playwright/test";
+import type { BrowserContext, Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
 import { addressKeys } from "@/server/auth/rate-limit";
@@ -28,6 +28,7 @@ import {
   withUnsentAnswer,
 } from "./client-cleanup";
 import { freshDatabase } from "./database";
+import { expect, test } from "./fixtures";
 
 test.beforeEach(async () => {
   await freshDatabase();

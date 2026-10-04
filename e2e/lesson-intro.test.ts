@@ -1,9 +1,10 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 import { content } from "@/generated/content";
 
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
+import { expect, test } from "./fixtures";
 import {
   answerCard,
   canNowSay,

@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import { count } from "drizzle-orm";
 
 import { exportResponseSchema } from "@/contracts/api";
@@ -8,6 +8,7 @@ import { event } from "@/server/db/schema";
 import { signInWithCode } from "./accounts";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
+import { expect, test } from "./fixtures";
 import { answerCard, eventsInOutbox, nextCard, practiseLesson } from "./session";
 
 const EMAIL = "anna@example.com";

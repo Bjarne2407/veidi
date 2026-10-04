@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import { count, eq } from "drizzle-orm";
 
 import { addressKeys } from "@/server/auth/rate-limit";
@@ -17,6 +17,7 @@ import {
 import { playLessonOne, saveWithCode } from "./accounts";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
+import { expect, test } from "./fixtures";
 import { answerCard, lessonIntro, nextCard, practiseLesson } from "./session";
 
 const EMAIL = "anna@example.com";

@@ -1,9 +1,10 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
 import { UNIT_TEST_SIZE } from "@/contracts/progress";
 
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
+import { expect, test } from "./fixtures";
 import { answerTestQuestion, currentStep } from "./session";
 
 test.use({ viewport: { width: 375, height: 812 } });

@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 import { v7 as uuidv7 } from "uuid";
 
@@ -13,6 +13,7 @@ import { event, user } from "@/server/db/schema";
 import { openLogIn, signInWithCode } from "./accounts";
 import { expectNoSeriousViolations } from "./axe";
 import { freshDatabase } from "./database";
+import { expect, test } from "./fixtures";
 import {
   answerCard,
   canNowSay,

@@ -1,4 +1,4 @@
-import { type BrowserContextOptions, expect, type Page, test } from "@playwright/test";
+import type { BrowserContextOptions, Page } from "@playwright/test";
 import { count, eq } from "drizzle-orm";
 
 import { setSignupMode } from "@/server/auth/test-helpers";
@@ -9,6 +9,7 @@ import { resetDatabase } from "@/test/db";
 import { openLogIn } from "./accounts";
 import { adminContext, createAdmin } from "./admin";
 import { expectNoSeriousViolations } from "./axe";
+import { expect, test } from "./fixtures";
 import { mailCodes } from "./server-log";
 import { lessonIntro } from "./session";
 
