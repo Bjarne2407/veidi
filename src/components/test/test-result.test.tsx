@@ -102,16 +102,37 @@ describe("a failed gate test", () => {
       missed: Array.from({ length: 7 }, (_, i) => phrase(i + 1)),
     });
     expect(screen.getByText("Missed (4 more below)")).toBeTruthy();
-    const rows = within(screen.getByRole("list", { name: "Phrases" })).getAllByRole("listitem");
-    expect(rows).toHaveLength(7);
-    expect(rows[0]?.textContent).toContain("Eesti 1");
-    expect(rows[3]?.textContent).toContain("Eesti 4");
+    const first = within(screen.getByTestId("first-screen")).getAllByRole("listitem");
+    const below = within(screen.getByTestId("below-the-fold")).getAllByRole("listitem");
+    expect(first).toHaveLength(3);
+    expect(first[0]?.textContent).toContain("Eesti 1");
+    expect(below).toHaveLength(4);
+    expect(below[0]?.textContent).toContain("Eesti 4");
+  });
+
+  it("keeps phrases 4 and up in a separate list after the first screen", () => {
+    setup({ missed: Array.from({ length: 5 }, (_, i) => phrase(i + 1)) });
+    const first = screen.getByTestId("first-screen");
+    const below = screen.getByTestId("below-the-fold");
+    expect(
+      within(first)
+        .getAllByRole("listitem")
+        .map((r) => r.textContent),
+    ).toEqual([
+      expect.stringContaining("Eesti 1"),
+      expect.stringContaining("Eesti 2"),
+      expect.stringContaining("Eesti 3"),
+    ]);
+    expect(within(below).getAllByRole("listitem")).toHaveLength(2);
+    expect(first.contains(below)).toBe(false);
+    expect(first.compareDocumentPosition(below) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("says no more below for exactly 3", () => {
     setup({ passed: false, score: 13, missed: [phrase(1), phrase(2), phrase(3)] });
     expect(screen.getByText("Missed")).toBeTruthy();
     expect(screen.queryByText(/more below/)).toBeNull();
+    expect(screen.queryByTestId("below-the-fold")).toBeNull();
   });
 });
 

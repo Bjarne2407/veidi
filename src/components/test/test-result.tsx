@@ -1,3 +1,5 @@
+import { cn } from "cn";
+
 import { PhraseList } from "@/components/exercise/phrase-list";
 import { Penguin } from "@/components/kit/penguin";
 import { Button } from "@/components/ui/button";
@@ -7,6 +9,12 @@ import { UNIT_TEST_PASS } from "@/contracts/progress";
 
 /** How many missed phrases the first screen holds; the title counts the rest. */
 const SHOWN = 3;
+
+/**
+ * The sticky footer covers the bottom of the screen: 1px rule, pt-4 (1rem), the button (15px
+ * padding twice around a 1.2 line of 1rem, 49.2px) and pb-8 (2rem), 98.2px. The first screen
+ * fills the viewport minus 6rem in its min-h, so phrase 4 starts under the footer, below the fold.
+ */
 
 export interface TestResultProps {
   mode: UnitTestEvent["data"]["mode"];
@@ -76,35 +84,55 @@ function MissedList(props: TestResultProps) {
         {missedTitle(props, k)}
         {more}
       </h2>
-      <PhraseList items={props.missed} audio={props.audio} />
+      <PhraseList items={props.missed.slice(0, SHOWN)} audio={props.audio} />
     </>
   );
 }
 
+function headingOf({ mode, unit, passed }: TestResultProps): string {
+  if (!passed) return "Not yet";
+  return mode === "out" ? `Unit ${String(unit)} done` : "Passed";
+}
+
+/** The missed phrases below the first screen; a failed test-out lists nothing. */
+function restOf({ mode, passed, missed }: TestResultProps): readonly Item[] {
+  return mode === "out" && !passed ? [] : missed.slice(SHOWN);
+}
+
 /** Round 9: what a unit test came to. It takes the summary's place after a test. */
 export function TestResult(props: TestResultProps) {
-  const { mode, unit, passed, score, of, missed, next, onHome } = props;
+  const { passed, score, of, missed, next, onHome } = props;
   const k = missed.length;
+  const rest = restOf(props);
   const sayLine = say(props);
-  const heading =
-    passed && mode === "out" ? `Unit ${String(unit)} done` : passed ? "Passed" : "Not yet";
+  const heading = headingOf(props);
   return (
     <main className="bg-paper text-ink mx-auto flex min-h-dvh w-full max-w-(--w-exercise) flex-col">
-      <div className="flex flex-1 flex-col gap-3 px-5 pt-6">
-        <div className="grid justify-items-center">
-          <Penguin pose={passed ? "happy" : "encourage"} size={120} className="size-30" />
-        </div>
-        <h1 className="mt-2 mb-0 text-center text-3xl leading-[1.05] font-extrabold tracking-[-0.02em]">
-          {heading}
-        </h1>
-        <p className="text-ink-2 m-0 text-center text-lg">
-          <b className="text-ink">
-            {showScore(score)} of {String(of)}
-          </b>
-          {passed ? "" : `, and ${String(UNIT_TEST_PASS)} pass`}
-        </p>
-        {sayLine ? <p className="text-ink-2 m-0 text-center">{sayLine}</p> : null}
-        {k > 0 ? <MissedList {...props} /> : null}
+      <div className="flex flex-1 flex-col gap-3 px-5">
+        <section
+          data-testid="first-screen"
+          className={cn("flex flex-col gap-3 pt-6", rest.length > 0 && "min-h-[calc(100dvh-6rem)]")}
+        >
+          <div className="grid justify-items-center">
+            <Penguin pose={passed ? "happy" : "encourage"} size={120} className="size-30" />
+          </div>
+          <h1 className="mt-2 mb-0 text-center text-3xl leading-[1.05] font-extrabold tracking-[-0.02em]">
+            {heading}
+          </h1>
+          <p className="text-ink-2 m-0 text-center text-lg">
+            <b className="text-ink">
+              {showScore(score)} of {String(of)}
+            </b>
+            {passed ? "" : `, and ${String(UNIT_TEST_PASS)} pass`}
+          </p>
+          {sayLine ? <p className="text-ink-2 m-0 text-center">{sayLine}</p> : null}
+          {k > 0 ? <MissedList {...props} /> : null}
+        </section>
+        {rest.length > 0 ? (
+          <section data-testid="below-the-fold">
+            <PhraseList items={rest} audio={props.audio} />
+          </section>
+        ) : null}
       </div>
       <div className="border-rule bg-paper sticky bottom-0 mt-4 flex gap-2 border-t px-4 pt-4 pb-8">
         <Button
