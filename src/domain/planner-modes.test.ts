@@ -60,15 +60,36 @@ describe("typed mode rotation (P15)", () => {
     expect(seen).toEqual(new Set(["cloze", "produce", "dictate"]));
   });
 
-  it("keeps the gap fill for learning and relearning cards that have one", () => {
-    for (const state of ["learning", "relearning"] as const) {
+  it("gives a learning card on step 0 and a relearning card the gap fill if they have one", () => {
+    const cases = [
+      { state: "learning", step: 0 },
+      { state: "relearning", step: 0 },
+    ] as const;
+    for (const { state, step } of cases) {
       for (let reps = 0; reps < 20; reps++) {
-        expect(modeFor({ id: "u02-vesi", item: GAP, card: card({ state, reps }) })).toBe("cloze");
-        expect(modeFor({ id: "u01-w0", item: NO_GAP, card: card({ state, reps }) })).toBe(
+        expect(modeFor({ id: "u02-vesi", item: GAP, card: card({ state, step, reps }) })).toBe(
+          "cloze",
+        );
+        expect(modeFor({ id: "u01-w0", item: NO_GAP, card: card({ state, step, reps }) })).toBe(
           "produce",
         );
       }
     }
+  });
+
+  it("gives a learning card on step 1 the whole phrase, gap or not, listening or not", () => {
+    for (const listening of [true, false]) {
+      for (let reps = 0; reps < 20; reps++) {
+        const learning = card({ state: "learning", step: 1, reps });
+        expect(modeFor({ id: "u02-vesi", item: GAP, card: learning }, listening)).toBe("produce");
+        expect(modeFor({ id: "u01-w0", item: NO_GAP, card: learning }, listening)).toBe("produce");
+      }
+    }
+  });
+
+  it("keeps the gap fill for a relearning card on step 1", () => {
+    const relearning = card({ state: "relearning", step: 1 });
+    expect(modeFor({ id: "u02-vesi", item: GAP, card: relearning })).toBe("cloze");
   });
 
   it("gives tiles while the card is on tiles, review or not", () => {
@@ -78,5 +99,7 @@ describe("typed mode rotation (P15)", () => {
     expect(
       modeFor({ id: "u02-vesi", item: GAP, card: card({ state: "learning", inputMode: "tiles" }) }),
     ).toBe("tiles");
+    const onStep1 = card({ state: "learning", step: 1, inputMode: "tiles" });
+    expect(modeFor({ id: "u02-vesi", item: GAP, card: onStep1 })).toBe("tiles");
   });
 });

@@ -266,13 +266,16 @@ const lessonById = (content: Content, id: string | undefined): Lesson | undefine
 const topicOf = (item: Item): string | null => item.tags.find((t) => t.startsWith("t:")) ?? null;
 
 // Tiles while the reducer has the card on tiles (docs/standards.md, also for
-// gap and dictation cards). A learning card fills the gap if the item has one,
-// else produces. A review card rotates gap fill, whole phrase and dictation
-// (decision P15), picked from the card and its review count. Without listening
-// (UX11) a card that would be dictation takes the gap if the item has one, else
-// the whole phrase.
+// gap and dictation cards). A learning card on its last step (1) produces the
+// whole phrase, so a new card graduates only on a right whole phrase (P15);
+// on step 0, and a relearning card, it fills the gap if the item has one, else
+// produces. A review card rotates gap fill, whole phrase and dictation (P15),
+// picked from the card and its review count. Without listening (UX11) a card
+// that would be dictation takes the gap if the item has one, else the whole
+// phrase.
 export function modeFor(e: Pick<Entry, "id" | "item" | "card">, listening = true): AnswerMode {
   if (e.card.inputMode === "tiles") return "tiles";
+  if (e.card.state === "learning" && e.card.step === 1) return "produce";
   if (e.card.state !== "review") return e.item.cloze ? "cloze" : "produce";
   const u = hashish(`${e.id}:${e.card.reps}`);
   if (u < DICTATE_SHARE) return listening ? "dictate" : e.item.cloze ? "cloze" : "produce";
