@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 
 import { authClient } from "@/client/auth-client";
 import { clearLocalData, strictJson } from "@/client/local-data";
+import { clearProgressStore } from "@/client/progress-store";
 import { deleteAccountResponseSchema } from "@/contracts/api";
 
 const SESSION_LIMIT_MS = 5000;
@@ -67,6 +68,8 @@ async function sendDelete(): Promise<Answer> {
 
 /** The account is gone on the server: clear this device, then start over as a first visit. */
 async function clearAndReload(userId: string): Promise<true> {
+  // The reload would forget it too; stopped first so its engine never posts for a user who left.
+  clearProgressStore();
   const result = await clearLocalData(userId);
   if (!result.rowsCleared) await within(result.deleteDone, DELETE_WAIT_MS);
   window.location.replace("/");
@@ -97,6 +100,7 @@ export function useDeleteAccount(userId: string) {
     if (who !== "mine") {
       if (unconfirmed.current) return clearAndReload(userId);
       if (who !== "other") return false;
+      clearProgressStore();
       window.location.replace("/");
       return true;
     }
