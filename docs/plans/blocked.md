@@ -1070,3 +1070,15 @@ Question: A read-only review of the app on 2026-10-31 (security, UX, code health
 Options: per item, build it now or leave it.
 Recommendation: build A1 to A3 and B1 to B7.
 State: decided: build the dependency bump (plan 65), the admin log-in return (66), fast navigation (67), pronoun forms and accent-only misses (68, D2 A, D3 A, P20), š ž and the sync line (69, D6 A: "Not saved. Log in again to keep your progress." with "Log in"), and the gate speed-up (70). Left as they are: B1 the load check (D4), B2 a typo stays Hard (D1 C), B4 test-out cards keep their single first due date for now (D5; this replaces the 2026-10-04 follow-up). Plan files are the issues; no GitHub issues (D8). Public launch postponed; the launch items of the review wait for it. (Bjarne, 2026-10-31)
+
+## 69 letters-and-sync-line guest halted · 2026-10-31 17:46
+Question: A guest can reach the halted sync state, and "Log in again to keep your progress." is wrong for a guest, so what does a halted guest see? How it happens: (1) a guest has Veidi open in tab A and logs in or saves to an account in tab B; the cookie now names the account, tab A still posts with the guest's id in X-Veidi-User, the server answers 409 (src/app/api/events/route.ts:34) and tab A halts while it still shows the guest, until a refocus refetches the session; (2) a guest's session ends while the page stays open (cookie cleared, or the guest deleted by the 30-day retention job, L4), so the next POST gets 401.
+Options: A: the line shows for accounts only; a halted guest sees nothing, as today (no copy, one isGuest condition); B: guests get their own line, words from Bjarne (e.g. pointing to /save); C: the same line for everyone, so a guest taps "Log in" to an account they may not have.
+Recommendation: A, because both guest paths are rare and case (1) clears itself on refocus, and a guest has no account to log in to.
+State: worked around (A: SyncHaltedLine is passed only when the learner is not a guest; reversing it is dropping that one condition in home and session entry).
+
+## 67 fast-navigation · 2026-10-31 18:45
+Question: The e2e test "moving between home, Progress and Settings draws each screen at once without a reload" (`e2e/navigation.test.ts:66`, from #194) is flaky on main: plan 69's lead saw it fail in two gate runs and once in six isolated runs on main's code. Left alone, it would trip plan 70's gate runs and timings.
+Options: a) a test-only second PR under plan 67 (pr/67-navigation-flake) before 70 starts; b) leave it and rerun gates.
+Recommendation: a, as allowed for test-only fixes under a merged plan.
+State: worked around: a (orchestrator). Lead lead67f fixes the test only and escalates if the cause is in app code. (orchestrator, 2026-10-31)
