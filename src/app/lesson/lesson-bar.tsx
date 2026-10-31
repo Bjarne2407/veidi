@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { HomeIcon } from "@/components/home/home-icon";
 
 const ICON =
@@ -12,9 +14,9 @@ export function LessonBar({ unit, progressHref }: { unit: number; progressHref: 
   return (
     <header className="py-2 pr-3 pl-4 md:px-6 md:py-4">
       <div className="mx-auto flex w-full max-w-(--w-tablet) items-center gap-3">
-        <a href={progressHref} aria-label="Progress" className={ICON}>
+        <Link href={progressHref} aria-label="Progress" className={ICON}>
           <HomeIcon name="back" />
-        </a>
+        </Link>
         <p className="m-0 flex-1 text-lg font-bold">Unit {unit}</p>
       </div>
     </header>

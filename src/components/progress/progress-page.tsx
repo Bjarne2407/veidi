@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { CreditAndDisclaimer } from "@/components/footer/credit-and-disclaimer";
 import { ProgressStats } from "@/components/progress/progress-stats";
 import { ProgressTopBar } from "@/components/progress/progress-top-bar";
@@ -61,12 +63,12 @@ export function ProgressPage(props: ProgressPageProps) {
         <footer className="grid gap-2 lg:col-span-full">
           <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-3.5 pt-3">
             <FeedbackLink />
-            <a href={props.privacyHref} className={FOOTER_LINK}>
+            <Link href={props.privacyHref} className={FOOTER_LINK}>
               Privacy
-            </a>
-            <a href={props.deleteHref} className={FOOTER_LINK}>
+            </Link>
+            <Link href={props.deleteHref} className={FOOTER_LINK}>
               Delete my data
-            </a>
+            </Link>
           </nav>
           <p className="text-ink-3 m-0 text-center text-xs">
             <CreditAndDisclaimer />

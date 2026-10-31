@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import Link from "next/link";
 
 import { HomeIcon } from "@/components/home/home-icon";
 import type { LessonView } from "@/components/progress/progress-types";
@@ -36,13 +37,13 @@ export function LessonList({
       {lessons.map((l) => (
         <li key={l.id}>
           {l.learned ? (
-            <a href={`/lesson/${l.id}`} className={cn(ROW, "text-ink hover:bg-paper")}>
+            <Link href={`/lesson/${l.id}`} className={cn(ROW, "text-ink hover:bg-paper")}>
               <span className={cn(MARK, "bg-brand text-brand-ink")}>
                 <HomeIcon name="check" className="size-3.5" />
               </span>
               <span className="flex-1 font-medium">{l.title}</span>
               <HomeIcon name="chev" className="text-ink-3 size-4.5 flex-none" />
-            </a>
+            </Link>
           ) : (
             <span role="link" aria-disabled="true" className={cn(ROW, "text-ink-3")}>
               <span className={cn(MARK, "border-rule border-2")} />

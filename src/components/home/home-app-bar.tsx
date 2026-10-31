@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import Link from "next/link";
 
 import { HomeIcon } from "@/components/home/home-icon";
 import { StreakBadge } from "@/components/kit/streak-badge";
@@ -32,20 +33,20 @@ export function HomeAppBar({
         <Wordmark />
         <div className="flex items-center gap-2">
           <nav aria-label="Main" className="hidden gap-1 lg:flex">
-            <a href={todayHref} aria-current="page" className={cn(NAV, "bg-paper-2 text-ink")}>
+            <Link href={todayHref} aria-current="page" className={cn(NAV, "bg-paper-2 text-ink")}>
               Today
-            </a>
-            <a href={progressHref} className={NAV}>
+            </Link>
+            <Link href={progressHref} className={NAV}>
               Progress
-            </a>
+            </Link>
           </nav>
           <StreakBadge days={streakDays} petals={streakPetals} />
-          <a href={progressHref} aria-label="Progress" className={cn(ICON, "lg:hidden")}>
+          <Link href={progressHref} aria-label="Progress" className={cn(ICON, "lg:hidden")}>
             <HomeIcon name="chart" />
-          </a>
-          <a href={settingsHref} aria-label="Settings" className={ICON}>
+          </Link>
+          <Link href={settingsHref} aria-label="Settings" className={ICON}>
             <HomeIcon name="sliders" />
-          </a>
+          </Link>
         </div>
       </div>
     </header>

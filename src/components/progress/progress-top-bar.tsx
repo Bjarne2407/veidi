@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import Link from "next/link";
 
 import { HomeIcon } from "@/components/home/home-icon";
 import { StreakBadge } from "@/components/kit/streak-badge";
@@ -21,13 +22,13 @@ export function ProgressTopBar({ backHref, todayHref, progressHref, streak }: Pr
     <>
       <header className="py-2 pr-3 pl-4 md:px-6 md:py-4 lg:hidden">
         <div className="mx-auto flex w-full max-w-(--w-tablet) items-center gap-3">
-          <a
+          <Link
             href={backHref}
             aria-label="Back"
             className="text-ink-2 hover:bg-paper-2 grid size-11 flex-none place-items-center rounded-pill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <HomeIcon name="back" />
-          </a>
+          </Link>
           <h1 className="flex-1 text-left font-bold">Progress</h1>
         </div>
       </header>
@@ -37,12 +38,16 @@ export function ProgressTopBar({ backHref, todayHref, progressHref, streak }: Pr
           <h1 className="sr-only">Progress</h1>
           <div className="flex items-center gap-2">
             <nav aria-label="Main" className="flex gap-1">
-              <a href={todayHref} className={NAV}>
+              <Link href={todayHref} className={NAV}>
                 Today
-              </a>
-              <a href={progressHref} aria-current="page" className={cn(NAV, "bg-paper-2 text-ink")}>
+              </Link>
+              <Link
+                href={progressHref}
+                aria-current="page"
+                className={cn(NAV, "bg-paper-2 text-ink")}
+              >
                 Progress
-              </a>
+              </Link>
             </nav>
             {streak ? <StreakBadge days={streak.days} petals={streak.petals} /> : null}
           </div>

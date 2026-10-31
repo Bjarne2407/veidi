@@ -1,4 +1,5 @@
 import { cn } from "cn";
+import Link from "next/link";
 
 import { HomeIcon } from "@/components/home/home-icon";
 
@@ -36,9 +37,9 @@ export function SettingsTapRow({
   );
   if (href !== undefined) {
     return (
-      <a href={href} className={ROW}>
+      <Link href={href} className={ROW}>
         {content}
-      </a>
+      </Link>
     );
   }
   return (
