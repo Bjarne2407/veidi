@@ -35,11 +35,13 @@ function session(user: { isAnonymous: boolean } | null) {
   } as unknown as ReturnType<typeof authClient.useSession>);
 }
 
-function progress(firstDay: string) {
+function progress(firstDay: string, syncState: "idle" | "halted" = "idle") {
   const state: ProgressState = { ...emptyState(), days: { [firstDay]: DAY } };
-  vi.mocked(useProgress).mockReturnValue({ state, isLoaded: true } as ReturnType<
-    typeof useProgress
-  >);
+  vi.mocked(useProgress).mockReturnValue({
+    state,
+    isLoaded: true,
+    status: { state: syncState, pending: 0 },
+  } as ReturnType<typeof useProgress>);
 }
 
 beforeEach(() => {
@@ -129,5 +131,21 @@ describe("HomeEntry with a session", () => {
     progress("2026-04-01");
     render(<HomeEntry />);
     expect(screen.queryByText(GATE)).toBeNull();
+  });
+
+  it("shows the log-in line to a saved user whose sync is halted", () => {
+    session({ isAnonymous: false });
+    progress("2026-04-01", "halted");
+    render(<HomeEntry />);
+    expect(screen.getByRole("link", { name: "Log in" }).getAttribute("href")).toBe(
+      "/save?mode=login",
+    );
+  });
+
+  it("shows no line to a guest whose sync is halted", () => {
+    session({ isAnonymous: true });
+    progress("2026-05-10", "halted");
+    render(<HomeEntry />);
+    expect(screen.queryByText(/Not saved/)).toBeNull();
   });
 });

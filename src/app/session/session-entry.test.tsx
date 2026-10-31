@@ -38,10 +38,11 @@ function signedIn(isAnonymous: boolean) {
   } as unknown as ReturnType<typeof authClient.useSession>);
 }
 
-function loaded(state: ProgressState) {
+function loaded(state: ProgressState, syncState: "idle" | "halted" = "idle") {
   vi.mocked(useProgress).mockReturnValue({
     state,
     isLoaded: true,
+    status: { state: syncState, pending: 0 },
     record: vi.fn(),
   } as unknown as ReturnType<typeof useProgress>);
 }
@@ -277,5 +278,23 @@ describe("session route, a unit test that is not offered", () => {
     expect(replace).not.toHaveBeenCalled();
     expect(createSessionController).toHaveBeenCalledTimes(1);
     expect(screen.getAllByLabelText("0 of 20").length).toBeGreaterThan(0);
+  });
+});
+
+describe("session route: the sync line", () => {
+  it("shows the log-in line to a saved user whose sync is halted", () => {
+    signedIn(false);
+    loaded(emptyState(), "halted");
+    render(<SessionEntry />);
+    expect(screen.getByRole("link", { name: "Log in" }).getAttribute("href")).toBe(
+      "/save?mode=login",
+    );
+  });
+
+  it("shows no line to a guest whose sync is halted", () => {
+    signedIn(true);
+    loaded(emptyState(), "halted");
+    render(<SessionEntry />);
+    expect(screen.queryByText(/Not saved/)).toBeNull();
   });
 });

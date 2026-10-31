@@ -5,6 +5,7 @@ import { Suspense, useEffect, useState } from "react";
 
 import { authClient } from "@/client/auth-client";
 import type { UseProgress } from "@/client/use-progress";
+import { SyncStateContext } from "@/components/home/sync-halted-line";
 import { LoadingSkeleton } from "@/components/settings/loading-skeleton";
 import { isOffered } from "@/domain/unit-test";
 
@@ -107,9 +108,11 @@ export function SessionEntry() {
     <Learner signedOut={<BackHome />}>
       {({ progress, isGuest, since }) => (
         // The query is read on the client; the boundary keeps the rest of the route prerendered.
-        <Suspense fallback={<LoadingSkeleton since={since} />}>
-          <Arrival progress={progress} isGuest={isGuest} />
-        </Suspense>
+        <SyncStateContext value={isGuest ? null : progress.status.state}>
+          <Suspense fallback={<LoadingSkeleton since={since} />}>
+            <Arrival progress={progress} isGuest={isGuest} />
+          </Suspense>
+        </SyncStateContext>
       )}
     </Learner>
   );

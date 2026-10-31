@@ -9,7 +9,9 @@ export type TestStateId =
   | "result-out-pass"
   | "result-out-fail"
   | "progress-tests"
-  | "first-visit-test-out";
+  | "first-visit-test-out"
+  | "home-sync-halted"
+  | "session-sync-halted";
 
 export const TEST_STATES: readonly (readonly [TestStateId, string])[] = [
   ["home-test", "Home, a unit test is offered"],
@@ -22,4 +24,6 @@ export const TEST_STATES: readonly (readonly [TestStateId, string])[] = [
   ["result-out-fail", "Test-out result, not yet"],
   ["progress-tests", "Progress, tests and test-out"],
   ["first-visit-test-out", "First visit with the test-out line"],
+  ["home-sync-halted", "Home, not saved: log in again"],
+  ["session-sync-halted", "Exercise top bar, not saved: log in again"],
 ];

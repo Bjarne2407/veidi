@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CREDIT_TEXT, CREDIT_URL, DISCLAIMER } from "@/components/footer/credit";
 
 import { Home, type HomeProps, testIntroHref } from "./home";
+import { SyncStateContext } from "./sync-halted-line";
 
 beforeEach(() => {
   vi.stubGlobal("matchMedia", () => ({
@@ -181,5 +182,23 @@ describe("Home", () => {
     const { wordOfTheDay: _word, ...rest } = props;
     render(<Home {...rest} />);
     expect(screen.queryByText(/Word of the day/)).toBeNull();
+  });
+});
+
+describe("Home: the sync line", () => {
+  it("shows the log-in line under the app bar when the sync is halted", () => {
+    render(
+      <SyncStateContext value="halted">
+        <Home {...props} />
+      </SyncStateContext>,
+    );
+    expect(screen.getByRole("link", { name: "Log in" }).getAttribute("href")).toBe(
+      "/save?mode=login",
+    );
+  });
+
+  it("shows no line otherwise", () => {
+    render(<Home {...props} />);
+    expect(screen.queryByText(/Not saved/)).toBeNull();
   });
 });

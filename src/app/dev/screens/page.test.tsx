@@ -49,6 +49,8 @@ const SCREENS = [
   "dialogue-speaking",
   "top-bar",
   "top-bar-offline",
+  "home-sync-halted",
+  "session-sync-halted",
   "leave-session",
   "card-dont-know",
   "card-dont-know-answer",

@@ -1,5 +1,7 @@
 "use client";
 
+import { SyncStateContext } from "@/components/home/sync-halted-line";
+
 import { HomeScreen } from "./home-screen";
 import { Learner } from "./learner";
 import { StartScreen } from "./start-screen";
@@ -8,7 +10,11 @@ import { StartScreen } from "./start-screen";
 export function HomeEntry() {
   return (
     <Learner signedOut={<StartScreen />}>
-      {({ progress }) => <HomeScreen progress={progress} />}
+      {({ progress, isGuest }) => (
+        <SyncStateContext value={isGuest ? null : progress.status.state}>
+          <HomeScreen progress={progress} />
+        </SyncStateContext>
+      )}
     </Learner>
   );
 }

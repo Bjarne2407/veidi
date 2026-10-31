@@ -2,6 +2,8 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { SyncStateContext } from "@/components/home/sync-halted-line";
+
 import { ExerciseTopBar } from "./exercise-top-bar";
 
 beforeEach(() => {
@@ -108,5 +110,23 @@ describe("exercise top bar", () => {
     const dialog = await screen.findByRole("dialog", { name: "End the session?" });
     fireEvent.click(within(dialog).getByRole("button", { name: "End session" }));
     expect(onEnd).toHaveBeenCalledOnce();
+  });
+});
+
+describe("exercise top bar: the sync line", () => {
+  it("shows the log-in line when the sync is halted", () => {
+    render(
+      <SyncStateContext value="halted">
+        <ExerciseTopBar progress={0.2} minutes={6} onEnd={vi.fn()} onReport={vi.fn()} />
+      </SyncStateContext>,
+    );
+    expect(screen.getByRole("link", { name: "Log in" }).getAttribute("href")).toBe(
+      "/save?mode=login",
+    );
+  });
+
+  it("shows no line otherwise", () => {
+    setup();
+    expect(screen.queryByText(/Not saved/)).toBeNull();
   });
 });
