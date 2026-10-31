@@ -47,3 +47,38 @@ describe("short and long pronoun forms", () => {
     );
   });
 });
+
+describe("a miss only in the accents", () => {
+  it("is almost in a short gap fill, where cloze has no slack", () => {
+    const day = item({ et: "Head päevast!", cloze: "päevast" });
+    expect(grade("paevast", day, "cloze")).toBe("almost");
+  });
+
+  it("stays almost in produce", () => {
+    expect(grade("tanan", item({ et: "Tänan!" }), "produce")).toBe("almost");
+  });
+
+  it("is almost with more accent misses than the typo slack allows", () => {
+    const outside = item({ et: "Täna on ilus päev õues." });
+    expect(grade("Tana on ilus paev oues", outside, "produce")).toBe("almost");
+  });
+
+  it("is almost when the answer has an accent the target lacks", () => {
+    expect(grade("kõht", item({ et: "See on mu koht.", cloze: "koht" }), "cloze")).toBe("almost");
+  });
+
+  it("counts together with a pronoun in its other form", () => {
+    const eating = item({ et: "Ma söön täna õues." });
+    expect(grade("Mina soon tana oues", eating, "produce")).toBe("almost");
+  });
+
+  it("stays wrong on a strict item", () => {
+    const strict = item({ et: "Ta on õues.", strict: true });
+    expect(grade("ta on oues", strict, "produce")).toBe("wrong");
+  });
+
+  it("stays wrong in a short gap when a letter is also wrong", () => {
+    const day = item({ et: "Head päevast!", cloze: "päevast" });
+    expect(grade("paevist", day, "cloze")).toBe("wrong");
+  });
+});
