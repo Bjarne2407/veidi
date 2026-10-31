@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { authClient } from "@/client/auth-client";
@@ -7,15 +7,18 @@ import { SAVE_COPY } from "@/components/save-progress/copy";
 
 import SavePage, { generateMetadata } from "./page";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
+const replace = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }) }));
 vi.mock("@/components/save-progress/auth-actions", () => ({
-  sendCode: vi.fn(),
-  verifyCode: vi.fn(),
+  sendCode: vi.fn().mockResolvedValue({ ok: true }),
+  verifyCode: vi.fn().mockResolvedValue({ ok: true }),
+  flushGuestOutbox: vi.fn(),
 }));
 
 vi.mock("@/client/auth-client", () => ({ authClient: { useSession: vi.fn() } }));
 
 beforeEach(() => {
+  replace.mockClear();
   vi.mocked(authClient.useSession).mockReturnValue({
     data: null,
     isPending: false,
@@ -46,5 +49,33 @@ describe("save page", () => {
     render(await SavePage(plain));
     expect(screen.getByRole("heading", { name: SAVE_COPY.emailTitle })).toBeTruthy();
     expect(screen.getByText(SAVE_COPY.notNow)).toBeTruthy();
+  });
+
+  async function logInFrom(searchParams: Record<string, string>) {
+    render(await SavePage({ searchParams: Promise.resolve({ mode: "login", ...searchParams }) }));
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "alex@example.com" } });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Send code" }));
+      await Promise.resolve();
+    });
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText("6-digit code"), { target: { value: "481516" } });
+      await Promise.resolve();
+    });
+  }
+
+  it("replaces to /admin after a log-in with next=admin", async () => {
+    await logInFrom({ next: "admin" });
+    expect(replace).toHaveBeenCalledWith("/admin");
+  });
+
+  it("replaces to / after a log-in without next", async () => {
+    await logInFrom({});
+    expect(replace).toHaveBeenCalledWith("/");
+  });
+
+  it("replaces to / after a log-in with an unknown next", async () => {
+    await logInFrom({ next: "https://evil.example" });
+    expect(replace).toHaveBeenCalledWith("/");
   });
 });

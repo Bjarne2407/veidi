@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { authClient } from "@/client/auth-client";
@@ -11,12 +11,13 @@ import { emptyState } from "@/domain/reducer";
 import { CONTENT } from "../_learner/content";
 import { SaveEntry } from "./save-entry";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
+const replace = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }) }));
 vi.mock("@/client/use-progress", () => ({ useProgress: vi.fn() }));
 vi.mock("@/components/save-progress/auth-actions", () => ({
-  sendCode: vi.fn(),
-  verifyCode: vi.fn(),
-  flushGuestOutbox: vi.fn(),
+  sendCode: vi.fn().mockResolvedValue({ ok: true }),
+  verifyCode: vi.fn().mockResolvedValue({ ok: true }),
+  flushGuestOutbox: vi.fn().mockResolvedValue(true),
 }));
 vi.mock("@/client/auth-client", () => ({ authClient: { useSession: vi.fn() } }));
 
@@ -47,41 +48,41 @@ describe("save entry", () => {
   it("names the phrase count for a guest with two or more", () => {
     session({ isAnonymous: true });
     learned(LIVE_IDS.slice(0, 5));
-    render(<SaveEntry login={false} />);
+    render(<SaveEntry login={false} returnTo="/" />);
     expect(screen.getByText(/^Your first 5 phrases are saved on this device only/)).toBeTruthy();
   });
 
   it("ignores cards for items no longer in the content", () => {
     session({ isAnonymous: true });
     learned([...LIVE_IDS.slice(0, 2), "gone-item"]);
-    render(<SaveEntry login={false} />);
+    render(<SaveEntry login={false} returnTo="/" />);
     expect(screen.getByText(/^Your first 2 phrases/)).toBeTruthy();
   });
 
   it("does not count a card for a removed item", () => {
     session({ isAnonymous: true });
     learned([...LIVE_IDS.slice(0, 2), "d01-02"]);
-    render(<SaveEntry login={false} />);
+    render(<SaveEntry login={false} returnTo="/" />);
     expect(screen.getByText(/^Your first 2 phrases/)).toBeTruthy();
   });
 
   it.each([0, 1])("falls back to the no-count sentence for a guest with %i", (n) => {
     session({ isAnonymous: true });
     learned(LIVE_IDS.slice(0, n));
-    render(<SaveEntry login={false} />);
+    render(<SaveEntry login={false} returnTo="/" />);
     expect(screen.getByText(new RegExp(`^${NO_COUNT}`))).toBeTruthy();
   });
 
   it("renders nothing until a guest's progress has loaded", () => {
     session({ isAnonymous: true });
     learned(LIVE_IDS.slice(0, 5), false);
-    const { container } = render(<SaveEntry login={false} />);
+    const { container } = render(<SaveEntry login={false} returnTo="/" />);
     expect(container.innerHTML).toBe("");
   });
 
   it("shows no count and loads no progress in log-in mode", () => {
     session(null);
-    render(<SaveEntry login />);
+    render(<SaveEntry login returnTo="/" />);
     expect(screen.getByRole("heading", { name: "Log in" })).toBeTruthy();
     expect(useProgress).not.toHaveBeenCalled();
   });
@@ -91,20 +92,20 @@ describe("save entry", () => {
       data: null,
       isPending: true,
     } as unknown as ReturnType<typeof authClient.useSession>);
-    const { container } = render(<SaveEntry login={false} />);
+    const { container } = render(<SaveEntry login={false} returnTo="/" />);
     expect(container.innerHTML).toBe("");
   });
 
   it("shows the no-count screen and loads no progress for a signed-out visitor", () => {
     session(null);
-    render(<SaveEntry login={false} />);
+    render(<SaveEntry login={false} returnTo="/" />);
     expect(screen.getByText(new RegExp(`^${NO_COUNT}`))).toBeTruthy();
     expect(useProgress).not.toHaveBeenCalled();
   });
 
   it("shows the no-count screen and loads no progress for a saved account", () => {
     session({ isAnonymous: false });
-    render(<SaveEntry login={false} />);
+    render(<SaveEntry login={false} returnTo="/" />);
     expect(screen.getByText(new RegExp(`^${NO_COUNT}`))).toBeTruthy();
     expect(useProgress).not.toHaveBeenCalled();
   });
@@ -112,13 +113,35 @@ describe("save entry", () => {
   it("keeps the flow mounted when the session turns into a saved account", () => {
     session({ isAnonymous: true });
     learned(LIVE_IDS.slice(0, 5));
-    const { rerender } = render(<SaveEntry login={false} />);
+    const { rerender } = render(<SaveEntry login={false} returnTo="/" />);
     const field = screen.getByPlaceholderText(SAVE_COPY.emailPlaceholder);
     fireEvent.change(field, { target: { value: "a@b.ee" } });
     session({ isAnonymous: false });
-    rerender(<SaveEntry login={false} />);
+    rerender(<SaveEntry login={false} returnTo="/" />);
     expect(screen.getByPlaceholderText<HTMLInputElement>(SAVE_COPY.emailPlaceholder).value).toBe(
       "a@b.ee",
     );
+  });
+
+  describe.each([
+    ["log-in", null, true],
+    ["signed-out", null, false],
+    ["guest", { isAnonymous: true }, false],
+  ] as const)("returnTo on the %s screen", (_name, user, login) => {
+    it.each(["/", "/admin"] as const)("replaces to %s once the code is verified", async (to) => {
+      session(user);
+      learned(LIVE_IDS.slice(0, 5));
+      render(<SaveEntry login={login} returnTo={to} />);
+      fireEvent.change(screen.getByLabelText("Email"), { target: { value: "a@b.ee" } });
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Send code" }));
+        await Promise.resolve();
+      });
+      await act(async () => {
+        fireEvent.change(screen.getByLabelText("6-digit code"), { target: { value: "481516" } });
+        await Promise.resolve();
+      });
+      expect(replace).toHaveBeenCalledWith(to);
+    });
   });
 });

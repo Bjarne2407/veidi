@@ -8,6 +8,6 @@ import { adminPageAccess } from "@/server/admin/guard";
 
 export async function requireAdminPage(): Promise<void> {
   const access = await adminPageAccess(await headers());
-  if (access === "login") redirect("/save?mode=login");
+  if (access === "login") redirect("/save?mode=login&next=admin");
   if (access === "not_found") notFound();
 }
