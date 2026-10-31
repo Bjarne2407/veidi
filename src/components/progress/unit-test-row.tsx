@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { testLine } from "@/components/progress/progress-copy";
 import type { UnitTestView } from "@/components/progress/progress-types";
 
@@ -22,13 +24,13 @@ export function UnitTestRow({
         <small className="text-ink-2 text-xs font-normal">{testLine(test)}</small>
       </span>
       {test.state === "offered" && test.href ? (
-        <a
+        <Link
           href={test.href}
           aria-label={`Start the unit ${String(unit)} test`}
           className="bg-brand text-brand-ink rounded-tile inline-flex min-h-11 items-center px-3.5 text-sm font-semibold no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Start
-        </a>
+        </Link>
       ) : null}
     </div>
   );

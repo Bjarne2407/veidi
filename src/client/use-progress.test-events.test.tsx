@@ -4,6 +4,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { FakeServer } from "@/client/__fixtures__/fake-server";
+import { clearProgressStore } from "@/client/progress-store";
 import { type EventQueue, openQueue } from "@/client/queue";
 import { useProgress } from "@/client/use-progress";
 import { eventSchema } from "@/contracts/events";
@@ -18,6 +19,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  clearProgressStore();
   queue.close();
   vi.restoreAllMocks();
 });

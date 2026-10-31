@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "cn";
+import Link from "next/link";
 import { useId, useState } from "react";
 
 import { HomeIcon } from "@/components/home/home-icon";
@@ -71,13 +72,13 @@ export function UnitRow({ unit, openAtFirst }: { unit: UnitView; openAtFirst: bo
 function TestOutLink({ href, unit, beside }: { href: string; unit: number; beside: boolean }) {
   return (
     <div className={beside ? "absolute top-3 right-11" : "pr-3 pb-3 pl-16"}>
-      <a
+      <Link
         href={href}
         aria-label={`Test out of unit ${String(unit)}`}
         className="bg-brand-soft text-ink rounded-tile inline-flex min-h-11 items-center px-3.5 text-sm font-semibold no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         Test out
-      </a>
+      </Link>
     </div>
   );
 }

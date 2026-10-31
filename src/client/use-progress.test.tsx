@@ -4,6 +4,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { FakeServer } from "@/client/__fixtures__/fake-server";
+import { clearProgressStore } from "@/client/progress-store";
 import { type EventQueue, openQueue, queueFor } from "@/client/queue";
 import { useProgress, type UseProgressOptions } from "@/client/use-progress";
 import { eventSchema, type ProgressEvent } from "@/contracts/events";
@@ -25,6 +26,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  clearProgressStore();
   queues.splice(0).forEach((q) => {
     q.close();
   });
@@ -191,6 +193,7 @@ describe("useProgress offline then online", () => {
       expect(await probe.pending()).toHaveLength(6);
     });
     first.unmount();
+    clearProgressStore(); // a reload empties memory
 
     const second = mount(server, freshQueue());
     await waitFor(() => {
@@ -208,6 +211,7 @@ describe("useProgress offline then online", () => {
     });
     expect(server.events.filter((e) => e.kind === "answer")).toHaveLength(5);
     second.unmount();
+    clearProgressStore();
 
     const third = mount(server, freshQueue());
     await waitFor(() => {

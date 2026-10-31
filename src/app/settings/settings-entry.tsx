@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { authClient } from "@/client/auth-client";
 import { clearLocalData, prepareLogOut, strictJson } from "@/client/local-data";
+import { clearProgressStore } from "@/client/progress-store";
 import { useDeviceSettings } from "@/client/use-device-settings";
 import { LOG_OUT_COPY } from "@/components/save-progress/copy";
 import { DeleteAccountDialog } from "@/components/save-progress/delete-account-dialog";
@@ -100,6 +101,8 @@ let clearedOnce = false;
 async function clearAndReload(userId: string): Promise<void> {
   if (clearedOnce) return;
   clearedOnce = true;
+  // The reload would forget it too; stopped first so its engine never posts for a user who left.
+  clearProgressStore();
   const result = await clearLocalData(userId);
   if (!result.rowsCleared) await within(result.deleteDone, DELETE_WAIT_MS);
   window.location.replace("/");
