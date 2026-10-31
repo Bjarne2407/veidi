@@ -5,23 +5,26 @@ allowBuilds:
   unrs-resolver: false
   workerd: true
 minimumReleaseAgeExclude:
-  - "@next/env@16.3.8"
-  - "@next/eslint-plugin-next@16.3.7"
-  - "@next/swc-darwin-arm64@16.3.8"
-  - "@next/swc-darwin-x64@16.3.8"
-  - "@next/swc-linux-arm64-gnu@16.3.8"
-  - "@next/swc-linux-arm64-musl@16.3.8"
-  - "@next/swc-linux-x64-gnu@16.3.8"
-  - "@next/swc-linux-x64-musl@16.3.8"
-  - "@next/swc-win32-arm64-msvc@16.3.8"
-  - "@next/swc-win32-x64-msvc@16.3.8"
-  - eslint-config-next@16.3.8
-  - next@16.3.8
-  - "@better-auth/core@1.7.7"
-  - "@better-auth/drizzle-adapter@1.7.7"
-  - "@better-auth/kysely-adapter@1.7.7"
-  - "@better-auth/memory-adapter@1.7.7"
-  - "@better-auth/mongo-adapter@1.7.7"
-  - "@better-auth/prisma-adapter@1.7.7"
-  - "@better-auth/telemetry@1.7.7"
-  - better-auth@1.7.7
+  - "@next/env@16.4.3"
+  - "@next/eslint-plugin-next@16.4.3"
+  - "@next/swc-darwin-arm64@16.4.3"
+  - "@next/swc-darwin-x64@16.4.3"
+  - "@next/swc-linux-arm64-gnu@16.4.3"
+  - "@next/swc-linux-arm64-musl@16.4.3"
+  - "@next/swc-linux-x64-gnu@16.4.3"
+  - "@next/swc-linux-x64-musl@16.4.3"
+  - "@next/swc-win32-arm64-msvc@16.4.3"
+  - "@next/swc-win32-x64-msvc@16.4.3"
+  - eslint-config-next@16.4.3
+  - next@16.4.3
+  - "@better-auth/core@1.7.14"
+  - "@better-auth/drizzle-adapter@1.7.14"
+  - "@better-auth/kysely-adapter@1.7.14"
+  - "@better-auth/memory-adapter@1.7.14"
+  - "@better-auth/mongo-adapter@1.7.14"
+  - "@better-auth/prisma-adapter@1.7.14"
+  - "@better-auth/telemetry@1.7.14"
+  - better-auth@1.7.14
+overrides:
+  # @node-minify/core 9.0.2 (latest 9.x, via @opennextjs/aws) pins glob 10.3.3: GHSA-5j98-mcp5-4vw2
+  "glob@>=10.2.0 <10.5.0": "^10.5.0"
