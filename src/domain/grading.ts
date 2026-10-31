@@ -82,20 +82,68 @@ function slackFor(target: string, item: Item, mode: AnswerMode): number {
   return target.length >= 4 ? 1 : 0;
 }
 
+// Short and long personal pronoun forms are the same word (P20). Each long
+// form maps to its short one; other case forms (mind, mul) stay as they are.
+const PRONOUN: Readonly<Record<string, string>> = {
+  mina: "ma",
+  sina: "sa",
+  tema: "ta",
+  meie: "me",
+  teie: "te",
+  nemad: "nad",
+  minu: "mu",
+  sinu: "su",
+};
+
+// A normalised string with every pronoun in its short form.
+function shortPronouns(s: string): string {
+  return s
+    .split(" ")
+    .map((w) => PRONOUN[w] ?? w)
+    .join(" ");
+}
+
+// The smaller of the plain distance and the distance with pronouns folded, so
+// folding only ever forgives: a typo in "mina" stays one edit from "mina".
+function distance(a: string, t: string): number {
+  return Math.min(levenshtein(a, t), levenshtein(shortPronouns(a), shortPronouns(t)));
+}
+
+// The accented letters folded to their plain ones (P20).
+const ACCENTS: Readonly<Record<string, string>> = {
+  õ: "o",
+  ä: "a",
+  ö: "o",
+  ü: "u",
+  š: "s",
+  ž: "z",
+};
+
+// A normalised string with pronouns short and accents folded.
+function folded(s: string): string {
+  return shortPronouns(s).replace(/[õäöüšž]/g, (c) => ACCENTS[c] ?? c);
+}
+
 export function grade(answer: string, item: Item, mode: AnswerMode): AnswerResult {
   const a = norm(answer);
   if (a === "") return "wrong";
   let best = Infinity;
   let target = "";
+  // Slack is read from the target as written, so folding a pronoun never
+  // moves a phrase across a length threshold.
   for (const t of answersFor(item, mode).map(norm)) {
-    const d = levenshtein(a, t);
+    const d = distance(a, t);
     if (d < best) {
       best = d;
       target = t;
     }
   }
   if (best === 0) return "ok";
-  return best <= slackFor(target, item, mode) ? "almost" : "wrong";
+  if (best <= slackFor(target, item, mode)) return "almost";
+  // A miss only in the accents is almost in every mode, but never on a strict
+  // item.
+  const accentOnly = answersFor(item, mode).some((t) => folded(norm(t)) === folded(a));
+  return accentOnly && item.strict !== true ? "almost" : "wrong";
 }
 
 // Answer time per character, the number the speed window keeps.
