@@ -16,6 +16,8 @@ export interface SaveProgressWithAuthProps {
   login?: boolean;
   /** Phrases learned so far; the sub-line names them when given. */
   phraseCount?: number | undefined;
+  /** Where to go once the code is verified; home unless the page says otherwise. */
+  returnTo?: "/" | "/admin";
 }
 
 /** The save-progress flow on the real Better Auth client. */
@@ -23,6 +25,7 @@ export function SaveProgressWithAuth({
   gateTitle,
   login: startInLogin = false,
   phraseCount,
+  returnTo = "/",
 }: SaveProgressWithAuthProps = {}) {
   const router = useRouter();
   // The same email-code flow serves new and existing accounts; only the words change.
@@ -45,7 +48,7 @@ export function SaveProgressWithAuth({
       verifyCode={verifyAndLink}
       onSaved={() => {
         // Replace, so Back from home does not land on a used code.
-        router.replace("/");
+        router.replace(returnTo);
       }}
       phraseCount={phraseCount}
       notNowHref="/"

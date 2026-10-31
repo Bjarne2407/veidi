@@ -7,7 +7,7 @@ import { expect } from "vitest";
 
 import { ADMIN_ID, guestCookie, HOUR, userWithCookie } from "@/server/admin/test-helpers";
 
-export const REDIRECT_TO_LOGIN = "NEXT_REDIRECT /save?mode=login";
+export const REDIRECT_TO_LOGIN = "NEXT_REDIRECT /save?mode=login&next=admin";
 export const NOT_FOUND = "NEXT_NOT_FOUND";
 
 // The cookie header of the caller the next page render sees.

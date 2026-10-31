@@ -125,4 +125,15 @@ describe("SaveProgressWithAuth", () => {
     expect(flushGuestOutbox).not.toHaveBeenCalled();
     expect(verifyCode).toHaveBeenCalled();
   });
+
+  it("replaces to the given returnTo after the code is verified", async () => {
+    render(<SaveProgressWithAuth login returnTo="/admin" />);
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "alex@example.com" } });
+    await settled(() => {
+      fireEvent.click(screen.getByRole("button", { name: "Send code" }));
+    });
+    await typeCode("481516");
+    expect(replace).toHaveBeenCalledWith("/admin");
+    expect(replace).not.toHaveBeenCalledWith("/");
+  });
 });
