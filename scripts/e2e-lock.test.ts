@@ -79,6 +79,8 @@ const writeStub = (name: string, source: string) => {
 const initRepo = (where: string) => {
   mkdirSync(where, { recursive: true });
   git(where, "init", "-q");
+  // e2e.sh reads HEAD for its build key.
+  git(where, "commit", "-q", "--allow-empty", "-m", "init");
 };
 
 beforeEach(() => {

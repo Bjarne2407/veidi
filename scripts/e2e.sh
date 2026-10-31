@@ -18,6 +18,9 @@
 # Only the wrapper that made the lock removes it, also when it ends on a signal, and only after
 # its Playwright child and the web server under it have ended.
 # Port: E2E_PORT is 8800 + (cksum of the worktree's top-level path modulo 400), so 8800 to 9199.
+# Build: ci-local.sh leaves .open-next/build-key after a green build. When the tree is clean and
+# that key still matches (same commit, NEXT_PUBLIC_COMMIT and env files), E2E_REUSE_BUILD=1 tells
+# playwright.config.ts to skip its own build. Otherwise the web server builds as before.
 # Usage: e2e.sh [playwright arguments]
 set -euo pipefail
 
@@ -61,6 +64,20 @@ end_child() {
   done
   # shellcheck disable=SC2086
   kill -KILL $tree 2>/dev/null || true
+}
+
+# Names the sources of a build: the commit, NEXT_PUBLIC_COMMIT and the env files OpenNext bundles.
+# Prints nothing and fails when the tree has uncommitted changes. The same function is in
+# scripts/e2e.sh and scripts/ci-local.sh; the two must stay identical (scripts/e2e.test.ts checks).
+build_key() {
+  [ -z "$(git status --porcelain)" ] || return 1
+  local f sum
+  sum=$(
+    for f in .env* .dev.vars; do
+      if [ -f "$f" ]; then cat "$f"; fi
+    done | shasum -a 256
+  )
+  echo "$(git rev-parse HEAD) ${NEXT_PUBLIC_COMMIT:-} ${sum%% *}"
 }
 
 cleanup() {
@@ -171,6 +188,18 @@ done
 
 E2E_PORT=$((8800 + $(printf '%s' "$top" | cksum | cut -d' ' -f1) % 400))
 export E2E_PORT
+
+# Same default as ci-local.sh, so a reused build and a fresh one carry the same commit value.
+NEXT_PUBLIC_COMMIT="${NEXT_PUBLIC_COMMIT:-$(git rev-parse HEAD)}"
+export NEXT_PUBLIC_COMMIT
+key=$(cd "$top" && build_key) || key=""
+if [ -n "$key" ] && [ -f "$top/.open-next/build-key" ] && [ "$key" = "$(cat "$top/.open-next/build-key")" ]; then
+  export E2E_REUSE_BUILD=1
+  echo "e2e: reusing the build of $(git rev-parse --short HEAD)"
+else
+  unset E2E_REUSE_BUILD
+  echo "e2e: building"
+fi
 
 pnpm exec playwright test "$@" &
 child=$!

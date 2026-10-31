@@ -24,6 +24,7 @@ const stubSource = `#!/bin/bash
 printf '%s\\n' "$@" > "$STUB_DIR/args-$STUB_ID"
 printf '%s' "$E2E_PORT" > "$STUB_DIR/port-$STUB_ID"
 printf '%s' "$$" > "$STUB_DIR/pid-$STUB_ID"
+printf '%s' "\${E2E_REUSE_BUILD:-}" > "$STUB_DIR/reuse-$STUB_ID"
 if [ -n "\${STUB_SERVER:-}" ]; then
   perl -e '$SIG{INT} = "DEFAULT"; setpgrp(0, 0); exec "sleep", "60"' &
   printf '%s' "$!" > "$STUB_DIR/server-$STUB_ID"
@@ -77,6 +78,10 @@ beforeEach(() => {
   repo = path.join(dir, "repo");
   mkdirSync(repo);
   git(repo, "init", "-q");
+  // A commit for build_key; .open-next and the local env files are ignored as in the real repository.
+  writeFileSync(path.join(repo, ".gitignore"), ".open-next\n.env.development.local\n.dev.vars\n");
+  git(repo, "add", ".");
+  git(repo, "commit", "-q", "-m", "init");
   stubDir = path.join(dir, "stub");
   mkdirSync(path.join(stubDir, "bin"), { recursive: true });
   writeStub("pnpm", stubSource);
@@ -268,5 +273,68 @@ describe("e2e.sh", { timeout: 30_000 }, () => {
       "a b",
       "",
     ]);
+  });
+
+  describe("build reuse", () => {
+    // The build_key function as the script defines it, run in the temp repository.
+    const keyFn = (file: string) =>
+      /^build_key\(\) \{\n[\s\S]*?\n\}$/m.exec(readFileSync(file, "utf8"))?.[0] ?? "";
+    const buildKey = () =>
+      spawnSync("bash", ["-c", `${keyFn(script)}\nbuild_key`], {
+        cwd: repo,
+        encoding: "utf8",
+        env: {
+          NODE_ENV: "test",
+          PATH: `${gitDir}:/usr/bin:/bin`,
+          NEXT_PUBLIC_COMMIT: git(repo, "rev-parse", "HEAD"),
+        },
+      }).stdout.trim();
+    const commit = (file = "f") => {
+      writeFileSync(path.join(repo, file), String(Math.random()));
+      git(repo, "add", "-f", file);
+      git(repo, "commit", "-q", "-m", "x");
+    };
+    const withKey = () => {
+      mkdirSync(path.join(repo, ".open-next"));
+      writeFileSync(path.join(repo, ".open-next", "build-key"), `${buildKey()}\n`);
+    };
+    const reuse = async () => {
+      expect((await start().done).code).toBe(0);
+      return readFileSync(stubFile("reuse-a"), "utf8");
+    };
+
+    it("reuses the build when the tree is clean and the build key matches", async () => {
+      withKey();
+      expect(await reuse()).toBe("1");
+    });
+
+    it("builds when a commit made the key stale", async () => {
+      withKey();
+      commit();
+      expect(await reuse()).toBe("");
+    });
+
+    // Ignored and never committed: HEAD and the tree stay put, so only the content hash can stale the key.
+    it.each([".env.development.local", ".dev.vars"])("builds when %s changed", async (name) => {
+      writeFileSync(path.join(repo, name), "A=1\n");
+      withKey();
+      writeFileSync(path.join(repo, name), "A=2\n");
+      expect(await reuse()).toBe("");
+    });
+
+    it("builds when the tree is dirty", async () => {
+      withKey();
+      writeFileSync(path.join(repo, "f"), "changed");
+      expect(await reuse()).toBe("");
+    });
+
+    it("builds when there is no build key", async () => {
+      expect(await reuse()).toBe("");
+    });
+
+    it("keeps the same build_key function in ci-local.sh and e2e.sh", () => {
+      expect(keyFn(script)).toContain("git status --porcelain");
+      expect(keyFn(path.join(root, "scripts", "ci-local.sh"))).toBe(keyFn(script));
+    });
   });
 });

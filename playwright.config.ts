@@ -17,6 +17,10 @@ const PORT = CI ? 8799 : Number(process.env.E2E_PORT) || 8799;
 const WRAPPER_CHECK =
   CI || process.env.E2E_PORT ? "true" : `(echo "run e2e with bash scripts/e2e.sh" >&2 && exit 1)`;
 
+// scripts/e2e.sh sets this when .open-next/build-key matches the tree, so the build ci-local
+// just made is reused. The hosted job never reuses.
+const REUSE_BUILD = !CI && process.env.E2E_REUSE_BUILD === "1";
+
 // The tests truncate every table of the database they run against.
 const databaseHost = URL.canParse(process.env.DATABASE_URL ?? "")
   ? new URL(process.env.DATABASE_URL ?? "").hostname
@@ -70,14 +74,19 @@ export default defineConfig({
   // (the process env does not reach the Worker, OpenNext turns wrangler's env loading off).
   // ADMIN_USER_IDS is passed to wrangler with --var, so it is the same locally and in CI.
   // Its output goes to a file so tests can read the logged mail.
+  // With REUSE_BUILD the build step is left out and the preview serves the existing .open-next.
   webServer: {
     command: [
       WRAPPER_CHECK,
       "mkdir -p .wrangler",
       // Build output is kept apart from the preview's log and shown only when the build fails.
-      `(pnpm exec opennextjs-cloudflare build > ${BUILD_LOG} 2>&1 || (cat ${BUILD_LOG} >&2 && exit 1))`,
+      REUSE_BUILD
+        ? ""
+        : `(pnpm exec opennextjs-cloudflare build > ${BUILD_LOG} 2>&1 || (cat ${BUILD_LOG} >&2 && exit 1))`,
       `pnpm exec opennextjs-cloudflare preview --port ${PORT} --local-protocol https --var ADMIN_USER_IDS:${ADMIN_ID} > ${SERVER_LOG} 2>&1`,
-    ].join(" && "),
+    ]
+      .filter(Boolean)
+      .join(" && "),
     url: `https://localhost:${PORT}/api/health`,
     ignoreHTTPSErrors: true,
     // Never reuse a running server: it could be another worktree's build. scripts/e2e.sh gives
