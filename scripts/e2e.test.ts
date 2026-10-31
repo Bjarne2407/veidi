@@ -78,8 +78,8 @@ beforeEach(() => {
   repo = path.join(dir, "repo");
   mkdirSync(repo);
   git(repo, "init", "-q");
-  // A commit for build_key; .open-next is ignored as in the real repository.
-  writeFileSync(path.join(repo, ".gitignore"), ".open-next\n");
+  // A commit for build_key; .open-next and the local env files are ignored as in the real repository.
+  writeFileSync(path.join(repo, ".gitignore"), ".open-next\n.env.development.local\n.dev.vars\n");
   git(repo, "add", ".");
   git(repo, "commit", "-q", "-m", "init");
   stubDir = path.join(dir, "stub");
@@ -291,7 +291,7 @@ describe("e2e.sh", { timeout: 30_000 }, () => {
       }).stdout.trim();
     const commit = (file = "f") => {
       writeFileSync(path.join(repo, file), String(Math.random()));
-      git(repo, "add", "-f", ".");
+      git(repo, "add", "-f", file);
       git(repo, "commit", "-q", "-m", "x");
     };
     const withKey = () => {
@@ -314,9 +314,11 @@ describe("e2e.sh", { timeout: 30_000 }, () => {
       expect(await reuse()).toBe("");
     });
 
-    it("builds when an env file changed", async () => {
+    // Ignored and never committed: HEAD and the tree stay put, so only the content hash can stale the key.
+    it.each([".env.development.local", ".dev.vars"])("builds when %s changed", async (name) => {
+      writeFileSync(path.join(repo, name), "A=1\n");
       withKey();
-      commit(".env.test");
+      writeFileSync(path.join(repo, name), "A=2\n");
       expect(await reuse()).toBe("");
     });
 
