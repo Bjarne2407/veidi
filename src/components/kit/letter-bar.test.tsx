@@ -70,9 +70,22 @@ describe("LetterBar", () => {
     expect(notPrevented).toBe(false);
   });
 
-  it("has a key for each of õ ä ö ü", () => {
+  it("inserts š and ž at the caret", () => {
+    const input = setup("Tau", 1);
+    fireEvent.click(screen.getByRole("button", { name: "Insert š" }));
+    expect(input.value).toBe("Tšau");
+    expect(screen.getByTestId("state").textContent).toBe("Tšau");
+
+    cleanup();
+    const second = setup("oranid", 4);
+    fireEvent.click(screen.getByRole("button", { name: "Insert ž" }));
+    expect(second.value).toBe("oranžid");
+    expect(screen.getByTestId("state").textContent).toBe("oranžid");
+  });
+
+  it("has a key for each of õ ä ö ü š ž, in that order", () => {
     render(<Harness initial="" />);
     const names = screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"));
-    expect(names).toEqual(["Insert õ", "Insert ä", "Insert ö", "Insert ü"]);
+    expect(names).toEqual(["Insert õ", "Insert ä", "Insert ö", "Insert ü", "Insert š", "Insert ž"]);
   });
 });
