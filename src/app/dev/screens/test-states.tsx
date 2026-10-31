@@ -1,9 +1,11 @@
 "use client";
 
 import { ExerciseScreen } from "@/components/exercise/exercise-screen";
+import { ExerciseTopBar } from "@/components/exercise/exercise-top-bar";
 import { TypingCardDemo } from "@/components/exercise/typing-card-demo";
 import { FirstVisit } from "@/components/home/first-visit";
 import { Home } from "@/components/home/home";
+import { SyncStateContext } from "@/components/home/sync-halted-line";
 import { returningLearner } from "@/components/progress/__fixtures__/progress-fixtures";
 import { ProgressPage } from "@/components/progress/progress-page";
 import type { UnitView } from "@/components/progress/progress-types";
@@ -75,6 +77,19 @@ function progressWithTests() {
   return { ...returningLearner, units };
 }
 
+// The two screens with the sync line (the context says the server refused this session).
+function SyncHalted({ state }: { state: "home-sync-halted" | "session-sync-halted" }) {
+  return (
+    <SyncStateContext value="halted">
+      {state === "home-sync-halted" ? (
+        home(false)
+      ) : (
+        <ExerciseTopBar progress={0.46} minutes={3} onEnd={noop} onReport={noop} />
+      )}
+    </SyncStateContext>
+  );
+}
+
 /** The unit test's screens with fixture props, for the screens page's light and dark wrappers. */
 export function TestScreen({ state }: { state: TestStateId }) {
   switch (state) {
@@ -126,5 +141,7 @@ export function TestScreen({ state }: { state: TestStateId }) {
       return <ProgressPage {...progressWithTests()} />;
     case "first-visit-test-out":
       return <FirstVisit onStart={noop} onHaveProgress={noop} onTestOut={noop} />;
+    default:
+      return <SyncHalted state={state} />;
   }
 }

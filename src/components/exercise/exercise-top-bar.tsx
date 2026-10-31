@@ -1,6 +1,7 @@
 import { type Ref, useId } from "react";
 
 import { LeaveSessionSheet } from "@/components/exercise/leave-session-sheet";
+import { SyncHaltedLine } from "@/components/home/sync-halted-line";
 import { FlowerMeter } from "@/components/kit/flower-meter";
 
 interface ExerciseTopBarProps {
@@ -98,37 +99,40 @@ export function ExerciseTopBar({
   count,
 }: ExerciseTopBarProps) {
   return (
-    <div className="flex items-center gap-3 py-2 pr-3 pl-4">
-      <LeaveSessionSheet
-        minutes={minutes}
-        onEnd={onEnd}
-        {...(onStay ? { onStay } : {})}
-        {...(theme ? { theme } : {})}
-        trigger={
-          <button type="button" aria-label="End session" className={ICON_BUTTON}>
-            <svg {...ICON}>
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
-        }
-      />
-      {label ? <span className="text-ink-3 flex-none text-sm font-semibold">{label}</span> : null}
-      {count ? (
-        <CountMeter {...count} />
-      ) : (
-        <FlowerMeter progress={progress} {...(budRef ? { budRef } : {})} />
-      )}
-      {offline ? <OfflinePill /> : null}
-      <button
-        type="button"
-        aria-label="Report a mistake"
-        onClick={onReport}
-        className={ICON_BUTTON}
-      >
-        <svg {...ICON}>
-          <path d="M6 21V4h11l-2.5 4.5L17 13H6" />
-        </svg>
-      </button>
-    </div>
+    <>
+      <div className="flex items-center gap-3 py-2 pr-3 pl-4">
+        <LeaveSessionSheet
+          minutes={minutes}
+          onEnd={onEnd}
+          {...(onStay ? { onStay } : {})}
+          {...(theme ? { theme } : {})}
+          trigger={
+            <button type="button" aria-label="End session" className={ICON_BUTTON}>
+              <svg {...ICON}>
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          }
+        />
+        {label ? <span className="text-ink-3 flex-none text-sm font-semibold">{label}</span> : null}
+        {count ? (
+          <CountMeter {...count} />
+        ) : (
+          <FlowerMeter progress={progress} {...(budRef ? { budRef } : {})} />
+        )}
+        {offline ? <OfflinePill /> : null}
+        <button
+          type="button"
+          aria-label="Report a mistake"
+          onClick={onReport}
+          className={ICON_BUTTON}
+        >
+          <svg {...ICON}>
+            <path d="M6 21V4h11l-2.5 4.5L17 13H6" />
+          </svg>
+        </button>
+      </div>
+      <SyncHaltedLine />
+    </>
   );
 }

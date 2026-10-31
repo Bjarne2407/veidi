@@ -1,6 +1,7 @@
 import { Footer } from "@/components/footer/footer";
 import { HomeAppBar } from "@/components/home/home-app-bar";
 import { dueCopy, reviewLabel, testOfferedCopy, testTriedCopy } from "@/components/home/home-copy";
+import { SyncHaltedLine } from "@/components/home/sync-halted-line";
 import { WordOfTheDay, type WordOfTheDayData } from "@/components/home/word-of-the-day";
 import { Penguin } from "@/components/kit/penguin";
 import type { PenguinWord } from "@/components/kit/use-penguin-taps";
@@ -119,6 +120,7 @@ export function Home(props: HomeProps) {
         progressHref={props.progressHref}
         settingsHref={props.settingsHref}
       />
+      <SyncHaltedLine />
       <main className="mx-auto flex w-full max-w-(--w-tablet) flex-1 flex-col px-6 pb-4 md:pt-8 lg:grid lg:max-w-(--w-page) lg:grid-cols-2 lg:content-start lg:gap-6 lg:px-8 lg:pt-12 lg:pb-6">
         <section className="lg:bg-paper-2 grid justify-items-center text-center lg:rounded-lg lg:p-8">
           <Penguin
