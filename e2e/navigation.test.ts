@@ -88,25 +88,32 @@ test("moving between home, Progress and Settings draws each screen at once witho
     window.__skeletonSeen = false;
   });
 
-  const steps: { tap: Locator; heading: Locator }[] = [
+  // `reads`: the background reads each screen sends. Home and Progress refresh the progress
+  // once; Settings shows no progress and reads none.
+  const steps: { tap: Locator; heading: Locator; reads: number }[] = [
     {
       tap: page.getByRole("link", { name: "Progress" }),
       heading: page.getByRole("heading", { name: "Progress", level: 1 }),
+      reads: 1,
     },
-    { tap: page.getByRole("link", { name: "Back" }), heading: home },
+    { tap: page.getByRole("link", { name: "Back" }), heading: home, reads: 1 },
     {
       tap: page.getByRole("link", { name: "Settings" }),
       heading: page.getByRole("heading", { name: "Settings", level: 1 }),
+      reads: 0,
     },
-    { tap: page.getByRole("link", { name: "Back" }), heading: home },
+    { tap: page.getByRole("link", { name: "Back" }), heading: home, reads: 1 },
   ];
-  for (const { tap, heading } of steps) {
+  for (const step of steps) {
     reads.reset();
-    await tap.click();
-    await expect(heading).toBeVisible();
-    await expect.poll(reads.open).toBe(0);
+    await step.tap.click();
+    await expect(step.heading).toBeVisible();
+    // The screen draws from memory before its read is sent: the read waits for the outbox in
+    // IndexedDB. Wait for it here, or a slow one (WebKit) is counted in the next step.
+    await expect
+      .poll(() => ({ sent: reads.sent(), open: reads.open() }))
+      .toEqual({ sent: step.reads, open: 0 });
     test.info().annotations.push({ type: "events reads", description: String(reads.sent()) });
-    expect(reads.sent()).toBeLessThanOrEqual(1);
     expect(await page.evaluate(() => window.__veidiMarker)).toBe("home");
   }
   expect(await page.evaluate(() => window.__skeletonSeen)).toBe(false);
