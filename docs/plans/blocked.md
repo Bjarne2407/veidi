@@ -952,6 +952,7 @@ Options: A: leave all as in the PR, cost: three stiff draft lines and a dialogue
 Recommendation: B, it removes what a learner notices in the dialogue at small cost; the draft lines are odd only to a native ear and match the old card's pattern.
 State: worked around (the unit PR ships the plan's table and the writer's dialogue as written; a `fix(content): unit 11 …` PR can follow the decision)
 State: note: the fit check PR (#175) changed the u11-2, u11-3 and u11-4 grammar note examples from May to November (a #170 review note: no live card uses May), which is part of option C; the dialogue lines of B and the rest of C are untouched. (orchestrator, 2026-10-04)
+State: decided: B, the three dialogue lines (10, 13, 4) with new dialogue audio, in a content fix PR; the cards stay. (Bjarne, 2026-10-04)
 
 ## 55 unit-01 lesson 1 size · 2026-10-04 01:47
 Question: 55 unit 01: plan 55 adds two items to u01-1 ("Tere tulemast Tartusse!", "Terviseks!"), taking lesson 1 from 11 to 13 live phrases. UX8 as amended 2026-10-02 and plan 50 say "Lesson 1 keeps its 11 phrases". With 13 the groups become 4, 3, 3, 3 instead of 4, 4, 3, which breaks `e2e/lesson-intro.test.ts` (it expects "2 of 3" and 4 rows on the second group's screen; plan 55 doesn't own that file) and lengthens the first session plan 50 just shortened. "Terviseks!" also doesn't fit u01-1's situation (greeting the person at the desk by time of day); it is a toast. Which way?
@@ -959,18 +960,21 @@ Options: A: add only "Tere tulemast Tartusse!" to u01-1 (12 live, groups 4, 4, 4
 Recommendation: A, it keeps plan 50's first-lesson shape and its tests while still welcoming the learner to Tartu, and "Terviseks!" lands where students actually say it.
 State: plan paused (nothing written yet on `pr/55-unit-01`; the u01-3 swap and the dialogue cast change don't depend on this, and the unit runs as one coder session once this is decided)
 State: decided: A for u01-1 (only "Tere tulemast Tartusse!", 12 live, plan 50's groups and tests unchanged). "Terviseks!" is left out of this run; whether it goes to u07-4 stays open for Bjarne (worked around). (decided by Bjarne's 2026-10-04 rule, orchestrator)
+State: decided: "Terviseks!" goes into u01-1 after all (13 live, groups 4, 3, 3, 3); the content fix PR updates plan 50's lesson-1 tests (e2e/lesson-intro.test.ts, group-flow.test.tsx) to match. (Bjarne, 2026-10-04)
 
 ## 55 unit-12 judgement findings · 2026-10-04 01:53
 Question: 55 unit 12: the fresh validation found 2 blocking (fixed in the PR, rerun clean with 0 blocking), 1 minor (fixed) and these judgement calls (validation.md, Unit 12, "55"). (1) `c12-1-08` "Homme sõidame rongiga Tallinnasse." (unchanged) sits in u12-3, now a postcard from Tallinn, two cards after "Tervitused Tallinnast!", so the writer is in Tallinn and goes to Tallinn tomorrow; (2) `c12-3-16` "Siin on soe ja päike paistab." and u12-3 shadow line 1 (unchanged): warm sun on a Tallinn postcard in the winter break; (3) `c12-2-01` "Eile töötasin ma kodus." (unchanged) is the last work line, now in the Monday-after-the-weekend lesson; töötama is the model verb of the u12-2 grammar note; (4) the u12-3 grammar example "Ma kavatsen reisida" quotes reisima, which no live u12 card has any more. Also, as with units 4 and 7, the plan's `c12-3-22` "Ma sain emalt paki." needs a chunk note (whole-object genitive, later in the course), which "Escalate if" names; it ships with that note. `rand` now appears only in the unchanged Saaremaa dialogue line "Laupäeval olime rannas." Do any of these change the unit?
 Options: A: leave all as in the PR, cost: a Tallinn postcard that travels to Tallinn and is warm in winter, one work line; B: fix (1) and (2) only in a `fix(content): unit 12 …` PR: `c12-1-08` becomes "Homme sõidame rongiga Tartusse." (the u12-1 shadow already says it), `c12-3-16` becomes "Siin on külm, aga ilus." with its shadow line, which needs two new item ids, new audio and a rerun line; C: B plus `c12-2-01` "Eile õppisin ma kodus." and the reisima example swapped for "Ma kavatsen Riias käia", same cost plus one more id.
 Recommendation: B, the postcard contradictions are what a learner notices; the work line and the grammar example are harmless.
 State: worked around (the unit PR ships the plan's table with the chunk note on paki; a `fix(content): unit 12 …` PR can follow the decision)
+State: decided: B, c12-1-08 "Homme sõidame rongiga Tartusse." and c12-3-16 "Siin on külm, aga ilus." with its shadow line (two new ids, audio), in a content fix PR. (Bjarne, 2026-10-04)
 
 ## 51 lesson-or-review · 2026-10-04 02:20
 Question: The Progress "Needs practice" footnote still says "Spare minutes in a session go to these." (`src/components/progress/weak-skills.tsx:41`). #171 removes minutes and session budgets (P5 as amended); leftovers now run only in a review. Design lens round 1, note. What should the footnote say?
 Options: A: keep it, cost: it promises something the app no longer does; B: "Reviews bring these back." or other words from Bjarne, cost: a one-line follow-up PR; C: drop the footnote.
 Recommendation: B, a copy question, so the words are Bjarne's.
 State: worked around (#171 ships the old footnote; a one-line follow-up can follow the decision)
+State: decided: the footnote reads "Reviews bring these back.", one-line follow-up. (Bjarne, 2026-10-04)
 
 ## 60 summary-not-earned · 2026-10-04 02:40
 Question: Step 2 (the streak count line hidden at 0, as decided in "49 petal-and-time" 21:30 B) makes 3 cases of `src/app/session/session-summary-flow.test.tsx` fail: line 257 asserts `getByText("0-day streak")` after a first session under 3 minutes. Plan 60 puts `src/app/**` off limits. May plan 60 change that one assertion?
@@ -984,6 +988,7 @@ Question: Plan 55 step 2 checks that every lesson has at least one live item abo
 Options: A: leave it, the check counts the situation as the topic for these six, cost: step 2's verify stays partly red, six lessons read generic; B: a `fix(content): units 04 and 06 …` PR replaces one card in u04-1 (for example "Ta töötab kodus." becomes a study or dorm sentence with the same verb pattern, which also removes the last work cards of unit 4), u04-3 and u06-4 each, and unit 1 stays as the A1 phrase lessons it is, cost: three replaced items, their audio, a validation pass, a few review cards for beta learners; C: B plus one replaced card in each of u01-2 and u01-3 (u01-1 already has "Tere tulemast Tartusse!"), cost: two more items in the first lessons plan 50 just shaped.
 Recommendation: B, it fixes the lessons where the topic is missing for no reason, and unit 1's politeness and repair phrases are the student situation already.
 State: worked around (PR pr/55-fit-check ships the decided fixes and the step 2 output with this check open; a fix PR can follow the decision, nothing to revert)
+State: decided: A, leave it; for these six lessons the situation counts as the topic. (Bjarne, 2026-10-04)
 
 ## 57 unit-tests · 2026-10-04 03:15
 Question: Step 2 (the next unit opens after the unit test, P4 as amended 2026-10-03, P19) makes 2 cases of `src/app/_learner/home-stats.test.ts` fail ("offers both with a lesson and cards due", "offers only the lesson with nothing due, though leftovers exist"): its `unit1()` helper builds unit 1 fully introduced without a passed test, so u02-1 is now held behind unit 1's test. The file is plan 58's (open, stacked on 57's branch), off limits to 57. May plan 57 change that helper?
@@ -1005,6 +1010,7 @@ Options: A: ship as is; the 150 line was meant for cards newly due a day (127, u
 Recommendation: A, the newly-due peak is under the line, and the backlog is the sim's one batch a day, not the app.
 State: plan paused (steps 1 to 4 committed and pushed, 47fc06d; step 5 is written and left uncommitted in the 57 worktree, also .claude/review-assets/57-unit-tests/step5.patch; it is also lint-red, see the next entry)
 State: worked around (57 ships P19's test-out as written, both numbers in its PR body; the question stays open for Bjarne before the release: A or B keep it, C changes P19 and 57's numbers in a follow-up. Orchestrator, 2026-10-04, so the 10:00 goal holds)
+State: decided: B, ship as built; a follow-up plan spreads test-out cards out more (for example a wider due-date spread), its details decided later. (Bjarne, 2026-10-04)
 
 ## 57 unit-tests simulator split · 2026-10-04 03:48
 Question: Step 5 makes `scripts/simulate-learner.ts` 466 lines: `veidi/max-file-lines` (400) errors and `max-lines` (300) warns, and lint runs with --max-warnings=0. Trimming can't take out about 170 lines. The fix is moving the pure report part (longestLessonGap, isStarved, the test attempt metrics, table, inputLines, summaryRow) into a new `scripts/simulate-learner-report.ts` with its tests in a new `scripts/simulate-learner-report.test.ts`. Those paths are not in 57's Owns. May 57 add them?
@@ -1018,12 +1024,14 @@ Question: Progress's passed "Unit test" row says "Passed, {x} of 20" (mockup, P1
 Options: A: add `score` to `unitTestStateSchema` and have the reducer keep the best passing score; cost: a contract change (B2 exception, its own PR) plus plan 57's reducer; B: plan 58 gets `src/client/use-progress.ts` to expose the event log (read-only) and `progress-entry.tsx` to pass the `test` events to `progressView`, which shows the best passing score; cost about 20 lines in two files outside 58's Owns, no contract change; C: the passed row says "Passed" without "{x} of 20"; cost: a copy deviation from the approved mockup.
 Recommendation: B, the log is the source of truth (A8) and it needs no contract change.
 State: worked around (step 3 is built with the score as an optional input of the view model; until the answer the passed row shows "Passed" without the count, which is one line to change; steps 4 and plan 59's phase A go on)
+State: decided: B, Progress reads the score from the unit's last test event (no contract change), in a follow-up PR. (Bjarne, 2026-10-04)
 
 ## 57 unit-tests gate after a test-out · 2026-10-04 04:12
 Question: #176 review notes, not blocking. (1) `lessonStatus` checks only the unit directly before the next lesson: a learner partway through unit 1 who passes a test-out of unit 2 can open u03-1 while unit 1's test was never passed (plan 57's wording "the previous unit's test"; P19's intent may be "every earlier unit"). (2) A failed test-out still records its time, so it counts as a practised day for the lesson floor, while the plan says a failed test-out saves "nothing but the attempt". (3) Hardening: the reducer scores a test without checking that `asked` ids belong to `data.unit`; a hand-made event could pass a unit with another unit's ids (only that learner's own log).
 Options: A: leave all three, cost: the gaps above; B: a follow-up plan: (1) as Bjarne words the rule, (2) skip time slices in a test-out, (3) count only the unit's live items, cost: one small domain PR after the release; C: B for (3) only.
 Recommendation: B, (1) and (2) are P19 wording questions for Bjarne, (3) is cheap hardening.
 State: worked around (#176 ships as reviewed; nothing changes before Bjarne decides)
+State: decided: (1) a unit opens only when every earlier unit is passed or tested out; (2) a failed test-out's time counts as practice, as built (plan 57's wording is the thing to fix); (3) score only the unit's own live items. (1) and (3) in one follow-up PR. (Bjarne, 2026-10-04)
 
 ## 58 unit-test-screens · 2026-10-04 04:30
 Question: The build needs a few files outside plan 58's and 59's Owns, none owned by an open plan. May they stay in the PR (named in its body)? (1) New helpers split out to stay under lint's max-lines and complexity limits: `src/components/exercise/card-link.tsx`, `card-links.tsx`, `use-card-act.ts` (the link-styled buttons and the card lock), and `src/domain/planner-sound.ts` (`soundDrillFor` moved out of `planner.ts`, which was at 299 of 300 lines). (2) `src/components/exercise/listen-screen.tsx` and `quiz-question-screen.tsx`, the listening quiz's own screens, to show "Can't listen now" there. (3) `src/domain/stats.ts`: drop the `EARLY_UNITS` export, unused since Progress says "Opens after the unit {n} test" (knip fails on it in the gate). (4) `src/app/session/shadow-lines.ts` is not touched: shadowing is skipped at its call site in `session-end.tsx` (owned) when listening is off.
@@ -1038,3 +1046,27 @@ Options: A: one line in `phrase-group-gate.ts`, `groupToShow` returns null in a 
 Recommendation: A, the smallest fix where the rule lives.
 State: worked around (built as A on pr/58-unit-test-screens; one line plus a test, easy to revert; step 5's e2e green with it)
 State: decided by the orchestrator: A. No open plan owns phrase-group-gate.ts; the smallest fix where the rule lives, with a test. (orchestrator, 2026-10-04)
+
+## 58 unit-test-screens stale test link · 2026-10-04 09:00
+Question: A unit test link opened when that test is no longer offered (passed already, or failed today) still shows the test intro (#177 round 1 note, left open by the lead as a product and copy call). What should happen?
+Options: A: go to home, which shows what is on offer now, no new copy; B: the intro says the test isn't open and offers Home, new copy.
+Recommendation: A.
+State: decided: A, go to home. (Bjarne, 2026-10-04)
+
+## 57 unit-tests test-out on a started unit · 2026-10-04 09:30
+Question: Bjarne, testing locally: Progress offers "Test out" on every upcoming unit but not on the unit in progress, so a learner halfway through unit 1 can't test out of it (plan 57 and P19: test-out only on a unit not started). Should test-out also work on the unit in progress?
+Options: A: test-out on any unit not passed, the started one included; B: keep it to units not started.
+Recommendation: A.
+State: decided: A, in plan 61; P19 amended 2026-10-04. (Bjarne, 2026-10-04)
+
+## 61 unit-test-follow-ups Test out on the active row · 2026-10-04 11:28
+Question: #185 round 1 design note: on Progress the active unit's row now has "Test out" beside the 0% figure and the chevron, so the unit name ("Who I am and who you are") wraps to four lines and the chevron sits left of the button. Plan 58's mockup shows Test out only on locked rows. Where does it go on the active row?
+Options: A: on the active row, Test out sits on its own line under the unit's subtitle; the name and chevron keep their places. B: leave it as built.
+Recommendation: A, the name stays readable at 375 px.
+State: decided: A, in 61's fix round on #185. (Bjarne, 2026-10-04)
+
+## review-2026-10-31 decisions · 2026-10-31 11:30
+Question: A read-only review of the app on 2026-10-31 (security, UX, code health, launch readiness, learning engine, loading) left these to Bjarne. The public launch is postponed; what is built next? B1: the load check ignores today's overdue cards (`src/domain/stats.ts:193`, `forecast.slice(1)`), so home offers new lessons with 100 to 200 reviews overdue. B2 (D1): a typo is rated Hard, and with these FSRS weights difficulty never comes back down. B3 (D2): short and long pronoun forms are graded as typos or wrong. D3: an accent-only miss is wrong in a short gap fill and a typo in a whole phrase. B4 (D5): the test-out spread decided on 2026-10-04 ("57 unit-tests test-out review peak", B) is not built. B5: the letter bar has no š and ž. B6 (D6): nothing shows when sync halts. B7: the local gate builds the app three times.
+Options: per item, build it now or leave it.
+Recommendation: build A1 to A3 and B1 to B7.
+State: decided: build the dependency bump (plan 65), the admin log-in return (66), fast navigation (67), pronoun forms and accent-only misses (68, D2 A, D3 A, P20), š ž and the sync line (69, D6 A: "Not saved. Log in again to keep your progress." with "Log in"), and the gate speed-up (70). Left as they are: B1 the load check (D4), B2 a typo stays Hard (D1 C), B4 test-out cards keep their single first due date for now (D5; this replaces the 2026-10-04 follow-up). Plan files are the issues; no GitHub issues (D8). Public launch postponed; the launch items of the review wait for it. (Bjarne, 2026-10-31)

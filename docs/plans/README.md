@@ -9,7 +9,7 @@ dependency order; a worker reads exactly one of them.
 |---|---|
 | `docs/plans/kickoff.md` | How to start an orchestrator run |
 | `docs/standards.md` | Every decided standard; 00 turns it into rules and lint |
-| `00`–`64`, `C-content.md` | One plan per PR |
+| `00`–`70`, `C-content.md` | One plan per PR |
 | `docs/plans/blocked.md` | Questions a run couldn't decide, and Bjarne's answers |
 | `docs/plans/runs/` | Run logs, handovers, retros and start prompts |
 
@@ -160,6 +160,12 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 62 | [content-follow-ups](62-content-follow-ups.md) | 55 | content |
 | 63 | [ci-lint-memory](63-ci-lint-memory.md) | nothing (Bjarne, 2026-10-04: the release check failed in eslint) | harness |
 | 64 | [whole-phrase-to-graduate](64-whole-phrase-to-graduate.md) | nothing (Bjarne, 2026-10-05: new cards graduate only after the whole phrase) | domain |
+| 65 | [deps-bump](65-deps-bump.md) | nothing (Bjarne, 2026-10-31: first, then a release) | server |
+| 66 | [admin-login-return](66-admin-login-return.md) | 65 | app |
+| 67 | [fast-navigation](67-fast-navigation.md) | 65 | client + ui |
+| 68 | [grading-forms](68-grading-forms.md) | 65 | domain |
+| 69 | [letters-and-sync-line](69-letters-and-sync-line.md) | 67 | ui |
+| 70 | [gate-speed](70-gate-speed.md) | 66, 67, 68, 69 | harness |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan
