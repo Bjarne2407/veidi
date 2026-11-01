@@ -166,6 +166,7 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 68 | [grading-forms](68-grading-forms.md) | 65 | domain |
 | 69 | [letters-and-sync-line](69-letters-and-sync-line.md) | 67 | ui |
 | 70 | [gate-speed](70-gate-speed.md) | 66, 67, 68, 69 | harness |
+| 71 | [home-sheet-closes](71-home-sheet-closes.md) | 67, 69 (Bjarne, 2026-11-01: fix before the release) | client |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan
