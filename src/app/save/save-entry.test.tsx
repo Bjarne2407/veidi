@@ -16,7 +16,20 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }) }));
 vi.mock("@/client/use-progress", () => ({ useProgress: vi.fn() }));
 vi.mock("@/components/save-progress/auth-actions", () => ({
   sendCode: vi.fn().mockResolvedValue({ ok: true }),
-  verifyCode: vi.fn().mockResolvedValue({ ok: true }),
+  // A sign-in makes Better Auth ask for the session again, which then names the new one.
+  verifyCode: vi.fn(async () => {
+    const { authClient } = await import("@/client/auth-client");
+    vi.mocked(authClient.useSession).mockReturnValue({
+      data: {
+        user: { id: "account-1", isAnonymous: false },
+        session: { id: "session-2" },
+      },
+      error: null,
+      isPending: false,
+      isRefetching: false,
+    } as unknown as ReturnType<typeof authClient.useSession>);
+    return { ok: true };
+  }),
   flushGuestOutbox: vi.fn().mockResolvedValue(true),
 }));
 vi.mock("@/client/auth-client", () => ({ authClient: { useSession: vi.fn() } }));
@@ -28,7 +41,7 @@ const NO_COUNT = "Your progress is saved on this device only.";
 
 function session(user: { isAnonymous: boolean } | null) {
   vi.mocked(authClient.useSession).mockReturnValue({
-    data: user && { user: { id: "u1", ...user } },
+    data: user && { user: { id: "u1", ...user }, session: { id: "session-1" } },
     isPending: false,
   } as unknown as ReturnType<typeof authClient.useSession>);
 }

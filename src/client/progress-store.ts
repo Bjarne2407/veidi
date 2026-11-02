@@ -52,6 +52,8 @@ interface Entry {
   sync: Sync;
   loading: Promise<void> | undefined;
   disposed: boolean;
+  /** Set by stopProgressSync: the next use starts a new engine. */
+  stopped: boolean;
   onOnline: () => void;
   unsubscribe: () => void;
 }
@@ -156,15 +158,27 @@ function attach(entry: Entry): void {
   void entry.sync.flush();
 }
 
-// A halted engine is final, so a new screen gets a new one: before the store,
-// every screen was a page load, and a learner who signs in again syncs again.
-function restartIfHalted(entry: Entry): void {
-  if (entry.snapshot.status.state !== "halted") return;
+// Replaces the entry's engine with a new, started one.
+function restart(entry: Entry): void {
   entry.unsubscribe();
   entry.sync.stop();
   entry.sync = newSync(entry.userId, entry.options);
   update(entry, { status: entry.sync.status() });
   attach(entry);
+}
+
+// A halted engine is final, so a new screen gets a new one: before the store,
+// every screen was a page load, and a learner who signs in again syncs again.
+function restartIfHalted(entry: Entry): void {
+  if (entry.snapshot.status.state === "halted") restart(entry);
+}
+
+// A stopped entry is used again when the save did not happen: sync as before.
+function resumeIfStopped(entry: Entry): void {
+  if (!entry.stopped) return;
+  entry.stopped = false;
+  if (!entry.snapshot.isServerLoaded) entry.target?.addEventListener("online", entry.onOnline);
+  restart(entry);
 }
 
 function create(userId: string, content: Content, options: ProgressStoreOptions): Entry {
@@ -179,6 +193,7 @@ function create(userId: string, content: Content, options: ProgressStoreOptions)
     sync: newSync(userId, options),
     loading: undefined,
     disposed: false,
+    stopped: false,
     onOnline: () => void load(entry, true),
     unsubscribe: () => undefined,
   };
@@ -195,7 +210,10 @@ const held = (userId: string, content: Content): Entry | undefined =>
 // and mounts the next, and a stop would abort an in-flight POST.
 function ensure(userId: string, content: Content, options: ProgressStoreOptions): Entry {
   const entry = held(userId, content);
-  if (entry) return entry;
+  if (entry) {
+    resumeIfStopped(entry);
+    return entry;
+  }
   if (current) dispose(current);
   current = create(userId, content, options);
   return current;
@@ -247,6 +265,20 @@ export function recordEvent(
     });
   entry.sync.notify(event);
   return event;
+}
+
+/**
+ * Stops the sync engine, aborting a request in flight, and keeps the progress
+ * shown. For the save screen: a guest request answered after the guest became
+ * an account would expire the account's new cookie. The events stay in the
+ * outbox, and the next use of the same user starts a new engine.
+ */
+export function stopProgressSync(): void {
+  if (!current || current.stopped) return;
+  current.stopped = true;
+  current.target?.removeEventListener("online", current.onOnline);
+  current.unsubscribe();
+  current.sync.stop();
 }
 
 /** Stops the sync engine and forgets everything: for log-out, account deletion and tests. */
