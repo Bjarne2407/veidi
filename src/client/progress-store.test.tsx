@@ -4,7 +4,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { FakeServer } from "@/client/__fixtures__/fake-server";
-import { clearProgressStore } from "@/client/progress-store";
+import { clearProgressStore, stopProgressSync } from "@/client/progress-store";
 import { type EventQueue, openQueue } from "@/client/queue";
 import { type UseProgress, useProgress } from "@/client/use-progress";
 import { AT, CONTENT, lessonEvent } from "@/domain/__fixtures__/reducer-content";
@@ -215,5 +215,101 @@ describe("progress store across screens", () => {
       expect(next.result.current.status).toEqual({ state: "idle", pending: 0 });
     });
     expect(await queue.pending()).toEqual([]);
+  });
+});
+
+describe("stopping the sync for a save", () => {
+  // A server whose POSTs hang until released, so one can be caught in flight.
+  function holdingServer() {
+    const server = new FakeServer();
+    const posts: AbortSignal[] = [];
+    let hold = true;
+    const fetchFn: typeof fetch = (input, init) => {
+      if (init?.method !== "POST") return server.fetch(input, init);
+      const { signal } = init;
+      if (signal) posts.push(signal);
+      if (!hold) return server.fetch(input, init);
+      return new Promise((_resolve, reject) => {
+        signal?.addEventListener("abort", () => {
+          reject(new DOMException("aborted", "AbortError"));
+        });
+      });
+    };
+    const release = () => {
+      hold = false;
+    };
+    return { server, posts, fetchFn, release };
+  }
+
+  it("aborts the request in flight, sends nothing more and keeps the progress shown", async () => {
+    const { server, posts, fetchFn, release } = holdingServer();
+    const screen = mountScreen(fetchFn);
+    await loaded(screen);
+    let event: unknown;
+    act(() => {
+      event = screen.result.current.record({ kind: "lesson", ref: "u01-1", data: {} });
+    });
+    await waitFor(() => {
+      expect(posts).toHaveLength(1);
+    });
+    const before = screen.result.current;
+
+    act(() => {
+      stopProgressSync();
+    });
+    expect(posts[0]?.aborted).toBe(true);
+    release();
+    act(() => {
+      screen.target.dispatchEvent(new Event("online"));
+    });
+    await settle();
+    expect(posts).toHaveLength(1);
+    expect(server.events).toEqual([]);
+    expect(screen.result.current.state).toBe(before.state);
+    expect(screen.result.current.isLoaded).toBe(true);
+    expect(await queue.pending()).toEqual([event]);
+  });
+
+  it("syncs again on the next screen for the same user", async () => {
+    const { server, posts, fetchFn, release } = holdingServer();
+    const first = mountScreen(fetchFn);
+    await loaded(first);
+    let event: unknown;
+    act(() => {
+      event = first.result.current.record({ kind: "lesson", ref: "u01-1", data: {} });
+    });
+    await waitFor(() => {
+      expect(posts).toHaveLength(1);
+    });
+    act(() => {
+      stopProgressSync();
+    });
+    first.unmount();
+
+    release();
+    const next = mountScreen(fetchFn);
+    await waitFor(() => {
+      expect(server.events).toEqual([event]);
+      expect(next.result.current.status).toEqual({ state: "idle", pending: 0 });
+    });
+    expect(await queue.pending()).toEqual([]);
+  });
+
+  it("syncs an answer recorded after the stop on the same screen", async () => {
+    const { server, posts, fetchFn, release } = holdingServer();
+    const screen = mountScreen(fetchFn);
+    await loaded(screen);
+    act(() => {
+      stopProgressSync();
+    });
+    release();
+    let event: unknown;
+    act(() => {
+      event = screen.result.current.record({ kind: "lesson", ref: "u01-1", data: {} });
+    });
+    await waitFor(() => {
+      expect(server.events).toEqual([event]);
+    });
+    expect(posts.length).toBeGreaterThan(0);
   });
 });

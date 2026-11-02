@@ -11,7 +11,20 @@ const replace = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }) }));
 vi.mock("@/components/save-progress/auth-actions", () => ({
   sendCode: vi.fn().mockResolvedValue({ ok: true }),
-  verifyCode: vi.fn().mockResolvedValue({ ok: true }),
+  // A sign-in makes Better Auth ask for the session again, which then names the new one.
+  verifyCode: vi.fn(async () => {
+    const { authClient } = await import("@/client/auth-client");
+    vi.mocked(authClient.useSession).mockReturnValue({
+      data: {
+        user: { id: "account-1", isAnonymous: false },
+        session: { id: "session-2" },
+      },
+      error: null,
+      isPending: false,
+      isRefetching: false,
+    } as unknown as ReturnType<typeof authClient.useSession>);
+    return { ok: true };
+  }),
   flushGuestOutbox: vi.fn(),
 }));
 

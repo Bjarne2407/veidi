@@ -30,7 +30,7 @@ const anonymous = vi.mocked(authClient.signIn.anonymous);
 
 function session(user: { isAnonymous: boolean } | null) {
   useSession.mockReturnValue({
-    data: user && { user: { id: "u1", ...user } },
+    data: user && { user: { id: "u1", ...user }, session: { id: "session-1" } },
     isPending: false,
   } as unknown as ReturnType<typeof authClient.useSession>);
 }
