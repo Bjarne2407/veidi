@@ -23,6 +23,13 @@ for arg in "$@"; do
   esac
 done
 
+# The confirmation is typed. Without a terminal on stdin the read would fail
+# only after the checks and the wait for the hosted run.
+if [ "$yes" != 1 ] && [ ! -t 0 ]; then
+  echo "Not released: run this in a real terminal." >&2
+  exit 1
+fi
+
 git fetch --quiet origin main production
 sha=$(git rev-parse --verify --quiet "$ref^{commit}") || {
   echo "Not released: $ref is not a commit." >&2
