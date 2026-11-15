@@ -124,8 +124,8 @@ const answers = (...list: CheckRun[][]) => {
   });
   writeFileSync(path.join(fix, "last"), String(list.length));
 };
-const release = (env: Record<string, string> = {}, commit?: string) => {
-  const r = spawnSync("bash", [script, "--yes", ...(commit ? [commit] : [])], {
+const release = (env: Record<string, string> = {}, commit?: string, flags = ["--yes"]) => {
+  const r = spawnSync("bash", [script, ...flags, ...(commit ? [commit] : [])], {
     cwd: clone,
     encoding: "utf8",
     env: {
@@ -163,6 +163,15 @@ describe("release.sh hosted run", { timeout: 30_000 }, () => {
     expect(r.tagsAtDispatch).toBeNull();
     expect(production()).toBe(commits[2]);
     expect(r.curl).toEqual([]);
+  });
+
+  it("refuses at the start without --yes when stdin is not a terminal", () => {
+    answers(green(1, 2));
+    const r = release({}, undefined, []);
+    expect(r.code).toBe(1);
+    expect(r.stderr).toContain("Not released: run this in a real terminal.");
+    expect(r.reads).toBe(0);
+    expect(production()).toBe(commits[0]);
   });
 
   it.each([
