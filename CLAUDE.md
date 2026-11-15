@@ -41,6 +41,8 @@ scripts/release.sh [commit]      # the only way production moves (A16)
 - Every step has a verify. Show its output; "should work" is not evidence.
 - Conventional commits, scope from `commitlint.config.mjs`. Never
   `--no-verify`, never push to `main`.
+- herdr: always pass an explicit workspace (`--workspace <id>`, the one
+  `herdr workspace list` labels `veidi`), never the focused one.
 - Next.js 16 changed APIs: read `node_modules/next/dist/docs/` before
   writing Next code, not what you remember.
 
