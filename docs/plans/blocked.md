@@ -1082,3 +1082,15 @@ Question: The e2e test "moving between home, Progress and Settings draws each sc
 Options: a) a test-only second PR under plan 67 (pr/67-navigation-flake) before 70 starts; b) leave it and rerun gates.
 Recommendation: a, as allowed for test-only fixes under a merged plan.
 State: worked around: a (orchestrator). Lead lead67f fixes the test only and escalates if the cause is in app code. (orchestrator, 2026-10-31)
+
+## 71 home-sheet-closes save tests outside owned paths · 2026-11-01 14:19
+Question: The fix (save-progress-with-auth.tsx goes home only once Better Auth's session names the new account) breaks 9 tests in `src/app/save/page.test.tsx` and `src/app/save/save-entry.test.tsx`, which plan 71 does not own (last touched by merged plan 66). Their `useSession` mock never changes after the code is verified, so `replace` never fires. May 71 change only those mocks (verifyCode also switches the mocked session to the account's, as Better Auth does), with no assertion changed?
+Options: A: yes, mock-only edit in 71's PR, named in its body; B: a separate test-only PR under plan 66 first, 71 waits for it.
+Recommendation: A, because no open plan owns the files and no assertion changes.
+State: worked around (A: only the two files' useSession mocks change; reverting is dropping those hunks)
+
+## 71 home-sheet-closes stale guest request wipes the new session cookie · 2026-11-01 16:11
+Question: Should a 401 from `requireSession` (src/server/auth/guard.ts) stop forwarding Better Auth's cookie deletes? Plan 71 found that a guest request carrying the old cookie, answered after a code sign-in has linked and deleted the guest, comes back 401 with `session_token=; Max-Age=0` (Better Auth's getSession → deleteSessionCookie, forwarded by nextCookies). It arrives after the sign-in's Set-Cookie, so the browser drops the account's new cookie and the learner lands logged out on the first-visit screen. Caught in about 1 of 15 local Chromium runs; the racing request was plan 67's guest sync engine, still running on /save.
+Options: A: 71 only stops the guest's progress store before the save (client, owned path); any other guest request in flight at that moment, such as a session check or a load GET, can still wipe the cookie, which is rare. B: also a follow-up plan where a 401 from requireSession never deletes cookies, so no stale request can log a newer session out (touches src/server, about 10 lines plus an integration test).
+Recommendation: B as a small follow-up after 71, because A closes the case we can reproduce and B closes the whole class.
+State: worked around (A is built in 71: a stop-only stopProgressSync() in progress-store.ts, called before the guest outbox flush in save-progress-with-auth.tsx; clearProgressStore() would unmount the save screen mid-save, orchestrator chose the stop-only export; B needs a plan that owns src/server/auth)
