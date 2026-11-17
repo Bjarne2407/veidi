@@ -117,6 +117,7 @@ function toFsrsCard(card: SrsCard, atMs: number, offsetMin: number): Card {
     due: toFsrsTime(card.dueAtMs ?? atMs, offsetMin),
     stability: card.stabilityDays ?? 0,
     difficulty: card.difficulty ?? 0,
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- still required by ts-fsrs 5's Card type; drops with the 6.0 upgrade
     elapsed_days: 0,
     scheduled_days: 0,
     learning_steps: card.step ?? 0,
