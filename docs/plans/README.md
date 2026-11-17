@@ -13,6 +13,27 @@ dependency order; a worker reads exactly one of them.
 | `docs/plans/blocked.md` | Questions a run couldn't decide, and Bjarne's answers |
 | `docs/plans/runs/` | Run logs, handovers, retros and start prompts |
 
+## Issues
+
+GitHub issues are the intake: bugs, ideas, tester feedback. Plans stay the
+source of truth for how work gets built. When an issue is picked up it
+becomes a plan here, and the PR closes it (`Closes #N`).
+
+Every issue gets one `type:` label (`bug`, `feature`, `chore`, `docs`,
+`content`) and, once triaged, one `size:` label:
+
+| Size | Rule |
+|---|---|
+| `S` | Small, half a day at most |
+| `M` | One plan, one PR |
+| `L` | Several PRs: make it an epic with sub-issues |
+
+An epic is a plain issue with GitHub sub-issues under it; no label. The
+web form covers bugs and features; open
+chore, docs and content issues with `gh issue create --label type:<type>`.
+Close duplicates and dropped ideas with GitHub's "duplicate" and "not
+planned" reasons, not labels.
+
 ## Runs
 
 The first two build runs (2026-09-30) merged 00–15, 11b and C1–C7. Their
