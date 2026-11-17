@@ -1,6 +1,6 @@
 ---
 name: address-review
-description: Plan lead fix round for a reviewed PR - fixes every blocking finding from the latest review round, verifies, pushes, and answers on the PR. At most 2 rounds per PR (D9).
+description: Plan lead fix round for a reviewed PR - fixes every blocking finding from the latest review round, verifies, pushes, and answers on the PR. At most 2 rounds per PR (E9).
 argument-hint: "<PR number>"
 ---
 
@@ -18,8 +18,8 @@ argument-hint: "<PR number>"
    finding text, the file and line, and the plan's owned paths. A finding
    that asks for something outside the plan (new dependency, contract
    change, product decision) is an escalation, not a fix.
-4. Verify like a normal step: the finding's scenario now behaves, plus
-   `bash scripts/ci-local.sh` before pushing.
+4. Verify like a normal step: the finding's scenario now behaves. The
+   local gate in step 7 runs the full suite.
 5. Commit per finding or per file (`fix(<scope>): <what>`), push.
 6. Comment on the PR: one line per finding, `fixed in <sha>` or why not.
    Remove the label: `gh pr edit $ARGUMENTS --remove-label review:blocking`.

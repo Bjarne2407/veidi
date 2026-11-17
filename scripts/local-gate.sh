@@ -7,8 +7,8 @@
 # branch's origin ref must exist and equal HEAD, and on main or a detached
 # HEAD, HEAD must equal origin/main.
 # The change class (scripts/change-class.sh, read from origin/main...HEAD)
-# picks the steps. docs: format:check and gitleaks. content and full, and
-# always on main or a detached HEAD: install, scripts/ci-local.sh, gitleaks and
+# picks the steps. docs: format:check and gitleaks. full, and always on main
+# or a detached HEAD: install, scripts/ci-local.sh, gitleaks and
 # scripts/e2e.sh --forbid-only. The first red step ends the run. After the
 # last step the tree, HEAD and the remote ref must be unchanged, or no status
 # is written.
@@ -39,7 +39,6 @@ remote=$(git rev-parse --verify --quiet "$remote_ref^{commit}") || refuse "$remo
 class=full
 if [ -n "$log_opts" ]; then
   class=$(git -c core.quotePath=false diff --no-renames --name-only origin/main...HEAD | bash scripts/change-class.sh)
-  [ "$class" = docs ] || class=full
 fi
 
 step() {

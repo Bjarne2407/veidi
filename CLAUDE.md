@@ -22,12 +22,13 @@ path-scoped rules are in `.claude/rules/`.
 pnpm dev                 # needs .env.local: run scripts/dev-db.sh first
 pnpm dev:up              # starts Postgres, migrates this checkout's database, runs next dev
 pnpm dev:down            # stops Postgres; refuses while other worktrees exist (--force, --dry-run)
+bash scripts/env-check.sh        # which .env.local keys are set, names only; never read .env files
 pnpm typecheck | lint | format | test | test:int | test:cov | knip
 pnpm db:generate --name <what>   # after changing src/server/db/schema.ts
 pnpm build && pnpm preview       # OpenNext Workers preview, not only next dev
 bash scripts/local-gate.sh       # the merge gate: full local run, writes the local-gate status on the pushed head
 bash scripts/e2e.sh [args]       # Playwright, one run at a time on the machine, per-worktree port
-scripts/merge-when-green.sh <pr> # the only way a PR is merged
+scripts/merge-when-green.sh <pr> # the only way a PR is merged; from the main checkout, never a worktree
 scripts/release.sh [commit]      # the only way production moves (A16)
 ```
 
