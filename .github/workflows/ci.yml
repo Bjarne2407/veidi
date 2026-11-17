@@ -1,15 +1,7 @@
 # Runs on demand only (workflow_dispatch). scripts/release.sh starts it for the
 # commit to release, and the orchestrator does when a plan says so. A PR merges
 # on the local-gate status of scripts/local-gate.sh instead (decisions B5, B10, A16).
-#
-# The change classes below apply only if the pull_request trigger is switched
-# back on. A docs-class pull request run would report green `ci` and `e2e` with
-# their real steps skipped. That is safe for release.sh only because merges are
-# squashes, so a PR's head commit is never a commit of main.
-#
-# Before that trigger is switched back on, the class step must run
-# change-class.sh from the base commit, not from the PR's own checkout. Otherwise
-# a PR could edit the script and skip its own tests.
+# Every run is a full run: there is no pull_request trigger to classify.
 name: ci
 
 on:
@@ -21,7 +13,6 @@ concurrency:
 
 permissions:
   contents: read
-  pull-requests: read
 
 jobs:
   ci:
@@ -49,31 +40,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: change class
-        id: class
-        env:
-          EVENT: ${{ github.event_name }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          class=full
-          if [ "$EVENT" = pull_request ]; then
-            class=$(git -c core.quotePath=false diff --no-renames --name-only "$BASE...$HEAD" | bash scripts/change-class.sh)
-          fi
-          echo "class=$class" >> "$GITHUB_OUTPUT"
-
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-
-      - name: commitlint (PR title)
-        if: github.event_name == 'pull_request'
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "$PR_TITLE" | pnpm exec commitlint
 
       - name: gitleaks
         uses: gitleaks/gitleaks-action@v3
@@ -85,33 +57,24 @@ jobs:
       # Typed lint peaked at about 3.5 GB heap (plan 63, measured 2026-10-04) and
       # ran out of memory under the runner's default heap of about 2 GB.
       - name: eslint
-        if: steps.class.outputs.class != 'docs'
         env:
           NODE_OPTIONS: --max-old-space-size=5120
         run: pnpm lint
       - name: typecheck
-        if: steps.class.outputs.class != 'docs'
         run: pnpm typecheck
       - name: unit tests with domain coverage floor
-        if: steps.class.outputs.class != 'docs'
         run: pnpm exec vitest run --project unit --project ui --coverage
       - name: integration tests (Postgres)
-        if: steps.class.outputs.class != 'docs'
         run: pnpm test:int
       - name: knip
-        if: steps.class.outputs.class != 'docs'
         run: pnpm knip
       - name: content check
-        if: steps.class.outputs.class != 'docs'
         run: pnpm run --if-present content:check
       - name: drizzle-kit check and migration drift
-        if: steps.class.outputs.class != 'docs'
         run: pnpm db:check && pnpm db:drift
       - name: next build
-        if: steps.class.outputs.class != 'docs'
         run: pnpm build
       - name: OpenNext build
-        if: steps.class.outputs.class != 'docs'
         run: pnpm build:worker
 
   e2e:
@@ -140,41 +103,22 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: change class
-        id: class
-        env:
-          EVENT: ${{ github.event_name }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          class=full
-          if [ "$EVENT" = pull_request ]; then
-            class=$(git -c core.quotePath=false diff --no-renames --name-only "$BASE...$HEAD" | bash scripts/change-class.sh)
-          fi
-          echo "class=$class" >> "$GITHUB_OUTPUT"
-
       - uses: pnpm/action-setup@v6
-        if: steps.class.outputs.class != 'docs' && steps.class.outputs.class != 'content'
       - uses: actions/setup-node@v7
-        if: steps.class.outputs.class != 'docs' && steps.class.outputs.class != 'content'
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-        if: steps.class.outputs.class != 'docs' && steps.class.outputs.class != 'content'
 
       - name: install browsers
-        if: steps.class.outputs.class != 'docs' && steps.class.outputs.class != 'content'
         run: pnpm exec playwright install --with-deps chromium webkit
 
       # The job's env does not reach the preview Worker; wrangler reads its vars from .dev.vars.
       - name: worker vars
-        if: steps.class.outputs.class != 'docs' && steps.class.outputs.class != 'content'
         run: printf 'DATABASE_URL=%s\nBETTER_AUTH_SECRET=%s\n' "$DATABASE_URL" "$BETTER_AUTH_SECRET" > .dev.vars
 
       # playwright.config.ts migrates the database, builds the Worker and starts the preview.
       - name: playwright
-        if: steps.class.outputs.class != 'docs' && steps.class.outputs.class != 'content'
         run: pnpm exec playwright test
 
       # The server log holds the mails of the throwaway database (sign-in codes for example.com).

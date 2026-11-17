@@ -7,7 +7,7 @@ argument-hint: "<PR number>"
 # Review PR #$ARGUMENTS
 
 Each lens is a fresh `claude -p` session that sees only the diff, the plan
-file, and what's already escalated (D9). You collect, post and label; you
+file, and what's already escalated (E9). You collect, post and label; you
 don't judge the code. Run the loops below with `bash`, not zsh.
 
 1. Gather, in a scratch dir (`d=$(mktemp -d)`), from the main checkout:

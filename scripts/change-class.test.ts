@@ -51,10 +51,10 @@ describe("change-class.sh", () => {
     expectClass(["content/validation.md"], "docs");
   });
 
-  it("calls content, audio and generated files content, docs among them allowed", () => {
+  it("calls content, audio and generated files full", () => {
     expectClass(
       ["content/unit-01.json", "public/audio/a.mp3", "src/generated/content.ts", "docs/a.html"],
-      "content",
+      "full",
     );
   });
 
@@ -90,6 +90,6 @@ describe("change-class.sh", () => {
   });
 
   it("handles non-ASCII paths", () => {
-    expectClass(["public/audio/õun.mp3"], "content");
+    expectClass(["docs/õun.md"], "docs");
   });
 });

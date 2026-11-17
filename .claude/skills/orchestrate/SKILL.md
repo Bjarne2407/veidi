@@ -86,8 +86,7 @@ unsubmitted (the command menu eats Enter). After each one, confirm the lead
 started: `herdr agent wait lead<nn> --until working --timeout 30000`; if it
 didn't, `herdr agent send-keys lead<nn> enter` and check again.
 
-For content stages use `/content-stage <C-id>` instead of `/implement-plan`
-(C8 runs from the main checkout, see its section). The lead reads later
+The lead reads later
 decisions itself (implement-plan Start 2); don't brief it by hand beyond a
 one-line pointer to a decision it can't find. Log it, set `running`.
 

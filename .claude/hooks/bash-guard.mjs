@@ -159,13 +159,18 @@ if (
       (isApi(s) && pathEnds(s, "/dispatches|/rerun|/rerun-failed-jobs")),
   )
 ) {
-  deny("Only scripts/release.sh and the orchestrator start the hosted workflow (B10).");
+  deny("Start the hosted workflow only from the main checkout on main (B10).");
 }
 
-// Only the orchestrator merges, from the main checkout (B5). A lead that merges
-// its own PR skips the review and the orchestrator's one-at-a-time order.
+// Merges run from the main checkout, on any branch (B5). A plan lead works in a
+// linked worktree; merging its own PR there would skip the review and the
+// orchestrator's one-at-a-time order. A linked worktree has its own git dir
+// under the common one; outside a repo both are "" and the rule denies.
 const runsMergeScript =
   /^(?:(?:\w+=\S*|then|do|else)\s+)*(?:(?:ba|z)?sh\s+(?:-\S+\s+)*)?\S*merge-when-green\.sh(?=[\s"']|$)/;
-if (git(["branch", "--show-current"], cwd) !== "main" && some((s) => runsMergeScript.test(s))) {
-  deny("Only the orchestrator merges, from the main checkout (B5).");
+const gitDir = git(["rev-parse", "--absolute-git-dir"], cwd);
+const inMainCheckout =
+  gitDir !== "" && gitDir === git(["rev-parse", "--path-format=absolute", "--git-common-dir"], cwd);
+if (!inMainCheckout && some((s) => runsMergeScript.test(s))) {
+  deny("Merge from the main checkout, not from a worktree (B5).");
 }

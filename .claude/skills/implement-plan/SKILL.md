@@ -55,17 +55,13 @@ For every step in "Steps", in order:
 ## Finish
 
 1. Check every "Done when" line and show the evidence.
-2. `bash scripts/ci-local.sh`: the hosted `ci` job's steps in order,
-   including knip, coverage, the migration drift check and both builds.
-   It is the first part of the local gate. Fix and commit until it prints
-   `ci-local: all green`.
-3. UI plans: screenshot every screen you changed at 375 × 812, light and
+2. UI plans: screenshot every screen you changed at 375 × 812, light and
    dark, into `<main checkout>/.claude/review-assets/<slug>/` (gitignored;
    slug is the branch name without `pr/`). Take them from
    `pnpm build && pnpm start` (under `pnpm dev` the Next badge is in the
    shot) with `@playwright/test`'s `chromium`, a script in your scratchpad.
    The design review reads them.
-4. `git push -u origin pr/<slug>`, then
+3. `git push -u origin pr/<slug>`, then
    `gh pr create --title "<type(scope): summary>" --body-file <file>`.
    The title is the squash commit (conventional, scope from
    `commitlint.config.mjs`). The body has: what the PR does in 2–4
@@ -76,12 +72,14 @@ For every step in "Steps", in order:
    The Bash guard denies a command line that names a status write, a PR
    merge or a hosted workflow start, also inside quotes, so PR text always
    goes through `--body-file`.
-5. `bash scripts/local-gate.sh` in the worktree on the pushed head. Red →
-   fix, commit, push, run it again. It ends by writing the `local-gate`
+4. `bash scripts/local-gate.sh` in the worktree on the pushed head: the
+   full run (`ci-local.sh` with knip, coverage, the migration drift check
+   and the Worker build, then gitleaks and e2e). Red → fix, commit, push,
+   run it again. It ends by writing the `local-gate`
    status on the pushed head commit; that status is what
    `scripts/merge-when-green.sh` merges on. Don't watch GitHub checks: no
    hosted run starts on a PR.
-6. Reply with exactly one last line: `PR: #<number>`. Then wait: the
+5. Reply with exactly one last line: `PR: #<number>`. Then wait: the
    orchestrator may send `/address-review` or a rebase request.
 
 ## Rebase request

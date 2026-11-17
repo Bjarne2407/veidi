@@ -18,13 +18,23 @@ const shield = {
 const SHA = "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678";
 const STATUS = "Only scripts/local-gate.sh writes the local-gate status (B10).";
 const MERGE = "Only scripts/merge-when-green.sh merges a PR (B5).";
-const WORKFLOW = "Only scripts/release.sh and the orchestrator start the hosted workflow (B10).";
-const RUN_MERGE = "Only the orchestrator merges, from the main checkout (B5).";
+const WORKFLOW = "Start the hosted workflow only from the main checkout on main (B10).";
+const RUN_MERGE = "Merge from the main checkout, not from a worktree (B5).";
 
 const dirs: string[] = [];
 let prRepo = "";
 let mainRepo = "";
 let detachedRepo = "";
+let prWorktree = "";
+let detachedWorktree = "";
+
+// A linked worktree of `repo`, the way the orchestrator adds a plan worktree.
+function addWorktree(repo: string, args: string[]): string {
+  const dir = realpathSync(mkdtempSync(path.join(tmpdir(), "bash-guard-wt-")));
+  dirs.push(dir);
+  spawnSync(gitBin, ["worktree", "add", "-q", ...args, dir], { cwd: repo, env: shield });
+  return dir;
+}
 
 function makeRepo(branch: string, detach = false): string {
   const dir = realpathSync(mkdtempSync(path.join(tmpdir(), "bash-guard-")));
@@ -80,6 +90,8 @@ beforeAll(() => {
   prRepo = makeRepo("pr/x");
   mainRepo = makeRepo("main");
   detachedRepo = makeRepo("pr/y", true);
+  prWorktree = addWorktree(mainRepo, ["-b", "pr/w"]);
+  detachedWorktree = addWorktree(mainRepo, ["--detach"]);
 });
 
 afterAll(() => {
@@ -201,23 +213,34 @@ describe("bash-guard: running the merge script", () => {
     "for i in 1; do scripts/merge-when-green.sh 5; done",
     "if false; then :; else scripts/merge-when-green.sh 5; fi",
     'bash "scripts/merge-when-green.sh" 5',
-  ])("denies %s off main", (command) => {
-    expectDenied(command, prRepo, RUN_MERGE);
+  ])("denies %s in a plan worktree", (command) => {
+    expectDenied(command, prWorktree, RUN_MERGE);
   });
 
   it.each(["bash scripts/merge-when-green.sh 5", "scripts/merge-when-green.sh 5"])(
-    "denies %s on a detached HEAD",
+    "denies %s in a detached worktree",
     (command) => {
-      expectDenied(command, detachedRepo, RUN_MERGE);
+      expectDenied(command, detachedWorktree, RUN_MERGE);
     },
   );
+
+  it("denies the merge script outside a git repo", () => {
+    expectDenied("bash scripts/merge-when-green.sh 5", tmpdir(), RUN_MERGE);
+  });
 
   it.each([
     "bash scripts/merge-when-green.sh 5",
     "scripts/merge-when-green.sh 5",
     "cd x && bash scripts/merge-when-green.sh 5",
-  ])("allows %s from the main checkout", (command) => {
+  ])("allows %s from the main checkout on main", (command) => {
     expectAllowed(command, mainRepo);
+  });
+
+  it.each([
+    ["a feature branch", () => prRepo],
+    ["a detached HEAD", () => detachedRepo],
+  ])("allows the merge script from the main checkout on %s", (_, repo) => {
+    expectAllowed("bash scripts/merge-when-green.sh 5", repo());
   });
 
   it.each([
