@@ -33,7 +33,9 @@ Brevo; any code change.
 - `docs/legal.md`, `docs/legal/**`, `docs/product.md` (removed), and the
   links to them in `docs/decisions.md` and `docs/standards.md`.
 - Comment-only: `src/server/env.ts`, `eslint/veidi-plugin.mjs`,
-  `.env.example` and the A1 line in `CLAUDE.md` (Bjarne, 2026-12-03).
+  `.env.example` and the A1 line in `CLAUDE.md`; the old app's local path
+  in `docs/plans/01-srs.md`, `docs/plans/C-content.md` and
+  `.claude/rules/domain.md` (Bjarne, 2026-12-03).
 - Status and closing lines in `docs/README.md`,
   `docs/plans/README.md`, `docs/plans/blocked.md`, and row E1 of
   `docs/decisions.md` (plus the rows that still say the repo is private).

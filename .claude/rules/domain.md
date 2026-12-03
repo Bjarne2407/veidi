@@ -15,6 +15,6 @@ paths:
 - Units in names (`dueAtMs`, `intervalDays`). The old app mixed ms and days.
 - Throw only on broken invariants; everything else returns a value.
 - Coverage floor 90% lines and branches on this folder (`pnpm test:cov`).
-- Porting from `~/Nordakademie/5-semester-tartu/learn-estonian/app/`:
+- Porting from `learn-estonian/app/` (the old app, not in this repo):
   behaviour unchanged unless the plan names the difference; list every
   difference in the PR body.

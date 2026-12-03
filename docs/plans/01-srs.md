@@ -18,7 +18,7 @@ written down.
 ## Read first
 
 - `docs/architecture.md`, the FSRS bullet.
-- Old app (read only): `~/Nordakademie/5-semester-tartu/learn-estonian/app/fsrs.mjs`,
+- Old app (read only): `learn-estonian/app/fsrs.mjs` (the old app, not in this repo),
   `model.mjs` lines 1–24 (day keys, 4 am rollover).
 - `src/contracts/progress.ts` (`CardState`), `src/domain/srs.ts` stub.
 

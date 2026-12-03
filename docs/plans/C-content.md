@@ -14,7 +14,7 @@ stage, so validation never grades its own work (`docs/content.md`). Each stage i
   example sentence copied from a textbook, Keeleklikk or any other source.
 - EKI lists stay in `content/_internal/` (gitignored). No list, no coverage
   number, no excerpt in any committed file.
-- Old units in `~/Nordakademie/5-semester-tartu/learn-estonian/lessons/`
+- Old units in `learn-estonian/lessons/` (the old app, not in this repo)
   are read-only input. Keep their item IDs where an item survives, so the
   ID lock stays meaningful.
 - No references to Bjarne or Hamburg in committed content.
