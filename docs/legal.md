@@ -26,7 +26,7 @@ the data protection authority of Bjarne's German Land.
 - [ ] Accept/download the DPAs of the app host, Neon and Brevo. If the host
       is a US company, check it as "Active" on dataprivacyframework.gov. Check Neon's DPA and
       DPF status (US parent Databricks).
-      2026-10-01: the standard texts are saved in `docs/legal/agreements/`.
+      2026-10-01: the standard texts are linked in `docs/legal/agreements/`.
       Cloudflare's and Brevo's apply through their terms. Deferred by Bjarne
       until Veidi has more than 100 daily users: signing the Databricks DPA
       (its text speaks of signing), mailbox.org's AV-Vertrag, and the
