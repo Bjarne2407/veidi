@@ -2,8 +2,12 @@
 
 **Log closed on 2026-12-03.** The build is finished (plans 72 and 73 were
 the last); the app shuts down at the end of January 2027. Entries still
-marked "worked around" or "plan paused" stay as they shipped; the ones
-that still matter are listed in `docs/retro.md` under "Known open items".
+marked "worked around" or "plan paused" stay as they shipped. Two still
+matter: the stale guest request that can clear a newer session cookie
+("71 home-sheet-closes stale guest request" below; the reproducible case
+is fixed, the whole class needs a change in `src/server/auth`), and the
+security findings left open for the beta, named in the status note of
+`docs/audits/2026-10-01-security.md`.
 
 Questions a run could not decide, and Bjarne's answers. Newest at the
 bottom. One place only: during a run, `/escalate` and Bjarne's decision
