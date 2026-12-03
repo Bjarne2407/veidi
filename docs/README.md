@@ -1,7 +1,7 @@
 # Veidi docs
 
 Everything about Veidi that isn't code. Veidi is a free web app that
-teaches Estonian A1–A2 to English speakers in a few minutes a day. An
+teaches Estonian A1 to English speakers in a few minutes a day. An
 invite-only beta since October 2026, shut down at the end of January 2027;
 the repo stays public as a reference for how it was built (P3, E1).
 
@@ -30,7 +30,7 @@ the repo stays public as a reference for how it was built (P3, E1).
   first" lists, `docs/decisions.md`, and your plan's entries in
   `docs/plans/blocked.md` (implement-plan Start 2).
 - **Main orchestrator:** its start prompt in `docs/plans/runs/`,
-  `docs/plans/README.md`, `docs/plans/status.md`, `docs/plans/blocked.md`.
+  `docs/plans/README.md`, `docs/plans/blocked.md`.
 - **Reviewer:** the diff, the plan file, `docs/standards.md`, and for UI PRs
   `docs/design/spec.md` plus the round 5 mockup.
 - **Changing a decision:** edit the row in `docs/decisions.md` and the detail

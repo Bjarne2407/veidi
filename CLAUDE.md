@@ -1,6 +1,6 @@
 # Veidi
 
-A free web app that teaches Estonian A1–A2 to English speakers in a few
+A free web app that teaches Estonian A1 to English speakers in a few
 minutes a day. Next.js 16 on Cloudflare Workers, Postgres via Drizzle,
 Better Auth. Progress is an append-only event log replayed on the client.
 

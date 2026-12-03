@@ -48,7 +48,7 @@ Brevo; any code change.
    → verify: `rg -n "Beta on Fri|private for good" docs` prints nothing.
 4. Retro. → verify: every claim links a file, plan, run log or PR.
 5. Images. Banner and social preview (1280 × 640) in the Bjarne Lass v6
-   style, ground "night", rendered in `~/Privat/bjarnelass-studio`;
+   style, ground "night", rendered in Bjarne's own studio repo;
    three phone screenshots (home, an exercise, progress) from
    `pnpm preview` with test data. → verify: Bjarne has seen every image;
    no real user data on them.

@@ -32,22 +32,19 @@ survives going offline, accounts, an admin area, 12 units of content and
   <img src="docs/readme/admin.png" alt="The admin overview: answers per day, the funnel, practice times and the hardest phrases" width="96%">
 </p>
 
-The screenshots show a learner after 30 days, simulated with
-`scripts/simulate-learner.ts`, and the admin view.
+The screenshots show a learner after 30 days, simulated with `scripts/simulate-learner.ts`, and the admin view of the same test data, where no invites were seeded.
 
 ## How it was built
 
 I wrote the plans, made the decisions, and reviewed and tested what came
 back. The agents wrote the code, the tests and most of the docs. The code
-itself I read area by area, often later. The costs were the domain,
-Cloudflare at $5 a month and my Claude subscription.
+itself I read area by area, often later. The costs were the domain, Cloudflare at $5 a month, a mailbox for hello@veidi.app and my Claude subscription.
 
 <img src="docs/readme/workflow.png" alt="The workflow: a plan, a lead agent in its own worktree, a coder agent per step, the local gate, four reviewers, merge-when-green. Product, copy and legal questions go to me." width="100%">
 
 Every change starts as a plan file that lists the files it may touch, its
 steps and a command that checks each step. A lead agent runs one plan in
-its own git worktree, a merge needs a passing gate and three or four
-fresh-session reviews, and product, copy, legal and design questions come to me. How
+its own git worktree, a merge needs a passing gate and no open blocking review finding, most PRs got three or four fresh-session reviews, and product, copy, legal and design questions come to me. How
 this works in detail is in [docs/plans/README.md](docs/plans/README.md).
 
 <img src="docs/readme/numbers.png" alt="One week, 188 PRs. 334 blocking review findings before merge, 177 escalations the agents brought to me, 79 decisions on record" width="100%">
@@ -63,13 +60,11 @@ before I picked one, and every decision is in
 depends on the model and the prompt, and the next run can say something
 else. A test checks the same thing every time. Veidi's gate runs
 typecheck, lint, 2,907 unit and UI tests, 571 integration tests against
-Postgres, 47 end-to-end tests on an iPhone and an Android profile, and a
+Postgres, 47 end-to-end tests on emulated iPhone and Android profiles, and a
 secret scan. No code merges without it.
 
 **Give the agents rules that are hard to skip.** Lint decides which layer
-may import which and how big a file can get. Hooks stop an agent from
-editing files another plan owns, from reading secrets and from merging past
-the gate.
+may import which and how big a file can get. Hooks stop an agent from editing files another plan owns, block the obvious ways to read secrets, and refuse a merge past the gate.
 With these rules and the gate in place, I could check the agents' work by
 its evidence instead of reading every line first.
 

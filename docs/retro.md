@@ -1,9 +1,6 @@
 # Retro of the Veidi build
 
-Written 2026-12-03, when the build closed. Veidi went from an empty repo to
-an invite-only beta in one week (2026-09-30 to 2026-10-05, Tartu time, 188
-merged PRs),
-with two smaller runs after it. I wrote the product spec, the architecture
+Written 2026-12-03, when the build closed. Veidi went from its first commit to an invite-only beta in one week (2026-09-30 to 2026-10-05, Tartu time, 188 merged PRs), with two smaller runs after it. The spec, the first plans and the design mockups were written before that first commit, and the learning logic and the first units were ported from my earlier single-user app. I wrote the product spec, the architecture
 and the plans, decided every escalated question and reviewed the results.
 Claude Code agents wrote the code, the tests and most of the docs.
 
