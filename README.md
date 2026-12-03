@@ -61,7 +61,7 @@ Some questions are never decided by an agent. Product, copy, legal and
 design questions go into [docs/plans/blocked.md](docs/plans/blocked.md)
 with the options and a recommendation, and I answer them.
 
-<img src="docs/readme/numbers.png" alt="188 merged PRs in the first week, 3,525 automated tests in the gate, 1,008 comments from reviewer agents, 79 decisions on record" width="100%">
+<img src="docs/readme/numbers.png" alt="One week, 188 PRs. 334 blocking review findings before merge, about 170 questions the agents had to ask me, 79 decisions on record" width="100%">
 
 ## What I learned about building reliable apps with AI
 
@@ -87,6 +87,13 @@ trust what the agents did.
 and the plan. They still found real bugs, for example an invite that was
 used up outside its database transaction, and the sync sending events
 under the wrong user.
+
+**More tests didn't mean better tests.** The agents wrote about 3,500 of
+them. The domain and server tests check real behaviour, but many UI tests
+only check that a button or a text is there. When I renamed one button,
+eight test files had to change. Next time I'd ask for fewer tests on the
+level of behaviour, and add mutation testing to the gate, so every test
+has to show that it catches a real bug.
 
 What didn't work, and what I'd change in the next project, is in
 [docs/retro.md](docs/retro.md).
