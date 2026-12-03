@@ -1,4 +1,4 @@
-# Retro: building Veidi with agents
+# Retro of the Veidi build
 
 Written 2026-12-03, when the build closed. Veidi went from an empty repo to
 an invite-only beta in one week (2026-09-29 to 2026-10-05, 188 merged PRs),
@@ -20,7 +20,7 @@ verify itself and commits. Four reviewers (correctness, security, tests,
 design) read only the diff and the plan in fresh sessions. A PR merges only
 through `scripts/merge-when-green.sh`, and only when `scripts/local-gate.sh`
 has written its status on the exact commit. Questions on product, copy,
-legal, design, contracts or dependencies are never guessed: they go to
+legal, design, contracts or dependencies are never guessed. They go to
 `docs/plans/blocked.md` with options and a recommendation, and I answer
 them.
 
@@ -31,10 +31,10 @@ them.
   minutes and came back with 0 to 2 blocking findings
   ([retro](plans/runs/2026-10-01-retro.md#what-went-well)).
 - **Fresh-session review found real bugs.** 1,008 review comments on 161
-  PRs. Examples: an invite consumed outside its insert transaction ([#45](https://github.com/Bjarne2407/veidi/pull/45)),
+  PRs. For example an invite consumed outside its insert transaction ([#45](https://github.com/Bjarne2407/veidi/pull/45)),
   the outbox sending under another user ([#47](https://github.com/Bjarne2407/veidi/pull/47)), a per-email rate-limit
   bypass and a timing oracle in auth ([#17](https://github.com/Bjarne2407/veidi/pull/17)).
-- **Guardrails in code, not in prompts.** Lint enforces the import
+- **Rules in lint, hooks and scripts.** Lint enforces the import
   boundaries and size limits, a hook keeps every plan inside its owned
   paths, `bash-guard` stops agents from reading secrets, merging or writing
   the gate status by hand. The first runs' retro records no secret read
@@ -86,12 +86,12 @@ starts from it:
 - One review skill with a file per perspective, a validator that rechecks
   each finding before it is posted, and a browser lens that drives the app
   and takes screenshots.
-- A simpler orchestrator: general guidance and deterministic checks
+- A simpler orchestrator with general guidance and deterministic checks,
   instead of a long script of special cases.
-- Decision triage: only irreversible or wide decisions wait for me; the
-  rest goes ahead and lands in a decision log.
-- Learning built in: each PR says what to understand and why it was done
-  this way, so comprehension keeps up with output.
+- Only irreversible or wide decisions wait for me. The rest goes ahead
+  and lands in a decision log.
+- Each PR says what to understand and why it was done this way, so my
+  understanding keeps up with what the agents ship.
 
 ## Known open items
 
