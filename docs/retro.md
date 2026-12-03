@@ -112,4 +112,6 @@ starts from it:
   no lockout across codes, because a lockout would let a stranger lock
   someone out. `DEPLOY_ENV` still defaults to `local` in
   `src/server/env.ts`. Dropping the default was planned for after the
-  beta. A public launch would have closed these first.
+  beta. A Cloudflare rate-limiting rule on `/api/` (audit CF-09)
+  is in place in front of them. A public launch would have closed these
+  first.
