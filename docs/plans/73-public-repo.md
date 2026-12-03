@@ -12,8 +12,9 @@ invite-only and is shut down at the end of January 2027.
 This plan gets the repo ready for that:
 
 - The five provider PDFs in `docs/legal/agreements/` leave the tree (the
-  history is not rewritten). The folder's README stays as the list of
-  links to the providers' own pages.
+  history is not rewritten). On 2026-12-03 Bjarne also took the launch
+  paperwork out: `docs/legal.md`, `docs/legal/` and `docs/product.md`.
+  `docs/standards.md` stays, because the frozen contracts cite it.
 - `LICENSE` (MIT, 2026, Bjarne Lass).
 - A `README.md` for visitors: how it was built, the stack with its
   reasons, one change end to end (#205, plan 72), the numbers, where to
@@ -29,18 +30,23 @@ Brevo; any code change.
 
 - `README.md`, `LICENSE`, `docs/retro.md`, `docs/readme/**` (banner and
   screenshots).
-- `docs/legal/agreements/**`.
-- Status and closing lines in `docs/README.md`, `docs/product.md`,
+- `docs/legal.md`, `docs/legal/**`, `docs/product.md` (removed), and the
+  links to them in `docs/decisions.md` and `docs/standards.md`.
+- Comment-only: `src/server/env.ts`, `eslint/veidi-plugin.mjs`,
+  `.env.example` and the A1 line in `CLAUDE.md` (Bjarne, 2026-12-03).
+- Status and closing lines in `docs/README.md`,
   `docs/plans/README.md`, `docs/plans/blocked.md`, and row E1 of
   `docs/decisions.md` (plus the rows that still say the repo is private).
-- Off limits: `src/**`, `e2e/**`, `scripts/**`, `content/**`, `public/**`,
-  `.claude/**`.
+- Off limits: everything else under `src/**`, `e2e/**`, `scripts/**`,
+  `content/**`, `public/**`, `.claude/**`.
 
 ## Steps
 
-1. Agreements. Delete the five PDFs; the README's intro says the table
-   links the versions in force on 2026-10-01 at their source. → verify:
-   `git ls-files docs/legal/agreements` prints only the README.
+1. Agreements and launch paperwork. Delete the five PDFs, then
+   `docs/legal.md`, `docs/legal/` and `docs/product.md`; repoint every
+   link to them. → verify: `git ls-files docs/legal docs/legal.md
+   docs/product.md` prints nothing, and the link check finds no link to
+   them.
 2. License. → verify: `LICENSE` is the MIT text with "2026 Bjarne Lass".
 3. Status. Every doc that describes the beta as upcoming says what is
    true now; blocked.md opens with "Log closed on <date>" and lists the

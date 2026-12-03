@@ -1,12 +1,22 @@
 # Retro of the Veidi build
 
-Written 2026-12-03, when the build closed. Veidi went from its first commit to an invite-only beta in one week (2026-09-30 to 2026-10-05, Tartu time, 188 merged PRs), with two smaller runs after it. The spec, the first plans and the design mockups were written before that first commit, and the learning logic and the first units were ported from my earlier single-user app. I wrote the product spec, the architecture
-and the plans, decided every escalated question and reviewed the results.
-Claude Code agents wrote the code, the tests and most of the docs.
+Written 2026-12-03, when the build closed. Veidi went from its first
+commit to an invite-only beta in one week (2026-09-30 to 2026-10-05,
+Tartu time, 188 merged PRs), with two smaller runs after it. The spec, the
+first plans and the design mockups were written before that first commit,
+and the learning logic and the first units were ported from my earlier
+single-user app. I wrote the product spec, the architecture and the plans,
+decided every escalated question and reviewed the results. Claude Code
+agents wrote the code, the tests and most of the docs.
 
 The detail is in the run logs (`docs/plans/runs/`), above all the retro of
 the first two runs ([2026-10-01-retro.md](plans/runs/2026-10-01-retro.md)).
 This file is the summary across the whole build.
+
+When the build closed, the product spec (`docs/product.md`) and the legal
+notes (`docs/legal.md`, `docs/legal/`) were removed, because they planned
+a public launch that didn't happen. Older plans and logs still name them,
+and the git history has them.
 
 ## The setup in one paragraph
 

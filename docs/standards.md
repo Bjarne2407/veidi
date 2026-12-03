@@ -52,7 +52,7 @@ can't be checked, the review lens named in the last column catches it.
 - Every `app/api/**/route.ts` handler calls `requireSession()` or
   `requireAdmin()`, or is on an explicit public allowlist.
 - No `fetch` to third-party hosts from `src/components` and `src/app`
-  pages (no third-party requests, `docs/legal.md`).
+  pages (no third-party requests, decision L6).
 - No arbitrary colour values in Tailwind classes.
 
 ## Product rules decided with the standards

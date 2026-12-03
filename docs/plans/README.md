@@ -1,7 +1,7 @@
 # Implementation plans
 
-One file per PR and worktree. `docs/product.md` says what Veidi is and
-`docs/decisions.md` why; these
+One file per PR and worktree. `docs/decisions.md` says what Veidi is and
+why; these
 files say how it gets built. The orchestrator works through them in
 dependency order; a worker reads exactly one of them.
 

@@ -9,12 +9,10 @@ the repo stays public as a reference for how it was built (P3, E1).
 
 | File | What it answers |
 |---|---|
-| [product.md](product.md) | What Veidi is, who it's for, what ships when, risks |
 | [decisions.md](decisions.md) | Every decision, why it was made, where the detail is |
 | [architecture.md](architecture.md) | How it's built: data, API, sync, auth, hosting |
 | [standards.md](standards.md) | Engineering rules: layout, TypeScript, lint, tests, review, git |
 | [content.md](content.md) | How the curriculum is made and checked; copyright |
-| [legal.md](legal.md) | Impressum, privacy, GDPR checklist |
 | [story.md](story.md) | Why the name Veidi and why a penguin |
 | [design/spec.md](design/spec.md) | Tokens, type, components, penguin, motion, round 5 and 6 |
 | [design/mockups/](design/mockups/) | `round-5.html` is the screen reference, `round-6.html` the feel reference; 1–4 are history |
@@ -25,7 +23,7 @@ the repo stays public as a reference for how it was built (P3, E1).
 
 - **Visitor:** the repo's `README.md`, then [retro.md](retro.md) and
   [decisions.md](decisions.md).
-- **New to the project:** product → decisions → architecture.
+- **New to the project:** decisions → architecture.
 - **Plan lead (one plan):** `CLAUDE.md`, your plan file, what its "Read
   first" lists, `docs/decisions.md`, and your plan's entries in
   `docs/plans/blocked.md` (implement-plan Start 2).
