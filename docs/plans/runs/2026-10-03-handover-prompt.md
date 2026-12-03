@@ -80,7 +80,7 @@ subagent's view; a prompt typed then goes to the subagent. Check units
 through git and gh first. To get the lead's own input back: send-keys
 `up` while it is idle, read the pane, and only then prompt.
 
-Watcher: /private/tmp/claude-502/-Users-bjarne-lass-Privat-veidi/4f8dee41-4200-43b8-bf2b-b132728c1d4a/scratchpad/watch.sh
+Watcher: <scratchpad>/watch.sh
 <lead> … (bash 3 compatible; exits on PR:/BLOCKED:/FIXED:/REBASED:/PARKED:,
 a blocked prompt, a gone agent, or 40 min idle without a marker). Run
 it with /bin/bash in the background, one at a time.

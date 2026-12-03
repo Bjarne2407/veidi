@@ -1,8 +1,6 @@
-# The Veidi story
+# Name and mascot
 
-For telling people, not for the app. Written 2026-09-30. Only tell what's
-true: the personal parts come from `docs/product.md`, so change anything that
-doesn't match how it really went.
+Why the app is called Veidi and why it has a penguin. Written 2026-09-30.
 
 ## Why "Veidi"?
 
@@ -22,15 +20,13 @@ Say it VAY-dee.
 > picked up the national flower, the cornflower, and wears it on its head.
 > It's trying to fit in, a little at a time.
 
-## If they ask more
+## Small details
 
-- "It started as an app I built for myself here in Tartu. Then friends
-  wanted it, so I rebuilt it for everyone."
-- "The flower on its head is your progress. Every day you practise, it
-  grows a petal. Seven petals, one full week."
-- "When you get an answer right, it plays a note on a kannel, the Estonian
-  zither. The sound is made in the browser, there's no recording."
-- "The penguin has no name yet." Then ask them for one.
+- The flower on the penguin's head is your progress. Every day you
+  practise, it grows a petal. Seven petals, one full week.
+- A right answer plays a note on a kannel, the Estonian zither. The sound
+  is made in the browser, there's no recording.
+- The penguin never got a name.
 
 ## Facts behind it
 

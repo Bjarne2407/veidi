@@ -77,7 +77,7 @@ with 59 about 10:00 to 10:30.
 
 ## Working notes
 
-- Scripts in /private/tmp/claude-502/-Users-bjarne-lass-Privat-veidi/f1a09c3e-8f7c-4ad1-a7c0-907bb6a2046b/scratchpad/:
+- Scripts in <scratchpad>/:
   watch.sh <lead>… (exits on PR:, FIXED:, REBASED:, GATE-READY:,
   GATE-RED, BLOCKED:, PARKED:, a blocked prompt, a gone agent, 40 min
   idle; it can fire on a marker still on screen from earlier, so always
@@ -100,6 +100,9 @@ with 59 about 10:00 to 10:30.
 - The push hook rejects any command whose text has "push" and "main"
   together, prompts included: write "force-with-lease your branch" and
   "the new origin tip".
+  (Note, 2026-12-03: this was a false positive. The guard matched the
+  words in the text of a prompt sent to a lead, not a real push. Real
+  pushes to `main` stayed blocked throughout.)
 - PR titles: commitlint rejects a sentence-case subject; fix with
   gh pr edit --title before merge-when-green.sh.
 - Panes: never send-keys `up` (it recalls an old prompt into the

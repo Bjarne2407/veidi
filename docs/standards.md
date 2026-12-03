@@ -12,7 +12,7 @@ can't be checked, the review lens named in the last column catches it.
 
 | # | Decision |
 |---|---|
-| D1 | GitHub repo stays **private for good**. EKI lists stay out of git anyway (`content/_internal/`, gitignored): the database right is about copying, not publishing |
+| D1 | GitHub repo was private while it was built and is **public from December 2026** under MIT (E1). EKI lists stay out of git anyway (`content/_internal/`, gitignored): the database right is about copying, not publishing |
 | D2 | **Layered `src/`**: `app` routes only · `contracts` shared Zod schemas and types · `domain` pure TS · `server` db, auth, mail, env · `client` IndexedDB, sync, sound · `components` UI · `content/` unit JSON · `scripts/` tools · `docs/plans/` one file per PR |
 | D5 | **Import boundaries**, lint-enforced: `domain` → `contracts` only · `components` never import `server` · `app/api` → `server`, `contracts` · `client` → `domain`, `contracts` |
 | D3 | **ESLint (flat config) + Prettier** |
@@ -52,7 +52,7 @@ can't be checked, the review lens named in the last column catches it.
 - Every `app/api/**/route.ts` handler calls `requireSession()` or
   `requireAdmin()`, or is on an explicit public allowlist.
 - No `fetch` to third-party hosts from `src/components` and `src/app`
-  pages (no third-party requests, `docs/legal.md`).
+  pages (no third-party requests, decision L6).
 - No arbitrary colour values in Tailwind classes.
 
 ## Product rules decided with the standards
@@ -68,5 +68,6 @@ can't be checked, the review lens named in the last column catches it.
 - **Typed modes** (P15): learning cards use the gap fill when the item has
   one; review cards rotate gap fill ~40%, whole phrase ~35%, dictation ~25%,
   picked deterministically from the card and its review count.
-- **Data export ships in the beta**: `GET /api/export` returns the user's
-  events and settings as JSON; the Settings row "Download my data" uses it.
+- **Data export ships in the beta**: `GET /api/export` returns everything held
+  about the user as JSON (account, events, settings, reports, invite and
+  sessions, L11); the Settings row "Download my data" uses it.

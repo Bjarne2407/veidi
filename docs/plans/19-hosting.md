@@ -205,7 +205,7 @@ The gate, checked from outside with curl and openssl:
 | TLS 1.0, 1.1 | refused; 1.2 and 1.3 accepted |
 | Static assets | nosniff on all, immutable caching on `/_next/static/*`, `/_headers` 404 |
 | Cloudflare injections on `/impressum` | none (no analytics beacon, no email obfuscation), no cookie on `/` |
-| `veidi.bjarne-0004.workers.dev` | 404 |
+| `veidi.<account>.workers.dev` | 404 |
 | Guest sign-in without an invite | 403 `signup_closed` |
 | Worker size | 21.7 MiB of 64 MiB (dry run before the release, on `25b0794`) |
 

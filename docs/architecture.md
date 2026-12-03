@@ -1,5 +1,10 @@
 # Architecture
 
+**Status, 2026-12-03:** this is the design as built for the beta. Items
+marked for "after the beta" or "before the public launch" were never done:
+the app stays invite-only and is shut down at the end of January 2027
+(P3).
+
 How Veidi is built. Why each choice was made is in `docs/decisions.md`;
 the engineering rules are in `docs/standards.md`.
 
@@ -11,7 +16,8 @@ the engineering rules are in `docs/standards.md`.
   not change its ID. The build script fails if an ID disappears without
   being marked as removed. Replay skips events for removed items.
 - Scheduler, planner and grading run in the browser, as now. The server
-  stores events and settings, nothing else.
+  holds a learner's state only as events and settings (plus accounts,
+  sessions, invites and reports).
 - Progress is an append-only event log. The client replays it with a reducer
   `apply(state, event)` into card states, skill accuracy, streak days, speed
   and unlocked lessons. The old `record*` functions in `model.mjs` become
@@ -114,14 +120,15 @@ the engineering rules are in `docs/standards.md`.
 - No Server Actions. All mutations are Route Handlers under `app/api/*`
   with a Zod schema each; Server Components only read. Reasons: every
   Server Action is a public POST endpoint that is easy to forget to
-  protect; the React Server Functions protocol behind them had a CVSS 10
-  remote code execution bug (CVE-2025-55182); the event sync needs plain
+  protect; the event sync needs plain
   HTTP anyway (`fetch` with `keepalive`, retries from the IndexedDB queue);
   and an explicit API stays usable for a native app later. Enforced with an
   ESLint rule that rejects `"use server"`.
 - Security: auth is checked in every route handler and on the admin page,
   never only in `proxy.ts` (Next 16's middleware). Keep Next.js and Better
-  Auth on their latest patch versions; both had critical fixes in 2025–26.
+  Auth on their latest patch versions; both had critical fixes in 2025–26,
+  among them the React Server Components bug CVE-2025-55182, which only
+  patching fixes.
 - Backups: Neon's restore history (6 hours on Free) plus a manual Neon
   snapshot before risky changes (a migration, a release touching guest
   linking or deletion). No GitHub backup job: GitHub's DPA doesn't cover

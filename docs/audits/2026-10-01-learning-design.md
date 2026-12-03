@@ -1,5 +1,8 @@
 # Learning design audit, 2026-10-01
 
+Written by a Claude Opus agent at Bjarne's request; the decisions that
+followed are in `docs/decisions.md`.
+
 Bjarne asked two things on 2026-10-01: whether Veidi's vocabulary and unit design is an efficient way to learn the basics of Estonian, and whether a learner on 10 minutes a day still gets new lessons after weeks, or whether the review backlog crowds them out. This report holds the research behind both questions (section 1), the check of the 12 units against it (section 2), the backlog simulation (section 3) and the decision (section 4). The requirements research for the content pipeline is in [`content/pipeline/research.md`](../../content/pipeline/research.md) and is cited here, not repeated.
 
 ## 1. Research

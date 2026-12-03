@@ -126,7 +126,7 @@ const routeHandlerGuard = {
   },
 };
 
-// No requests to third-party hosts from pages and components (docs/legal.md, L6).
+// No requests to third-party hosts from pages and components (decision L6).
 /** @type {import('eslint').Rule.RuleModule} */
 const noThirdPartyFetch = {
   meta: {

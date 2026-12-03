@@ -20,7 +20,8 @@ Tick these fresh each time; nothing carries over from the last run.
       off for the night. SSH agent: approval per application, remembered
       until 1Password quits. Check: a signed commit and a push in a
       brand-new herdr tab finish without a prompt. A usage-limit pause
-      doesn't lock it, sleep does.
+      doesn't lock it, sleep does. Only for an unattended night run, so
+      signed commits never wait on a prompt; normal locking afterwards.
 - [ ] Claude usage: enough left for an Opus orchestrator, 4 Opus leads
       with their coders and Opus reviewers. A limit pauses every lead at
       once; they resume by themselves.

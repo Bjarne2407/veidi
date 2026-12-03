@@ -33,7 +33,7 @@ const buildSchema = (databaseUrl: z.ZodType<string | undefined>) =>
             .map((id) => id.trim())
             .filter(Boolean),
         ),
-      // Impressum (plan 15, docs/legal.md).
+      // Impressum (plan 15, decision L10).
       OPERATOR_NAME: optionalString,
       OPERATOR_ADDRESS: optionalString,
       CONTACT_EMAIL: z.email().optional(),
