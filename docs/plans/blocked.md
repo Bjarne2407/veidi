@@ -1,5 +1,14 @@
 # Blocked
 
+**Log closed on 2026-12-03.** The build is finished (plans 72 and 73 were
+the last); the app shuts down at the end of January 2027. Entries still
+marked "worked around" or "plan paused" stay as they shipped. Two still
+matter: the stale guest request that can clear a newer session cookie
+("71 home-sheet-closes stale guest request" below; the reproducible case
+is fixed, the whole class needs a change in `src/server/auth`), and the
+security findings left open for the beta, named in the status note of
+`docs/audits/2026-10-01-security.md`.
+
 Questions a run could not decide, and Bjarne's answers. Newest at the
 bottom. One place only: during a run, `/escalate` and Bjarne's decision
 sessions edit the main checkout's copy, and it is committed once, by a
@@ -827,7 +836,7 @@ State: decided by the orchestrator from the run's start prompt ("Nothing merges 
 Question: The idle cap from P5 (2026-10-02: 180 s on a lesson intro) breaks `scripts/simulate-learner.test.ts:119`, which expects a simulated 10-minute day to log at least 10 minutes. It now logs 8.9, because the simulator's lesson intro (60 s + items × (15 s + 2 × sec per review)) runs past 3 minutes and the controller logs only the cap. `scripts/` is not in plan 49's Owns. May plan 49 change that test?
 Options: A: plan 49 adds `scripts/simulate-learner.test.ts` to Owns and changes that one assertion (the logged minutes stay checked against the day's `time` events; the ≥ 10 bound drops or becomes "at most the session's wall clock"), cost one line, the simulator's reported minutes for a day now read lower, as decided; B: plan 49 also changes `scripts/simulate-learner.ts` so its lesson intro moves the clock in capped steps, cost a model change in the learning-design tool that nobody asked for; C: a separate test-only PR changes the test first, cost one more PR and 49 waits for it.
 Recommendation: A, the behaviour is the decided one and only the test's expectation is out of date.
-State: worked around (steps 1, 2 and 4 are committed and pushed on pr/49-petal-and-time; step 3 is green except for that test and is held uncommitted as `/private/tmp/claude-502/-Users-bjarne-lass-Privat-veidi--claude-worktrees-49-petal-and-time/21bfebca-e946-440e-a7ae-248066d54d5f/scratchpad/step3.patch` plus `session-controller.idle.test.ts` beside it, so no red commit lands. No PR yet: it opens after the answer.)
+State: worked around (steps 1, 2 and 4 are committed and pushed on pr/49-petal-and-time; step 3 is green except for that test and is held uncommitted as `<scratchpad>/step3.patch` plus `session-controller.idle.test.ts` beside it, so no red commit lands. No PR yet: it opens after the answer.)
 State: decided by the orchestrator: A. The cap is the decided behaviour (P5) and only the test's expectation is out of date; the file was plan 48's (merged), no open plan owns it, so the hook allows it. Plan 49 changes that one assertion (the minutes stay checked against the day's `time` events; the 10-minute floor becomes a bound by the session's wall clock) and names the file in the PR body as outside Owns. (orchestrator, 2026-10-03)
 
 ## 49 petal-and-time · 2026-10-03 20:15
