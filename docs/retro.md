@@ -105,3 +105,11 @@ starts from it:
   home-sheet-closes stale guest request").
 - The test-out questions from plans 57 and 58 shipped as written
   (blocked.md, 2026-10-04).
+- Security findings left open on purpose for an invite-only beta that
+  shuts down in January 2027 (audit R11 and R21, blocked.md "28"). Event
+  writes have a size limit per request but no limit per user over time.
+  Sign-in codes allow 15 guesses per 10 minutes per address and there is
+  no lockout across codes, because a lockout would let a stranger lock
+  someone out. `DEPLOY_ENV` still defaults to `local` in
+  `src/server/env.ts`. Dropping the default was planned for after the
+  beta. A public launch would have closed these first.
