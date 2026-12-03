@@ -9,7 +9,7 @@ dependency order; a worker reads exactly one of them.
 |---|---|
 | `docs/plans/kickoff.md` | How to start an orchestrator run |
 | `docs/standards.md` | Every decided standard; 00 turns it into rules and lint |
-| `00`–`70`, `C-content.md` | One plan per PR |
+| `00`–`73`, `C-content.md` | One plan per PR |
 | `docs/plans/blocked.md` | Questions a run couldn't decide, and Bjarne's answers |
 | `docs/plans/runs/` | Run logs, handovers, retros and start prompts |
 
@@ -188,6 +188,8 @@ cut: what the night doesn't finish, Bjarne continues in the morning.
 | 69 | [letters-and-sync-line](69-letters-and-sync-line.md) | 67 | ui |
 | 70 | [gate-speed](70-gate-speed.md) | 66, 67, 68, 69 | harness |
 | 71 | [home-sheet-closes](71-home-sheet-closes.md) | 67, 69 (Bjarne, 2026-11-01: fix before the release) | client |
+| 72 | [slow-button-name](72-slow-button-name.md) | nothing (issue #205, Bjarne, 2026-12-03) | ui |
+| 73 | [public-repo](73-public-repo.md) | 72 | harness |
 | C1–C9 | [content lane](C-content.md) | 00, 02 (C9: 29) | content |
 
 ## Rules for every plan

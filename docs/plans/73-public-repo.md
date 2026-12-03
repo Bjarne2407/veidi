@@ -1,0 +1,71 @@
+# 73 public-repo
+
+Wave 22 · depends on 72 merged · lane `harness` · branch `pr/73-public-repo` · lead: the main session with Bjarne (docs only, no coder)
+
+## Goal
+
+Bjarne's decisions of 2026-12-01 to 2026-12-03: the repo becomes a public
+reference project for his agentic engineering workflow, under MIT for code
+and all content. Bjarne switches the visibility himself; the app stays
+invite-only and is shut down at the end of January 2027.
+
+This plan gets the repo ready for that:
+
+- The five provider PDFs in `docs/legal/agreements/` leave the tree (the
+  history is not rewritten). The folder's README stays as the list of
+  links to the providers' own pages.
+- `LICENSE` (MIT, 2026, Bjarne Lass).
+- A `README.md` for visitors: how it was built, the stack with its
+  reasons, one change end to end (#205, plan 72), the numbers, where to
+  look, what was learned, status, license and credits.
+- `docs/retro.md`: what worked, what didn't, what changes next (from the
+  run retros and the research in #208, which is not built).
+- Status lines brought up to date, and the build logs marked closed.
+
+Not part of this plan: visibility, deploys, releases, Cloudflare, Neon or
+Brevo; any code change.
+
+## Owns
+
+- `README.md`, `LICENSE`, `docs/retro.md`, `docs/readme/**` (banner and
+  screenshots).
+- `docs/legal/agreements/**`.
+- Status and closing lines in `docs/README.md`, `docs/product.md`,
+  `docs/plans/README.md`, `docs/plans/blocked.md`, and row E1 of
+  `docs/decisions.md` (plus the rows that still say the repo is private).
+- Off limits: `src/**`, `e2e/**`, `scripts/**`, `content/**`, `public/**`,
+  `.claude/**`.
+
+## Steps
+
+1. Agreements. Delete the five PDFs; the README's intro says the table
+   links the versions in force on 2026-10-01 at their source. → verify:
+   `git ls-files docs/legal/agreements` prints only the README.
+2. License. → verify: `LICENSE` is the MIT text with "2026 Bjarne Lass".
+3. Status. Every doc that describes the beta as upcoming says what is
+   true now; blocked.md opens with "Log closed on <date>" and lists the
+   401 cookie follow-up from plan 71 as a known issue; E1 says public.
+   → verify: `rg -n "Beta on Fri|private for good" docs` prints nothing.
+4. Retro. → verify: every claim links a file, plan, run log or PR.
+5. Images. Banner and social preview (1280 × 640) in the Bjarne Lass v6
+   style, ground "night", rendered in `~/Privat/bjarnelass-studio`;
+   three phone screenshots (home, an exercise, progress) from
+   `pnpm preview` with test data. → verify: Bjarne has seen every image;
+   no real user data on them.
+6. README. → verify: a link check of every relative link in `README.md`
+   and `docs/retro.md` finds none missing; every number comes from a
+   command shown in the PR body.
+
+## Commits
+
+1. `docs(legal): agreements link to the providers instead of copies`
+2. `docs(harness): MIT license`
+3. `docs(harness): status after the beta, build logs closed`
+4. `docs(harness): retro of the build`
+5. `docs(harness): readme for visitors`
+
+## Done when
+
+Every verify above holds, gitleaks over the whole history finds no leaks,
+the head commit carries `local-gate`, and Bjarne has read the README and
+the retro in the PR before the merge.
