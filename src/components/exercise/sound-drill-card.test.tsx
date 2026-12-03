@@ -44,7 +44,7 @@ describe("sound drill card", () => {
     setup();
     expect(screen.getByText("Which word did you hear?")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Play slowly" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "slow" })).toBeTruthy();
   });
 
   it("shows both words with their English and no sheet before a pick", () => {

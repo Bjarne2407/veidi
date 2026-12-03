@@ -30,7 +30,7 @@ export function ShadowingCard({ line, autoplay = true, onDone, onCantListen }: S
   useEffect(() => {
     if (!autoplay) return;
     // Press the kit's own slow button so its audio, stop-on-replay and playing state are reused.
-    audioRef.current?.querySelector<HTMLButtonElement>('button[aria-label="Play slowly"]')?.click();
+    audioRef.current?.querySelector<HTMLButtonElement>("button[data-slow]")?.click();
     // Once, on mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps, @eslint-react/exhaustive-deps
   }, []);

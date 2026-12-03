@@ -211,7 +211,7 @@ describe("listening quiz", () => {
     for (let i = 1; i <= QUIZ_DIALOGUE_FIXTURE.lines.length; i++) {
       const group = screen.getByRole("group", { name: `Line ${String(i)}` });
       expect(within(group).getByRole("button", { name: "Play" })).toBeTruthy();
-      expect(within(group).getByRole("button", { name: "Play slowly" })).toBeTruthy();
+      expect(within(group).getByRole("button", { name: "slow" })).toBeTruthy();
     }
   });
   it("announces nothing before a pick", () => {
