@@ -43,7 +43,7 @@ const list = () => screen.getByRole("list", { name: "Phrases" });
 const row = (name: string) => within(list()).getByRole("button", { name });
 const FIRST = "Play Kas sa räägid inglise keelt? Do you speak English?";
 const SECOND = "Play Jah, natuke. Yes, a little.";
-const slow = () => within(list()).getByRole("button", { name: "Play slowly" });
+const slow = () => within(list()).getByRole("button", { name: "Slow" });
 
 describe("phrase list", () => {
   it("opens no row at first and shows no Slow or report control", () => {
@@ -52,7 +52,7 @@ describe("phrase list", () => {
     for (const button of within(list()).getAllByRole("button")) {
       expect(button.getAttribute("aria-expanded")).toBe("false");
     }
-    expect(within(list()).queryByRole("button", { name: "Play slowly" })).toBeNull();
+    expect(within(list()).queryByRole("button", { name: "Slow" })).toBeNull();
     expect(within(list()).queryByRole("button", { name: /^Report/ })).toBeNull();
   });
 
@@ -80,7 +80,7 @@ describe("phrase list", () => {
     expect(pause).toHaveBeenCalledOnce();
     expect(row(FIRST).getAttribute("aria-expanded")).toBe("false");
     expect(row(SECOND).getAttribute("aria-expanded")).toBe("true");
-    expect(within(list()).getAllByRole("button", { name: "Play slowly" })).toHaveLength(1);
+    expect(within(list()).getAllByRole("button", { name: "Slow" })).toHaveLength(1);
   });
 
   it("plays the open row's clip at rate 0.65 on Slow", () => {
@@ -107,7 +107,7 @@ describe("phrase list", () => {
     fireEvent.click(plain);
     expect(made).toHaveLength(0);
     expect(plain.getAttribute("aria-expanded")).toBe("true");
-    expect(within(list()).queryByRole("button", { name: "Play slowly" })).toBeNull();
+    expect(within(list()).queryByRole("button", { name: "Slow" })).toBeNull();
     expect(within(list()).getByRole("button", { name: "Report jah-natuke" })).toBeTruthy();
   });
 

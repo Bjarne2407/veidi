@@ -88,8 +88,8 @@ export function AudioButton({
       {slow ? (
         <button
           type="button"
-          aria-label="Play slowly"
           {...keep}
+          data-slow=""
           data-state={slowing ? "playing" : "idle"}
           onClick={() => {
             play(src, "slow", slowSrc);

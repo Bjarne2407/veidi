@@ -45,7 +45,7 @@ describe("dictation card", () => {
     setup();
     expect(screen.getByText("Write what you hear")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Play slowly" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "slow" })).toBeTruthy();
     expect(check().disabled).toBe(true);
   });
 
@@ -103,7 +103,7 @@ describe("dictation card", () => {
     };
     const label = () => screen.getByText("Write what you hear");
     const play = () => screen.getByRole("button", { name: "Play" });
-    const slow = () => screen.getByRole("button", { name: "Play slowly" });
+    const slow = () => screen.getByRole("button", { name: "slow" });
     const isCompact = () => label().parentElement?.className.includes("text-left") ?? false;
     const expectCompact = () => {
       expect(isCompact()).toBe(true);
@@ -162,7 +162,7 @@ describe("dictation card", () => {
 
     it.each([
       ["Play", play, "Play"],
-      ["slow", slow, "Play slowly"],
+      ["slow", slow, "slow"],
     ])("keeps the box focused and the panel compact while %s plays", (_n, button) => {
       stubWidth(true);
       setup();

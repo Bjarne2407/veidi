@@ -52,7 +52,7 @@ describe("shadowing card", () => {
   it("has the kit audio pair with accessible names", () => {
     setup();
     expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Play slowly" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "slow" })).toBeTruthy();
   });
 
   it("autoplays slow on mount, at 0.65 speed when there is no slow recording", () => {

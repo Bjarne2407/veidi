@@ -282,10 +282,10 @@ describe("lesson intro", () => {
       expect(tile("Play kore nice")).toBeTruthy();
     });
 
-    it("has no Play slowly button among the pairs", () => {
+    it("has no slow button among the pairs", () => {
       setup();
       advance(4);
-      expect(within(region()).queryByRole("button", { name: "Play slowly" })).toBeNull();
+      expect(within(region()).queryByRole("button", { name: "slow" })).toBeNull();
     });
 
     it("shows the playing state on the tile whose clip plays and clears it when the clip ends", () => {

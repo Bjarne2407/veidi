@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 const play = () => screen.getByRole("button", { name: "Play" });
-const slow = () => screen.getByRole("button", { name: "Play slowly" });
+const slow = () => screen.getByRole("button", { name: "slow" });
 const state = (b: HTMLElement) => b.getAttribute("data-state");
 
 describe("AudioButton", () => {
@@ -83,12 +83,12 @@ describe("AudioButton", () => {
 
   it("renders the slow button by default", () => {
     render(<AudioButton src="/a.mp3" />);
-    expect(screen.queryByRole("button", { name: "Play slowly" })).not.toBeNull();
+    expect(screen.queryByRole("button", { name: "slow" })).not.toBeNull();
   });
 
   it("renders no slow button with slow={false}", () => {
     render(<AudioButton src="/a.mp3" slow={false} />);
-    expect(screen.queryByRole("button", { name: "Play slowly" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "slow" })).toBeNull();
     expect(screen.getAllByRole("button")).toHaveLength(1);
   });
 

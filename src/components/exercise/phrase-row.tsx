@@ -92,7 +92,6 @@ export function PhraseRow({
           {audioSrc ? (
             <button
               type="button"
-              aria-label="Play slowly"
               data-state={slowPlaying ? "playing" : "idle"}
               onClick={onSlow}
               className={cn(PILL, FOCUS, slowPlaying && "bg-brand text-brand-ink")}
