@@ -23,6 +23,8 @@ the repo stays public as a reference for how it was built (P3, E1).
 
 ## Reading order
 
+- **Visitor:** the repo's `README.md`, then [retro.md](retro.md) and
+  [decisions.md](decisions.md).
 - **New to the project:** product → decisions → architecture.
 - **Plan lead (one plan):** `CLAUDE.md`, your plan file, what its "Read
   first" lists, `docs/decisions.md`, and your plan's entries in
