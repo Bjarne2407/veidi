@@ -1,5 +1,9 @@
 # Content
 
+**Status, 2026-12-03:** units 1 to 12 (A1) were built. The weekly A2
+units below never started, because the app is shut down at the end of
+January 2027 (P3).
+
 How the curriculum is made, checked and licensed. The build plans for it
 are `docs/plans/02-content-build.md` and `docs/plans/C-content.md`.
 

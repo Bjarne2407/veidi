@@ -1,5 +1,9 @@
 # Validation (stage C7)
 
+The web searches logged below check two things: that a sentence is real,
+natural Estonian, and that no course text is copied word for word from a
+source (`docs/content.md`, Copyright).
+
 Findings for units 01–12, from fresh sessions that saw only `curriculum.md`
 and the unit JSON (plan `docs/plans/C-content.md`, pipeline in
 `docs/content.md`). C7 records findings and fixes nothing. The orchestrator

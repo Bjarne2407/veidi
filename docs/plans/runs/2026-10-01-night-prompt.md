@@ -1,4 +1,4 @@
-# Start prompt: last night run, Wed 1 Oct → Thu 2 Oct 2026
+# Start prompt: last night run, Wed 30 Sep → Thu 1 Oct 2026
 
 Paste everything below the line into a fresh Claude Code session on Opus
 in auto mode at the main checkout, after ticking `docs/plans/kickoff.md`.

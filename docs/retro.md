@@ -1,9 +1,10 @@
 # Retro of the Veidi build
 
 Written 2026-12-03, when the build closed. Veidi went from an empty repo to
-an invite-only beta in one week (2026-09-29 to 2026-10-05, 188 merged PRs),
+an invite-only beta in one week (2026-09-30 to 2026-10-05, Tartu time, 188
+merged PRs),
 with two smaller runs after it. I wrote the product spec, the architecture
-and the plans, decided every escalated question and reviewed the results;
+and the plans, decided every escalated question and reviewed the results.
 Claude Code agents wrote the code, the tests and most of the docs.
 
 The detail is in the run logs (`docs/plans/runs/`), above all the retro of
@@ -15,7 +16,7 @@ This file is the summary across the whole build.
 Every change is a plan file in `docs/plans/` that names the paths it owns,
 its steps and a verify command for each step. An orchestrator session runs
 the plan graph with up to four plan leads, each in its own git worktree and
-herdr tab. A lead hands one step at a time to a coder subagent, runs the
+tab of herdr (a terminal multiplexer for agents). A lead hands one step at a time to a coder subagent, runs the
 verify itself and commits. Four reviewers (correctness, security, tests,
 design) read only the diff and the plan in fresh sessions. A PR merges only
 through `scripts/merge-when-green.sh`, and only when `scripts/local-gate.sh`
@@ -37,16 +38,18 @@ them.
 - **Rules in lint, hooks and scripts.** Lint enforces the import
   boundaries and size limits, a hook keeps every plan inside its owned
   paths, `bash-guard` stops agents from reading secrets, merging or writing
-  the gate status by hand. The first runs' retro records no secret read
-  and no red merge.
+  the gate status by hand. In the transcripts reviewed for the first
+  retro, the deny rules refused every attempt to read a secret, and no red
+  PR was merged.
 - **Decisions on file.** Every product, legal and design question became a
   short entry with options and a recommendation. About 170 of them, and
   each answer stays findable next to the code it changed
   (`docs/plans/blocked.md`, `docs/decisions.md`).
 - **A separate audit pass.** The security audit
   ([docs/audits/2026-10-01-security.md](audits/2026-10-01-security.md))
-  checked 99 items; no critical finding, one high, fixed with a test that
-  failed before the fix.
+  checked 99 items. It found no critical issue and one high one, fixed with
+  a test that failed before the fix. Of ten medium findings six were fixed
+  and four stayed open, see the status note in the audit.
 
 ## What didn't
 
@@ -57,8 +60,9 @@ them.
 - **Hosted CI was too expensive for this pace.** The free 2,000 Actions
   minutes ran out after about 30 hours, 40% of them spent on docs-only
   PRs ([ci-proposal](plans/runs/2026-10-02-ci-proposal.md)). The merge
-  gate moved to the Mac with proof on the commit (B10, [#122](https://github.com/Bjarne2407/veidi/pull/122)); GitHub runs
-  CI only before a release.
+  gate moved to the Mac with proof on the commit (B10, [#122](https://github.com/Bjarne2407/veidi/pull/122)). The gate only
+  writes its status for a clean, pushed commit, agents can't write it by
+  hand, and every release still gets a hosted run on GitHub.
 - **Gates the agents didn't run.** Early leads ran typecheck, lint and
   tests but not knip or the Worker build, so PRs went red at merge time.
   Now one script, the same one the gate runs.
@@ -72,7 +76,7 @@ them.
   ([content/pipeline/validation.md](../content/pipeline/validation.md)).
 - **Understanding lagged behind output.** The agents shipped faster than I
   could follow every subsystem in depth. Plans and decisions kept the
-  intent; the code itself I read later, area by area.
+  intent. The code itself I read later, area by area.
 
 ## What I'd change next
 
@@ -96,7 +100,7 @@ starts from it:
 ## Known open items
 
 - A stale guest request can, rarely, clear a newer session cookie after a
-  sign-in. The reproducible case is fixed in plan 71; closing the whole
+  sign-in. The reproducible case is fixed in plan 71. Closing the whole
   class needs a small change in `src/server/auth` (blocked.md, "71
   home-sheet-closes stale guest request").
 - The test-out questions from plans 57 and 58 shipped as written

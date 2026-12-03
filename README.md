@@ -38,7 +38,7 @@ The screenshots show a learner after 30 days, simulated with the repo's own
 ## How it was built
 
 I wrote the plans, made the decisions, and reviewed and tested what came
-back. The agents wrote the code, the tests and most of the docs. It still
+back. The code itself I read area by area, often later. The agents wrote the code, the tests and most of the docs. It still
 took real time, but much less than programming everything myself. The
 costs were the domain, Cloudflare at $5 a month and my Claude
 subscription, whose token budget I used up.
@@ -54,16 +54,16 @@ at a time to a coder agent and runs the check itself.
 When a plan is done, `scripts/local-gate.sh` runs everything on my Mac and
 writes its result onto that exact commit. Four reviewer agents then read
 the diff in fresh sessions, one each for correctness, security, tests and
-design. A PR can only be merged by `scripts/merge-when-green.sh`, and only
-with a passing gate.
+design (design only for UI changes). Agents can only merge through
+`scripts/merge-when-green.sh`, and only with a passing gate.
 
 Some questions are never decided by an agent. Product, copy, legal and
 design questions go into [docs/plans/blocked.md](docs/plans/blocked.md)
 with the options and a recommendation, and I answer them.
 
-<img src="docs/readme/numbers.png" alt="One week, 188 PRs. 334 blocking review findings before merge, about 170 questions the agents had to ask me, 79 decisions on record" width="100%">
+<img src="docs/readme/numbers.png" alt="One week, 188 PRs. 334 blocking review findings before merge, 177 escalations the agents brought to me, 79 decisions on record" width="100%">
 
-## What I learned about building reliable apps with AI
+## What I learned building this with agents
 
 **Write the plan first, and decide early.** I wrote every plan before any
 code and made sure I understood the options before I picked one. Fixing a
@@ -75,16 +75,17 @@ depends on the model and on the prompt, and the next run can say something
 else. A deterministic test checks the same thing every time. Veidi's gate
 runs typecheck and lint, 2,907 unit and UI tests, 571 integration tests
 against Postgres, 47 end-to-end tests on an iPhone and an Android profile,
-and a secret scan. Nothing merges without it.
+and a secret scan. No code merges without it.
 
-**Give the agents rules they can't skip.** Lint decides which layer may
-import which and how big a file can get. A hook stops an agent that edits
-files outside its plan, and another keeps agents away from secrets and
-from merging. With the plan, the gate and these rules in place, I can
-trust what the agents did.
+**Give the agents rules that are hard to skip.** Lint decides which layer may
+import which and how big a file can get. A hook stops an agent from editing
+files that another running plan owns, and another keeps agents away from
+secrets and from merging. With the plan, the gate and these rules in
+place, I could check the agents' work by its evidence instead of reading
+every line first.
 
-**Use fresh sessions for review.** The reviewer agents only see the diff
-and the plan. They still found real bugs, for example an invite that was
+**Use fresh sessions for review.** The reviewer agents start from the
+diff and the plan, with no memory of how the code was written. They still found real bugs, for example an invite that was
 used up outside its database transaction, and the sync sending events
 under the wrong user.
 
@@ -100,16 +101,16 @@ What didn't work, and what I'd change in the next project, is in
 
 ## The stack
 
-| Part           | Choice and reason                                                                                                                                                                              |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| App and API    | One Next.js 16 app. One codebase and one deploy. The API is plain Route Handlers with Zod, no Server Actions, so every endpoint is explicit ([A7](docs/decisions.md))                          |
-| Language       | TypeScript at maximum strictness. Client and server share frozen schemas in `src/contracts`                                                                                                    |
-| Progress       | An append-only event log, replayed on the client by a pure reducer. No sync conflicts, safe retries, an offline queue, and a guest's progress merges into an account ([A8](docs/decisions.md)) |
-| Learning logic | FSRS-6 scheduling, the session planner and stats in `src/domain`, with no I/O, clock or randomness, so they are easy to test                                                                   |
-| Database       | Postgres with Drizzle, light enough to run on Workers                                                                                                                                          |
-| Login          | Better Auth. A guest account on day one, then email codes                                                                                                                                      |
-| Hosting        | Cloudflare Workers via OpenNext, Neon Postgres behind Hyperdrive. A release moves the `production` branch to a commit whose CI passed ([A16](docs/decisions.md))                               |
-| Tests          | Vitest, Postgres in Docker for integration tests, Playwright with axe for end-to-end and accessibility                                                                                         |
+| Part           | Choice and reason                                                                                                                                                                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| App and API    | One Next.js 16 app. One codebase and one deploy. The API is plain Route Handlers with Zod, no Server Actions, so every endpoint is explicit ([A7](docs/decisions.md))                                                                             |
+| Language       | TypeScript in strict mode, plus `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`. Client and server share frozen schemas in `src/contracts`                                                                                            |
+| Progress       | An append-only event log, replayed on the client by a pure reducer. Sync only appends events, so there are no rows to merge, retries are safe, there is an offline queue, and a guest's progress merges into an account ([A8](docs/decisions.md)) |
+| Learning logic | FSRS-6 scheduling, the session planner and stats in `src/domain`, with no I/O, clock or randomness, so they are easy to test                                                                                                                      |
+| Database       | Postgres with Drizzle, light enough to run on Workers                                                                                                                                                                                             |
+| Login          | Better Auth. A guest account on day one, then email codes                                                                                                                                                                                         |
+| Hosting        | Cloudflare Workers via OpenNext, Neon Postgres behind Hyperdrive. A release moves the `production` branch to a commit whose CI passed ([A16](docs/decisions.md))                                                                                  |
+| Tests          | Vitest, Postgres in Docker for integration tests, Playwright with axe for end-to-end and accessibility                                                                                                                                            |
 
 ## Where to look
 
@@ -124,12 +125,14 @@ What didn't work, and what I'd change in the next project, is in
 
 ## Status
 
-Veidi runs at veidi.app as an invite-only beta until the end of January 2027. If you'd like to try it before then, ask me for an invite. The repo
+Veidi runs at veidi.app as an invite-only beta until the end of January 2027. If you'd like to try it before then, ask me for an invite through
+my [GitHub profile](https://github.com/Bjarne2407). The repo
 stays public after that.
 
 ## Run it locally
 
-Needs Node 24, pnpm and Docker.
+Needs Node 24, pnpm and Docker. The full gate also needs `gitleaks`, and
+the end-to-end tests need `pnpm exec playwright install chromium webkit`.
 
 ```sh
 pnpm install

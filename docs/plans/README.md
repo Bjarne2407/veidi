@@ -38,11 +38,11 @@ planned" reasons, not labels.
 
 The first two build runs (2026-09-30) merged 00–15, 11b and C1–C7. Their
 logs, the handover and the retro are in `docs/plans/runs/`. The last
-night run (2026-10-01) builds 16–18 and 20–26 plus C8; 19 (hosting) is
-with Bjarne on Thursday evening, beta on Friday 2 October.
+night run (2026-10-01) built 16–18 and 20–26 plus C8. 19 (hosting) was
+done with Bjarne, and the beta started in October.
 
-Later runs built 27–71 between 2026-10-02 and 2026-11-02, each with its
-log in `docs/plans/runs/`. 72 and 73 (December 2026) are the last plans:
+Later runs built 27–71 between 2026-10-02 and 2026-11-02. Their logs are
+in `docs/plans/runs/`, except for 71, which ran on its own. 72 and 73 (December 2026) are the last plans:
 the app is shut down at the end of January 2027 and the build is closed.
 
 ## Graph

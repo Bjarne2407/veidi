@@ -15,7 +15,7 @@ the repo stays public as a reference for how it was built (P3, E1).
 | [standards.md](standards.md) | Engineering rules: layout, TypeScript, lint, tests, review, git |
 | [content.md](content.md) | How the curriculum is made and checked; copyright |
 | [legal.md](legal.md) | Impressum, privacy, GDPR checklist |
-| [story.md](story.md) | The story for telling people (not for the app) |
+| [story.md](story.md) | Why the name Veidi and why a penguin |
 | [design/spec.md](design/spec.md) | Tokens, type, components, penguin, motion, round 5 and 6 |
 | [design/mockups/](design/mockups/) | `round-5.html` is the screen reference, `round-6.html` the feel reference; 1–4 are history |
 | [design/brief.md](design/brief.md) | The original brief for the design session (history) |

@@ -68,5 +68,6 @@ can't be checked, the review lens named in the last column catches it.
 - **Typed modes** (P15): learning cards use the gap fill when the item has
   one; review cards rotate gap fill ~40%, whole phrase ~35%, dictation ~25%,
   picked deterministically from the card and its review count.
-- **Data export ships in the beta**: `GET /api/export` returns the user's
-  events and settings as JSON; the Settings row "Download my data" uses it.
+- **Data export ships in the beta**: `GET /api/export` returns everything held
+  about the user as JSON (account, events, settings, reports, invite and
+  sessions, L11); the Settings row "Download my data" uses it.

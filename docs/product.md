@@ -7,12 +7,11 @@ is in `docs/decisions.md`.
 
 **Veidi** (Estonian for "a bit, a little"), at veidi.app. A free web app (no
 donations, no ads) that teaches Estonian A1 and A2 to English speakers in an
-efficient, practical way: short daily sessions, an appealing UI, and a
+efficient, practical way: short daily sessions, a calm phone-first UI, and a
 schedule that adapts to the learner. First audience is the Erasmus students
 in Tartu, shared in their WhatsApp group (300+ people).
-It is a rebuild of the personal app in
-`~/Nordakademie/5-semester-tartu/learn-estonian/`, which only runs on one
-machine and is written for one German learner.
+It is a rebuild of Bjarne's earlier single-user app (not in this repo),
+which only runs on one machine and is written for one German learner.
 
 ## Milestones
 
@@ -130,8 +129,8 @@ beyond the admin page.
   Workers issues surface overnight; Railway needs no code changes.
 - **Content runs out** for daily users after A1. Weekly A2 units.
 - **Personal liability** as a private operator. Low for a free app with
-  honest disclaimers and liability limited in the terms. Revisit if it
-  grows.
+  honest disclaimers. Terms were planned for the public launch, which
+  didn't happen (P3).
 - **Neurokõne API goes away** or rate-limits. Audio is pre-generated and
   served as static files, so the app keeps working. New audio can come from
   the MIT-licensed model run locally.

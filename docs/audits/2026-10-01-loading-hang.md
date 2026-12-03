@@ -1,5 +1,7 @@
 # Loading hang, 2026-10-01
 
+Written by a Claude Opus agent under plan 30.
+
 Plan 30. A learner page sometimes stays on its Loading skeleton for good.
 This file says what was seen, how it was reproduced, what the trace and the
 logs show, and how far the cause is pinned.

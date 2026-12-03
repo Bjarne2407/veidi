@@ -2,8 +2,13 @@
 
 Not legal advice. Researched 2026-09-29 (German and Estonian law).
 
-Which law: German. Bjarne is established in Germany (registered address,
-returns in January); a semester in Tartu is not an establishment. Estonia's
+**Status, 2026-12-03:** the Impressum, the privacy policy, "download my
+data" and account deletion shipped with the beta. The checkboxes below are
+the plan from September 2026 and were not ticked afterwards. Nothing under
+"Before going public" was needed, because there was no public launch (P3).
+
+Which law: German. Bjarne is established in Germany (registered address
+there); a semester in Tartu is not an establishment. Estonia's
 Information Society Services Act only covers economic activity, and a
 German Impressum would satisfy it anyway. GDPR applies in both phases (no
 household exemption for an app used by others); the competent authority is
@@ -11,8 +16,7 @@ the data protection authority of Bjarne's German Land.
 
 **Before Friday (friends phase):**
 - [ ] **Impressum** (§18 (1) MStV, §5 DDG as a precaution; no §18 (2) block, L10): full name,
-      Bjarne's own flat in Germany (decided; safer than his parents' place
-      since he may move within two years; update the page when he does),
+      a private address in Germany (kept out of git, L10),
       hello@veidi.app. No phone needed.
 - [ ] **Privacy policy** (GDPR Art. 13): controller and contact; per
       purpose and legal basis: account, login codes, learning events incl.
@@ -62,5 +66,5 @@ liability); a German non-profit e.V. (7 founders, ~€100–300, outlives him,
 fits rotating Erasmus cohorts); hand it over to the university or ESN.
 A UG/gGmbH or an Estonian OÜ is too much overhead for a free project. If
 monetized: Gewerbeanmeldung, Kleinunternehmer rule (§19 UStG), full §5 DDG
-and consumer law, employment contract side-job clause, and a paid hosting plan if the
+and consumer law, and a paid hosting plan if the
 free plan's terms require it.

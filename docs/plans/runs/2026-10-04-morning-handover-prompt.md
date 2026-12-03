@@ -43,13 +43,13 @@ localhost:3000, Bjarne tests on it; the local dev database `veidi` has
 signup_mode public, local only). Leave it running unless Bjarne asks.
 Login codes are printed in its log because there is no Brevo key locally:
 the previous session's log is
-/private/tmp/claude-502/-Users-bjarne-lass-Privat-veidi/28d35358-0c28-467c-9452-cc835d12b3c1/scratchpad/dev.log;
+<scratchpad>/dev.log;
 grep it for "Your Veidi code".
 
 ## How the night worked (keep doing it)
 
 - Helper scripts in
-  /private/tmp/claude-502/-Users-bjarne-lass-Privat-veidi/28d35358-0c28-467c-9452-cc835d12b3c1/scratchpad/
+  <scratchpad>/
   (copy them into your own scratchpad):
   - review.sh <pr> <plan path> <NN> <content|full> <lens…>: runs the lenses
     in parallel and prints `DIR <dir> head <sha>` and the BLOCKING counts.
@@ -77,6 +77,9 @@ grep it for "Your Veidi code".
   plain words with an example and A/B options, then write his State line).
 - The push hook rejects a command whose text has "push" and "main"
   together: write "force-with-lease your branch".
+  (Note, 2026-12-03: this was a false positive. The guard matched the
+  words in the text of a prompt sent to a lead, not a real push. Real
+  pushes to `main` stayed blocked throughout.)
 - GitHub's API answered 503 for a few minutes at 00:43: retry, never
   bypass. All background watchers were killed once at about 01:58 (cause
   unknown): if your watchers die, restart them and check the leads.
