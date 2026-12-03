@@ -12,7 +12,7 @@ can't be checked, the review lens named in the last column catches it.
 
 | # | Decision |
 |---|---|
-| D1 | GitHub repo stays **private for good**. EKI lists stay out of git anyway (`content/_internal/`, gitignored): the database right is about copying, not publishing |
+| D1 | GitHub repo was private while it was built and is **public from December 2026** under MIT (E1). EKI lists stay out of git anyway (`content/_internal/`, gitignored): the database right is about copying, not publishing |
 | D2 | **Layered `src/`**: `app` routes only · `contracts` shared Zod schemas and types · `domain` pure TS · `server` db, auth, mail, env · `client` IndexedDB, sync, sound · `components` UI · `content/` unit JSON · `scripts/` tools · `docs/plans/` one file per PR |
 | D5 | **Import boundaries**, lint-enforced: `domain` → `contracts` only · `components` never import `server` · `app/api` → `server`, `contracts` · `client` → `domain`, `contracts` |
 | D3 | **ESLint (flat config) + Prettier** |

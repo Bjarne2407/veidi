@@ -1,8 +1,9 @@
 # Veidi docs
 
 Everything about Veidi that isn't code. Veidi is a free web app that
-teaches Estonian A1–A2 to English speakers in a few minutes a day. Beta on
-Fri 2 Oct 2026.
+teaches Estonian A1–A2 to English speakers in a few minutes a day. An
+invite-only beta since October 2026, shut down at the end of January 2027;
+the repo stays public as a reference for how it was built (P3, E1).
 
 ## What's where
 

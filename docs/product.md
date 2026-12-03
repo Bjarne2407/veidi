@@ -1,7 +1,9 @@
 # Veidi
 
-Beta: Friday 2026-10-02. Public launch: 1–2 weeks later. Why each choice
-was made is in `docs/decisions.md`.
+**Status, 2026-12-03:** an invite-only beta since October 2026, no public
+launch, shut down at the end of January 2027 (P3). The rest of this file
+is the plan as it was written in September 2026. Why each choice was made
+is in `docs/decisions.md`.
 
 **Veidi** (Estonian for "a bit, a little"), at veidi.app. A free web app (no
 donations, no ads) that teaches Estonian A1 and A2 to English speakers in an

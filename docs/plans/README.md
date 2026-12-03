@@ -41,6 +41,10 @@ logs, the handover and the retro are in `docs/plans/runs/`. The last
 night run (2026-10-01) builds 16–18 and 20–26 plus C8; 19 (hosting) is
 with Bjarne on Thursday evening, beta on Friday 2 October.
 
+Later runs built 27–71 between 2026-10-02 and 2026-11-02, each with its
+log in `docs/plans/runs/`. 72 and 73 (December 2026) are the last plans:
+the app is shut down at the end of January 2027 and the build is closed.
+
 ## Graph
 
 App lane. A PR starts when everything it depends on is merged to `main`.
