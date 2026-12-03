@@ -1,5 +1,10 @@
 # Blocked
 
+**Log closed on 2026-12-03.** The build is finished (plans 72 and 73 were
+the last); the app shuts down at the end of January 2027. Entries still
+marked "worked around" or "plan paused" stay as they shipped; the ones
+that still matter are listed in `docs/retro.md` under "Known open items".
+
 Questions a run could not decide, and Bjarne's answers. Newest at the
 bottom. One place only: during a run, `/escalate` and Bjarne's decision
 sessions edit the main checkout's copy, and it is committed once, by a
