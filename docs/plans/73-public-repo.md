@@ -16,11 +16,10 @@ This plan gets the repo ready for that:
   paperwork out: `docs/legal.md`, `docs/legal/` and `docs/product.md`.
   `docs/standards.md` stays, because the frozen contracts cite it.
 - `LICENSE` (MIT, 2026, Bjarne Lass).
-- A `README.md` for visitors: how it was built, the stack with its
-  reasons, one change end to end (#205, plan 72), the numbers, where to
-  look, what was learned, status, license and credits.
-- `docs/retro.md`: what worked, what didn't, what changes next (from the
-  run retros and the research in #208, which is not built).
+- A short `README.md` for visitors: the story, how it was built, the
+  numbers, what was learned, the stack in two sentences, status, license
+  and credits. A separate `docs/retro.md` was drafted and dropped
+  (Bjarne, 2026-12-03); the README is the one place for the learnings.
 - Status lines brought up to date, and the build logs marked closed.
 
 Not part of this plan: visibility, deploys, releases, Cloudflare, Neon or
@@ -28,7 +27,7 @@ Brevo; any code change.
 
 ## Owns
 
-- `README.md`, `LICENSE`, `docs/retro.md`, `docs/readme/**` (banner and
+- `README.md`, `LICENSE`, `docs/readme/**` (banner and
   screenshots).
 - `docs/legal.md`, `docs/legal/**`, `docs/product.md` (removed), and the
   links to them in `docs/decisions.md` and `docs/standards.md`.
@@ -36,7 +35,8 @@ Brevo; any code change.
   `.env.example` and the A1 line in `CLAUDE.md`; the old app's local path
   in `docs/plans/01-srs.md`, `docs/plans/C-content.md` and
   `.claude/rules/domain.md` (Bjarne, 2026-12-03).
-- Status and closing lines in `docs/README.md`,
+- Status and closing lines in `docs/README.md`, the status note of
+  `docs/audits/2026-10-01-security.md`,
   `docs/plans/README.md`, `docs/plans/blocked.md`, and row E1 of
   `docs/decisions.md` (plus the rows that still say the repo is private).
 - Off limits: everything else under `src/**`, `e2e/**`, `scripts/**`,
@@ -54,14 +54,15 @@ Brevo; any code change.
    true now; blocked.md opens with "Log closed on <date>" and lists the
    401 cookie follow-up from plan 71 as a known issue; E1 says public.
    → verify: `rg -n "Beta on Fri|private for good" docs` prints nothing.
-4. Retro. → verify: every claim links a file, plan, run log or PR.
+4. Open items. The security findings left open for the beta are named in
+   the audit's status note. → verify: the note names R11, R21 and CF-09.
 5. Images. Banner and social preview (1280 × 640) in the Bjarne Lass v6
    style, ground "night", rendered in Bjarne's own studio repo;
    three phone screenshots (home, an exercise, progress) from
    `pnpm preview` with test data. → verify: Bjarne has seen every image;
    no real user data on them.
-6. README. → verify: a link check of every relative link in `README.md`
-   and `docs/retro.md` finds none missing; every number comes from a
+6. README. → verify: a link check of every relative link in the tracked
+   Markdown finds none missing; every number comes from a
    command shown in the PR body.
 
 ## Commits
@@ -69,7 +70,7 @@ Brevo; any code change.
 1. `docs(legal): agreements link to the providers instead of copies`
 2. `docs(harness): MIT license`
 3. `docs(harness): status after the beta, build logs closed`
-4. `docs(harness): retro of the build`
+4. `docs(harness): open items named in the audit`
 5. `docs(harness): readme for visitors`
 
 ## Done when

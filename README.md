@@ -79,9 +79,6 @@ only check that a button or a text is there. When I renamed one button,
 eight test files had to change. Next time I'd ask for fewer tests on the
 level of behaviour, and add mutation testing to the gate.
 
-What didn't work, and what I'd change in the next project, is in
-[docs/retro.md](docs/retro.md).
-
 ## Stack
 
 Next.js 16 on Cloudflare Workers, Postgres with Drizzle, Better Auth, and
