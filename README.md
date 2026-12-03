@@ -101,6 +101,10 @@ To run it locally you need Node 24, pnpm and Docker. `pnpm install` and
 ## License and credits
 
 Code and course content are MIT licensed ([LICENSE](LICENSE)).
-Dependencies keep their own licenses. The audio was generated with
-Neurokõne by TartuNLP, University of Tartu. The course content was written
-with AI help and checked by scripts and research, not by native speakers.
+Dependencies keep their own licenses. The audio in `public/audio/` was
+generated with Neurokõne by TartuNLP, University of Tartu, whose terms
+don't restrict this use (decision A12). The test fixture
+`src/domain/__fixtures__/old-fsrs.mjs` is ported from
+[py-fsrs](https://github.com/open-spaced-repetition/py-fsrs), MIT,
+© 2022 Open Spaced Repetition. The course content was written with AI help
+and checked by scripts and research, not by native speakers.
