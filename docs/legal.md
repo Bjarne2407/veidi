@@ -31,10 +31,13 @@ the data protection authority of Bjarne's German Land.
       is a US company, check it as "Active" on dataprivacyframework.gov. Check Neon's DPA and
       DPF status (US parent Databricks).
       2026-10-01: the standard texts are linked in `docs/legal/agreements/`.
-      Cloudflare's and Brevo's apply through their terms. Deferred by Bjarne
-      until Veidi has more than 100 daily users: signing the Databricks DPA
-      (its text speaks of signing), mailbox.org's AV-Vertrag, and the
-      "Active" check for Cloudflare and Databricks.
+      Cloudflare's and Brevo's apply through their terms.
+      2026-12-03: Cloudflare, Inc. and Databricks, Inc. (with Neon, LLC as a
+      covered entity) are "Active" on the DPF List for the EU-U.S. DPF, its
+      UK Extension and the Swiss-U.S. DPF
+      (<https://www.dataprivacyframework.gov/list>). Not signed during the
+      beta, a known gap: the Databricks DPA (its text speaks of signing) and
+      mailbox.org's AV-Vertrag.
 - [ ] One-page record of processing (Art. 30).
 - [ ] Working "delete my account" and "download my data" (plan 08).
 - [ ] Footer: content partly AI-generated, may contain errors.
