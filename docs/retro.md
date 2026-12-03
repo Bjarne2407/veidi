@@ -31,7 +31,7 @@ them.
   themselves with a script (content checks, builds, greps) took about 30
   minutes and came back with 0 to 2 blocking findings
   ([retro](plans/runs/2026-10-01-retro.md#what-went-well)).
-- **Fresh-session review found real bugs.** 1,008 review comments on 161
+- **Fresh-session review found real bugs.** 1,012 review comments on 162
   PRs. For example an invite consumed outside its insert transaction ([#45](https://github.com/Bjarne2407/veidi/pull/45)),
   the outbox sending under another user ([#47](https://github.com/Bjarne2407/veidi/pull/47)), a per-email rate-limit
   bypass and a timing oracle in auth ([#17](https://github.com/Bjarne2407/veidi/pull/17)).
@@ -42,7 +42,7 @@ them.
   retro, the deny rules refused every attempt to read a secret, and no red
   PR was merged.
 - **Decisions on file.** Every product, legal and design question became a
-  short entry with options and a recommendation. About 170 of them, and
+  short entry with options and a recommendation. 177 of them, and
   each answer stays findable next to the code it changed
   (`docs/plans/blocked.md`, `docs/decisions.md`).
 - **A separate audit pass.** The security audit
