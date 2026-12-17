@@ -28,3 +28,7 @@ minimumReleaseAgeExclude:
 overrides:
   # @node-minify/core 9.0.2 (latest 9.x, via @opennextjs/aws) pins glob 10.3.3: GHSA-5j98-mcp5-4vw2
   "glob@>=10.2.0 <10.5.0": "^10.5.0"
+  # vitest's vite peer stays at 8.3.5 on update (a range override is not re-resolved): GHSA-p4f5-76q4-ffq7
+  "vite@>=8.3.0 <8.3.7": "^8.4.4"
+  # @node-minify/terser 10.5.0 (via @opennextjs/aws) pins terser 5.46.0: GHSA-6jpm-p5cq-9q44
+  "terser@>=5.0.0 <5.51.3": "^5.51.3"
